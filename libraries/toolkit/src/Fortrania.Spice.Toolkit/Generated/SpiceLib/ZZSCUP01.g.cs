@@ -410,7 +410,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ixnfld = 1;
         const int ixdlim = 2;
         const int ixtsys = 3;
@@ -430,7 +430,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 241712 /* "ZZSCUP01" */, 8);
+        CHKIN(__text + 241712 /* "ZZSCUP01" */, 8);
 
         //
         // Reinitialize local database if the kernel pool has been
@@ -490,7 +490,7 @@ public unsafe partial class SpiceLib
                     //
                     *prvsc = 0;
 
-                    CHKOUT(_text + 241712 /* "ZZSCUP01" */, 8);
+                    CHKOUT(__text + 241712 /* "ZZSCUP01" */, 8);
                     return;
                 }
             }
@@ -517,7 +517,7 @@ public unsafe partial class SpiceLib
             *offbas = intbuf[ibase + ixboff - 1];
         }
 
-        CHKOUT(_text + 241712 /* "ZZSCUP01" */, 8);
+        CHKOUT(__text + 241712 /* "ZZSCUP01" */, 8);
         return;
     }
 }

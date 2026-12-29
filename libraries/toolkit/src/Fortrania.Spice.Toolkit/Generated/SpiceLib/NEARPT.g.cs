@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NEARPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(560);
-        byte* mssg = _state + 0;
-        Assign(mssg, 80, _text + 84632 /* "Axis A was nonpositive. ?" */, 25);
-        Assign(mssg + 80, 80, _text + 84664 /* "Axis B was nonpositive. ?" */, 25);
-        Assign(mssg + 160, 80, _text + 84696 /* "Axes A and B were nonpositive. ?" */, 32);
-        Assign(mssg + 240, 80, _text + 84736 /* "Axis C was nonpositive. ?" */, 25);
-        Assign(mssg + 320, 80, _text + 84768 /* "Axes A and C were nonpositive. ?" */, 32);
-        Assign(mssg + 400, 80, _text + 84808 /* "Axes B and C were nonpositive. ?" */, 32);
-        Assign(mssg + 480, 80, _text + 84848 /* "All three axes were nonpositive. ?" */, 34);
-        _state_NEARPT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(560);
+        byte* mssg = __state + 0;
+        Assign(mssg, 80, __text + 84632 /* "Axis A was nonpositive. ?" */, 25);
+        Assign(mssg + 80, 80, __text + 84664 /* "Axis B was nonpositive. ?" */, 25);
+        Assign(mssg + 160, 80, __text + 84696 /* "Axes A and B were nonpositive. ?" */, 32);
+        Assign(mssg + 240, 80, __text + 84736 /* "Axis C was nonpositive. ?" */, 25);
+        Assign(mssg + 320, 80, __text + 84768 /* "Axes A and C were nonpositive. ?" */, 32);
+        Assign(mssg + 400, 80, __text + 84808 /* "Axes B and C were nonpositive. ?" */, 32);
+        Assign(mssg + 480, 80, __text + 84848 /* "All three axes were nonpositive. ?" */, 34);
+        _state_NEARPT = __state;
+        return __state;
     }
 
     // $Procedure NEARPT ( Nearest point on an ellipsoid )
@@ -521,59 +521,59 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 100.0;
         const int maxitr = 2048;
         const double cnvtol = 1E-16;
         const int maxsol = 6;
-        byte* _state = _state_NEARPT;
-        if (_state == null)
+        byte* __state = _state_NEARPT;
+        if (__state == null)
         {
-            _state = _load_NEARPT();
+            __state = _load_NEARPT();
         }
-        byte* mssg = _state + 0;
-        byte* _locals = _region.Start + 139464;
+        byte* mssg = __state + 0;
+        byte* __locals = _region.Start + 139464;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        double* axis = (double*)_locals;
-        double* axisqr = (double*)(_locals + 24);
+        double* axis = (double*)__locals;
+        double* axisqr = (double*)(__locals + 24);
         double bestht = 0;
-        double* bestpt = (double*)(_locals + 48);
-        double* copy = (double*)(_locals + 72);
+        double* bestpt = (double*)(__locals + 48);
+        double* copy = (double*)(__locals + 72);
         double denom = 0;
         double denom2 = 0;
         double denom3 = 0;
-        double* epoint = (double*)(_locals + 96);
-        double* err = (double*)(_locals + 120);
-        double* errp = (double*)(_locals + 144);
+        double* epoint = (double*)(__locals + 96);
+        double* err = (double*)(__locals + 120);
+        double* errp = (double*)(__locals + 144);
         double factor = 0;
         double height = 0;
         double lambda = 0;
         double lower = 0;
         double newerr = 0;
-        double* normal = (double*)(_locals + 168);
+        double* normal = (double*)(__locals + 168);
         double olderr = 0;
-        double* orignl = (double*)(_locals + 192);
+        double* orignl = (double*)(__locals + 192);
         double pnorm = 0;
-        double* point = (double*)(_locals + 216);
+        double* point = (double*)(__locals + 216);
         double prodct = 0;
         double q = 0;
         double qlower = 0;
         double qupper = 0;
         double scale = 0;
         double sign = 0;
-        double* spoint = (double*)(_locals + 240);
+        double* spoint = (double*)(__locals + 240);
         double temp = 0;
-        double* term = (double*)(_locals + 264);
+        double* term = (double*)(__locals + 264);
         double toobig = 0;
-        double* tlambd = (double*)(_locals + 288);
+        double* tlambd = (double*)(__locals + 288);
         double upper = 0;
         int bad = 0;
         int i = 0;
-        int* iorder = (int*)(_locals + 312);
+        int* iorder = (int*)(__locals + 312);
         int itr = 0;
         int snglpt = 0;
         int solutn = 0;
@@ -581,9 +581,9 @@ public unsafe partial class SpiceLib
         int inside = 0;
         int solvng = 0;
         int trim = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Here's what you can expect to find in the routine below.
@@ -622,7 +622,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 84888 /* "NEARPT" */, 6);
+            _CHKIN_core(__text + 84888 /* "NEARPT" */, 6);
         }
 
         //
@@ -649,14 +649,14 @@ public unsafe partial class SpiceLib
         if (bad > 0)
         {
             SETMSG(mssg + (bad - 1) * 80, 80);
-            _ERRCH_core(_text + 6624 /* "?" */, 1, _text + 84896 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
+            _ERRCH_core(__text + 6624 /* "?" */, 1, __text + 84896 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
 
-            SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+            SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+            _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
             return;
         }
 
@@ -923,10 +923,10 @@ public unsafe partial class SpiceLib
 
         VEQU(positn, point);
 
-        ORDERD(axis, Arg(&_i1, 3), iorder);
+        ORDERD(axis, Arg(&__i1, 3), iorder);
 
-        REORDD(iorder, Arg(&_i1, 3), axis);
-        REORDD(iorder, Arg(&_i1, 3), point);
+        REORDD(iorder, Arg(&__i1, 3), axis);
+        REORDD(iorder, Arg(&__i1, 3), point);
 
         //
         // Rescale everything so as to avoid underflows when squaring
@@ -958,12 +958,12 @@ public unsafe partial class SpiceLib
         {
             if (axis[i - 1] > toobig)
             {
-                SETMSG(_text + 84952 /* "Ratio of length of axis #* to length of axis #* is *; this value may cause numeric overflow." */, 92);
-                _ERRINT_core(_text + 600 /* "*" */, 1, &iorder[i - 1]);
-                _ERRINT_core(_text + 600 /* "*" */, 1, &iorder[0]);
-                _ERRDP_core(_text + 600 /* "*" */, 1, &axis[i - 1]);
-                SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-                _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                SETMSG(__text + 84952 /* "Ratio of length of axis #* to length of axis #* is *; this value may cause numeric overflow." */, 92);
+                _ERRINT_core(__text + 600 /* "*" */, 1, &iorder[i - 1]);
+                _ERRINT_core(__text + 600 /* "*" */, 1, &iorder[0]);
+                _ERRDP_core(__text + 600 /* "*" */, 1, &axis[i - 1]);
+                SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+                _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                 return;
             }
         }
@@ -982,11 +982,11 @@ public unsafe partial class SpiceLib
 
             if (prodct > toobig)
             {
-                SETMSG(_text + 85048 /* "Product of length of scaled axis #* and size of corresponding scaled component of POSITN is > *; these values may cause numeric overflow." */, 137);
-                _ERRINT_core(_text + 600 /* "*" */, 1, &iorder[i - 1]);
-                _ERRDP_core(_text + 600 /* "*" */, 1, Arg(&_d1, Math.Pow(toobig, 2.0)));
-                SIGERR(_text + 85192 /* "SPICE(INPUTSTOOLARGE)" */, 21);
-                _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                SETMSG(__text + 85048 /* "Product of length of scaled axis #* and size of corresponding scaled component of POSITN is > *; these values may cause numeric overflow." */, 137);
+                _ERRINT_core(__text + 600 /* "*" */, 1, &iorder[i - 1]);
+                _ERRDP_core(__text + 600 /* "*" */, 1, Arg(&__d1, Math.Pow(toobig, 2.0)));
+                SIGERR(__text + 85192 /* "SPICE(INPUTSTOOLARGE)" */, 21);
+                _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                 return;
             }
         }
@@ -1304,11 +1304,11 @@ public unsafe partial class SpiceLib
                         //
                         if (denom == 0.0)
                         {
-                            SETMSG(_text + 85216 /* "AXIS(#) + LAMBDA/AXIS(#) is zero." */, 33);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                            _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                            SETMSG(__text + 85216 /* "AXIS(#) + LAMBDA/AXIS(#) is zero." */, 33);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                            _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                             return;
                         }
 
@@ -1352,25 +1352,25 @@ public unsafe partial class SpiceLib
             // that may be caused by extended precision register usage by
             // some compilers.
             //
-            while (TOUCHD(Arg(&_d1, upper - lower)) > 0.0)
+            while (TOUCHD(Arg(&__d1, upper - lower)) > 0.0)
             {
                 itr = itr + 1;
 
                 if (itr > maxitr)
                 {
-                    SETMSG(_text + 85256 /* "Iteration limit # exceeded in NEARPT. A, B, C = # # #; POSITN = ( #, #, # ). LOWER = #; UPPER = #; UPPER-LOWER = #. Solution pass number = #.  This event should never occur. Contact NAIF." */, 187);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxitr));
-                    _ERRDP_core(_text + 992 /* "#" */, 1, a);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, b);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, c);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &positn[0]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &positn[1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &positn[2]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &lower);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &upper);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, upper - lower));
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                    SETMSG(__text + 85256 /* "Iteration limit # exceeded in NEARPT. A, B, C = # # #; POSITN = ( #, #, # ). LOWER = #; UPPER = #; UPPER-LOWER = #. Solution pass number = #.  This event should never occur. Contact NAIF." */, 187);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxitr));
+                    _ERRDP_core(__text + 992 /* "#" */, 1, a);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, b);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, c);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &positn[0]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &positn[1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &positn[2]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &lower);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &upper);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, upper - lower));
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                     return;
                 }
 
@@ -1441,7 +1441,7 @@ public unsafe partial class SpiceLib
                 // endpoints.  Set LOWER and UPPER equal so that the loop will
                 // finally terminate.
                 //
-                if (APPROX(&lambda, &lower, Arg(&_d1, cnvtol)) || APPROX(&lambda, &upper, Arg(&_d2, cnvtol)))
+                if (APPROX(&lambda, &lower, Arg(&__d1, cnvtol)) || APPROX(&lambda, &upper, Arg(&__d2, cnvtol)))
                 {
                     //
                     // Make the decision as to which way to push
@@ -1466,7 +1466,7 @@ public unsafe partial class SpiceLib
                 // If LOWER and UPPER aren't the same, we compute the
                 // value of Q at our new guess for LAMBDA.
                 //
-                if (TOUCHD(Arg(&_d1, upper - lower)) > 0)
+                if (TOUCHD(Arg(&__d1, upper - lower)) > 0)
                 {
                     for (i = 1; i <= 3; i += 1)
                     {
@@ -1492,11 +1492,11 @@ public unsafe partial class SpiceLib
                                 //
                                 if (denom == 0.0)
                                 {
-                                    SETMSG(_text + 85216 /* "AXIS(#) + LAMBDA/AXIS(#) is zero." */, 33);
-                                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                                    _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                                    SETMSG(__text + 85216 /* "AXIS(#) + LAMBDA/AXIS(#) is zero." */, 33);
+                                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                                    _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                                     return;
                                 }
 
@@ -1507,7 +1507,7 @@ public unsafe partial class SpiceLib
                         }
                     }
 
-                    q = TOUCHD(Arg(&_d1, term[0] + term[1] + term[2] - 1.0));
+                    q = TOUCHD(Arg(&__d1, term[0] + term[1] + term[2] - 1.0));
                 }
 
                 //
@@ -1540,11 +1540,11 @@ public unsafe partial class SpiceLib
                     //
                     if (denom <= 0.0)
                     {
-                        SETMSG(_text + 85448 /* "Denominator in expression for SPOINT(#) is #." */, 45);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                        _ERRDP_core(_text + 992 /* "#" */, 1, &denom);
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                        SETMSG(__text + 85448 /* "Denominator in expression for SPOINT(#) is #." */, 45);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                        _ERRDP_core(__text + 992 /* "#" */, 1, &denom);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                         return;
                     }
 
@@ -1927,18 +1927,18 @@ public unsafe partial class SpiceLib
                         // we don't expect to arrive here. This is a backstop
                         // check.
                         //
-                        SETMSG(_text + 85496 /* "Norm of scaled point is 0. POSITN = ( #, #, # )" */, 47);
-                        _ERRDP_core(_text + 992 /* "#" */, 1, &positn[0]);
-                        _ERRDP_core(_text + 992 /* "#" */, 1, &positn[1]);
-                        _ERRDP_core(_text + 992 /* "#" */, 1, &positn[2]);
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                        SETMSG(__text + 85496 /* "Norm of scaled point is 0. POSITN = ( #, #, # )" */, 47);
+                        _ERRDP_core(__text + 992 /* "#" */, 1, &positn[0]);
+                        _ERRDP_core(__text + 992 /* "#" */, 1, &positn[1]);
+                        _ERRDP_core(__text + 992 /* "#" */, 1, &positn[2]);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                         return;
                     }
 
                     if (solvng != 0)
                     {
-                        VSCLIP(Arg(&_d1, VNORM(spoint) / pnorm), errp);
+                        VSCLIP(Arg(&__d1, VNORM(spoint) / pnorm), errp);
                     }
                 }
 
@@ -2074,18 +2074,18 @@ public unsafe partial class SpiceLib
                                 // ellipsoid, we don't expect to arrive here.
                                 // This is a backstop check.
                                 //
-                                SETMSG(_text + 85496 /* "Norm of scaled point is 0. POSITN = ( #, #, # )" */, 47);
-                                _ERRDP_core(_text + 992 /* "#" */, 1, &positn[0]);
-                                _ERRDP_core(_text + 992 /* "#" */, 1, &positn[1]);
-                                _ERRDP_core(_text + 992 /* "#" */, 1, &positn[2]);
-                                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                                _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+                                SETMSG(__text + 85496 /* "Norm of scaled point is 0. POSITN = ( #, #, # )" */, 47);
+                                _ERRDP_core(__text + 992 /* "#" */, 1, &positn[0]);
+                                _ERRDP_core(__text + 992 /* "#" */, 1, &positn[1]);
+                                _ERRDP_core(__text + 992 /* "#" */, 1, &positn[2]);
+                                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                                _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
                                 return;
                             }
 
                             if (solvng != 0)
                             {
-                                VSCLIP(Arg(&_d1, VNORM(spoint) / pnorm), errp);
+                                VSCLIP(Arg(&__d1, VNORM(spoint) / pnorm), errp);
                             }
                         }
 
@@ -2127,7 +2127,7 @@ public unsafe partial class SpiceLib
         // Re-scale and re-order the components of our solution point. Scale
         // and copy the value of BESTHT into the output argument.
         //
-        VSCLIP(Arg(&_d1, 1.0 / scale), bestpt);
+        VSCLIP(Arg(&__d1, 1.0 / scale), bestpt);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -2136,7 +2136,7 @@ public unsafe partial class SpiceLib
 
         *alt = bestht / scale;
 
-        _CHKOUT_core(_text + 84888 /* "NEARPT" */, 6);
+        _CHKOUT_core(__text + 84888 /* "NEARPT" */, 6);
 
         return;
     }
@@ -2145,14 +2145,14 @@ public unsafe partial class SpiceLib
     private void _NEARPT_scoped(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
     {
         // NEARPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NEARPT_core(positn, a, b, c, npoint, alt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

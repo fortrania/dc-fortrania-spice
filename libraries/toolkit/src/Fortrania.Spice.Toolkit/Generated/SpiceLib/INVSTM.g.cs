@@ -319,14 +319,14 @@ public unsafe partial class SpiceLib
         const int nrows = 6;
         const int ncols = 6;
         const int block = 3;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Not much to this. Just call the more general routine XPOSBL.
         //
-        XPOSBL(mat, Arg(&_i1, nrows), Arg(&_i2, ncols), Arg(&_i3, block), invmat);
+        XPOSBL(mat, Arg(&__i1, nrows), Arg(&__i2, ncols), Arg(&__i3, block), invmat);
 
         return;
     }

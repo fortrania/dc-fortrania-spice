@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TNCNSG()
     {
-        byte* _state = _stateMemory.Allocate(1200);
-        _state_F_TNCNSG = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1200);
+        _state_F_TNCNSG = __state;
+        return __state;
     }
 
     // $Procedure F_TNCNSG ( T_INCNSG tests )
@@ -164,75 +164,75 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-12;
         const double tight = 1E-10;
         const double med = 1E-09;
-        byte* _state = _state_F_TNCNSG;
-        if (_state == null)
+        byte* __state = _state_F_TNCNSG;
+        if (__state == null)
         {
-            _state = _load_F_TNCNSG();
+            __state = _load_F_TNCNSG();
         }
-        byte* title = _state + 0;
-        double* angle = (double*)(_state + 320);
-        double* apex = (double*)(_state + 328);
-        double* axis = (double*)(_state + 352);
-        double* condir = (double*)(_state + 376);
-        double* conpt1 = (double*)(_state + 400);
-        double* conpt2 = (double*)(_state + 424);
-        double* convtx = (double*)(_state + 448);
-        double* conx = (double*)(_state + 472);
-        double* conz = (double*)(_state + 496);
-        double* dalpha = (double*)(_state + 520);
-        double* dist = (double*)(_state + 528);
-        double* dlat = (double*)(_state + 536);
-        double* dp = (double*)(_state + 544);
-        double* dspan = (double*)(_state + 552);
-        double* endpt1 = (double*)(_state + 560);
-        double* endpt2 = (double*)(_state + 584);
-        double* ep1 = (double*)(_state + 608);
-        double* ep1off = (double*)(_state + 632);
-        double* ep2 = (double*)(_state + 656);
-        double* ep2off = (double*)(_state + 680);
-        double* h = (double*)(_state + 704);
-        double* lat = (double*)(_state + 712);
-        double* margin = (double*)(_state + 720);
-        double* offset = (double*)(_state + 728);
-        double* pnear = (double*)(_state + 752);
-        double* r = (double*)(_state + 776);
-        double* r2 = (double*)(_state + 784);
-        double* raydir = (double*)(_state + 792);
-        double* s = (double*)(_state + 816);
-        double* sep = (double*)(_state + 824);
-        double* span = (double*)(_state + 832);
-        double* targ = (double*)(_state + 840);
-        double* targy = (double*)(_state + 864);
-        double* theta = (double*)(_state + 872);
-        double* tol = (double*)(_state + 880);
-        double* vertex = (double*)(_state + 888);
-        double* vtemp = (double*)(_state + 912);
-        double* xform = (double*)(_state + 936);
-        double* xpt1 = (double*)(_state + 1008);
-        double* xpt2 = (double*)(_state + 1032);
-        double* xvec = (double*)(_state + 1056);
-        double* xxpt1 = (double*)(_state + 1080);
-        double* xxpt2 = (double*)(_state + 1104);
-        double* xz = (double*)(_state + 1128);
-        double* yvec = (double*)(_state + 1136);
-        double* z = (double*)(_state + 1160);
-        int* i = (int*)(_state + 1168);
-        int* j = (int*)(_state + 1172);
-        int* k = (int*)(_state + 1176);
-        int* ncone = (int*)(_state + 1180);
-        int* nlat = (int*)(_state + 1184);
-        int* nspan = (int*)(_state + 1188);
-        int* nxpts = (int*)(_state + 1192);
-        int* xnxpts = (int*)(_state + 1196);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* angle = (double*)(__state + 320);
+        double* apex = (double*)(__state + 328);
+        double* axis = (double*)(__state + 352);
+        double* condir = (double*)(__state + 376);
+        double* conpt1 = (double*)(__state + 400);
+        double* conpt2 = (double*)(__state + 424);
+        double* convtx = (double*)(__state + 448);
+        double* conx = (double*)(__state + 472);
+        double* conz = (double*)(__state + 496);
+        double* dalpha = (double*)(__state + 520);
+        double* dist = (double*)(__state + 528);
+        double* dlat = (double*)(__state + 536);
+        double* dp = (double*)(__state + 544);
+        double* dspan = (double*)(__state + 552);
+        double* endpt1 = (double*)(__state + 560);
+        double* endpt2 = (double*)(__state + 584);
+        double* ep1 = (double*)(__state + 608);
+        double* ep1off = (double*)(__state + 632);
+        double* ep2 = (double*)(__state + 656);
+        double* ep2off = (double*)(__state + 680);
+        double* h = (double*)(__state + 704);
+        double* lat = (double*)(__state + 712);
+        double* margin = (double*)(__state + 720);
+        double* offset = (double*)(__state + 728);
+        double* pnear = (double*)(__state + 752);
+        double* r = (double*)(__state + 776);
+        double* r2 = (double*)(__state + 784);
+        double* raydir = (double*)(__state + 792);
+        double* s = (double*)(__state + 816);
+        double* sep = (double*)(__state + 824);
+        double* span = (double*)(__state + 832);
+        double* targ = (double*)(__state + 840);
+        double* targy = (double*)(__state + 864);
+        double* theta = (double*)(__state + 872);
+        double* tol = (double*)(__state + 880);
+        double* vertex = (double*)(__state + 888);
+        double* vtemp = (double*)(__state + 912);
+        double* xform = (double*)(__state + 936);
+        double* xpt1 = (double*)(__state + 1008);
+        double* xpt2 = (double*)(__state + 1032);
+        double* xvec = (double*)(__state + 1056);
+        double* xxpt1 = (double*)(__state + 1080);
+        double* xxpt2 = (double*)(__state + 1104);
+        double* xz = (double*)(__state + 1128);
+        double* yvec = (double*)(__state + 1136);
+        double* z = (double*)(__state + 1160);
+        int* i = (int*)(__state + 1168);
+        int* j = (int*)(__state + 1172);
+        int* k = (int*)(__state + 1176);
+        int* ncone = (int*)(__state + 1180);
+        int* nlat = (int*)(__state + 1184);
+        int* nspan = (int*)(__state + 1188);
+        int* nxpts = (int*)(__state + 1192);
+        int* xnxpts = (int*)(__state + 1196);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double angle_value = *angle;
         double dalpha_value = *dalpha;
@@ -273,7 +273,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TOPEN(_text + 453664 /* "F_TNCNSG" */, 8);
+        _TestUtil.TOPEN(__text + 453664 /* "F_TNCNSG" */, 8);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -315,7 +315,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 237568 /* "Axis is zero vector." */, 20);
+        _TestUtil.TCASE(__text + 237568 /* "Axis is zero vector." */, 20);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -333,15 +333,15 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
         angle_value = 30.0 * _SpiceLib.RPD();
 
         *xz = Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, *xz / 2), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, *xz / 2), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -398,7 +398,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 237592 /* "Angular radius of cone is negative." */, 35);
+        _TestUtil.TCASE(__text + 237592 /* "Angular radius of cone is negative." */, 35);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -416,15 +416,15 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = -1E-12;
 
         *xz = Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, *xz / 2), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, *xz / 2), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -445,7 +445,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 237632 /* "SPICE(INVALIDANGLE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 237632 /* "SPICE(INVALIDANGLE)" */, 19, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -481,7 +481,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 237656 /* "Line segment has zero length." */, 29);
+        _TestUtil.TCASE(__text + 237656 /* "Line segment has zero length." */, 29);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -499,14 +499,14 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = 30.0 * _SpiceLib.RPD();
 
         *xz = Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, *xz / 2), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, *xz / 2), endpt1);
         _SpiceLib.VEQU(endpt1, endpt2);
 
         *angle = angle_value;
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 237688 /* "SPICE(ENDPOINTSMATCH)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 237688 /* "SPICE(ENDPOINTSMATCH)" */, 21, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -579,7 +579,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 237712 /* "Cone is the half-space {Z>=0}. Segment is vertical and intersects cone." */, 71);
+        _TestUtil.TCASE(__text + 237712 /* "Cone is the half-space {Z>=0}. Segment is vertical and intersects cone." */, 71);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -597,13 +597,13 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = 90.0 * _SpiceLib.RPD();
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -624,7 +624,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -675,7 +675,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xxpt1);
 
         *tol = vtight;
 
@@ -694,7 +694,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -734,7 +734,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xxpt1);
 
         *tol = vtight;
 
@@ -804,7 +804,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -840,7 +840,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 237800 /* "Cone is the half-space {Z>=0}. Segment is vertical and misses cone." */, 67);
+        _TestUtil.TCASE(__text + 237800 /* "Cone is the half-space {Z>=0}. Segment is vertical and misses cone." */, 67);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -858,8 +858,8 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -2.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -2.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -880,7 +880,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -913,7 +913,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -949,7 +949,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 237872 /* "Stretch case: cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-9. Segment is vertical and intersects cone." */, 120);
+        _TestUtil.TCASE(__text + 237872 /* "Stretch case: cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-9. Segment is vertical and intersects cone." */, 120);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -967,13 +967,13 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = (90.0 * _SpiceLib.RPD()) - 1E-09;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -994,7 +994,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1027,7 +1027,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1045,7 +1045,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xxpt1);
 
         *tol = 1E-07;
 
@@ -1064,7 +1064,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1104,7 +1104,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1137,7 +1137,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1155,7 +1155,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xxpt1);
 
         *tol = 1E-07;
 
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1210,7 +1210,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 238000 /* "Stretch case: cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-9. Segment is vertical and misses cone." */, 116);
+        _TestUtil.TCASE(__text + 238000 /* "Stretch case: cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-9. Segment is vertical and misses cone." */, 116);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1228,8 +1228,8 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -2.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -2.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -1250,7 +1250,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1283,7 +1283,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1319,7 +1319,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 238120 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  >  0}; cone angle is pi/2 - 1.e-9. Segment is parallel to AXIS and intersects cone." */, 147);
+        _TestUtil.TCASE(__text + 238120 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  >  0}; cone angle is pi/2 - 1.e-9. Segment is parallel to AXIS and intersects cone." */, 147);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1337,19 +1337,19 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, -200.0), Arg(&_d3, 300.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, -200.0), Arg(&__d3, 300.0), apex);
 
-        _SpiceLib.VPACK(Arg(&_d1, -7.0), Arg(&_d2, 5.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, -7.0), Arg(&__d2, 5.0), Arg(&__d3, 1.0), axis);
 
         _SpiceLib.FRAME(axis, xvec, yvec);
 
         angle_value = (90.0 * _SpiceLib.RPD()) - 1E-09;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, Arg(&_d3, -3.0), axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, Arg(&__d3, -3.0), axis, vtemp);
 
         _SpiceLib.VADD(vtemp, apex, endpt1);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, Arg(&_d3, 3.0), axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, Arg(&__d3, 3.0), axis, vtemp);
 
         _SpiceLib.VADD(vtemp, apex, endpt2);
 
@@ -1372,7 +1372,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1405,7 +1405,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238272 /* "NXPTS (up)" */, 10, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238272 /* "NXPTS (up)" */, 10, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1425,7 +1425,7 @@ public unsafe partial class TSpiceMain
 
         *z = Math.Sqrt(5.0) * Math.Tan(_SpiceLib.HALFPI() - angle_value);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -1445,7 +1445,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238288 /* "XPT1 (up)" */, 9, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238288 /* "XPT1 (up)" */, 9, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1485,7 +1485,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1518,7 +1518,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238304 /* "NXPTS (down)" */, 12, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238304 /* "NXPTS (down)" */, 12, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1536,7 +1536,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, Arg(&_d3, -*z), axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, Arg(&__d3, -*z), axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -1556,7 +1556,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238320 /* "XPT1 (down)" */, 11, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238320 /* "XPT1 (down)" */, 11, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1592,7 +1592,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 238336 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  <  0}; cone angle is pi/2 + 1.e-9. Segment is parallel to AXIS and intersects cone." */, 147);
+        _TestUtil.TCASE(__text + 238336 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  <  0}; cone angle is pi/2 + 1.e-9. Segment is parallel to AXIS and intersects cone." */, 147);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1610,19 +1610,19 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, -200.0), Arg(&_d3, 300.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, -200.0), Arg(&__d3, 300.0), apex);
 
-        _SpiceLib.VPACK(Arg(&_d1, -7.0), Arg(&_d2, 5.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, -7.0), Arg(&__d2, 5.0), Arg(&__d3, 1.0), axis);
 
         _SpiceLib.FRAME(axis, xvec, yvec);
 
         angle_value = (90.0 * _SpiceLib.RPD()) + 1E-09;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, Arg(&_d3, -3.0), axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, Arg(&__d3, -3.0), axis, vtemp);
 
         _SpiceLib.VADD(vtemp, apex, endpt1);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, Arg(&_d3, 3.0), axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, Arg(&__d3, 3.0), axis, vtemp);
 
         _SpiceLib.VADD(vtemp, apex, endpt2);
 
@@ -1645,7 +1645,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1678,7 +1678,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238272 /* "NXPTS (up)" */, 10, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238272 /* "NXPTS (up)" */, 10, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1698,7 +1698,7 @@ public unsafe partial class TSpiceMain
 
         *z = Math.Sqrt(5.0) * Math.Tan(_SpiceLib.HALFPI() - angle_value);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -1718,7 +1718,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238288 /* "XPT1 (up)" */, 9, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238288 /* "XPT1 (up)" */, 9, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1758,7 +1758,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1791,7 +1791,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238304 /* "NXPTS (down)" */, 12, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238304 /* "NXPTS (down)" */, 12, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1809,7 +1809,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, Arg(&_d3, -*z), axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, Arg(&__d3, -*z), axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -1829,7 +1829,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238320 /* "XPT1 (down)" */, 11, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238320 /* "XPT1 (down)" */, 11, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1865,7 +1865,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 238488 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  <  0}; cone angle is pi/2 - 1.e-9. Segment is orthogonal to cone's axis and intersects cone twice." */, 162);
+        _TestUtil.TCASE(__text + 238488 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  <  0}; cone angle is pi/2 - 1.e-9. Segment is orthogonal to cone's axis and intersects cone twice." */, 162);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1883,9 +1883,9 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, -200.0), Arg(&_d3, 300.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, -200.0), Arg(&__d3, 300.0), apex);
 
-        _SpiceLib.VPACK(Arg(&_d1, -7.0), Arg(&_d2, 5.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, -7.0), Arg(&__d2, 5.0), Arg(&__d3, 1.0), axis);
 
         _SpiceLib.FRAME(axis, xvec, yvec);
 
@@ -1897,10 +1897,10 @@ public unsafe partial class TSpiceMain
         //
         *z = 1E-10;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), xvec, Arg(&_d2, -2.0), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), xvec, Arg(&__d2, -2.0), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, endpt1);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, endpt2);
 
         *angle = angle_value;
@@ -1922,7 +1922,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1955,7 +1955,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238656 /* "NXPTS (1)" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238656 /* "NXPTS (1)" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -1980,7 +1980,7 @@ public unsafe partial class TSpiceMain
         *z = 1E-10;
         *s = *z / Math.Tan(Math.Abs(_SpiceLib.HALFPI() - angle_value));
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0 * *s / r_value), xvec, Arg(&_d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0 * *s / r_value), xvec, Arg(&__d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -2000,7 +2000,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238672 /* "XPT1 (1)" */, 8, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238672 /* "XPT1 (1)" */, 8, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2018,7 +2018,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -(1.0 * *s / r_value)), xvec, Arg(&_d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -(1.0 * *s / r_value)), xvec, Arg(&__d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt2);
 
         *tol = 1E-07;
@@ -2038,7 +2038,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238688 /* "XPT2 (1)" */, 8, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238688 /* "XPT2 (1)" */, 8, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2078,7 +2078,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2111,7 +2111,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238704 /* "NXPTS (2)" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238704 /* "NXPTS (2)" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2129,7 +2129,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -(1.0 * *s / r_value)), xvec, Arg(&_d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -(1.0 * *s / r_value)), xvec, Arg(&__d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -2149,7 +2149,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238720 /* "XPT1 (2)" */, 8, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238720 /* "XPT1 (2)" */, 8, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2167,7 +2167,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0 * *s / r_value), xvec, Arg(&_d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0 * *s / r_value), xvec, Arg(&__d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt2);
 
         *angle = angle_value;
@@ -2185,7 +2185,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238736 /* "XPT2 (2)" */, 8, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238736 /* "XPT2 (2)" */, 8, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2221,7 +2221,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 238752 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  <  0}; cone angle is pi/2 + 1.e-9. Segment is orthogonal to cone's axis and intersects cone twice." */, 162);
+        _TestUtil.TCASE(__text + 238752 /* "Stretch case: cone is ALMOST the half-space { X: <X-APEX,AXIS>  <  0}; cone angle is pi/2 + 1.e-9. Segment is orthogonal to cone's axis and intersects cone twice." */, 162);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2239,9 +2239,9 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, -200.0), Arg(&_d3, 300.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, -200.0), Arg(&__d3, 300.0), apex);
 
-        _SpiceLib.VPACK(Arg(&_d1, -7.0), Arg(&_d2, 5.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, -7.0), Arg(&__d2, 5.0), Arg(&__d3, 1.0), axis);
 
         _SpiceLib.FRAME(axis, xvec, yvec);
 
@@ -2253,10 +2253,10 @@ public unsafe partial class TSpiceMain
         //
         *z = -1E-10;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), xvec, Arg(&_d2, -2.0), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), xvec, Arg(&__d2, -2.0), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, endpt1);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), xvec, Arg(&_d2, 2.0), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), xvec, Arg(&__d2, 2.0), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, endpt2);
 
         *angle = angle_value;
@@ -2278,7 +2278,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2311,7 +2311,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238656 /* "NXPTS (1)" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238656 /* "NXPTS (1)" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2336,7 +2336,7 @@ public unsafe partial class TSpiceMain
         *z = 1E-10;
         *s = Math.Abs(*z) / Math.Tan(Math.Abs(_SpiceLib.HALFPI() - angle_value));
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0 * *s / r_value), xvec, Arg(&_d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0 * *s / r_value), xvec, Arg(&__d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -2356,7 +2356,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238672 /* "XPT1 (1)" */, 8, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238672 /* "XPT1 (1)" */, 8, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2374,7 +2374,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -(1.0 * *s / r_value)), xvec, Arg(&_d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -(1.0 * *s / r_value)), xvec, Arg(&__d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt2);
 
         *tol = 1E-07;
@@ -2394,7 +2394,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238688 /* "XPT2 (1)" */, 8, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238688 /* "XPT2 (1)" */, 8, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2434,7 +2434,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2467,7 +2467,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 238704 /* "NXPTS (2)" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 238704 /* "NXPTS (2)" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2485,7 +2485,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -(1.0 * *s / r_value)), xvec, Arg(&_d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, -(1.0 * *s / r_value)), xvec, Arg(&__d2, 2.0 * *s / r_value), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt1);
 
         *tol = 1E-07;
@@ -2505,7 +2505,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238720 /* "XPT1 (2)" */, 8, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238720 /* "XPT1 (2)" */, 8, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2523,7 +2523,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0 * *s / r_value), xvec, Arg(&_d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0 * *s / r_value), xvec, Arg(&__d2, -(2.0 * *s / r_value)), yvec, z, axis, vtemp);
         _SpiceLib.VADD(vtemp, apex, xxpt2);
 
         *angle = angle_value;
@@ -2541,7 +2541,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 238736 /* "XPT2 (2)" */, 8, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 238736 /* "XPT2 (2)" */, 8, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2577,7 +2577,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 238920 /* "Cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-15. Segment is vertical and intersects cone." */, 107);
+        _TestUtil.TCASE(__text + 238920 /* "Cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-15. Segment is vertical and intersects cone." */, 107);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2595,13 +2595,13 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = (90.0 * _SpiceLib.RPD()) - 1E-15;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -2622,7 +2622,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2655,7 +2655,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2673,7 +2673,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xxpt1);
 
         *tol = vtight;
 
@@ -2692,7 +2692,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2732,7 +2732,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2765,7 +2765,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2783,7 +2783,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xxpt1);
 
         *tol = vtight;
 
@@ -2802,7 +2802,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2838,7 +2838,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 239032 /* "Cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-15. Segment is vertical and misses cone." */, 103);
+        _TestUtil.TCASE(__text + 239032 /* "Cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-15. Segment is vertical and misses cone." */, 103);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2856,8 +2856,8 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -2.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -2.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -2878,7 +2878,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2911,7 +2911,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2947,7 +2947,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 239136 /* "Cone is the half-space {X<=5}. Segment is parallel to X axis and intersects cone." */, 81);
+        _TestUtil.TCASE(__text + 239136 /* "Cone is the half-space {X<=5}. Segment is parallel to X axis and intersects cone." */, 81);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -2965,13 +2965,13 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, 3.0), Arg(&_d3, 4.0), apex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, 3.0), Arg(&__d3, 4.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
         angle_value = 90.0 * _SpiceLib.RPD();
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 6.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 6.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -2992,7 +2992,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3025,7 +3025,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3043,7 +3043,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), xxpt1);
 
         *tol = vtight;
 
@@ -3062,7 +3062,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3102,7 +3102,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3135,7 +3135,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3153,7 +3153,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), xxpt1);
 
         *tol = vtight;
 
@@ -3172,7 +3172,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3208,7 +3208,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 239224 /* "Cone is the half-space {X<=5}. Segment is parallel to X axis and misses cone." */, 77);
+        _TestUtil.TCASE(__text + 239224 /* "Cone is the half-space {X<=5}. Segment is parallel to X axis and misses cone." */, 77);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3226,8 +3226,8 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -4.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -4.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -3248,7 +3248,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3281,7 +3281,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3317,7 +3317,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.TCASE(_text + 239304 /* "Cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-7. Segment is vertical and intersects cone." */, 106);
+        _TestUtil.TCASE(__text + 239304 /* "Cone is ALMOST the half-space {Z>=0}; cone angle is pi/2 - 1.e-7. Segment is vertical and intersects cone." */, 106);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3335,13 +3335,13 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = (90.0 * _SpiceLib.RPD()) - 1E-07;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, -3.0), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, -3.0), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -3362,7 +3362,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3395,7 +3395,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3413,7 +3413,7 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 2.0), Arg(&_d3, Math.Tan(_SpiceLib.HALFPI() - angle_value) * Math.Sqrt(5.0)), xxpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 2.0), Arg(&__d3, Math.Tan(_SpiceLib.HALFPI() - angle_value) * Math.Sqrt(5.0)), xxpt1);
 
         *tol = 1E-08;
 
@@ -3432,7 +3432,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3472,7 +3472,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3505,7 +3505,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3538,7 +3538,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), tol, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3565,7 +3565,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 239416 /* "Trivial case: cone apex is origin; axis is +Z; angular radius is 30 degrees; segment's first endpoint is (-1,0,sqrt(3)/2); second endpoint is (0,0,sqrt(3)/2)." */, 158);
+        Assign(title, 320, __text + 239416 /* "Trivial case: cone apex is origin; axis is +Z; angular radius is 30 degrees; segment's first endpoint is (-1,0,sqrt(3)/2); second endpoint is (0,0,sqrt(3)/2)." */, 158);
 
         *angle = angle_value;
         *dalpha = dalpha_value;
@@ -3600,15 +3600,15 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = 30.0 * _SpiceLib.RPD();
 
         *xz = Math.Sqrt(3.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), xz, endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), xz, endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), xz, endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), xz, endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -3629,7 +3629,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3667,7 +3667,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3687,8 +3687,8 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _SpiceLib.VPACK(Arg(&_d1, -0.5), Arg(&_d2, 0.0), xz, xxpt1);
-            _SpiceLib.CLEARD(Arg(&_i1, 3), xxpt2);
+            _SpiceLib.VPACK(Arg(&__d1, -0.5), Arg(&__d2, 0.0), xz, xxpt1);
+            _SpiceLib.CLEARD(Arg(&__i1, 3), xxpt2);
 
             *angle = angle_value;
             *dalpha = dalpha_value;
@@ -3705,7 +3705,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -3727,7 +3727,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 239576 /* "Trivial case: cone apex is origin; axis is +Z; angular radius is 30 degrees; segment's first endpoint is (-1,0,sqrt(3)/2); second endpoint is (-1,0,2)." */, 151);
+        Assign(title, 320, __text + 239576 /* "Trivial case: cone apex is origin; axis is +Z; angular radius is 30 degrees; segment's first endpoint is (-1,0,sqrt(3)/2); second endpoint is (-1,0,2)." */, 151);
 
         *angle = angle_value;
         *dalpha = dalpha_value;
@@ -3762,15 +3762,15 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = 30.0 * _SpiceLib.RPD();
 
         *xz = Math.Sqrt(3.0);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, *xz / 2), endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, *xz / 2), endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 2.0), endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -3791,7 +3791,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3829,7 +3829,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3849,8 +3849,8 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), xz, xxpt1);
-            _SpiceLib.CLEARD(Arg(&_i1, 3), xxpt2);
+            _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), xz, xxpt1);
+            _SpiceLib.CLEARD(Arg(&__i1, 3), xxpt2);
 
             *angle = angle_value;
             *dalpha = dalpha_value;
@@ -3867,7 +3867,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -3889,7 +3889,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 239728 /* "Trivial case: cone apex is origin; axis is +Z; angular radius is 30 degrees; segment's first endpoint is (-1,0,sqrt(3)/2); second endpoint is (1,0,sqrt(3)/2)." */, 158);
+        Assign(title, 320, __text + 239728 /* "Trivial case: cone apex is origin; axis is +Z; angular radius is 30 degrees; segment's first endpoint is (-1,0,sqrt(3)/2); second endpoint is (1,0,sqrt(3)/2)." */, 158);
 
         *angle = angle_value;
         *dalpha = dalpha_value;
@@ -3924,15 +3924,15 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = 30.0 * _SpiceLib.RPD();
 
         *xz = Math.Sqrt(3.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), xz, endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), xz, endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), xz, endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), xz, endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -3953,7 +3953,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -3991,7 +3991,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -4011,8 +4011,8 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _SpiceLib.VPACK(Arg(&_d1, -0.5), Arg(&_d2, 0.0), xz, xxpt1);
-            _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), xz, xxpt2);
+            _SpiceLib.VPACK(Arg(&__d1, -0.5), Arg(&__d2, 0.0), xz, xxpt1);
+            _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, 0.0), xz, xxpt2);
 
             *angle = angle_value;
             *dalpha = dalpha_value;
@@ -4029,7 +4029,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -4061,7 +4061,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 239888 /* "XPT2" */, 4, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 239888 /* "XPT2" */, 4, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -4083,7 +4083,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 239896 /* "Repeat previous case but offset both the apex and ray's vertex." */, 63);
+        Assign(title, 320, __text + 239896 /* "Repeat previous case but offset both the apex and ray's vertex." */, 63);
 
         *angle = angle_value;
         *dalpha = dalpha_value;
@@ -4118,17 +4118,17 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, -5.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 4.0), Arg(&__d3, -5.0), apex);
 
         angle_value = 30.0 * _SpiceLib.RPD();
 
         *xz = Math.Sqrt(3.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), xz, endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), xz, endpt1);
         _SpiceLib.VADD(endpt1, apex, vtemp);
         _SpiceLib.VEQU(vtemp, endpt1);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), xz, endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), xz, endpt2);
         _SpiceLib.VADD(endpt2, apex, vtemp);
         _SpiceLib.VEQU(vtemp, endpt2);
 
@@ -4151,7 +4151,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -4189,7 +4189,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -4209,11 +4209,11 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _SpiceLib.VPACK(Arg(&_d1, -0.5), Arg(&_d2, 0.0), xz, xxpt1);
+            _SpiceLib.VPACK(Arg(&__d1, -0.5), Arg(&__d2, 0.0), xz, xxpt1);
             _SpiceLib.VADD(xxpt1, apex, vtemp);
             _SpiceLib.VEQU(vtemp, xxpt1);
 
-            _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), xz, xxpt2);
+            _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, 0.0), xz, xxpt2);
             _SpiceLib.VADD(xxpt2, apex, vtemp);
             _SpiceLib.VEQU(vtemp, xxpt2);
 
@@ -4232,7 +4232,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -4264,7 +4264,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 239888 /* "XPT2" */, 4, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 239888 /* "XPT2" */, 4, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -4286,7 +4286,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 239960 /* "Cone angle exceeds pi/2: cone apex is origin; axis is +Z; angular radius is 150 degrees; segment's first endpoint is (-1,0,-sqrt(3)/2); second endpoint is (1,0,-sqrt(3)/2)." */, 172);
+        Assign(title, 320, __text + 239960 /* "Cone angle exceeds pi/2: cone apex is origin; axis is +Z; angular radius is 150 degrees; segment's first endpoint is (-1,0,-sqrt(3)/2); second endpoint is (1,0,-sqrt(3)/2)." */, 172);
 
         *angle = angle_value;
         *dalpha = dalpha_value;
@@ -4321,15 +4321,15 @@ public unsafe partial class TSpiceMain
         nspan_value = *nspan;
         nxpts_value = *nxpts;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), apex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         angle_value = 150.0 * _SpiceLib.RPD();
 
         *xz = -(Math.Sqrt(3.0) / 2);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), xz, endpt1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), xz, endpt2);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), xz, endpt1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), xz, endpt2);
 
         *angle = angle_value;
         T_INCNSG(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -4350,7 +4350,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -4388,7 +4388,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nlat = nlat_value;
         *nspan = nspan_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, xnxpts, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, xnxpts, Arg(&__i1, 0), ok);
         angle_value = *angle;
         dalpha_value = *dalpha;
         dlat_value = *dlat;
@@ -4408,8 +4408,8 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _SpiceLib.VPACK(Arg(&_d1, -0.5), Arg(&_d2, 0.0), xz, xxpt1);
-            _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), xz, xxpt2);
+            _SpiceLib.VPACK(Arg(&__d1, -0.5), Arg(&__d2, 0.0), xz, xxpt1);
+            _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, 0.0), xz, xxpt2);
 
             *angle = angle_value;
             *dalpha = dalpha_value;
@@ -4426,7 +4426,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 237792 /* "XPT1" */, 4, xpt1, _text + 3584 /* "~~/" */, 3, xxpt1, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 237792 /* "XPT1" */, 4, xpt1, __text + 3584 /* "~~/" */, 3, xxpt1, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -4458,7 +4458,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nlat = nlat_value;
             *nspan = nspan_value;
-            _TestUtil.CHCKAD(_text + 239888 /* "XPT2" */, 4, xpt2, _text + 3584 /* "~~/" */, 3, xxpt2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 239888 /* "XPT2" */, 4, xpt2, __text + 3584 /* "~~/" */, 3, xxpt2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             angle_value = *angle;
             dalpha_value = *dalpha;
             dlat_value = *dlat;
@@ -4503,11 +4503,11 @@ public unsafe partial class TSpiceMain
         // Pick an arbitrary cone axis and apex.
         //
         //
-        _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), apex);
+        _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), apex);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 3.0), Arg(&_d3, -2.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 3.0), Arg(&__d3, -2.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         _SpiceLib.VHAT(axis, conz);
 
@@ -4518,13 +4518,13 @@ public unsafe partial class TSpiceMain
 
         r_value = 1000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, r_value * Math.Cos(*theta)), Arg(&_d2, r_value * Math.Sin(*theta)), Arg(&_d3, 0.0), vtemp);
+        _SpiceLib.VPACK(Arg(&__d1, r_value * Math.Cos(*theta)), Arg(&__d2, r_value * Math.Sin(*theta)), Arg(&__d3, 0.0), vtemp);
 
         //
         // Create the transformation matrix for mapping vectors
         // from the standard frame to the cone frame.
         //
-        _SpiceLib.TWOVEC(conz, Arg(&_i1, 3), vtemp, Arg(&_i2, 1), xform);
+        _SpiceLib.TWOVEC(conz, Arg(&__i1, 3), vtemp, Arg(&__i2, 1), xform);
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
@@ -4555,8 +4555,8 @@ public unsafe partial class TSpiceMain
         //
         // Let the cone angles range from DALPHA to pi/2 - DALPHA.
         //
-        int _last2 = *ncone;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *ncone;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             angle_value = i_value * dalpha_value;
 
@@ -4565,8 +4565,8 @@ public unsafe partial class TSpiceMain
             // that this is an approximation unless the ray's direction
             // vector has a zero Y component.
             //
-            int _last3 = nlat_value;
-            for (j_value = 1; j_value <= _last3; j_value += 1)
+            int __last3 = nlat_value;
+            for (j_value = 1; j_value <= __last3; j_value += 1)
             {
                 lat_value = j_value * dlat_value;
 
@@ -4591,8 +4591,8 @@ public unsafe partial class TSpiceMain
 
                 dspan_value = span_value / (nspan_value - 1);
 
-                int _last4 = nspan_value;
-                for (k_value = 1; k_value <= _last4; k_value += 1)
+                int __last4 = nspan_value;
+                for (k_value = 1; k_value <= __last4; k_value += 1)
                 {
                     targy_value = (-(span_value / 2)) + (k_value - 1) * dspan_value;
 
@@ -4607,7 +4607,7 @@ public unsafe partial class TSpiceMain
 
                     *h = h_value;
                     *targy = targy_value;
-                    _SpiceLib.VPACK(Arg(&_d1, 0.0), targy, h, targ);
+                    _SpiceLib.VPACK(Arg(&__d1, 0.0), targy, h, targ);
                     h_value = *h;
                     targy_value = *targy;
 
@@ -4622,7 +4622,7 @@ public unsafe partial class TSpiceMain
                     // the vertex.
                     //
                     *r2 = 100000.0;
-                    _SpiceLib.VLCOM(Arg(&_d1, 1.0), conpt1, r2, condir, conpt2);
+                    _SpiceLib.VLCOM(Arg(&__d1, 1.0), conpt1, r2, condir, conpt2);
 
                     //
                     // Shift the endpoints to make them relative to the origin
@@ -4647,15 +4647,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 240312 /* "Intercept case: I = #; J = #; K = #" */, 35);
+                    Assign(title, 320, __text + 240312 /* "Intercept case: I = #; J = #; K = #" */, 35);
                     *i = i_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                     j_value = *j;
                     *k = k_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                     k_value = *k;
 
                     *angle = angle_value;
@@ -4710,7 +4710,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -4743,7 +4743,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -4788,7 +4788,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -4829,7 +4829,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKSD(_text + 240360 /* "DP 1" */, 4, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                        _TestUtil.CHCKSD(__text + 240360 /* "DP 1" */, 4, dp, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -4871,7 +4871,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKSD(_text + 240368 /* "XPT1 SEP" */, 8, sep, _text + 3432 /* "~" */, 1, angle, tol, ok);
+                        _TestUtil.CHCKSD(__text + 240368 /* "XPT1 SEP" */, 8, sep, __text + 3432 /* "~" */, 1, angle, tol, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -4916,7 +4916,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt2, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt2, Arg(&__i1, 3), tol, ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -4957,7 +4957,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSD(_text + 240384 /* "DP 2" */, 4, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                            _TestUtil.CHCKSD(__text + 240384 /* "DP 2" */, 4, dp, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -4993,7 +4993,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSD(_text + 240392 /* "XPT2 offset" */, 11, Arg(&_d1, _SpiceLib.VNORM(ep2off)), _text + 7344 /* ">" */, 1, Arg(&_d2, _SpiceLib.VNORM(ep1off)), Arg(&_d3, 0.0), ok);
+                            _TestUtil.CHCKSD(__text + 240392 /* "XPT2 offset" */, 11, Arg(&__d1, _SpiceLib.VNORM(ep2off)), __text + 7344 /* ">" */, 1, Arg(&__d2, _SpiceLib.VNORM(ep1off)), Arg(&__d3, 0.0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -5035,7 +5035,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSD(_text + 240408 /* "XPT2 SEP" */, 8, sep, _text + 3432 /* "~" */, 1, angle, tol, ok);
+                            _TestUtil.CHCKSD(__text + 240408 /* "XPT2 SEP" */, 8, sep, __text + 3432 /* "~" */, 1, angle, tol, ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -5058,15 +5058,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 240424 /* "Intercept case with reversed endpoints: I = #; J = #; K = #" */, 59);
+                    Assign(title, 320, __text + 240424 /* "Intercept case with reversed endpoints: I = #; J = #; K = #" */, 59);
                     *i = i_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                     j_value = *j;
                     *k = k_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                     k_value = *k;
 
                     *angle = angle_value;
@@ -5121,7 +5121,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5154,7 +5154,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5199,7 +5199,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -5240,7 +5240,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKSD(_text + 240360 /* "DP 1" */, 4, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                        _TestUtil.CHCKSD(__text + 240360 /* "DP 1" */, 4, dp, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -5282,7 +5282,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKSD(_text + 240368 /* "XPT1 SEP" */, 8, sep, _text + 3432 /* "~" */, 1, angle, tol, ok);
+                        _TestUtil.CHCKSD(__text + 240368 /* "XPT1 SEP" */, 8, sep, __text + 3432 /* "~" */, 1, angle, tol, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -5327,7 +5327,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKAD(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt2, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt2, Arg(&__i1, 3), tol, ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -5368,7 +5368,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSD(_text + 240384 /* "DP 2" */, 4, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                            _TestUtil.CHCKSD(__text + 240384 /* "DP 2" */, 4, dp, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -5404,7 +5404,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSD(_text + 240488 /* "XPT1 offset" */, 11, Arg(&_d1, _SpiceLib.VNORM(ep1off)), _text + 7344 /* ">" */, 1, Arg(&_d2, _SpiceLib.VNORM(ep2off)), Arg(&_d3, 0.0), ok);
+                            _TestUtil.CHCKSD(__text + 240488 /* "XPT1 offset" */, 11, Arg(&__d1, _SpiceLib.VNORM(ep1off)), __text + 7344 /* ">" */, 1, Arg(&__d2, _SpiceLib.VNORM(ep2off)), Arg(&__d3, 0.0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -5446,7 +5446,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSD(_text + 240408 /* "XPT2 SEP" */, 8, sep, _text + 3432 /* "~" */, 1, angle, tol, ok);
+                            _TestUtil.CHCKSD(__text + 240408 /* "XPT2 SEP" */, 8, sep, __text + 3432 /* "~" */, 1, angle, tol, ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -5469,15 +5469,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 240504 /* "Intercept case with second endpoint in cone's interior. I = #; J = #; K = #" */, 75);
+                    Assign(title, 320, __text + 240504 /* "Intercept case with second endpoint in cone's interior. I = #; J = #; K = #" */, 75);
                     *i = i_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                     j_value = *j;
                     *k = k_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                     k_value = *k;
 
                     *angle = angle_value;
@@ -5536,7 +5536,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5569,7 +5569,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKSI(_text + 240584 /* "(0) NXPTS" */, 9, nxpts, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(__text + 240584 /* "(0) NXPTS" */, 9, nxpts, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5589,7 +5589,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VSUB(xpt1, endpt1, ep1off);
 
-                    _SpiceLib.VLCOM(Arg(&_d1, 1.0), endpt1, Arg(&_d2, (1.0 + 0.001)), ep1off, ep2);
+                    _SpiceLib.VLCOM(Arg(&__d1, 1.0), endpt1, Arg(&__d2, (1.0 + 0.001)), ep1off, ep2);
 
                     //
                     // On this second call to T_INCNSG, use the new value
@@ -5614,7 +5614,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5650,7 +5650,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKSI(_text + 240600 /* "(1) NXPTS" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(__text + 240600 /* "(1) NXPTS" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5671,15 +5671,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 240616 /* "Intercept case with first endpoint in cone's interior. The endpoints are reversed relative to those of the previous case. I = #; J = #; K = #." */, 142);
+                    Assign(title, 320, __text + 240616 /* "Intercept case with first endpoint in cone's interior. The endpoints are reversed relative to those of the previous case. I = #; J = #; K = #." */, 142);
                     *i = i_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                     j_value = *j;
                     *k = k_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                     k_value = *k;
 
                     *angle = angle_value;
@@ -5738,7 +5738,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5771,7 +5771,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKSI(_text + 240584 /* "(0) NXPTS" */, 9, nxpts, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(__text + 240584 /* "(0) NXPTS" */, 9, nxpts, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5791,7 +5791,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VSUB(xpt1, endpt1, ep1off);
 
-                    _SpiceLib.VLCOM(Arg(&_d1, 1.0), endpt1, Arg(&_d2, (1.0 + 0.001)), ep1off, ep2);
+                    _SpiceLib.VLCOM(Arg(&__d1, 1.0), endpt1, Arg(&__d2, (1.0 + 0.001)), ep1off, ep2);
 
                     //
                     // On this second call to T_INCNSG, use the new value
@@ -5816,7 +5816,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5852,7 +5852,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nlat = nlat_value;
                     *nspan = nspan_value;
-                    _TestUtil.CHCKSI(_text + 240600 /* "(1) NXPTS" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(__text + 240600 /* "(1) NXPTS" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                     angle_value = *angle;
                     dalpha_value = *dalpha;
                     dlat_value = *dlat;
@@ -5881,15 +5881,15 @@ public unsafe partial class TSpiceMain
                         // the geometry.
                         //
 
-                        Assign(title, 320, _text + 240760 /* "Intercept case with first endpoint in cone's interior. I = #; J = #; K = #" */, 74);
+                        Assign(title, 320, __text + 240760 /* "Intercept case with first endpoint in cone's interior. I = #; J = #; K = #" */, 74);
                         *i = i_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                         j_value = *j;
                         *k = k_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                         k_value = *k;
 
                         *angle = angle_value;
@@ -5948,7 +5948,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -5981,7 +5981,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKSI(_text + 240584 /* "(0) NXPTS" */, 9, nxpts, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                        _TestUtil.CHCKSI(__text + 240584 /* "(0) NXPTS" */, 9, nxpts, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -6001,7 +6001,7 @@ public unsafe partial class TSpiceMain
 
                         _SpiceLib.VSUB(xpt1, endpt1, ep1off);
 
-                        _SpiceLib.VLCOM(Arg(&_d1, 1.0), endpt1, Arg(&_d2, (1.0 + 0.001)), ep1off, ep1);
+                        _SpiceLib.VLCOM(Arg(&__d1, 1.0), endpt1, Arg(&__d2, (1.0 + 0.001)), ep1off, ep1);
 
                         //
                         // On this second call to T_INCNSG, use the new value of
@@ -6026,7 +6026,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -6066,7 +6066,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSI(_text + 240600 /* "(1) NXPTS" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 240600 /* "(1) NXPTS" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -6105,7 +6105,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSI(_text + 240600 /* "(1) NXPTS" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 240600 /* "(1) NXPTS" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -6132,15 +6132,15 @@ public unsafe partial class TSpiceMain
                         //                 the geometry.
                         //
 
-                        Assign(title, 320, _text + 240840 /* "Intercept case with second endpoint in cone's interior. This is a repeat of the previous case, with endpoints switched. I = #; J = #; K = #" */, 139);
+                        Assign(title, 320, __text + 240840 /* "Intercept case with second endpoint in cone's interior. This is a repeat of the previous case, with endpoints switched. I = #; J = #; K = #" */, 139);
                         *i = i_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                         j_value = *j;
                         *k = k_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                         k_value = *k;
 
                         *angle = angle_value;
@@ -6199,7 +6199,7 @@ public unsafe partial class TSpiceMain
                         *k = k_value;
                         *nlat = nlat_value;
                         *nspan = nspan_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         angle_value = *angle;
                         dalpha_value = *dalpha;
                         dlat_value = *dlat;
@@ -6239,7 +6239,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSI(_text + 240600 /* "(1) NXPTS" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 240600 /* "(1) NXPTS" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -6278,7 +6278,7 @@ public unsafe partial class TSpiceMain
                             *k = k_value;
                             *nlat = nlat_value;
                             *nspan = nspan_value;
-                            _TestUtil.CHCKSI(_text + 240600 /* "(1) NXPTS" */, 9, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 240600 /* "(1) NXPTS" */, 9, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                             angle_value = *angle;
                             dalpha_value = *dalpha;
                             dlat_value = *dlat;
@@ -6308,15 +6308,15 @@ public unsafe partial class TSpiceMain
                 k_value = 0;
                 targy_value = (-(span_value / 2)) + (k_value - 1) * dspan_value;
 
-                Assign(title, 320, _text + 240984 /* "Non-intercept case: Y < -SPAN/2. I = #; J = #; K = #" */, 52);
+                Assign(title, 320, __text + 240984 /* "Non-intercept case: Y < -SPAN/2. I = #; J = #; K = #" */, 52);
                 *i = i_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                 j_value = *j;
                 *k = k_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                 k_value = *k;
 
                 *angle = angle_value;
@@ -6354,7 +6354,7 @@ public unsafe partial class TSpiceMain
 
                 *h = h_value;
                 *targy = targy_value;
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), targy, h, targ);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), targy, h, targ);
                 h_value = *h;
                 targy_value = *targy;
 
@@ -6369,7 +6369,7 @@ public unsafe partial class TSpiceMain
                 // the vertex.
                 //
                 *r2 = 100000.0;
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0), conpt1, r2, condir, conpt2);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0), conpt1, r2, condir, conpt2);
 
                 //
                 // Shift the endpoints to make them relative to the origin
@@ -6410,7 +6410,7 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nlat = nlat_value;
                 *nspan = nspan_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 angle_value = *angle;
                 dalpha_value = *dalpha;
                 dlat_value = *dlat;
@@ -6446,7 +6446,7 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nlat = nlat_value;
                 *nspan = nspan_value;
-                _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 angle_value = *angle;
                 dalpha_value = *dalpha;
                 dlat_value = *dlat;
@@ -6473,15 +6473,15 @@ public unsafe partial class TSpiceMain
                 k_value = nspan_value + 1;
                 targy_value = (double)(nspan_value / 2) * dspan_value;
 
-                Assign(title, 320, _text + 241040 /* "Non-intercept case: Y > SPAN/2. I = #; J = #; K = #" */, 51);
+                Assign(title, 320, __text + 241040 /* "Non-intercept case: Y > SPAN/2. I = #; J = #; K = #" */, 51);
                 *i = i_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                 j_value = *j;
                 *k = k_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                 k_value = *k;
 
                 *angle = angle_value;
@@ -6519,7 +6519,7 @@ public unsafe partial class TSpiceMain
 
                 *h = h_value;
                 *targy = targy_value;
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), targy, h, targ);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), targy, h, targ);
                 h_value = *h;
                 targy_value = *targy;
 
@@ -6534,7 +6534,7 @@ public unsafe partial class TSpiceMain
                 // the vertex.
                 //
                 *r2 = 100000.0;
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0), conpt1, r2, condir, conpt2);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0), conpt1, r2, condir, conpt2);
 
                 //
                 // Shift the endpoints to make them relative to the origin
@@ -6575,7 +6575,7 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nlat = nlat_value;
                 *nspan = nspan_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 angle_value = *angle;
                 dalpha_value = *dalpha;
                 dlat_value = *dlat;
@@ -6611,7 +6611,7 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nlat = nlat_value;
                 *nspan = nspan_value;
-                _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 angle_value = *angle;
                 dalpha_value = *dalpha;
                 dlat_value = *dlat;

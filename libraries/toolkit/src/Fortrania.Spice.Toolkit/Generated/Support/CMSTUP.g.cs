@@ -170,24 +170,24 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int combuf = 1;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[768];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[768];
+            __locals = __onStack;
         }
-        byte* commnd = _locals;
-        byte* comlin = _locals + 255;
-        byte* file = _locals + 510;
+        byte* commnd = __locals;
+        byte* comlin = __locals + 255;
+        byte* file = __locals + 510;
         int b = 0;
         int e = 0;
         int start = 0;
         int havgo = 0;
         int dobtch = 0;
         int havfil = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         _GETCML_core(comlin, 255);
 
         start = 1;
@@ -199,11 +199,11 @@ public unsafe partial class Support
 
         while (b > 0)
         {
-            if (IsEqual(comlin + b - 1, e - b + 1, _text + 3056 /* "-b" */, 2))
+            if (IsEqual(comlin + b - 1, e - b + 1, __text + 3056 /* "-b" */, 2))
             {
                 dobtch = 1;
             }
-            else if (IsEqual(comlin + b - 1, e - b + 1, _text + 3064 /* "-start" */, 6))
+            else if (IsEqual(comlin + b - 1, e - b + 1, __text + 3064 /* "-start" */, 6))
             {
                 havgo = 1;
             }
@@ -227,9 +227,9 @@ public unsafe partial class Support
 
         if (havgo != 0 && havfil != 0)
         {
-            TRNLAT(_text + 3000 /* "START" */, 5, commnd, 255);
-            _SpiceLib.SUFFIX(file, 255, Arg(&_i1, 1), commnd, 255);
-            PUTCOM(commnd, 255, Arg(&_i1, combuf));
+            TRNLAT(__text + 3000 /* "START" */, 5, commnd, 255);
+            _SpiceLib.SUFFIX(file, 255, Arg(&__i1, 1), commnd, 255);
+            PUTCOM(commnd, 255, Arg(&__i1, combuf));
         }
 
         return;
@@ -239,14 +239,14 @@ public unsafe partial class Support
     private void _CMSTUP_scoped()
     {
         // CMSTUP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CMSTUP_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

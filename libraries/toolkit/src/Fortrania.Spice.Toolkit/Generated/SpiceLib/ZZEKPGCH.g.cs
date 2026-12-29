@@ -173,7 +173,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eparch = 1;
         const int archid = 8;
         const int epnpc = 4;
@@ -193,9 +193,9 @@ public unsafe partial class SpiceLib
         int topc = 0;
         int topd = 0;
         int topi = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        CHKIN(_text + 188992 /* "ZZEKPGCH" */, 8);
+        int __i1 = 0;
+        int __i2 = 0;
+        CHKIN(__text + 188992 /* "ZZEKPGCH" */, 8);
 
         //
         // Check whether the DAS is opened for the specified access method.
@@ -204,32 +204,32 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 188992 /* "ZZEKPGCH" */, 8);
+            CHKOUT(__text + 188992 /* "ZZEKPGCH" */, 8);
             return;
         }
 
         //
         // Make sure the DAS file is of the right type.
         //
-        DASRDI(handle, Arg(&_i1, eparch), Arg(&_i2, eparch), &id);
+        DASRDI(handle, Arg(&__i1, eparch), Arg(&__i2, eparch), &id);
 
         if (id != archid)
         {
-            SETMSG(_text + 189008 /* "File # has architecture #, which is invalid for paged access.  You are using EK software version #." */, 99);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, &id);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, archid));
-            SIGERR(_text + 189112 /* "SPICE(WRONGARCHITECTURE)" */, 24);
-            CHKOUT(_text + 188992 /* "ZZEKPGCH" */, 8);
+            SETMSG(__text + 189008 /* "File # has architecture #, which is invalid for paged access.  You are using EK software version #." */, 99);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, &id);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, archid));
+            SIGERR(__text + 189112 /* "SPICE(WRONGARCHITECTURE)" */, 24);
+            CHKOUT(__text + 188992 /* "ZZEKPGCH" */, 8);
             return;
         }
 
         //
         // Obtain the page counts.  Set the `top' addresses.
         //
-        DASRDI(handle, Arg(&_i1, epnpc), Arg(&_i2, epnpc), &npc);
-        DASRDI(handle, Arg(&_i1, epnpd), Arg(&_i2, epnpd), &npd);
-        DASRDI(handle, Arg(&_i1, epnpi), Arg(&_i2, epnpi), &npi);
+        DASRDI(handle, Arg(&__i1, epnpc), Arg(&__i2, epnpc), &npc);
+        DASRDI(handle, Arg(&__i1, epnpd), Arg(&__i2, epnpd), &npd);
+        DASRDI(handle, Arg(&__i1, epnpi), Arg(&__i2, epnpi), &npi);
 
         topc = npc * pgsizc;
         topd = npd * pgsizd;
@@ -243,36 +243,36 @@ public unsafe partial class SpiceLib
 
         if (lastc > topc)
         {
-            SETMSG(_text + 189144 /* "File # has last char address #; `top' = #." */, 42);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, &lastc);
-            ERRINT(_text + 992 /* "#" */, 1, &topc);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            CHKOUT(_text + 188992 /* "ZZEKPGCH" */, 8);
+            SETMSG(__text + 189144 /* "File # has last char address #; `top' = #." */, 42);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, &lastc);
+            ERRINT(__text + 992 /* "#" */, 1, &topc);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            CHKOUT(__text + 188992 /* "ZZEKPGCH" */, 8);
             return;
         }
         else if (lastd > topd)
         {
-            SETMSG(_text + 189192 /* "File # has last d.p. address #; `top' = #." */, 42);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, &lastd);
-            ERRINT(_text + 992 /* "#" */, 1, &topd);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            CHKOUT(_text + 188992 /* "ZZEKPGCH" */, 8);
+            SETMSG(__text + 189192 /* "File # has last d.p. address #; `top' = #." */, 42);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, &lastd);
+            ERRINT(__text + 992 /* "#" */, 1, &topd);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            CHKOUT(__text + 188992 /* "ZZEKPGCH" */, 8);
             return;
         }
         else if (lasti > topi)
         {
-            SETMSG(_text + 189240 /* "File # has last int. address #; `top' = #." */, 42);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            ERRINT(_text + 992 /* "#" */, 1, &lasti);
-            ERRINT(_text + 992 /* "#" */, 1, &topi);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            CHKOUT(_text + 188992 /* "ZZEKPGCH" */, 8);
+            SETMSG(__text + 189240 /* "File # has last int. address #; `top' = #." */, 42);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            ERRINT(__text + 992 /* "#" */, 1, &lasti);
+            ERRINT(__text + 992 /* "#" */, 1, &topi);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            CHKOUT(__text + 188992 /* "ZZEKPGCH" */, 8);
             return;
         }
 
-        CHKOUT(_text + 188992 /* "ZZEKPGCH" */, 8);
+        CHKOUT(__text + 188992 /* "ZZEKPGCH" */, 8);
         return;
     }
 }

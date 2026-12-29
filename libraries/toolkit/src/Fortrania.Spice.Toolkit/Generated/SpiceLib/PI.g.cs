@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PI()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_PI = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_PI = __state;
+        return __state;
     }
 
     // $Procedure PI ( Value of pi )
@@ -179,12 +179,12 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _state = _state_PI;
-        if (_state == null)
+        byte* __state = _state_PI;
+        if (__state == null)
         {
-            _state = _load_PI();
+            __state = _load_PI();
         }
-        double* value = (double*)(_state + 0);
+        double* value = (double*)(__state + 0);
         double pi = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double value_value = *value;

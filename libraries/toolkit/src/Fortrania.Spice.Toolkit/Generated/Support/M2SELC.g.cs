@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2SELC()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_M2SELC = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_M2SELC = __state;
+        return __state;
     }
 
     // $Procedure M2SELC ( META/2 --- select a named word )
@@ -319,18 +319,18 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2SELC;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2SELC;
+        if (__state == null)
         {
-            _state = _load_M2SELC();
+            __state = _load_M2SELC();
         }
-        int* b = (int*)(_state + 0);
-        int* e = (int*)(_state + 4);
-        int* f = (int*)(_state + 8);
-        int* l = (int*)(_state + 12);
-        int* p = (int*)(_state + 16);
-        int* w = (int*)(_state + 20);
+        int* b = (int*)(__state + 0);
+        int* e = (int*)(__state + 4);
+        int* f = (int*)(__state + 8);
+        int* l = (int*)(__state + 12);
+        int* p = (int*)(__state + 16);
+        int* w = (int*)(__state + 20);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int e_value = *e;
@@ -368,10 +368,10 @@ public unsafe partial class Support
         {
             if (*(@string + p_value - 1) != ' ')
             {
-                _SpiceLib.CHKIN(_text + 48912 /* "M2SELC" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib.CHKOUT(_text + 48912 /* "M2SELC" */, 6);
+                _SpiceLib.CHKIN(__text + 48912 /* "M2SELC" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib.CHKOUT(__text + 48912 /* "M2SELC" */, 6);
                 *f = f_value;
                 *l = l_value;
                 *p = p_value;
@@ -384,10 +384,10 @@ public unsafe partial class Support
         {
             if (*(@string + f_value - 1) != ' ')
             {
-                _SpiceLib.CHKIN(_text + 48912 /* "M2SELC" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib.CHKOUT(_text + 48912 /* "M2SELC" */, 6);
+                _SpiceLib.CHKIN(__text + 48912 /* "M2SELC" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib.CHKOUT(__text + 48912 /* "M2SELC" */, 6);
                 *f = f_value;
                 *l = l_value;
                 *p = p_value;
@@ -398,10 +398,10 @@ public unsafe partial class Support
 
         if ((*(@string + b_value - 1) == ' ') || (*(@string + e_value - 1) == ' '))
         {
-            _SpiceLib.CHKIN(_text + 48912 /* "M2SELC" */, 6);
-            _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-            _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-            _SpiceLib.CHKOUT(_text + 48912 /* "M2SELC" */, 6);
+            _SpiceLib.CHKIN(__text + 48912 /* "M2SELC" */, 6);
+            _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+            _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+            _SpiceLib.CHKOUT(__text + 48912 /* "M2SELC" */, 6);
             *f = f_value;
             *l = l_value;
             *p = p_value;
@@ -411,10 +411,10 @@ public unsafe partial class Support
 
         if (w_value < e_value - b_value + 1)
         {
-            _SpiceLib.CHKIN(_text + 48912 /* "M2SELC" */, 6);
-            _SpiceLib.SETMSG(_text + 46024 /* "There is not sufficient space in the output string to hold the requested word. " */, 79);
-            _SpiceLib.SIGERR(_text + 46104 /* "META/2(INSUFFICIENTSPACE)" */, 25);
-            _SpiceLib.CHKOUT(_text + 48912 /* "M2SELC" */, 6);
+            _SpiceLib.CHKIN(__text + 48912 /* "M2SELC" */, 6);
+            _SpiceLib.SETMSG(__text + 46024 /* "There is not sufficient space in the output string to hold the requested word. " */, 79);
+            _SpiceLib.SIGERR(__text + 46104 /* "META/2(INSUFFICIENTSPACE)" */, 25);
+            _SpiceLib.CHKOUT(__text + 48912 /* "M2SELC" */, 6);
             *f = f_value;
             *l = l_value;
             *p = p_value;

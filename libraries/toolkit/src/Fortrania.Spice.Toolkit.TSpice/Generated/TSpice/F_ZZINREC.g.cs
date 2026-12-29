@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZINREC()
     {
-        byte* _state = _stateMemory.Allocate(152);
-        _state_F_ZZINREC = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(152);
+        _state_F_ZZINREC = __state;
+        return __state;
     }
 
     // $Procedure F_ZZINREC ( ZZINREC tests )
@@ -152,29 +152,29 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZINREC;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZINREC;
+        if (__state == null)
         {
-            _state = _load_F_ZZINREC();
+            __state = _load_F_ZZINREC();
         }
-        double* bounds = (double*)(_state + 0);
-        double* delta = (double*)(_state + 48);
-        double* l = (double*)(_state + 56);
-        double* margin = (double*)(_state + 64);
-        double* midpt = (double*)(_state + 72);
-        double* p = (double*)(_state + 96);
-        int* exclud = (int*)(_state + 120);
-        int* i = (int*)(_state + 124);
-        int* j = (int*)(_state + 128);
-        int* k = (int*)(_state + 132);
-        int* m = (int*)(_state + 136);
-        int* inside = (int*)(_state + 140);
-        int* xin = (int*)(_state + 144);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* bounds = (double*)(__state + 0);
+        double* delta = (double*)(__state + 48);
+        double* l = (double*)(__state + 56);
+        double* margin = (double*)(__state + 64);
+        double* midpt = (double*)(__state + 72);
+        double* p = (double*)(__state + 96);
+        int* exclud = (int*)(__state + 120);
+        int* i = (int*)(__state + 124);
+        int* j = (int*)(__state + 128);
+        int* k = (int*)(__state + 132);
+        int* m = (int*)(__state + 136);
+        int* inside = (int*)(__state + 140);
+        int* xin = (int*)(__state + 144);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double l_value = *l;
@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TOPEN(_text + 535288 /* "F_ZZINREC" */, 9);
+        _TestUtil.TOPEN(__text + 535288 /* "F_ZZINREC" */, 9);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -223,7 +223,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535304 /* "Interior case. Exclude none. Zero MARGIN." */, 41);
+        _TestUtil.TCASE(__text + 535304 /* "Interior case. Exclude none. Zero MARGIN." */, 41);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), p);
 
         *margin = margin_value;
         _SpiceLib.ZZINREC(p, bounds, margin, exclud, inside);
@@ -256,7 +256,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -274,7 +274,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -293,7 +293,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535352 /* "Interior case. Exclude none. Zero MARGIN. Test points are near corners." */, 71);
+        _TestUtil.TCASE(__text + 535352 /* "Interior case. Exclude none. Zero MARGIN. Test points are near corners." */, 71);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -348,7 +348,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     l_value = *l;
                     margin_value = *margin;
@@ -366,7 +366,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                    _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                     delta_value = *delta;
                     l_value = *l;
                     margin_value = *margin;
@@ -388,7 +388,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535424 /* "Interior case. Exclude none. MARGIN > 0." */, 40);
+        _TestUtil.TCASE(__text + 535424 /* "Interior case. Exclude none. MARGIN > 0." */, 40);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -445,7 +445,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     delta_value = *delta;
                     l_value = *l;
                     margin_value = *margin;
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                    _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                     delta_value = *delta;
                     l_value = *l;
                     margin_value = *margin;
@@ -485,7 +485,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535472 /* "Exterior case. Exclude none. MARGIN > 0." */, 40);
+        _TestUtil.TCASE(__text + 535472 /* "Exterior case. Exclude none. MARGIN > 0." */, 40);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -538,7 +538,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 l_value = *l;
                 margin_value = *margin;
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                 delta_value = *delta;
                 l_value = *l;
                 margin_value = *margin;
@@ -577,7 +577,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535520 /* "RECSYS: interior case. Exclude a coordinate; the excluded coordinate is out of range. MARGIN > 0." */, 97);
+        _TestUtil.TCASE(__text + 535520 /* "RECSYS: interior case. Exclude a coordinate; the excluded coordinate is out of range. MARGIN > 0." */, 97);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -631,7 +631,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 l_value = *l;
                 margin_value = *margin;
@@ -649,7 +649,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                 delta_value = *delta;
                 l_value = *l;
                 margin_value = *margin;
@@ -676,7 +676,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535624 /* "Error: Negative margin." */, 23);
+        _TestUtil.TCASE(__text + 535624 /* "Error: Negative margin." */, 23);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -697,7 +697,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), p);
 
         *margin = margin_value;
         _SpiceLib.ZZINREC(p, bounds, margin, exclud, inside);
@@ -709,7 +709,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -728,7 +728,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535648 /* "Error: Invalid exclude index." */, 29);
+        _TestUtil.TCASE(__text + 535648 /* "Error: Invalid exclude index." */, 29);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -749,7 +749,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), p);
 
         *margin = margin_value;
         _SpiceLib.ZZINREC(p, bounds, margin, exclud, inside);
@@ -761,7 +761,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -801,7 +801,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
+        _TestUtil.TCASE(__text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -822,7 +822,7 @@ public unsafe partial class TSpiceMain
         bounds[4] = 6.0;
         bounds[5] = 8.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -2.0), Arg(&_d3, 7.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -2.0), Arg(&__d3, 7.0), p);
 
         *margin = margin_value;
         _SpiceLib.ZZINREC(p, bounds, margin, exclud, inside);
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;

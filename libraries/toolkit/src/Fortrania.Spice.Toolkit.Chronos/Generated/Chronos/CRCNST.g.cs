@@ -33,35 +33,35 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CRCNST()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4072);
-        byte* lsystm = _state + 0;
-        byte* ltypes = _state + 128;
-        byte* ldefty = _state + 448;
-        int* lsysty = (int*)(_state + 576);
-        int* lfmtte = (int*)(_state + 736);
-        byte* lfmtpi = _state + 896;
-        byte* lclkey = _state + 3456;
-        Assign(lsystm, 32, _text + 3816 /* "UTC" */, 3);
-        Assign(lsystm + 32, 32, _text + 3824 /* "ET" */, 2);
-        Assign(lsystm + 64, 32, _text + 1808 /* "SCLK" */, 4);
-        Assign(lsystm + 96, 32, _text + 1816 /* "LST" */, 3);
-        Assign(ltypes, 32, _text + 3832 /* "SCET" */, 4);
-        Assign(ltypes + 32, 32, _text + 1824 /* "ERT" */, 3);
-        Assign(ltypes + 64, 32, _text + 1808 /* "SCLK" */, 4);
-        Assign(ltypes + 96, 32, _text + 3840 /* "HEX" */, 3);
-        Assign(ltypes + 128, 32, _text + 3848 /* "TICKS" */, 5);
-        Assign(ltypes + 160, 32, _text + 1840 /* "LT" */, 2);
-        Assign(ltypes + 192, 32, _text + 3856 /* "SECONDS" */, 7);
-        Assign(ltypes + 224, 32, _text + 1816 /* "LST" */, 3);
-        Assign(ltypes + 256, 32, _text + 1832 /* "ETT" */, 3);
-        Assign(ltypes + 288, 32, _text + 3864 /* "LSUN" */, 4);
-        for (var _k = 0; _k < 2; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4072);
+        byte* lsystm = __state + 0;
+        byte* ltypes = __state + 128;
+        byte* ldefty = __state + 448;
+        int* lsysty = (int*)(__state + 576);
+        int* lfmtte = (int*)(__state + 736);
+        byte* lfmtpi = __state + 896;
+        byte* lclkey = __state + 3456;
+        Assign(lsystm, 32, __text + 3816 /* "UTC" */, 3);
+        Assign(lsystm + 32, 32, __text + 3824 /* "ET" */, 2);
+        Assign(lsystm + 64, 32, __text + 1808 /* "SCLK" */, 4);
+        Assign(lsystm + 96, 32, __text + 1816 /* "LST" */, 3);
+        Assign(ltypes, 32, __text + 3832 /* "SCET" */, 4);
+        Assign(ltypes + 32, 32, __text + 1824 /* "ERT" */, 3);
+        Assign(ltypes + 64, 32, __text + 1808 /* "SCLK" */, 4);
+        Assign(ltypes + 96, 32, __text + 3840 /* "HEX" */, 3);
+        Assign(ltypes + 128, 32, __text + 3848 /* "TICKS" */, 5);
+        Assign(ltypes + 160, 32, __text + 1840 /* "LT" */, 2);
+        Assign(ltypes + 192, 32, __text + 3856 /* "SECONDS" */, 7);
+        Assign(ltypes + 224, 32, __text + 1816 /* "LST" */, 3);
+        Assign(ltypes + 256, 32, __text + 1832 /* "ETT" */, 3);
+        Assign(ltypes + 288, 32, __text + 3864 /* "LSUN" */, 4);
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(ldefty + _k * 32, 32, _text + 3832 /* "SCET" */, 4);
+            Assign(ldefty + __k * 32, 32, __text + 3832 /* "SCET" */, 4);
         }
-        Assign(ldefty + 64, 32, _text + 1808 /* "SCLK" */, 4);
-        Assign(ldefty + 96, 32, _text + 1816 /* "LST" */, 3);
+        Assign(ldefty + 64, 32, __text + 1808 /* "SCLK" */, 4);
+        Assign(ldefty + 96, 32, __text + 1816 /* "LST" */, 3);
         lsysty[0] = 1;
         lsysty[1] = 1;
         lsysty[4] = 1;
@@ -87,61 +87,61 @@ public unsafe partial class ChronosMain
         lfmtte[32] = 1;
         lfmtte[33] = 1;
         lfmtte[39] = 1;
-        Assign(lfmtpi, 64, _text + 3872 /* "YYYY-MM-DD HR:MN:SC.### ::RND" */, 29);
-        Assign(lfmtpi + 64, 64, _text + 3904 /* "YYYY-MM-DD, HR:MN:SC.### ::TDB ::RND" */, 36);
-        for (var _k = 2; _k < 4; _k++)
+        Assign(lfmtpi, 64, __text + 3872 /* "YYYY-MM-DD HR:MN:SC.### ::RND" */, 29);
+        Assign(lfmtpi + 64, 64, __text + 3904 /* "YYYY-MM-DD, HR:MN:SC.### ::TDB ::RND" */, 36);
+        for (var __k = 2; __k < 4; __k++)
         {
-            Assign(lfmtpi + _k * 64, 64, _text + 216 /* " " */, 1);
+            Assign(lfmtpi + __k * 64, 64, __text + 216 /* " " */, 1);
         }
-        Assign(lfmtpi + 256, 64, _text + 3872 /* "YYYY-MM-DD HR:MN:SC.### ::RND" */, 29);
-        Assign(lfmtpi + 320, 64, _text + 3904 /* "YYYY-MM-DD, HR:MN:SC.### ::TDB ::RND" */, 36);
-        for (var _k = 6; _k < 18; _k++)
+        Assign(lfmtpi + 256, 64, __text + 3872 /* "YYYY-MM-DD HR:MN:SC.### ::RND" */, 29);
+        Assign(lfmtpi + 320, 64, __text + 3904 /* "YYYY-MM-DD, HR:MN:SC.### ::TDB ::RND" */, 36);
+        for (var __k = 6; __k < 18; __k++)
         {
-            Assign(lfmtpi + _k * 64, 64, _text + 216 /* " " */, 1);
+            Assign(lfmtpi + __k * 64, 64, __text + 216 /* " " */, 1);
         }
-        Assign(lfmtpi + 1152, 64, _text + 3944 /* "xxxxxxxxxxxxxxxx" */, 16);
-        Assign(lfmtpi + 1216, 64, _text + 216 /* " " */, 1);
-        for (var _k = 20; _k < 22; _k++)
+        Assign(lfmtpi + 1152, 64, __text + 3944 /* "xxxxxxxxxxxxxxxx" */, 16);
+        Assign(lfmtpi + 1216, 64, __text + 216 /* " " */, 1);
+        for (var __k = 20; __k < 22; __k++)
         {
-            Assign(lfmtpi + _k * 64, 64, _text + 3968 /* "xxxxxxxxxxxx.xxx" */, 16);
+            Assign(lfmtpi + __k * 64, 64, __text + 3968 /* "xxxxxxxxxxxx.xxx" */, 16);
         }
-        for (var _k = 22; _k < 25; _k++)
+        for (var __k = 22; __k < 25; __k++)
         {
-            Assign(lfmtpi + _k * 64, 64, _text + 216 /* " " */, 1);
+            Assign(lfmtpi + __k * 64, 64, __text + 216 /* " " */, 1);
         }
-        Assign(lfmtpi + 1600, 64, _text + 3992 /* "xxxxxxxxxxxxxxx.xxx" */, 19);
-        for (var _k = 26; _k < 32; _k++)
+        Assign(lfmtpi + 1600, 64, __text + 3992 /* "xxxxxxxxxxxxxxx.xxx" */, 19);
+        for (var __k = 26; __k < 32; __k++)
         {
-            Assign(lfmtpi + _k * 64, 64, _text + 216 /* " " */, 1);
+            Assign(lfmtpi + __k * 64, 64, __text + 216 /* " " */, 1);
         }
-        Assign(lfmtpi + 2048, 64, _text + 3872 /* "YYYY-MM-DD HR:MN:SC.### ::RND" */, 29);
-        Assign(lfmtpi + 2112, 64, _text + 3904 /* "YYYY-MM-DD, HR:MN:SC.### ::TDB ::RND" */, 36);
-        for (var _k = 34; _k < 39; _k++)
+        Assign(lfmtpi + 2048, 64, __text + 3872 /* "YYYY-MM-DD HR:MN:SC.### ::RND" */, 29);
+        Assign(lfmtpi + 2112, 64, __text + 3904 /* "YYYY-MM-DD, HR:MN:SC.### ::TDB ::RND" */, 36);
+        for (var __k = 34; __k < 39; __k++)
         {
-            Assign(lfmtpi + _k * 64, 64, _text + 216 /* " " */, 1);
+            Assign(lfmtpi + __k * 64, 64, __text + 216 /* " " */, 1);
         }
-        Assign(lfmtpi + 2496, 64, _text + 4016 /* "xxxxxx.xxx" */, 10);
-        Assign(lclkey, 32, _text + 224 /* "-SETUP" */, 6);
-        Assign(lclkey + 32, 32, _text + 232 /* "-FROM" */, 5);
-        Assign(lclkey + 64, 32, _text + 240 /* "-FROMTYPE" */, 9);
-        Assign(lclkey + 96, 32, _text + 256 /* "-TO" */, 3);
-        Assign(lclkey + 128, 32, _text + 264 /* "-TOTYPE" */, 7);
-        Assign(lclkey + 160, 32, _text + 272 /* "-FORMAT" */, 7);
-        Assign(lclkey + 192, 32, _text + 280 /* "-TIME" */, 5);
-        Assign(lclkey + 224, 32, _text + 88 /* "-HELP" */, 5);
-        Assign(lclkey + 256, 32, _text + 96 /* "-H" */, 2);
-        Assign(lclkey + 288, 32, _text + 56 /* "-USAGE" */, 6);
-        Assign(lclkey + 320, 32, _text + 64 /* "-U" */, 2);
-        Assign(lclkey + 352, 32, _text + 112 /* "-TEMPLATE" */, 9);
-        Assign(lclkey + 384, 32, _text + 144 /* "-BATCH" */, 6);
-        Assign(lclkey + 416, 32, _text + 152 /* "-NOLABEL" */, 8);
-        Assign(lclkey + 448, 32, _text + 168 /* "-TRACE" */, 6);
-        Assign(lclkey + 480, 32, _text + 288 /* "-SC" */, 3);
-        Assign(lclkey + 512, 32, _text + 296 /* "-CENTER" */, 7);
-        Assign(lclkey + 544, 32, _text + 304 /* "-LANDINGTIME" */, 12);
-        Assign(lclkey + 576, 32, _text + 320 /* "-SOL1INDEX" */, 10);
-        _state_CRCNST = _state;
-        return _state;
+        Assign(lfmtpi + 2496, 64, __text + 4016 /* "xxxxxx.xxx" */, 10);
+        Assign(lclkey, 32, __text + 224 /* "-SETUP" */, 6);
+        Assign(lclkey + 32, 32, __text + 232 /* "-FROM" */, 5);
+        Assign(lclkey + 64, 32, __text + 240 /* "-FROMTYPE" */, 9);
+        Assign(lclkey + 96, 32, __text + 256 /* "-TO" */, 3);
+        Assign(lclkey + 128, 32, __text + 264 /* "-TOTYPE" */, 7);
+        Assign(lclkey + 160, 32, __text + 272 /* "-FORMAT" */, 7);
+        Assign(lclkey + 192, 32, __text + 280 /* "-TIME" */, 5);
+        Assign(lclkey + 224, 32, __text + 88 /* "-HELP" */, 5);
+        Assign(lclkey + 256, 32, __text + 96 /* "-H" */, 2);
+        Assign(lclkey + 288, 32, __text + 56 /* "-USAGE" */, 6);
+        Assign(lclkey + 320, 32, __text + 64 /* "-U" */, 2);
+        Assign(lclkey + 352, 32, __text + 112 /* "-TEMPLATE" */, 9);
+        Assign(lclkey + 384, 32, __text + 144 /* "-BATCH" */, 6);
+        Assign(lclkey + 416, 32, __text + 152 /* "-NOLABEL" */, 8);
+        Assign(lclkey + 448, 32, __text + 168 /* "-TRACE" */, 6);
+        Assign(lclkey + 480, 32, __text + 288 /* "-SC" */, 3);
+        Assign(lclkey + 512, 32, __text + 296 /* "-CENTER" */, 7);
+        Assign(lclkey + 544, 32, __text + 304 /* "-LANDINGTIME" */, 12);
+        Assign(lclkey + 576, 32, __text + 320 /* "-SOL1INDEX" */, 10);
+        _state_CRCNST = __state;
+        return __state;
     }
 
     // $ Procedure     CRCNST ( CHRONOS Parameter Arrays )
@@ -305,20 +305,20 @@ public unsafe partial class ChronosMain
         const int maxsys = 4;
         const int maxtyp = 10;
         const int maxkey = 19;
-        byte* _state = _state_CRCNST;
-        if (_state == null)
+        byte* __state = _state_CRCNST;
+        if (__state == null)
         {
-            _state = _load_CRCNST();
+            __state = _load_CRCNST();
         }
-        byte* lsystm = _state + 0;
-        byte* ltypes = _state + 128;
-        byte* ldefty = _state + 448;
-        int* lsysty = (int*)(_state + 576);
-        int* lfmtte = (int*)(_state + 736);
-        byte* lfmtpi = _state + 896;
-        byte* lclkey = _state + 3456;
-        int* i = (int*)(_state + 4064);
-        int* j = (int*)(_state + 4068);
+        byte* lsystm = __state + 0;
+        byte* ltypes = __state + 128;
+        byte* ldefty = __state + 448;
+        int* lsysty = (int*)(__state + 576);
+        int* lfmtte = (int*)(__state + 736);
+        byte* lfmtpi = __state + 896;
+        byte* lclkey = __state + 3456;
+        int* i = (int*)(__state + 4064);
+        int* j = (int*)(__state + 4068);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;

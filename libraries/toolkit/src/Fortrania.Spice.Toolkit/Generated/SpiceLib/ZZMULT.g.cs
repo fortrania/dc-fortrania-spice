@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZMULT()
     {
-        byte* _state = _stateMemory.Allocate(32);
-        int* first = (int*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(32);
+        int* first = (int*)(__state + 24);
         first[0] = 1;
-        _state_ZZMULT = _state;
-        return _state;
+        _state_ZZMULT = __state;
+        return __state;
     }
 
     // $Procedure ZZMULT ( Safer multiplication )
@@ -336,16 +336,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZMULT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZMULT;
+        if (__state == null)
         {
-            _state = _load_ZZMULT();
+            __state = _load_ZZMULT();
         }
-        double* loga = (double*)(_state + 0);
-        double* logb = (double*)(_state + 8);
-        double* expnt = (double*)(_state + 16);
-        int* first = (int*)(_state + 24);
+        double* loga = (double*)(__state + 0);
+        double* logb = (double*)(__state + 8);
+        double* expnt = (double*)(__state + 16);
+        int* first = (int*)(__state + 24);
         double zzmult = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
@@ -372,7 +372,7 @@ public unsafe partial class SpiceLib
         //
         // Participate in error tracing.
         //
-        CHKIN(_text + 228272 /* "ZZMULT" */, 6);
+        CHKIN(__text + 228272 /* "ZZMULT" */, 6);
 
         //
         // Calculate the bounds parameter on first entry.
@@ -395,7 +395,7 @@ public unsafe partial class SpiceLib
         if ((a_value == 0.0) || (b_value == 0.0))
         {
             zzmult = 0.0;
-            CHKOUT(_text + 228272 /* "ZZMULT" */, 6);
+            CHKOUT(__text + 228272 /* "ZZMULT" */, 6);
             *loga = loga_value;
             *logb = logb_value;
             *expnt = expnt_value;
@@ -420,13 +420,13 @@ public unsafe partial class SpiceLib
         if ((loga_value + logb_value) > expnt_value)
         {
             zzmult = 0.0;
-            SETMSG(_text + 228280 /* "Numerical overflow event. Multiplier value, #1, multiplicand value, #2." */, 71);
-            ERRDP(_text + 24184 /* "#1" */, 2, a);
+            SETMSG(__text + 228280 /* "Numerical overflow event. Multiplier value, #1, multiplicand value, #2." */, 71);
+            ERRDP(__text + 24184 /* "#1" */, 2, a);
             a_value = *a;
-            ERRDP(_text + 24192 /* "#2" */, 2, b);
+            ERRDP(__text + 24192 /* "#2" */, 2, b);
             b_value = *b;
-            SIGERR(_text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
-            CHKOUT(_text + 228272 /* "ZZMULT" */, 6);
+            SIGERR(__text + 150856 /* "SPICE(NUMERICOVERFLOW)" */, 22);
+            CHKOUT(__text + 228272 /* "ZZMULT" */, 6);
             *loga = loga_value;
             *logb = logb_value;
             *expnt = expnt_value;
@@ -441,7 +441,7 @@ public unsafe partial class SpiceLib
         if ((loga_value + logb_value) < -(expnt_value - 1.0))
         {
             zzmult = 0.0;
-            CHKOUT(_text + 228272 /* "ZZMULT" */, 6);
+            CHKOUT(__text + 228272 /* "ZZMULT" */, 6);
             *loga = loga_value;
             *logb = logb_value;
             *expnt = expnt_value;
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
         //
         zzmult = a_value * b_value;
 
-        CHKOUT(_text + 228272 /* "ZZMULT" */, 6);
+        CHKOUT(__text + 228272 /* "ZZMULT" */, 6);
 
         *loga = loga_value;
         *logb = logb_value;

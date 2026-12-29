@@ -178,26 +178,26 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1538296;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2192];
+            __locals = __onStack;
         }
-        byte* lmsg = _locals;
-        byte* messge = _locals + 640;
-        byte* ctrace = _locals + 1280;
-        byte* good = _locals + 1920;
-        byte* bad = _locals + 2040;
-        byte* smsg = _locals + 2160;
+        byte* lmsg = __locals;
+        byte* messge = __locals + 640;
+        byte* ctrace = __locals + 1280;
+        byte* good = __locals + 1920;
+        byte* bad = __locals + 2040;
+        byte* smsg = __locals + 2160;
         int fail = 0;
         int dummy = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
-        dummy = SETON(_text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
+        dummy = SETON(__text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
 
         if (!(*except != 0))
         {
@@ -205,33 +205,33 @@ public unsafe partial class TestUtil
 
             if (fail != 0)
             {
-                _SpiceLib.GETMSG(_text + 6000 /* "SHORT" */, 5, smsg, 32);
-                _SpiceLib.GETMSG(_text + 6008 /* "LONG" */, 4, lmsg, 640);
+                _SpiceLib.GETMSG(__text + 6000 /* "SHORT" */, 5, smsg, 32);
+                _SpiceLib.GETMSG(__text + 6008 /* "LONG" */, 4, lmsg, 640);
                 _SpiceLib.QCKTRC(ctrace, 640);
 
                 _SpiceLib.RESET();
 
-                Assign(messge, 640, _text + 6016 /* "No exception was expected however one exists.  The short error message was: '#'. " */, 81);
+                Assign(messge, 640, __text + 6016 /* "No exception was expected however one exists.  The short error message was: '#'. " */, 81);
 
-                _SpiceLib.REPMC(messge, 640, _text + 240 /* "#" */, 1, smsg, _SpiceLib.RTRIM(smsg, 32), messge, 640);
+                _SpiceLib.REPMC(messge, 640, __text + 240 /* "#" */, 1, smsg, _SpiceLib.RTRIM(smsg, 32), messge, 640);
                 _TSTLOG_core(messge, 640, &fail);
 
-                Assign(messge, 640, _text + 6104 /* "The long error message follows:" */, 31);
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                Assign(messge, 640, __text + 6104 /* "The long error message follows:" */, 31);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 640, &fail);
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(lmsg, 640, &fail);
 
-                Assign(messge, 640, _text + 6136 /* "The current trace is: " */, 22);
-                _SpiceLib.SUFFIX(ctrace, 640, Arg(&_i1, 1), messge, 640);
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                Assign(messge, 640, __text + 6136 /* "The current trace is: " */, 22);
+                _SpiceLib.SUFFIX(ctrace, 640, Arg(&__i1, 1), messge, 640);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 640, &fail);
             }
             else if (VERBOS())
             {
-                Assign(messge, 640, _text + 6160 /* "No exception was detected.  This is the expected behaviour. " */, 60);
+                Assign(messge, 640, __text + 6160 /* "No exception was detected.  This is the expected behaviour. " */, 60);
 
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 640, &fail);
             }
         }
@@ -239,8 +239,8 @@ public unsafe partial class TestUtil
         {
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.GETMSG(_text + 6000 /* "SHORT" */, 5, smsg, 32);
-                _SpiceLib.GETMSG(_text + 6008 /* "LONG" */, 4, lmsg, 640);
+                _SpiceLib.GETMSG(__text + 6000 /* "SHORT" */, 5, smsg, 32);
+                _SpiceLib.GETMSG(__text + 6008 /* "LONG" */, 4, lmsg, 640);
                 _SpiceLib.QCKTRC(ctrace, 640);
                 _SpiceLib.RESET();
 
@@ -248,34 +248,34 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 640, _text + 6224 /* "The expected short error message, '#' was not found. Instead the short error message was '#'. " */, 94);
+                    Assign(messge, 640, __text + 6224 /* "The expected short error message, '#' was not found. Instead the short error message was '#'. " */, 94);
 
-                    _SpiceLib.REPMC(messge, 640, _text + 240 /* "#" */, 1, @short, _SpiceLib.RTRIM(@short, short_len), messge, 640);
-                    _SpiceLib.REPMC(messge, 640, _text + 240 /* "#" */, 1, smsg, _SpiceLib.RTRIM(smsg, 32), messge, 640);
+                    _SpiceLib.REPMC(messge, 640, __text + 240 /* "#" */, 1, @short, _SpiceLib.RTRIM(@short, short_len), messge, 640);
+                    _SpiceLib.REPMC(messge, 640, __text + 240 /* "#" */, 1, smsg, _SpiceLib.RTRIM(smsg, 32), messge, 640);
                     _TSTLOG_core(messge, 640, &fail);
 
-                    Assign(messge, 640, _text + 6104 /* "The long error message follows:" */, 31);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    Assign(messge, 640, __text + 6104 /* "The long error message follows:" */, 31);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 640, &fail);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(lmsg, 640, &fail);
 
-                    Assign(messge, 640, _text + 6136 /* "The current trace is: " */, 22);
-                    _SpiceLib.SUFFIX(ctrace, 640, Arg(&_i1, 1), messge, 640);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    Assign(messge, 640, __text + 6136 /* "The current trace is: " */, 22);
+                    _SpiceLib.SUFFIX(ctrace, 640, Arg(&__i1, 1), messge, 640);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 640, &fail);
                 }
                 else if (VERBOS())
                 {
-                    Assign(messge, 640, _text + 6320 /* "The short error message was '#' as expected. " */, 45);
+                    Assign(messge, 640, __text + 6320 /* "The short error message was '#' as expected. " */, 45);
 
-                    _SpiceLib.REPMC(messge, 640, _text + 240 /* "#" */, 1, smsg, _SpiceLib.RTRIM(smsg, 32), messge, 640);
+                    _SpiceLib.REPMC(messge, 640, __text + 240 /* "#" */, 1, smsg, _SpiceLib.RTRIM(smsg, 32), messge, 640);
                     _TSTLOG_core(messge, 640, &fail);
 
-                    Assign(messge, 640, _text + 6104 /* "The long error message follows:" */, 31);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    Assign(messge, 640, __text + 6104 /* "The long error message follows:" */, 31);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 640, &fail);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(lmsg, 640, &fail);
                 }
             }
@@ -283,9 +283,9 @@ public unsafe partial class TestUtil
             {
                 fail = 1;
 
-                Assign(messge, 640, _text + 6368 /* "No exception was detected.  The expected short error message was: '#'. " */, 71);
+                Assign(messge, 640, __text + 6368 /* "No exception was detected.  The expected short error message was: '#'. " */, 71);
 
-                _SpiceLib.REPMC(messge, 640, _text + 240 /* "#" */, 1, @short, _SpiceLib.RTRIM(@short, short_len), messge, 640);
+                _SpiceLib.REPMC(messge, 640, __text + 240 /* "#" */, 1, @short, _SpiceLib.RTRIM(@short, short_len), messge, 640);
                 _TSTLOG_core(messge, 640, &fail);
             }
         }
@@ -301,14 +301,14 @@ public unsafe partial class TestUtil
     private void _CHCKXC_scoped(int* except, byte* @short, int short_len, int* ok)
     {
         // CHCKXC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKXC_core(except, @short, short_len, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

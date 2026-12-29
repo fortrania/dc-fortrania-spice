@@ -33,22 +33,22 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_AZL()
     {
-        byte* _state = _stateMemory.Allocate(3560);
-        double* e3 = (double*)(_state + 2128);
-        double* rectan = (double*)(_state + 2584);
-        int* azccw = (int*)(_state + 3524);
-        int* elplsz = (int*)(_state + 3540);
-        double* xr = (double*)(_state + 3248);
-        double* xaz = (double*)(_state + 2792);
-        double* xel = (double*)(_state + 3016);
-        double* dxdr = (double*)(_state + 552);
-        double* dxdaz = (double*)(_state + 104);
-        double* dxdel = (double*)(_state + 328);
-        double* dydaz = (double*)(_state + 776);
-        double* dydr = (double*)(_state + 1224);
-        double* dzdel = (double*)(_state + 1672);
-        double* dzdr = (double*)(_state + 1896);
-        double* scales = (double*)(_state + 2752);
+        byte* __state = _stateMemory.Allocate(3560);
+        double* e3 = (double*)(__state + 2128);
+        double* rectan = (double*)(__state + 2584);
+        int* azccw = (int*)(__state + 3524);
+        int* elplsz = (int*)(__state + 3540);
+        double* xr = (double*)(__state + 3248);
+        double* xaz = (double*)(__state + 2792);
+        double* xel = (double*)(__state + 3016);
+        double* dxdr = (double*)(__state + 552);
+        double* dxdaz = (double*)(__state + 104);
+        double* dxdel = (double*)(__state + 328);
+        double* dydaz = (double*)(__state + 776);
+        double* dydr = (double*)(__state + 1224);
+        double* dzdel = (double*)(__state + 1672);
+        double* dzdr = (double*)(__state + 1896);
+        double* scales = (double*)(__state + 2752);
         e3[2] = 1.0;
         rectan[0] = 1.0;
         rectan[3] = -1.0;
@@ -177,8 +177,8 @@ public unsafe partial class TSpiceMain
         scales[2] = 1.0;
         scales[3] = 2.0;
         scales[4] = 1E+300;
-        _state_F_AZL = _state;
-        return _state;
+        _state_F_AZL = __state;
+        return __state;
     }
 
     // $Procedure F_AZL ( Azimuth/elevation coordinate tests )
@@ -360,7 +360,7 @@ public unsafe partial class TSpiceMain
         // Scales used for range values:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nvect = 7;
         const int nflags = 4;
         const int nscale = 5;
@@ -368,56 +368,56 @@ public unsafe partial class TSpiceMain
         const double tight = 1E-12;
         const int nrand = 100;
         const double loose = 1E-07;
-        byte* _state = _state_F_AZL;
-        if (_state == null)
+        byte* __state = _state_F_AZL;
+        if (__state == null)
         {
-            _state = _load_F_AZL();
+            __state = _load_F_AZL();
         }
-        byte* title = _state + 0;
-        double* az = (double*)(_state + 80);
-        double* az2 = (double*)(_state + 88);
-        double* deltaz = (double*)(_state + 96);
-        double* dxdaz = (double*)(_state + 104);
-        double* dxdel = (double*)(_state + 328);
-        double* dxdr = (double*)(_state + 552);
-        double* dydaz = (double*)(_state + 776);
-        double* dydel = (double*)(_state + 1000);
-        double* dydr = (double*)(_state + 1224);
-        double* dzdaz = (double*)(_state + 1448);
-        double* dzdel = (double*)(_state + 1672);
-        double* dzdr = (double*)(_state + 1896);
-        double* el2 = (double*)(_state + 2120);
-        double* e3 = (double*)(_state + 2128);
-        double* el = (double*)(_state + 2152);
-        double* idmat = (double*)(_state + 2160);
-        double* injaco = (double*)(_state + 2232);
-        double* jac2 = (double*)(_state + 2304);
-        double* jacobi = (double*)(_state + 2376);
-        double* mprod = (double*)(_state + 2448);
-        double* r = (double*)(_state + 2520);
-        double* r2 = (double*)(_state + 2528);
-        double* rec = (double*)(_state + 2536);
-        double* rec2 = (double*)(_state + 2560);
-        double* rectan = (double*)(_state + 2584);
-        double* scales = (double*)(_state + 2752);
-        double* xaz = (double*)(_state + 2792);
-        double* xel = (double*)(_state + 3016);
-        double* xel2 = (double*)(_state + 3240);
-        double* xr = (double*)(_state + 3248);
-        double* xrange = (double*)(_state + 3472);
-        double* xrec = (double*)(_state + 3480);
-        int* i = (int*)(_state + 3504);
-        int* j = (int*)(_state + 3508);
-        int* k = (int*)(_state + 3512);
-        int* m = (int*)(_state + 3516);
-        int* seed = (int*)(_state + 3520);
-        int* azccw = (int*)(_state + 3524);
-        int* elplsz = (int*)(_state + 3540);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* az = (double*)(__state + 80);
+        double* az2 = (double*)(__state + 88);
+        double* deltaz = (double*)(__state + 96);
+        double* dxdaz = (double*)(__state + 104);
+        double* dxdel = (double*)(__state + 328);
+        double* dxdr = (double*)(__state + 552);
+        double* dydaz = (double*)(__state + 776);
+        double* dydel = (double*)(__state + 1000);
+        double* dydr = (double*)(__state + 1224);
+        double* dzdaz = (double*)(__state + 1448);
+        double* dzdel = (double*)(__state + 1672);
+        double* dzdr = (double*)(__state + 1896);
+        double* el2 = (double*)(__state + 2120);
+        double* e3 = (double*)(__state + 2128);
+        double* el = (double*)(__state + 2152);
+        double* idmat = (double*)(__state + 2160);
+        double* injaco = (double*)(__state + 2232);
+        double* jac2 = (double*)(__state + 2304);
+        double* jacobi = (double*)(__state + 2376);
+        double* mprod = (double*)(__state + 2448);
+        double* r = (double*)(__state + 2520);
+        double* r2 = (double*)(__state + 2528);
+        double* rec = (double*)(__state + 2536);
+        double* rec2 = (double*)(__state + 2560);
+        double* rectan = (double*)(__state + 2584);
+        double* scales = (double*)(__state + 2752);
+        double* xaz = (double*)(__state + 2792);
+        double* xel = (double*)(__state + 3016);
+        double* xel2 = (double*)(__state + 3240);
+        double* xr = (double*)(__state + 3248);
+        double* xrange = (double*)(__state + 3472);
+        double* xrec = (double*)(__state + 3480);
+        int* i = (int*)(__state + 3504);
+        int* j = (int*)(__state + 3508);
+        int* k = (int*)(__state + 3512);
+        int* m = (int*)(__state + 3516);
+        int* seed = (int*)(__state + 3520);
+        int* azccw = (int*)(__state + 3524);
+        int* elplsz = (int*)(__state + 3540);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double az_value = *az;
         double deltaz_value = *deltaz;
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TOPEN(_text + 3344 /* "F_AZL" */, 5);
+        _TestUtil.TOPEN(__text + 3344 /* "F_AZL" */, 5);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -464,15 +464,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: -------------------------------------------------------
                     //
-                    Assign(title, 80, _text + 3352 /* "Canned case # (RECAZL); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, (nflags * (*i - 1) + *j)), title, 80);
+                    Assign(title, 80, __text + 3352 /* "Canned case # (RECAZL); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, (nflags * (*i - 1) + *j)), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -480,14 +480,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &azccw[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &azccw[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -495,14 +495,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &elplsz[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &elplsz[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -510,14 +510,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&_i1, 6), title, 80);
+                    _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&__i1, 6), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -552,7 +552,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -573,7 +573,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, r, _text + 3432 /* "~" */, 1, xrange, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, r, __text + 3432 /* "~" */, 1, xrange, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -589,7 +589,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, r, _text + 3440 /* "~/" */, 2, xrange, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, r, __text + 3440 /* "~/" */, 2, xrange, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -604,7 +604,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSD(_text + 3448 /* "AZ" */, 2, az, _text + 3432 /* "~" */, 1, &xaz[nflags * (*i - 1) + *j - 1], Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKSD(__text + 3448 /* "AZ" */, 2, az, __text + 3432 /* "~" */, 1, &xaz[nflags * (*i - 1) + *j - 1], Arg(&__d1, vtight), ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -618,7 +618,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSD(_text + 3456 /* "EL" */, 2, el, _text + 3432 /* "~" */, 1, &xel[nflags * (*i - 1) + *j - 1], Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKSD(__text + 3456 /* "EL" */, 2, el, __text + 3432 /* "~" */, 1, &xel[nflags * (*i - 1) + *j - 1], Arg(&__d1, vtight), ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -633,7 +633,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Update the title from the previous case.
                     //
-                    _SpiceLib.REPMC(title, 80, _text + 3464 /* "Canned" */, 6, _text + 3472 /* "Perturbed AZ" */, 12, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 3464 /* "Canned" */, 6, __text + 3472 /* "Perturbed AZ" */, 12, title, 80);
 
                     *az = az_value;
                     *deltaz = deltaz_value;
@@ -676,7 +676,7 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.VROTV(rec, e3, Arg(&_d1, -deltaz_value), rec2);
+                        _SpiceLib.VROTV(rec, e3, Arg(&__d1, -deltaz_value), rec2);
                     }
 
                     *az = az_value;
@@ -685,7 +685,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -704,7 +704,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -751,7 +751,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, r, _text + 3432 /* "~" */, 1, xrange, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, r, __text + 3432 /* "~" */, 1, xrange, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, r, _text + 3440 /* "~/" */, 2, xrange, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, r, __text + 3440 /* "~/" */, 2, xrange, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSD(_text + 3448 /* "AZ" */, 2, az, _text + 3432 /* "~" */, 1, &xaz[nflags * (*i - 1) + *j - 1], Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKSD(__text + 3448 /* "AZ" */, 2, az, __text + 3432 /* "~" */, 1, &xaz[nflags * (*i - 1) + *j - 1], Arg(&__d1, tight), ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -799,7 +799,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSD(_text + 3456 /* "EL" */, 2, el, _text + 3432 /* "~" */, 1, &xel[nflags * (*i - 1) + *j - 1], Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKSD(__text + 3456 /* "EL" */, 2, el, __text + 3432 /* "~" */, 1, &xel[nflags * (*i - 1) + *j - 1], Arg(&__d1, vtight), ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -814,7 +814,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Update the title from the previous case.
                     //
-                    _SpiceLib.REPMC(title, 80, _text + 3472 /* "Perturbed AZ" */, 12, _text + 3488 /* "Perturbed AZ and EL" */, 19, title, 80);
+                    _SpiceLib.REPMC(title, 80, __text + 3472 /* "Perturbed AZ" */, 12, __text + 3488 /* "Perturbed AZ and EL" */, 19, title, 80);
 
                     *az = az_value;
                     *deltaz = deltaz_value;
@@ -857,7 +857,7 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.VROTV(rec, e3, Arg(&_d1, -deltaz_value), rec2);
+                        _SpiceLib.VROTV(rec, e3, Arg(&__d1, -deltaz_value), rec2);
                     }
 
                     //
@@ -898,7 +898,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -944,7 +944,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, r, _text + 3432 /* "~" */, 1, xrange, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, r, __text + 3432 /* "~" */, 1, xrange, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, r, _text + 3440 /* "~/" */, 2, xrange, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, r, __text + 3440 /* "~/" */, 2, xrange, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -978,7 +978,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSD(_text + 3448 /* "AZ" */, 2, az, _text + 3432 /* "~" */, 1, &xaz[nflags * (*i - 1) + *j - 1], Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKSD(__text + 3448 /* "AZ" */, 2, az, __text + 3432 /* "~" */, 1, &xaz[nflags * (*i - 1) + *j - 1], Arg(&__d1, tight), ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -996,7 +996,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3456 /* "EL" */, 2, el, _text + 3432 /* "~" */, 1, xel2, Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3456 /* "EL" */, 2, el, __text + 3432 /* "~" */, 1, xel2, Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1012,7 +1012,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKSD(_text + 3456 /* "EL" */, 2, el, _text + 3432 /* "~" */, 1, &xel[nflags * (*i - 1) + *j - 1], Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKSD(__text + 3456 /* "EL" */, 2, el, __text + 3432 /* "~" */, 1, &xel[nflags * (*i - 1) + *j - 1], Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1045,15 +1045,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: -------------------------------------------------------
                     //
-                    Assign(title, 80, _text + 3512 /* "Canned case # (AZLREC); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, (nflags * (*i - 1) + *j)), title, 80);
+                    Assign(title, 80, __text + 3512 /* "Canned case # (AZLREC); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, (nflags * (*i - 1) + *j)), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1061,14 +1061,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &azccw[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &azccw[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1076,14 +1076,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &elplsz[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &elplsz[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1091,14 +1091,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&_i1, 6), title, 80);
+                    _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&__i1, 6), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1122,14 +1122,14 @@ public unsafe partial class TSpiceMain
 
                     *r = scales[k_value - 1] * xr[nflags * (*i - 1) + *j - 1];
 
-                    _SpiceLib.AZLREC(r, Arg(&_d1, _SpiceLib.RPD() * xaz[nflags * (*i - 1) + *j - 1]), Arg(&_d2, _SpiceLib.RPD() * xel[nflags * (*i - 1) + *j - 1]), &azccw[*j - 1], &elplsz[*j - 1], rec);
+                    _SpiceLib.AZLREC(r, Arg(&__d1, _SpiceLib.RPD() * xaz[nflags * (*i - 1) + *j - 1]), Arg(&__d2, _SpiceLib.RPD() * xel[nflags * (*i - 1) + *j - 1]), &azccw[*j - 1], &elplsz[*j - 1], rec);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1151,7 +1151,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKAD(_text + 3576 /* "REC" */, 3, rec, _text + 3584 /* "~~/" */, 3, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(__text + 3576 /* "REC" */, 3, rec, __text + 3584 /* "~~/" */, 3, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1170,7 +1170,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKAD(_text + 3576 /* "REC" */, 3, rec, _text + 3432 /* "~" */, 1, xrec, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(__text + 3576 /* "REC" */, 3, rec, __text + 3432 /* "~" */, 1, xrec, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1195,26 +1195,26 @@ public unsafe partial class TSpiceMain
             //
             // Pick R so that its logarithm is uniformly distributed.
             //
-            *r = Math.Exp(_TestUtil.T_RANDD(Arg(&_d1, Math.Log(1E-300)), Arg(&_d2, Math.Log(1E+300)), seed));
+            *r = Math.Exp(_TestUtil.T_RANDD(Arg(&__d1, Math.Log(1E-300)), Arg(&__d2, Math.Log(1E+300)), seed));
 
-            az_value = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.TWOPI()), seed);
+            az_value = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.TWOPI()), seed);
 
-            el_value = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.HALFPI()), Arg(&_d2, _SpiceLib.HALFPI()), seed);
+            el_value = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.HALFPI()), Arg(&__d2, _SpiceLib.HALFPI()), seed);
 
             for (*j = 1; *j <= nflags; *j += 1)
             {
                 //
                 // --- Case: -------------------------------------------------------
                 //
-                Assign(title, 80, _text + 3592 /* "Random case # (AZLREC and RECAZL); AZCCW = #; ELPLSZ = #. rand = #." */, 67);
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+                Assign(title, 80, __text + 3592 /* "Random case # (AZLREC and RECAZL); AZCCW = #; ELPLSZ = #. rand = #." */, 67);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
                 *az = az_value;
                 *deltaz = deltaz_value;
                 *el = el_value;
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1222,14 +1222,14 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
                 m_value = *m;
 
-                _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &azccw[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &azccw[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                 *az = az_value;
                 *deltaz = deltaz_value;
                 *el = el_value;
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1237,14 +1237,14 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
                 m_value = *m;
 
-                _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &elplsz[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &elplsz[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                 *az = az_value;
                 *deltaz = deltaz_value;
                 *el = el_value;
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1277,7 +1277,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1296,7 +1296,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1313,7 +1313,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, r, Arg(&_d1, tight), ok);
+                _TestUtil.CHCKSD(__text + 3664 /* "R2" */, 2, r2, __text + 3440 /* "~/" */, 2, r, Arg(&__d1, tight), ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1326,7 +1326,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSD(_text + 3672 /* "AZ2" */, 3, az2, _text + 3440 /* "~/" */, 2, az, Arg(&_d1, tight), ok);
+                _TestUtil.CHCKSD(__text + 3672 /* "AZ2" */, 3, az2, __text + 3440 /* "~/" */, 2, az, Arg(&__d1, tight), ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1339,7 +1339,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSD(_text + 3680 /* "EL2" */, 3, el2, _text + 3440 /* "~/" */, 2, el, Arg(&_d1, tight), ok);
+                _TestUtil.CHCKSD(__text + 3680 /* "EL2" */, 3, el2, __text + 3440 /* "~/" */, 2, el, Arg(&__d1, tight), ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1370,15 +1370,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: -------------------------------------------------------
                     //
-                    Assign(title, 80, _text + 3688 /* "Canned case # (DRDAZL); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, (nflags * (*i - 1) + *j)), title, 80);
+                    Assign(title, 80, __text + 3688 /* "Canned case # (DRDAZL); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, (nflags * (*i - 1) + *j)), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1386,14 +1386,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &azccw[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &azccw[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1401,14 +1401,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &elplsz[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &elplsz[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1416,14 +1416,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&_i1, 6), title, 80);
+                    _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&__i1, 6), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1452,14 +1452,14 @@ public unsafe partial class TSpiceMain
                     //
                     *r = scales[k_value - 1] * xr[nflags * (*i - 1) + *j - 1];
 
-                    _SpiceLib.DRDAZL(r, Arg(&_d1, _SpiceLib.RPD() * xaz[nflags * (*i - 1) + *j - 1]), Arg(&_d2, _SpiceLib.RPD() * xel[nflags * (*i - 1) + *j - 1]), &azccw[*j - 1], &elplsz[*j - 1], jacobi);
+                    _SpiceLib.DRDAZL(r, Arg(&__d1, _SpiceLib.RPD() * xaz[nflags * (*i - 1) + *j - 1]), Arg(&__d2, _SpiceLib.RPD() * xel[nflags * (*i - 1) + *j - 1]), &azccw[*j - 1], &elplsz[*j - 1], jacobi);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1491,7 +1491,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKAD(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1507,7 +1507,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKAD(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3584 /* "~~/" */, 3, jac2, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3584 /* "~~/" */, 3, jac2, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1543,16 +1543,16 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: -------------------------------------------------------
                     //
-                    Assign(title, 80, _text + 3760 /* "Canned case # (DAZLDR); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
+                    Assign(title, 80, __text + 3760 /* "Canned case # (DAZLDR); AZCCW = #; ELPLSZ = #, SCALE = #." */, 57);
 
-                    _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, (nflags * (*i - 1) + *j)), title, 80);
+                    _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, (nflags * (*i - 1) + *j)), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1560,14 +1560,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &azccw[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &azccw[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1575,14 +1575,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &elplsz[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                    _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &elplsz[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1590,14 +1590,14 @@ public unsafe partial class TSpiceMain
                     k_value = *k;
                     m_value = *m;
 
-                    _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&_i1, 6), title, 80);
+                    _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, &scales[k_value - 1], Arg(&__i1, 6), title, 80);
                     *az = az_value;
                     *deltaz = deltaz_value;
                     *el = el_value;
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1633,7 +1633,7 @@ public unsafe partial class TSpiceMain
                     *xrange = xrange_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     az_value = *az;
                     deltaz_value = *deltaz;
                     el_value = *el;
@@ -1673,7 +1673,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKAD(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3432 /* "~" */, 1, injaco, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3432 /* "~" */, 1, injaco, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1689,7 +1689,7 @@ public unsafe partial class TSpiceMain
                         *xrange = xrange_value;
                         *k = k_value;
                         *m = m_value;
-                        _TestUtil.CHCKAD(_text + 3752 /* "JACOBI" */, 6, jacobi, _text + 3584 /* "~~/" */, 3, injaco, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                        _TestUtil.CHCKAD(__text + 3752 /* "JACOBI" */, 6, jacobi, __text + 3584 /* "~~/" */, 3, injaco, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
                         az_value = *az;
                         deltaz_value = *deltaz;
                         el_value = *el;
@@ -1718,30 +1718,30 @@ public unsafe partial class TSpiceMain
             // Limit the scale of R to avoid cases where extreme roundoff
             // may occur.
             //
-            *r = Math.Exp(_TestUtil.T_RANDD(Arg(&_d1, Math.Log(1E-06)), Arg(&_d2, Math.Log(1000000000.0)), seed));
+            *r = Math.Exp(_TestUtil.T_RANDD(Arg(&__d1, Math.Log(1E-06)), Arg(&__d2, Math.Log(1000000000.0)), seed));
 
-            az_value = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.TWOPI()), seed);
+            az_value = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.TWOPI()), seed);
 
             //
             // Bound the elevation away from the poles, where there is
             // great loss of precision.
             //
-            el_value = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.HALFPI() + 0.001), Arg(&_d2, _SpiceLib.HALFPI() - 0.001), seed);
+            el_value = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.HALFPI() + 0.001), Arg(&__d2, _SpiceLib.HALFPI() - 0.001), seed);
 
             for (*j = 1; *j <= nflags; *j += 1)
             {
                 //
                 // --- Case: -------------------------------------------------------
                 //
-                Assign(title, 80, _text + 3824 /* "Random case # (DAZLDR and DRDAZL); AZCCW = #; ELPLSZ = #." */, 57);
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+                Assign(title, 80, __text + 3824 /* "Random case # (DAZLDR and DRDAZL); AZCCW = #; ELPLSZ = #." */, 57);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
                 *az = az_value;
                 *deltaz = deltaz_value;
                 *el = el_value;
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1749,14 +1749,14 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
                 m_value = *m;
 
-                _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &azccw[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &azccw[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                 *az = az_value;
                 *deltaz = deltaz_value;
                 *el = el_value;
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1764,14 +1764,14 @@ public unsafe partial class TSpiceMain
                 k_value = *k;
                 m_value = *m;
 
-                _SpiceLib.REPML(title, 80, _text + 1000 /* "#" */, 1, &elplsz[*j - 1], _text + 3416 /* "C" */, 1, title, 80);
+                _SpiceLib.REPML(title, 80, __text + 1000 /* "#" */, 1, &elplsz[*j - 1], __text + 3416 /* "C" */, 1, title, 80);
                 *az = az_value;
                 *deltaz = deltaz_value;
                 *el = el_value;
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1804,7 +1804,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1823,7 +1823,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1838,7 +1838,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1861,7 +1861,7 @@ public unsafe partial class TSpiceMain
                 *xrange = xrange_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKAD(_text + 3888 /* "MPROD" */, 5, mprod, _text + 3584 /* "~~/" */, 3, idmat, Arg(&_i1, 9), Arg(&_d1, loose), ok);
+                _TestUtil.CHCKAD(__text + 3888 /* "MPROD" */, 5, mprod, __text + 3584 /* "~~/" */, 3, idmat, Arg(&__i1, 9), Arg(&__d1, loose), ok);
                 az_value = *az;
                 deltaz_value = *deltaz;
                 el_value = *el;
@@ -1888,7 +1888,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 3896 /* "AZLREC: negative input range" */, 28);
+        _TestUtil.TCASE(__text + 3896 /* "AZLREC: negative input range" */, 28);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -1902,7 +1902,7 @@ public unsafe partial class TSpiceMain
 
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(r, az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec);
+        _SpiceLib.AZLREC(r, az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -1911,7 +1911,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -1921,7 +1921,7 @@ public unsafe partial class TSpiceMain
 
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(Arg(&_d1, -*r), az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec2);
+        _SpiceLib.AZLREC(Arg(&__d1, -*r), az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec2);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -1930,7 +1930,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -1938,7 +1938,7 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         m_value = *m;
 
-        _SpiceLib.VSCLIP(Arg(&_d1, -1.0), rec2);
+        _SpiceLib.VSCLIP(Arg(&__d1, -1.0), rec2);
 
         *az = az_value;
         *deltaz = deltaz_value;
@@ -1946,7 +1946,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKAD(_text + 3576 /* "REC" */, 3, rec, _text + 3432 /* "~" */, 1, rec2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 3576 /* "REC" */, 3, rec, __text + 3432 /* "~" */, 1, rec2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -1963,7 +1963,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 3928 /* "AZLREC: AZ out of range" */, 23);
+        _TestUtil.TCASE(__text + 3928 /* "AZLREC: AZ out of range" */, 23);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -1977,7 +1977,7 @@ public unsafe partial class TSpiceMain
 
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(r, az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec);
+        _SpiceLib.AZLREC(r, az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -1986,7 +1986,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -1997,7 +1997,7 @@ public unsafe partial class TSpiceMain
         az_value = _SpiceLib.RPD() * 30;
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(r, az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec2);
+        _SpiceLib.AZLREC(r, az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec2);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -2006,7 +2006,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2020,7 +2020,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKAD(_text + 3952 /* "(+720) REC" */, 10, rec, _text + 3432 /* "~" */, 1, rec2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 3952 /* "(+720) REC" */, 10, rec, __text + 3432 /* "~" */, 1, rec2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2032,7 +2032,7 @@ public unsafe partial class TSpiceMain
 
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(r, az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec);
+        _SpiceLib.AZLREC(r, az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -2041,7 +2041,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2055,7 +2055,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKAD(_text + 3968 /* "(-720) REC" */, 10, rec, _text + 3432 /* "~" */, 1, rec2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 3968 /* "(-720) REC" */, 10, rec, __text + 3432 /* "~" */, 1, rec2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2072,7 +2072,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 3984 /* "AZLREC: EL out of range" */, 23);
+        _TestUtil.TCASE(__text + 3984 /* "AZLREC: EL out of range" */, 23);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2090,7 +2090,7 @@ public unsafe partial class TSpiceMain
 
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(r, az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec);
+        _SpiceLib.AZLREC(r, az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -2099,7 +2099,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2111,7 +2111,7 @@ public unsafe partial class TSpiceMain
 
         *az = az_value;
         *el = el_value;
-        _SpiceLib.AZLREC(r, az, el, Arg(&_i1, 0), Arg(&_i2, 1), rec);
+        _SpiceLib.AZLREC(r, az, el, Arg(&__i1, 0), Arg(&__i2, 1), rec);
         az_value = *az;
         el_value = *el;
         *az = az_value;
@@ -2120,7 +2120,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2143,7 +2143,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 4008 /* "Error case: DRDAZL negative input range" */, 39);
+        _TestUtil.TCASE(__text + 4008 /* "Error case: DRDAZL negative input range" */, 39);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2151,14 +2151,14 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         m_value = *m;
 
-        _SpiceLib.DRDAZL(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), Arg(&_i1, 1), Arg(&_i2, 1), jacobi);
+        _SpiceLib.DRDAZL(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), Arg(&__i1, 1), Arg(&__i2, 1), jacobi);
         *az = az_value;
         *deltaz = deltaz_value;
         *el = el_value;
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2186,7 +2186,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 4048 /* "Error case: Jacobian undefined for point on Z-axis" */, 50);
+        _TestUtil.TCASE(__text + 4048 /* "Error case: Jacobian undefined for point on Z-axis" */, 50);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2194,14 +2194,14 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         m_value = *m;
 
-        _SpiceLib.DAZLDR(&rectan[12], &rectan[13], &rectan[14], Arg(&_i1, 1), Arg(&_i2, 1), jacobi);
+        _SpiceLib.DAZLDR(&rectan[12], &rectan[13], &rectan[14], Arg(&__i1, 1), Arg(&__i2, 1), jacobi);
         *az = az_value;
         *deltaz = deltaz_value;
         *el = el_value;
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2218,7 +2218,7 @@ public unsafe partial class TSpiceMain
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 4128 /* "Error case: Jacobian undefined for point on origin." */, 51);
+        _TestUtil.TCASE(__text + 4128 /* "Error case: Jacobian undefined for point on origin." */, 51);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;
@@ -2226,14 +2226,14 @@ public unsafe partial class TSpiceMain
         k_value = *k;
         m_value = *m;
 
-        _SpiceLib.DAZLDR(&rectan[18], &rectan[19], &rectan[20], Arg(&_i1, 0), Arg(&_i2, 1), jacobi);
+        _SpiceLib.DAZLDR(&rectan[18], &rectan[19], &rectan[20], Arg(&__i1, 0), Arg(&__i2, 1), jacobi);
         *az = az_value;
         *deltaz = deltaz_value;
         *el = el_value;
         *xrange = xrange_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
         az_value = *az;
         deltaz_value = *deltaz;
         el_value = *el;

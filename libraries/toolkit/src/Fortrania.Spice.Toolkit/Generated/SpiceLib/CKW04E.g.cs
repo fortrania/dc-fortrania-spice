@@ -308,21 +308,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
-        int* icd = (int*)(_locals + 56);
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
+        int* icd = (int*)(__locals + 56);
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICELIB error handling.
@@ -333,7 +333,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 14760 /* "CKW04E" */, 6);
+            _CHKIN_core(__text + 14760 /* "CKW04E" */, 6);
         }
 
         //
@@ -344,7 +344,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 14760 /* "CKW04E" */, 6);
+            _CHKOUT_core(__text + 14760 /* "CKW04E" */, 6);
             return;
         }
 
@@ -360,9 +360,9 @@ public unsafe partial class SpiceLib
             //
             // We have a bug.
             //
-            SETMSG(_text + 14768 /* "The segment which was just written could not be found by a DAF search. This  indicates a serious error.  Contact NAIF." */, 118);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 14760 /* "CKW04E" */, 6);
+            SETMSG(__text + 14768 /* "The segment which was just written could not be found by a DAF search. This  indicates a serious error.  Contact NAIF." */, 118);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 14760 /* "CKW04E" */, 6);
             return;
         }
 
@@ -372,18 +372,18 @@ public unsafe partial class SpiceLib
         //
         DAFGS(descr);
 
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd);
 
         dcd[1] = *endtim;
 
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd, descr);
 
         DAFRS(descr);
 
         //
         // All done.
         //
-        _CHKOUT_core(_text + 14760 /* "CKW04E" */, 6);
+        _CHKOUT_core(__text + 14760 /* "CKW04E" */, 6);
 
         return;
     }
@@ -392,14 +392,14 @@ public unsafe partial class SpiceLib
     private void _CKW04E_scoped(int* handle, double* endtim)
     {
         // CKW04E called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKW04E_core(handle, endtim);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

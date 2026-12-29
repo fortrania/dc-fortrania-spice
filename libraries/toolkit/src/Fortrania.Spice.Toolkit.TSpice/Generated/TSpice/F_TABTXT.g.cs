@@ -168,43 +168,43 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lbcell = -5;
         const int maxbuf = 21;
         const int tabcde = 9;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3696];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3696];
+            __locals = __onStack;
         }
-        byte* filbuf = _locals + 72;
-        byte* tabbuf = _locals + 1692;
-        byte* kv1 = _locals + 3312;
-        byte* xcvar = _locals + 3492;
-        double* kv2 = (double*)_locals;
-        double* kv3 = (double*)(_locals + 24);
-        double* xdpvar = (double*)(_locals + 48);
+        byte* filbuf = __locals + 72;
+        byte* tabbuf = __locals + 1692;
+        byte* kv1 = __locals + 3312;
+        byte* xcvar = __locals + 3492;
+        double* kv2 = (double*)__locals;
+        double* kv3 = (double*)(__locals + 24);
+        double* xdpvar = (double*)(__locals + 48);
         int i = 0;
         int n = 0;
         int unit = 0;
         int found = 0;
-        byte* _s1 = _locals + 3672;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 3672;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 395736 /* "F_TABTXT" */, 8);
+        _TestUtil.TOPEN(__text + 395736 /* "F_TABTXT" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 395752 /* "Init: create a normal text kernel file." */, 39);
+        _TestUtil.TCASE(__text + 395752 /* "Init: create a normal text kernel file." */, 39);
 
         //
         // Initialize cell arrays, so Valgrind won't complain about
@@ -212,8 +212,8 @@ public unsafe partial class TSpiceMain
         //
         for (i = lbcell; i <= maxbuf; i += 1)
         {
-            Assign(filbuf + (i + 5) * 60, 60, _text + 1072 /* " " */, 1);
-            Assign(tabbuf + (i + 5) * 60, 60, _text + 1072 /* " " */, 1);
+            Assign(filbuf + (i + 5) * 60, 60, __text + 1072 /* " " */, 1);
+            Assign(tabbuf + (i + 5) * 60, 60, __text + 1072 /* " " */, 1);
         }
 
         //
@@ -221,37 +221,37 @@ public unsafe partial class TSpiceMain
         // routine, we create the file in-line so that we can ensure
         // the file has an instance of each structural feature.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxbuf), filbuf, 60);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxbuf), filbuf, 60);
 
-        Assign(filbuf + 6 * 60, 60, _text + 1072 /* " " */, 1);
-        Assign(filbuf + 7 * 60, 60, _text + 395792 /* " KPL/PCK" */, 8);
-        Assign(filbuf + 8 * 60, 60, _text + 1072 /* " " */, 1);
-        Concat(filbuf + 9 * 60, 60).Add(_text + 1072 /* " " */, 1).Add(_TestUtil.BEGDAT(_s1, 20), 20).Pad();
-        Assign(filbuf + 10 * 60, 60, _text + 1072 /* " " */, 1);
-        Assign(filbuf + 11 * 60, 60, _text + 395808 /* " KV1 = ( ' A ', ' B ', ' C ' )" */, 30);
-        Assign(filbuf + 12 * 60, 60, _text + 395840 /* " KV2 = ( 1.0, 2.0, 3.0 )" */, 24);
-        Assign(filbuf + 13 * 60, 60, _text + 1072 /* " " */, 1);
-        Concat(filbuf + 14 * 60, 60).Add(_text + 1072 /* " " */, 1).Add(_TestUtil.BEGTXT(_s1, 20), 20).Pad();
-        Assign(filbuf + 15 * 60, 60, _text + 1072 /* " " */, 1);
-        Assign(filbuf + 16 * 60, 60, _text + 395872 /* " Comment line 1" */, 15);
-        Assign(filbuf + 17 * 60, 60, _text + 395888 /* " Comment line 2" */, 15);
-        Assign(filbuf + 18 * 60, 60, _text + 395904 /* " Comment line 3" */, 15);
-        Assign(filbuf + 19 * 60, 60, _text + 1072 /* " " */, 1);
-        Concat(filbuf + 20 * 60, 60).Add(_text + 1072 /* " " */, 1).Add(_TestUtil.BEGDAT(_s1, 20), 20).Pad();
-        Assign(filbuf + 21 * 60, 60, _text + 395920 /* " KV3 = ( -1.0, -2.0, " */, 21);
-        Assign(filbuf + 22 * 60, 60, _text + 1072 /* " " */, 1);
-        Assign(filbuf + 23 * 60, 60, _text + 395944 /* " -3.0 )" */, 7);
-        Assign(filbuf + 24 * 60, 60, _text + 1072 /* " " */, 1);
-        Concat(filbuf + 25 * 60, 60).Add(_text + 1072 /* " " */, 1).Add(_TestUtil.BEGTXT(_s1, 20), 20).Pad();
-        Assign(filbuf + 26 * 60, 60, _text + 1072 /* " " */, 1);
+        Assign(filbuf + 6 * 60, 60, __text + 1072 /* " " */, 1);
+        Assign(filbuf + 7 * 60, 60, __text + 395792 /* " KPL/PCK" */, 8);
+        Assign(filbuf + 8 * 60, 60, __text + 1072 /* " " */, 1);
+        Concat(filbuf + 9 * 60, 60).Add(__text + 1072 /* " " */, 1).Add(_TestUtil.BEGDAT(__s1, 20), 20).Pad();
+        Assign(filbuf + 10 * 60, 60, __text + 1072 /* " " */, 1);
+        Assign(filbuf + 11 * 60, 60, __text + 395808 /* " KV1 = ( ' A ', ' B ', ' C ' )" */, 30);
+        Assign(filbuf + 12 * 60, 60, __text + 395840 /* " KV2 = ( 1.0, 2.0, 3.0 )" */, 24);
+        Assign(filbuf + 13 * 60, 60, __text + 1072 /* " " */, 1);
+        Concat(filbuf + 14 * 60, 60).Add(__text + 1072 /* " " */, 1).Add(_TestUtil.BEGTXT(__s1, 20), 20).Pad();
+        Assign(filbuf + 15 * 60, 60, __text + 1072 /* " " */, 1);
+        Assign(filbuf + 16 * 60, 60, __text + 395872 /* " Comment line 1" */, 15);
+        Assign(filbuf + 17 * 60, 60, __text + 395888 /* " Comment line 2" */, 15);
+        Assign(filbuf + 18 * 60, 60, __text + 395904 /* " Comment line 3" */, 15);
+        Assign(filbuf + 19 * 60, 60, __text + 1072 /* " " */, 1);
+        Concat(filbuf + 20 * 60, 60).Add(__text + 1072 /* " " */, 1).Add(_TestUtil.BEGDAT(__s1, 20), 20).Pad();
+        Assign(filbuf + 21 * 60, 60, __text + 395920 /* " KV3 = ( -1.0, -2.0, " */, 21);
+        Assign(filbuf + 22 * 60, 60, __text + 1072 /* " " */, 1);
+        Assign(filbuf + 23 * 60, 60, __text + 395944 /* " -3.0 )" */, 7);
+        Assign(filbuf + 24 * 60, 60, __text + 1072 /* " " */, 1);
+        Concat(filbuf + 25 * 60, 60).Add(__text + 1072 /* " " */, 1).Add(_TestUtil.BEGTXT(__s1, 20), 20).Pad();
+        Assign(filbuf + 26 * 60, 60, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.SCARDC(Arg(&_i1, maxbuf), filbuf, 60);
+        _SpiceLib.SCARDC(Arg(&__i1, maxbuf), filbuf, 60);
 
         //
         // Open and write the file.
         //
-        _SpiceLib.TXTOPN(_text + 395952 /* TXT = "test.ker" */, 8, &unit);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TXTOPN(__text + 395952 /* TXT = "test.ker" */, 8, &unit);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (ok_value != 0)
@@ -261,7 +261,7 @@ public unsafe partial class TSpiceMain
             while (ok_value != 0 && (i <= _SpiceLib.CARDC(filbuf, 60)))
             {
                 _SpiceLib.WRITLN(filbuf + (i + 5) * 60, 60, &unit);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 i = i + 1;
@@ -273,102 +273,102 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 395968 /* "Control case: load normal file and check." */, 41);
+        _TestUtil.TCASE(__text + 395968 /* "Control case: load normal file and check." */, 41);
 
-        _SpiceLib.LDPOOL(_text + 395952 /* TXT = "test.ker" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LDPOOL(__text + 395952 /* TXT = "test.ker" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Check the string variable KV1.
         //
-        _SpiceLib.GCPOOL(_text + 396016 /* "KV1" */, 3, Arg(&_i1, 1), Arg(&_i2, 3), &n, kv1, 60, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GCPOOL(__text + 396016 /* "KV1" */, 3, Arg(&__i1, 1), Arg(&__i2, 3), &n, kv1, 60, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         if (found != 0)
         {
-            _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
-            Assign(xcvar, 60, _text + 396024 /* " A" */, 2);
-            Assign(xcvar + 1 * 60, 60, _text + 396032 /* " B" */, 2);
-            Assign(xcvar + 2 * 60, 60, _text + 396040 /* " C" */, 2);
+            Assign(xcvar, 60, __text + 396024 /* " A" */, 2);
+            Assign(xcvar + 1 * 60, 60, __text + 396032 /* " B" */, 2);
+            Assign(xcvar + 2 * 60, 60, __text + 396040 /* " C" */, 2);
 
-            _TestUtil._CHCKAC_core(_text + 396016 /* "KV1" */, 3, kv1, 60, _text + 1192 /* "=" */, 1, xcvar, 60, Arg(&_i1, 3), ok);
+            _TestUtil._CHCKAC_core(__text + 396016 /* "KV1" */, 3, kv1, 60, __text + 1192 /* "=" */, 1, xcvar, 60, Arg(&__i1, 3), ok);
             ok_value = *ok;
         }
 
         //
         // Check the d.p. variable KV2.
         //
-        _SpiceLib.GDPOOL(_text + 396048 /* "KV2" */, 3, Arg(&_i1, 1), Arg(&_i2, 3), &n, kv2, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 396048 /* "KV2" */, 3, Arg(&__i1, 1), Arg(&__i2, 3), &n, kv2, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         if (found != 0)
         {
-            _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             xdpvar[0] = 1.0;
             xdpvar[1] = 2.0;
             xdpvar[2] = 3.0;
 
-            _TestUtil._CHCKAD_core(_text + 396048 /* "KV2" */, 3, kv2, _text + 1192 /* "=" */, 1, xdpvar, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 396048 /* "KV2" */, 3, kv2, __text + 1192 /* "=" */, 1, xdpvar, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             ok_value = *ok;
         }
 
         //
         // Check the d.p. variable KV3.
         //
-        _SpiceLib.GDPOOL(_text + 396056 /* "KV3" */, 3, Arg(&_i1, 1), Arg(&_i2, 3), &n, kv3, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 396056 /* "KV3" */, 3, Arg(&__i1, 1), Arg(&__i2, 3), &n, kv3, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         if (found != 0)
         {
-            _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             xdpvar[0] = -1.0;
             xdpvar[1] = -2.0;
             xdpvar[2] = -3.0;
 
-            _TestUtil._CHCKAD_core(_text + 396056 /* "KV3" */, 3, kv3, _text + 1192 /* "=" */, 1, xdpvar, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 396056 /* "KV3" */, 3, kv3, __text + 1192 /* "=" */, 1, xdpvar, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             ok_value = *ok;
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 396064 /* "Money case: load tab-ridden file and check." */, 43);
+        _TestUtil.TCASE(__text + 396064 /* "Money case: load tab-ridden file and check." */, 43);
 
         //
         // TABBUF will contain the same string data as FILBUF, except
         // that every blank in FILBUF is replaced by a tab character.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxbuf), tabbuf, 60);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxbuf), tabbuf, 60);
 
         _SpiceLib.COPYC(filbuf, 60, tabbuf, 60);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        int _last2 = _SpiceLib.CARDC(tabbuf, 60);
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = _SpiceLib.CARDC(tabbuf, 60);
+        for (i = 1; i <= __last2; i += 1)
         {
-            _SpiceLib.REPLCH(tabbuf + (i + 5) * 60, 60, _text + 1072 /* " " */, 1, ToCharacter(tabcde), 1, tabbuf + (i + 5) * 60, 60);
+            _SpiceLib.REPLCH(tabbuf + (i + 5) * 60, 60, __text + 1072 /* " " */, 1, ToCharacter(tabcde), 1, tabbuf + (i + 5) * 60, 60);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -419,18 +419,18 @@ public unsafe partial class TSpiceMain
         // Empty the kernel pool. Delete the normal kernel.
         //
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.DELFIL(_text + 395952 /* TXT = "test.ker" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 395952 /* TXT = "test.ker" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Open and write the new file containing tabs.
         //
-        _SpiceLib.TXTOPN(_text + 395952 /* TXT = "test.ker" */, 8, &unit);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TXTOPN(__text + 395952 /* TXT = "test.ker" */, 8, &unit);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (ok_value != 0)
@@ -440,7 +440,7 @@ public unsafe partial class TSpiceMain
             while (ok_value != 0 && (i <= _SpiceLib.CARDC(tabbuf, 60)))
             {
                 _SpiceLib.WRITLN(tabbuf + (i + 5) * 60, 60, &unit);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 i = i + 1;
@@ -453,28 +453,28 @@ public unsafe partial class TSpiceMain
         // Load the new kernel. We don't expect to hit any
         // SPICE errors, even though the file contains tabs.
         //
-        _SpiceLib.LDPOOL(_text + 395952 /* TXT = "test.ker" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LDPOOL(__text + 395952 /* TXT = "test.ker" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Check the string variable KV1.
         //
-        _SpiceLib.GCPOOL(_text + 396016 /* "KV1" */, 3, Arg(&_i1, 1), Arg(&_i2, 3), &n, kv1, 60, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GCPOOL(__text + 396016 /* "KV1" */, 3, Arg(&__i1, 1), Arg(&__i2, 3), &n, kv1, 60, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         if (found != 0)
         {
-            _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
-            Assign(xcvar, 60, _text + 396024 /* " A" */, 2);
-            Assign(xcvar + 1 * 60, 60, _text + 396032 /* " B" */, 2);
-            Assign(xcvar + 2 * 60, 60, _text + 396040 /* " C" */, 2);
+            Assign(xcvar, 60, __text + 396024 /* " A" */, 2);
+            Assign(xcvar + 1 * 60, 60, __text + 396032 /* " B" */, 2);
+            Assign(xcvar + 2 * 60, 60, __text + 396040 /* " C" */, 2);
 
             //
             // On some systems, each tab in an input text line will be
@@ -485,70 +485,70 @@ public unsafe partial class TSpiceMain
             //
             for (i = 1; i <= 3; i += 1)
             {
-                _SpiceLib.CMPRSS(_text + 1072 /* " " */, 1, Arg(&_i1, 1), kv1 + (i - 1) * 60, 60, kv1 + (i - 1) * 60, 60);
+                _SpiceLib.CMPRSS(__text + 1072 /* " " */, 1, Arg(&__i1, 1), kv1 + (i - 1) * 60, 60, kv1 + (i - 1) * 60, 60);
             }
 
-            _TestUtil._CHCKAC_core(_text + 396016 /* "KV1" */, 3, kv1, 60, _text + 1192 /* "=" */, 1, xcvar, 60, Arg(&_i1, 3), ok);
+            _TestUtil._CHCKAC_core(__text + 396016 /* "KV1" */, 3, kv1, 60, __text + 1192 /* "=" */, 1, xcvar, 60, Arg(&__i1, 3), ok);
             ok_value = *ok;
         }
 
         //
         // Check the d.p. variable KV2.
         //
-        _SpiceLib.GDPOOL(_text + 396048 /* "KV2" */, 3, Arg(&_i1, 1), Arg(&_i2, 3), &n, kv2, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 396048 /* "KV2" */, 3, Arg(&__i1, 1), Arg(&__i2, 3), &n, kv2, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         if (found != 0)
         {
-            _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             xdpvar[0] = 1.0;
             xdpvar[1] = 2.0;
             xdpvar[2] = 3.0;
 
-            _TestUtil._CHCKAD_core(_text + 396048 /* "KV2" */, 3, kv2, _text + 1192 /* "=" */, 1, xdpvar, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 396048 /* "KV2" */, 3, kv2, __text + 1192 /* "=" */, 1, xdpvar, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             ok_value = *ok;
         }
 
         //
         // Check the d.p. variable KV3.
         //
-        _SpiceLib.GDPOOL(_text + 396056 /* "KV3" */, 3, Arg(&_i1, 1), Arg(&_i2, 3), &n, kv3, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 396056 /* "KV3" */, 3, Arg(&__i1, 1), Arg(&__i2, 3), &n, kv3, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         ok_value = *ok;
 
         if (found != 0)
         {
-            _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             xdpvar[0] = -1.0;
             xdpvar[1] = -2.0;
             xdpvar[2] = -3.0;
 
-            _TestUtil._CHCKAD_core(_text + 396056 /* "KV3" */, 3, kv3, _text + 1192 /* "=" */, 1, xdpvar, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 396056 /* "KV3" */, 3, kv3, __text + 1192 /* "=" */, 1, xdpvar, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             ok_value = *ok;
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 396112 /* "Clean up: delete text kernel file." */, 34);
+        _TestUtil.TCASE(__text + 396112 /* "Clean up: delete text kernel file." */, 34);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.DELFIL(_text + 395952 /* TXT = "test.ker" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 395952 /* TXT = "test.ker" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         _TestUtil.T_SUCCESS(ok);
@@ -560,14 +560,14 @@ public unsafe partial class TSpiceMain
     private void _F_TABTXT_scoped(int* ok)
     {
         // F_TABTXT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TABTXT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

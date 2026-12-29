@@ -33,34 +33,34 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPSHO()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(76296);
-        int* first = (int*)(_state + 2544);
-        byte* synval = _state + 1024;
-        byte* freq = _state + 43392;
-        byte* offon = _state + 2550;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(76296);
+        int* first = (int*)(__state + 2544);
+        byte* synval = __state + 1024;
+        byte* freq = __state + 43392;
+        byte* offon = __state + 2550;
         first[0] = 1;
-        for (var _k = 0; _k < 6; _k++)
+        for (var __k = 0; __k < 6; __k++)
         {
-            Assign(synval + _k * 100, 100, _text + 16 /* " " */, 1);
+            Assign(synval + __k * 100, 100, __text + 16 /* " " */, 1);
         }
-        Assign(synval + 600, 100, _text + 11792 /* "FORMAT[format] " */, 15);
-        Assign(synval + 700, 100, _text + 11808 /* "PAGE[page]" */, 10);
-        Assign(synval + 800, 100, _text + 11824 /* "KERNELS[kernels]" */, 16);
-        Assign(synval + 900, 100, _text + 11848 /* "COLUMN[column] #word[colnam] " */, 29);
-        Assign(synval + 1000, 100, _text + 11880 /* "INDEXES[indexed]" */, 16);
-        Assign(synval + 1100, 100, _text + 11904 /* "SUMMARY[summary]" */, 16);
-        Assign(synval + 1200, 100, _text + 11928 /* "ENVIRONMENT[env]" */, 16);
-        Assign(synval + 1300, 100, _text + 11952 /* "COMMENTS[comment] #word[file]" */, 29);
-        Assign(synval + 1400, 100, _text + 11984 /* "COMMENTS[comment]" */, 17);
-        Assign(freq, 64, _text + 12008 /* "No page" */, 7);
-        Assign(freq + 64, 64, _text + 12016 /* "First page only" */, 15);
-        Assign(freq + 128, 64, _text + 12032 /* "Every page" */, 10);
-        Assign(offon, 3, _text + 12048 /* "OFF" */, 3);
-        Assign(offon + 3, 3, _text + 12056 /* "ASK" */, 3);
-        Assign(offon + 6, 3, _text + 12064 /* "ON" */, 2);
-        _state_NSPSHO = _state;
-        return _state;
+        Assign(synval + 600, 100, __text + 11792 /* "FORMAT[format] " */, 15);
+        Assign(synval + 700, 100, __text + 11808 /* "PAGE[page]" */, 10);
+        Assign(synval + 800, 100, __text + 11824 /* "KERNELS[kernels]" */, 16);
+        Assign(synval + 900, 100, __text + 11848 /* "COLUMN[column] #word[colnam] " */, 29);
+        Assign(synval + 1000, 100, __text + 11880 /* "INDEXES[indexed]" */, 16);
+        Assign(synval + 1100, 100, __text + 11904 /* "SUMMARY[summary]" */, 16);
+        Assign(synval + 1200, 100, __text + 11928 /* "ENVIRONMENT[env]" */, 16);
+        Assign(synval + 1300, 100, __text + 11952 /* "COMMENTS[comment] #word[file]" */, 29);
+        Assign(synval + 1400, 100, __text + 11984 /* "COMMENTS[comment]" */, 17);
+        Assign(freq, 64, __text + 12008 /* "No page" */, 7);
+        Assign(freq + 64, 64, __text + 12016 /* "First page only" */, 15);
+        Assign(freq + 128, 64, __text + 12032 /* "Every page" */, 10);
+        Assign(offon, 3, __text + 12048 /* "OFF" */, 3);
+        Assign(offon + 3, 3, __text + 12056 /* "ASK" */, 3);
+        Assign(offon + 6, 3, __text + 12064 /* "ON" */, 2);
+        _state_NSPSHO = __state;
+        return __state;
     }
 
     private static void _NSPSHO_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -144,64 +144,64 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nupper = 9;
         const int nsyn = 9;
-        byte* _state = _state_NSPSHO;
-        if (_state == null)
+        byte* __state = _state_NSPSHO;
+        if (__state == null)
         {
-            _state = _load_NSPSHO();
+            __state = _load_NSPSHO();
         }
-        byte* synkey = _state + 0;
-        int* synptr = (int*)(_state + 960);
-        byte* synval = _state + 1024;
-        byte* bs = _state + 2524;
-        int* i = (int*)(_state + 2528);
-        int* r1 = (int*)(_state + 2532);
-        int* r2 = (int*)(_state + 2536);
-        int* id = (int*)(_state + 2540);
-        int* first = (int*)(_state + 2544);
-        byte* offon = _state + 2550;
-        byte* alias = _state + 2560;
-        byte* values = _state + 2640;
-        byte* pagetl = _state + 42640;
-        byte* rest = _state + 42720;
-        byte* format = _state + 42800;
-        byte* tfmt = _state + 42880;
-        byte* dfmt = _state + 42960;
-        byte* ifmt = _state + 43040;
-        byte* filnam = _state + 43120;
-        byte* colnam = _state + 43200;
-        byte* cmpnts = _state + 43264;
-        byte* litnam = _state + 43328;
-        byte* freq = _state + 43392;
-        byte* indexd = _state + 43584;
-        byte* just = _state + 43648;
-        byte* lr = _state + 43712;
-        byte* name = _state + 43776;
-        byte* names = _state + 43840;
-        byte* mark = _state + 75840;
-        byte* table = _state + 75904;
-        byte* type = _state + 75968;
-        byte* word = _state + 76032;
-        byte* dq = _state + 76096;
-        int* adjust = (int*)(_state + 76224);
-        int* cwidth = (int*)(_state + 76228);
-        int* limit = (int*)(_state + 76232);
-        int* k = (int*)(_state + 76236);
-        int* n = (int*)(_state + 76240);
-        int* nitems = (int*)(_state + 76244);
-        int* pageht = (int*)(_state + 76248);
-        int* pagewd = (int*)(_state + 76252);
-        int* tlfreq = (int*)(_state + 76256);
-        int* hdfreq = (int*)(_state + 76260);
-        int* useid = (int*)(_state + 76264);
-        int* numfnd = (int*)(_state + 76268);
-        int* p = (int*)(_state + 76272);
-        int* header = (int*)(_state + 76276);
-        int* found = (int*)(_state + 76280);
-        int* status = (int*)(_state + 76284);
-        int _i1 = 0;
+        byte* synkey = __state + 0;
+        int* synptr = (int*)(__state + 960);
+        byte* synval = __state + 1024;
+        byte* bs = __state + 2524;
+        int* i = (int*)(__state + 2528);
+        int* r1 = (int*)(__state + 2532);
+        int* r2 = (int*)(__state + 2536);
+        int* id = (int*)(__state + 2540);
+        int* first = (int*)(__state + 2544);
+        byte* offon = __state + 2550;
+        byte* alias = __state + 2560;
+        byte* values = __state + 2640;
+        byte* pagetl = __state + 42640;
+        byte* rest = __state + 42720;
+        byte* format = __state + 42800;
+        byte* tfmt = __state + 42880;
+        byte* dfmt = __state + 42960;
+        byte* ifmt = __state + 43040;
+        byte* filnam = __state + 43120;
+        byte* colnam = __state + 43200;
+        byte* cmpnts = __state + 43264;
+        byte* litnam = __state + 43328;
+        byte* freq = __state + 43392;
+        byte* indexd = __state + 43584;
+        byte* just = __state + 43648;
+        byte* lr = __state + 43712;
+        byte* name = __state + 43776;
+        byte* names = __state + 43840;
+        byte* mark = __state + 75840;
+        byte* table = __state + 75904;
+        byte* type = __state + 75968;
+        byte* word = __state + 76032;
+        byte* dq = __state + 76096;
+        int* adjust = (int*)(__state + 76224);
+        int* cwidth = (int*)(__state + 76228);
+        int* limit = (int*)(__state + 76232);
+        int* k = (int*)(__state + 76236);
+        int* n = (int*)(__state + 76240);
+        int* nitems = (int*)(__state + 76244);
+        int* pageht = (int*)(__state + 76248);
+        int* pagewd = (int*)(__state + 76252);
+        int* tlfreq = (int*)(__state + 76256);
+        int* hdfreq = (int*)(__state + 76260);
+        int* useid = (int*)(__state + 76264);
+        int* numfnd = (int*)(__state + 76268);
+        int* p = (int*)(__state + 76272);
+        int* header = (int*)(__state + 76276);
+        int* found = (int*)(__state + 76280);
+        int* status = (int*)(__state + 76284);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int id_value = *id;
@@ -225,7 +225,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 12072 /* "NSPSHO" */, 6);
+        _SpiceLib.CHKIN(__text + 12072 /* "NSPSHO" */, 6);
 
         //
         // On the first pass establish the syntax that this routine
@@ -238,10 +238,10 @@ public unsafe partial class InspektMain
 
             for (i_value = 1; i_value <= nupper; i_value += 1)
             {
-                _SpiceLib.REPLCH(synval + (i_value + 5) * 100, 100, _text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 100, 100);
+                _SpiceLib.REPLCH(synval + (i_value + 5) * 100, 100, __text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 100, 100);
             }
 
-            _Support.M2INTS(Arg(&_i1, nsyn), synkey, 64, synptr, synval, 100);
+            _Support.M2INTS(Arg(&__i1, nsyn), synkey, 64, synptr, synval, 100);
         }
 
         //
@@ -252,8 +252,8 @@ public unsafe partial class InspektMain
 
         if (_Support.HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 12080 /* "NSPSHO:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-            _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+            _SpiceLib.PREFIX(__text + 12080 /* "NSPSHO:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
+            _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -266,57 +266,57 @@ public unsafe partial class InspektMain
         //
         // Determine what the user wants to see.
         //
-        if (_Support.M2XIST(_text + 12088 /* "format" */, 6))
+        if (_Support.M2XIST(__text + 12088 /* "format" */, 6))
         {
-            Assign(format, 80, _text + 16 /* " " */, 1);
-            Assign(mark, 64, _text + 12096 /* "(not applicable)" */, 16);
+            Assign(format, 80, __text + 16 /* " " */, 1);
+            Assign(mark, 64, __text + 12096 /* "(not applicable)" */, 16);
 
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 816 /* "FORMAT" */, 6, n, format, 80);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 816 /* "FORMAT" */, 6, n, format, 80);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 832 /* "TIMEFMT" */, 7, n, tfmt, 80);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 832 /* "TIMEFMT" */, 7, n, tfmt, 80);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 840 /* "INTFMT" */, 6, n, ifmt, 80);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 840 /* "INTFMT" */, 6, n, ifmt, 80);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 848 /* "DPFMT" */, 5, n, dfmt, 80);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 848 /* "DPFMT" */, 5, n, dfmt, 80);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 8352 /* "REPORTLIMIT" */, 11, n, limit);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 8352 /* "REPORTLIMIT" */, 11, n, limit);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 9224 /* "AUTOADJUST" */, 10, n, adjust);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 9224 /* "AUTOADJUST" */, 10, n, adjust);
             n_value = *n;
 
             _SpiceLib.NEXTWD(format, 80, word, 64, rest, 80);
 
-            if (IsEqual(word, 64, _text + 12120 /* "MARKED" */, 6))
+            if (IsEqual(word, 64, __text + 12120 /* "MARKED" */, 6))
             {
                 //
                 // Put the mark in MARK starting at the second character so
                 // that we preserve the quote that's already in the first
                 // character.
                 //
-                Assign(mark, 64, _text + 12128 /* "'" */, 1);
+                Assign(mark, 64, __text + 12128 /* "'" */, 1);
                 *n = n_value;
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 9240 /* "FMTMARK" */, 7, n, mark + 1, 63);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 9240 /* "FMTMARK" */, 7, n, mark + 1, 63);
                 n_value = *n;
-                Assign(mark + 2, 62, _text + 12128 /* "'" */, 1);
+                Assign(mark + 2, 62, __text + 12128 /* "'" */, 1);
             }
 
-            Assign(names, 64, _text + 16 /* " " */, 1);
-            Assign(names + 1 * 64, 64, _text + 12136 /* "Report Format" */, 13);
-            Assign(names + 2 * 64, 64, _text + 12152 /* "Report Mark" */, 11);
-            Assign(names + 3 * 64, 64, _text + 12168 /* "Default Time     Format" */, 23);
-            Assign(names + 4 * 64, 64, _text + 12192 /* "Default Integer  Format" */, 23);
-            Assign(names + 5 * 64, 64, _text + 12216 /* "Default Floating Format" */, 23);
-            Assign(names + 6 * 64, 64, _text + 12240 /* "Deluge Warning " */, 15);
-            Assign(names + 7 * 64, 64, _text + 12256 /* "Auto Adjust " */, 12);
-            Assign(names + 8 * 64, 64, _text + 16 /* " " */, 1);
+            Assign(names, 64, __text + 16 /* " " */, 1);
+            Assign(names + 1 * 64, 64, __text + 12136 /* "Report Format" */, 13);
+            Assign(names + 2 * 64, 64, __text + 12152 /* "Report Mark" */, 11);
+            Assign(names + 3 * 64, 64, __text + 12168 /* "Default Time     Format" */, 23);
+            Assign(names + 4 * 64, 64, __text + 12192 /* "Default Integer  Format" */, 23);
+            Assign(names + 5 * 64, 64, __text + 12216 /* "Default Floating Format" */, 23);
+            Assign(names + 6 * 64, 64, __text + 12240 /* "Deluge Warning " */, 15);
+            Assign(names + 7 * 64, 64, __text + 12256 /* "Auto Adjust " */, 12);
+            Assign(names + 8 * 64, 64, __text + 16 /* " " */, 1);
 
-            Assign(values, 80, _text + 16 /* " " */, 1);
+            Assign(values, 80, __text + 16 /* " " */, 1);
             Assign(values + 1 * 80, 80, format, 80);
             Assign(values + 2 * 80, 80, mark, 64);
             Assign(values + 3 * 80, 80, tfmt, 80);
@@ -325,108 +325,108 @@ public unsafe partial class InspektMain
 
             _SpiceLib.INTSTR(limit, values + 6 * 80, 80);
 
-            Concat(values + 7 * 80, 80).Add(offon + (*adjust) * 3, 3).Add(_text + 12272 /* " (applies only to tabular formats)" */, 34).Pad();
-            Assign(values + 8 * 80, 80, _text + 16 /* " " */, 1);
+            Concat(values + 7 * 80, 80).Add(offon + (*adjust) * 3, 3).Add(__text + 12272 /* " (applies only to tabular formats)" */, 34).Pad();
+            Assign(values + 8 * 80, 80, __text + 16 /* " " */, 1);
 
             nitems_value = 9;
 
-            if (IsEqual(format, 80, _text + 8664 /* "DELIMITED" */, 9) || IsEqual(format, 80, _text + 8680 /* "DELIMITED PRESERVED" */, 19))
+            if (IsEqual(format, 80, __text + 8664 /* "DELIMITED" */, 9) || IsEqual(format, 80, __text + 8680 /* "DELIMITED PRESERVED" */, 19))
             {
                 *n = n_value;
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6848 /* "DELIMITER" */, 9, n, dq, 64);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6848 /* "DELIMITER" */, 9, n, dq, 64);
                 n_value = *n;
                 *n = n_value;
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6864 /* "QUOTE" */, 5, n, dq + 1 * 64, 64);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6864 /* "QUOTE" */, 5, n, dq + 1 * 64, 64);
                 n_value = *n;
                 *r1 = _SpiceLib.RTRIM(dq, 64);
                 *r2 = _SpiceLib.RTRIM(dq + 1 * 64, 64);
-                Assign(names + 2 * 64, 64, _text + 12312 /* "Delimiter / Quote " */, 18);
-                Concat(values + 2 * 80, 80).Add(dq, *r1).Add(_text + 12336 /* " / " */, 3).Add(dq + 1 * 64, *r2).Pad();
+                Assign(names + 2 * 64, 64, __text + 12312 /* "Delimiter / Quote " */, 18);
+                Concat(values + 2 * 80, 80).Add(dq, *r1).Add(__text + 12336 /* " / " */, 3).Add(dq + 1 * 64, *r2).Pad();
             }
         }
-        else if (_Support.M2XIST(_text + 12344 /* "env" */, 3))
+        else if (_Support.M2XIST(__text + 12344 /* "env" */, 3))
         {
-            Assign(names, 64, _text + 12352 /* "Editor" */, 6);
-            Assign(names + 1 * 64, 64, _text + 12360 /* "Echoing Commands" */, 16);
-            Assign(names + 2 * 64, 64, _text + 12384 /* "Screen Output File" */, 18);
+            Assign(names, 64, __text + 12352 /* "Editor" */, 6);
+            Assign(names + 1 * 64, 64, __text + 12360 /* "Echoing Commands" */, 16);
+            Assign(names + 2 * 64, 64, __text + 12384 /* "Screen Output File" */, 18);
 
             _Support.GETEDT(values, 80);
             _Support.GTECHO(values + 1 * 80, 80);
 
-            _Support.NSPGST(_text + 4000 /* "SAVE" */, 4, status);
+            _Support.NSPGST(__text + 4000 /* "SAVE" */, 4, status);
 
             if (status[0] != 0 && status[1] != 0 && !(status[2] != 0))
             {
-                _Support.NSPPFL(_text + 4000 /* "SAVE" */, 4, values + 2 * 80, 80);
+                _Support.NSPPFL(__text + 4000 /* "SAVE" */, 4, values + 2 * 80, 80);
             }
             else
             {
-                Assign(values + 2 * 80, 80, _text + 12408 /* "No Current Screen Save File" */, 27);
+                Assign(values + 2 * 80, 80, __text + 12408 /* "No Current Screen Save File" */, 27);
             }
 
-            Assign(names + 3 * 64, 64, _text + 12440 /* "Help Waiting" */, 12);
+            Assign(names + 3 * 64, 64, __text + 12440 /* "Help Waiting" */, 12);
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3784 /* "HELPPROMPT" */, 10, n, k);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3784 /* "HELPPROMPT" */, 10, n, k);
             n_value = *n;
 
             if (*k == 0)
             {
-                Assign(values + 3 * 80, 80, _text + 12456 /* "DISABLED" */, 8);
+                Assign(values + 3 * 80, 80, __text + 12456 /* "DISABLED" */, 8);
             }
             else
             {
-                Assign(values + 3 * 80, 80, _text + 12472 /* "ENABLED" */, 7);
+                Assign(values + 3 * 80, 80, __text + 12472 /* "ENABLED" */, 7);
             }
 
-            Assign(names + 4 * 64, 64, _text + 12480 /* "Leapseconds Kernel" */, 18);
+            Assign(names + 4 * 64, 64, __text + 12480 /* "Leapseconds Kernel" */, 18);
 
             *n = n_value;
-            _Support.BBFNDC_1(_text + 5096 /* "LEAPSECONDS" */, 11, n);
+            _Support.BBFNDC_1(__text + 5096 /* "LEAPSECONDS" */, 11, n);
             n_value = *n;
 
             if (n_value == 0)
             {
-                Assign(values + 4 * 80, 80, _text + 12504 /* "<None Loaded>" */, 13);
+                Assign(values + 4 * 80, 80, __text + 12504 /* "<None Loaded>" */, 13);
             }
             else
             {
                 *n = n_value;
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 5096 /* "LEAPSECONDS" */, 11, n, values + 4 * 80, 80);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 5096 /* "LEAPSECONDS" */, 11, n, values + 4 * 80, 80);
                 n_value = *n;
             }
 
-            Assign(names + 5 * 64, 64, _text + 12520 /* "Spacecraft Clock Kernel" */, 23);
+            Assign(names + 5 * 64, 64, __text + 12520 /* "Spacecraft Clock Kernel" */, 23);
 
             *n = n_value;
-            _Support.BBFNDC_1(_text + 5136 /* "SCLK" */, 4, n);
+            _Support.BBFNDC_1(__text + 5136 /* "SCLK" */, 4, n);
             n_value = *n;
 
             if (n_value == 0)
             {
-                Assign(values + 5 * 80, 80, _text + 12504 /* "<None Loaded>" */, 13);
+                Assign(values + 5 * 80, 80, __text + 12504 /* "<None Loaded>" */, 13);
                 nitems_value = 6;
             }
             else
             {
                 *n = n_value;
-                _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 5136 /* "SCLK" */, 4, n, values + 5 * 80, 80);
+                _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 5136 /* "SCLK" */, 4, n, values + 5 * 80, 80);
                 n_value = *n;
-                int _last2 = n_value;
-                for (i_value = 2; i_value <= _last2; i_value += 1)
+                int __last2 = n_value;
+                for (i_value = 2; i_value <= __last2; i_value += 1)
                 {
-                    Assign(names + (5 + i_value - 1) * 64, 64, _text + 16 /* " " */, 1);
+                    Assign(names + (5 + i_value - 1) * 64, 64, __text + 16 /* " " */, 1);
                 }
                 nitems_value = 5 + n_value;
 
                 if (n_value > 1)
                 {
-                    Assign(names + 5 * 64, 64, _text + 12544 /* "Spacecraft Clock Kernels" */, 24);
+                    Assign(names + 5 * 64, 64, __text + 12544 /* "Spacecraft Clock Kernels" */, 24);
                 }
             }
 
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
-            _Support.NSPWLN(_text + 12576 /* "Current Inspekt Environment" */, 27);
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 12576 /* "Current Inspekt Environment" */, 27);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -441,9 +441,9 @@ public unsafe partial class InspektMain
             numfnd_value = *numfnd;
             p_value = *p;
             found_value = *found;
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
 
-            _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+            _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -452,45 +452,45 @@ public unsafe partial class InspektMain
             *p = p_value;
             return;
         }
-        else if (_Support.M2XIST(_text + 12608 /* "page" */, 4))
+        else if (_Support.M2XIST(__text + 12608 /* "page" */, 4))
         {
-            Assign(pagetl, 80, _text + 16 /* " " */, 1);
+            Assign(pagetl, 80, __text + 16 /* " " */, 1);
 
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3768 /* "PAGEHEIGHT" */, 10, n, pageht);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3768 /* "PAGEHEIGHT" */, 10, n, pageht);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3752 /* "PAGEWIDTH" */, 9, n, pagewd);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3752 /* "PAGEWIDTH" */, 9, n, pagewd);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 3896 /* "TITLEFREQUENCY" */, 14, n, tlfreq);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 3896 /* "TITLEFREQUENCY" */, 14, n, tlfreq);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 5408 /* "HEADERFREQUENCY" */, 15, n, hdfreq);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 5408 /* "HEADERFREQUENCY" */, 15, n, hdfreq);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6936 /* "TITLEJUSTIFICATION" */, 18, n, just, 64);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6936 /* "TITLEJUSTIFICATION" */, 18, n, just, 64);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 6920 /* "PAGETITLE" */, 9, n, pagetl, 80);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 6920 /* "PAGETITLE" */, 9, n, pagetl, 80);
             n_value = *n;
             *n = n_value;
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 816 /* "FORMAT" */, 6, n, format, 80);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 816 /* "FORMAT" */, 6, n, format, 80);
             n_value = *n;
 
-            *header = Index(format, 80, _text + 9480 /* "TABULAR" */, 7) > 0 ? 1 : 0;
+            *header = Index(format, 80, __text + 9480 /* "TABULAR" */, 7) > 0 ? 1 : 0;
 
-            Assign(names, 64, _text + 16 /* " " */, 1);
-            Assign(values, 80, _text + 16 /* " " */, 1);
+            Assign(names, 64, __text + 16 /* " " */, 1);
+            Assign(values, 80, __text + 16 /* " " */, 1);
 
-            Assign(names + 1 * 64, 64, _text + 12616 /* "Page height (rows)" */, 18);
-            Assign(names + 2 * 64, 64, _text + 12640 /* "Page width  (columns)" */, 21);
-            Assign(names + 3 * 64, 64, _text + 16 /* " " */, 1);
+            Assign(names + 1 * 64, 64, __text + 12616 /* "Page height (rows)" */, 18);
+            Assign(names + 2 * 64, 64, __text + 12640 /* "Page width  (columns)" */, 21);
+            Assign(names + 3 * 64, 64, __text + 16 /* " " */, 1);
 
             _SpiceLib.INTSTR(pageht, values + 1 * 80, 80);
             _SpiceLib.INTSTR(pagewd, values + 2 * 80, 80);
 
-            Assign(values + 3 * 80, 80, _text + 16 /* " " */, 1);
+            Assign(values + 3 * 80, 80, __text + 16 /* " " */, 1);
             nitems_value = 4;
 
             //
@@ -498,24 +498,24 @@ public unsafe partial class InspektMain
             // saying anything about whether or not it will be centered and
             // how often it will be displayed.
             //
-            if (IsEqual(pagetl, 80, _text + 16 /* " " */, 1))
+            if (IsEqual(pagetl, 80, __text + 16 /* " " */, 1))
             {
-                Assign(names + 4 * 64, 64, _text + 16 /* " " */, 1);
-                Assign(values + 4 * 80, 80, _text + 12664 /* "(No title has been supplied)" */, 28);
-                Assign(names + 5 * 64, 64, _text + 16 /* " " */, 1);
-                Assign(values + 5 * 80, 80, _text + 16 /* " " */, 1);
+                Assign(names + 4 * 64, 64, __text + 16 /* " " */, 1);
+                Assign(values + 4 * 80, 80, __text + 12664 /* "(No title has been supplied)" */, 28);
+                Assign(names + 5 * 64, 64, __text + 16 /* " " */, 1);
+                Assign(values + 5 * 80, 80, __text + 16 /* " " */, 1);
 
                 nitems_value = 6;
             }
             else
             {
-                Assign(names + 4 * 64, 64, _text + 12696 /* "Page Title" */, 10);
+                Assign(names + 4 * 64, 64, __text + 12696 /* "Page Title" */, 10);
                 Assign(values + 4 * 80, 80, pagetl, 80);
 
-                Assign(names + 5 * 64, 64, _text + 12712 /* "Title Justification" */, 19);
+                Assign(names + 5 * 64, 64, __text + 12712 /* "Title Justification" */, 19);
                 Assign(values + 5 * 80, 80, just, 64);
 
-                Assign(names + 6 * 64, 64, _text + 12736 /* "Title Appears on" */, 16);
+                Assign(names + 6 * 64, 64, __text + 12736 /* "Title Appears on" */, 16);
 
                 if (*tlfreq < 2)
                 {
@@ -523,13 +523,13 @@ public unsafe partial class InspektMain
                 }
                 else
                 {
-                    Assign(values + 6 * 80, 80, _text + 12760 /* "First page and every # page thereafter." */, 39);
+                    Assign(values + 6 * 80, 80, __text + 12760 /* "First page and every # page thereafter." */, 39);
 
-                    _SpiceLib.REPMOT(values + 6 * 80, 80, _text + 704 /* "#" */, 1, tlfreq, _text + 5064 /* "L" */, 1, values + 6 * 80, 80);
+                    _SpiceLib.REPMOT(values + 6 * 80, 80, __text + 704 /* "#" */, 1, tlfreq, __text + 5064 /* "L" */, 1, values + 6 * 80, 80);
                 }
 
-                Assign(names + 7 * 64, 64, _text + 16 /* " " */, 1);
-                Assign(values + 7 * 80, 80, _text + 16 /* " " */, 1);
+                Assign(names + 7 * 64, 64, __text + 16 /* " " */, 1);
+                Assign(values + 7 * 80, 80, __text + 16 /* " " */, 1);
 
                 nitems_value = 8;
             }
@@ -541,7 +541,7 @@ public unsafe partial class InspektMain
             if (*header != 0)
             {
                 nitems_value = nitems_value + 1;
-                Assign(names + (nitems_value - 1) * 64, 64, _text + 12800 /* "Header Appears on" */, 17);
+                Assign(names + (nitems_value - 1) * 64, 64, __text + 12800 /* "Header Appears on" */, 17);
 
                 if (*hdfreq < 2)
                 {
@@ -549,17 +549,17 @@ public unsafe partial class InspektMain
                 }
                 else
                 {
-                    Assign(values + (nitems_value - 1) * 80, 80, _text + 12760 /* "First page and every # page thereafter." */, 39);
+                    Assign(values + (nitems_value - 1) * 80, 80, __text + 12760 /* "First page and every # page thereafter." */, 39);
 
-                    _SpiceLib.REPMOT(values + (nitems_value - 1) * 80, 80, _text + 704 /* "#" */, 1, hdfreq, _text + 5064 /* "L" */, 1, values + (nitems_value - 1) * 80, 80);
+                    _SpiceLib.REPMOT(values + (nitems_value - 1) * 80, 80, __text + 704 /* "#" */, 1, hdfreq, __text + 5064 /* "L" */, 1, values + (nitems_value - 1) * 80, 80);
                 }
 
                 nitems_value = nitems_value + 1;
-                Assign(names + (nitems_value - 1) * 64, 64, _text + 16 /* " " */, 1);
-                Assign(values + (nitems_value - 1) * 80, 80, _text + 16 /* " " */, 1);
+                Assign(names + (nitems_value - 1) * 64, 64, __text + 16 /* " " */, 1);
+                Assign(values + (nitems_value - 1) * 80, 80, __text + 16 /* " " */, 1);
             }
         }
-        else if (_Support.M2XIST(_text + 12824 /* "kernels" */, 7))
+        else if (_Support.M2XIST(__text + 12824 /* "kernels" */, 7))
         {
             *i = i_value;
             *id = id_value;
@@ -575,7 +575,7 @@ public unsafe partial class InspektMain
             numfnd_value = *numfnd;
             p_value = *p;
             found_value = *found;
-            _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+            _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -584,12 +584,12 @@ public unsafe partial class InspektMain
             *p = p_value;
             return;
         }
-        else if (_Support.M2XIST(_text + 12832 /* "comment" */, 7))
+        else if (_Support.M2XIST(__text + 12832 /* "comment" */, 7))
         {
-            Assign(filnam, 80, _text + 16 /* " " */, 1);
-            _Support.M2GETC(_text + 12840 /* "file" */, 4, commnd, commnd_len, found, filnam, 80);
+            Assign(filnam, 80, __text + 16 /* " " */, 1);
+            _Support.M2GETC(__text + 12840 /* "file" */, 4, commnd, commnd_len, found, filnam, 80);
             found_value = *found;
-            _SpiceLib.SUFFIX(_text + 880 /* "*" */, 1, Arg(&_i1, 0), filnam, 80);
+            _SpiceLib.SUFFIX(__text + 880 /* "*" */, 1, Arg(&__i1, 0), filnam, 80);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -604,7 +604,7 @@ public unsafe partial class InspektMain
             numfnd_value = *numfnd;
             p_value = *p;
             found_value = *found;
-            _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+            _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -613,21 +613,21 @@ public unsafe partial class InspektMain
             *p = p_value;
             return;
         }
-        else if (_Support.M2XIST(_text + 12848 /* "column" */, 6))
+        else if (_Support.M2XIST(__text + 12848 /* "column" */, 6))
         {
             //
             // For now we shall only display the user adjustable
             // items.
             //
-            _Support.M2GETC(_text + 11104 /* "colnam" */, 6, commnd, commnd_len, found, litnam, 64);
+            _Support.M2GETC(__text + 11104 /* "colnam" */, 6, commnd, commnd_len, found, litnam, 64);
             found_value = *found;
             _SpiceLib.UCASE(litnam, 64, colnam, 64);
-            NAMXPN(colnam, 64, _text + 6472 /* "COLUMN" */, 6, error, error_len);
+            NAMXPN(colnam, 64, __text + 6472 /* "COLUMN" */, 6, error, error_len);
 
             if (_Support.HAVE(error, error_len))
             {
-                _SpiceLib.PREFIX(_text + 12080 /* "NSPSHO:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-                _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+                _SpiceLib.PREFIX(__text + 12080 /* "NSPSHO:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
+                _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
                 *i = i_value;
                 *id = id_value;
                 *n = n_value;
@@ -669,8 +669,8 @@ public unsafe partial class InspektMain
                 CLNUM(n);
                 n_value = *n;
 
-                int _last3 = n_value;
-                for (i_value = 1; i_value <= _last3; i_value += 1)
+                int __last3 = n_value;
+                for (i_value = 1; i_value <= __last3; i_value += 1)
                 {
                     *i = i_value;
                     *id = id_value;
@@ -682,9 +682,9 @@ public unsafe partial class InspektMain
                     if (found_value != 0)
                     {
                         *id = id_value;
-                        CLGAC(id, _text + 928 /* "COLNAM" */, 6, name, 64);
+                        CLGAC(id, __text + 928 /* "COLNAM" */, 6, name, 64);
                         id_value = *id;
-                        p_value = Math.Max(1, Index(name, 64, _text + 1360 /* "." */, 1));
+                        p_value = Math.Max(1, Index(name, 64, __text + 1360 /* "." */, 1));
 
                         if (IsEqual(name + p_value - 1, 64 - p_value + 1, colnam, 64))
                         {
@@ -697,9 +697,9 @@ public unsafe partial class InspektMain
 
             if (numfnd_value == 0)
             {
-                Assign(error, error_len, _text + 11400 /* "There is currently no column having the name '#'.  To obtain a list of the columns that are available you can use the either ofthe commands: SHOW SUMMARY or SHOW KERNELS" */, 169);
-                _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, litnam, 64, error, error_len);
-                _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+                Assign(error, error_len, __text + 11400 /* "There is currently no column having the name '#'.  To obtain a list of the columns that are available you can use the either ofthe commands: SHOW SUMMARY or SHOW KERNELS" */, 169);
+                _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, litnam, 64, error, error_len);
+                _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
                 *i = i_value;
                 *id = id_value;
                 *n = n_value;
@@ -710,10 +710,10 @@ public unsafe partial class InspektMain
             }
             else if (numfnd_value > 1)
             {
-                Assign(error, error_len, _text + 11576 /* "The column requested, '#', appears in more than one table. To specify the table and column of interest supply both the table and column names separated by a period as in 'TABLE.COLUMN'. " */, 186);
+                Assign(error, error_len, __text + 11576 /* "The column requested, '#', appears in more than one table. To specify the table and column of interest supply both the table and column names separated by a period as in 'TABLE.COLUMN'. " */, 186);
 
-                _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, litnam, 64, error, error_len);
-                _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+                _SpiceLib.REPMC(error, error_len, __text + 704 /* "#" */, 1, litnam, 64, error, error_len);
+                _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
                 *i = i_value;
                 *id = id_value;
                 *n = n_value;
@@ -726,94 +726,94 @@ public unsafe partial class InspektMain
             {
                 id_value = *useid;
                 *id = id_value;
-                CLGAC(id, _text + 928 /* "COLNAM" */, 6, name, 64);
+                CLGAC(id, __text + 928 /* "COLNAM" */, 6, name, 64);
                 id_value = *id;
             }
 
             *id = id_value;
-            CLGAC(id, _text + 904 /* "TABLE" */, 5, table, 64);
+            CLGAC(id, __text + 904 /* "TABLE" */, 5, table, 64);
             id_value = *id;
             *id = id_value;
-            CLGAC(id, _text + 912 /* "JUSTIFICATION" */, 13, lr, 64);
+            CLGAC(id, __text + 912 /* "JUSTIFICATION" */, 13, lr, 64);
             id_value = *id;
             *id = id_value;
-            CLGAC(id, _text + 944 /* "INDEXED" */, 7, indexd, 64);
+            CLGAC(id, __text + 944 /* "INDEXED" */, 7, indexd, 64);
             id_value = *id;
             *id = id_value;
-            CLGAC(id, _text + 976 /* "SIZE" */, 4, cmpnts, 64);
+            CLGAC(id, __text + 976 /* "SIZE" */, 4, cmpnts, 64);
             id_value = *id;
             *id = id_value;
-            CLGAC(id, _text + 896 /* "ALIAS" */, 5, alias, 80);
+            CLGAC(id, __text + 896 /* "ALIAS" */, 5, alias, 80);
             id_value = *id;
             *id = id_value;
             *n = n_value;
-            CLGAI(id, _text + 936 /* "WIDTH" */, 5, n, cwidth);
+            CLGAI(id, __text + 936 /* "WIDTH" */, 5, n, cwidth);
             id_value = *id;
             n_value = *n;
             *id = id_value;
-            CLGAC(id, _text + 872 /* "TYPE" */, 4, type, 64);
+            CLGAC(id, __text + 872 /* "TYPE" */, 4, type, 64);
             id_value = *id;
             *id = id_value;
-            CLGAC(id, _text + 816 /* "FORMAT" */, 6, format, 80);
+            CLGAC(id, __text + 816 /* "FORMAT" */, 6, format, 80);
             id_value = *id;
 
-            _SpiceLib.SUFFIX(_text + 1360 /* "." */, 1, Arg(&_i1, 0), table, 64);
-            _SpiceLib.PREFIX(table, 64, Arg(&_i1, 0), name, 64);
+            _SpiceLib.SUFFIX(__text + 1360 /* "." */, 1, Arg(&__i1, 0), table, 64);
+            _SpiceLib.PREFIX(table, 64, Arg(&__i1, 0), name, 64);
 
-            Assign(names, 64, _text + 16 /* " " */, 1);
-            Assign(values, 80, _text + 16 /* " " */, 1);
+            Assign(names, 64, __text + 16 /* " " */, 1);
+            Assign(values, 80, __text + 16 /* " " */, 1);
 
-            Assign(names + 1 * 64, 64, _text + 12856 /* "Attributes of column: " */, 22);
+            Assign(names + 1 * 64, 64, __text + 12856 /* "Attributes of column: " */, 22);
             Assign(values + 1 * 80, 80, name, 64);
 
-            Assign(names + 2 * 64, 64, _text + 16 /* " " */, 1);
-            Assign(values + 2 * 80, 80, _text + 16 /* " " */, 1);
+            Assign(names + 2 * 64, 64, __text + 16 /* " " */, 1);
+            Assign(values + 2 * 80, 80, __text + 16 /* " " */, 1);
 
-            Assign(names + 3 * 64, 64, _text + 5528 /* "Type" */, 4);
+            Assign(names + 3 * 64, 64, __text + 5528 /* "Type" */, 4);
             Assign(values + 3 * 80, 80, type, 64);
 
-            Assign(names + 4 * 64, 64, _text + 12880 /* "Indexed" */, 7);
+            Assign(names + 4 * 64, 64, __text + 12880 /* "Indexed" */, 7);
             Assign(values + 4 * 80, 80, indexd, 64);
 
-            Assign(names + 5 * 64, 64, _text + 12888 /* "Number of Components" */, 20);
+            Assign(names + 5 * 64, 64, __text + 12888 /* "Number of Components" */, 20);
             Assign(values + 5 * 80, 80, cmpnts, 64);
 
-            Assign(names + 6 * 64, 64, _text + 16 /* " " */, 1);
-            Assign(values + 6 * 80, 80, _text + 16 /* " " */, 1);
+            Assign(names + 6 * 64, 64, __text + 16 /* " " */, 1);
+            Assign(values + 6 * 80, 80, __text + 16 /* " " */, 1);
 
-            Assign(names + 7 * 64, 64, _text + 12912 /* "User Adjustable Attributes" */, 26);
-            Assign(values + 7 * 80, 80, _text + 16 /* " " */, 1);
+            Assign(names + 7 * 64, 64, __text + 12912 /* "User Adjustable Attributes" */, 26);
+            Assign(values + 7 * 80, 80, __text + 16 /* " " */, 1);
 
-            Assign(names + 8 * 64, 64, _text + 16 /* " " */, 1);
-            Assign(values + 8 * 80, 80, _text + 16 /* " " */, 1);
+            Assign(names + 8 * 64, 64, __text + 16 /* " " */, 1);
+            Assign(values + 8 * 80, 80, __text + 16 /* " " */, 1);
 
-            Assign(names + 9 * 64, 64, _text + 12944 /* "Column justification" */, 20);
+            Assign(names + 9 * 64, 64, __text + 12944 /* "Column justification" */, 20);
             Assign(values + 9 * 80, 80, lr, 64);
 
-            Assign(names + 10 * 64, 64, _text + 12968 /* "Column width" */, 12);
+            Assign(names + 10 * 64, 64, __text + 12968 /* "Column width" */, 12);
             _SpiceLib.INTSTR(cwidth, values + 10 * 80, 80);
 
-            Assign(names + 11 * 64, 64, _text + 12984 /* "Column heading" */, 14);
+            Assign(names + 11 * 64, 64, __text + 12984 /* "Column heading" */, 14);
             Assign(values + 11 * 80, 80, alias, 80);
 
-            if ((IsEqual(type, 64, _text + 552 /* "TIME" */, 4)) || (IsEqual(type, 64, _text + 520 /* "INTEGER" */, 7)) || (IsEqual(type, 64, _text + 528 /* "DOUBLE PRECISION" */, 16)))
+            if ((IsEqual(type, 64, __text + 552 /* "TIME" */, 4)) || (IsEqual(type, 64, __text + 520 /* "INTEGER" */, 7)) || (IsEqual(type, 64, __text + 528 /* "DOUBLE PRECISION" */, 16)))
             {
-                Assign(names + 12 * 64, 64, _text + 13000 /* "Format of output" */, 16);
+                Assign(names + 12 * 64, 64, __text + 13000 /* "Format of output" */, 16);
                 Assign(values + 12 * 80, 80, format, 80);
-                Assign(names + 13 * 64, 64, _text + 16 /* " " */, 1);
-                Assign(values + 13 * 80, 80, _text + 16 /* " " */, 1);
+                Assign(names + 13 * 64, 64, __text + 16 /* " " */, 1);
+                Assign(values + 13 * 80, 80, __text + 16 /* " " */, 1);
 
                 nitems_value = 14;
             }
             else
             {
-                Assign(names + 12 * 64, 64, _text + 16 /* " " */, 1);
-                Assign(values + 12 * 80, 80, _text + 16 /* " " */, 1);
+                Assign(names + 12 * 64, 64, __text + 16 /* " " */, 1);
+                Assign(values + 12 * 80, 80, __text + 16 /* " " */, 1);
 
                 nitems_value = 13;
             }
         }
-        else if (_Support.M2XIST(_text + 13024 /* "indexed" */, 7))
+        else if (_Support.M2XIST(__text + 13024 /* "indexed" */, 7))
         {
             *nitems = nitems_value;
             CLNUM(nitems);
@@ -821,10 +821,10 @@ public unsafe partial class InspektMain
 
             if (nitems_value == 0)
             {
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
-                _Support.NSPWLN(_text + 13032 /* "There are currently no columns. " */, 32);
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
-                _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
+                _Support.NSPWLN(__text + 13032 /* "There are currently no columns. " */, 32);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
+                _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
                 *i = i_value;
                 *id = id_value;
                 *n = n_value;
@@ -836,8 +836,8 @@ public unsafe partial class InspektMain
 
             n_value = 0;
 
-            int _last4 = nitems_value;
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = nitems_value;
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
                 *i = i_value;
                 *id = id_value;
@@ -846,14 +846,14 @@ public unsafe partial class InspektMain
                 id_value = *id;
                 found_value = *found;
                 *id = id_value;
-                CLGAC(id, _text + 944 /* "INDEXED" */, 7, indexd, 64);
+                CLGAC(id, __text + 944 /* "INDEXED" */, 7, indexd, 64);
                 id_value = *id;
 
-                if (IsEqual(indexd, 64, _text + 952 /* "YES" */, 3))
+                if (IsEqual(indexd, 64, __text + 952 /* "YES" */, 3))
                 {
                     n_value = n_value + 1;
                     *id = id_value;
-                    CLGAC(id, _text + 1016 /* "NAME" */, 4, names + (n_value - 1) * 64, 64);
+                    CLGAC(id, __text + 1016 /* "NAME" */, 4, names + (n_value - 1) * 64, 64);
                     id_value = *id;
                 }
             }
@@ -862,19 +862,19 @@ public unsafe partial class InspektMain
             _SpiceLib.SHELLC(n, names, 64);
             n_value = *n;
 
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
-            _Support.NSPWLN(_text + 13072 /* "Indexed Columns and their Types" */, 31);
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 13072 /* "Indexed Columns and their Types" */, 31);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
 
-            int _last5 = n_value;
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = n_value;
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
                 *id = id_value;
                 CLN2ID(names + (i_value - 1) * 64, 64, id, found);
                 id_value = *id;
                 found_value = *found;
                 *id = id_value;
-                CLGAC(id, _text + 872 /* "TYPE" */, 4, values + (i_value - 1) * 80, 80);
+                CLGAC(id, __text + 872 /* "TYPE" */, 4, values + (i_value - 1) * 80, 80);
                 id_value = *id;
             }
 
@@ -892,8 +892,8 @@ public unsafe partial class InspektMain
             numfnd_value = *numfnd;
             p_value = *p;
             found_value = *found;
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
-            _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
+            _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -902,13 +902,13 @@ public unsafe partial class InspektMain
             *p = p_value;
             return;
         }
-        else if (_Support.M2XIST(_text + 13104 /* "summary" */, 7))
+        else if (_Support.M2XIST(__text + 13104 /* "summary" */, 7))
         {
-            Assign(names, 64, _text + 13112 /* "Column" */, 6);
-            Assign(values, 80, _text + 13120 /* "Description" */, 11);
+            Assign(names, 64, __text + 13112 /* "Column" */, 6);
+            Assign(values, 80, __text + 13120 /* "Description" */, 11);
 
-            Assign(names + 1 * 64, 64, _text + 16 /* " " */, 1);
-            Assign(values + 1 * 80, 80, _text + 16 /* " " */, 1);
+            Assign(names + 1 * 64, 64, __text + 16 /* " " */, 1);
+            Assign(values + 1 * 80, 80, __text + 16 /* " " */, 1);
 
             *nitems = nitems_value;
             CLNUM(nitems);
@@ -916,10 +916,10 @@ public unsafe partial class InspektMain
 
             if (nitems_value == 0)
             {
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
-                _Support.NSPWLN(_text + 13032 /* "There are currently no columns. " */, 32);
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
-                _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
+                _Support.NSPWLN(__text + 13032 /* "There are currently no columns. " */, 32);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
+                _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
                 *i = i_value;
                 *id = id_value;
                 *n = n_value;
@@ -929,8 +929,8 @@ public unsafe partial class InspektMain
                 return;
             }
 
-            int _last6 = nitems_value;
-            for (i_value = 1; i_value <= _last6; i_value += 1)
+            int __last6 = nitems_value;
+            for (i_value = 1; i_value <= __last6; i_value += 1)
             {
                 *i = i_value;
                 *id = id_value;
@@ -939,7 +939,7 @@ public unsafe partial class InspektMain
                 id_value = *id;
                 found_value = *found;
                 *id = id_value;
-                CLGAC(id, _text + 1016 /* "NAME" */, 4, names + (i_value + 2 - 1) * 64, 64);
+                CLGAC(id, __text + 1016 /* "NAME" */, 4, names + (i_value + 2 - 1) * 64, 64);
                 id_value = *id;
             }
 
@@ -952,29 +952,29 @@ public unsafe partial class InspektMain
             _SpiceLib.SHELLC(nitems, names + 2 * 64, 64);
             nitems_value = *nitems;
 
-            int _last7 = nitems_value + 2;
-            for (i_value = 3; i_value <= _last7; i_value += 1)
+            int __last7 = nitems_value + 2;
+            for (i_value = 3; i_value <= __last7; i_value += 1)
             {
-                Assign(values + (i_value - 1) * 80, 80, _text + 16 /* " " */, 1);
+                Assign(values + (i_value - 1) * 80, 80, __text + 16 /* " " */, 1);
                 *id = id_value;
                 CLN2ID(names + (i_value - 1) * 64, 64, id, found);
                 id_value = *id;
                 found_value = *found;
                 *id = id_value;
-                CLGAC(id, _text + 872 /* "TYPE" */, 4, values + (i_value - 1) * 80, 80);
+                CLGAC(id, __text + 872 /* "TYPE" */, 4, values + (i_value - 1) * 80, 80);
                 id_value = *id;
 
                 *id = id_value;
-                CLGAC(id, _text + 944 /* "INDEXED" */, 7, indexd, 64);
+                CLGAC(id, __text + 944 /* "INDEXED" */, 7, indexd, 64);
                 id_value = *id;
 
-                if (IsEqual(indexd, 64, _text + 952 /* "YES" */, 3))
+                if (IsEqual(indexd, 64, __text + 952 /* "YES" */, 3))
                 {
-                    Assign(values + (i_value - 1) * 80 + 19, 61, _text + 13136 /* "(Indexed)" */, 9);
+                    Assign(values + (i_value - 1) * 80 + 19, 61, __text + 13136 /* "(Indexed)" */, 9);
                 }
             }
 
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -989,9 +989,9 @@ public unsafe partial class InspektMain
             numfnd_value = *numfnd;
             p_value = *p;
             found_value = *found;
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
 
-            _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+            _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
             *i = i_value;
             *id = id_value;
             *n = n_value;
@@ -1019,7 +1019,7 @@ public unsafe partial class InspektMain
         p_value = *p;
         found_value = *found;
 
-        _SpiceLib.CHKOUT(_text + 12072 /* "NSPSHO" */, 6);
+        _SpiceLib.CHKOUT(__text + 12072 /* "NSPSHO" */, 6);
         *i = i_value;
         *id = id_value;
         *n = n_value;

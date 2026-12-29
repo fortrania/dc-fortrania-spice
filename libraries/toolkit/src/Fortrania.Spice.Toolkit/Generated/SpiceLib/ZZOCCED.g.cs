@@ -368,7 +368,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int noocc = 0;
         const double ntol = 1E-14;
         const double dtol = 1E-12;
@@ -378,78 +378,78 @@ public unsafe partial class SpiceLib
         const int partl2 = 1;
         int zzocced = 0;
         double angcmp = 0;
-        byte* _locals = _region.Start + 4096;
+        byte* __locals = _region.Start + 4096;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1496];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1496];
+            __locals = __onStack;
         }
-        double* bigctr = (double*)_locals;
+        double* bigctr = (double*)__locals;
         double bigr = 0;
-        double* ctrs = (double*)(_locals + 24);
-        double* dist = (double*)(_locals + 72);
-        double* invray = (double*)(_locals + 88);
+        double* ctrs = (double*)(__locals + 24);
+        double* dist = (double*)(__locals + 72);
+        double* invray = (double*)(__locals + 88);
         double level = 0;
-        double* limb = (double*)(_locals + 112);
-        double* lmbctr = (double*)(_locals + 184);
-        double* lmbmaj = (double*)(_locals + 208);
-        double* lmbmin = (double*)(_locals + 232);
-        double* lplane = (double*)(_locals + 256);
-        double* lnorml = (double*)(_locals + 288);
+        double* limb = (double*)(__locals + 112);
+        double* lmbctr = (double*)(__locals + 184);
+        double* lmbmaj = (double*)(__locals + 208);
+        double* lmbmin = (double*)(__locals + 232);
+        double* lplane = (double*)(__locals + 256);
+        double* lnorml = (double*)(__locals + 288);
         double majlen = 0;
-        double* maxang = (double*)(_locals + 312);
-        double* maxpt = (double*)(_locals + 328);
-        double* maxrad = (double*)(_locals + 352);
+        double* maxang = (double*)(__locals + 312);
+        double* maxpt = (double*)(__locals + 328);
+        double* maxrad = (double*)(__locals + 352);
         double maxsep = 0;
-        double* minang = (double*)(_locals + 368);
+        double* minang = (double*)(__locals + 368);
         double minlen = 0;
-        double* minpt = (double*)(_locals + 384);
-        double* minrad = (double*)(_locals + 408);
+        double* minpt = (double*)(__locals + 384);
+        double* minrad = (double*)(__locals + 408);
         double minsep = 0;
-        double* minvec = (double*)(_locals + 424);
-        double* r = (double*)(_locals + 448);
-        double* raydir = (double*)(_locals + 496);
-        double* rmat = (double*)(_locals + 520);
-        double* sclmat = (double*)(_locals + 664);
-        double* sclrot = (double*)(_locals + 736);
-        double* smlctr = (double*)(_locals + 808);
-        double* smldir = (double*)(_locals + 832);
-        double* smlmaj = (double*)(_locals + 856);
-        double* smlmat = (double*)(_locals + 880);
-        double* smlmin = (double*)(_locals + 952);
-        double* smlvu = (double*)(_locals + 976);
-        double* t12pos = (double*)(_locals + 1000);
-        double* t1opos = (double*)(_locals + 1024);
+        double* minvec = (double*)(__locals + 424);
+        double* r = (double*)(__locals + 448);
+        double* raydir = (double*)(__locals + 496);
+        double* rmat = (double*)(__locals + 520);
+        double* sclmat = (double*)(__locals + 664);
+        double* sclrot = (double*)(__locals + 736);
+        double* smlctr = (double*)(__locals + 808);
+        double* smldir = (double*)(__locals + 832);
+        double* smlmaj = (double*)(__locals + 856);
+        double* smlmat = (double*)(__locals + 880);
+        double* smlmin = (double*)(__locals + 952);
+        double* smlvu = (double*)(__locals + 976);
+        double* t12pos = (double*)(__locals + 1000);
+        double* t1opos = (double*)(__locals + 1024);
         double t2sep = 0;
         double tilt = 0;
-        double* tmpctr = (double*)(_locals + 1048);
-        double* tmpmaj = (double*)(_locals + 1072);
-        double* tmpmin = (double*)(_locals + 1096);
-        double* tpos = (double*)(_locals + 1120);
+        double* tmpctr = (double*)(__locals + 1048);
+        double* tmpmaj = (double*)(__locals + 1072);
+        double* tmpmin = (double*)(__locals + 1096);
+        double* tpos = (double*)(__locals + 1120);
         double trgsep = 0;
         double ttdist = 0;
         double uasize = 0;
         double ubdist = 0;
-        double* view = (double*)(_locals + 1168);
+        double* view = (double*)(__locals + 1168);
         double vph = 0;
-        double* vpproj = (double*)(_locals + 1192);
+        double* vpproj = (double*)(__locals + 1192);
         double xasep = 0;
-        double* xdist = (double*)(_locals + 1216);
-        double* xlimb = (double*)(_locals + 1232);
-        double* xr = (double*)(_locals + 1304);
-        double* xsmlvu = (double*)(_locals + 1376);
-        double* xtpos = (double*)(_locals + 1400);
-        double* xview = (double*)(_locals + 1448);
-        double* xvwtrg = (double*)(_locals + 1472);
+        double* xdist = (double*)(__locals + 1216);
+        double* xlimb = (double*)(__locals + 1232);
+        double* xr = (double*)(__locals + 1304);
+        double* xsmlvu = (double*)(__locals + 1376);
+        double* xtpos = (double*)(__locals + 1400);
+        double* xview = (double*)(__locals + 1448);
+        double* xvwtrg = (double*)(__locals + 1472);
         int bigidx = 0;
         int frtidx = 0;
         int i = 0;
         int s = 0;
         int smlidx = 0;
         int sfront = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Overview
@@ -601,7 +601,7 @@ public unsafe partial class SpiceLib
             return zzocced;
         }
 
-        _CHKIN_core(_text + 230944 /* "ZZOCCED" */, 7);
+        _CHKIN_core(__text + 230944 /* "ZZOCCED" */, 7);
 
         //
         // Extract the radii of the targets from the semi-axis vectors.
@@ -630,11 +630,11 @@ public unsafe partial class SpiceLib
         //
         if ((minrad[0] <= 0.0) || (minrad[1] <= 0.0))
         {
-            SETMSG(_text + 230952 /* "Minimum radii of bodies 1 and 2 are #, #. Target radii must be positive." */, 72);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minrad[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minrad[1]);
-            SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+            SETMSG(__text + 230952 /* "Minimum radii of bodies 1 and 2 are #, #. Target radii must be positive." */, 72);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minrad[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minrad[1]);
+            SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+            _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
             return zzocced;
         }
 
@@ -653,10 +653,10 @@ public unsafe partial class SpiceLib
 
             if (dist[i - 1] == 0.0)
             {
-                SETMSG(_text + 231032 /* "Center of object # coincides with the viewing point." */, 52);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                SETMSG(__text + 231032 /* "Center of object # coincides with the viewing point." */, 52);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
         }
@@ -668,13 +668,13 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 2; i += 1)
         {
-            if (!_ISROT_core(&rmat[i * 9 - 9], Arg(&_d1, ntol), Arg(&_d2, dtol)))
+            if (!_ISROT_core(&rmat[i * 9 - 9], Arg(&__d1, ntol), Arg(&__d2, dtol)))
             {
-                SETMSG(_text + 231088 /* "Matrix derived by unitizing columns of semi-axis matrix SEMAX# is not a rotation matrix.  The determinant of this matrix is #." */, 126);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, DET(&rmat[i * 9 - 9])));
-                SIGERR(_text + 84560 /* "SPICE(NOTAROTATION)" */, 19);
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                SETMSG(__text + 231088 /* "Matrix derived by unitizing columns of semi-axis matrix SEMAX# is not a rotation matrix.  The determinant of this matrix is #." */, 126);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, DET(&rmat[i * 9 - 9])));
+                SIGERR(__text + 84560 /* "SPICE(NOTAROTATION)" */, 19);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
         }
@@ -691,9 +691,9 @@ public unsafe partial class SpiceLib
         //
         if (ttdist <= (minrad[0] + minrad[1]))
         {
-            SETMSG(_text + 231216 /* "Targets must be non-intersecting, but  spheres inscribed in the targets intersect." */, 82);
-            SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-            _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+            SETMSG(__text + 231216 /* "Targets must be non-intersecting, but  spheres inscribed in the targets intersect." */, 82);
+            SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+            _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
             return zzocced;
         }
 
@@ -718,11 +718,11 @@ public unsafe partial class SpiceLib
 
             if (level < 1.0)
             {
-                SETMSG(_text + 231304 /* "Viewpoint is inside target #; level surface parameter = #." */, 58);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &level);
-                SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                SETMSG(__text + 231304 /* "Viewpoint is inside target #; level surface parameter = #." */, 58);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &level);
+                SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
         }
@@ -734,11 +734,11 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 2; i += 1)
         {
-            minang[i - 1] = DASINE(Arg(&_d1, minrad[i - 1] / dist[i - 1]), Arg(&_d2, atol));
+            minang[i - 1] = DASINE(Arg(&__d1, minrad[i - 1] / dist[i - 1]), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
 
@@ -754,11 +754,11 @@ public unsafe partial class SpiceLib
                 // The viewing point is outside the sphere; we use the sphere
                 // to define the maximum angular radius.
                 //
-                maxang[i - 1] = DASINE(Arg(&_d1, maxrad[i - 1] / dist[i - 1]), Arg(&_d2, atol));
+                maxang[i - 1] = DASINE(Arg(&__d1, maxrad[i - 1] / dist[i - 1]), Arg(&__d2, atol));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                    _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                     return zzocced;
                 }
             }
@@ -857,7 +857,7 @@ public unsafe partial class SpiceLib
         {
             zzocced = noocc;
 
-            _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+            _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
             return zzocced;
         }
 
@@ -978,7 +978,7 @@ public unsafe partial class SpiceLib
                     //
                     // We've found the occultation type, so we're done.
                     //
-                    _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                    _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                     return zzocced;
                 }
             }
@@ -999,7 +999,7 @@ public unsafe partial class SpiceLib
                 //
                 zzocced = s * partl2;
 
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
 
@@ -1074,7 +1074,7 @@ public unsafe partial class SpiceLib
         // components by the reciprocals of the respective semi-axis
         // lengths of the large ellipsoid.
         //
-        CLEARD(Arg(&_i1, 9), sclmat);
+        CLEARD(Arg(&__i1, 9), sclmat);
 
         sclmat[0] = 1.0 / r[bigidx * 3 - 3];
         sclmat[4] = 1.0 / r[bigidx * 3 - 2];
@@ -1133,11 +1133,11 @@ public unsafe partial class SpiceLib
         // limb of the small ellipsoid.  The output MINPT is the limb
         // point at which the minimum angular separation is attained.
         //
-        _ZZASRYEL_core(_text + 153336 /* "MIN" */, 3, xlimb, xview, raydir, &minsep, minpt);
+        _ZZASRYEL_core(__text + 153336 /* "MIN" */, 3, xlimb, xview, raydir, &minsep, minpt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+            _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
             return zzocced;
         }
 
@@ -1152,11 +1152,11 @@ public unsafe partial class SpiceLib
         // greater than or equal to 1, we'll use a safe arcsine
         // computation.
         //
-        uasize = DASINE(Arg(&_d1, 1.0 / bigr), Arg(&_d2, atol));
+        uasize = DASINE(Arg(&__d1, 1.0 / bigr), Arg(&__d2, atol));
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+            _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
             return zzocced;
         }
 
@@ -1174,7 +1174,7 @@ public unsafe partial class SpiceLib
             //
             zzocced = noocc;
 
-            _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+            _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
             return zzocced;
         }
 
@@ -1311,11 +1311,11 @@ public unsafe partial class SpiceLib
                 // ellipsoid, but it's guaranteed to block the small
                 // ellipsoid.
                 //
-                maxang[smlidx - 1] = DASINE(Arg(&_d1, majlen / xdist[smlidx - 1]), Arg(&_d2, atol));
+                maxang[smlidx - 1] = DASINE(Arg(&__d1, majlen / xdist[smlidx - 1]), Arg(&__d2, atol));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                    _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                     return zzocced;
                 }
             }
@@ -1437,7 +1437,7 @@ public unsafe partial class SpiceLib
                     zzocced = s * total2;
                 }
 
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
 
@@ -1453,7 +1453,7 @@ public unsafe partial class SpiceLib
                 //
                 zzocced = s * partl2;
 
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
 
@@ -1464,11 +1464,11 @@ public unsafe partial class SpiceLib
             // emanating from the viewing point and passing through the
             // center of the sphere.
             //
-            _ZZASRYEL_core(_text + 153344 /* "MAX" */, 3, xlimb, xview, raydir, &maxsep, maxpt);
+            _ZZASRYEL_core(__text + 153344 /* "MAX" */, 3, xlimb, xview, raydir, &maxsep, maxpt);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+                _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
                 return zzocced;
             }
 
@@ -1531,7 +1531,7 @@ public unsafe partial class SpiceLib
         // ZZOCCED has been set.
         //
 
-        _CHKOUT_core(_text + 230944 /* "ZZOCCED" */, 7);
+        _CHKOUT_core(__text + 230944 /* "ZZOCCED" */, 7);
         return zzocced;
     }
 
@@ -1539,14 +1539,14 @@ public unsafe partial class SpiceLib
     private int _ZZOCCED_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
         // ZZOCCED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZOCCED_core(viewpt, centr1, semax1, centr2, semax2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

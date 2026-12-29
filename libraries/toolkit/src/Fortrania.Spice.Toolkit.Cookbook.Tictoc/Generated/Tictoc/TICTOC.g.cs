@@ -33,17 +33,17 @@ public unsafe partial class TictocMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TICTOC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(560);
-        byte* utc = _state + 136;
-        Assign(utc, 40, _text /* "9 JAN 1986 03:12:59.22451" */, 25);
-        Assign(utc + 40, 40, _text + 32 /* "1/9/86 3:12:59.22451" */, 20);
-        Assign(utc + 80, 40, _text + 56 /* "86-365//12:00" */, 13);
-        Assign(utc + 120, 40, _text + 72 /* "JD 2451545" */, 10);
-        Assign(utc + 160, 40, _text + 88 /* "77 JUL 1" */, 8);
-        Assign(utc + 200, 40, _text + 104 /* "1 JUL '29" */, 9);
-        _state_TICTOC = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(560);
+        byte* utc = __state + 136;
+        Assign(utc, 40, __text /* "9 JAN 1986 03:12:59.22451" */, 25);
+        Assign(utc + 40, 40, __text + 32 /* "1/9/86 3:12:59.22451" */, 20);
+        Assign(utc + 80, 40, __text + 56 /* "86-365//12:00" */, 13);
+        Assign(utc + 120, 40, __text + 72 /* "JD 2451545" */, 10);
+        Assign(utc + 160, 40, __text + 88 /* "77 JUL 1" */, 8);
+        Assign(utc + 200, 40, __text + 104 /* "1 JUL '29" */, 9);
+        _state_TICTOC = __state;
+        return __state;
     }
 
     // $Procedure      TICTOC ( UTC and ET time conversion. )
@@ -196,53 +196,53 @@ public unsafe partial class TictocMain
         // Initial values --- example UTC time strings
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncases = 6;
-        byte* _state = _state_TICTOC;
-        if (_state == null)
+        byte* __state = _state_TICTOC;
+        if (__state == null)
         {
-            _state = _load_TICTOC();
+            __state = _load_TICTOC();
         }
-        byte* contin = _state + 0;
-        byte* format = _state + 1;
-        byte* kernel = _state + 8;
-        byte* utc = _state + 136;
-        byte* utcstr = _state + 376;
-        byte* line = _state + 416;
-        double* et = (double*)(_state + 544);
-        int* i = (int*)(_state + 552);
-        int* prec = (int*)(_state + 556);
-        byte* _locals = _region.Start;
+        byte* contin = __state + 0;
+        byte* format = __state + 1;
+        byte* kernel = __state + 8;
+        byte* utc = __state + 136;
+        byte* utcstr = __state + 376;
+        byte* line = __state + 416;
+        double* et = (double*)(__state + 544);
+        int* i = (int*)(__state + 552);
+        int* prec = (int*)(__state + 556);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
         //
         // Introduction.
         //
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 128 /* "                 Welcome to TICTOC" */, 34);
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 168 /* "This program demonstrates the use of the SPICELIB" */, 49);
-        _SpiceLib.TOSTDO(_text + 224 /* "time conversion utility routines: STR2ET and ET2UTC." */, 52);
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 128 /* "                 Welcome to TICTOC" */, 34);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 168 /* "This program demonstrates the use of the SPICELIB" */, 49);
+        _SpiceLib.TOSTDO(__text + 224 /* "time conversion utility routines: STR2ET and ET2UTC." */, 52);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
 
         //
         // Get the leapseconds Kernel file name from the user.
         //
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 280 /* "Enter the name of a leapseconds kernel file: " */, 45, kernel, 128);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 280 /* "Enter the name of a leapseconds kernel file: " */, 45, kernel, 128);
 
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 328 /* "Working ... Please wait." */, 24);
-        _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 328 /* "Working ... Please wait." */, 24);
+        _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
 
         //
         // Load the leapseconds kernel file into the kernel pool.
@@ -253,19 +253,19 @@ public unsafe partial class TictocMain
 
         while (i_value <= ncases)
         {
-            _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-            _SpiceLib.TOSTDO(Concat(_s1, 71).Add(_text + 360 /* "      Example UTC time      :  " */, 31).Add(utc + (i_value - 1) * 40, 40).End(&_i1), _i1);
+            _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+            _SpiceLib.TOSTDO(Concat(__s1, 71).Add(__text + 360 /* "      Example UTC time      :  " */, 31).Add(utc + (i_value - 1) * 40, 40).End(&__i1), __i1);
 
             //
             // Convert the UTC string to ET.
             //
             _SpiceLib.STR2ET(utc + (i_value - 1) * 40, 40, et);
 
-            _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-            Assign(line, 128, _text + 392 /* "      Corresponding ET      :  #" */, 32);
-            _SpiceLib.REPMD(line, 128, _text + 432 /* "#" */, 1, et, Arg(&_i1, 9), line, 128);
+            _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+            Assign(line, 128, __text + 392 /* "      Corresponding ET      :  #" */, 32);
+            _SpiceLib.REPMD(line, 128, __text + 432 /* "#" */, 1, et, Arg(&__i1, 9), line, 128);
             _SpiceLib.TOSTDO(line, 128);
-            _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
 
             //
             // Convert ET back to UTC and display the three different UTC
@@ -274,22 +274,22 @@ public unsafe partial class TictocMain
             *prec = 3;
             *format = (byte)'C';
             _SpiceLib.ET2UTC(et, format, 1, prec, utcstr, 40);
-            _SpiceLib.TOSTDO(Concat(_s1, 71).Add(_text + 440 /* "      UTC calendar format   :  " */, 31).Add(utcstr, 40).End(&_i1), _i1);
+            _SpiceLib.TOSTDO(Concat(__s1, 71).Add(__text + 440 /* "      UTC calendar format   :  " */, 31).Add(utcstr, 40).End(&__i1), __i1);
 
             *format = (byte)'D';
             _SpiceLib.ET2UTC(et, format, 1, prec, utcstr, 40);
-            _SpiceLib.TOSTDO(Concat(_s1, 71).Add(_text + 472 /* "      UTC day of year format:  " */, 31).Add(utcstr, 40).End(&_i1), _i1);
+            _SpiceLib.TOSTDO(Concat(__s1, 71).Add(__text + 472 /* "      UTC day of year format:  " */, 31).Add(utcstr, 40).End(&__i1), __i1);
 
             *format = (byte)'J';
             _SpiceLib.ET2UTC(et, format, 1, prec, utcstr, 40);
-            _SpiceLib.TOSTDO(Concat(_s1, 71).Add(_text + 504 /* "      UTC Julian date format:  " */, 31).Add(utcstr, 40).End(&_i1), _i1);
+            _SpiceLib.TOSTDO(Concat(__s1, 71).Add(__text + 504 /* "      UTC Julian date format:  " */, 31).Add(utcstr, 40).End(&__i1), __i1);
 
             i_value = i_value + 1;
 
             if (i_value <= ncases)
             {
-                _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
-                _SpiceLib.PROMPT(_text + 536 /* "Continue? (Enter Y or N): " */, 26, contin, 1);
+                _SpiceLib.TOSTDO(__text + 120 /* " " */, 1);
+                _SpiceLib.PROMPT(__text + 536 /* "Continue? (Enter Y or N): " */, 26, contin, 1);
 
                 //
                 // Check for a lowercase Y, if so, then convert to uppercase.
@@ -310,7 +310,7 @@ public unsafe partial class TictocMain
             }
         }
 
-        _SpiceLib.BYEBYE(_text + 568 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 568 /* "SUCCESS" */, 7);
         *i = i_value;
     }
 
@@ -318,14 +318,14 @@ public unsafe partial class TictocMain
     private void _TICTOC_scoped()
     {
         // TICTOC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TICTOC_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

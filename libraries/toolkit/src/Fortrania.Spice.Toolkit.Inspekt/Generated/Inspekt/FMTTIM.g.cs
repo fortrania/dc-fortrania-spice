@@ -76,33 +76,33 @@ public unsafe partial class InspektMain
     // What FMTTIM does, reached from its entry and from the cores of the project that call it.
     internal void _FMTTIM_core(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int sclk = 0;
         int found = 0;
         int id = 0;
         int i = 0;
         int outlen = 0;
-        byte* _locals = _region.Start + 64176;
+        byte* __locals = _region.Start + 64176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        byte* kervar = _locals;
-        byte* tmpstr = _locals + 80;
-        int _i1 = 0;
-        _SpiceLib.CHKIN(_text + 2992 /* "FMTTIM" */, 6);
+        byte* kervar = __locals;
+        byte* tmpstr = __locals + 80;
+        int __i1 = 0;
+        _SpiceLib.CHKIN(__text + 2992 /* "FMTTIM" */, 6);
 
         //
         // Is the desired output an SCLK string? If it is, which spacecraft
         // are we dealing with?
         //
-        if (_SpiceLib.EQSTR(format, format_len, _text + 3000 /* "MOSCLK" */, 6))
+        if (_SpiceLib.EQSTR(format, format_len, __text + 3000 /* "MOSCLK" */, 6))
         {
             id = -94;
             sclk = 1;
         }
-        else if (_SpiceLib.EQSTR(format, format_len, _text + 3008 /* "GLLSCLK" */, 7))
+        else if (_SpiceLib.EQSTR(format, format_len, __text + 3008 /* "GLLSCLK" */, 7))
         {
             id = -77;
             sclk = 1;
@@ -119,17 +119,17 @@ public unsafe partial class InspektMain
         //
         if (sclk != 0)
         {
-            Assign(kervar, 80, _text + 3016 /* "SCLK_DATA_TYPE_#" */, 16);
-            _SpiceLib.REPMI(kervar, 80, _text + 704 /* "#" */, 1, Arg(&_i1, -id), kervar, 80);
+            Assign(kervar, 80, __text + 3016 /* "SCLK_DATA_TYPE_#" */, 16);
+            _SpiceLib.REPMI(kervar, 80, __text + 704 /* "#" */, 1, Arg(&__i1, -id), kervar, 80);
 
             _SpiceLib.EXPOOL(kervar, 80, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 3040 /* "The SCLK kernel file for body # was not loaded. Please load it. " */, 64);
-                _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &id);
-                _SpiceLib.SIGERR(_text + 3112 /* "SPICE(KERNELNOTLOADED)" */, 22);
-                _SpiceLib.CHKOUT(_text + 2992 /* "FMTTIM" */, 6);
+                _SpiceLib.SETMSG(__text + 3040 /* "The SCLK kernel file for body # was not loaded. Please load it. " */, 64);
+                _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, &id);
+                _SpiceLib.SIGERR(__text + 3112 /* "SPICE(KERNELNOTLOADED)" */, 22);
+                _SpiceLib.CHKOUT(__text + 2992 /* "FMTTIM" */, 6);
                 return;
             }
             else
@@ -140,8 +140,8 @@ public unsafe partial class InspektMain
 
                 if (_SpiceLib.RTRIM(tmpstr, 132) > outlen)
                 {
-                    int _last1 = outlen;
-                    for (i = 1; i <= _last1; i += 1)
+                    int __last1 = outlen;
+                    for (i = 1; i <= __last1; i += 1)
                     {
                         *(@string + i - 1) = (byte)'*';
                     }
@@ -159,13 +159,13 @@ public unsafe partial class InspektMain
             // to see if the leapseconds kernel file has been loaded. If not,
             // it's an error.
             //
-            _SpiceLib.EXPOOL(_text + 3136 /* "DELTET/DELTA_AT" */, 15, &found);
+            _SpiceLib.EXPOOL(__text + 3136 /* "DELTET/DELTA_AT" */, 15, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 3152 /* "The leapseconds kernel file was not loaded." */, 43);
-                _SpiceLib.SIGERR(_text + 3200 /* "SPICE(NOKERNELLOADED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 2992 /* "FMTTIM" */, 6);
+                _SpiceLib.SETMSG(__text + 3152 /* "The leapseconds kernel file was not loaded." */, 43);
+                _SpiceLib.SIGERR(__text + 3200 /* "SPICE(NOKERNELLOADED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 2992 /* "FMTTIM" */, 6);
                 return;
             }
 
@@ -173,21 +173,21 @@ public unsafe partial class InspektMain
             // For some requested time formats we'll just use a format that
             // we know is correct.
             //
-            if (_SpiceLib.EQSTR(format, format_len, _text + 3224 /* "UTC" */, 3))
+            if (_SpiceLib.EQSTR(format, format_len, __text + 3224 /* "UTC" */, 3))
             {
-                _SpiceLib.TIMOUT(et, _text + 3232 /* "YYYY-MON-DD HR:MN:SC ::RND" */, 26, tmpstr, 132);
+                _SpiceLib.TIMOUT(et, __text + 3232 /* "YYYY-MON-DD HR:MN:SC ::RND" */, 26, tmpstr, 132);
             }
-            else if (_SpiceLib.EQSTR(format, format_len, _text + 3264 /* "JED" */, 3))
+            else if (_SpiceLib.EQSTR(format, format_len, __text + 3264 /* "JED" */, 3))
             {
-                _SpiceLib.TIMOUT(et, _text + 3272 /* "JD.##### ::TDB ::RND" */, 20, tmpstr, 132);
+                _SpiceLib.TIMOUT(et, __text + 3272 /* "JD.##### ::TDB ::RND" */, 20, tmpstr, 132);
             }
-            else if (_SpiceLib.EQSTR(format, format_len, _text + 3296 /* "ISO" */, 3))
+            else if (_SpiceLib.EQSTR(format, format_len, __text + 3296 /* "ISO" */, 3))
             {
-                _SpiceLib.TIMOUT(et, _text + 3304 /* "YYYY-MM-DDTHR:MN:SC ::RND" */, 25, tmpstr, 132);
+                _SpiceLib.TIMOUT(et, __text + 3304 /* "YYYY-MM-DDTHR:MN:SC ::RND" */, 25, tmpstr, 132);
             }
-            else if (_SpiceLib.EQSTR(format, format_len, _text + 3336 /* "ISODOY" */, 6))
+            else if (_SpiceLib.EQSTR(format, format_len, __text + 3336 /* "ISODOY" */, 6))
             {
-                _SpiceLib.TIMOUT(et, _text + 3344 /* "YYYY-DOYTHR:MN:SC ::RND" */, 23, tmpstr, 132);
+                _SpiceLib.TIMOUT(et, __text + 3344 /* "YYYY-DOYTHR:MN:SC ::RND" */, 23, tmpstr, 132);
             }
             else
             {
@@ -199,8 +199,8 @@ public unsafe partial class InspektMain
 
             if (_SpiceLib.RTRIM(tmpstr, 132) > outlen)
             {
-                int _last2 = outlen;
-                for (i = 1; i <= _last2; i += 1)
+                int __last2 = outlen;
+                for (i = 1; i <= __last2; i += 1)
                 {
                     *(@string + i - 1) = (byte)'*';
                 }
@@ -211,7 +211,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 2992 /* "FMTTIM" */, 6);
+        _SpiceLib.CHKOUT(__text + 2992 /* "FMTTIM" */, 6);
         return;
     }
 
@@ -219,14 +219,14 @@ public unsafe partial class InspektMain
     private void _FMTTIM_scoped(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
         // FMTTIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FMTTIM_core(et, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

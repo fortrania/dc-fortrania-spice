@@ -33,34 +33,34 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSCAD01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(544);
-        byte* namlst = _state + 0;
-        int* kvmaxn = (int*)(_state + 512);
-        int* ibix = (int*)(_state + 480);
-        Assign(namlst, 60, _text + 99704 /* "SCLK01_COEFFICIENTS" */, 19);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(544);
+        byte* namlst = __state + 0;
+        int* kvmaxn = (int*)(__state + 512);
+        int* ibix = (int*)(__state + 480);
+        Assign(namlst, 60, __text + 99704 /* "SCLK01_COEFFICIENTS" */, 19);
         kvmaxn[0] = 300000;
         ibix[0] = 6;
-        Assign(namlst + 60, 60, _text + 99728 /* "SCLK_PARTITION_START" */, 20);
+        Assign(namlst + 60, 60, __text + 99728 /* "SCLK_PARTITION_START" */, 20);
         kvmaxn[1] = 9999;
         ibix[1] = 7;
-        Assign(namlst + 120, 60, _text + 99752 /* "SCLK_PARTITION_END" */, 18);
+        Assign(namlst + 120, 60, __text + 99752 /* "SCLK_PARTITION_END" */, 18);
         kvmaxn[2] = 9999;
         ibix[2] = 8;
-        Assign(namlst + 180, 60, _text + 99792 /* "SCLK01_OFFSETS" */, 14);
+        Assign(namlst + 180, 60, __text + 99792 /* "SCLK01_OFFSETS" */, 14);
         kvmaxn[3] = 10;
         ibix[3] = 10;
-        Assign(namlst + 240, 60, _text + 99808 /* "SCLK01_MODULI" */, 13);
+        Assign(namlst + 240, 60, __text + 99808 /* "SCLK01_MODULI" */, 13);
         kvmaxn[4] = 10;
         ibix[4] = 9;
-        Assign(namlst + 300, 60, _text + 99776 /* "SCLK01_N_FIELDS" */, 15);
+        Assign(namlst + 300, 60, __text + 99776 /* "SCLK01_N_FIELDS" */, 15);
         kvmaxn[5] = 1;
-        Assign(namlst + 360, 60, _text + 99824 /* "SCLK01_OUTPUT_DELIM" */, 19);
+        Assign(namlst + 360, 60, __text + 99824 /* "SCLK01_OUTPUT_DELIM" */, 19);
         kvmaxn[6] = 1;
-        Assign(namlst + 420, 60, _text + 99872 /* "SCLK01_TIME_SYSTEM" */, 18);
+        Assign(namlst + 420, 60, __text + 99872 /* "SCLK01_TIME_SYSTEM" */, 18);
         kvmaxn[7] = 1;
-        _state_ZZSCAD01 = _state;
-        return _state;
+        _state_ZZSCAD01 = __state;
+        return __state;
     }
 
     // $Procedure ZZSCAD01 ( SPICE private, add clock to database, type 01 )
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nkitem = 8;
         const int ibufsz = 1000;
         const int nivals = 10;
@@ -353,29 +353,29 @@ public unsafe partial class SpiceLib
         const int preidx = 3;
         const int ixncof = 4;
         const int ixnprt = 5;
-        byte* _state = _state_ZZSCAD01;
-        if (_state == null)
+        byte* __state = _state_ZZSCAD01;
+        if (__state == null)
         {
-            _state = _load_ZZSCAD01();
+            __state = _load_ZZSCAD01();
         }
-        byte* namlst = _state + 0;
-        int* ibix = (int*)(_state + 480);
-        int* kvmaxn = (int*)(_state + 512);
-        byte* _locals = _region.Start + 373792;
+        byte* namlst = __state + 0;
+        int* ibix = (int*)(__state + 480);
+        int* kvmaxn = (int*)(__state + 512);
+        byte* __locals = _region.Start + 373792;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[552];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[552];
+            __locals = __onStack;
         }
-        byte* kvtype = _locals + 32;
-        byte* kvname = _locals + 40;
-        byte* shrtms = _locals + 520;
+        byte* kvtype = __locals + 32;
+        byte* kvname = __locals + 40;
+        byte* shrtms = __locals + 520;
         int dpbase = 0;
         int dproom = 0;
         int i = 0;
         int ibase = 0;
         int iroom = 0;
-        int* kvsize = (int*)_locals;
+        int* kvsize = (int*)__locals;
         int n = 0;
         int ncoeff = 0;
         int ndpval = 0;
@@ -389,7 +389,7 @@ public unsafe partial class SpiceLib
         int prvsc = 0;
         int found = 0;
         int @new = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int sc_value = *sc;
         if (RETURN())
@@ -397,7 +397,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 240864 /* "ZZSCAD01" */, 8);
+        _CHKIN_core(__text + 240864 /* "ZZSCAD01" */, 8);
 
         //
         // Make up a list of names of kernel variables that we'll use.
@@ -405,12 +405,12 @@ public unsafe partial class SpiceLib
         // require the addition of a spacecraft code suffix.  For the
         // rest of the names, we'll have to add the suffix.
         //
-        MOVEC(namlst, 60, Arg(&_i1, nkitem), kvname, 60);
+        MOVEC(namlst, 60, Arg(&__i1, nkitem), kvname, 60);
 
         for (i = 1; i <= nkitem; i += 1)
         {
-            SUFFIX(_text + 100040 /* "_#" */, 2, Arg(&_i1, 0), kvname + (i - 1) * 60, 60);
-            _REPMI_core(kvname + (i - 1) * 60, 60, _text + 992 /* "#" */, 1, Arg(&_i1, -sc_value), kvname + (i - 1) * 60, 60);
+            SUFFIX(__text + 100040 /* "_#" */, 2, Arg(&__i1, 0), kvname + (i - 1) * 60, 60);
+            _REPMI_core(kvname + (i - 1) * 60, 60, __text + 992 /* "#" */, 1, Arg(&__i1, -sc_value), kvname + (i - 1) * 60, 60);
         }
 
         //
@@ -437,7 +437,7 @@ public unsafe partial class SpiceLib
             // This code should be unreachable but is provided for safety.
             //
             ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
-            _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+            _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
             return;
         }
 
@@ -455,14 +455,14 @@ public unsafe partial class SpiceLib
 
             ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-            SETMSG(_text + 240880 /* "IROOM was #; must be in range #:#. IFREE was #; must be in range 1:#." */, 69);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iroom);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nivals));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, ibufsz));
-            _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, ibufsz + 1));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+            SETMSG(__text + 240880 /* "IROOM was #; must be in range #:#. IFREE was #; must be in range 1:#." */, 69);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iroom);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nivals));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, ibufsz));
+            _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, ibufsz + 1));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
             return;
         }
 
@@ -480,13 +480,13 @@ public unsafe partial class SpiceLib
 
             ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-            SETMSG(_text + 240952 /* "DPROOM was #; must be in range 0:#. DPFREE was #; must be in range 1:#." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dproom);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, dbufsz));
-            _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, dbufsz + 1));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+            SETMSG(__text + 240952 /* "DPROOM was #; must be in range 0:#. DPFREE was #; must be in range 1:#." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dproom);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, dbufsz));
+            _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, dbufsz + 1));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
             return;
         }
 
@@ -505,17 +505,17 @@ public unsafe partial class SpiceLib
         //    -  The output delimiter code
         //    -  The parallel time system code (optional; defaults to TDB)
         //
-        _SCLI01_core(namlst + 5 * 60, 60, sc, Arg(&_i1, 1), &n, &intbuf[ibase + ixnfld - 1]);
+        _SCLI01_core(namlst + 5 * 60, 60, sc, Arg(&__i1, 1), &n, &intbuf[ibase + ixnfld - 1]);
         sc_value = *sc;
-        _SCLI01_core(namlst + 6 * 60, 60, sc, Arg(&_i1, 1), &n, &intbuf[ibase + ixdlim - 1]);
+        _SCLI01_core(namlst + 6 * 60, 60, sc, Arg(&__i1, 1), &n, &intbuf[ibase + ixdlim - 1]);
         sc_value = *sc;
-        _SCLI01_core(namlst + 7 * 60, 60, sc, Arg(&_i1, 1), &nsys, &intbuf[ibase + ixtsys - 1]);
+        _SCLI01_core(namlst + 7 * 60, 60, sc, Arg(&__i1, 1), &nsys, &intbuf[ibase + ixtsys - 1]);
         sc_value = *sc;
 
         if (FAILED())
         {
             ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
-            _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+            _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
             return;
         }
 
@@ -553,7 +553,7 @@ public unsafe partial class SpiceLib
                 //
                 ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-                _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+                _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
                 return;
             }
 
@@ -564,12 +564,12 @@ public unsafe partial class SpiceLib
             {
                 ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-                SETMSG(_text + 241024 /* "Kernel variable # for spacecraft clock # was not found. An SCLK kernel for this clock may not have been loaded." */, 111);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvname + (i - 1) * 60, 60);
-                _ERRINT_core(_text + 992 /* "#" */, 1, sc);
+                SETMSG(__text + 241024 /* "Kernel variable # for spacecraft clock # was not found. An SCLK kernel for this clock may not have been loaded." */, 111);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvname + (i - 1) * 60, 60);
+                _ERRINT_core(__text + 992 /* "#" */, 1, sc);
                 sc_value = *sc;
-                SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+                SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
                 return;
             }
 
@@ -581,31 +581,31 @@ public unsafe partial class SpiceLib
             {
                 ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-                SETMSG(_text + 241136 /* "The number of values associated with the kernel variable # for clock # is #, which exceeds the limit #." */, 103);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvname + (i - 1) * 60, 60);
-                _ERRINT_core(_text + 992 /* "#" */, 1, sc);
+                SETMSG(__text + 241136 /* "The number of values associated with the kernel variable # for clock # is #, which exceeds the limit #." */, 103);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvname + (i - 1) * 60, 60);
+                _ERRINT_core(__text + 992 /* "#" */, 1, sc);
                 sc_value = *sc;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &kvsize[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &kvmaxn[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &kvsize[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &kvmaxn[i - 1]);
 
                 //
                 // Customize the short error message a bit.
                 //
                 if (i == cofidx)
                 {
-                    Assign(shrtms, 25, _text + 241240 /* "SPICE(TOOMANYCOEFFS)" */, 20);
+                    Assign(shrtms, 25, __text + 241240 /* "SPICE(TOOMANYCOEFFS)" */, 20);
                 }
                 else if ((i == prsidx) || (i == preidx))
                 {
-                    Assign(shrtms, 25, _text + 241264 /* "SPICE(TOOMANYPARTITIONS)" */, 24);
+                    Assign(shrtms, 25, __text + 241264 /* "SPICE(TOOMANYPARTITIONS)" */, 24);
                 }
                 else
                 {
-                    Assign(shrtms, 25, _text + 241296 /* "SPICE(KERNELVARTOOLARGE)" */, 24);
+                    Assign(shrtms, 25, __text + 241296 /* "SPICE(KERNELVARTOOLARGE)" */, 24);
                 }
 
                 SIGERR(shrtms, 25);
-                _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+                _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
                 return;
             }
         }
@@ -633,13 +633,13 @@ public unsafe partial class SpiceLib
         {
             ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-            SETMSG(_text + 241328 /* "The numbers of partition start times # and stop times # are unequal for spacecraft clock #." */, 91);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &npartb);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nparte);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
+            SETMSG(__text + 241328 /* "The numbers of partition start times # and stop times # are unequal for spacecraft clock #." */, 91);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &npartb);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nparte);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
             sc_value = *sc;
-            SIGERR(_text + 241424 /* "SPICE(NUMPARTSUNEQUAL)" */, 22);
-            _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+            SIGERR(__text + 241424 /* "SPICE(NUMPARTSUNEQUAL)" */, 22);
+            _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
             return;
         }
         else
@@ -659,13 +659,13 @@ public unsafe partial class SpiceLib
             //
             ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-            SETMSG(_text + 241448 /* "Total number of double precision data values for SCLK # is #; this count exceeds the maximum supported count #." */, 111);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
+            SETMSG(__text + 241448 /* "Total number of double precision data values for SCLK # is #; this count exceeds the maximum supported count #." */, 111);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
             sc_value = *sc;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ndpval);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, dbufsz));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ndpval);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, dbufsz));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
             return;
         }
         else if (ndpval > dproom)
@@ -723,7 +723,7 @@ public unsafe partial class SpiceLib
                 //
                 ZZSCIN01(hdsclk, scpool, clklst, dpfree, ifree, &prvsc);
 
-                _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+                _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
                 return;
             }
 
@@ -739,7 +739,7 @@ public unsafe partial class SpiceLib
         *dpfree = *dpfree + ndpval;
         *ifree = *ifree + nivals;
 
-        _CHKOUT_core(_text + 240864 /* "ZZSCAD01" */, 8);
+        _CHKOUT_core(__text + 240864 /* "ZZSCAD01" */, 8);
         return;
     }
 
@@ -747,14 +747,14 @@ public unsafe partial class SpiceLib
     private void _ZZSCAD01_scoped(int* sc, int* hdsclk, int* scpool, int* clklst, int* dpfree, double* dpbuff, int* ifree, int* intbuf, int* scbase, int* sclkat)
     {
         // ZZSCAD01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSCAD01_core(sc, hdsclk, scpool, clklst, dpfree, dpbuff, ifree, intbuf, scbase, sclkat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

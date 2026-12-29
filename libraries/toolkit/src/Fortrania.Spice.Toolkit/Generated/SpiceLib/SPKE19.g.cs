@@ -263,28 +263,28 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int s19tp0 = 0;
         const int s19ps0 = 12;
         const int s19tp1 = 1;
         const int s19ps1 = 6;
         const int s19tp2 = 2;
         const int s19ps2 = 6;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1632];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1632];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 145088;
+        byte* __large = _region.Start + 145088;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[6336];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[6336];
+            __large = __largeOnStack;
         }
-        double* locrec = (double*)_locals;
-        double* work = (double*)_large;
-        double* vbuff = (double*)(_locals + 1584);
+        double* locrec = (double*)__locals;
+        double* work = (double*)__large;
+        double* vbuff = (double*)(__locals + 1584);
         int from = 0;
         int i = 0;
         int j = 0;
@@ -303,7 +303,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 113416 /* "SPKE19" */, 6);
+        _CHKIN_core(__text + 113416 /* "SPKE19" */, 6);
 
         //
         // Capture the subtype from the record and set the packet size
@@ -325,10 +325,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 113424 /* "Unexpected SPK type 19 subtype found in type 19 record." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-            _CHKOUT_core(_text + 113416 /* "SPKE19" */, 6);
+            SETMSG(__text + 113424 /* "Unexpected SPK type 19 subtype found in type 19 record." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+            _CHKOUT_core(__text + 113416 /* "SPKE19" */, 6);
             return;
         }
 
@@ -347,8 +347,8 @@ public unsafe partial class SpiceLib
 
             for (i = 1; i <= 3; i += 1)
             {
-                int _last2 = n;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = n;
+                for (j = 1; j <= __last2; j += 1)
                 {
                     //
                     // For the Jth input packet, copy the Ith position and
@@ -374,8 +374,8 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= 3; i += 1)
             {
-                int _last4 = n;
-                for (j = 1; j <= _last4; j += 1)
+                int __last4 = n;
+                for (j = 1; j <= __last4; j += 1)
                 {
                     //
                     // For the Jth input packet, copy the Ith position and
@@ -418,8 +418,8 @@ public unsafe partial class SpiceLib
             //
             xstart = 3 + n * packsz;
 
-            int _last5 = packsz;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = packsz;
+            for (i = 1; i <= __last5; i += 1)
             {
                 ystart = 3 + n * (i - 1);
 
@@ -436,8 +436,8 @@ public unsafe partial class SpiceLib
 
             for (i = 1; i <= 3; i += 1)
             {
-                int _last7 = n;
-                for (j = 1; j <= _last7; j += 1)
+                int __last7 = n;
+                for (j = 1; j <= __last7; j += 1)
                 {
                     //
                     // For the Jth input packet, copy the Ith position and
@@ -462,14 +462,14 @@ public unsafe partial class SpiceLib
             //
             // This is a backstop case.
             //
-            SETMSG(_text + 113424 /* "Unexpected SPK type 19 subtype found in type 19 record." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-            _CHKOUT_core(_text + 113416 /* "SPKE19" */, 6);
+            SETMSG(__text + 113424 /* "Unexpected SPK type 19 subtype found in type 19 record." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+            _CHKOUT_core(__text + 113416 /* "SPKE19" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 113416 /* "SPKE19" */, 6);
+        _CHKOUT_core(__text + 113416 /* "SPKE19" */, 6);
         return;
     }
 
@@ -477,14 +477,14 @@ public unsafe partial class SpiceLib
     private void _SPKE19_scoped(double* et, double* record, double* state)
     {
         // SPKE19 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE19_core(et, record, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

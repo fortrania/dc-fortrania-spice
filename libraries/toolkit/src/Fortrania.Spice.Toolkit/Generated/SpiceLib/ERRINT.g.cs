@@ -282,15 +282,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _locals = _region.Start + 374784;
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3696];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3696];
+            __locals = __onStack;
         }
-        byte* lngmsg = _locals;
-        byte* tmpmsg = _locals + 1840;
-        byte* istrng = _locals + 3680;
+        byte* lngmsg = __locals;
+        byte* tmpmsg = __locals + 1840;
+        byte* istrng = __locals + 3680;
         int strpos = 0;
 
         //
@@ -380,14 +380,14 @@ public unsafe partial class SpiceLib
     private void _ERRINT_scoped(byte* marker, int marker_len, int* intnum)
     {
         // ERRINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRINT_core(marker, marker_len, intnum);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -469,15 +469,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 3072;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 3072;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        int* dtime = (int*)_locals;
-        byte* rclock = _locals + 32;
+        int* dtime = (int*)__locals;
+        byte* rclock = __locals + 32;
 
         //
         // Standard SPICE error handling.
@@ -488,7 +488,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 156440 /* "ZZCPUTIM" */, 8);
+            _CHKIN_core(__text + 156440 /* "ZZCPUTIM" */, 8);
         }
 
         DateAndTime(_context, rclock, 12, rclock + 1 * 12, 12, rclock + 2 * 12, 12, dtime);
@@ -507,7 +507,7 @@ public unsafe partial class SpiceLib
         //
         // That's it.
         //
-        _CHKOUT_core(_text + 156440 /* "ZZCPUTIM" */, 8);
+        _CHKOUT_core(__text + 156440 /* "ZZCPUTIM" */, 8);
         return;
     }
 
@@ -515,14 +515,14 @@ public unsafe partial class SpiceLib
     private void _ZZCPUTIM_scoped(double* tvec)
     {
         // ZZCPUTIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCPUTIM_core(tvec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

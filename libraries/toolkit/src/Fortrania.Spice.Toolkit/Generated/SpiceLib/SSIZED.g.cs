@@ -216,7 +216,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lbcell = -5;
         int i = 0;
         if (RETURN())
@@ -225,7 +225,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 126440 /* "SSIZED" */, 6);
+            CHKIN(__text + 126440 /* "SSIZED" */, 6);
         }
 
         //
@@ -233,10 +233,10 @@ public unsafe partial class SpiceLib
         //
         if (*size < 0)
         {
-            SETMSG(_text + 126376 /* "Attempt to set size of cell to invalid value.  The value was #." */, 63);
-            ERRINT(_text + 992 /* "#" */, 1, size);
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 126440 /* "SSIZED" */, 6);
+            SETMSG(__text + 126376 /* "Attempt to set size of cell to invalid value.  The value was #." */, 63);
+            ERRINT(__text + 992 /* "#" */, 1, size);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 126440 /* "SSIZED" */, 6);
             return;
         }
 
@@ -251,7 +251,7 @@ public unsafe partial class SpiceLib
             cell[i + 5] = 0.0;
         }
 
-        CHKOUT(_text + 126440 /* "SSIZED" */, 6);
+        CHKOUT(__text + 126440 /* "SSIZED" */, 6);
         return;
     }
 }

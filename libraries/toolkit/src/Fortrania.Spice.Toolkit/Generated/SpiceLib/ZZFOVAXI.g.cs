@@ -281,24 +281,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 1E-12;
-        byte* _locals = _region.Start + 304;
+        byte* __locals = _region.Start + 304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* cp = (double*)_locals;
+        double* cp = (double*)__locals;
         double limit = 0;
         double sep = 0;
-        double* v = (double*)(_locals + 24);
-        double* uvec = (double*)(_locals + 48);
+        double* v = (double*)(__locals + 24);
+        double* uvec = (double*)(__locals + 48);
         int i = 0;
         int next = 0;
         int ok = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         if (RETURN())
@@ -306,27 +306,27 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 200912 /* "ZZFOVAXI" */, 8);
+        _CHKIN_core(__text + 200912 /* "ZZFOVAXI" */, 8);
 
         //
         // We must have at least 3 boundary vectors.
         //
         if (n_value < 3)
         {
-            SETMSG(_text + 200928 /* "Polygonal FOV requires at least 3 boundary vectors but number supplied for # was #." */, 83);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 200928 /* "Polygonal FOV requires at least 3 boundary vectors but number supplied for # was #." */, 83);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 200912 /* "ZZFOVAXI" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 200912 /* "ZZFOVAXI" */, 8);
             return;
         }
 
         //
         // Check for linearly dependent consecutive boundary vectors.
         //
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Set the index of the next ray. When we get to the
@@ -355,12 +355,12 @@ public unsafe partial class SpiceLib
             //
             if (VZERO(cp))
             {
-                SETMSG(_text + 201016 /* "Polygonal FOV must have linearly independent consecutive boundary but vectors at indices # and # have cross product equal to the zero vector. Instrument is #." */, 158);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &next);
-                _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-                SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                _CHKOUT_core(_text + 200912 /* "ZZFOVAXI" */, 8);
+                SETMSG(__text + 201016 /* "Polygonal FOV must have linearly independent consecutive boundary but vectors at indices # and # have cross product equal to the zero vector. Instrument is #." */, 158);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &next);
+                _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+                SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                _CHKOUT_core(__text + 200912 /* "ZZFOVAXI" */, 8);
                 return;
             }
         }
@@ -370,17 +370,17 @@ public unsafe partial class SpiceLib
         // a candidate axis. In many cases, this simple approach
         // does the trick.
         //
-        CLEARD(Arg(&_i1, 3), axis);
+        CLEARD(Arg(&__i1, 3), axis);
 
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             VHAT(&bounds[i * 3 - 3], uvec);
             VADD(uvec, axis, v);
             VEQU(v, axis);
         }
 
-        VSCLIP(Arg(&_d1, 1.0 / n_value), axis);
+        VSCLIP(Arg(&__d1, 1.0 / n_value), axis);
 
         //
         // If each boundary vector has sufficiently small
@@ -418,7 +418,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 200912 /* "ZZFOVAXI" */, 8);
+                _CHKOUT_core(__text + 200912 /* "ZZFOVAXI" */, 8);
                 return;
             }
         }
@@ -428,7 +428,7 @@ public unsafe partial class SpiceLib
         //
         VHATIP(axis);
 
-        _CHKOUT_core(_text + 200912 /* "ZZFOVAXI" */, 8);
+        _CHKOUT_core(__text + 200912 /* "ZZFOVAXI" */, 8);
         return;
     }
 
@@ -436,14 +436,14 @@ public unsafe partial class SpiceLib
     private void _ZZFOVAXI_scoped(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
         // ZZFOVAXI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFOVAXI_core(inst, inst_len, n, bounds, axis);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

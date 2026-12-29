@@ -184,12 +184,12 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int newoff = 0;
         int number = 0;
         int offset = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -200,7 +200,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53352 /* "PODRGC" */, 6);
+            _SpiceLib.CHKIN(__text + 53352 /* "PODRGC" */, 6);
         }
 
         //
@@ -255,16 +255,16 @@ public unsafe partial class Support
             Assign(pod + 3 * pod_len, pod_len, pod + (offset + 5) * pod_len, pod_len);
             DCODEC(pod + (offset + 5) * pod_len, pod_len, &newoff);
 
-            int _last1 = number;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = number;
+            for (i = 1; i <= __last1; i += 1)
             {
                 Assign(pod + (newoff + i + 5) * pod_len, pod_len, pod + (offset + i + 5) * pod_len, pod_len);
             }
 
-            _SpiceLib.SCARDC(Arg(&_i1, newoff + number), pod, pod_len);
+            _SpiceLib.SCARDC(Arg(&__i1, newoff + number), pod, pod_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 53352 /* "PODRGC" */, 6);
+        _SpiceLib.CHKOUT(__text + 53352 /* "PODRGC" */, 6);
         return;
     }
 }

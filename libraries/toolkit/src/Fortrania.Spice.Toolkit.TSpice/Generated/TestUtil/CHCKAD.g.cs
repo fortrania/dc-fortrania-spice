@@ -223,14 +223,14 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1538296;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1040];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1040];
+            __locals = __onStack;
         }
-        byte* messge = _locals;
+        byte* messge = __locals;
         int i = 0;
         double rel = 0;
         double angle = 0;
@@ -240,21 +240,21 @@ public unsafe partial class TestUtil
         double size1 = 0;
         double size2 = 0;
         int fail = 0;
-        byte* good = _locals + 800;
-        byte* bad = _locals + 920;
+        byte* good = __locals + 800;
+        byte* bad = __locals + 920;
         int valnan = 0;
         int expnan = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double tol_value = *tol;
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
         //
         // Set placeholder message.
         //
-        Assign(messge, 800, _text + 1096 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKAD bug." */, 95);
+        Assign(messge, 800, __text + 1096 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKAD bug." */, 95);
 
         fail = 0;
 
@@ -262,8 +262,8 @@ public unsafe partial class TestUtil
         // Before doing any checks, verify that all array values are not
         // NaN's.
         //
-        int _last1 = *size;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *size;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Test both actual and expected array values to see whether they
@@ -287,29 +287,29 @@ public unsafe partial class TestUtil
                     //
                     // Only EXP(I) is NaN.
                     //
-                    Assign(messge, 800, _text + 1192 /* "The value # of array # was #. The expected value was NaN." */, 57);
-                    _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, &i, messge, 800);
-                    _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &array[i - 1], Arg(&_i1, 14), messge, 800);
+                    Assign(messge, 800, __text + 1192 /* "The value # of array # was #. The expected value was NaN." */, 57);
+                    _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, &i, messge, 800);
+                    _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &array[i - 1], Arg(&__i1, 14), messge, 800);
                 }
                 else if (!(expnan != 0))
                 {
                     //
                     // Only ARRAY(I) is NaN.
                     //
-                    Assign(messge, 800, _text + 1256 /* "The value # of array # was NaN. The expected value was #." */, 57);
-                    _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, &i, messge, 800);
-                    _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &exp[i - 1], Arg(&_i1, 14), messge, 800);
+                    Assign(messge, 800, __text + 1256 /* "The value # of array # was NaN. The expected value was #." */, 57);
+                    _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, &i, messge, 800);
+                    _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &exp[i - 1], Arg(&__i1, 14), messge, 800);
                 }
                 else
                 {
-                    Assign(messge, 800, _text + 1320 /* "The value # of array # and the expected value were NaN." */, 55);
-                    _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, &i, messge, 800);
-                    _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                    Assign(messge, 800, __text + 1320 /* "The value # of array # and the expected value were NaN." */, 55);
+                    _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, &i, messge, 800);
+                    _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
                 }
 
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 800, &fail);
                 TSTLGS(good, 120, bad, 120);
                 *ok = !(fail != 0) ? 1 : 0;
@@ -320,22 +320,22 @@ public unsafe partial class TestUtil
         //
         // Do checks.
         //
-        if (IsEqual(comp, comp_len, _text + 112 /* "=" */, 1))
+        if (IsEqual(comp, comp_len, __text + 112 /* "=" */, 1))
         {
-            int _last2 = *size;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = *size;
+            for (i = 1; i <= __last2; i += 1)
             {
                 fail = array[i - 1] != exp[i - 1] ? 1 : 0;
 
                 if (fail != 0)
                 {
-                    Assign(messge, 800, _text + 1376 /* "Value # of array # was not the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./crThe difference between these is: # . " */, 151);
-                    _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, &i, messge, 800);
-                    _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &array[i - 1], Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &exp[i - 1], Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, Arg(&_d1, array[i - 1] - exp[i - 1]), Arg(&_i1, 14), messge, 800);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    Assign(messge, 800, __text + 1376 /* "Value # of array # was not the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./crThe difference between these is: # . " */, 151);
+                    _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, &i, messge, 800);
+                    _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &array[i - 1], Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &exp[i - 1], Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, Arg(&__d1, array[i - 1] - exp[i - 1]), Arg(&__i1, 14), messge, 800);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 800, &fail);
                     TSTLGS(good, 120, bad, 120);
                     *ok = !(fail != 0) ? 1 : 0;
@@ -343,24 +343,24 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 1528 /* "~" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 1528 /* "~" */, 1))
         {
-            int _last3 = *size;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = *size;
+            for (i = 1; i <= __last3; i += 1)
             {
                 fail = tol_value < Math.Abs(array[i - 1] - exp[i - 1]) ? 1 : 0;
 
                 if (fail != 0)
                 {
-                    Assign(messge, 800, _text + 1536 /* "Value # of array # was not within # of #. /cr/cr The value was # ./crThe difference between the actual and expected value was #. " */, 129);
-                    _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, &i, messge, 800);
-                    _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                    Assign(messge, 800, __text + 1536 /* "Value # of array # was not within # of #. /cr/cr The value was # ./crThe difference between the actual and expected value was #. " */, 129);
+                    _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, &i, messge, 800);
+                    _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                     tol_value = *tol;
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &exp[i - 1], Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &array[i - 1], Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, Arg(&_d1, array[i - 1] - exp[i - 1]), Arg(&_i1, 14), messge, 800);
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &exp[i - 1], Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &array[i - 1], Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, Arg(&__d1, array[i - 1] - exp[i - 1]), Arg(&__i1, 14), messge, 800);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 800, &fail);
                     TSTLGS(good, 120, bad, 120);
                     *ok = !(fail != 0) ? 1 : 0;
@@ -368,10 +368,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 1672 /* "~/" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 1672 /* "~/" */, 2))
         {
-            int _last4 = *size;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = *size;
+            for (i = 1; i <= __last4; i += 1)
             {
                 if (array[i - 1] == exp[i - 1])
                 {
@@ -387,15 +387,15 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 800, _text + 1680 /* "Value # of array # was #. /cr The expected value was #. /cr/cr The relative difference between this component and its expected value was #. /cr/crThe maximum relative difference allowed for a successful test is #. " */, 214);
-                    _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, &i, messge, 800);
-                    _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &array[i - 1], Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &exp[i - 1], Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &rel, Arg(&_i1, 14), messge, 800);
-                    _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                    Assign(messge, 800, __text + 1680 /* "Value # of array # was #. /cr The expected value was #. /cr/cr The relative difference between this component and its expected value was #. /cr/crThe maximum relative difference allowed for a successful test is #. " */, 214);
+                    _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, &i, messge, 800);
+                    _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &array[i - 1], Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &exp[i - 1], Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &rel, Arg(&__i1, 14), messge, 800);
+                    _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                     tol_value = *tol;
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 800, &fail);
                     TSTLGS(good, 120, bad, 120);
                     *ok = !(fail != 0) ? 1 : 0;
@@ -403,37 +403,37 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 1896 /* "||" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 1896 /* "||" */, 2))
         {
             angle = _SpiceLib.VSEPG(array, exp, size);
             fail = angle > tol_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 800, _text + 1904 /* "The \"angle\" between direction of the #-vector # and the expected direction was #./cr/cr The maximum allowed angle for a successful test is #. " */, 142);
-                _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, size, messge, 800);
-                _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &angle, Arg(&_i1, 14), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                Assign(messge, 800, __text + 1904 /* "The \"angle\" between direction of the #-vector # and the expected direction was #./cr/cr The maximum allowed angle for a successful test is #. " */, 142);
+                _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, size, messge, 800);
+                _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &angle, Arg(&__i1, 14), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                 tol_value = *tol;
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 2048 /* "~~" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 2048 /* "~~" */, 2))
         {
             howfar = _SpiceLib.VDISTG(array, exp, size);
             fail = howfar > tol_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 800, _text + 2056 /* "The \"distance\" between  the #-vector # and the expected vector was #./cr/cr  The maximum allowed distance for a successful test is #. " */, 134);
-                _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, size, messge, 800);
-                _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &howfar, Arg(&_i1, 14), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                Assign(messge, 800, __text + 2056 /* "The \"distance\" between  the #-vector # and the expected vector was #./cr/cr  The maximum allowed distance for a successful test is #. " */, 134);
+                _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, size, messge, 800);
+                _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &howfar, Arg(&__i1, 14), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                 tol_value = *tol;
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 2192 /* "~~/" */, 3))
+        else if (IsEqual(comp, comp_len, __text + 2192 /* "~~/" */, 3))
         {
             howfar = _SpiceLib.VDISTG(array, exp, size);
             size1 = _SpiceLib.VNORMG(array, size);
@@ -452,27 +452,27 @@ public unsafe partial class TestUtil
 
             if (fail != 0)
             {
-                Assign(messge, 800, _text + 2200 /* "The vector relative difference between the #-vector # and the expected vector was #./cr/cr The maximum allowed relative difference for a successful test is #. " */, 159);
+                Assign(messge, 800, __text + 2200 /* "The vector relative difference between the #-vector # and the expected vector was #./cr/cr The maximum allowed relative difference for a successful test is #. " */, 159);
 
-                _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, size, messge, 800);
-                _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &rel, Arg(&_i1, 14), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, size, messge, 800);
+                _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &rel, Arg(&__i1, 14), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                 tol_value = *tol;
             }
         }
-        else if (IsEqual(comp, comp_len, _text + 2360 /* "|_" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 2360 /* "|_" */, 2))
         {
             defect = Math.Abs(_SpiceLib.HALFPI() - _SpiceLib.VSEPG(array, exp, size));
             fail = defect > tol_value ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 800, _text + 2368 /* "The \"angle\" between direction of the #-vector # and the expected direction was # radians away from being pi/2./cr/cr The maximum allowed defect in angle allowed for a successful test is #. " */, 189);
-                _SpiceLib.REPMI(messge, 800, _text + 240 /* "#" */, 1, size, messge, 800);
-                _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, &defect, Arg(&_i1, 14), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                Assign(messge, 800, __text + 2368 /* "The \"angle\" between direction of the #-vector # and the expected direction was # radians away from being pi/2./cr/cr The maximum allowed defect in angle allowed for a successful test is #. " */, 189);
+                _SpiceLib.REPMI(messge, 800, __text + 240 /* "#" */, 1, size, messge, 800);
+                _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, &defect, Arg(&__i1, 14), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                 tol_value = *tol;
             }
         }
@@ -480,28 +480,28 @@ public unsafe partial class TestUtil
         {
             fail = 1;
 
-            Assign(messge, 800, _text + 984 /* "The comparison \"#\" is not recognized. " */, 38);
-            _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 800);
+            Assign(messge, 800, __text + 984 /* "The comparison \"#\" is not recognized. " */, 38);
+            _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 800);
         }
 
         if (!(fail != 0))
         {
             if (VERBOS())
             {
-                Assign(messge, 800, _text + 2560 /* "The comparison /cr/cr(3:)'# # EXPECTED' /cr/cr(-3:) was satisfied to the specified tolerance: #." */, 96);
+                Assign(messge, 800, __text + 2560 /* "The comparison /cr/cr(3:)'# # EXPECTED' /cr/cr(-3:) was satisfied to the specified tolerance: #." */, 96);
 
-                _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
-                _SpiceLib.REPMC(messge, 800, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 800);
-                _SpiceLib.REPMD(messge, 800, _text + 240 /* "#" */, 1, tol, Arg(&_i1, 14), messge, 800);
+                _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 800);
+                _SpiceLib.REPMC(messge, 800, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 800);
+                _SpiceLib.REPMD(messge, 800, __text + 240 /* "#" */, 1, tol, Arg(&__i1, 14), messge, 800);
                 tol_value = *tol;
 
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 800, &fail);
             }
         }
         else
         {
-            _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+            _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
             _TSTLOG_core(messge, 800, &fail);
         }
 
@@ -515,14 +515,14 @@ public unsafe partial class TestUtil
     private void _CHCKAD_scoped(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
         // CHCKAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKAD_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

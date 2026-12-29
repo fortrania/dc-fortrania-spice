@@ -304,14 +304,14 @@ public unsafe partial class SpiceLib
 
         int i = 0;
         int j = 0;
-        byte* _locals = _region.Start + 600;
+        byte* __locals = _region.Start + 600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* drdt = (double*)_locals;
-        double* omega = (double*)(_locals + 72);
+        double* drdt = (double*)__locals;
+        double* omega = (double*)(__locals + 72);
 
         //
         // A state transformation matrix XFORM has the following form
@@ -398,14 +398,14 @@ public unsafe partial class SpiceLib
     private void _XF2RAV_scoped(double* xform, double* rot, double* av)
     {
         // XF2RAV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XF2RAV_core(xform, rot, av);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

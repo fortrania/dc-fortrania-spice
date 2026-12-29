@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2TERM()
     {
-        byte* _state = _stateMemory.Allocate(64);
-        _state_M2TERM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(64);
+        _state_M2TERM = __state;
+        return __state;
     }
 
     // $Procedure      M2TERM (Find possible terminators of variable template)
@@ -225,28 +225,28 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2TERM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2TERM;
+        if (__state == null)
         {
-            _state = _load_M2TERM();
+            __state = _load_M2TERM();
         }
-        int* more = (int*)(_state + 0);
-        int* dothen = (int*)(_state + 4);
-        int* group = (int*)(_state + 8);
-        int* beg = (int*)(_state + 12);
-        int* nextt = (int*)(_state + 16);
-        int* nextg = (int*)(_state + 20);
-        int* next = (int*)(_state + 24);
-        int* mark = (int*)(_state + 28);
-        int* mrkend = (int*)(_state + 32);
-        int* b = (int*)(_state + 36);
-        int* e = (int*)(_state + 40);
-        int* count = (int*)(_state + 44);
-        int* room = (int*)(_state + 48);
-        int* d1 = (int*)(_state + 52);
-        int* d2 = (int*)(_state + 56);
-        int _i1 = 0;
+        int* more = (int*)(__state + 0);
+        int* dothen = (int*)(__state + 4);
+        int* group = (int*)(__state + 8);
+        int* beg = (int*)(__state + 12);
+        int* nextt = (int*)(__state + 16);
+        int* nextg = (int*)(__state + 20);
+        int* next = (int*)(__state + 24);
+        int* mark = (int*)(__state + 28);
+        int* mrkend = (int*)(__state + 32);
+        int* b = (int*)(__state + 36);
+        int* e = (int*)(__state + 40);
+        int* count = (int*)(__state + 44);
+        int* room = (int*)(__state + 48);
+        int* d1 = (int*)(__state + 52);
+        int* d2 = (int*)(__state + 56);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int more_value = *more;
         int dothen_value = *dothen;
@@ -263,8 +263,8 @@ public unsafe partial class Support
         int room_value = *room;
         room_value = Math.Min(_SpiceLib.SIZEC(terms, terms_len), _SpiceLib.SIZEI(indxes));
 
-        _SpiceLib.SCARDC(Arg(&_i1, 0), terms, terms_len);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), indxes);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), terms, terms_len);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), indxes);
 
         //
         // Just look through the string and located the appropriate keywords.
@@ -281,10 +281,10 @@ public unsafe partial class Support
         while (more_value != 0)
         {
             *beg = beg_value;
-            nextg_value = UPTO(temp, temp_len, _text + 47760 /* "){ " */, 3, beg);
+            nextg_value = UPTO(temp, temp_len, __text + 47760 /* "){ " */, 3, beg);
             beg_value = *beg;
             *beg = beg_value;
-            nextt_value = UPTO(temp, temp_len, _text + 48936 /* " @then " */, 7, beg);
+            nextt_value = UPTO(temp, temp_len, __text + 48936 /* " @then " */, 7, beg);
             beg_value = *beg;
 
             if (nextg_value < nextt_value)
@@ -315,26 +315,26 @@ public unsafe partial class Support
                 // with it.
                 //
                 *nextg = nextg_value;
-                b_value = _SpiceLib.POSR(temp, temp_len, _text + 1728 /* "(" */, 1, nextg) + 1;
+                b_value = _SpiceLib.POSR(temp, temp_len, __text + 1728 /* "(" */, 1, nextg) + 1;
                 nextg_value = *nextg;
                 *b = b_value;
-                mrkend_value = _SpiceLib.NCPOS(temp, temp_len, _text + 4968 /* "0" */, 1, b) != _SpiceLib.POS(temp, temp_len, _text + 4984 /* ":" */, 1, b) ? 1 : 0;
+                mrkend_value = _SpiceLib.NCPOS(temp, temp_len, __text + 4968 /* "0" */, 1, b) != _SpiceLib.POS(temp, temp_len, __text + 4984 /* ":" */, 1, b) ? 1 : 0;
                 b_value = *b;
 
                 //
                 // Find the end of the next group template and set BEG
                 //
                 *nextg = nextg_value;
-                beg_value = _SpiceLib.POS(temp, temp_len, _text + 46504 /* "}" */, 1, nextg) + 1;
+                beg_value = _SpiceLib.POS(temp, temp_len, __text + 46504 /* "}" */, 1, nextg) + 1;
                 nextg_value = *nextg;
                 mark_value = beg_value - 1;
 
                 if (beg_value == 1)
                 {
-                    _SpiceLib.CHKIN(_text + 48944 /* "M2TERM" */, 6);
-                    _SpiceLib.SETMSG(_text + 48952 /* "A switch was begun, but never ended." */, 36);
-                    _SpiceLib.SIGERR(_text + 48992 /* "SPICE(META2DEFERR)" */, 18);
-                    _SpiceLib.CHKOUT(_text + 48944 /* "M2TERM" */, 6);
+                    _SpiceLib.CHKIN(__text + 48944 /* "M2TERM" */, 6);
+                    _SpiceLib.SETMSG(__text + 48952 /* "A switch was begun, but never ended." */, 36);
+                    _SpiceLib.SIGERR(__text + 48992 /* "SPICE(META2DEFERR)" */, 18);
+                    _SpiceLib.CHKOUT(__text + 48944 /* "M2TERM" */, 6);
                     *more = more_value;
                     *dothen = dothen_value;
                     *group = group_value;
@@ -362,10 +362,10 @@ public unsafe partial class Support
 
                 if (count_value > room_value)
                 {
-                    _SpiceLib.CHKIN(_text + 48944 /* "M2TERM" */, 6);
-                    _SpiceLib.SETMSG(_text + 49016 /* "There are too many possible terminating keywords. " */, 50);
-                    _SpiceLib.SIGERR(_text + 49072 /* "SPICE(META2TOOMANYKEYS)" */, 23);
-                    _SpiceLib.CHKOUT(_text + 48944 /* "M2TERM" */, 6);
+                    _SpiceLib.CHKIN(__text + 48944 /* "M2TERM" */, 6);
+                    _SpiceLib.SETMSG(__text + 49016 /* "There are too many possible terminating keywords. " */, 50);
+                    _SpiceLib.SIGERR(__text + 49072 /* "SPICE(META2TOOMANYKEYS)" */, 23);
+                    _SpiceLib.CHKOUT(__text + 48944 /* "M2TERM" */, 6);
                     *more = more_value;
                     *dothen = dothen_value;
                     *group = group_value;
@@ -391,7 +391,7 @@ public unsafe partial class Support
                 //
                 nextg_value = e_value;
                 *next = next_value;
-                nextg_value = _SpiceLib.POS(temp, beg_value, _text + 46560 /* " | " */, 3, next) + 2;
+                nextg_value = _SpiceLib.POS(temp, beg_value, __text + 46560 /* " | " */, 3, next) + 2;
                 next_value = *next;
 
                 while (nextg_value >= 3)
@@ -411,10 +411,10 @@ public unsafe partial class Support
                     //
                     if (b_value == 0)
                     {
-                        _SpiceLib.CHKIN(_text + 48944 /* "M2TERM" */, 6);
-                        _SpiceLib.SETMSG(_text + 49096 /* "An improperly composed META/2 switch was encountered." */, 53);
-                        _SpiceLib.SIGERR(_text + 48992 /* "SPICE(META2DEFERR)" */, 18);
-                        _SpiceLib.CHKOUT(_text + 48944 /* "M2TERM" */, 6);
+                        _SpiceLib.CHKIN(__text + 48944 /* "M2TERM" */, 6);
+                        _SpiceLib.SETMSG(__text + 49096 /* "An improperly composed META/2 switch was encountered." */, 53);
+                        _SpiceLib.SIGERR(__text + 48992 /* "SPICE(META2DEFERR)" */, 18);
+                        _SpiceLib.CHKOUT(__text + 48944 /* "M2TERM" */, 6);
                         *more = more_value;
                         *dothen = dothen_value;
                         *group = group_value;
@@ -432,10 +432,10 @@ public unsafe partial class Support
 
                     if (count_value >= room_value)
                     {
-                        _SpiceLib.CHKIN(_text + 48944 /* "M2TERM" */, 6);
-                        _SpiceLib.SETMSG(_text + 49016 /* "There are too many possible terminating keywords. " */, 50);
-                        _SpiceLib.SIGERR(_text + 49072 /* "SPICE(META2TOOMANYKEYS)" */, 23);
-                        _SpiceLib.CHKOUT(_text + 48944 /* "M2TERM" */, 6);
+                        _SpiceLib.CHKIN(__text + 48944 /* "M2TERM" */, 6);
+                        _SpiceLib.SETMSG(__text + 49016 /* "There are too many possible terminating keywords. " */, 50);
+                        _SpiceLib.SIGERR(__text + 49072 /* "SPICE(META2TOOMANYKEYS)" */, 23);
+                        _SpiceLib.CHKOUT(__text + 48944 /* "M2TERM" */, 6);
                         *more = more_value;
                         *dothen = dothen_value;
                         *group = group_value;
@@ -459,7 +459,7 @@ public unsafe partial class Support
                     indxes[count_value + 5] = b_value;
                     nextg_value = e_value;
                     *nextg = nextg_value;
-                    nextg_value = _SpiceLib.POS(temp, beg_value, _text + 46560 /* " | " */, 3, nextg) + 2;
+                    nextg_value = _SpiceLib.POS(temp, beg_value, __text + 46560 /* " | " */, 3, nextg) + 2;
                 }
 
                 //
@@ -470,7 +470,7 @@ public unsafe partial class Support
                 if (mrkend_value != 0)
                 {
                     count_value = count_value + 1;
-                    Assign(terms + (count_value + 5) * terms_len, terms_len, _text + 46504 /* "}" */, 1);
+                    Assign(terms + (count_value + 5) * terms_len, terms_len, __text + 46504 /* "}" */, 1);
                     indxes[count_value + 5] = mark_value;
                 }
 
@@ -518,17 +518,17 @@ public unsafe partial class Support
                 _SpiceLib.SCARDI(count, indxes);
                 count_value = *count;
             }
-            else if (_SpiceLib.MATCHW(temp + b_value - 1, e_value - b_value + 1, _text + 46520 /* "(%*:%*){" */, 8, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1))
+            else if (_SpiceLib.MATCHW(temp + b_value - 1, e_value - b_value + 1, __text + 46520 /* "(%*:%*){" */, 8, __text + 1744 /* "*" */, 1, __text + 48552 /* "%" */, 1))
             {
             }
-            else if (IsEqual(temp + b_value - 1, e_value - b_value + 1, _text + 46512 /* "@then" */, 5))
+            else if (IsEqual(temp + b_value - 1, e_value - b_value + 1, __text + 46512 /* "@then" */, 5))
             {
                 //
                 // Do nothing, this will all be taken care of later.
                 //
 
             }
-            else if (_SpiceLib.MATCHW(temp + b_value - 1, e_value - b_value + 1, _text + 48488 /* "@then(%*)" */, 9, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1))
+            else if (_SpiceLib.MATCHW(temp + b_value - 1, e_value - b_value + 1, __text + 48488 /* "@then(%*)" */, 9, __text + 1744 /* "*" */, 1, __text + 48552 /* "%" */, 1))
             {
                 //
                 // Don't do anything, we'll get back to this in a moment.
@@ -572,7 +572,7 @@ public unsafe partial class Support
                     beg_value = e_value + 1;
 
                     count_value = count_value + 1;
-                    Assign(terms + (count_value + 5) * terms_len, terms_len, _text + 46504 /* "}" */, 1);
+                    Assign(terms + (count_value + 5) * terms_len, terms_len, __text + 46504 /* "}" */, 1);
                     indxes[count_value + 5] = beg_value;
                 }
             }

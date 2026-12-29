@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_KEEPER()
     {
-        byte* _state = _stateMemory.Allocate(18056);
-        _state_F_KEEPER = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(18056);
+        _state_F_KEEPER = __state;
+        return __state;
     }
 
     // $Procedure      F_KEEPER ( Test the entry points of KEEPER )
@@ -180,54 +180,54 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bigsiz = 1000;
         const int maxtst = 100;
         const int nufils = 5;
-        byte* _state = _state_F_KEEPER;
-        if (_state == null)
+        byte* __state = _state_F_KEEPER;
+        if (__state == null)
         {
-            _state = _load_F_KEEPER();
+            __state = _load_F_KEEPER();
         }
-        byte* cvals = _state + 0;
-        byte* bignam = _state + 80;
-        byte* expfil = _state + 1080;
-        byte* expsrc = _state + 2680;
-        byte* file = _state + 4280;
-        byte* source = _state + 4360;
-        byte* ufiles = _state + 4440;
-        byte* zzleap = _state + 4840;
-        byte* zztst1 = _state + 7160;
-        byte* zztst2 = _state + 7400;
-        byte* zztst3 = _state + 7640;
-        byte* zztst4 = _state + 7880;
-        byte* zztst6 = _state + 8600;
-        byte* cmp = _state + 16600;
-        byte* dttype = _state + 17240;
-        byte* exptyp = _state + 17272;
-        byte* filtyp = _state + 17912;
-        int* b = (int*)(_state + 17944);
-        int* count = (int*)(_state + 17948);
-        int* e = (int*)(_state + 17952);
-        int* handle = (int*)(_state + 17956);
-        int* hanset = (int*)(_state + 17960);
-        int* i = (int*)(_state + 18024);
-        int* j = (int*)(_state + 18028);
-        int* k = (int*)(_state + 18032);
-        int* n = (int*)(_state + 18036);
-        int* nmeta = (int*)(_state + 18040);
-        int* expcnt = (int*)(_state + 18044);
-        int* found = (int*)(_state + 18048);
-        byte* _locals = _region.Start + 1024;
+        byte* cvals = __state + 0;
+        byte* bignam = __state + 80;
+        byte* expfil = __state + 1080;
+        byte* expsrc = __state + 2680;
+        byte* file = __state + 4280;
+        byte* source = __state + 4360;
+        byte* ufiles = __state + 4440;
+        byte* zzleap = __state + 4840;
+        byte* zztst1 = __state + 7160;
+        byte* zztst2 = __state + 7400;
+        byte* zztst3 = __state + 7640;
+        byte* zztst4 = __state + 7880;
+        byte* zztst6 = __state + 8600;
+        byte* cmp = __state + 16600;
+        byte* dttype = __state + 17240;
+        byte* exptyp = __state + 17272;
+        byte* filtyp = __state + 17912;
+        int* b = (int*)(__state + 17944);
+        int* count = (int*)(__state + 17948);
+        int* e = (int*)(__state + 17952);
+        int* handle = (int*)(__state + 17956);
+        int* hanset = (int*)(__state + 17960);
+        int* i = (int*)(__state + 18024);
+        int* j = (int*)(__state + 18028);
+        int* k = (int*)(__state + 18032);
+        int* n = (int*)(__state + 18036);
+        int* nmeta = (int*)(__state + 18040);
+        int* expcnt = (int*)(__state + 18044);
+        int* found = (int*)(__state + 18048);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int count_value = *count;
@@ -241,7 +241,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 245808 /* "F_KEEPER" */, 8);
+        _TestUtil.TOPEN(__text + 245808 /* "F_KEEPER" */, 8);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -251,7 +251,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 245824 /* "KEEPER test setup" */, 17);
+        _TestUtil.TCASE(__text + 245824 /* "KEEPER test setup" */, 17);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -261,102 +261,102 @@ public unsafe partial class TSpiceMain
         // Set up the text for the various text kernels we shall
         // be loading via FURNSH.
         //
-        Assign(zzleap, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zzleap + 1 * 80, 80, _text + 245848 /* "DELTET/DELTA_T_A =   32.184" */, 27);
-        Assign(zzleap + 2 * 80, 80, _text + 245880 /* "DELTET/K         =    1.657D-3" */, 30);
-        Assign(zzleap + 3 * 80, 80, _text + 245912 /* "DELTET/EB        =    1.671D-2" */, 30);
-        Assign(zzleap + 4 * 80, 80, _text + 245944 /* "DELTET/M         = (  6.239996D0   1.99096871D-7 )" */, 50);
-        Assign(zzleap + 5 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(zzleap + 6 * 80, 80, _text + 246000 /* "DELTET/DELTA_AT  = ( 10,   @1972-JAN-1" */, 38);
-        Assign(zzleap + 7 * 80, 80, _text + 246040 /* "                     11,   @1972-JUL-1" */, 38);
-        Assign(zzleap + 8 * 80, 80, _text + 246080 /* "                     12,   @1973-JAN-1" */, 38);
-        Assign(zzleap + 9 * 80, 80, _text + 246120 /* "                     13,   @1974-JAN-1" */, 38);
-        Assign(zzleap + 10 * 80, 80, _text + 246160 /* "                     14,   @1975-JAN-1" */, 38);
-        Assign(zzleap + 11 * 80, 80, _text + 246200 /* "                     15,   @1976-JAN-1" */, 38);
-        Assign(zzleap + 12 * 80, 80, _text + 246240 /* "                     16,   @1977-JAN-1" */, 38);
-        Assign(zzleap + 13 * 80, 80, _text + 246280 /* "                     17,   @1978-JAN-1" */, 38);
-        Assign(zzleap + 14 * 80, 80, _text + 246320 /* "                     18,   @1979-JAN-1" */, 38);
-        Assign(zzleap + 15 * 80, 80, _text + 246360 /* "                     19,   @1980-JAN-1" */, 38);
-        Assign(zzleap + 16 * 80, 80, _text + 246400 /* "                     20,   @1981-JUL-1" */, 38);
-        Assign(zzleap + 17 * 80, 80, _text + 246440 /* "                     21,   @1982-JUL-1" */, 38);
-        Assign(zzleap + 18 * 80, 80, _text + 246480 /* "                     22,   @1983-JUL-1" */, 38);
-        Assign(zzleap + 19 * 80, 80, _text + 246520 /* "                     23,   @1985-JUL-1" */, 38);
-        Assign(zzleap + 20 * 80, 80, _text + 246560 /* "                     24,   @1988-JAN-1" */, 38);
-        Assign(zzleap + 21 * 80, 80, _text + 246600 /* "                     25,   @1990-JAN-1" */, 38);
-        Assign(zzleap + 22 * 80, 80, _text + 246640 /* "                     26,   @1991-JAN-1" */, 38);
-        Assign(zzleap + 23 * 80, 80, _text + 246680 /* "                     27,   @1992-JUL-1" */, 38);
-        Assign(zzleap + 24 * 80, 80, _text + 246720 /* "                     28,   @1993-JUL-1" */, 38);
-        Assign(zzleap + 25 * 80, 80, _text + 246760 /* "                     29,   @1994-JUL-1" */, 38);
-        Assign(zzleap + 26 * 80, 80, _text + 246800 /* "                     30,   @1996-JAN-1" */, 38);
-        Assign(zzleap + 27 * 80, 80, _text + 246840 /* "                     31,   @1997-JUL-1" */, 38);
-        Assign(zzleap + 28 * 80, 80, _text + 246880 /* "                     32,   @1999-JAN-1 )" */, 40);
+        Assign(zzleap, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zzleap + 1 * 80, 80, __text + 245848 /* "DELTET/DELTA_T_A =   32.184" */, 27);
+        Assign(zzleap + 2 * 80, 80, __text + 245880 /* "DELTET/K         =    1.657D-3" */, 30);
+        Assign(zzleap + 3 * 80, 80, __text + 245912 /* "DELTET/EB        =    1.671D-2" */, 30);
+        Assign(zzleap + 4 * 80, 80, __text + 245944 /* "DELTET/M         = (  6.239996D0   1.99096871D-7 )" */, 50);
+        Assign(zzleap + 5 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(zzleap + 6 * 80, 80, __text + 246000 /* "DELTET/DELTA_AT  = ( 10,   @1972-JAN-1" */, 38);
+        Assign(zzleap + 7 * 80, 80, __text + 246040 /* "                     11,   @1972-JUL-1" */, 38);
+        Assign(zzleap + 8 * 80, 80, __text + 246080 /* "                     12,   @1973-JAN-1" */, 38);
+        Assign(zzleap + 9 * 80, 80, __text + 246120 /* "                     13,   @1974-JAN-1" */, 38);
+        Assign(zzleap + 10 * 80, 80, __text + 246160 /* "                     14,   @1975-JAN-1" */, 38);
+        Assign(zzleap + 11 * 80, 80, __text + 246200 /* "                     15,   @1976-JAN-1" */, 38);
+        Assign(zzleap + 12 * 80, 80, __text + 246240 /* "                     16,   @1977-JAN-1" */, 38);
+        Assign(zzleap + 13 * 80, 80, __text + 246280 /* "                     17,   @1978-JAN-1" */, 38);
+        Assign(zzleap + 14 * 80, 80, __text + 246320 /* "                     18,   @1979-JAN-1" */, 38);
+        Assign(zzleap + 15 * 80, 80, __text + 246360 /* "                     19,   @1980-JAN-1" */, 38);
+        Assign(zzleap + 16 * 80, 80, __text + 246400 /* "                     20,   @1981-JUL-1" */, 38);
+        Assign(zzleap + 17 * 80, 80, __text + 246440 /* "                     21,   @1982-JUL-1" */, 38);
+        Assign(zzleap + 18 * 80, 80, __text + 246480 /* "                     22,   @1983-JUL-1" */, 38);
+        Assign(zzleap + 19 * 80, 80, __text + 246520 /* "                     23,   @1985-JUL-1" */, 38);
+        Assign(zzleap + 20 * 80, 80, __text + 246560 /* "                     24,   @1988-JAN-1" */, 38);
+        Assign(zzleap + 21 * 80, 80, __text + 246600 /* "                     25,   @1990-JAN-1" */, 38);
+        Assign(zzleap + 22 * 80, 80, __text + 246640 /* "                     26,   @1991-JAN-1" */, 38);
+        Assign(zzleap + 23 * 80, 80, __text + 246680 /* "                     27,   @1992-JUL-1" */, 38);
+        Assign(zzleap + 24 * 80, 80, __text + 246720 /* "                     28,   @1993-JUL-1" */, 38);
+        Assign(zzleap + 25 * 80, 80, __text + 246760 /* "                     29,   @1994-JUL-1" */, 38);
+        Assign(zzleap + 26 * 80, 80, __text + 246800 /* "                     30,   @1996-JAN-1" */, 38);
+        Assign(zzleap + 27 * 80, 80, __text + 246840 /* "                     31,   @1997-JUL-1" */, 38);
+        Assign(zzleap + 28 * 80, 80, __text + 246880 /* "                     32,   @1999-JAN-1 )" */, 40);
 
-        Assign(zztst1, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst1 + 1 * 80, 80, _text + 246928 /* "ZZTST1_NUMBER += 1" */, 18);
-        Assign(zztst1 + 2 * 80, 80, _text + 246952 /* "ZZTST1_STRING = '1'" */, 19);
+        Assign(zztst1, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst1 + 1 * 80, 80, __text + 246928 /* "ZZTST1_NUMBER += 1" */, 18);
+        Assign(zztst1 + 2 * 80, 80, __text + 246952 /* "ZZTST1_STRING = '1'" */, 19);
 
-        Assign(zztst2, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst2 + 1 * 80, 80, _text + 246976 /* "ZZTST1_NUMBER += 2" */, 18);
-        Assign(zztst2 + 2 * 80, 80, _text + 247000 /* "ZZTST2_STRING = '2'" */, 19);
+        Assign(zztst2, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst2 + 1 * 80, 80, __text + 246976 /* "ZZTST1_NUMBER += 2" */, 18);
+        Assign(zztst2 + 2 * 80, 80, __text + 247000 /* "ZZTST2_STRING = '2'" */, 19);
 
-        Assign(zztst3, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst3 + 1 * 80, 80, _text + 247024 /* "ZZTST1_NUMBER += 3" */, 18);
-        Assign(zztst3 + 2 * 80, 80, _text + 247048 /* "ZZTST3_STRING  = '3'" */, 20);
+        Assign(zztst3, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst3 + 1 * 80, 80, __text + 247024 /* "ZZTST1_NUMBER += 3" */, 18);
+        Assign(zztst3 + 2 * 80, 80, __text + 247048 /* "ZZTST3_STRING  = '3'" */, 20);
 
         //
         // The first meta-text kernel.
         //
-        Assign(zztst4, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst4 + 1 * 80, 80, _text + 247072 /* "KERNELS_TO_LOAD = ( 'zz3spk$SPK'," */, 33);
-        Assign(zztst4 + 2 * 80, 80, _text + 247112 /* "                    'zzck2$CK'," */, 31);
-        Assign(zztst4 + 3 * 80, 80, _text + 247144 /* "                    'zzsclk2.ker'," */, 34);
-        Assign(zztst4 + 4 * 80, 80, _text + 247184 /* "                    'zztst3$TXT' )" */, 34);
-        Assign(zztst4 + 5 * 80, 80, _text + 247224 /* "PATH_SYMBOLS = ( 'SPK',  'CK',   'TXT' )" */, 40);
-        Assign(zztst4 + 6 * 80, 80, _text + 247272 /* "PATH_VALUES  = ( '.bsp', '.bc', '.txt' )" */, 40);
+        Assign(zztst4, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst4 + 1 * 80, 80, __text + 247072 /* "KERNELS_TO_LOAD = ( 'zz3spk$SPK'," */, 33);
+        Assign(zztst4 + 2 * 80, 80, __text + 247112 /* "                    'zzck2$CK'," */, 31);
+        Assign(zztst4 + 3 * 80, 80, __text + 247144 /* "                    'zzsclk2.ker'," */, 34);
+        Assign(zztst4 + 4 * 80, 80, __text + 247184 /* "                    'zztst3$TXT' )" */, 34);
+        Assign(zztst4 + 5 * 80, 80, __text + 247224 /* "PATH_SYMBOLS = ( 'SPK',  'CK',   'TXT' )" */, 40);
+        Assign(zztst4 + 6 * 80, 80, __text + 247272 /* "PATH_VALUES  = ( '.bsp', '.bc', '.txt' )" */, 40);
 
         //
         // Wipe out any existing test kernels.  (There shouldn't
         // be any, but just in case.)
         //
-        _TestUtil.KILFIL(_text + 247320 /* "zz1spk.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 247336 /* "zz2spk.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 247352 /* "zz3spk.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 247368 /* "zzck1.bc" */, 8);
-        _TestUtil.KILFIL(_text + 247384 /* "zzck2.bc" */, 8);
-        _TestUtil.KILFIL(_text + 247400 /* "zzsclk1.ker" */, 11);
-        _TestUtil.KILFIL(_text + 247416 /* "zzsclk2.ker" */, 11);
-        _TestUtil.KILFIL(_text + 247432 /* "zzleaps.ker" */, 11);
-        _TestUtil.KILFIL(_text + 247448 /* "zztst1.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247464 /* "zztst2.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247480 /* "zztst3.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247496 /* "zztst4.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247512 /* "zztst5.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247320 /* "zz1spk.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 247336 /* "zz2spk.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 247352 /* "zz3spk.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 247368 /* "zzck1.bc" */, 8);
+        _TestUtil.KILFIL(__text + 247384 /* "zzck2.bc" */, 8);
+        _TestUtil.KILFIL(__text + 247400 /* "zzsclk1.ker" */, 11);
+        _TestUtil.KILFIL(__text + 247416 /* "zzsclk2.ker" */, 11);
+        _TestUtil.KILFIL(__text + 247432 /* "zzleaps.ker" */, 11);
+        _TestUtil.KILFIL(__text + 247448 /* "zztst1.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247464 /* "zztst2.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247480 /* "zztst3.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247496 /* "zztst4.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247512 /* "zztst5.txt" */, 10);
 
-        _TestUtil.KILFIL(_text + 247528 /* "zztstek.be" */, 10);
+        _TestUtil.KILFIL(__text + 247528 /* "zztstek.be" */, 10);
 
         //
         // Create all of the test kernels we shall need.
         //
-        _TestUtil._TSTSPK_core(_text + 247320 /* "zz1spk.bsp" */, 10, Arg(&_i1, 0), handle);
-        _TestUtil._TSTSPK_core(_text + 247336 /* "zz2spk.bsp" */, 10, Arg(&_i1, 0), handle);
-        _TestUtil._TSTSPK_core(_text + 247352 /* "zz3spk.bsp" */, 10, Arg(&_i1, 0), handle);
-        _TestUtil.TSTCK3(_text + 247368 /* "zzck1.bc" */, 8, _text + 247400 /* "zzsclk1.ker" */, 11, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), handle);
-        _TestUtil.TSTCK3(_text + 247384 /* "zzck2.bc" */, 8, _text + 247416 /* "zzsclk2.ker" */, 11, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), handle);
-        _TestUtil._TSTSPK_core(_text + 247528 /* "zztstek.be" */, 10, Arg(&_i1, 0), handle);
+        _TestUtil._TSTSPK_core(__text + 247320 /* "zz1spk.bsp" */, 10, Arg(&__i1, 0), handle);
+        _TestUtil._TSTSPK_core(__text + 247336 /* "zz2spk.bsp" */, 10, Arg(&__i1, 0), handle);
+        _TestUtil._TSTSPK_core(__text + 247352 /* "zz3spk.bsp" */, 10, Arg(&__i1, 0), handle);
+        _TestUtil.TSTCK3(__text + 247368 /* "zzck1.bc" */, 8, __text + 247400 /* "zzsclk1.ker" */, 11, Arg(&__i1, 0), Arg(&__i2, 0), Arg(&__i3, 1), handle);
+        _TestUtil.TSTCK3(__text + 247384 /* "zzck2.bc" */, 8, __text + 247416 /* "zzsclk2.ker" */, 11, Arg(&__i1, 0), Arg(&__i2, 0), Arg(&__i3, 1), handle);
+        _TestUtil._TSTSPK_core(__text + 247528 /* "zztstek.be" */, 10, Arg(&__i1, 0), handle);
 
-        _TestUtil.TSTTXT(_text + 247432 /* "zzleaps.ker" */, 11, zzleap, 80, Arg(&_i1, 29), Arg(&_i2, 0), Arg(&_i3, 1));
-        _TestUtil.TSTTXT(_text + 247448 /* "zztst1.txt" */, 10, zztst1, 80, Arg(&_i1, 3), Arg(&_i2, 0), Arg(&_i3, 1));
-        _TestUtil.TSTTXT(_text + 247464 /* "zztst2.txt" */, 10, zztst2, 80, Arg(&_i1, 3), Arg(&_i2, 0), Arg(&_i3, 1));
-        _TestUtil.TSTTXT(_text + 247480 /* "zztst3.txt" */, 10, zztst3, 80, Arg(&_i1, 3), Arg(&_i2, 0), Arg(&_i3, 1));
-        _TestUtil.TSTTXT(_text + 247496 /* "zztst4.txt" */, 10, zztst4, 80, Arg(&_i1, 7), Arg(&_i2, 0), Arg(&_i3, 1));
-        _TestUtil.TSTTXT(_text + 247512 /* "zztst5.txt" */, 10, zztst4, 80, Arg(&_i1, 7), Arg(&_i2, 0), Arg(&_i3, 1));
+        _TestUtil.TSTTXT(__text + 247432 /* "zzleaps.ker" */, 11, zzleap, 80, Arg(&__i1, 29), Arg(&__i2, 0), Arg(&__i3, 1));
+        _TestUtil.TSTTXT(__text + 247448 /* "zztst1.txt" */, 10, zztst1, 80, Arg(&__i1, 3), Arg(&__i2, 0), Arg(&__i3, 1));
+        _TestUtil.TSTTXT(__text + 247464 /* "zztst2.txt" */, 10, zztst2, 80, Arg(&__i1, 3), Arg(&__i2, 0), Arg(&__i3, 1));
+        _TestUtil.TSTTXT(__text + 247480 /* "zztst3.txt" */, 10, zztst3, 80, Arg(&__i1, 3), Arg(&__i2, 0), Arg(&__i3, 1));
+        _TestUtil.TSTTXT(__text + 247496 /* "zztst4.txt" */, 10, zztst4, 80, Arg(&__i1, 7), Arg(&__i2, 0), Arg(&__i3, 1));
+        _TestUtil.TSTTXT(__text + 247512 /* "zztst5.txt" */, 10, zztst4, 80, Arg(&__i1, 7), Arg(&__i2, 0), Arg(&__i3, 1));
 
         _SpiceLib.CLPOOL();
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -366,7 +366,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 247544 /* "Initialization Check." */, 21);
+        _TestUtil.TCASE(__text + 247544 /* "Initialization Check." */, 21);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -376,7 +376,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -386,13 +386,13 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 247568 /* "Error: input file name too long." */, 32);
+        _TestUtil.TCASE(__text + 247568 /* "Error: input file name too long." */, 32);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(bignam, 1000, _text + 247608 /* "BIG_FILE_NAME" */, 13);
+        Assign(bignam, 1000, __text + 247608 /* "BIG_FILE_NAME" */, 13);
 
         for (*i = 14; *i <= bigsiz - 1; *i += 1)
         {
@@ -406,7 +406,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 247624 /* "SPICE(FILENAMETOOLONG)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 247624 /* "SPICE(FILENAMETOOLONG)" */, 22, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -416,14 +416,14 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 247648 /* "Error: KERNELS_TO_LOAD file name too long." */, 42);
+        _TestUtil.TCASE(__text + 247648 /* "Error: KERNELS_TO_LOAD file name too long." */, 42);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(zztst6, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst6 + 1 * 80, 80, _text + 116624 /* "KERNELS_TO_LOAD = (" */, 19);
+        Assign(zztst6, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst6 + 1 * 80, 80, __text + 116624 /* "KERNELS_TO_LOAD = (" */, 19);
 
         //
         // Put 50 characters of BIGNAM on each of 20 lines in
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 19; *i += 1)
         {
-            Concat(zztst6 + (2 + *i - 1) * 80, 80).Add(_text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(_text + 247696 /* "+'" */, 2).Pad();
+            Concat(zztst6 + (2 + *i - 1) * 80, 80).Add(__text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(__text + 247696 /* "+'" */, 2).Pad();
 
             b_value = b_value + 50;
             e_value = e_value + 50;
@@ -443,25 +443,25 @@ public unsafe partial class TSpiceMain
         //
         // The last line gets a closing parenthesis.
         //
-        Concat(zztst6 + 21 * 80, 80).Add(_text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(_text + 247704 /* "' )" */, 3).Pad();
+        Concat(zztst6 + 21 * 80, 80).Add(__text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(__text + 247704 /* "' )" */, 3).Pad();
 
-        _TestUtil.TSTTXT(_text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&_i1, 22), Arg(&_i2, 0), Arg(&_i3, 1));
+        _TestUtil.TSTTXT(__text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&__i1, 22), Arg(&__i2, 0), Arg(&__i3, 1));
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 247624 /* "SPICE(FILENAMETOOLONG)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 247624 /* "SPICE(FILENAMETOOLONG)" */, 22, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -471,12 +471,12 @@ public unsafe partial class TSpiceMain
         // The meta-kernel is still loaded; unload it so the
         // subsequent tests are done on a clean system.
         //
-        _SpiceLib.UNLOAD(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.UNLOAD(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -486,25 +486,25 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 247728 /* "Error: path name too long." */, 26);
+        _TestUtil.TCASE(__text + 247728 /* "Error: path name too long." */, 26);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.CLEARC(Arg(&_i1, maxtst), zztst6, 80);
+        _SpiceLib.CLEARC(Arg(&__i1, maxtst), zztst6, 80);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(zztst6, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst6 + 1 * 80, 80, _text + 247760 /* "PATH_VALUES = ( 'Z' " */, 20);
+        Assign(zztst6, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst6 + 1 * 80, 80, __text + 247760 /* "PATH_VALUES = ( 'Z' " */, 20);
 
         //
         // Put 50 characters of BIGNAM on each of 20 lines in
@@ -515,7 +515,7 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 19; *i += 1)
         {
-            Concat(zztst6 + (2 + *i - 1) * 80, 80).Add(_text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(_text + 247696 /* "+'" */, 2).Pad();
+            Concat(zztst6 + (2 + *i - 1) * 80, 80).Add(__text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(__text + 247696 /* "+'" */, 2).Pad();
 
             b_value = b_value + 50;
             e_value = e_value + 50;
@@ -524,36 +524,36 @@ public unsafe partial class TSpiceMain
         //
         // The last line gets a closing parenthesis.
         //
-        Concat(zztst6 + 21 * 80, 80).Add(_text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(_text + 247704 /* "' )" */, 3).Pad();
+        Concat(zztst6 + 21 * 80, 80).Add(__text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(__text + 247704 /* "' )" */, 3).Pad();
 
         //
         // Fill in the rest of the meta-kernel.
         //
-        Assign(zztst6 + 22 * 80, 80, _text + 247784 /* "PATH_SYMBOLS    = ( 'B'  'A' )" */, 30);
+        Assign(zztst6 + 22 * 80, 80, __text + 247784 /* "PATH_SYMBOLS    = ( 'B'  'A' )" */, 30);
 
-        Assign(zztst6 + 23 * 80, 80, _text + 247816 /* "KERNELS_TO_LOAD = '$A/spud.txt' " */, 32);
+        Assign(zztst6 + 23 * 80, 80, __text + 247816 /* "KERNELS_TO_LOAD = '$A/spud.txt' " */, 32);
 
         // DO I = 1, 24
         //    CALL TOSTDO ( ZZTST6(I) )
         // END DO
 
-        _TestUtil.TSTTXT(_text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&_i1, 24), Arg(&_i2, 0), Arg(&_i3, 1));
+        _TestUtil.TSTTXT(__text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&__i1, 24), Arg(&__i2, 0), Arg(&__i3, 1));
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 247856 /* "SPICE(PATHTOOLONG)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 247856 /* "SPICE(PATHTOOLONG)" */, 18, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -563,12 +563,12 @@ public unsafe partial class TSpiceMain
         // The meta-kernel is still loaded; unload it so the
         // subsequent tests are done on a clean system.
         //
-        _SpiceLib.UNLOAD(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.UNLOAD(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -578,25 +578,25 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 247880 /* "Error: combined path and file name too long." */, 44);
+        _TestUtil.TCASE(__text + 247880 /* "Error: combined path and file name too long." */, 44);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.CLEARC(Arg(&_i1, maxtst), zztst6, 80);
+        _SpiceLib.CLEARC(Arg(&__i1, maxtst), zztst6, 80);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(zztst6, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst6 + 1 * 80, 80, _text + 247928 /* "PATH_VALUES = (" */, 15);
+        Assign(zztst6, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst6 + 1 * 80, 80, __text + 247928 /* "PATH_VALUES = (" */, 15);
 
         //
         // Put 50 characters of BIGNAM on each of 20 lines in
@@ -607,7 +607,7 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 4; *i += 1)
         {
-            Concat(zztst6 + (2 + *i - 1) * 80, 80).Add(_text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(_text + 247696 /* "+'" */, 2).Pad();
+            Concat(zztst6 + (2 + *i - 1) * 80, 80).Add(__text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(__text + 247696 /* "+'" */, 2).Pad();
 
             b_value = b_value + 50;
             e_value = e_value + 50;
@@ -616,36 +616,36 @@ public unsafe partial class TSpiceMain
         //
         // The last line gets a closing parenthesis.
         //
-        Concat(zztst6 + 6 * 80, 80).Add(_text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(_text + 247704 /* "' )" */, 3).Pad();
+        Concat(zztst6 + 6 * 80, 80).Add(__text + 116648 /* "'" */, 1).Add(bignam + b_value - 1, e_value - b_value + 1).Add(__text + 247704 /* "' )" */, 3).Pad();
 
         //
         // Fill in the rest of the meta-kernel.
         //
-        Assign(zztst6 + 7 * 80, 80, _text + 247944 /* "PATH_SYMBOLS    = 'A' " */, 22);
+        Assign(zztst6 + 7 * 80, 80, __text + 247944 /* "PATH_SYMBOLS    = 'A' " */, 22);
 
-        Assign(zztst6 + 8 * 80, 80, _text + 247816 /* "KERNELS_TO_LOAD = '$A/spud.txt' " */, 32);
+        Assign(zztst6 + 8 * 80, 80, __text + 247816 /* "KERNELS_TO_LOAD = '$A/spud.txt' " */, 32);
 
         // DO I = 1, 9
         //    CALL TOSTDO ( ZZTST6(I) )
         // END DO
 
-        _TestUtil.TSTTXT(_text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&_i1, 9), Arg(&_i2, 0), Arg(&_i3, 1));
+        _TestUtil.TSTTXT(__text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&__i1, 9), Arg(&__i2, 0), Arg(&__i3, 1));
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 247624 /* "SPICE(FILENAMETOOLONG)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 247624 /* "SPICE(FILENAMETOOLONG)" */, 22, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -655,12 +655,12 @@ public unsafe partial class TSpiceMain
         // The meta-kernel is still loaded; unload it so the
         // subsequent tests are done on a clean system.
         //
-        _SpiceLib.UNLOAD(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.UNLOAD(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -670,191 +670,34 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 247968 /* "Load file with multiple symbol substitutions." */, 45);
+        _TestUtil.TCASE(__text + 247968 /* "Load file with multiple symbol substitutions." */, 45);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.CLEARC(Arg(&_i1, maxtst), zztst6, 80);
+        _SpiceLib.CLEARC(Arg(&__i1, maxtst), zztst6, 80);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(zztst6, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst6 + 1 * 80, 80, _text + 248016 /* "PATH_SYMBOLS    = ( 'ABC'  'WXYZ' )" */, 35);
-        Assign(zztst6 + 2 * 80, 80, _text + 248056 /* "PATH_VALUES     = ( 'zz'   'spk'  )" */, 35);
-        Assign(zztst6 + 3 * 80, 80, _text + 248096 /* "KERNELS_TO_LOAD = '$ABC1$WXYZ.bsp' " */, 35);
+        Assign(zztst6, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst6 + 1 * 80, 80, __text + 248016 /* "PATH_SYMBOLS    = ( 'ABC'  'WXYZ' )" */, 35);
+        Assign(zztst6 + 2 * 80, 80, __text + 248056 /* "PATH_VALUES     = ( 'zz'   'spk'  )" */, 35);
+        Assign(zztst6 + 3 * 80, 80, __text + 248096 /* "KERNELS_TO_LOAD = '$ABC1$WXYZ.bsp' " */, 35);
 
-        _TestUtil.TSTTXT(_text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&_i1, 4), Arg(&_i2, 0), Arg(&_i3, 1));
+        _TestUtil.TSTTXT(__text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&__i1, 4), Arg(&__i2, 0), Arg(&__i3, 1));
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        // DO I = 1, 4
-        //    CALL TOSTDO ( ZZTST6(I) )
-        // END DO
-
-        _SpiceLib.FURNSH(_text + 247712 /* "zztst6.txt" */, 10);
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        //
-        // Check loaded file counts.
-        //
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.UNLOAD(_text + 247712 /* "zztst6.txt" */, 10);
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        //
-        // Check loaded file counts again.
-        //
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil.TCASE(_text + 248168 /* "Load file with continued path value." */, 36);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.CLEARC(Arg(&_i1, maxtst), zztst6, 80);
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        Assign(zztst6, 80, _TestUtil.BEGDAT(_s1, 16), 16);
-        Assign(zztst6 + 1 * 80, 80, _text + 248208 /* "PATH_SYMBOLS    = ( 'ABC' )" */, 27);
-        Assign(zztst6 + 2 * 80, 80, _text + 248240 /* "PATH_VALUES     = ( 'zz+' '2+'  'spk'  )" */, 40);
-        Assign(zztst6 + 3 * 80, 80, _text + 248288 /* "KERNELS_TO_LOAD = '$ABC.bsp' " */, 29);
-
-        _TestUtil.TSTTXT(_text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&_i1, 4), Arg(&_i2, 0), Arg(&_i3, 1));
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -864,12 +707,12 @@ public unsafe partial class TSpiceMain
         //    CALL TOSTDO ( ZZTST6(I) )
         // END DO
 
-        _SpiceLib.FURNSH(_text + 247712 /* "zztst6.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -879,13 +722,13 @@ public unsafe partial class TSpiceMain
         // Check loaded file counts.
         //
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -894,40 +737,40 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 247712 /* "zztst6.txt" */, 10);
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.UNLOAD(__text + 247712 /* "zztst6.txt" */, 10);
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -937,13 +780,13 @@ public unsafe partial class TSpiceMain
         // Check loaded file counts again.
         //
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -952,52 +795,20 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil.TCASE(_text + 248320 /* "Check Initial Values." */, 21);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1006,139 +817,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248376 /* "PCK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248384 /* "PCKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248416 /* "SPK CK PCK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1148,245 +827,566 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 248440 /* "Check that we can furnish all kernels directly." */, 47);
+        _TestUtil.TCASE(__text + 248168 /* "Load file with continued path value." */, 36);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247320 /* "zz1spk.bsp" */, 10);
+        _SpiceLib.CLEARC(Arg(&__i1, maxtst), zztst6, 80);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        Assign(zztst6, 80, _TestUtil.BEGDAT(__s1, 16), 16);
+        Assign(zztst6 + 1 * 80, 80, __text + 248208 /* "PATH_SYMBOLS    = ( 'ABC' )" */, 27);
+        Assign(zztst6 + 2 * 80, 80, __text + 248240 /* "PATH_VALUES     = ( 'zz+' '2+'  'spk'  )" */, 40);
+        Assign(zztst6 + 3 * 80, 80, __text + 248288 /* "KERNELS_TO_LOAD = '$ABC.bsp' " */, 29);
+
+        _TestUtil.TSTTXT(__text + 247712 /* "zztst6.txt" */, 10, zztst6, 80, Arg(&__i1, 4), Arg(&__i2, 0), Arg(&__i3, 1));
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        // DO I = 1, 4
+        //    CALL TOSTDO ( ZZTST6(I) )
+        // END DO
+
+        _SpiceLib.FURNSH(__text + 247712 /* "zztst6.txt" */, 10);
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        //
+        // Check loaded file counts.
+        //
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247336 /* "zz2spk.bsp" */, 10);
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
+        _SpiceLib.UNLOAD(__text + 247712 /* "zztst6.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248504 /* "TESTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247368 /* "zzck1.bc" */, 8);
+        //
+        // Check loaded file counts again.
+        //
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248520 /* "APKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil.TCASE(__text + 248320 /* "Check Initial Values." */, 21);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248376 /* "PCK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248384 /* "PCKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248416 /* "SPK CK PCK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil.TCASE(__text + 248440 /* "Check that we can furnish all kernels directly." */, 47);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.FURNSH(__text + 247320 /* "zz1spk.bsp" */, 10);
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.FURNSH(__text + 247336 /* "zz2spk.bsp" */, 10);
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248504 /* "TESTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.FURNSH(__text + 247368 /* "zzck1.bc" */, 8);
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248520 /* "APKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DAFHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -1395,7 +1395,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1404,161 +1404,161 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248536 /* "DAFCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248536 /* "DAFCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247400 /* "zzsclk1.ker" */, 11);
+        _SpiceLib.FURNSH(__text + 247400 /* "zzsclk1.ker" */, 11);
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.FURNSH(_text + 247528 /* "zztstek.be" */, 10);
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        _SpiceLib.FURNSH(__text + 247528 /* "zztstek.be" */, 10);
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DAFHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -1567,7 +1567,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1576,7 +1576,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248552 /* "DASCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248552 /* "DASCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1586,33 +1586,33 @@ public unsafe partial class TSpiceMain
         // Now fetch files to see if we can get the correct
         // information about them.
         //
-        Assign(expfil, 80, _text + 247320 /* "zz1spk.bsp" */, 10);
-        Assign(expfil + 1 * 80, 80, _text + 247336 /* "zz2spk.bsp" */, 10);
-        Assign(expfil + 2 * 80, 80, _text + 247368 /* "zzck1.bc" */, 8);
-        Assign(expfil + 3 * 80, 80, _text + 247400 /* "zzsclk1.ker" */, 11);
-        Assign(expfil + 4 * 80, 80, _text + 247528 /* "zztstek.be" */, 10);
+        Assign(expfil, 80, __text + 247320 /* "zz1spk.bsp" */, 10);
+        Assign(expfil + 1 * 80, 80, __text + 247336 /* "zz2spk.bsp" */, 10);
+        Assign(expfil + 2 * 80, 80, __text + 247368 /* "zzck1.bc" */, 8);
+        Assign(expfil + 3 * 80, 80, __text + 247400 /* "zzsclk1.ker" */, 11);
+        Assign(expfil + 4 * 80, 80, __text + 247528 /* "zztstek.be" */, 10);
 
-        Assign(exptyp, 32, _text + 7896 /* "SPK" */, 3);
-        Assign(exptyp + 1 * 32, 32, _text + 7896 /* "SPK" */, 3);
-        Assign(exptyp + 2 * 32, 32, _text + 88960 /* "CK" */, 2);
-        Assign(exptyp + 3 * 32, 32, _text + 248352 /* "TEXT" */, 4);
-        Assign(exptyp + 4 * 32, 32, _text + 7896 /* "SPK" */, 3);
+        Assign(exptyp, 32, __text + 7896 /* "SPK" */, 3);
+        Assign(exptyp + 1 * 32, 32, __text + 7896 /* "SPK" */, 3);
+        Assign(exptyp + 2 * 32, 32, __text + 88960 /* "CK" */, 2);
+        Assign(exptyp + 3 * 32, 32, __text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp + 4 * 32, 32, __text + 7896 /* "SPK" */, 3);
 
-        Assign(cmp, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 1 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 2 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 3 * 32, 32, _text + 1192 /* "=" */, 1);
-        Assign(cmp + 4 * 32, 32, _text + 75104 /* "!=" */, 2);
+        Assign(cmp, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 1 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 2 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 3 * 32, 32, __text + 1192 /* "=" */, 1);
+        Assign(cmp + 4 * 32, 32, __text + 75104 /* "!=" */, 2);
 
         for (*i = 1; *i <= 5; *i += 1)
         {
-            _SpiceLib.KDATA(i, _text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
+            _SpiceLib.KDATA(i, __text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
 
             *b = b_value;
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1621,7 +1621,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + (*i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + (*i - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1630,7 +1630,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
+            _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1639,7 +1639,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1649,7 +1649,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1658,7 +1658,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1669,161 +1669,161 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 248568 /* "Check that Meta-Kernels load successfully." */, 42);
+        _TestUtil.TCASE(__text + 248568 /* "Check that Meta-Kernels load successfully." */, 42);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247496 /* "zztst4.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247496 /* "zztst4.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129688 /* "META" */, 4, count);
+        _SpiceLib.KTOTAL(__text + 129688 /* "META" */, 4, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248616 /* "METACOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248616 /* "METACOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(expfil, 80, _text + 247320 /* "zz1spk.bsp" */, 10);
-        Assign(expfil + 1 * 80, 80, _text + 247336 /* "zz2spk.bsp" */, 10);
-        Assign(expfil + 2 * 80, 80, _text + 247368 /* "zzck1.bc" */, 8);
-        Assign(expfil + 3 * 80, 80, _text + 247400 /* "zzsclk1.ker" */, 11);
-        Assign(expfil + 4 * 80, 80, _text + 247528 /* "zztstek.be" */, 10);
-        Assign(expfil + 5 * 80, 80, _text + 247496 /* "zztst4.txt" */, 10);
-        Assign(expfil + 6 * 80, 80, _text + 247352 /* "zz3spk.bsp" */, 10);
-        Assign(expfil + 7 * 80, 80, _text + 247384 /* "zzck2.bc" */, 8);
-        Assign(expfil + 8 * 80, 80, _text + 247416 /* "zzsclk2.ker" */, 11);
-        Assign(expfil + 9 * 80, 80, _text + 247480 /* "zztst3.txt" */, 10);
+        Assign(expfil, 80, __text + 247320 /* "zz1spk.bsp" */, 10);
+        Assign(expfil + 1 * 80, 80, __text + 247336 /* "zz2spk.bsp" */, 10);
+        Assign(expfil + 2 * 80, 80, __text + 247368 /* "zzck1.bc" */, 8);
+        Assign(expfil + 3 * 80, 80, __text + 247400 /* "zzsclk1.ker" */, 11);
+        Assign(expfil + 4 * 80, 80, __text + 247528 /* "zztstek.be" */, 10);
+        Assign(expfil + 5 * 80, 80, __text + 247496 /* "zztst4.txt" */, 10);
+        Assign(expfil + 6 * 80, 80, __text + 247352 /* "zz3spk.bsp" */, 10);
+        Assign(expfil + 7 * 80, 80, __text + 247384 /* "zzck2.bc" */, 8);
+        Assign(expfil + 8 * 80, 80, __text + 247416 /* "zzsclk2.ker" */, 11);
+        Assign(expfil + 9 * 80, 80, __text + 247480 /* "zztst3.txt" */, 10);
 
-        Assign(exptyp, 32, _text + 7896 /* "SPK" */, 3);
-        Assign(exptyp + 1 * 32, 32, _text + 7896 /* "SPK" */, 3);
-        Assign(exptyp + 2 * 32, 32, _text + 88960 /* "CK" */, 2);
-        Assign(exptyp + 3 * 32, 32, _text + 248352 /* "TEXT" */, 4);
-        Assign(exptyp + 4 * 32, 32, _text + 7896 /* "SPK" */, 3);
-        Assign(exptyp + 5 * 32, 32, _text + 129688 /* "META" */, 4);
-        Assign(exptyp + 6 * 32, 32, _text + 7896 /* "SPK" */, 3);
-        Assign(exptyp + 7 * 32, 32, _text + 88960 /* "CK" */, 2);
-        Assign(exptyp + 8 * 32, 32, _text + 248352 /* "TEXT" */, 4);
-        Assign(exptyp + 9 * 32, 32, _text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp, 32, __text + 7896 /* "SPK" */, 3);
+        Assign(exptyp + 1 * 32, 32, __text + 7896 /* "SPK" */, 3);
+        Assign(exptyp + 2 * 32, 32, __text + 88960 /* "CK" */, 2);
+        Assign(exptyp + 3 * 32, 32, __text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp + 4 * 32, 32, __text + 7896 /* "SPK" */, 3);
+        Assign(exptyp + 5 * 32, 32, __text + 129688 /* "META" */, 4);
+        Assign(exptyp + 6 * 32, 32, __text + 7896 /* "SPK" */, 3);
+        Assign(exptyp + 7 * 32, 32, __text + 88960 /* "CK" */, 2);
+        Assign(exptyp + 8 * 32, 32, __text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp + 9 * 32, 32, __text + 248352 /* "TEXT" */, 4);
 
-        Assign(cmp, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 1 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 2 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 3 * 32, 32, _text + 1192 /* "=" */, 1);
-        Assign(cmp + 4 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 5 * 32, 32, _text + 1192 /* "=" */, 1);
-        Assign(cmp + 6 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 7 * 32, 32, _text + 75104 /* "!=" */, 2);
-        Assign(cmp + 8 * 32, 32, _text + 1192 /* "=" */, 1);
-        Assign(cmp + 9 * 32, 32, _text + 1192 /* "=" */, 1);
+        Assign(cmp, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 1 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 2 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 3 * 32, 32, __text + 1192 /* "=" */, 1);
+        Assign(cmp + 4 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 5 * 32, 32, __text + 1192 /* "=" */, 1);
+        Assign(cmp + 6 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 7 * 32, 32, __text + 75104 /* "!=" */, 2);
+        Assign(cmp + 8 * 32, 32, __text + 1192 /* "=" */, 1);
+        Assign(cmp + 9 * 32, 32, __text + 1192 /* "=" */, 1);
 
-        Assign(expsrc, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 1 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 2 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 3 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 4 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 5 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 6 * 80, 80, _text + 247496 /* "zztst4.txt" */, 10);
-        Assign(expsrc + 7 * 80, 80, _text + 247496 /* "zztst4.txt" */, 10);
-        Assign(expsrc + 8 * 80, 80, _text + 247496 /* "zztst4.txt" */, 10);
-        Assign(expsrc + 9 * 80, 80, _text + 247496 /* "zztst4.txt" */, 10);
+        Assign(expsrc, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 1 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 2 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 3 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 4 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 5 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 6 * 80, 80, __text + 247496 /* "zztst4.txt" */, 10);
+        Assign(expsrc + 7 * 80, 80, __text + 247496 /* "zztst4.txt" */, 10);
+        Assign(expsrc + 8 * 80, 80, __text + 247496 /* "zztst4.txt" */, 10);
+        Assign(expsrc + 9 * 80, 80, __text + 247496 /* "zztst4.txt" */, 10);
 
         for (*i = 1; *i <= 10; *i += 1)
         {
-            _SpiceLib.KDATA(i, _text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
+            _SpiceLib.KDATA(i, __text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
 
             *b = b_value;
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1832,7 +1832,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + (*i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + (*i - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1841,7 +1841,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
+            _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1850,7 +1850,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + (*i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + (*i - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1860,7 +1860,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -1869,20 +1869,20 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
             j_value = *j;
         }
 
-        _SpiceLib.KDATA(Arg(&_i1, 4), _text + 248632 /* "SPK CK" */, 6, file, 80, filtyp, 32, source, 80, handle, found);
+        _SpiceLib.KDATA(Arg(&__i1, 4), __text + 248632 /* "SPK CK" */, 6, file, 80, filtyp, 32, source, 80, handle, found);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1891,7 +1891,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + 4 * 80, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + 4 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1900,7 +1900,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + 4 * 32, 32, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1909,7 +1909,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + 4 * 80, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + 4 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1918,7 +1918,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + 4 * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + 4 * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1927,19 +1927,19 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.KDATA(Arg(&_i1, 2), _text + 248352 /* "TEXT" */, 4, file, 80, filtyp, 32, source, 80, handle, found);
+        _SpiceLib.KDATA(Arg(&__i1, 2), __text + 248352 /* "TEXT" */, 4, file, 80, filtyp, 32, source, 80, handle, found);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1948,7 +1948,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + 8 * 80, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + 8 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1957,7 +1957,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + 8 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + 8 * 32, 32, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1966,7 +1966,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + 8 * 80, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + 8 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1975,7 +1975,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + 8 * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + 8 * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1984,7 +1984,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -1994,147 +1994,147 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 248640 /* "Check that files loaded after a meta-kernel are loaded correctly." */, 65);
+        _TestUtil.TCASE(__text + 248640 /* "Check that files loaded after a meta-kernel are loaded correctly." */, 65);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247432 /* "zzleaps.ker" */, 11);
+        _SpiceLib.FURNSH(__text + 247432 /* "zzleaps.ker" */, 11);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247448 /* "zztst1.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247448 /* "zztst1.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 247464 /* "zztst2.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247464 /* "zztst2.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(expfil + 10 * 80, 80, _text + 247432 /* "zzleaps.ker" */, 11);
-        Assign(expfil + 11 * 80, 80, _text + 247448 /* "zztst1.txt" */, 10);
-        Assign(expfil + 12 * 80, 80, _text + 247464 /* "zztst2.txt" */, 10);
+        Assign(expfil + 10 * 80, 80, __text + 247432 /* "zzleaps.ker" */, 11);
+        Assign(expfil + 11 * 80, 80, __text + 247448 /* "zztst1.txt" */, 10);
+        Assign(expfil + 12 * 80, 80, __text + 247464 /* "zztst2.txt" */, 10);
 
-        Assign(exptyp + 10 * 32, 32, _text + 248352 /* "TEXT" */, 4);
-        Assign(exptyp + 11 * 32, 32, _text + 248352 /* "TEXT" */, 4);
-        Assign(exptyp + 12 * 32, 32, _text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp + 10 * 32, 32, __text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp + 11 * 32, 32, __text + 248352 /* "TEXT" */, 4);
+        Assign(exptyp + 12 * 32, 32, __text + 248352 /* "TEXT" */, 4);
 
-        Assign(cmp + 10 * 32, 32, _text + 1192 /* "=" */, 1);
-        Assign(cmp + 11 * 32, 32, _text + 1192 /* "=" */, 1);
-        Assign(cmp + 12 * 32, 32, _text + 1192 /* "=" */, 1);
+        Assign(cmp + 10 * 32, 32, __text + 1192 /* "=" */, 1);
+        Assign(cmp + 11 * 32, 32, __text + 1192 /* "=" */, 1);
+        Assign(cmp + 12 * 32, 32, __text + 1192 /* "=" */, 1);
 
-        Assign(expsrc + 10 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 11 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(expsrc + 12 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(expsrc + 10 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 11 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(expsrc + 12 * 80, 80, __text + 1072 /* " " */, 1);
 
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 13), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 13), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129688 /* "META" */, 4, count);
+        _SpiceLib.KTOTAL(__text + 129688 /* "META" */, 4, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248616 /* "METACOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248616 /* "METACOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DAFHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -2143,7 +2143,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2152,13 +2152,13 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248536 /* "DAFCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248536 /* "DAFCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DASHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -2167,7 +2167,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2176,7 +2176,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248552 /* "DASCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248552 /* "DASCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2184,13 +2184,13 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 13; *i += 1)
         {
-            _SpiceLib.KDATA(i, _text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
+            _SpiceLib.KDATA(i, __text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
 
             *b = b_value;
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2199,7 +2199,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + (*i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + (*i - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2208,7 +2208,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
+            _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2217,7 +2217,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + (*i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + (*i - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2227,7 +2227,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2236,20 +2236,20 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
             j_value = *j;
         }
 
-        _SpiceLib.KDATA(Arg(&_i1, 4), _text + 248632 /* "SPK CK" */, 6, file, 80, filtyp, 32, source, 80, handle, found);
+        _SpiceLib.KDATA(Arg(&__i1, 4), __text + 248632 /* "SPK CK" */, 6, file, 80, filtyp, 32, source, 80, handle, found);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2258,7 +2258,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + 4 * 80, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + 4 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2267,7 +2267,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + 4 * 32, 32, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2276,7 +2276,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + 4 * 80, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + 4 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2285,7 +2285,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + 4 * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + 4 * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2294,86 +2294,19 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.KDATA(Arg(&_i1, 2), _text + 248352 /* "TEXT" */, 4, file, 80, filtyp, 32, source, 80, handle, found);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + 8 * 80, 80, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + 8 * 32, 32, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + 8 * 80, 80, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + 8 * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil.TCASE(_text + 248712 /* "See if data is actually present in the kernel pool. " */, 52);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
+        _SpiceLib.KDATA(Arg(&__i1, 2), __text + 248352 /* "TEXT" */, 4, file, 80, filtyp, 32, source, 80, handle, found);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2382,7 +2315,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + 8 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2391,7 +2324,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + 8 * 32, 32, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2400,19 +2333,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 248784 /* "DTTYPE" */, 6, dttype, 32, _text + 1192 /* "=" */, 1, _text + 7088 /* "N" */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248792 /* "ZZTST1_STRING" */, 13, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + 8 * 80, 80, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2421,7 +2342,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + 8 * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2430,79 +2351,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 248784 /* "DTTYPE" */, 6, dttype, 32, _text + 1192 /* "=" */, 1, _text + 3416 /* "C" */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248808 /* "KERNELS_TO_LOAD" */, 15, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248824 /* "PATH_SYMBOLS" */, 12, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248840 /* "PATH_VALUES" */, 11, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2512,7 +2361,158 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 248856 /* "Make sure that we can fetch information about files by name. " */, 61);
+        _TestUtil.TCASE(__text + 248712 /* "See if data is actually present in the kernel pool. " */, 52);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSC_core(__text + 248784 /* "DTTYPE" */, 6, dttype, 32, __text + 1192 /* "=" */, 1, __text + 7088 /* "N" */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248792 /* "ZZTST1_STRING" */, 13, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSC_core(__text + 248784 /* "DTTYPE" */, 6, dttype, 32, __text + 1192 /* "=" */, 1, __text + 3416 /* "C" */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248808 /* "KERNELS_TO_LOAD" */, 15, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248824 /* "PATH_SYMBOLS" */, 12, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248840 /* "PATH_VALUES" */, 11, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil.TCASE(__text + 248856 /* "Make sure that we can fetch information about files by name. " */, 61);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2526,7 +2526,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2536,7 +2536,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2545,7 +2545,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
+            _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + (*i - 1) * 32, 32, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2554,7 +2554,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + (*i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + (*i - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -2564,19 +2564,19 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, handle, cmp + (*i - 1) * 32, 32, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
             j_value = *j;
         }
 
-        _SpiceLib.KINFO(_text + 82304 /* "SPUD" */, 4, filtyp, 32, source, 80, handle, found);
+        _SpiceLib.KINFO(__text + 82304 /* "SPUD" */, 4, filtyp, 32, source, 80, handle, found);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2585,255 +2585,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil.TCASE(_text + 248920 /* "See if we can successfully unload a kernel." */, 43);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.UNLOAD(_text + 247464 /* "zztst2.txt" */, 10);
-
-        _SpiceLib.DTPOOL(_text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 248784 /* "DTTYPE" */, 6, dttype, 32, _text + 1192 /* "=" */, 1, _text + 7088 /* "N" */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248968 /* "ZZTST3_STRING" */, 13, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 248784 /* "DTTYPE" */, 6, dttype, 32, _text + 1192 /* "=" */, 1, _text + 3416 /* "C" */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248808 /* "KERNELS_TO_LOAD" */, 15, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248824 /* "PATH_SYMBOLS" */, 12, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248840 /* "PATH_VALUES" */, 11, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 12), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129688 /* "META" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248616 /* "METACOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2843,114 +2595,21 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 248984 /* "See if we can successfully unload a meta-kernel." */, 48);
+        _TestUtil.TCASE(__text + 248920 /* "See if we can successfully unload a kernel." */, 43);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 247496 /* "zztst4.txt" */, 10);
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 7896 /* "SPK" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248152 /* "SPKCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 88960 /* "CK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248344 /* "CKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248488 /* "CK PCK SPK" */, 10, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248432 /* "3COUNT" */, 6, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248352 /* "TEXT" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248360 /* "TEXTCOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129688 /* "META" */, 4, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248616 /* "METACOUNT" */, 9, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 248400 /* "EK" */, 2, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248408 /* "EKCOUNT" */, 7, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
+        _SpiceLib.UNLOAD(__text + 247464 /* "zztst2.txt" */, 10);
 
-        _SpiceLib.DTPOOL(_text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
+        _SpiceLib.DTPOOL(__text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2959,7 +2618,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2968,7 +2627,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2977,19 +2636,19 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSC_core(_text + 248784 /* "DTTYPE" */, 6, dttype, 32, _text + 1192 /* "=" */, 1, _text + 7088 /* "N" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 248784 /* "DTTYPE" */, 6, dttype, 32, __text + 1192 /* "=" */, 1, __text + 7088 /* "N" */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.DTPOOL(_text + 248968 /* "ZZTST3_STRING" */, 13, found, n, dttype, 32);
+        _SpiceLib.DTPOOL(__text + 248968 /* "ZZTST3_STRING" */, 13, found, n, dttype, 32);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -2998,13 +2657,354 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSC_core(__text + 248784 /* "DTTYPE" */, 6, dttype, 32, __text + 1192 /* "=" */, 1, __text + 3416 /* "C" */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        _SpiceLib.DTPOOL(__text + 248808 /* "KERNELS_TO_LOAD" */, 15, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248824 /* "PATH_SYMBOLS" */, 12, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248840 /* "PATH_VALUES" */, 11, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 12), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129688 /* "META" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248616 /* "METACOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil.TCASE(__text + 248984 /* "See if we can successfully unload a meta-kernel." */, 48);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.UNLOAD(__text + 247496 /* "zztst4.txt" */, 10);
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 7896 /* "SPK" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248152 /* "SPKCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 88960 /* "CK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248344 /* "CKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248488 /* "CK PCK SPK" */, 10, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248432 /* "3COUNT" */, 6, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248352 /* "TEXT" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248360 /* "TEXTCOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129688 /* "META" */, 4, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248616 /* "METACOUNT" */, 9, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 248400 /* "EK" */, 2, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248408 /* "EKCOUNT" */, 7, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSC_core(__text + 248784 /* "DTTYPE" */, 6, dttype, 32, __text + 1192 /* "=" */, 1, __text + 7088 /* "N" */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248968 /* "ZZTST3_STRING" */, 13, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DAFHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -3013,7 +3013,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3022,13 +3022,13 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248536 /* "DAFCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248536 /* "DAFCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DASHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -3037,7 +3037,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3046,40 +3046,19 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248552 /* "DASCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248552 /* "DASCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.DTPOOL(_text + 248808 /* "KERNELS_TO_LOAD" */, 15, found, n, dttype, 32);
+        _SpiceLib.DTPOOL(__text + 248808 /* "KERNELS_TO_LOAD" */, 15, found, n, dttype, 32);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248824 /* "PATH_SYMBOLS" */, 12, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3088,80 +3067,19 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.DTPOOL(_text + 248840 /* "PATH_VALUES" */, 11, found, n, dttype, 32);
+        _SpiceLib.DTPOOL(__text + 248824 /* "PATH_SYMBOLS" */, 12, found, n, dttype, 32);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil.TCASE(_text + 249040 /* "Unload all of the remaining files" */, 33);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.UNLOAD(_text + 247320 /* "zz1spk.bsp" */, 10);
-        _SpiceLib.UNLOAD(_text + 247336 /* "zz2spk.bsp" */, 10);
-        _SpiceLib.UNLOAD(_text + 247368 /* "zzck1.bc" */, 8);
-        _SpiceLib.UNLOAD(_text + 247528 /* "zztstek.be" */, 10);
-        _SpiceLib.UNLOAD(_text + 247400 /* "zzsclk1.ker" */, 11);
-        _SpiceLib.UNLOAD(_text + 247432 /* "zzleaps.ker" */, 11);
-        _SpiceLib.UNLOAD(_text + 247448 /* "zztst1.txt" */, 10);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-        *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
-        count_value = *count;
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248136 /* "ALLCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        b_value = *b;
-        count_value = *count;
-        e_value = *e;
-        j_value = *j;
-
-        _SpiceLib.DTPOOL(_text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
-
-        *b = b_value;
-        *count = count_value;
-        *e = e_value;
-        *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3170,19 +3088,19 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.DTPOOL(_text + 248968 /* "ZZTST3_STRING" */, 13, found, n, dttype, 32);
+        _SpiceLib.DTPOOL(__text + 248840 /* "PATH_VALUES" */, 11, found, n, dttype, 32);
 
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3191,13 +3109,95 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil.TCASE(__text + 249040 /* "Unload all of the remaining files" */, 33);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.UNLOAD(__text + 247320 /* "zz1spk.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 247336 /* "zz2spk.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 247368 /* "zzck1.bc" */, 8);
+        _SpiceLib.UNLOAD(__text + 247528 /* "zztstek.be" */, 10);
+        _SpiceLib.UNLOAD(__text + 247400 /* "zzsclk1.ker" */, 11);
+        _SpiceLib.UNLOAD(__text + 247432 /* "zzleaps.ker" */, 11);
+        _SpiceLib.UNLOAD(__text + 247448 /* "zztst1.txt" */, 10);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *count = count_value;
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
+        count_value = *count;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSI_core(__text + 248136 /* "ALLCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248768 /* "ZZTST1_NUMBER" */, 13, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.DTPOOL(__text + 248968 /* "ZZTST3_STRING" */, 13, found, n, dttype, 32);
+
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+        *b = b_value;
+        *count = count_value;
+        *e = e_value;
+        *j = j_value;
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
+        b_value = *b;
+        count_value = *count;
+        e_value = *e;
+        j_value = *j;
+
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DAFHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -3206,7 +3206,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3215,13 +3215,13 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248536 /* "DAFCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248536 /* "DAFCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 10), hanset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 10), hanset);
         _SpiceLib.DASHOF(hanset);
 
         count_value = _SpiceLib.CARDI(hanset);
@@ -3230,7 +3230,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3239,7 +3239,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 248552 /* "DASCOUNT" */, 8, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 248552 /* "DASCOUNT" */, 8, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3253,7 +3253,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 249080 /* "Load meta-kernel, then individual files, then another meta-kernel.  Unload the individual files loaded initially.  Verify entries for files referenced by the meta-kernel." */, 170);
+        _TestUtil.TCASE(__text + 249080 /* "Load meta-kernel, then individual files, then another meta-kernel.  Unload the individual files loaded initially.  Verify entries for files referenced by the meta-kernel." */, 170);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3262,22 +3262,22 @@ public unsafe partial class TSpiceMain
         //
         // Here's the first meta-kernel:
         //
-        _SpiceLib.FURNSH(_text + 247496 /* "zztst4.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247496 /* "zztst4.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(ufiles, 80, _text + 247320 /* "zz1spk.bsp" */, 10);
-        Assign(ufiles + 1 * 80, 80, _text + 247336 /* "zz2spk.bsp" */, 10);
-        Assign(ufiles + 2 * 80, 80, _text + 247368 /* "zzck1.bc" */, 8);
-        Assign(ufiles + 3 * 80, 80, _text + 247528 /* "zztstek.be" */, 10);
-        Assign(ufiles + 4 * 80, 80, _text + 247432 /* "zzleaps.ker" */, 11);
+        Assign(ufiles, 80, __text + 247320 /* "zz1spk.bsp" */, 10);
+        Assign(ufiles + 1 * 80, 80, __text + 247336 /* "zz2spk.bsp" */, 10);
+        Assign(ufiles + 2 * 80, 80, __text + 247368 /* "zzck1.bc" */, 8);
+        Assign(ufiles + 3 * 80, 80, __text + 247528 /* "zztstek.be" */, 10);
+        Assign(ufiles + 4 * 80, 80, __text + 247432 /* "zzleaps.ker" */, 11);
 
         for (*i = 1; *i <= nufils; *i += 1)
         {
@@ -3286,7 +3286,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3296,12 +3296,12 @@ public unsafe partial class TSpiceMain
         //
         // Here's the second meta-kernel:
         //
-        _SpiceLib.FURNSH(_text + 247512 /* "zztst5.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247512 /* "zztst5.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3311,27 +3311,27 @@ public unsafe partial class TSpiceMain
         // Create a local database of information
         // on loaded files.
         //
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, expcnt);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, expcnt);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        int _last10 = *expcnt;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = *expcnt;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
-            _SpiceLib.KDATA(i, _text + 129248 /* "ALL" */, 3, expfil + (*i - 1) * 80, 80, exptyp + (*i - 1) * 32, 32, expsrc + (*i - 1) * 80, 80, handle, found);
+            _SpiceLib.KDATA(i, __text + 129248 /* "ALL" */, 3, expfil + (*i - 1) * 80, 80, exptyp + (*i - 1) * 32, 32, expsrc + (*i - 1) * 80, 80, handle, found);
 
             *b = b_value;
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3340,7 +3340,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3363,7 +3363,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3373,13 +3373,13 @@ public unsafe partial class TSpiceMain
             // Check the database.
             //
             *count = count_value;
-            _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+            _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
             count_value = *count;
             *b = b_value;
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3389,24 +3389,24 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSI_core(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, *expcnt - *i), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, *expcnt - *i), Arg(&__i2, 0), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
             j_value = *j;
 
-            int _last12 = count_value;
-            for (j_value = 1; j_value <= _last12; j_value += 1)
+            int __last12 = count_value;
+            for (j_value = 1; j_value <= __last12; j_value += 1)
             {
                 *j = j_value;
-                _SpiceLib.KDATA(j, _text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
+                _SpiceLib.KDATA(j, __text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
                 j_value = *j;
 
                 *b = b_value;
                 *count = count_value;
                 *e = e_value;
                 *j = j_value;
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 b_value = *b;
                 count_value = *count;
                 e_value = *e;
@@ -3415,7 +3415,7 @@ public unsafe partial class TSpiceMain
                 *count = count_value;
                 *e = e_value;
                 *j = j_value;
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 b_value = *b;
                 count_value = *count;
                 e_value = *e;
@@ -3442,7 +3442,7 @@ public unsafe partial class TSpiceMain
                 *count = count_value;
                 *e = e_value;
                 *j = j_value;
-                _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + (*k - 1) * 80, 80, ok);
+                _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + (*k - 1) * 80, 80, ok);
                 b_value = *b;
                 count_value = *count;
                 e_value = *e;
@@ -3451,7 +3451,7 @@ public unsafe partial class TSpiceMain
                 *count = count_value;
                 *e = e_value;
                 *j = j_value;
-                _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + (*k - 1) * 32, 32, ok);
+                _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + (*k - 1) * 32, 32, ok);
                 b_value = *b;
                 count_value = *count;
                 e_value = *e;
@@ -3460,7 +3460,7 @@ public unsafe partial class TSpiceMain
                 *count = count_value;
                 *e = e_value;
                 *j = j_value;
-                _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + (*k - 1) * 80, 80, ok);
+                _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + (*k - 1) * 80, 80, ok);
                 b_value = *b;
                 count_value = *count;
                 e_value = *e;
@@ -3472,7 +3472,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 249256 /* "Continue the previous test, this time unloading the first meta-kernel." */, 70);
+        _TestUtil.TCASE(__text + 249256 /* "Continue the previous test, this time unloading the first meta-kernel." */, 70);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3481,12 +3481,12 @@ public unsafe partial class TSpiceMain
         //
         // Unload the first meta-kernel.
         //
-        _SpiceLib.UNLOAD(_text + 247496 /* "zztst4.txt" */, 10);
+        _SpiceLib.UNLOAD(__text + 247496 /* "zztst4.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3498,13 +3498,13 @@ public unsafe partial class TSpiceMain
         // meta-kernel and its references.
         //
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3514,24 +3514,24 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, *expcnt - *nmeta - nufils), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, *expcnt - *nmeta - nufils), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        int _last13 = count_value;
-        for (j_value = 1; j_value <= _last13; j_value += 1)
+        int __last13 = count_value;
+        for (j_value = 1; j_value <= __last13; j_value += 1)
         {
             *j = j_value;
-            _SpiceLib.KDATA(j, _text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
+            _SpiceLib.KDATA(j, __text + 129248 /* "ALL" */, 3, file, 80, filtyp, 32, source, 80, handle, found);
             j_value = *j;
 
             *b = b_value;
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3540,7 +3540,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3559,7 +3559,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 97160 /* "FILE" */, 4, file, 80, _text + 1192 /* "=" */, 1, expfil + (*k - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 97160 /* "FILE" */, 4, file, 80, __text + 1192 /* "=" */, 1, expfil + (*k - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3568,7 +3568,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129680 /* "FILTYP" */, 6, filtyp, 32, _text + 1192 /* "=" */, 1, exptyp + (*k - 1) * 32, 32, ok);
+            _TestUtil._CHCKSC_core(__text + 129680 /* "FILTYP" */, 6, filtyp, 32, __text + 1192 /* "=" */, 1, exptyp + (*k - 1) * 32, 32, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3577,7 +3577,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKSC_core(_text + 129696 /* "SOURCE" */, 6, source, 80, _text + 1192 /* "=" */, 1, expsrc + (*k - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 129696 /* "SOURCE" */, 6, source, 80, __text + 1192 /* "=" */, 1, expsrc + (*k - 1) * 80, 80, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3591,7 +3591,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 249328 /* "Load meta-kernel, then individual files, then another meta-kernel.  Unload all files using KCLEAR." */, 98);
+        _TestUtil.TCASE(__text + 249328 /* "Load meta-kernel, then individual files, then another meta-kernel.  Unload all files using KCLEAR." */, 98);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3600,22 +3600,22 @@ public unsafe partial class TSpiceMain
         //
         // Here's the first meta-kernel:
         //
-        _SpiceLib.FURNSH(_text + 247496 /* "zztst4.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247496 /* "zztst4.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
         j_value = *j;
 
-        Assign(ufiles, 80, _text + 247320 /* "zz1spk.bsp" */, 10);
-        Assign(ufiles + 1 * 80, 80, _text + 247336 /* "zz2spk.bsp" */, 10);
-        Assign(ufiles + 2 * 80, 80, _text + 247368 /* "zzck1.bc" */, 8);
-        Assign(ufiles + 3 * 80, 80, _text + 247528 /* "zztstek.be" */, 10);
-        Assign(ufiles + 4 * 80, 80, _text + 247432 /* "zzleaps.ker" */, 11);
+        Assign(ufiles, 80, __text + 247320 /* "zz1spk.bsp" */, 10);
+        Assign(ufiles + 1 * 80, 80, __text + 247336 /* "zz2spk.bsp" */, 10);
+        Assign(ufiles + 2 * 80, 80, __text + 247368 /* "zzck1.bc" */, 8);
+        Assign(ufiles + 3 * 80, 80, __text + 247528 /* "zztstek.be" */, 10);
+        Assign(ufiles + 4 * 80, 80, __text + 247432 /* "zzleaps.ker" */, 11);
 
         for (*i = 1; *i <= nufils; *i += 1)
         {
@@ -3624,7 +3624,7 @@ public unsafe partial class TSpiceMain
             *count = count_value;
             *e = e_value;
             *j = j_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             count_value = *count;
             e_value = *e;
@@ -3634,12 +3634,12 @@ public unsafe partial class TSpiceMain
         //
         // Here's the second meta-kernel:
         //
-        _SpiceLib.FURNSH(_text + 247512 /* "zztst5.txt" */, 10);
+        _SpiceLib.FURNSH(__text + 247512 /* "zztst5.txt" */, 10);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3653,7 +3653,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3664,13 +3664,13 @@ public unsafe partial class TSpiceMain
         // be empty.
         //
         *count = count_value;
-        _SpiceLib.KTOTAL(_text + 129248 /* "ALL" */, 3, count);
+        _SpiceLib.KTOTAL(__text + 129248 /* "ALL" */, 3, count);
         count_value = *count;
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3680,7 +3680,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSI_core(_text + 217456 /* "COUNT" */, 5, count, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 217456 /* "COUNT" */, 5, count, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3689,12 +3689,12 @@ public unsafe partial class TSpiceMain
         //
         // Make sure the kernel pool is empty.
         //
-        _SpiceLib.GNPOOL(_text + 84000 /* "*" */, 1, Arg(&_i1, 1), Arg(&_i2, 1), n, cvals, 80, found);
+        _SpiceLib.GNPOOL(__text + 84000 /* "*" */, 1, Arg(&__i1, 1), Arg(&__i2, 1), n, cvals, 80, found);
         *b = b_value;
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3704,7 +3704,7 @@ public unsafe partial class TSpiceMain
         *count = count_value;
         *e = e_value;
         *j = j_value;
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         b_value = *b;
         count_value = *count;
         e_value = *e;
@@ -3720,21 +3720,21 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CLPOOL();
 
-        _TestUtil.KILFIL(_text + 247320 /* "zz1spk.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 247336 /* "zz2spk.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 247352 /* "zz3spk.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 247368 /* "zzck1.bc" */, 8);
-        _TestUtil.KILFIL(_text + 247384 /* "zzck2.bc" */, 8);
-        _TestUtil.KILFIL(_text + 247400 /* "zzsclk1.ker" */, 11);
-        _TestUtil.KILFIL(_text + 247416 /* "zzsclk2.ker" */, 11);
-        _TestUtil.KILFIL(_text + 247432 /* "zzleaps.ker" */, 11);
-        _TestUtil.KILFIL(_text + 247448 /* "zztst1.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247464 /* "zztst2.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247480 /* "zztst3.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247496 /* "zztst4.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247512 /* "zztst5.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247712 /* "zztst6.txt" */, 10);
-        _TestUtil.KILFIL(_text + 247528 /* "zztstek.be" */, 10);
+        _TestUtil.KILFIL(__text + 247320 /* "zz1spk.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 247336 /* "zz2spk.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 247352 /* "zz3spk.bsp" */, 10);
+        _TestUtil.KILFIL(__text + 247368 /* "zzck1.bc" */, 8);
+        _TestUtil.KILFIL(__text + 247384 /* "zzck2.bc" */, 8);
+        _TestUtil.KILFIL(__text + 247400 /* "zzsclk1.ker" */, 11);
+        _TestUtil.KILFIL(__text + 247416 /* "zzsclk2.ker" */, 11);
+        _TestUtil.KILFIL(__text + 247432 /* "zzleaps.ker" */, 11);
+        _TestUtil.KILFIL(__text + 247448 /* "zztst1.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247464 /* "zztst2.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247480 /* "zztst3.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247496 /* "zztst4.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247512 /* "zztst5.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247712 /* "zztst6.txt" */, 10);
+        _TestUtil.KILFIL(__text + 247528 /* "zztstek.be" */, 10);
 
         _TestUtil.T_SUCCESS(ok);
         *b = b_value;
@@ -3748,14 +3748,14 @@ public unsafe partial class TSpiceMain
     private void _F_KEEPER_scoped(int* ok)
     {
         // F_KEEPER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_KEEPER_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

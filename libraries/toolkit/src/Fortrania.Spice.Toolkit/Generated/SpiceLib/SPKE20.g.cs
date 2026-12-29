@@ -255,14 +255,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150872;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150872;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* intgrl = (double*)_locals;
+        double* intgrl = (double*)__locals;
         int degp = 0;
         int i = 0;
         int j = 0;
@@ -277,7 +277,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 113480 /* "SPKE20" */, 6);
+        _CHKIN_core(__text + 113480 /* "SPKE20" */, 6);
 
         //
         // The first number in the record is the record size. This is the
@@ -296,10 +296,10 @@ public unsafe partial class SpiceLib
 
         if (ncof < 1)
         {
-            SETMSG(_text + 111824 /* "The input record's coefficient count NCOF should be positive but was #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ncof);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 113480 /* "SPKE20" */, 6);
+            SETMSG(__text + 111824 /* "The input record's coefficient count NCOF should be positive but was #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ncof);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 113480 /* "SPKE20" */, 6);
             return;
         }
 
@@ -330,7 +330,7 @@ public unsafe partial class SpiceLib
 
         VADD(&record[posloc - 1], intgrl, xyzdot);
 
-        _CHKOUT_core(_text + 113480 /* "SPKE20" */, 6);
+        _CHKOUT_core(__text + 113480 /* "SPKE20" */, 6);
         return;
     }
 
@@ -338,14 +338,14 @@ public unsafe partial class SpiceLib
     private void _SPKE20_scoped(double* et, double* record, double* xyzdot)
     {
         // SPKE20 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE20_core(et, record, xyzdot);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

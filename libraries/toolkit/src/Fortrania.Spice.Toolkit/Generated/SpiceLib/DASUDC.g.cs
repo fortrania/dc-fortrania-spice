@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @char = 1;
         const int nwc = 1024;
         int chr = 0;
@@ -473,8 +473,8 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int rcpos = 0;
         int wordno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int last_value = *last;
@@ -489,7 +489,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 35616 /* "DASUDC" */, 6);
+        CHKIN(__text + 35616 /* "DASUDC" */, 6);
 
         //
         // Get the last logical addresses in use in this DAS file.
@@ -501,14 +501,14 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (first_value > lastc) || (last_value < 1) || (last_value > lastc))
         {
-            SETMSG(_text + 35624 /* "FIRST was #. LAST was #. Valid range is [1,#]." */, 46);
-            ERRINT(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 35624 /* "FIRST was #. LAST was #. Valid range is [1,#]." */, 46);
+            ERRINT(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            ERRINT(_text + 992 /* "#" */, 1, last);
+            ERRINT(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            ERRINT(_text + 992 /* "#" */, 1, &lastc);
-            SIGERR(_text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
-            CHKOUT(_text + 35616 /* "DASUDC" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, &lastc);
+            SIGERR(__text + 35672 /* "SPICE(INVALIDADDRESS)" */, 21);
+            CHKOUT(__text + 35616 /* "DASUDC" */, 6);
             return;
         }
 
@@ -518,37 +518,37 @@ public unsafe partial class SpiceLib
         //
         if ((bpos_value < 1) || (bpos_value > data_len))
         {
-            SETMSG(_text + 35696 /* "String begin index must be in the range #:# but was #." */, 54);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, data_len));
-            ERRINT(_text + 992 /* "#" */, 1, bpos);
+            SETMSG(__text + 35696 /* "String begin index must be in the range #:# but was #." */, 54);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, data_len));
+            ERRINT(__text + 992 /* "#" */, 1, bpos);
             bpos_value = *bpos;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 35616 /* "DASUDC" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 35616 /* "DASUDC" */, 6);
             return;
         }
 
         if ((epos_value < 1) || (epos_value > data_len))
         {
-            SETMSG(_text + 35776 /* "String end index must be in the range #:# but was #." */, 52);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 1));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, data_len));
-            ERRINT(_text + 992 /* "#" */, 1, epos);
+            SETMSG(__text + 35776 /* "String end index must be in the range #:# but was #." */, 52);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 1));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, data_len));
+            ERRINT(__text + 992 /* "#" */, 1, epos);
             epos_value = *epos;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 35616 /* "DASUDC" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 35616 /* "DASUDC" */, 6);
             return;
         }
 
         if (bpos_value > epos_value)
         {
-            SETMSG(_text + 35832 /* "String begin index # must be less than or equal to the end index #." */, 67);
-            ERRINT(_text + 992 /* "#" */, 1, bpos);
+            SETMSG(__text + 35832 /* "String begin index # must be less than or equal to the end index #." */, 67);
+            ERRINT(__text + 992 /* "#" */, 1, bpos);
             bpos_value = *bpos;
-            ERRINT(_text + 992 /* "#" */, 1, epos);
+            ERRINT(__text + 992 /* "#" */, 1, epos);
             epos_value = *epos;
-            SIGERR(_text + 35904 /* "SPICE(INDICESOUTOFORDER)" */, 24);
-            CHKOUT(_text + 35616 /* "DASUDC" */, 6);
+            SIGERR(__text + 35904 /* "SPICE(INDICESOUTOFORDER)" */, 24);
+            CHKOUT(__text + 35616 /* "DASUDC" */, 6);
             return;
         }
 
@@ -563,7 +563,7 @@ public unsafe partial class SpiceLib
         //
         // Find out the physical location of the first character to update.
         //
-        DASA2L(handle, Arg(&_i1, @char), first, &clbase, &clsize, &recno, &wordno);
+        DASA2L(handle, Arg(&__i1, @char), first, &clbase, &clsize, &recno, &wordno);
         first_value = *first;
 
         //
@@ -604,7 +604,7 @@ public unsafe partial class SpiceLib
             //
             // Update the current record.
             //
-            DASURC(handle, &recno, &rcpos, Arg(&_i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
+            DASURC(handle, &recno, &rcpos, Arg(&__i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
 
             nmoved = nmoved + nmove;
             rcpos = rcpos + nmove;
@@ -650,7 +650,7 @@ public unsafe partial class SpiceLib
                     //
                     nmove = Math.Min(numchr - nmoved, epos_value - chr + 1);
 
-                    DASURC(handle, &recno, &rcpos, Arg(&_i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
+                    DASURC(handle, &recno, &rcpos, Arg(&__i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
 
                     nmoved = nmoved + nmove;
                     rcpos = rcpos + nmove;
@@ -667,11 +667,11 @@ public unsafe partial class SpiceLib
                 // The first character in this cluster has address FIRST +
                 // NWRITN.
                 //
-                DASA2L(handle, Arg(&_i1, @char), Arg(&_i2, first_value + nwritn), &clbase, &clsize, &recno, &wordno);
+                DASA2L(handle, Arg(&__i1, @char), Arg(&__i2, first_value + nwritn), &clbase, &clsize, &recno, &wordno);
             }
         }
 
-        CHKOUT(_text + 35616 /* "DASUDC" */, 6);
+        CHKOUT(__text + 35616 /* "DASUDC" */, 6);
         return;
     }
 }

@@ -33,22 +33,22 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PAGMAN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(9920);
-        int* pagesz = (int*)(_state + 9772);
-        int* pagewd = (int*)(_state + 9776);
-        int* freq = (int*)(_state + 9792);
-        int* body = (int*)(_state + 9900);
-        byte* sectn = _state + 9704;
-        byte* respns = _state + 9192;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(9920);
+        int* pagesz = (int*)(__state + 9772);
+        int* pagewd = (int*)(__state + 9776);
+        int* freq = (int*)(__state + 9792);
+        int* body = (int*)(__state + 9900);
+        byte* sectn = __state + 9704;
+        byte* respns = __state + 9192;
         pagesz[0] = 24;
         pagewd[0] = 80;
         new Span<int>(freq, 5).Fill(-1);
         body[0] = 1;
-        Assign(sectn, 32, _text + 52624 /* "BODY" */, 4);
-        Assign(respns, 255, _text + 48 /* " " */, 1);
-        _state_PAGMAN = _state;
-        return _state;
+        Assign(sectn, 32, __text + 52624 /* "BODY" */, 4);
+        Assign(respns, 255, __text + 48 /* " " */, 1);
+        _state_PAGMAN = __state;
+        return __state;
     }
 
     // $Procedure PAGMAN (Page Manager)
@@ -361,20 +361,20 @@ public unsafe partial class Support
     // $Procedure PAGRST (Page Reset)
     public void PAGRST()
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* respns = _state + 9192;
-        int* wfactr = (int*)(_state + 9788);
-        int* size = (int*)(_state + 9832);
-        int* row = (int*)(_state + 9892);
-        int* pageno = (int*)(_state + 9896);
-        int* body = (int*)(_state + 9900);
-        int* doprmt = (int*)(_state + 9904);
-        int* didpmt = (int*)(_state + 9908);
+        byte* respns = __state + 9192;
+        int* wfactr = (int*)(__state + 9788);
+        int* size = (int*)(__state + 9832);
+        int* row = (int*)(__state + 9892);
+        int* pageno = (int*)(__state + 9896);
+        int* body = (int*)(__state + 9900);
+        int* doprmt = (int*)(__state + 9904);
+        int* didpmt = (int*)(__state + 9908);
 
         // $ Abstract
         //
@@ -493,7 +493,7 @@ public unsafe partial class Support
         size[4] = 0;
         *doprmt = 0;
         *didpmt = 0;
-        Assign(respns, 255, _text + 48 /* " " */, 1);
+        Assign(respns, 255, __text + 48 /* " " */, 1);
         *wfactr = 0;
         *body = 0;
 
@@ -503,27 +503,27 @@ public unsafe partial class Support
     // $Procedure PAGSFT (Page Soft Reset)
     public void PAGSFT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* footer = _state + 6384;
-        byte* myline = _state + 8936;
-        byte* respns = _state + 9192;
-        byte* pagmrk = _state + 9736;
-        int* pagewd = (int*)(_state + 9776);
-        int* wfactr = (int*)(_state + 9788);
-        int* need = (int*)(_state + 9812);
-        int* size = (int*)(_state + 9832);
-        int* visibl = (int*)(_state + 9852);
-        int* row = (int*)(_state + 9892);
-        int* pageno = (int*)(_state + 9896);
-        int* body = (int*)(_state + 9900);
-        int* doprmt = (int*)(_state + 9904);
-        int* didpmt = (int*)(_state + 9908);
-        int* i = (int*)(_state + 9912);
+        byte* footer = __state + 6384;
+        byte* myline = __state + 8936;
+        byte* respns = __state + 9192;
+        byte* pagmrk = __state + 9736;
+        int* pagewd = (int*)(__state + 9776);
+        int* wfactr = (int*)(__state + 9788);
+        int* need = (int*)(__state + 9812);
+        int* size = (int*)(__state + 9832);
+        int* visibl = (int*)(__state + 9852);
+        int* row = (int*)(__state + 9892);
+        int* pageno = (int*)(__state + 9896);
+        int* body = (int*)(__state + 9900);
+        int* doprmt = (int*)(__state + 9904);
+        int* didpmt = (int*)(__state + 9908);
+        int* i = (int*)(__state + 9912);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pagewd_value = *pagewd;
         int row_value = *row;
@@ -635,7 +635,7 @@ public unsafe partial class Support
 
         if (row_value > 0)
         {
-            Assign(myline, 255, _text + 48 /* " " */, 1);
+            Assign(myline, 255, __text + 48 /* " " */, 1);
 
             while (row_value < size[3])
             {
@@ -648,8 +648,8 @@ public unsafe partial class Support
             // in the footer.  So we replace the PAGMRK by the
             // number if this is the case.
             //
-            int _last1 = need[2];
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = need[2];
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 if (visibl[2] != 0)
                 {
@@ -672,7 +672,7 @@ public unsafe partial class Support
         size[4] = 0;
         *doprmt = 0;
         *didpmt = 0;
-        Assign(respns, 255, _text + 48 /* " " */, 1);
+        Assign(respns, 255, __text + 48 /* " " */, 1);
         *wfactr = 0;
         *body = 0;
 
@@ -684,22 +684,22 @@ public unsafe partial class Support
     // $Procedure      PAGSET (Page Set attributes )
     public void PAGSET(byte* which, int which_len, int* value)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* respns = _state + 9192;
-        int* domark = (int*)(_state + 9768);
-        int* pagesz = (int*)(_state + 9772);
-        int* pagewd = (int*)(_state + 9776);
-        int* wfactr = (int*)(_state + 9788);
-        int* freq = (int*)(_state + 9792);
-        int* size = (int*)(_state + 9832);
-        int* keepsp = (int*)(_state + 9872);
-        int* doprmt = (int*)(_state + 9904);
-        int* didpmt = (int*)(_state + 9908);
+        byte* respns = __state + 9192;
+        int* domark = (int*)(__state + 9768);
+        int* pagesz = (int*)(__state + 9772);
+        int* pagewd = (int*)(__state + 9776);
+        int* wfactr = (int*)(__state + 9788);
+        int* freq = (int*)(__state + 9792);
+        int* size = (int*)(__state + 9832);
+        int* keepsp = (int*)(__state + 9872);
+        int* doprmt = (int*)(__state + 9904);
+        int* didpmt = (int*)(__state + 9908);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int value_value = *value;
 
@@ -828,69 +828,69 @@ public unsafe partial class Support
         //
         // -&
 
-        if (IsEqual(which, which_len, _text + 52632 /* "PAGEHEIGHT" */, 10))
+        if (IsEqual(which, which_len, __text + 52632 /* "PAGEHEIGHT" */, 10))
         {
             *pagesz = value_value;
         }
-        else if (IsEqual(which, which_len, _text + 52648 /* "PAGEWIDTH" */, 9))
+        else if (IsEqual(which, which_len, __text + 52648 /* "PAGEWIDTH" */, 9))
         {
             *pagewd = value_value;
         }
-        else if (IsEqual(which, which_len, _text + 52664 /* "HEADERFREQUENCY" */, 15))
+        else if (IsEqual(which, which_len, __text + 52664 /* "HEADERFREQUENCY" */, 15))
         {
             freq[1] = value_value;
         }
-        else if (IsEqual(which, which_len, _text + 52680 /* "TITLEFREQUENCY" */, 14))
+        else if (IsEqual(which, which_len, __text + 52680 /* "TITLEFREQUENCY" */, 14))
         {
             freq[0] = value_value;
         }
-        else if (IsEqual(which, which_len, _text + 52696 /* "FOOTERFREQUENCY" */, 15))
+        else if (IsEqual(which, which_len, __text + 52696 /* "FOOTERFREQUENCY" */, 15))
         {
             freq[2] = value_value;
         }
-        else if (IsEqual(which, which_len, _text + 52712 /* "SPACETITLE" */, 10))
+        else if (IsEqual(which, which_len, __text + 52712 /* "SPACETITLE" */, 10))
         {
             keepsp[0] = 1;
         }
-        else if (IsEqual(which, which_len, _text + 52728 /* "NOSPACETITLE" */, 12))
+        else if (IsEqual(which, which_len, __text + 52728 /* "NOSPACETITLE" */, 12))
         {
             keepsp[0] = 0;
         }
-        else if (IsEqual(which, which_len, _text + 52744 /* "SPACEHEADER" */, 11))
+        else if (IsEqual(which, which_len, __text + 52744 /* "SPACEHEADER" */, 11))
         {
             keepsp[1] = 1;
         }
-        else if (IsEqual(which, which_len, _text + 52760 /* "NOSPACEHEADER" */, 13))
+        else if (IsEqual(which, which_len, __text + 52760 /* "NOSPACEHEADER" */, 13))
         {
             keepsp[1] = 0;
         }
-        else if (IsEqual(which, which_len, _text + 52776 /* "SPACEFOOTER" */, 11))
+        else if (IsEqual(which, which_len, __text + 52776 /* "SPACEFOOTER" */, 11))
         {
             keepsp[2] = 1;
         }
-        else if (IsEqual(which, which_len, _text + 52792 /* "NOSPACEFOOTER" */, 13))
+        else if (IsEqual(which, which_len, __text + 52792 /* "NOSPACEFOOTER" */, 13))
         {
             keepsp[2] = 0;
         }
-        else if (IsEqual(which, which_len, _text + 52808 /* "NOPAGEMARK" */, 10))
+        else if (IsEqual(which, which_len, __text + 52808 /* "NOPAGEMARK" */, 10))
         {
             *domark = 0;
         }
-        else if (IsEqual(which, which_len, _text + 52824 /* "DOPAGEMARK" */, 10))
+        else if (IsEqual(which, which_len, __text + 52824 /* "DOPAGEMARK" */, 10))
         {
             *domark = 1;
         }
-        else if (IsEqual(which, which_len, _text + 52840 /* "PROMPT" */, 6))
+        else if (IsEqual(which, which_len, __text + 52840 /* "PROMPT" */, 6))
         {
             *doprmt = 1;
             *wfactr = 1;
             size[4] = 1;
         }
-        else if (IsEqual(which, which_len, _text + 52848 /* "NOPROMPT" */, 8))
+        else if (IsEqual(which, which_len, __text + 52848 /* "NOPROMPT" */, 8))
         {
             *doprmt = 0;
             *didpmt = 0;
-            Assign(respns, 255, _text + 48 /* " " */, 1);
+            Assign(respns, 255, __text + 48 /* " " */, 1);
             *wfactr = 0;
             size[4] = 0;
         }
@@ -901,14 +901,14 @@ public unsafe partial class Support
     // $Procedure      PAGSMK (Page set page number marker )
     public void PAGSMK(byte* which, int which_len)
     {
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* pagmrk = _state + 9736;
-        int* domark = (int*)(_state + 9768);
-        int* pagmln = (int*)(_state + 9780);
+        byte* pagmrk = __state + 9736;
+        int* domark = (int*)(__state + 9768);
+        int* pagmln = (int*)(__state + 9780);
 
         // $ Abstract
         //
@@ -1030,14 +1030,14 @@ public unsafe partial class Support
     // $Procedure      PAGSCN (Page Section)
     public void PAGSCN(byte* which, int which_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* sectn = _state + 9704;
-        int* body = (int*)(_state + 9900);
+        byte* sectn = __state + 9704;
+        int* body = (int*)(__state + 9900);
 
         // $ Abstract
         //
@@ -1138,7 +1138,7 @@ public unsafe partial class Support
         //
         // -&
         Assign(sectn, 32, which, which_len);
-        *body = IsEqual(sectn, 32, _text + 52624 /* "BODY" */, 4) ? 1 : 0;
+        *body = IsEqual(sectn, 32, __text + 52624 /* "BODY" */, 4) ? 1 : 0;
 
         return;
     }
@@ -1146,42 +1146,42 @@ public unsafe partial class Support
     // $Procedure PAGPUT (Page put a line of text )
     public void PAGPUT(byte* line, int line_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int roomt = 10;
         const int roomh = 15;
         const int roomf = 10;
         const int t = 1;
         const int f = 3;
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* title = _state + 0;
-        byte* header = _state + 2552;
-        byte* footer = _state + 6384;
-        byte* myline = _state + 8936;
-        byte* respns = _state + 9192;
-        byte* questn = _state + 9448;
-        byte* sectn = _state + 9704;
-        byte* pagmrk = _state + 9736;
-        int* domark = (int*)(_state + 9768);
-        int* pagesz = (int*)(_state + 9772);
-        int* pagewd = (int*)(_state + 9776);
-        int* pagmln = (int*)(_state + 9780);
-        int* qlenth = (int*)(_state + 9784);
-        int* wfactr = (int*)(_state + 9788);
-        int* freq = (int*)(_state + 9792);
-        int* need = (int*)(_state + 9812);
-        int* size = (int*)(_state + 9832);
-        int* visibl = (int*)(_state + 9852);
-        int* keepsp = (int*)(_state + 9872);
-        int* row = (int*)(_state + 9892);
-        int* pageno = (int*)(_state + 9896);
-        int* body = (int*)(_state + 9900);
-        int* doprmt = (int*)(_state + 9904);
-        int* didpmt = (int*)(_state + 9908);
-        int* i = (int*)(_state + 9912);
+        byte* title = __state + 0;
+        byte* header = __state + 2552;
+        byte* footer = __state + 6384;
+        byte* myline = __state + 8936;
+        byte* respns = __state + 9192;
+        byte* questn = __state + 9448;
+        byte* sectn = __state + 9704;
+        byte* pagmrk = __state + 9736;
+        int* domark = (int*)(__state + 9768);
+        int* pagesz = (int*)(__state + 9772);
+        int* pagewd = (int*)(__state + 9776);
+        int* pagmln = (int*)(__state + 9780);
+        int* qlenth = (int*)(__state + 9784);
+        int* wfactr = (int*)(__state + 9788);
+        int* freq = (int*)(__state + 9792);
+        int* need = (int*)(__state + 9812);
+        int* size = (int*)(__state + 9832);
+        int* visibl = (int*)(__state + 9852);
+        int* keepsp = (int*)(__state + 9872);
+        int* row = (int*)(__state + 9892);
+        int* pageno = (int*)(__state + 9896);
+        int* body = (int*)(__state + 9900);
+        int* doprmt = (int*)(__state + 9904);
+        int* didpmt = (int*)(__state + 9908);
+        int* i = (int*)(__state + 9912);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int domark_value = *domark;
         int pagewd_value = *pagewd;
@@ -1312,22 +1312,22 @@ public unsafe partial class Support
 
         if (!(*body != 0))
         {
-            if (IsEqual(sectn, 32, _text + 52864 /* "TITLE" */, 5))
+            if (IsEqual(sectn, 32, __text + 52864 /* "TITLE" */, 5))
             {
                 size[0] = Math.Min(roomt, size[0] + 1);
                 Assign(title + (size[0] - 1) * 255, 255, line, line_len);
             }
-            else if (IsEqual(sectn, 32, _text + 52872 /* "HEADER" */, 6))
+            else if (IsEqual(sectn, 32, __text + 52872 /* "HEADER" */, 6))
             {
                 size[1] = Math.Min(roomh, size[1] + 1);
                 Assign(header + (size[1] - 1) * 255, 255, line, line_len);
             }
-            else if (IsEqual(sectn, 32, _text + 52880 /* "FOOTER" */, 6))
+            else if (IsEqual(sectn, 32, __text + 52880 /* "FOOTER" */, 6))
             {
                 size[2] = Math.Min(roomf, size[2] + 1);
                 Assign(footer + (size[2] - 1) * 255, 255, line, line_len);
             }
-            else if (IsEqual(sectn, 32, _text + 52840 /* "PROMPT" */, 6))
+            else if (IsEqual(sectn, 32, __text + 52840 /* "PROMPT" */, 6))
             {
                 size[4] = 1;
                 Assign(questn, 255, line, line_len);
@@ -1409,10 +1409,10 @@ public unsafe partial class Support
             // We allow for the possibility that the user might
             // place the page number in the title section.
             //
-            Assign(myline, 255, _text + 48 /* " " */, 1);
+            Assign(myline, 255, __text + 48 /* " " */, 1);
 
-            int _last2 = need[0];
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = need[0];
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 if (visibl[0] != 0)
                 {
@@ -1438,10 +1438,10 @@ public unsafe partial class Support
             // Next output whatever portion of the header section is
             // appropriate.
             //
-            Assign(myline, 255, _text + 48 /* " " */, 1);
+            Assign(myline, 255, __text + 48 /* " " */, 1);
 
-            int _last3 = need[1];
-            for (i_value = 1; i_value <= _last3; i_value += 1)
+            int __last3 = need[1];
+            for (i_value = 1; i_value <= __last3; i_value += 1)
             {
                 if (visibl[1] != 0)
                 {
@@ -1474,10 +1474,10 @@ public unsafe partial class Support
             // in the footer.  So we replace the PAGMRK by the
             // number if this is the case.
             //
-            Assign(myline, 255, _text + 48 /* " " */, 1);
+            Assign(myline, 255, __text + 48 /* " " */, 1);
 
-            int _last4 = need[2];
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = need[2];
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
                 if (visibl[2] != 0)
                 {
@@ -1524,14 +1524,14 @@ public unsafe partial class Support
     // $Procedure PAGPMT ( Page prompt returned )
     public void PAGPMT(int* value, byte* line, int line_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PAGMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PAGMAN;
+        if (__state == null)
         {
-            _state = _load_PAGMAN();
+            __state = _load_PAGMAN();
         }
-        byte* respns = _state + 9192;
-        int* didpmt = (int*)(_state + 9908);
+        byte* respns = __state + 9192;
+        int* didpmt = (int*)(__state + 9908);
 
         // $ Abstract
         //
@@ -1698,7 +1698,7 @@ public unsafe partial class Support
         else
         {
             *value = 0;
-            Assign(line, line_len, _text + 48 /* " " */, 1);
+            Assign(line, line_len, __text + 48 /* " " */, 1);
         }
 
         return;

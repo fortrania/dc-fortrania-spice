@@ -33,11 +33,11 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRSCML()
     {
-        byte* _state = _stateMemory.Allocate(42344);
-        int* first = (int*)(_state + 42332);
+        byte* __state = _stateMemory.Allocate(42344);
+        int* first = (int*)(__state + 42332);
         first[0] = 1;
-        _state_PRSCML = _state;
-        return _state;
+        _state_PRSCML = __state;
+        return __state;
     }
 
     // $Procedure PRSCML ( Parse MKDSK command line )
@@ -211,22 +211,22 @@ public unsafe partial class MkDskMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsyn = 12;
-        byte* _state = _state_PRSCML;
-        if (_state == null)
+        byte* __state = _state_PRSCML;
+        if (__state == null)
         {
-            _state = _load_PRSCML();
+            __state = _load_PRSCML();
         }
-        byte* errmsg = _state + 0;
-        byte* loccmd = _state + 3680;
-        byte* synkey = _state + 5680;
-        byte* synval = _state + 6256;
-        int* nkeys = (int*)(_state + 42256);
-        int* synptr = (int*)(_state + 42260);
-        int* first = (int*)(_state + 42332);
-        int* found = (int*)(_state + 42336);
-        int _i1 = 0;
+        byte* errmsg = __state + 0;
+        byte* loccmd = __state + 3680;
+        byte* synkey = __state + 5680;
+        byte* synval = __state + 6256;
+        int* nkeys = (int*)(__state + 42256);
+        int* synptr = (int*)(__state + 42260);
+        int* first = (int*)(__state + 42332);
+        int* found = (int*)(__state + 42336);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (_SpiceLib.RETURN())
@@ -235,16 +235,16 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 17240 /* "PRSCML" */, 6);
+        _SpiceLib.CHKIN(__text + 17240 /* "PRSCML" */, 6);
 
         //
         // Give initial values to the output arguments.
         //
         *info = 0;
-        Assign(inftyp, inftyp_len, _text + 96 /* " " */, 1);
-        Assign(setup, setup_len, _text + 96 /* " " */, 1);
-        Assign(infil, infil_len, _text + 96 /* " " */, 1);
-        Assign(outfil, outfil_len, _text + 96 /* " " */, 1);
+        Assign(inftyp, inftyp_len, __text + 96 /* " " */, 1);
+        Assign(setup, setup_len, __text + 96 /* " " */, 1);
+        Assign(infil, infil_len, __text + 96 /* " " */, 1);
+        Assign(outfil, outfil_len, __text + 96 /* " " */, 1);
 
         if (first_value != 0)
         {
@@ -252,13 +252,13 @@ public unsafe partial class MkDskMain
             // Initialize the symbol table representing the command
             // language.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, maxsyn), synkey, 32);
-            _SpiceLib.SSIZEC(Arg(&_i1, maxsyn), synval, 2000);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxsyn), synptr);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxsyn), synkey, 32);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxsyn), synval, 2000);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxsyn), synptr);
 
-            Assign(synval + 6 * 2000, 2000, _text + 17248 /* "HELPKEY (1:1){ -h[help]              |               -help[help]           |               -v[version]           |               -version[version]     |               -t[template]          |               -template[template]   |               -u[usage]             |               -usage[usage]            }" */, 307);
+            Assign(synval + 6 * 2000, 2000, __text + 17248 /* "HELPKEY (1:1){ -h[help]              |               -help[help]           |               -v[version]           |               -version[version]     |               -t[template]          |               -template[template]   |               -u[usage]             |               -usage[usage]            }" */, 307);
 
-            Assign(synval + 7 * 2000, 2000, _text + 17560 /* "CONVKEY         (1:4){ -setup @word[setup]   |               -input @word[input]   |               -output @word[output] |               -append[append]          }" */, 163);
+            Assign(synval + 7 * 2000, 2000, __text + 17560 /* "CONVKEY         (1:4){ -setup @word[setup]   |               -input @word[input]   |               -output @word[output] |               -append[append]          }" */, 163);
 
             *nkeys = 2;
 
@@ -270,14 +270,14 @@ public unsafe partial class MkDskMain
         //
         // See whether we have a blank command.
         //
-        if (IsEqual(cmdlin, cmdlin_len, _text + 96 /* " " */, 1))
+        if (IsEqual(cmdlin, cmdlin_len, __text + 96 /* " " */, 1))
         {
             //
             // Prompt for the setup file name, then return.
             //
-            _SpiceLib.PROMPT(_text + 17728 /* "SETUP FILE NAME> " */, 17, setup, setup_len);
+            _SpiceLib.PROMPT(__text + 17728 /* "SETUP FILE NAME> " */, 17, setup, setup_len);
 
-            _SpiceLib.CHKOUT(_text + 17240 /* "PRSCML" */, 6);
+            _SpiceLib.CHKOUT(__text + 17240 /* "PRSCML" */, 6);
             *first = first_value;
             return;
         }
@@ -286,44 +286,44 @@ public unsafe partial class MkDskMain
         // See whether we have some type of help command.
         //
         Assign(loccmd, 2000, cmdlin, cmdlin_len);
-        _SpiceLib.PREFIX(_text + 17752 /* "HELPKEY" */, 7, Arg(&_i1, 1), loccmd, 2000);
+        _SpiceLib.PREFIX(__text + 17752 /* "HELPKEY" */, 7, Arg(&__i1, 1), loccmd, 2000);
 
         _Support.M2CHCK(loccmd, 2000, synkey, 32, synptr, synval, 2000, errmsg, 1840);
 
-        if (IsEqual(errmsg, 1840, _text + 96 /* " " */, 1))
+        if (IsEqual(errmsg, 1840, __text + 96 /* " " */, 1))
         {
             //
             // The command matches the HELP syntax.
             //
             *info = 1;
-            Assign(inftyp, inftyp_len, _text + 96 /* " " */, 1);
+            Assign(inftyp, inftyp_len, __text + 96 /* " " */, 1);
 
             //
             // We rely on M2CHCK to make sure one of the expected
             // verbs is present, so we don't check the FOUND flag.
             //
 
-            if (_Support.M2XIST(_text + 17760 /* "help" */, 4))
+            if (_Support.M2XIST(__text + 17760 /* "help" */, 4))
             {
-                Assign(inftyp, inftyp_len, _text + 9592 /* "HELP" */, 4);
+                Assign(inftyp, inftyp_len, __text + 9592 /* "HELP" */, 4);
             }
-            else if (_Support.M2XIST(_text + 17768 /* "version" */, 7))
+            else if (_Support.M2XIST(__text + 17768 /* "version" */, 7))
             {
-                Assign(inftyp, inftyp_len, _text + 592 /* "VERSION" */, 7);
+                Assign(inftyp, inftyp_len, __text + 592 /* "VERSION" */, 7);
             }
-            else if (_Support.M2XIST(_text + 17776 /* "usage" */, 5))
+            else if (_Support.M2XIST(__text + 17776 /* "usage" */, 5))
             {
-                Assign(inftyp, inftyp_len, _text + 9520 /* "USAGE" */, 5);
+                Assign(inftyp, inftyp_len, __text + 9520 /* "USAGE" */, 5);
             }
-            else if (_Support.M2XIST(_text + 17784 /* "template" */, 8))
+            else if (_Support.M2XIST(__text + 17784 /* "template" */, 8))
             {
-                Assign(inftyp, inftyp_len, _text + 9504 /* "TEMPLATE" */, 8);
+                Assign(inftyp, inftyp_len, __text + 9504 /* "TEMPLATE" */, 8);
             }
 
             //
             // We're done with this command.
             //
-            _SpiceLib.CHKOUT(_text + 17240 /* "PRSCML" */, 6);
+            _SpiceLib.CHKOUT(__text + 17240 /* "PRSCML" */, 6);
             *first = first_value;
             return;
         }
@@ -332,45 +332,45 @@ public unsafe partial class MkDskMain
         // See whether a conversion has been requested.
         //
         Assign(loccmd, 2000, cmdlin, cmdlin_len);
-        _SpiceLib.PREFIX(_text + 17800 /* "CONVKEY" */, 7, Arg(&_i1, 1), loccmd, 2000);
+        _SpiceLib.PREFIX(__text + 17800 /* "CONVKEY" */, 7, Arg(&__i1, 1), loccmd, 2000);
 
-        Assign(errmsg, 1840, _text + 96 /* " " */, 1);
-        Assign(errmsg + 1 * 1840, 1840, _text + 96 /* " " */, 1);
+        Assign(errmsg, 1840, __text + 96 /* " " */, 1);
+        Assign(errmsg + 1 * 1840, 1840, __text + 96 /* " " */, 1);
 
         _Support.M2CHCK(loccmd, 2000, synkey, 32, synptr, synval, 2000, errmsg, 1840);
 
-        if (IsEqual(errmsg, 1840, _text + 96 /* " " */, 1))
+        if (IsEqual(errmsg, 1840, __text + 96 /* " " */, 1))
         {
             //
             // We have a syntactically correct conversion command.
             //
-            _Support.M2GETC(_text + 17808 /* "setup" */, 5, loccmd, 2000, found, setup, setup_len);
+            _Support.M2GETC(__text + 17808 /* "setup" */, 5, loccmd, 2000, found, setup, setup_len);
 
             if (!(*found != 0))
             {
                 //
                 // Prompt for the setup file name.
                 //
-                _SpiceLib.PROMPT(_text + 17728 /* "SETUP FILE NAME> " */, 17, setup, setup_len);
+                _SpiceLib.PROMPT(__text + 17728 /* "SETUP FILE NAME> " */, 17, setup, setup_len);
             }
 
             //
             // Get the input and output file names if they're present.
             //
-            _Support.M2GETC(_text + 17816 /* "input" */, 5, loccmd, 2000, found, infil, infil_len);
-            _Support.M2GETC(_text + 17824 /* "output" */, 6, loccmd, 2000, found, outfil, outfil_len);
+            _Support.M2GETC(__text + 17816 /* "input" */, 5, loccmd, 2000, found, infil, infil_len);
+            _Support.M2GETC(__text + 17824 /* "output" */, 6, loccmd, 2000, found, outfil, outfil_len);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 17832 /* "The command <#> doesn't match any known command syntax." */, 55);
-            _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, cmdlin, _SpiceLib.RTRIM(cmdlin, cmdlin_len));
-            _SpiceLib.SIGERR(_text + 17888 /* "SPICE(CMDERROR)" */, 15);
-            _SpiceLib.CHKOUT(_text + 17240 /* "PRSCML" */, 6);
+            _SpiceLib.SETMSG(__text + 17832 /* "The command <#> doesn't match any known command syntax." */, 55);
+            _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, cmdlin, _SpiceLib.RTRIM(cmdlin, cmdlin_len));
+            _SpiceLib.SIGERR(__text + 17888 /* "SPICE(CMDERROR)" */, 15);
+            _SpiceLib.CHKOUT(__text + 17240 /* "PRSCML" */, 6);
             *first = first_value;
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 17240 /* "PRSCML" */, 6);
+        _SpiceLib.CHKOUT(__text + 17240 /* "PRSCML" */, 6);
         *first = first_value;
         return;
     }

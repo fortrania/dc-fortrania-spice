@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKE53()
     {
-        byte* _state = _stateMemory.Allocate(336);
-        int* first = (int*)(_state + 332);
+        byte* __state = _stateMemory.Allocate(336);
+        int* first = (int*)(__state + 332);
         first[0] = 1;
-        _state_SPKE53 = _state;
-        return _state;
+        _state_SPKE53 = __state;
+        return __state;
     }
 
     // $Procedure      SPKE53 ( Evaluate a type 53 SPK data record)
@@ -303,46 +303,46 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SPKE53;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SPKE53;
+        if (__state == null)
         {
-            _state = _load_SPKE53();
+            __state = _load_SPKE53();
         }
-        double* chckpa = (double*)(_state + 0);
-        double* chckpv = (double*)(_state + 8);
-        double* chcktp = (double*)(_state + 16);
-        double* cosine = (double*)(_state + 24);
-        double* cosinc = (double*)(_state + 32);
-        double* dmdt = (double*)(_state + 40);
-        double* dnode = (double*)(_state + 48);
-        double* dperi = (double*)(_state + 56);
-        double* eanom = (double*)(_state + 64);
-        double* ecc = (double*)(_state + 72);
-        double* epoch = (double*)(_state + 80);
-        double* gm = (double*)(_state + 88);
-        double* manom = (double*)(_state + 96);
-        double* mypi = (double*)(_state + 104);
-        double* near = (double*)(_state + 112);
-        double* oj2 = (double*)(_state + 120);
-        double* p = (double*)(_state + 128);
-        double* pa = (double*)(_state + 136);
-        double* pv = (double*)(_state + 160);
-        double* k2pi = (double*)(_state + 184);
-        double* rpl = (double*)(_state + 192);
-        double* sine = (double*)(_state + 200);
-        double* sma = (double*)(_state + 208);
-        double* ta = (double*)(_state + 216);
-        double* theta = (double*)(_state + 224);
-        double* tp = (double*)(_state + 232);
-        double* twopiv = (double*)(_state + 256);
-        double* tzero = (double*)(_state + 264);
-        double* u = (double*)(_state + 272);
-        double* vtemp = (double*)(_state + 296);
-        double* z = (double*)(_state + 320);
-        int* j2flg = (int*)(_state + 328);
-        int* first = (int*)(_state + 332);
-        double _d1 = 0;
+        double* chckpa = (double*)(__state + 0);
+        double* chckpv = (double*)(__state + 8);
+        double* chcktp = (double*)(__state + 16);
+        double* cosine = (double*)(__state + 24);
+        double* cosinc = (double*)(__state + 32);
+        double* dmdt = (double*)(__state + 40);
+        double* dnode = (double*)(__state + 48);
+        double* dperi = (double*)(__state + 56);
+        double* eanom = (double*)(__state + 64);
+        double* ecc = (double*)(__state + 72);
+        double* epoch = (double*)(__state + 80);
+        double* gm = (double*)(__state + 88);
+        double* manom = (double*)(__state + 96);
+        double* mypi = (double*)(__state + 104);
+        double* near = (double*)(__state + 112);
+        double* oj2 = (double*)(__state + 120);
+        double* p = (double*)(__state + 128);
+        double* pa = (double*)(__state + 136);
+        double* pv = (double*)(__state + 160);
+        double* k2pi = (double*)(__state + 184);
+        double* rpl = (double*)(__state + 192);
+        double* sine = (double*)(__state + 200);
+        double* sma = (double*)(__state + 208);
+        double* ta = (double*)(__state + 216);
+        double* theta = (double*)(__state + 224);
+        double* tp = (double*)(__state + 232);
+        double* twopiv = (double*)(__state + 256);
+        double* tzero = (double*)(__state + 264);
+        double* u = (double*)(__state + 272);
+        double* vtemp = (double*)(__state + 296);
+        double* z = (double*)(__state + 320);
+        int* j2flg = (int*)(__state + 328);
+        int* first = (int*)(__state + 332);
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double chckpa_value = *chckpa;
         double chckpv_value = *chckpv;
@@ -403,7 +403,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 625648 /* "SPKE53" */, 6);
+        _SpiceLib.CHKIN(__text + 625648 /* "SPKE53" */, 6);
 
         if (first_value != 0)
         {
@@ -470,10 +470,10 @@ public unsafe partial class TSpiceMain
 
         if (p_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 625656 /* "The semi-latus rectum supplied to the SPK type 53 evaluator was zero.  This value must be non-zero. " */, 100);
+            _SpiceLib.SETMSG(__text + 625656 /* "The semi-latus rectum supplied to the SPK type 53 evaluator was zero.  This value must be non-zero. " */, 100);
 
-            _SpiceLib.SIGERR(_text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21);
-            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
+            _SpiceLib.SIGERR(__text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21);
+            _SpiceLib.CHKOUT(__text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -503,13 +503,13 @@ public unsafe partial class TSpiceMain
         }
         else if (ecc_value == 1.0 || ecc_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 625760 /* "The eccentricity supplied for a type 53 segment is out of the range of acceptable values ( 0 <= ecc < 1 or ecc >1). The value supplied to the type 53 evaluator was #. " */, 167);
+            _SpiceLib.SETMSG(__text + 625760 /* "The eccentricity supplied for a type 53 segment is out of the range of acceptable values ( 0 <= ecc < 1 or ecc >1). The value supplied to the type 53 evaluator was #. " */, 167);
 
             *ecc = ecc_value;
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, ecc);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, ecc);
             ecc_value = *ecc;
-            _SpiceLib.SIGERR(_text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22);
-            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
+            _SpiceLib.SIGERR(__text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22);
+            _SpiceLib.CHKOUT(__text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -539,9 +539,9 @@ public unsafe partial class TSpiceMain
         }
         else if (chcktp_value == 0.0)
         {
-            _SpiceLib.SETMSG(_text + 625928 /* "The trajectory pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 138);
-            _SpiceLib.SIGERR(_text + 357488 /* "SPICE(BADVECTOR)" */, 16);
-            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
+            _SpiceLib.SETMSG(__text + 625928 /* "The trajectory pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 138);
+            _SpiceLib.SIGERR(__text + 357488 /* "SPICE(BADVECTOR)" */, 16);
+            _SpiceLib.CHKOUT(__text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -571,9 +571,9 @@ public unsafe partial class TSpiceMain
         }
         else if (chckpa_value == 0.0)
         {
-            _SpiceLib.SETMSG(_text + 626072 /* "The periapse vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 131);
-            _SpiceLib.SIGERR(_text + 357488 /* "SPICE(BADVECTOR)" */, 16);
-            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
+            _SpiceLib.SETMSG(__text + 626072 /* "The periapse vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 131);
+            _SpiceLib.SIGERR(__text + 357488 /* "SPICE(BADVECTOR)" */, 16);
+            _SpiceLib.CHKOUT(__text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -603,9 +603,9 @@ public unsafe partial class TSpiceMain
         }
         else if (chckpv_value == 0.0)
         {
-            _SpiceLib.SETMSG(_text + 626208 /* "The central pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 135);
-            _SpiceLib.SIGERR(_text + 357488 /* "SPICE(BADVECTOR)" */, 16);
-            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
+            _SpiceLib.SETMSG(__text + 626208 /* "The central pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 135);
+            _SpiceLib.SIGERR(__text + 357488 /* "SPICE(BADVECTOR)" */, 16);
+            _SpiceLib.CHKOUT(__text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -772,7 +772,7 @@ public unsafe partial class TSpiceMain
         //    TP x ( U + ECC * PA )
         //
         *ecc = ecc_value;
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), u, ecc, pa, &state[3]);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), u, ecc, pa, &state[3]);
         ecc_value = *ecc;
         _SpiceLib.VCRSS(tp, &state[3], vtemp);
         _SpiceLib.VEQU(vtemp, &state[3]);
@@ -787,7 +787,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSCLIP(z, &state[3]);
         z_value = *z;
 
-        _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
+        _SpiceLib.CHKOUT(__text + 625648 /* "SPKE53" */, 6);
         *chckpa = chckpa_value;
         *chckpv = chckpv_value;
         *chcktp = chcktp_value;

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFOCLT()
     {
-        byte* _state = _stateMemory.Allocate(4288);
-        _state_F_GFOCLT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(4288);
+        _state_F_GFOCLT = __state;
+        return __state;
     }
 
     // $Procedure      F_GFOCLT ( GFOCLT family tests )
@@ -208,7 +208,7 @@ public unsafe partial class TSpiceMain
         // Saved everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 100;
         const double timtol = 3E-06;
         const double ttol2 = 3.5E-05;
@@ -216,72 +216,72 @@ public unsafe partial class TSpiceMain
         const double cnvtol = 1E-06;
         const int latsys = 1;
         const int nsypar = 10;
-        byte* _state = _state_F_GFOCLT;
-        if (_state == null)
+        byte* __state = _state_F_GFOCLT;
+        if (__state == null)
         {
-            _state = _load_F_GFOCLT();
+            __state = _load_F_GFOCLT();
         }
-        byte* abcorr = _state + 0;
-        byte* aframe = _state + 8;
-        byte* back = _state + 40;
-        byte* bframe = _state + 72;
-        byte* bshape = _state + 104;
-        byte* fframe = _state + 136;
-        byte* front = _state + 168;
-        byte* fshape = _state + 200;
-        byte* obsrvr = _state + 232;
-        byte* occtyp = _state + 264;
-        byte* title = _state + 296;
-        byte* timstr = _state + 376;
-        byte* utc0 = _state + 432;
-        byte* utc1 = _state + 488;
-        double* a = (double*)(_state + 544);
-        double* arad = (double*)(_state + 552);
-        double* asize = (double*)(_state + 576);
-        double* beg = (double*)(_state + 584);
-        double* bounds = (double*)(_state + 592);
-        double* brad = (double*)(_state + 624);
-        double* c = (double*)(_state + 648);
-        double* cnfine = (double*)(_state + 656);
-        double* corpar = (double*)(_state + 2304);
-        double* end = (double*)(_state + 2384);
-        double* et0 = (double*)(_state + 2392);
-        double* et1 = (double*)(_state + 2400);
-        double* finish = (double*)(_state + 2408);
-        double* first = (double*)(_state + 2416);
-        double* last = (double*)(_state + 2424);
-        double* left = (double*)(_state + 2432);
-        double* lt = (double*)(_state + 2440);
-        double* newrad = (double*)(_state + 2448);
-        double* palpha = (double*)(_state + 2472);
-        double* pmcoef = (double*)(_state + 2496);
-        double* range = (double*)(_state + 2520);
-        double* result = (double*)(_state + 2528);
-        double* right = (double*)(_state + 4176);
-        double* rscale = (double*)(_state + 4184);
-        double* start = (double*)(_state + 4192);
-        double* step = (double*)(_state + 4200);
-        double* tol = (double*)(_state + 4208);
-        double* xfinsh = (double*)(_state + 4216);
-        double* xstart = (double*)(_state + 4224);
-        double* xtime = (double*)(_state + 4232);
-        int* bodyid = (int*)(_state + 4240);
-        int* corsys = (int*)(_state + 4244);
-        int* han1 = (int*)(_state + 4248);
-        int* han2 = (int*)(_state + 4252);
-        int* i = (int*)(_state + 4256);
-        int* n = (int*)(_state + 4260);
-        int* nlat = (int*)(_state + 4264);
-        int* nlon = (int*)(_state + 4268);
-        int* surfid = (int*)(_state + 4272);
-        int* found = (int*)(_state + 4276);
-        int* makvtl = (int*)(_state + 4280);
-        int* usepad = (int*)(_state + 4284);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* abcorr = __state + 0;
+        byte* aframe = __state + 8;
+        byte* back = __state + 40;
+        byte* bframe = __state + 72;
+        byte* bshape = __state + 104;
+        byte* fframe = __state + 136;
+        byte* front = __state + 168;
+        byte* fshape = __state + 200;
+        byte* obsrvr = __state + 232;
+        byte* occtyp = __state + 264;
+        byte* title = __state + 296;
+        byte* timstr = __state + 376;
+        byte* utc0 = __state + 432;
+        byte* utc1 = __state + 488;
+        double* a = (double*)(__state + 544);
+        double* arad = (double*)(__state + 552);
+        double* asize = (double*)(__state + 576);
+        double* beg = (double*)(__state + 584);
+        double* bounds = (double*)(__state + 592);
+        double* brad = (double*)(__state + 624);
+        double* c = (double*)(__state + 648);
+        double* cnfine = (double*)(__state + 656);
+        double* corpar = (double*)(__state + 2304);
+        double* end = (double*)(__state + 2384);
+        double* et0 = (double*)(__state + 2392);
+        double* et1 = (double*)(__state + 2400);
+        double* finish = (double*)(__state + 2408);
+        double* first = (double*)(__state + 2416);
+        double* last = (double*)(__state + 2424);
+        double* left = (double*)(__state + 2432);
+        double* lt = (double*)(__state + 2440);
+        double* newrad = (double*)(__state + 2448);
+        double* palpha = (double*)(__state + 2472);
+        double* pmcoef = (double*)(__state + 2496);
+        double* range = (double*)(__state + 2520);
+        double* result = (double*)(__state + 2528);
+        double* right = (double*)(__state + 4176);
+        double* rscale = (double*)(__state + 4184);
+        double* start = (double*)(__state + 4192);
+        double* step = (double*)(__state + 4200);
+        double* tol = (double*)(__state + 4208);
+        double* xfinsh = (double*)(__state + 4216);
+        double* xstart = (double*)(__state + 4224);
+        double* xtime = (double*)(__state + 4232);
+        int* bodyid = (int*)(__state + 4240);
+        int* corsys = (int*)(__state + 4244);
+        int* han1 = (int*)(__state + 4248);
+        int* han2 = (int*)(__state + 4252);
+        int* i = (int*)(__state + 4256);
+        int* n = (int*)(__state + 4260);
+        int* nlat = (int*)(__state + 4264);
+        int* nlon = (int*)(__state + 4268);
+        int* surfid = (int*)(__state + 4272);
+        int* found = (int*)(__state + 4276);
+        int* makvtl = (int*)(__state + 4280);
+        int* usepad = (int*)(__state + 4284);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double et0_value = *et0;
         double left_value = *left;
@@ -294,42 +294,42 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *left = left_value;
-        _TestUtil.TOPEN(_text + 223608 /* "F_GFOCLT" */, 8);
+        _TestUtil.TOPEN(__text + 223608 /* "F_GFOCLT" */, 8);
         et0_value = *et0;
         left_value = *left;
 
         *left = left_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), han1);
+        _TestUtil.NATSPK(__text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&__i1, 1), han1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.TSTSPK(_text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&_i1, 1), han2);
+        _TestUtil.TSTSPK(__text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&__i1, 1), han2);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.NATPCK(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATPCK(__text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _TestUtil.TSTLSK();
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -337,17 +337,17 @@ public unsafe partial class TSpiceMain
         // Set up a confinement window. Initialize this and
         // the result window.
         //
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         //
         // Create a confinement window with 4 intervals.
@@ -372,26 +372,26 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 218336 /* "Result window too small (detected before search)" */, 48);
+        _TestUtil.TCASE(__text + 218336 /* "Result window too small (detected before search)" */, 48);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 1), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 1), result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218008 /* "SPICE(WINDOWTOOSMALL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218008 /* "SPICE(WINDOWTOOSMALL)" */, 21, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -399,48 +399,48 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 218392 /* "Result window too small (detected during search)" */, 48);
+        _TestUtil.TCASE(__text + 218392 /* "Result window too small (detected during search)" */, 48);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.STR2ET(_text + 218448 /* "2000 JAN 1 TDB" */, 14, et0);
+        _SpiceLib.STR2ET(__text + 218448 /* "2000 JAN 1 TDB" */, 14, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.STR2ET(_text + 218464 /* "2000 JAN 5 TDB" */, 14, et1);
+        _SpiceLib.STR2ET(__text + 218464 /* "2000 JAN 5 TDB" */, 14, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *step = 300.0;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179768 /* "beta" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223648 /* "betaFIXED" */, 9, _text + 214472 /* "alpha" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179768 /* "beta" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223648 /* "betaFIXED" */, 9, __text + 214472 /* "alpha" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -448,24 +448,24 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223336 /* "Unrecognized shape for front target" */, 35);
+        _TestUtil.TCASE(__text + 223336 /* "Unrecognized shape for front target" */, 35);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223664 /* "pnt" */, 3, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223664 /* "pnt" */, 3, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Missing "unprioritized" keyword:
         //
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 114856 /* "DSK" */, 3, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 114856 /* "DSK" */, 3, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -473,53 +473,38 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223408 /* "Unrecognized shape for back target" */, 34);
+        _TestUtil.TCASE(__text + 223408 /* "Unrecognized shape for back target" */, 34);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 223672 /* "ellipsod" */, 8, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 223672 /* "ellipsod" */, 8, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Missing "unprioritized" keyword:
         //
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 114856 /* "DSK" */, 3, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 114856 /* "DSK" */, 3, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
         et0_value = *et0;
         left_value = *left;
 
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223688 /* "Two point targets" */, 17);
+        _TestUtil.TCASE(__text + 223688 /* "Two point targets" */, 17);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *left = left_value;
-        _TestUtil.TCASE(_text + 223744 /* "Targets are identical" */, 21);
-        et0_value = *et0;
-        left_value = *left;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
-
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -527,29 +512,14 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223768 /* "Front target and observer are identical" */, 39);
+        _TestUtil.TCASE(__text + 223744 /* "Targets are identical" */, 21);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 214472 /* "alpha" */, 5, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *left = left_value;
-        _TestUtil.TCASE(_text + 223808 /* "Back target and observer are identical" */, 38);
-        et0_value = *et0;
-        left_value = *left;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 179768 /* "beta" */, 4, step, cnfine, result);
-
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -557,23 +527,53 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 215536 /* "Non-positive step size" */, 22);
+        _TestUtil.TCASE(__text + 223768 /* "Front target and observer are identical" */, 39);
+        et0_value = *et0;
+        left_value = *left;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 214472 /* "alpha" */, 5, step, cnfine, result);
+
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *left = left_value;
+        _TestUtil.TCASE(__text + 223808 /* "Back target and observer are identical" */, 38);
+        et0_value = *et0;
+        left_value = *left;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 179768 /* "beta" */, 4, step, cnfine, result);
+
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *left = left_value;
+        _TestUtil.TCASE(__text + 215536 /* "Non-positive step size" */, 22);
         et0_value = *et0;
         left_value = *left;
 
         *step = 0.0;
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 190104 /* "sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 190104 /* "sun" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         et0_value = *et0;
         left_value = *left;
 
         *step = -1.0;
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 190104 /* "sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 190104 /* "sun" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -581,15 +581,15 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223848 /* "Bad occultation type" */, 20);
+        _TestUtil.TCASE(__text + 223848 /* "Bad occultation type" */, 20);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1.0;
-        _SpiceLib.GFOCLT(_text + 223872 /* "Ay" */, 2, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 190104 /* "sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223872 /* "Ay" */, 2, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 190104 /* "sun" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223880 /* "SPICE(INVALIDOCCTYPE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223880 /* "SPICE(INVALIDOCCTYPE)" */, 21, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -597,15 +597,15 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223904 /* "Occultation type unsuitable for point target" */, 44);
+        _TestUtil.TCASE(__text + 223904 /* "Occultation type unsuitable for point target" */, 44);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1.0;
-        _SpiceLib.GFOCLT(_text + 223952 /* "Annular" */, 7, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 190104 /* "sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223952 /* "Annular" */, 7, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 190104 /* "sun" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223960 /* "SPICE(BADTYPESHAPECOMBO)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223960 /* "SPICE(BADTYPESHAPECOMBO)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -613,69 +613,29 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223992 /* "Unrecognized targets or observer" */, 32);
+        _TestUtil.TCASE(__text + 223992 /* "Unrecognized targets or observer" */, 32);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1.0;
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 224032 /* "ALPH" */, 4, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 190104 /* "sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 224032 /* "ALPH" */, 4, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 190104 /* "sun" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 224040 /* "BETAA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 190104 /* "sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 224040 /* "BETAA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 190104 /* "sun" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 224048 /* "sunN" */, 4, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 224048 /* "sunN" */, 4, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *left = left_value;
-        _TestUtil.TCASE(_text + 218656 /* "Bad aberration correction values" */, 32);
-        et0_value = *et0;
-        left_value = *left;
-
-        *step = 1.0;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141688 /* "S" */, 1, _text + 190104 /* "sun" */, 3, step, cnfine, result);
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141696 /* "XS" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 215920 /* "RLT" */, 3, _text + 190104 /* "sun" */, 3, step, cnfine, result);
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 215928 /* "XRLT" */, 4, _text + 190104 /* "sun" */, 3, step, cnfine, result);
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-        et0_value = *et0;
-        left_value = *left;
-
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 215936 /* "z" */, 1, _text + 190104 /* "sun" */, 3, step, cnfine, result);
-        *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -683,15 +643,39 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 218912 /* "No SPK data for observer" */, 24);
+        _TestUtil.TCASE(__text + 218656 /* "Bad aberration correction values" */, 32);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 179256 /* "GASPRA" */, 6, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141688 /* "S" */, 1, __text + 190104 /* "sun" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141696 /* "XS" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 215920 /* "RLT" */, 3, __text + 190104 /* "sun" */, 3, step, cnfine, result);
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 215928 /* "XRLT" */, 4, __text + 190104 /* "sun" */, 3, step, cnfine, result);
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 215936 /* "z" */, 1, __text + 190104 /* "sun" */, 3, step, cnfine, result);
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -699,15 +683,15 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224056 /* "No SPK data for front target" */, 28);
+        _TestUtil.TCASE(__text + 218912 /* "No SPK data for observer" */, 24);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179256 /* "GASPRA" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 179256 /* "GASPRA" */, 6, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -715,15 +699,15 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224088 /* "No SPK data for back target" */, 27);
+        _TestUtil.TCASE(__text + 224056 /* "No SPK data for front target" */, 28);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 224120 /* "gaspra" */, 6, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179256 /* "GASPRA" */, 6, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -731,15 +715,31 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224128 /* "No PCK orientation data for front target; both targets are ellipsoids." */, 70);
+        _TestUtil.TCASE(__text + 224088 /* "No SPK data for back target" */, 27);
+        et0_value = *et0;
+        left_value = *left;
+
+        *step = 1.0;
+
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 224120 /* "gaspra" */, 6, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        *left = left_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        et0_value = *et0;
+        left_value = *left;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *left = left_value;
+        _TestUtil.TCASE(__text + 224128 /* "No PCK orientation data for front target; both targets are ellipsoids." */, 70);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1000.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 5064 /* "EARTH" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 179304 /* "ITRF93" */, 6, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 5064 /* "EARTH" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 179304 /* "ITRF93" */, 6, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -747,15 +747,15 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224200 /* "No PCK orientation data for back target; both targets are ellipsoids." */, 69);
+        _TestUtil.TCASE(__text + 224200 /* "No PCK orientation data for back target; both targets are ellipsoids." */, 69);
         et0_value = *et0;
         left_value = *left;
 
         *step = 1000.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5064 /* "EARTH" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 179304 /* "ITRF93" */, 6, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5064 /* "EARTH" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 179304 /* "ITRF93" */, 6, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -763,7 +763,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224272 /* "No PCK orientation data for front target; front target is ellipsoid; back is point." */, 83);
+        _TestUtil.TCASE(__text + 224272 /* "No PCK orientation data for front target; front target is ellipsoid; back is point." */, 83);
         et0_value = *et0;
         left_value = *left;
 
@@ -771,20 +771,20 @@ public unsafe partial class TSpiceMain
         // Capture Beta's prime meridian data; delete it from
         // the kernel pool.
         //
-        _SpiceLib.GDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 1), Arg(&_i2, 3), n, pmcoef, found);
+        _SpiceLib.GDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 1), Arg(&__i2, 3), n, pmcoef, found);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *left = left_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DVPOOL(_text + 224360 /* "BODY2000_PM" */, 11);
+        _SpiceLib.DVPOOL(__text + 224360 /* "BODY2000_PM" */, 11);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -794,32 +794,32 @@ public unsafe partial class TSpiceMain
         // The specific times used here are dependent on the geometry
         // of Nat's solar system.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 240.0 - 0.001), Arg(&_d2, 260.0), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 240.0 - 0.001), Arg(&__d2, 260.0), cnfine);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *step = 2.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179768 /* "beta" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 214456 /* "betafixed" */, 9, _text + 214472 /* "alpha" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 224376 /* "none" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179768 /* "beta" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 214456 /* "betafixed" */, 9, __text + 214472 /* "alpha" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 224376 /* "none" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Restore the PM data.
         //
-        _SpiceLib.PDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 3), pmcoef);
+        _SpiceLib.PDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 3), pmcoef);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -827,7 +827,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224384 /* "No PCK orientation data for back target; front target is point; back is ellipsoid." */, 82);
+        _TestUtil.TCASE(__text + 224384 /* "No PCK orientation data for back target; front target is point; back is ellipsoid." */, 82);
         et0_value = *et0;
         left_value = *left;
 
@@ -843,20 +843,20 @@ public unsafe partial class TSpiceMain
         // Capture Beta's prime meridian data; delete it from
         // the kernel pool.
         //
-        _SpiceLib.GDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 1), Arg(&_i2, 3), n, pmcoef, found);
+        _SpiceLib.GDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 1), Arg(&__i2, 3), n, pmcoef, found);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *left = left_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DVPOOL(_text + 224360 /* "BODY2000_PM" */, 11);
+        _SpiceLib.DVPOOL(__text + 224360 /* "BODY2000_PM" */, 11);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -866,32 +866,32 @@ public unsafe partial class TSpiceMain
         // The specific times used here are dependent on the geometry
         // of Nat's solar system.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 60.0 - 0.001), Arg(&_d2, 80.0), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 60.0 - 0.001), Arg(&__d2, 80.0), cnfine);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *step = 2.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179768 /* "beta" */, 4, _text + 223448 /* "point" */, 5, _text + 214456 /* "betafixed" */, 9, _text + 214472 /* "alpha" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 224376 /* "none" */, 4, _text + 220944 /* "Sun" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179768 /* "beta" */, 4, __text + 223448 /* "point" */, 5, __text + 214456 /* "betafixed" */, 9, __text + 214472 /* "alpha" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 224376 /* "none" */, 4, __text + 220944 /* "Sun" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Restore the PM data.
         //
-        _SpiceLib.PDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 3), pmcoef);
+        _SpiceLib.PDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 3), pmcoef);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -911,7 +911,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKUEF(han2);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -919,21 +919,21 @@ public unsafe partial class TSpiceMain
         // All expected event times are based on Nat's solar system.
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224472 /* "Any occultation of ALPHA by BETA, abcorr = NONE" */, 47);
+        _TestUtil.TCASE(__text + 224472 /* "Any occultation of ALPHA by BETA, abcorr = NONE" */, 47);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         //
         // Create a confinement window with 4 intervals.
@@ -950,20 +950,20 @@ public unsafe partial class TSpiceMain
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last3 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -972,33 +972,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD();
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 10 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1007,85 +1007,85 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 223456 /* "Any occultation of ALPHA by BETA, abcorr = LT+S" */, 47);
+        _TestUtil.TCASE(__text + 223456 /* "Any occultation of ALPHA by BETA, abcorr = LT+S" */, 47);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Note: the stellar aberration correction spec should be ignored.
         //
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141632 /* "LT+S" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141632 /* "LT+S" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last4 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
             left_value = *left;
 
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             //
             // Check occultation start time.
             //
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 10 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1094,47 +1094,47 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224520 /* "Annular transit of ALPHA by BETA, abcorr = NONE" */, 47);
+        _TestUtil.TCASE(__text + 224520 /* "Annular transit of ALPHA by BETA, abcorr = NONE" */, 47);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224568 /* "ANNULAR" */, 7, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224568 /* "ANNULAR" */, 7, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last5 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -1143,33 +1143,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 2 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 8 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1178,47 +1178,47 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224576 /* "Annular transit of ALPHA by BETA, abcorr = CN" */, 45);
+        _TestUtil.TCASE(__text + 224576 /* "Annular transit of ALPHA by BETA, abcorr = CN" */, 45);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224568 /* "ANNULAR" */, 7, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141656 /* "CN" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224568 /* "ANNULAR" */, 7, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141656 /* "CN" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last6 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -1227,33 +1227,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 2 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 8 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1266,54 +1266,54 @@ public unsafe partial class TSpiceMain
         // All expected events time are based on Nat's solar system.
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224624 /* "Partial occultation of ALPHA by BETA, abcorr = NONE" */, 51);
+        _TestUtil.TCASE(__text + 224624 /* "Partial occultation of ALPHA by BETA, abcorr = NONE" */, 51);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224680 /* "Partial" */, 7, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224680 /* "Partial" */, 7, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 8), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 8), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last7 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
             left_value = *left;
 
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             //
             // Check occultation start time.
@@ -1328,15 +1328,15 @@ public unsafe partial class TSpiceMain
             }
 
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             if (_SpiceLib.ODD(i))
             {
@@ -1348,16 +1348,16 @@ public unsafe partial class TSpiceMain
             }
 
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1370,54 +1370,54 @@ public unsafe partial class TSpiceMain
         // All expected events time are based on Nat's solar system.
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224688 /* "Partial occultation of ALPHA by BETA, abcorr = XLT" */, 50);
+        _TestUtil.TCASE(__text + 224688 /* "Partial occultation of ALPHA by BETA, abcorr = XLT" */, 50);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224680 /* "Partial" */, 7, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141640 /* "XLT" */, 3, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224680 /* "Partial" */, 7, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141640 /* "XLT" */, 3, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 8), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 8), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last8 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
             left_value = *left;
 
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             //
             // Check occultation start time.
@@ -1432,15 +1432,15 @@ public unsafe partial class TSpiceMain
             }
 
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             if (_SpiceLib.ODD(i))
             {
@@ -1452,16 +1452,16 @@ public unsafe partial class TSpiceMain
             }
 
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1470,38 +1470,38 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224744 /* "Full occultation of ALPHA by BETA, abcorr = NONE. No events expected." */, 69);
+        _TestUtil.TCASE(__text + 224744 /* "Full occultation of ALPHA by BETA, abcorr = NONE. No events expected." */, 69);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224816 /* "Full" */, 4, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224816 /* "Full" */, 4, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -1509,7 +1509,7 @@ public unsafe partial class TSpiceMain
         // There should be no full occultations.
         //
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -1517,30 +1517,30 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224824 /* "Full occultation, abcorr = NONE. ALPHA re-sized to 1/2 angular size of BETA." */, 76);
+        _TestUtil.TCASE(__text + 224824 /* "Full occultation, abcorr = NONE. ALPHA re-sized to 1/2 angular size of BETA." */, 76);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Look up the radii of alpha.
         //
-        _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, arad);
+        _SpiceLib.BODVRD(__text + 219176 /* "ALPHA" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, arad);
 
         //
         // Compute the scale factor needed to reduce the
@@ -1551,7 +1551,7 @@ public unsafe partial class TSpiceMain
         // angular size in the x-y plane is controlled by the lengths
         // of its y and z axes, which are equal.
         //
-        _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, et0, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, palpha, lt);
+        _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, et0, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, palpha, lt);
         et0_value = *et0;
 
         *range = _SpiceLib.VNORM(palpha);
@@ -1577,33 +1577,33 @@ public unsafe partial class TSpiceMain
         //
         newrad[0] = newrad[0] / 4;
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
         //
         // Search for full occultations using the modified
         // version of ALPHA.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224816 /* "Full" */, 4, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224816 /* "Full" */, 4, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last9 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -1612,33 +1612,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 4.5 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 5.5 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1646,42 +1646,42 @@ public unsafe partial class TSpiceMain
         //
         // Restore original radii of ALPHA.
         //
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), arad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), arad);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 224920 /* "Full occultation, abcorr = LT. ALPHA re-sized to 1/2 angular size of BETA." */, 74);
+        _TestUtil.TCASE(__text + 224920 /* "Full occultation, abcorr = LT. ALPHA re-sized to 1/2 angular size of BETA." */, 74);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Look up the radii of alpha.
         //
-        _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, arad);
+        _SpiceLib.BODVRD(__text + 219176 /* "ALPHA" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, arad);
 
         //
         // Compute the scale factor needed to reduce the
         // angular radius of ALPHA to 1/8 its original size.
         //
-        _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, et0, _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, palpha, lt);
+        _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, et0, __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, palpha, lt);
         et0_value = *et0;
 
         *range = _SpiceLib.VNORM(palpha);
@@ -1707,33 +1707,33 @@ public unsafe partial class TSpiceMain
         //
         newrad[0] = newrad[0] / 4;
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
         //
         // Search for full occultations using the modified
         // version of ALPHA.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 224816 /* "Full" */, 4, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 224816 /* "Full" */, 4, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last10 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -1742,33 +1742,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 4.5 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 5.5 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1776,53 +1776,53 @@ public unsafe partial class TSpiceMain
         //
         // Restore original radii of ALPHA.
         //
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), arad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), arad);
 
         //
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225000 /* "Occultation of ALPHA center by BETA, abcorr = NONE." */, 51);
+        _TestUtil.TCASE(__text + 225000 /* "Occultation of ALPHA center by BETA, abcorr = NONE." */, 51);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last11 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -1831,33 +1831,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 4 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 6 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1865,61 +1865,61 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225056 /* "Occultation of ALPHA center by BETA, abcorr = NONE, radii of ALPHA set to 0" */, 75);
+        _TestUtil.TCASE(__text + 225056 /* "Occultation of ALPHA center by BETA, abcorr = NONE, radii of ALPHA set to 0" */, 75);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, arad);
+        _SpiceLib.BODVRD(__text + 219176 /* "ALPHA" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, arad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), newrad);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), newrad);
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), newrad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last12 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -1928,33 +1928,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 4 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 6 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -1962,9 +1962,9 @@ public unsafe partial class TSpiceMain
         //
         // Restore the original radii.
         //
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), arad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), arad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -1972,7 +1972,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225136 /* "Occultation of ALPHA center by BETA, abcorr = LT." */, 49);
+        _TestUtil.TCASE(__text + 225136 /* "Occultation of ALPHA center by BETA, abcorr = LT." */, 49);
         et0_value = *et0;
         left_value = *left;
 
@@ -1983,43 +1983,43 @@ public unsafe partial class TSpiceMain
         // but rather to the intercept point, which is closer to
         // the observer.
         //
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last13 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last13; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -2028,33 +2028,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 4 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, ttol2), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, ttol2), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 6 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, ttol2), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, ttol2), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -2063,47 +2063,47 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225192 /* "Transit of BETA center across ALPHA, abcorr = NONE." */, 51);
+        _TestUtil.TCASE(__text + 225192 /* "Transit of BETA center across ALPHA, abcorr = NONE." */, 51);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last14 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last14; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -2112,33 +2112,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 1 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 9 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -2147,61 +2147,61 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225248 /* "Transit of BETA center across ALPHA, abcorr = NONE, BETA raii set to 0" */, 70);
+        _TestUtil.TCASE(__text + 225248 /* "Transit of BETA center across ALPHA, abcorr = NONE, BETA raii set to 0" */, 70);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.BODVRD(_text + 179448 /* "BETA" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, brad);
+        _SpiceLib.BODVRD(__text + 179448 /* "BETA" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, brad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), newrad);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), newrad);
 
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), newrad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last15 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last15; *i += 1)
+        int __last15 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last15; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -2210,40 +2210,40 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 1 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 9 * 60.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
 
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), brad);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), brad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2251,47 +2251,47 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225336 /* "Transit of BETA center across ALPHA, abcorr = LT." */, 49);
+        _TestUtil.TCASE(__text + 225336 /* "Transit of BETA center across ALPHA, abcorr = LT." */, 49);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 4), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 4), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        int _last16 = _SpiceLib.WNCARD(result);
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = _SpiceLib.WNCARD(result);
+        for (*i = 1; *i <= __last16; *i += 1)
         {
             *left = left_value;
             _SpiceLib.WNFETD(result, i, left, right);
@@ -2300,33 +2300,33 @@ public unsafe partial class TSpiceMain
             //
             // Check occultation start time.
             //
-            Assign(title, 80, _text + 223536 /* "Occ # beg time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223536 /* "Occ # beg time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 1 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, left, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, ttol3), ok);
+            _TestUtil.CHCKSD(title, 80, left, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, ttol3), ok);
             et0_value = *et0;
             left_value = *left;
 
             //
             // Check occultation end time.
             //
-            Assign(title, 80, _text + 223552 /* "Occ # end time" */, 14);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
+            Assign(title, 80, __text + 223552 /* "Occ # end time" */, 14);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, i, title, 80);
 
             *xtime = (double)(*i - 1) * _SpiceLib.SPD() + 9 * 60.0 + 1.0;
             *left = left_value;
-            _TestUtil.CHCKSD(title, 80, right, _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, ttol3), ok);
+            _TestUtil.CHCKSD(title, 80, right, __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, ttol3), ok);
             et0_value = *et0;
             left_value = *left;
 
             *left = left_value;
-            _SpiceLib.TIMOUT(left, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(left, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
             left_value = *left;
 
             // WRITE (*,*) I, ' ',  TIMSTR
-            _SpiceLib.TIMOUT(right, _text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
+            _SpiceLib.TIMOUT(right, __text + 223568 /* "YYYY MON DD HR:MN:SC.###### ::TDB (TDB)" */, 39, timstr, 50);
 
             // WRITE (*,*) '  ', TIMSTR
         }
@@ -2335,7 +2335,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225392 /* "Any occultation of BETA by ALPHA, abcorr = LT+S" */, 47);
+        _TestUtil.TCASE(__text + 225392 /* "Any occultation of BETA by ALPHA, abcorr = LT+S" */, 47);
         et0_value = *et0;
         left_value = *left;
 
@@ -2347,38 +2347,38 @@ public unsafe partial class TSpiceMain
         //
         // Note: the stellar aberration correction spec should be ignored.
         //
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141632 /* "LT+S" */, 4, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141632 /* "LT+S" */, 4, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2386,7 +2386,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225440 /* "Occultation of BETA center by ALPHA, abcorr = LT" */, 48);
+        _TestUtil.TCASE(__text + 225440 /* "Occultation of BETA center by ALPHA, abcorr = LT" */, 48);
         et0_value = *et0;
         left_value = *left;
 
@@ -2398,38 +2398,38 @@ public unsafe partial class TSpiceMain
         //
         // Note: the stellar aberration correction spec should be ignored.
         //
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2437,7 +2437,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225496 /* "Occultation of BETA by ALPHA center, abcorr = LT" */, 48);
+        _TestUtil.TCASE(__text + 225496 /* "Occultation of BETA by ALPHA center, abcorr = LT" */, 48);
         et0_value = *et0;
         left_value = *left;
 
@@ -2449,45 +2449,45 @@ public unsafe partial class TSpiceMain
         //
         // Note: the stellar aberration correction spec should be ignored.
         //
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
 
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 216168 /* "RESULT cardinality" */, 18, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 216168 /* "RESULT cardinality" */, 18, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Case
         //
-        Assign(title, 80, _text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
+        Assign(title, 80, __text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
         *left = left_value;
         _TestUtil.TCASE(title, 80);
         et0_value = *et0;
@@ -2498,65 +2498,65 @@ public unsafe partial class TSpiceMain
         // tolerance to a value that should cause a numerical error signal.
         //
 
-        Assign(utc0, 50, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(utc1, 50, _text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
+        Assign(utc0, 50, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(utc1, 50, __text + 223504 /* "2000 JAN 05 00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(utc0, 50, et0);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.STR2ET(utc1, 50, et1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *step = 60.0;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *n = 0;
         *n = _SpiceLib.WNCARD(result);
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2564,30 +2564,30 @@ public unsafe partial class TSpiceMain
         // Reset tol.
         //
 
-        _SpiceLib.GFSTOL(Arg(&_d1, 0.0001));
+        _SpiceLib.GFSTOL(Arg(&__d1, 0.0001));
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.GFOCLT(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, step, cnfine, result);
+        _SpiceLib.GFOCLT(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *n = 0;
         *n = _SpiceLib.WNCARD(result);
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
         *left = left_value;
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2597,14 +2597,14 @@ public unsafe partial class TSpiceMain
         // the first value in the first interval.
         //
         *left = left_value;
-        _TestUtil.CHCKSD(title, 80, beg, _text + 75104 /* "!=" */, 2, left, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(title, 80, beg, __text + 75104 /* "!=" */, 2, left, Arg(&__d1, 0.0), ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Reset the convergence tolerance.
         //
-        _SpiceLib.GFSTOL(Arg(&_d1, cnvtol));
+        _SpiceLib.GFSTOL(Arg(&__d1, cnvtol));
 
         // ***********************************************************************
         //
@@ -2616,7 +2616,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225552 /* "Create a DSK containing shape models for bodies Alpha and Beta." */, 63);
+        _TestUtil.TCASE(__text + 225552 /* "Create a DSK containing shape models for bodies Alpha and Beta." */, 63);
         et0_value = *et0;
         left_value = *left;
 
@@ -2626,7 +2626,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKUEF(han2);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2644,12 +2644,12 @@ public unsafe partial class TSpiceMain
         //
         // Start by creating the basic DSK.
         //
-        if (_SpiceLib.EXISTS(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14))
+        if (_SpiceLib.EXISTS(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14))
         {
-            _SpiceLib.UNLOAD(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
-            _SpiceLib.DELFIL(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+            _SpiceLib.UNLOAD(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+            _SpiceLib.DELFIL(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
             *left = left_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             left_value = *left;
         }
@@ -2660,12 +2660,12 @@ public unsafe partial class TSpiceMain
         *nlon = 20;
         *nlat = 10;
 
-        Assign(aframe, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(bframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
+        Assign(aframe, 32, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(bframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
 
-        _TestUtil.NATDSK(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14, aframe, 32, nlon, nlat, bframe, 32, nlon, nlat);
+        _TestUtil.NATDSK(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14, aframe, 32, nlon, nlat, bframe, 32, nlon, nlat);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2689,9 +2689,9 @@ public unsafe partial class TSpiceMain
         *first = -(100 * _SpiceLib.JYEAR());
         *last = 100 * _SpiceLib.JYEAR();
 
-        _SpiceLib.BODVCD(bodyid, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, arad);
+        _SpiceLib.BODVCD(bodyid, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, arad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2702,7 +2702,7 @@ public unsafe partial class TSpiceMain
         *c = arad[2];
 
         *corsys = latsys;
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *makvtl = 0;
 
@@ -2719,9 +2719,9 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, __text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2748,9 +2748,9 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, __text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2764,9 +2764,9 @@ public unsafe partial class TSpiceMain
         *first = -(100 * _SpiceLib.JYEAR());
         *last = 100 * _SpiceLib.JYEAR();
 
-        _SpiceLib.BODVCD(bodyid, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, brad);
+        _SpiceLib.BODVCD(bodyid, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, brad);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2777,7 +2777,7 @@ public unsafe partial class TSpiceMain
         *a = brad[0];
 
         *corsys = latsys;
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *makvtl = 0;
 
@@ -2791,9 +2791,9 @@ public unsafe partial class TSpiceMain
 
         *usepad = 1;
 
-        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, __text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2802,18 +2802,18 @@ public unsafe partial class TSpiceMain
         bounds[2] = _SpiceLib.RPD() * (-2.0);
         bounds[3] = _SpiceLib.RPD() * (2.0);
 
-        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, __text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         //
         // Load the DSK for subsequent use.
         //
-        _SpiceLib.FURNSH(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _SpiceLib.FURNSH(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2821,44 +2821,44 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225632 /* "Find transit of point BETA across DSK ALPHA near the epoch 2000 JAN 1 12:05:00 TDB" */, 82);
+        _TestUtil.TCASE(__text + 225632 /* "Find transit of point BETA across DSK ALPHA near the epoch 2000 JAN 1 12:05:00 TDB" */, 82);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.STR2ET(_text + 225720 /* "2000 JAN 1 11:00:00 TDB" */, 23, et0);
+        _SpiceLib.STR2ET(__text + 225720 /* "2000 JAN 1 11:00:00 TDB" */, 23, et0);
         et0_value = *et0;
-        _SpiceLib.STR2ET(_text + 225744 /* "2000 JAN 1 13:00:00 TDB" */, 23, et1);
+        _SpiceLib.STR2ET(__text + 225744 /* "2000 JAN 1 13:00:00 TDB" */, 23, et1);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(occtyp, 32, _text + 214448 /* "ANY" */, 3);
+        Assign(occtyp, 32, __text + 214448 /* "ANY" */, 3);
 
-        Assign(obsrvr, 32, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 32, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
 
-        Assign(front, 32, _text + 179448 /* "BETA" */, 4);
-        Assign(fshape, 32, _text + 179872 /* "POINT" */, 5);
-        Assign(fframe, 32, _text + 1072 /* " " */, 1);
-        Assign(back, 32, _text + 219176 /* "ALPHA" */, 5);
-        Assign(bframe, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(bshape, 32, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
+        Assign(front, 32, __text + 179448 /* "BETA" */, 4);
+        Assign(fshape, 32, __text + 179872 /* "POINT" */, 5);
+        Assign(fframe, 32, __text + 1072 /* " " */, 1);
+        Assign(back, 32, __text + 219176 /* "ALPHA" */, 5);
+        Assign(bframe, 32, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(bshape, 32, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
 
         _SpiceLib.GFOCLT(occtyp, 32, front, 32, fshape, 32, fframe, 32, back, 32, bshape, 32, bframe, 32, abcorr, 5, obsrvr, 32, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *n = _SpiceLib.WNCARD(result);
 
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2875,11 +2875,11 @@ public unsafe partial class TSpiceMain
         *tol = 3E-06;
 
         *left = left_value;
-        _TestUtil.CHCKSD(_text + 225768 /* "START" */, 5, start, _text + 3432 /* "~" */, 1, xstart, tol, ok);
+        _TestUtil.CHCKSD(__text + 225768 /* "START" */, 5, start, __text + 3432 /* "~" */, 1, xstart, tol, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSD(_text + 225776 /* "FINISH" */, 6, finish, _text + 3432 /* "~" */, 1, xfinsh, tol, ok);
+        _TestUtil.CHCKSD(__text + 225776 /* "FINISH" */, 6, finish, __text + 3432 /* "~" */, 1, xfinsh, tol, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2887,44 +2887,44 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *left = left_value;
-        _TestUtil.TCASE(_text + 225784 /* "Find occultation by DSK BETA of point ALPHA near the epoch 2000 JAN 1 12:05:00 TDB" */, 82);
+        _TestUtil.TCASE(__text + 225784 /* "Find occultation by DSK BETA of point ALPHA near the epoch 2000 JAN 1 12:05:00 TDB" */, 82);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.STR2ET(_text + 225720 /* "2000 JAN 1 11:00:00 TDB" */, 23, et0);
+        _SpiceLib.STR2ET(__text + 225720 /* "2000 JAN 1 11:00:00 TDB" */, 23, et0);
         et0_value = *et0;
-        _SpiceLib.STR2ET(_text + 225744 /* "2000 JAN 1 13:00:00 TDB" */, 23, et1);
+        _SpiceLib.STR2ET(__text + 225744 /* "2000 JAN 1 13:00:00 TDB" */, 23, et1);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
         _SpiceLib.WNINSD(et0, et1, cnfine);
         et0_value = *et0;
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        Assign(occtyp, 32, _text + 214448 /* "ANY" */, 3);
+        Assign(occtyp, 32, __text + 214448 /* "ANY" */, 3);
 
-        Assign(obsrvr, 32, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 32, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
 
-        Assign(front, 32, _text + 179448 /* "BETA" */, 4);
-        Assign(fshape, 32, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
-        Assign(fframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(back, 32, _text + 219176 /* "ALPHA" */, 5);
-        Assign(bframe, 32, _text + 1072 /* " " */, 1);
-        Assign(bshape, 32, _text + 179872 /* "POINT" */, 5);
+        Assign(front, 32, __text + 179448 /* "BETA" */, 4);
+        Assign(fshape, 32, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
+        Assign(fframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(back, 32, __text + 219176 /* "ALPHA" */, 5);
+        Assign(bframe, 32, __text + 1072 /* " " */, 1);
+        Assign(bshape, 32, __text + 179872 /* "POINT" */, 5);
 
         _SpiceLib.GFOCLT(occtyp, 32, front, 32, fshape, 32, fframe, 32, back, 32, bshape, 32, bframe, 32, abcorr, 5, obsrvr, 32, step, cnfine, result);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         *n = _SpiceLib.WNCARD(result);
 
         *left = left_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2941,11 +2941,11 @@ public unsafe partial class TSpiceMain
         *tol = 3E-06;
 
         *left = left_value;
-        _TestUtil.CHCKSD(_text + 225768 /* "START" */, 5, start, _text + 3432 /* "~" */, 1, xstart, tol, ok);
+        _TestUtil.CHCKSD(__text + 225768 /* "START" */, 5, start, __text + 3432 /* "~" */, 1, xstart, tol, ok);
         et0_value = *et0;
         left_value = *left;
         *left = left_value;
-        _TestUtil.CHCKSD(_text + 225776 /* "FINISH" */, 6, finish, _text + 3432 /* "~" */, 1, xfinsh, tol, ok);
+        _TestUtil.CHCKSD(__text + 225776 /* "FINISH" */, 6, finish, __text + 3432 /* "~" */, 1, xfinsh, tol, ok);
         et0_value = *et0;
         left_value = *left;
 
@@ -2954,7 +2954,7 @@ public unsafe partial class TSpiceMain
         //
 
         *left = left_value;
-        _TestUtil.TCASE(_text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
+        _TestUtil.TCASE(__text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
         et0_value = *et0;
         left_value = *left;
 
@@ -2963,37 +2963,37 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKUEF(han1);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
         _SpiceLib.SPKUEF(han2);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DELFIL(_text + 218232 /* SPK2 = "generic.bsp" */, 11);
+        _SpiceLib.DELFIL(__text + 218232 /* SPK2 = "generic.bsp" */, 11);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.UNLOAD(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _SpiceLib.UNLOAD(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DELFIL(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+        _SpiceLib.DELFIL(__text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 

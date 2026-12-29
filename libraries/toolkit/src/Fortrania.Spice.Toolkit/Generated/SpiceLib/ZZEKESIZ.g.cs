@@ -172,15 +172,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zzekesiz = 0;
-        byte* _locals = _region.Start + 144;
+        byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* column = _locals;
+        byte* column = __locals;
         int @class = 0;
         int recno = 0;
         int segno = 0;
@@ -245,15 +245,15 @@ public unsafe partial class SpiceLib
             recno = _ZZEKRP2N_core(handle, &segdsc[1], recptr);
             segno = segdsc[1];
 
-            _CHKIN_core(_text + 180792 /* "ZZEKESIZ" */, 8);
-            SETMSG(_text + 48888 /* "Class # from input column descriptor is not a supported integer class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 113);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-            _CHKOUT_core(_text + 180792 /* "ZZEKESIZ" */, 8);
+            _CHKIN_core(__text + 180792 /* "ZZEKESIZ" */, 8);
+            SETMSG(__text + 48888 /* "Class # from input column descriptor is not a supported integer class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 113);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+            _CHKOUT_core(__text + 180792 /* "ZZEKESIZ" */, 8);
             return zzekesiz;
         }
 
@@ -264,14 +264,14 @@ public unsafe partial class SpiceLib
     private int _ZZEKESIZ_scoped(int* handle, int* segdsc, int* coldsc, int* recptr)
     {
         // ZZEKESIZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKESIZ_core(handle, segdsc, coldsc, recptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -302,19 +302,19 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int b = 0;
         int e = 0;
         int f = 0;
         int l = 0;
         int p = 0;
         int w = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // First look up the beginning and endings of the requested word.
         //
-        M2VGET(name, name_len, Arg(&_i1, 1), found, &b, &e);
+        M2VGET(name, name_len, Arg(&__i1, 1), found, &b, &e);
 
         if (!(*found != 0))
         {
@@ -334,10 +334,10 @@ public unsafe partial class Support
         {
             if (*(@string + p - 1) != ' ')
             {
-                _SpiceLib.CHKIN(_text + 46272 /* "M2GETC" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib.CHKOUT(_text + 46272 /* "M2GETC" */, 6);
+                _SpiceLib.CHKIN(__text + 46272 /* "M2GETC" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib.CHKOUT(__text + 46272 /* "M2GETC" */, 6);
                 return;
             }
         }
@@ -346,29 +346,29 @@ public unsafe partial class Support
         {
             if (*(@string + f - 1) != ' ')
             {
-                _SpiceLib.CHKIN(_text + 46272 /* "M2GETC" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib.CHKOUT(_text + 46272 /* "M2GETC" */, 6);
+                _SpiceLib.CHKIN(__text + 46272 /* "M2GETC" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib.CHKOUT(__text + 46272 /* "M2GETC" */, 6);
                 return;
             }
         }
 
         if ((*(@string + b - 1) == ' ') || (*(@string + e - 1) == ' '))
         {
-            _SpiceLib.CHKIN(_text + 46272 /* "M2GETC" */, 6);
-            _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-            _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-            _SpiceLib.CHKOUT(_text + 46272 /* "M2GETC" */, 6);
+            _SpiceLib.CHKIN(__text + 46272 /* "M2GETC" */, 6);
+            _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+            _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+            _SpiceLib.CHKOUT(__text + 46272 /* "M2GETC" */, 6);
             return;
         }
 
         if (w < e - b + 1)
         {
-            _SpiceLib.CHKIN(_text + 46272 /* "M2GETC" */, 6);
-            _SpiceLib.SETMSG(_text + 46024 /* "There is not sufficient space in the output string to hold the requested word. " */, 79);
-            _SpiceLib.SIGERR(_text + 46104 /* "META/2(INSUFFICIENTSPACE)" */, 25);
-            _SpiceLib.CHKOUT(_text + 46272 /* "M2GETC" */, 6);
+            _SpiceLib.CHKIN(__text + 46272 /* "M2GETC" */, 6);
+            _SpiceLib.SETMSG(__text + 46024 /* "There is not sufficient space in the output string to hold the requested word. " */, 79);
+            _SpiceLib.SIGERR(__text + 46104 /* "META/2(INSUFFICIENTSPACE)" */, 25);
+            _SpiceLib.CHKOUT(__text + 46272 /* "M2GETC" */, 6);
             return;
         }
 

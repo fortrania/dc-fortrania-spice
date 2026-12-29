@@ -133,33 +133,33 @@ public unsafe partial class MkDskMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3056];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3056];
+            __locals = __onStack;
         }
-        byte* cmdlin = _locals;
-        byte* inftyp = _locals + 2000;
-        byte* cmtfil = _locals + 2032;
-        byte* input = _locals + 2287;
-        byte* setup = _locals + 2542;
-        byte* output = _locals + 2797;
+        byte* cmdlin = __locals;
+        byte* inftyp = __locals + 2000;
+        byte* cmtfil = __locals + 2032;
+        byte* input = __locals + 2287;
+        byte* setup = __locals + 2542;
+        byte* output = __locals + 2797;
         int handle = 0;
         int info = 0;
-        int _i1 = 0;
-        _SpiceLib.CHKIN(_text + 568 /* "MKDSK" */, 5);
+        int __i1 = 0;
+        _SpiceLib.CHKIN(__text + 568 /* "MKDSK" */, 5);
 
         //
         // Turn off the "Oh, by the way..." error handling dreck.
         //
-        _SpiceLib.ERRACT(_text + 576 /* "SET" */, 3, _text + 584 /* "ABORT" */, 5);
+        _SpiceLib.ERRACT(__text + 576 /* "SET" */, 3, __text + 584 /* "ABORT" */, 5);
 
         //
         // Show version info.
         //
-        _PRCINF_core(_text + 592 /* "VERSION" */, 7);
+        _PRCINF_core(__text + 592 /* "VERSION" */, 7);
 
         //
         // Get and parse the command line.
@@ -173,7 +173,7 @@ public unsafe partial class MkDskMain
             // The command is an information request.  Do nothing if
             // the version was requested, since we've already displayed it.
             //
-            if (!_SpiceLib.EQSTR(inftyp, 32, _text + 592 /* "VERSION" */, 7))
+            if (!_SpiceLib.EQSTR(inftyp, 32, __text + 592 /* "VERSION" */, 7))
             {
                 _PRCINF_core(inftyp, 32);
             }
@@ -194,7 +194,7 @@ public unsafe partial class MkDskMain
             // occurs.
             //
 
-            _SpiceLib.ERRACT(_text + 576 /* "SET" */, 3, _text + 600 /* "RETURN" */, 6);
+            _SpiceLib.ERRACT(__text + 576 /* "SET" */, 3, __text + 600 /* "RETURN" */, 6);
 
             _WRTDSK_core(setup, 255, input, 255, output, 255, cmtfil, 255, &handle);
 
@@ -202,8 +202,8 @@ public unsafe partial class MkDskMain
             {
                 _SpiceLib.RESET();
 
-                _SpiceLib.TOSTDO(_text + 96 /* " " */, 1);
-                _SpiceLib.TOSTDO(_text + 608 /* "Conversion failed." */, 18);
+                _SpiceLib.TOSTDO(__text + 96 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 608 /* "Conversion failed." */, 18);
 
                 if (_SpiceLib.EXISTS(output, 255))
                 {
@@ -211,20 +211,20 @@ public unsafe partial class MkDskMain
                     // If the output file is open, close it before calling
                     // DELFIL.
                     //
-                    _SpiceLib.DSKCLS(&handle, Arg(&_i1, 0));
+                    _SpiceLib.DSKCLS(&handle, Arg(&__i1, 0));
 
                     _SpiceLib.DELFIL(output, 255);
 
                     if (!_SpiceLib.FAILED())
                     {
-                        _SpiceLib.TOSTDO(_text + 632 /* "Output file has been deleted." */, 29);
-                        _SpiceLib.TOSTDO(_text + 96 /* " " */, 1);
+                        _SpiceLib.TOSTDO(__text + 632 /* "Output file has been deleted." */, 29);
+                        _SpiceLib.TOSTDO(__text + 96 /* " " */, 1);
                     }
                 }
 
-                _SpiceLib.TOSTDO(_text + 96 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 96 /* " " */, 1);
 
-                _SpiceLib.BYEBYE(_text + 664 /* "FAILURE" */, 7);
+                _SpiceLib.BYEBYE(__text + 664 /* "FAILURE" */, 7);
             }
         }
 
@@ -233,27 +233,27 @@ public unsafe partial class MkDskMain
         //
         if (!(info != 0))
         {
-            _SpiceLib.TOSTDO(_text + 96 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 672 /* "All done." */, 9);
-            _SpiceLib.TOSTDO(_text + 96 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 96 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 672 /* "All done." */, 9);
+            _SpiceLib.TOSTDO(__text + 96 /* " " */, 1);
         }
 
-        _SpiceLib.CHKOUT(_text + 568 /* "MKDSK" */, 5);
-        _SpiceLib.BYEBYE(_text + 688 /* "SUCCESS" */, 7);
+        _SpiceLib.CHKOUT(__text + 568 /* "MKDSK" */, 5);
+        _SpiceLib.BYEBYE(__text + 688 /* "SUCCESS" */, 7);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MKDSK_scoped()
     {
         // MKDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MKDSK_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

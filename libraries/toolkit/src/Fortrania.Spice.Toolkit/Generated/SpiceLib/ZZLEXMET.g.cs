@@ -231,7 +231,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int b = 0;
         int e = 0;
         int eq = 0;
@@ -242,7 +242,7 @@ public unsafe partial class SpiceLib
         int r = 0;
         int room = 0;
         int tke = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         if (RETURN())
@@ -251,16 +251,16 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 227736 /* "ZZLEXMET" */, 8);
+        CHKIN(__text + 227736 /* "ZZLEXMET" */, 8);
 
-        if (IsEqual(method, method_len, _text + 488 /* " " */, 1))
+        if (IsEqual(method, method_len, __text + 488 /* " " */, 1))
         {
             //
             // No tokens here.
             //
             n_value = 0;
 
-            CHKOUT(_text + 227736 /* "ZZLEXMET" */, 8);
+            CHKOUT(__text + 227736 /* "ZZLEXMET" */, 8);
             *n = n_value;
             return;
         }
@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
             // Look ahead in the input string for the start of a
             // quoted string.
             //
-            qpos = CPOS(method + i - 1, method_len - i + 1, _text + 496 /* DQUOTE = "\"" */, 1, Arg(&_i1, 1));
+            qpos = CPOS(method + i - 1, method_len - i + 1, __text + 496 /* DQUOTE = "\"" */, 1, Arg(&__i1, 1));
             b = i;
 
             if (qpos == 0)
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
                     // Find the next delimiter in the substring
                     // from indices I : E.
                     //
-                    loc = CPOS(method + i - 1, e - i + 1, _text + 227752 /* DELIM = " /,=:" */, 5, Arg(&_i1, 1));
+                    loc = CPOS(method + i - 1, e - i + 1, __text + 227752 /* DELIM = " /,=:" */, 5, Arg(&__i1, 1));
 
                     if (loc == 1)
                     {
@@ -323,7 +323,7 @@ public unsafe partial class SpiceLib
                         //
                         // in METHOD.
                         //
-                        if (!IsEqual(method + i - 1, i + loc - 2 - i + 1, _text + 488 /* " " */, 1))
+                        if (!IsEqual(method + i - 1, i + loc - 2 - i + 1, __text + 488 /* " " */, 1))
                         {
                             //
                             // There's a token preceding the delimiter.
@@ -352,7 +352,7 @@ public unsafe partial class SpiceLib
                     // indices I and TKE. We don't return blank tokens
                     // in the output array.
                     //
-                    if (!IsEqual(method + i - 1, tke - i + 1, _text + 488 /* " " */, 1))
+                    if (!IsEqual(method + i - 1, tke - i + 1, __text + 488 /* " " */, 1))
                     {
                         if (room > 0)
                         {
@@ -363,14 +363,14 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            SETMSG(_text + 227760 /* "Need more room in output arrays. Token count = #; substring indices = #:#; substring = #." */, 89);
+                            SETMSG(__text + 227760 /* "Need more room in output arrays. Token count = #; substring indices = #:#; substring = #." */, 89);
                             *n = n_value;
-                            ERRINT(_text + 992 /* "#" */, 1, n);
+                            ERRINT(__text + 992 /* "#" */, 1, n);
                             n_value = *n;
-                            ERRINT(_text + 992 /* "#" */, 1, &i);
-                            ERRINT(_text + 992 /* "#" */, 1, &tke);
-                            SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                            CHKOUT(_text + 227736 /* "ZZLEXMET" */, 8);
+                            ERRINT(__text + 992 /* "#" */, 1, &i);
+                            ERRINT(__text + 992 /* "#" */, 1, &tke);
+                            SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                            CHKOUT(__text + 227736 /* "ZZLEXMET" */, 8);
                             *n = n_value;
                             return;
                         }
@@ -388,7 +388,7 @@ public unsafe partial class SpiceLib
                 //
                 i = e + 1;
 
-                LXQSTR(method + i - 1, method_len - i + 1, _text + 496 /* DQUOTE = "\"" */, 1, Arg(&_i1, 1), &eq, &nchar);
+                LXQSTR(method + i - 1, method_len - i + 1, __text + 496 /* DQUOTE = "\"" */, 1, Arg(&__i1, 1), &eq, &nchar);
 
                 if (nchar > 0)
                 {
@@ -401,15 +401,15 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 227760 /* "Need more room in output arrays. Token count = #; substring indices = #:#; substring = #." */, 89);
+                        SETMSG(__text + 227760 /* "Need more room in output arrays. Token count = #; substring indices = #:#; substring = #." */, 89);
                         *n = n_value;
-                        ERRINT(_text + 992 /* "#" */, 1, n);
+                        ERRINT(__text + 992 /* "#" */, 1, n);
                         n_value = *n;
-                        ERRINT(_text + 992 /* "#" */, 1, &i);
-                        ERRINT(_text + 992 /* "#" */, 1, &tke);
-                        ERRCH(_text + 992 /* "#" */, 1, method + i - 1, tke - i + 1);
-                        SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                        CHKOUT(_text + 227736 /* "ZZLEXMET" */, 8);
+                        ERRINT(__text + 992 /* "#" */, 1, &i);
+                        ERRINT(__text + 992 /* "#" */, 1, &tke);
+                        ERRCH(__text + 992 /* "#" */, 1, method + i - 1, tke - i + 1);
+                        SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                        CHKOUT(__text + 227736 /* "ZZLEXMET" */, 8);
                         *n = n_value;
                         return;
                     }
@@ -419,11 +419,11 @@ public unsafe partial class SpiceLib
                     //
                     // We have a syntax error in the input string.
                     //
-                    SETMSG(_text + 227856 /* "Invalid quoted string found starting at index #. Substring is #." */, 64);
-                    ERRINT(_text + 992 /* "#" */, 1, &i);
-                    ERRCH(_text + 992 /* "#" */, 1, method + i - 1, method_len - i + 1);
-                    SIGERR(_text + 227928 /* "SPICE(SYNTAXERROR)" */, 18);
-                    CHKOUT(_text + 227736 /* "ZZLEXMET" */, 8);
+                    SETMSG(__text + 227856 /* "Invalid quoted string found starting at index #. Substring is #." */, 64);
+                    ERRINT(__text + 992 /* "#" */, 1, &i);
+                    ERRCH(__text + 992 /* "#" */, 1, method + i - 1, method_len - i + 1);
+                    SIGERR(__text + 227928 /* "SPICE(SYNTAXERROR)" */, 18);
+                    CHKOUT(__text + 227736 /* "ZZLEXMET" */, 8);
                     *n = n_value;
                     return;
                 }
@@ -436,7 +436,7 @@ public unsafe partial class SpiceLib
             //
         }
 
-        CHKOUT(_text + 227736 /* "ZZLEXMET" */, 8);
+        CHKOUT(__text + 227736 /* "ZZLEXMET" */, 8);
         *n = n_value;
         return;
     }

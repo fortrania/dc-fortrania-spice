@@ -92,23 +92,23 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2624];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2624];
+            __locals = __onStack;
         }
-        byte* @case = _locals + 80;
-        byte* error = _locals + 160;
-        byte* goodkr = _locals + 400;
-        byte* modify = _locals + 2240;
-        byte* pictur = _locals + 2400;
-        byte* @string = _locals + 2480;
-        byte* type = _locals + 2560;
+        byte* @case = __locals + 80;
+        byte* error = __locals + 160;
+        byte* goodkr = __locals + 400;
+        byte* modify = __locals + 2240;
+        byte* pictur = __locals + 2400;
+        byte* @string = __locals + 2480;
+        byte* type = __locals + 2560;
         double hoff = 0;
         double moff = 0;
-        double* tvec = (double*)_locals;
+        double* tvec = (double*)__locals;
         int last = 0;
         int nlines = 0;
         int ntvec = 0;
@@ -116,14 +116,14 @@ public unsafe partial class TSpiceMain
         int mods = 0;
         int succes = 0;
         int yabbrv = 0;
-        byte* _s1 = _locals + 2592;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals + 2592;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 439352 /* "F_TIMOUT" */, 8);
+        _TestUtil.TOPEN(__text + 439352 /* "F_TIMOUT" */, 8);
 
         //
         // The next sequence of test cases use TPARTV to parse a
@@ -132,179 +132,179 @@ public unsafe partial class TSpiceMain
         //
         // We will need a leapsecond kernel to do this.
         //
-        Assign(goodkr, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(goodkr + 1 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(goodkr + 2 * 80, 80, _text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
-        Assign(goodkr + 3 * 80, 80, _text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
-        Assign(goodkr + 4 * 80, 80, _text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
-        Assign(goodkr + 5 * 80, 80, _text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
-        Assign(goodkr + 6 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(goodkr + 7 * 80, 80, _text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
-        Assign(goodkr + 8 * 80, 80, _text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
-        Assign(goodkr + 9 * 80, 80, _text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
-        Assign(goodkr + 10 * 80, 80, _text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
-        Assign(goodkr + 11 * 80, 80, _text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
-        Assign(goodkr + 12 * 80, 80, _text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
-        Assign(goodkr + 13 * 80, 80, _text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
-        Assign(goodkr + 14 * 80, 80, _text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
-        Assign(goodkr + 15 * 80, 80, _text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
-        Assign(goodkr + 16 * 80, 80, _text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
-        Assign(goodkr + 17 * 80, 80, _text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
-        Assign(goodkr + 18 * 80, 80, _text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
-        Assign(goodkr + 19 * 80, 80, _text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
-        Assign(goodkr + 20 * 80, 80, _text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
-        Assign(goodkr + 21 * 80, 80, _text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
-        Assign(goodkr + 22 * 80, 80, _text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
+        Assign(goodkr, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(goodkr + 1 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(goodkr + 2 * 80, 80, __text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
+        Assign(goodkr + 3 * 80, 80, __text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
+        Assign(goodkr + 4 * 80, 80, __text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
+        Assign(goodkr + 5 * 80, 80, __text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
+        Assign(goodkr + 6 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(goodkr + 7 * 80, 80, __text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
+        Assign(goodkr + 8 * 80, 80, __text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
+        Assign(goodkr + 9 * 80, 80, __text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
+        Assign(goodkr + 10 * 80, 80, __text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
+        Assign(goodkr + 11 * 80, 80, __text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
+        Assign(goodkr + 12 * 80, 80, __text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
+        Assign(goodkr + 13 * 80, 80, __text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
+        Assign(goodkr + 14 * 80, 80, __text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
+        Assign(goodkr + 15 * 80, 80, __text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
+        Assign(goodkr + 16 * 80, 80, __text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
+        Assign(goodkr + 17 * 80, 80, __text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
+        Assign(goodkr + 18 * 80, 80, __text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
+        Assign(goodkr + 19 * 80, 80, __text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
+        Assign(goodkr + 20 * 80, 80, __text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
+        Assign(goodkr + 21 * 80, 80, __text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
+        Assign(goodkr + 22 * 80, 80, __text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
 
         nlines = 23;
 
         _SpiceLib.CLPOOL();
-        _TestUtil.TSTTXT(_text + 175928 /* "testleap.ker" */, 12, goodkr, 80, &nlines, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTTXT(__text + 175928 /* "testleap.ker" */, 12, goodkr, 80, &nlines, Arg(&__i1, 1), Arg(&__i2, 0));
 
-        Assign(@case, 80, _text + 439368 /* "1996 JAN 12 13:00:15.0 " */, 23);
+        Assign(@case, 80, __text + 439368 /* "1996 JAN 12 13:00:15.0 " */, 23);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439400 /* "1996 JAN 12 02:00:15.0 A.M." */, 27);
+        Assign(@case, 80, __text + 439400 /* "1996 JAN 12 02:00:15.0 A.M." */, 27);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439432 /* "13 APR 1996 11:12:11.0" */, 22);
+        Assign(@case, 80, __text + 439432 /* "13 APR 1996 11:12:11.0" */, 22);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439456 /* "1996-122/ 13:00:15.0 " */, 21);
+        Assign(@case, 80, __text + 439456 /* "1996-122/ 13:00:15.0 " */, 21);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439480 /* "1996-03-17T15:12:18.9 " */, 22);
+        Assign(@case, 80, __text + 439480 /* "1996-03-17T15:12:18.9 " */, 22);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439504 /* "Mon Jun 17 10:45:26 PDT 1996" */, 28);
+        Assign(@case, 80, __text + 439504 /* "Mon Jun 17 10:45:26 PDT 1996" */, 28);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
-        _SpiceLib.PREFIX(_text + 439536 /* "::" */, 2, Arg(&_i1, 0), modify + 2 * 32, 32);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
+        _SpiceLib.PREFIX(__text + 439536 /* "::" */, 2, Arg(&__i1, 0), modify + 2 * 32, 32);
 
-        _SpiceLib.ZZUTCPM(modify + 2 * 32, 32, Arg(&_i1, 1), &hoff, &moff, &last, &succes);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _SpiceLib.ZZUTCPM(modify + 2 * 32, 32, Arg(&__i1, 1), &hoff, &moff, &last, &succes);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
         tvec[3] = tvec[3] - hoff;
         tvec[4] = tvec[4] - moff;
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439544 /* "Wednesday June 19, 01:12:29.19 P.M. 1996" */, 40);
+        Assign(@case, 80, __text + 439544 /* "Wednesday June 19, 01:12:29.19 P.M. 1996" */, 40);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
         tvec[3] = tvec[3] + 12.0;
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 439592 /* "Weekday Month DD, AP:MN:SC.## AMPM YYYY ::RND" */, 45);
+        Assign(pictur, 80, __text + 439592 /* "Weekday Month DD, AP:MN:SC.## AMPM YYYY ::RND" */, 45);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439640 /* "Wednesday June 19, 01:12:29.19 1996 (From Gregorian to Julian)" */, 62);
+        Assign(@case, 80, __text + 439640 /* "Wednesday June 19, 01:12:29.19 1996 (From Gregorian to Julian)" */, 62);
         _TestUtil.TCASE(@case, 80);
 
-        Assign(@case, 80, _text + 439704 /* "Wednesday June 19, 01:12:29.19 1996" */, 35);
+        Assign(@case, 80, __text + 439704 /* "Wednesday June 19, 01:12:29.19 1996" */, 35);
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        Assign(@case, 80, _text + 439744 /* "Wednesday June 06, 01:12:29.19 1996 (Julian)" */, 44);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        Assign(@case, 80, __text + 439744 /* "Wednesday June 06, 01:12:29.19 1996 (Julian)" */, 44);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 439792 /* "Weekday Month DD, HR:MN:SC.## YYYY (Julian)::RND::JCAL" */, 54);
+        Assign(pictur, 80, __text + 439792 /* "Weekday Month DD, HR:MN:SC.## YYYY (Julian)::RND::JCAL" */, 54);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 439848 /* "Mon Jun 17 10:45:26 PDT '96" */, 27);
+        Assign(@case, 80, __text + 439848 /* "Mon Jun 17 10:45:26 PDT '96" */, 27);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
@@ -313,176 +313,176 @@ public unsafe partial class TSpiceMain
         _SpiceLib.TEXPYR(&year);
         tvec[0] = year;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
-        _SpiceLib.PREFIX(_text + 439536 /* "::" */, 2, Arg(&_i1, 0), modify + 2 * 32, 32);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
+        _SpiceLib.PREFIX(__text + 439536 /* "::" */, 2, Arg(&__i1, 0), modify + 2 * 32, 32);
 
-        _SpiceLib.ZZUTCPM(modify + 2 * 32, 32, Arg(&_i1, 1), &hoff, &moff, &last, &succes);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _SpiceLib.ZZUTCPM(modify + 2 * 32, 32, Arg(&__i1, 1), &hoff, &moff, &last, &succes);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
         tvec[3] = tvec[3] - hoff;
         tvec[4] = tvec[4] - moff;
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        _TestUtil.TCASE(_text + 439880 /* "Check to make sure time zones have their leapseconds at the right time. " */, 72);
+        _TestUtil.TCASE(__text + 439880 /* "Check to make sure time zones have their leapseconds at the right time. " */, 72);
 
-        Assign(@case, 80, _text + 439960 /* "1989 DEC 31 23:59:60.5 " */, 23);
+        Assign(@case, 80, __text + 439960 /* "1989 DEC 31 23:59:60.5 " */, 23);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 439984 /* "YYYY MON DD HR:MN:SC.# PDT ::RND::UTC-7" */, 39);
-        Assign(@case, 80, _text + 440024 /* "1989 DEC 31 16:59:60.5 PDT" */, 26);
+        Assign(pictur, 80, __text + 439984 /* "YYYY MON DD HR:MN:SC.# PDT ::RND::UTC-7" */, 39);
+        Assign(@case, 80, __text + 440024 /* "1989 DEC 31 16:59:60.5 PDT" */, 26);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440056 /* "Oct 12, 1492 A.D." */, 17);
+        Assign(@case, 80, __text + 440056 /* "Oct 12, 1492 A.D." */, 17);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 440080 /* "Mon DD, YYYY ERA ::JCAL " */, 24);
+        Assign(pictur, 80, __text + 440080 /* "Mon DD, YYYY ERA ::JCAL " */, 24);
 
-        Assign(@case, 80, _text + 440112 /* "Oct 03, 1492 A.D." */, 17);
+        Assign(@case, 80, __text + 440112 /* "Oct 03, 1492 A.D." */, 17);
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440136 /* "1995 MAY 13 12:28:29.281 TDB " */, 29);
+        Assign(@case, 80, __text + 440136 /* "1995 MAY 13 12:28:29.281 TDB " */, 29);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 440168 /* "YYYY MON DD HR:MN:SC.### ::TDB::TRNC" */, 36);
+        Assign(pictur, 80, __text + 440168 /* "YYYY MON DD HR:MN:SC.### ::TDB::TRNC" */, 36);
 
         _SpiceLib.ETCAL(&tvec[0], @case, 80);
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        _TestUtil.TCASE(_text + 440208 /* "-10000000.123 seconds past J2000." */, 33);
+        _TestUtil.TCASE(__text + 440208 /* "-10000000.123 seconds past J2000." */, 33);
 
         tvec[0] = -10000000.123;
 
-        Assign(@case, 80, _text + 440248 /* "  -10000000.123" */, 15);
+        Assign(@case, 80, __text + 440248 /* "  -10000000.123" */, 15);
 
-        Assign(pictur, 80, _text + 440264 /* "SP2000.### ::RND::TDB" */, 21);
+        Assign(pictur, 80, __text + 440264 /* "SP2000.### ::RND::TDB" */, 21);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440288 /* "  123456789.123 " */, 16);
-        _TestUtil.TCASE(_text + 440312 /* "123456789.123 seconds past 1950" */, 31);
+        Assign(@case, 80, __text + 440288 /* "  123456789.123 " */, 16);
+        _TestUtil.TCASE(__text + 440312 /* "123456789.123 seconds past 1950" */, 31);
 
         tvec[0] = _SpiceLib.SPD() * (_SpiceLib.J1950() - _SpiceLib.J2000()) + 123456789.123;
 
-        Assign(pictur, 80, _text + 440344 /* "SP1950.### ::RND::TDB" */, 21);
+        Assign(pictur, 80, __text + 440344 /* "SP1950.### ::RND::TDB" */, 21);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440368 /* " 321 B.C. MAR 15 12:00:00" */, 25);
-        _TestUtil.TCASE(_text + 440400 /* "The ephemeris epoch of 321 B.C. MAR 15 12:00:00" */, 47);
+        Assign(@case, 80, __text + 440368 /* " 321 B.C. MAR 15 12:00:00" */, 25);
+        _TestUtil.TCASE(__text + 440400 /* "The ephemeris epoch of 321 B.C. MAR 15 12:00:00" */, 47);
 
         tvec[0] = -(86400.0 * (847362.0 - 74.0));
-        Assign(pictur, 80, _text + 440448 /* "YYYY ERA MON DD HR:MN:SC ::TDB" */, 30);
+        Assign(pictur, 80, __text + 440448 /* "YYYY ERA MON DD HR:MN:SC ::TDB" */, 30);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440368 /* " 321 B.C. MAR 15 12:00:00" */, 25);
-        _TestUtil.TCASE(_text + 440400 /* "The ephemeris epoch of 321 B.C. MAR 15 12:00:00" */, 47);
+        Assign(@case, 80, __text + 440368 /* " 321 B.C. MAR 15 12:00:00" */, 25);
+        _TestUtil.TCASE(__text + 440400 /* "The ephemeris epoch of 321 B.C. MAR 15 12:00:00" */, 47);
 
         tvec[0] = -(86400.0 * (847362.0 - 74.0));
-        Assign(pictur, 80, _text + 440448 /* "YYYY ERA MON DD HR:MN:SC ::TDB" */, 30);
+        Assign(pictur, 80, __text + 440448 /* "YYYY ERA MON DD HR:MN:SC ::TDB" */, 30);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440368 /* " 321 B.C. MAR 15 12:00:00" */, 25);
-        _TestUtil.TCASE(_text + 440400 /* "The ephemeris epoch of 321 B.C. MAR 15 12:00:00" */, 47);
+        Assign(@case, 80, __text + 440368 /* " 321 B.C. MAR 15 12:00:00" */, 25);
+        _TestUtil.TCASE(__text + 440400 /* "The ephemeris epoch of 321 B.C. MAR 15 12:00:00" */, 47);
 
         tvec[0] = -(86400.0 * (847362.0 - 74.0));
-        Assign(pictur, 80, _text + 440480 /* "YYYY?ERA?MON DD HR:MN:SC ::TDB" */, 30);
+        Assign(pictur, 80, __text + 440480 /* "YYYY?ERA?MON DD HR:MN:SC ::TDB" */, 30);
 
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440512 /* "1998 MAY 13 12:28:29.281 TDB " */, 29);
+        Assign(@case, 80, __text + 440512 /* "1998 MAY 13 12:28:29.281 TDB " */, 29);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 440544 /* "YYYY?ERA?MON DD HR:MN:SC.### ::TDB::TRNC" */, 40);
+        Assign(pictur, 80, __text + 440544 /* "YYYY?ERA?MON DD HR:MN:SC.### ::TDB::TRNC" */, 40);
 
         _SpiceLib.ETCAL(&tvec[0], @case, 80);
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
-        Assign(@case, 80, _text + 440592 /* "398 A.D. MAY 13 12:28:29.281 TDB " */, 33);
+        Assign(@case, 80, __text + 440592 /* "398 A.D. MAY 13 12:28:29.281 TDB " */, 33);
         _TestUtil.TCASE(@case, 80);
 
         _SpiceLib.TPARTV(@case, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 240);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 1), ok);
 
-        _SpiceLib.TTRANS(type, 32, _text + 170712 /* "ET" */, 2, tvec);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TTRANS(type, 32, __text + 170712 /* "ET" */, 2, tvec);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(pictur, 80, _text + 440544 /* "YYYY?ERA?MON DD HR:MN:SC.### ::TDB::TRNC" */, 40);
+        Assign(pictur, 80, __text + 440544 /* "YYYY?ERA?MON DD HR:MN:SC.### ::TDB::TRNC" */, 40);
 
         _SpiceLib.ETCAL(&tvec[0], @case, 80);
         _SpiceLib.TIMOUT(&tvec[0], pictur, 80, @string, 80);
         _SpiceLib.LJUST(@string, 80, @string, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 80, _text + 1192 /* "=" */, 1, @case, 80, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 80, __text + 1192 /* "=" */, 1, @case, 80, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -492,14 +492,14 @@ public unsafe partial class TSpiceMain
     private void _F_TIMOUT_scoped(int* ok)
     {
         // F_TIMOUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TIMOUT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZOCCED3()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_F_ZZOCCED3 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_F_ZZOCCED3 = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZOCCED3 ( Test ellipsoid occultation routine )
@@ -125,7 +125,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncase1 = 200;
         const int total2 = 3;
         const int total1 = -3;
@@ -139,77 +139,77 @@ public unsafe partial class TSpiceMain
         const int ncase2 = 200;
         const int annlr2 = 2;
         const int annlr1 = -2;
-        byte* _state = _state_F_ZZOCCED3;
-        if (_state == null)
+        byte* __state = _state_F_ZZOCCED3;
+        if (__state == null)
         {
-            _state = _load_F_ZZOCCED3();
+            __state = _load_F_ZZOCCED3();
         }
-        double* origin = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        double* origin = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1576];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1576];
+            __locals = __onStack;
         }
-        byte* title = _locals + 1320;
+        byte* title = __locals + 1320;
         double alt = 0;
         double alpha = 0;
         double angle = 0;
-        double* axis = (double*)_locals;
-        double* basis = (double*)(_locals + 24);
+        double* axis = (double*)__locals;
+        double* basis = (double*)(__locals + 24);
         double beta = 0;
         double bigsep = 0;
-        double* centr1 = (double*)(_locals + 168);
-        double* centr2 = (double*)(_locals + 192);
+        double* centr1 = (double*)(__locals + 168);
+        double* centr2 = (double*)(__locals + 192);
         double ctrsep = 0;
-        double* chop = (double*)(_locals + 216);
+        double* chop = (double*)(__locals + 216);
         double diff = 0;
-        double* dist = (double*)(_locals + 248);
+        double* dist = (double*)(__locals + 248);
         double gamma = 0;
         double high = 0;
         double lat = 0;
-        double* limb = (double*)(_locals + 264);
+        double* limb = (double*)(__locals + 264);
         double limit = 0;
-        double* lmbctr = (double*)(_locals + 336);
-        double* lmbmaj = (double*)(_locals + 360);
-        double* lmbmin = (double*)(_locals + 384);
+        double* lmbctr = (double*)(__locals + 336);
+        double* lmbmaj = (double*)(__locals + 360);
+        double* lmbmin = (double*)(__locals + 384);
         double lon = 0;
         double low = 0;
-        double* lview = (double*)(_locals + 408);
-        double* maxang = (double*)(_locals + 432);
-        double* maxrad = (double*)(_locals + 448);
+        double* lview = (double*)(__locals + 408);
+        double* maxang = (double*)(__locals + 432);
+        double* maxrad = (double*)(__locals + 448);
         double midpt = 0;
-        double* minang = (double*)(_locals + 464);
-        double* minrad = (double*)(_locals + 480);
-        double* newctr = (double*)(_locals + 504);
-        double* normal = (double*)(_locals + 528);
-        double* r = (double*)(_locals + 552);
+        double* minang = (double*)(__locals + 464);
+        double* minrad = (double*)(__locals + 480);
+        double* newctr = (double*)(__locals + 504);
+        double* normal = (double*)(__locals + 528);
+        double* r = (double*)(__locals + 552);
         double radsum = 0;
-        double* rmat = (double*)(_locals + 600);
+        double* rmat = (double*)(__locals + 600);
         double rsign = 0;
-        double* rvec = (double*)(_locals + 672);
+        double* rvec = (double*)(__locals + 672);
         double scale = 0;
-        double* semax1 = (double*)(_locals + 696);
-        double* semax2 = (double*)(_locals + 768);
-        double* srfdir = (double*)(_locals + 840);
-        double* tstvec = (double*)(_locals + 864);
-        double* xpt = (double*)(_locals + 888);
-        double* uvpoff = (double*)(_locals + 912);
-        double* v1 = (double*)(_locals + 936);
-        double* v2 = (double*)(_locals + 960);
-        double* v3 = (double*)(_locals + 984);
-        double* viewpt = (double*)(_locals + 1008);
-        double* vpctr1 = (double*)(_locals + 1032);
-        double* vpctr2 = (double*)(_locals + 1056);
-        double* vpoff = (double*)(_locals + 1080);
-        double* vpoff2 = (double*)(_locals + 1104);
-        double* vpxpt1 = (double*)(_locals + 1128);
-        double* xlimb = (double*)(_locals + 1152);
-        double* xpt1 = (double*)(_locals + 1224);
-        double* xpt2 = (double*)(_locals + 1248);
+        double* semax1 = (double*)(__locals + 696);
+        double* semax2 = (double*)(__locals + 768);
+        double* srfdir = (double*)(__locals + 840);
+        double* tstvec = (double*)(__locals + 864);
+        double* xpt = (double*)(__locals + 888);
+        double* uvpoff = (double*)(__locals + 912);
+        double* v1 = (double*)(__locals + 936);
+        double* v2 = (double*)(__locals + 960);
+        double* v3 = (double*)(__locals + 984);
+        double* viewpt = (double*)(__locals + 1008);
+        double* vpctr1 = (double*)(__locals + 1032);
+        double* vpctr2 = (double*)(__locals + 1056);
+        double* vpoff = (double*)(__locals + 1080);
+        double* vpoff2 = (double*)(__locals + 1104);
+        double* vpxpt1 = (double*)(__locals + 1128);
+        double* xlimb = (double*)(__locals + 1152);
+        double* xpt1 = (double*)(__locals + 1224);
+        double* xpt2 = (double*)(__locals + 1248);
         double xsep = 0;
-        double* y = (double*)(_locals + 1272);
-        double* z = (double*)(_locals + 1296);
+        double* y = (double*)(__locals + 1272);
+        double* z = (double*)(__locals + 1296);
         int code = 0;
         int i = 0;
         int j = 0;
@@ -218,19 +218,19 @@ public unsafe partial class TSpiceMain
         int nxpts = 0;
         int seed = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 554224 /* "F_ZZOCCED3" */, 10);
+        _TestUtil.TOPEN(__text + 554224 /* "F_ZZOCCED3" */, 10);
 
         //
         // The initial set of cases tests the accuracy with which
@@ -293,16 +293,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 255, _text + 554240 /* "\"General\" case:  search for transitions from total to partial occultation for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 151);
+            Assign(title, 255, __text + 554240 /* "\"General\" case:  search for transitions from total to partial occultation for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 151);
 
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
             _TestUtil.TCASE(title, 255);
 
             //
             // Pick a scale factor; we'll scale all of the participating
             // objects using this factor.
             //
-            scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -10.0), Arg(&_d2, 10.0), &seed));
+            scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -10.0), Arg(&__d2, 10.0), &seed));
 
             //
             // Create random orientation matrices for both ellipsoids.  We
@@ -311,11 +311,11 @@ public unsafe partial class TSpiceMain
             //
             for (j = 1; j <= 2; j += 1)
             {
-                alpha = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
-                beta = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.HALFPI()), Arg(&_d2, _SpiceLib.HALFPI()), &seed);
-                gamma = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+                alpha = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
+                beta = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.HALFPI()), Arg(&__d2, _SpiceLib.HALFPI()), &seed);
+                gamma = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
-                _SpiceLib.EUL2M(&alpha, &beta, &gamma, Arg(&_i1, 1), Arg(&_i2, 2), Arg(&_i3, 3), rmat);
+                _SpiceLib.EUL2M(&alpha, &beta, &gamma, Arg(&__i1, 1), Arg(&__i2, 2), Arg(&__i3, 3), rmat);
 
                 _SpiceLib.XPOSE(rmat, &basis[j * 9 - 9]);
 
@@ -323,9 +323,9 @@ public unsafe partial class TSpiceMain
                 // Pick unscaled radius values in the range 1:10 for the
                 // Jth ellipsoid.
                 //
-                r[j * 3 - 3] = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-                r[j * 3 - 2] = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-                r[j * 3 - 1] = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
+                r[j * 3 - 3] = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+                r[j * 3 - 2] = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+                r[j * 3 - 1] = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
 
                 //
                 // Scale the radii using our global scale factor.
@@ -362,43 +362,43 @@ public unsafe partial class TSpiceMain
             //
             for (j = 1; j <= 3; j += 1)
             {
-                centr1[j - 1] = scale * _TestUtil.T_RANDD(Arg(&_d1, -1000.0), Arg(&_d2, 1000.0), &seed);
+                centr1[j - 1] = scale * _TestUtil.T_RANDD(Arg(&__d1, -1000.0), Arg(&__d2, 1000.0), &seed);
             }
 
             //
             // Pick a random viewing point.  Start by picking longitude
             // and latitude of a surface point on the first ellipsoid.
             //
-            lon = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
-            lat = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.HALFPI()), Arg(&_d2, _SpiceLib.HALFPI()), &seed);
+            lon = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
+            lat = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.HALFPI()), Arg(&__d2, _SpiceLib.HALFPI()), &seed);
 
-            _SpiceLib.LATREC(Arg(&_d1, 1.0), &lon, &lat, srfdir);
+            _SpiceLib.LATREC(Arg(&__d1, 1.0), &lon, &lat, srfdir);
 
             //
             // Since the origin of this ray is the center of the
             // ellipsoid, we don't have to check the found flag.
             //
             _SpiceLib.SURFPT(origin, srfdir, &r[0], &r[1], &r[2], xpt, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             ok_value = *ok;
 
             //
             // Pick a random altitude.
             //
-            alt = scale * (Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 4.0), &seed)));
+            alt = scale * (Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 4.0), &seed)));
 
             //
             // Find the local outward unit surface normal, scale it by
             // the altitude, and add it to XPT to obtain the view point.
             //
             _SpiceLib.SURFNM(&r[0], &r[1], &r[2], xpt, normal);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), xpt, &alt, normal, viewpt);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), xpt, &alt, normal, viewpt);
 
             //
             //
@@ -422,11 +422,11 @@ public unsafe partial class TSpiceMain
             // the offset of the first ellipsoid's center from the origin.
             //
             _SpiceLib.EDLIMB(&r[0], &r[1], &r[2], lview, xlimb);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.EL2CGV(xlimb, v1, v2, v3);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.MXV(&basis[0], v1, lmbctr);
@@ -466,13 +466,13 @@ public unsafe partial class TSpiceMain
             //
             radsum = maxrad[0] + maxrad[1];
 
-            ctrsep = _TestUtil.T_RANDD(Arg(&_d1, 1.25 * radsum), Arg(&_d2, 100.0 * radsum), &seed);
+            ctrsep = _TestUtil.T_RANDD(Arg(&__d1, 1.25 * radsum), Arg(&__d2, 100.0 * radsum), &seed);
 
             //
             // The second center is placed at distance CTRSEP along
             // the ray emanating from the first center in direction UVPOFF.
             //
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), centr1, &ctrsep, uvpoff, centr2);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), centr1, &ctrsep, uvpoff, centr2);
 
             //
             // Now make sure the second ellipsoid is occulted.  We'll
@@ -481,8 +481,8 @@ public unsafe partial class TSpiceMain
             // Find a lower bound on the angular radius, as seen from the
             // view point, of the first ellipsoid.
             //
-            minang[0] = _SpiceLib.DASINE(Arg(&_d1, minrad[0] / dist[0]), Arg(&_d2, 0.0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            minang[0] = _SpiceLib.DASINE(Arg(&__d1, minrad[0] / dist[0]), Arg(&__d2, 0.0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -491,14 +491,14 @@ public unsafe partial class TSpiceMain
             //
             dist[1] = dist[0] + ctrsep;
 
-            maxang[1] = _SpiceLib.DASINE(Arg(&_d1, maxrad[1] / dist[1]), Arg(&_d2, 0.0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            maxang[1] = _SpiceLib.DASINE(Arg(&__d1, maxrad[1] / dist[1]), Arg(&__d2, 0.0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             minang[1] = 0.0;
 
             // MINANG(2) = DASINE ( MINRAD(2)/DIST(2), 0.D0 )
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -517,7 +517,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Scale down the radii of the second ellipsoid.
                 //
-                _SpiceLib.VSCLIP(Arg(&_d1, limit / maxrad[1]), &r[3]);
+                _SpiceLib.VSCLIP(Arg(&__d1, limit / maxrad[1]), &r[3]);
 
                 minrad[1] = Math.Min(Math.Min(r[3], r[4]), r[5]);
                 maxrad[1] = Math.Max(Math.Max(r[3], r[4]), r[5]);
@@ -534,11 +534,11 @@ public unsafe partial class TSpiceMain
             //
             // Sanity check:  validate MAXANG(2).
             //
-            maxang[1] = _SpiceLib.DASINE(Arg(&_d1, maxrad[1] / dist[1]), Arg(&_d2, 0.0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            maxang[1] = _SpiceLib.DASINE(Arg(&__d1, maxrad[1] / dist[1]), Arg(&__d2, 0.0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSD_core(_text + 554392 /* "MAXANG(2)" */, 9, &maxang[1], _text + 7688 /* "<" */, 1, &minang[0], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 554392 /* "MAXANG(2)" */, 9, &maxang[1], __text + 7688 /* "<" */, 1, &minang[0], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
 
             //
@@ -546,34 +546,34 @@ public unsafe partial class TSpiceMain
             // by the first.  Verify this.
             //
             code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554408 /* "ZZOCCED CODE (initial total occultation)" */, 40, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554408 /* "ZZOCCED CODE (initial total occultation)" */, 40, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554456 /* "T_OCCED CODE (initial total occultation)" */, 40, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554456 /* "T_OCCED CODE (initial total occultation)" */, 40, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Repeat with arguments switched.
             //
             code = _SpiceLib.ZZOCCED(viewpt, centr2, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554504 /* "ZZOCCED CODE (initial total occ/switched)" */, 41, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554504 /* "ZZOCCED CODE (initial total occ/switched)" */, 41, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554552 /* "T_OCCED CODE (initial total occ/switched)" */, 41, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554552 /* "T_OCCED CODE (initial total occ/switched)" */, 41, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -597,10 +597,10 @@ public unsafe partial class TSpiceMain
             // Pick a random rotation angle; we'll rotate Y about X by
             // this angle to create a rotation axis.
             //
-            angle = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+            angle = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
             _SpiceLib.VROTV(y, uvpoff, &angle, axis);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -615,21 +615,21 @@ public unsafe partial class TSpiceMain
             // to the rotation axis.
             //
             _SpiceLib.NVP2PL(axis, centr2, chop);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
             // Chop the first limb with the plane.
             //
             _SpiceLib.INELPL(limb, chop, &nxpts, xpt1, xpt2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
             // If we don't have two points of intersection, something's
             // wrong.
             //
-            _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -646,7 +646,7 @@ public unsafe partial class TSpiceMain
             // we rotate UVPOFF to align it with VPXPT1.
             //
             _SpiceLib.VROTV(uvpoff, axis, &xsep, tstvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             if (_SpiceLib.VSEP(tstvec, vpxpt1) > angtol)
@@ -655,7 +655,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VROTV(uvpoff, axis, &xsep, tstvec);
             }
 
-            _TestUtil._CHCKSD_core(_text + 554600 /* "VSEP(TSTVEC, VPXPT1)" */, 20, Arg(&_d1, _SpiceLib.VSEP(tstvec, vpxpt1)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, angtol), ok);
+            _TestUtil._CHCKSD_core(__text + 554600 /* "VSEP(TSTVEC, VPXPT1)" */, 20, Arg(&__d1, _SpiceLib.VSEP(tstvec, vpxpt1)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, angtol), ok);
             ok_value = *ok;
 
             //
@@ -668,14 +668,14 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VSUB(centr2, viewpt, vpctr2);
 
             _SpiceLib.VROTV(vpctr2, axis, &xsep, rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
             // Sanity check:  make sure RVEC points from the view point
             // to XPT1.
             //
-            _TestUtil._CHCKSD_core(_text + 554624 /* "VSEP(RVEC, VPXPT1)" */, 18, Arg(&_d1, _SpiceLib.VSEP(rvec, vpxpt1)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, angtol), ok);
+            _TestUtil._CHCKSD_core(__text + 554624 /* "VSEP(RVEC, VPXPT1)" */, 18, Arg(&__d1, _SpiceLib.VSEP(rvec, vpxpt1)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, angtol), ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
@@ -688,33 +688,33 @@ public unsafe partial class TSpiceMain
             // Check for partial occultation of the second ellipsoid.
             //
             code = _T_OCCED_core(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
-            _TestUtil._CHCKSI_core(_text + 554648 /* "T_OCCED CODE, (initial partial occultation)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554648 /* "T_OCCED CODE, (initial partial occultation)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554696 /* "ZZOCCED CODE, (initial partial occultation)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554696 /* "ZZOCCED CODE, (initial partial occultation)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Repeat with arguments switched.
             //
             code = _SpiceLib.ZZOCCED(viewpt, centr2, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554744 /* "ZZOCCED CODE (initial partial occ/switched)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554744 /* "ZZOCCED CODE (initial partial occ/switched)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554792 /* "T_OCCED CODE (initial partial occ/switched)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554792 /* "T_OCCED CODE (initial partial occ/switched)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -741,19 +741,19 @@ public unsafe partial class TSpiceMain
             {
                 nitr = nitr + 1;
 
-                _TestUtil._CHCKSI_core(_text + 554840 /* "NITR" */, 4, &nitr, _text + 7688 /* "<" */, 1, Arg(&_i1, maxitr), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 554840 /* "NITR" */, 4, &nitr, __text + 7688 /* "<" */, 1, Arg(&__i1, maxitr), Arg(&__i2, 0), ok);
                 ok_value = *ok;
 
                 midpt = (high + low) / 2.0;
 
-                _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * midpt), rvec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * midpt), rvec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.VADD(viewpt, rvec, newctr);
 
                 code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, newctr, semax2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 if (code == partl2)
@@ -765,7 +765,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The code had better be TOTAL2.
                     //
-                    _TestUtil._CHCKSI_core(_text + 554848 /* "(bisection) CODE" */, 16, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total2), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 554848 /* "(bisection) CODE" */, 16, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total2), Arg(&__i2, 0), ok);
                     ok_value = *ok;
 
                     low = midpt;
@@ -789,55 +789,55 @@ public unsafe partial class TSpiceMain
             //
             // Check for total occultation:
             //
-            _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * (low - adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * (low - adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554872 /* "CODE from T_OCCED (total)" */, 25, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554872 /* "CODE from T_OCCED (total)" */, 25, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, newctr, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554904 /* "CODE from T_OCCED (total, args switched)" */, 40, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, total1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554904 /* "CODE from T_OCCED (total, args switched)" */, 40, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, total1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Check for partial occultation:
             //
-            _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * (high + adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * (high + adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554952 /* "CODE from T_OCCED (partial 0)" */, 29, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554952 /* "CODE from T_OCCED (partial 0)" */, 29, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, newctr, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554984 /* "CODE from T_OCCED (partial 0, args switched)" */, 44, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554984 /* "CODE from T_OCCED (partial 0, args switched)" */, 44, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 255, _text + 555032 /* "\"General\" case:  search for transitions from partial occultation to no occultation, for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 161);
+            Assign(title, 255, __text + 555032 /* "\"General\" case:  search for transitions from partial occultation to no occultation, for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 161);
 
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
             _TestUtil.TCASE(title, 255);
 
             //
@@ -849,17 +849,17 @@ public unsafe partial class TSpiceMain
             //
             bigsep = _SpiceLib.PI();
 
-            _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * bigsep), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * bigsep), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, noocc), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, noocc), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -877,19 +877,19 @@ public unsafe partial class TSpiceMain
             {
                 nitr = nitr + 1;
 
-                _TestUtil._CHCKSI_core(_text + 554840 /* "NITR" */, 4, &nitr, _text + 7688 /* "<" */, 1, Arg(&_i1, maxitr), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 554840 /* "NITR" */, 4, &nitr, __text + 7688 /* "<" */, 1, Arg(&__i1, maxitr), Arg(&__i2, 0), ok);
                 ok_value = *ok;
 
                 midpt = (high + low) / 2.0;
 
-                _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * midpt), rvec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * midpt), rvec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.VADD(viewpt, rvec, newctr);
 
                 code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, newctr, semax2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 if (code == noocc)
@@ -901,7 +901,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The code had better be PARTL2.
                     //
-                    _TestUtil._CHCKSI_core(_text + 554848 /* "(bisection) CODE" */, 16, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 554848 /* "(bisection) CODE" */, 16, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
                     ok_value = *ok;
 
                     low = midpt;
@@ -920,33 +920,33 @@ public unsafe partial class TSpiceMain
             //
             // Check for partial occultation:
             //
-            _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * (low - adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * (low - adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555200 /* "CODE from T_OCCED (partial 1)" */, 29, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555200 /* "CODE from T_OCCED (partial 1)" */, 29, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Check for no occultation:
             //
-            _SpiceLib.VROTV(vpctr2, axis, Arg(&_d1, rsign * (high + adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr2, axis, Arg(&__d1, rsign * (high + adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, centr1, semax1, newctr, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555232 /* "CODE from T_OCCED (none)" */, 24, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, noocc), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555232 /* "CODE from T_OCCED (none)" */, 24, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, noocc), Arg(&__i2, 0), ok);
             ok_value = *ok;
         }
 
@@ -988,16 +988,16 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 255, _text + 555264 /* "\"General\" case:  search for transitions from annular to partial transit for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 149);
+            Assign(title, 255, __text + 555264 /* "\"General\" case:  search for transitions from annular to partial transit for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 149);
 
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
             _TestUtil.TCASE(title, 255);
 
             //
             // Pick a scale factor; we'll scale all of the participating
             // objects using this factor.
             //
-            scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -10.0), Arg(&_d2, 10.0), &seed));
+            scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -10.0), Arg(&__d2, 10.0), &seed));
 
             //
             // Create random orientation matrices for both ellipsoids.  We
@@ -1006,11 +1006,11 @@ public unsafe partial class TSpiceMain
             //
             for (j = 1; j <= 2; j += 1)
             {
-                alpha = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
-                beta = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.HALFPI()), Arg(&_d2, _SpiceLib.HALFPI()), &seed);
-                gamma = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+                alpha = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
+                beta = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.HALFPI()), Arg(&__d2, _SpiceLib.HALFPI()), &seed);
+                gamma = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
-                _SpiceLib.EUL2M(&alpha, &beta, &gamma, Arg(&_i1, 1), Arg(&_i2, 2), Arg(&_i3, 3), rmat);
+                _SpiceLib.EUL2M(&alpha, &beta, &gamma, Arg(&__i1, 1), Arg(&__i2, 2), Arg(&__i3, 3), rmat);
 
                 _SpiceLib.XPOSE(rmat, &basis[j * 9 - 9]);
 
@@ -1018,9 +1018,9 @@ public unsafe partial class TSpiceMain
                 // Pick unscaled radius values in the range 1:10 for the
                 // Jth ellipsoid.
                 //
-                r[j * 3 - 3] = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-                r[j * 3 - 2] = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-                r[j * 3 - 1] = _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
+                r[j * 3 - 3] = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+                r[j * 3 - 2] = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+                r[j * 3 - 1] = _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
 
                 //
                 // Scale the radii using our global scale factor.
@@ -1057,27 +1057,27 @@ public unsafe partial class TSpiceMain
             //
             for (j = 1; j <= 3; j += 1)
             {
-                centr1[j - 1] = scale * _TestUtil.T_RANDD(Arg(&_d1, -1000.0), Arg(&_d2, 1000.0), &seed);
+                centr1[j - 1] = scale * _TestUtil.T_RANDD(Arg(&__d1, -1000.0), Arg(&__d2, 1000.0), &seed);
             }
 
             //
             // Pick a random viewing point.  Start by picking longitude
             // and latitude of a surface point on the first ellipsoid.
             //
-            lon = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
-            lat = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.HALFPI()), Arg(&_d2, _SpiceLib.HALFPI()), &seed);
+            lon = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
+            lat = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.HALFPI()), Arg(&__d2, _SpiceLib.HALFPI()), &seed);
 
-            _SpiceLib.LATREC(Arg(&_d1, 1.0), &lon, &lat, srfdir);
+            _SpiceLib.LATREC(Arg(&__d1, 1.0), &lon, &lat, srfdir);
 
             //
             // Since the origin of this ray is the center of the
             // ellipsoid, we don't have to check the found flag.
             //
             _SpiceLib.SURFPT(origin, srfdir, &r[0], &r[1], &r[2], xpt, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             ok_value = *ok;
 
             //
@@ -1085,17 +1085,17 @@ public unsafe partial class TSpiceMain
             // farther away from the target than in the total occultation
             // cases.  For those, the minimum exponent was -1.
             //
-            alt = scale * (Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 4.0), &seed)));
+            alt = scale * (Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 4.0), &seed)));
 
             //
             // Find the local outward unit surface normal, scale it by
             // the altitude, and add it to XPT to obtain the view point.
             //
             _SpiceLib.SURFNM(&r[0], &r[1], &r[2], xpt, normal);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), xpt, &alt, normal, viewpt);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), xpt, &alt, normal, viewpt);
 
             //
             // Find the offset from the viewing point to the center of the
@@ -1125,13 +1125,13 @@ public unsafe partial class TSpiceMain
             //
             radsum = maxrad[0] + maxrad[1];
 
-            ctrsep = _TestUtil.T_RANDD(Arg(&_d1, 1.25 * radsum), Arg(&_d2, 100.0 * radsum), &seed);
+            ctrsep = _TestUtil.T_RANDD(Arg(&__d1, 1.25 * radsum), Arg(&__d2, 100.0 * radsum), &seed);
 
             //
             // The second center is placed at distance CTRSEP along
             // the ray emanating from the first center in direction UVPOFF.
             //
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), centr1, &ctrsep, uvpoff, centr2);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), centr1, &ctrsep, uvpoff, centr2);
 
             //
             // Now make sure the second ellipsoid is in annular occultation
@@ -1141,8 +1141,8 @@ public unsafe partial class TSpiceMain
             // Find a upper bound on the angular radius, as seen from the
             // view point, of the first ellipsoid.
             //
-            maxang[0] = _SpiceLib.DASINE(Arg(&_d1, maxrad[0] / dist[0]), Arg(&_d2, 0.0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            maxang[0] = _SpiceLib.DASINE(Arg(&__d1, maxrad[0] / dist[0]), Arg(&__d2, 0.0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -1157,8 +1157,8 @@ public unsafe partial class TSpiceMain
             // CALL CHCKXC ( .FALSE., ' ', OK )
 
             minang[0] = 0.0;
-            minang[1] = _SpiceLib.DASINE(Arg(&_d1, minrad[1] / dist[1]), Arg(&_d2, 0.0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            minang[1] = _SpiceLib.DASINE(Arg(&__d1, minrad[1] / dist[1]), Arg(&__d2, 0.0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -1180,7 +1180,7 @@ public unsafe partial class TSpiceMain
                 // Scale down the radii of the first ellipsoid.  Use the
                 // arbitrary safety factor 0.75.
                 //
-                _SpiceLib.VSCLIP(Arg(&_d1, 0.75 * limit / maxrad[0]), &r[0]);
+                _SpiceLib.VSCLIP(Arg(&__d1, 0.75 * limit / maxrad[0]), &r[0]);
 
                 minrad[0] = Math.Min(Math.Min(r[0], r[1]), r[2]);
                 maxrad[0] = Math.Max(Math.Max(r[0], r[1]), r[2]);
@@ -1197,11 +1197,11 @@ public unsafe partial class TSpiceMain
             //
             // Sanity check:  validate MAXANG(1).
             //
-            maxang[0] = _SpiceLib.DASINE(Arg(&_d1, maxrad[0] / dist[0]), Arg(&_d2, 0.0));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            maxang[0] = _SpiceLib.DASINE(Arg(&__d1, maxrad[0] / dist[0]), Arg(&__d2, 0.0));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSD_core(_text + 555416 /* "MAXANG(1)" */, 9, &maxang[0], _text + 7688 /* "<" */, 1, &minang[1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 555416 /* "MAXANG(1)" */, 9, &maxang[0], __text + 7688 /* "<" */, 1, &minang[1], Arg(&__d1, 0.0), ok);
             ok_value = *ok;
 
             //
@@ -1227,11 +1227,11 @@ public unsafe partial class TSpiceMain
             // origin.
             //
             _SpiceLib.EDLIMB(&r[3], &r[4], &r[5], lview, xlimb);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.EL2CGV(xlimb, v1, v2, v3);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.MXV(&basis[9], v1, lmbctr);
@@ -1252,34 +1252,34 @@ public unsafe partial class TSpiceMain
             // by the first.  Verify this.
             //
             code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555432 /* "ZZOCCED CODE (initial annular occultation)" */, 42, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555432 /* "ZZOCCED CODE (initial annular occultation)" */, 42, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555480 /* "T_OCCED CODE (initial annular occultation)" */, 42, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555480 /* "T_OCCED CODE (initial annular occultation)" */, 42, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Repeat with arguments switched.
             //
             code = _SpiceLib.ZZOCCED(viewpt, centr2, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555528 /* "ZZOCCED CODE (initial annular occ/switched)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555528 /* "ZZOCCED CODE (initial annular occ/switched)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555576 /* "T_OCCED CODE (initial annular occ/switched)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555576 /* "T_OCCED CODE (initial annular occ/switched)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -1303,10 +1303,10 @@ public unsafe partial class TSpiceMain
             // Pick a random rotation angle; we'll rotate Y about X by
             // this angle to create a rotation axis.
             //
-            angle = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+            angle = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
             _SpiceLib.VROTV(y, uvpoff, &angle, axis);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -1321,21 +1321,21 @@ public unsafe partial class TSpiceMain
             // to the rotation axis.
             //
             _SpiceLib.NVP2PL(axis, centr2, chop);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
             // Chop the second limb with the plane.
             //
             _SpiceLib.INELPL(limb, chop, &nxpts, xpt1, xpt2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
             // If we don't have two points of intersection, something's
             // wrong.
             //
-            _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -1352,7 +1352,7 @@ public unsafe partial class TSpiceMain
             // we rotate UVPOFF to align it with VPXPT1.
             //
             _SpiceLib.VROTV(uvpoff, axis, &xsep, tstvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             if (_SpiceLib.VSEP(tstvec, vpxpt1) > angtol)
@@ -1361,7 +1361,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VROTV(uvpoff, axis, &xsep, tstvec);
             }
 
-            _TestUtil._CHCKSD_core(_text + 554600 /* "VSEP(TSTVEC, VPXPT1)" */, 20, Arg(&_d1, _SpiceLib.VSEP(tstvec, vpxpt1)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, angtol), ok);
+            _TestUtil._CHCKSD_core(__text + 554600 /* "VSEP(TSTVEC, VPXPT1)" */, 20, Arg(&__d1, _SpiceLib.VSEP(tstvec, vpxpt1)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, angtol), ok);
             ok_value = *ok;
 
             //
@@ -1374,14 +1374,14 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VSUB(centr1, viewpt, vpctr1);
 
             _SpiceLib.VROTV(vpctr1, axis, &xsep, rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
             // Sanity check:  make sure RVEC points from the view point
             // to XPT1.
             //
-            _TestUtil._CHCKSD_core(_text + 554624 /* "VSEP(RVEC, VPXPT1)" */, 18, Arg(&_d1, _SpiceLib.VSEP(rvec, vpxpt1)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, angtol), ok);
+            _TestUtil._CHCKSD_core(__text + 554624 /* "VSEP(RVEC, VPXPT1)" */, 18, Arg(&__d1, _SpiceLib.VSEP(rvec, vpxpt1)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, angtol), ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
@@ -1395,33 +1395,33 @@ public unsafe partial class TSpiceMain
             // the second.
             //
             code = _T_OCCED_core(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
-            _TestUtil._CHCKSI_core(_text + 555624 /* "T_OCCED CODE, (initial partial transit)" */, 39, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555624 /* "T_OCCED CODE, (initial partial transit)" */, 39, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _SpiceLib.ZZOCCED(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555664 /* "ZZOCCED CODE, (initial partial transit)" */, 39, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555664 /* "ZZOCCED CODE, (initial partial transit)" */, 39, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Repeat with arguments switched.
             //
             code = _SpiceLib.ZZOCCED(viewpt, centr2, semax2, newctr, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554744 /* "ZZOCCED CODE (initial partial occ/switched)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554744 /* "ZZOCCED CODE (initial partial occ/switched)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             code = _T_OCCED_core(viewpt, centr2, semax2, newctr, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554792 /* "T_OCCED CODE (initial partial occ/switched)" */, 43, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554792 /* "T_OCCED CODE (initial partial occ/switched)" */, 43, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -1448,20 +1448,20 @@ public unsafe partial class TSpiceMain
             {
                 nitr = nitr + 1;
 
-                _TestUtil._CHCKSI_core(_text + 554840 /* "NITR" */, 4, &nitr, _text + 7688 /* "<" */, 1, Arg(&_i1, maxitr), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 554840 /* "NITR" */, 4, &nitr, __text + 7688 /* "<" */, 1, Arg(&__i1, maxitr), Arg(&__i2, 0), ok);
                 ok_value = *ok;
 
                 midpt = (high + low) / 2.0;
 
-                _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * midpt), rvec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * midpt), rvec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.VADD(viewpt, rvec, newctr);
 
                 // XXX
                 code = _SpiceLib.ZZOCCED(viewpt, newctr, semax1, centr2, semax2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 if (code == partl2)
@@ -1473,7 +1473,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The code had better be ANNLR2.
                     //
-                    _TestUtil._CHCKSI_core(_text + 554848 /* "(bisection) CODE" */, 16, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr2), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 554848 /* "(bisection) CODE" */, 16, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr2), Arg(&__i2, 0), ok);
                     ok_value = *ok;
 
                     low = midpt;
@@ -1497,17 +1497,17 @@ public unsafe partial class TSpiceMain
             //
             // Check for annular transit:
             //
-            _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * (low - adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * (low - adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555704 /* "CODE from T_OCCED (annular)" */, 27, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555704 /* "CODE from T_OCCED (annular)" */, 27, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -1523,26 +1523,26 @@ public unsafe partial class TSpiceMain
             // END IF
 
             code = _T_OCCED_core(viewpt, centr2, semax2, newctr, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555736 /* "CODE from T_OCCED (annular, args switched)" */, 42, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555736 /* "CODE from T_OCCED (annular, args switched)" */, 42, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Check for partial transit:
             //
-            _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * (high + adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * (high + adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554952 /* "CODE from T_OCCED (partial 0)" */, 29, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554952 /* "CODE from T_OCCED (partial 0)" */, 29, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -1558,18 +1558,18 @@ public unsafe partial class TSpiceMain
             // END IF
             //
             code = _T_OCCED_core(viewpt, centr2, semax2, newctr, semax1);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 554984 /* "CODE from T_OCCED (partial 0, args switched)" */, 44, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 554984 /* "CODE from T_OCCED (partial 0, args switched)" */, 44, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl1), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 255, _text + 555784 /* "\"General\" case:  search for transitions from partial transit to no occultation, for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 157);
+            Assign(title, 255, __text + 555784 /* "\"General\" case:  search for transitions from partial transit to no occultation, for ellipsoids of different shape, size and orientation.  Loop iteration = #." */, 157);
 
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
             _TestUtil.TCASE(title, 255);
 
             //
@@ -1581,17 +1581,17 @@ public unsafe partial class TSpiceMain
             //
             bigsep = _SpiceLib.PI();
 
-            _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * bigsep), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * bigsep), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _SpiceLib.ZZOCCED(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, noocc), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 9448 /* "CODE" */, 4, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, noocc), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
@@ -1609,19 +1609,19 @@ public unsafe partial class TSpiceMain
             {
                 nitr = nitr + 1;
 
-                _TestUtil._CHCKSI_core(_text + 554840 /* "NITR" */, 4, &nitr, _text + 7688 /* "<" */, 1, Arg(&_i1, maxitr), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 554840 /* "NITR" */, 4, &nitr, __text + 7688 /* "<" */, 1, Arg(&__i1, maxitr), Arg(&__i2, 0), ok);
                 ok_value = *ok;
 
                 midpt = (high + low) / 2.0;
 
-                _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * midpt), rvec);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * midpt), rvec);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.VADD(viewpt, rvec, newctr);
 
                 code = _SpiceLib.ZZOCCED(viewpt, newctr, semax1, centr2, semax2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 if (code == noocc)
@@ -1633,7 +1633,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The code had better be PARTL2.
                     //
-                    _TestUtil._CHCKSI_core(_text + 554848 /* "(bisection) CODE" */, 16, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 554848 /* "(bisection) CODE" */, 16, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
                     ok_value = *ok;
 
                     low = midpt;
@@ -1652,33 +1652,33 @@ public unsafe partial class TSpiceMain
             //
             // Check for partial transit:
             //
-            _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * (low - adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * (low - adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555200 /* "CODE from T_OCCED (partial 1)" */, 29, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, partl2), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555200 /* "CODE from T_OCCED (partial 1)" */, 29, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, partl2), Arg(&__i2, 0), ok);
             ok_value = *ok;
 
             //
             // Check for no occultation:
             //
-            _SpiceLib.VROTV(vpctr1, axis, Arg(&_d1, rsign * (high + adjtol)), rvec);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VROTV(vpctr1, axis, Arg(&__d1, rsign * (high + adjtol)), rvec);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.VADD(viewpt, rvec, newctr);
 
             code = _T_OCCED_core(viewpt, newctr, semax1, centr2, semax2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
-            _TestUtil._CHCKSI_core(_text + 555232 /* "CODE from T_OCCED (none)" */, 24, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, noocc), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 555232 /* "CODE from T_OCCED (none)" */, 24, &code, __text + 1192 /* "=" */, 1, Arg(&__i1, noocc), Arg(&__i2, 0), ok);
             ok_value = *ok;
         }
 
@@ -1691,14 +1691,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZOCCED3_scoped(int* ok)
     {
         // F_ZZOCCED3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZOCCED3_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

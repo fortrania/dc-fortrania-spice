@@ -214,7 +214,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxkeyc = 62;
         const int mnkeyc = 41;
         int lnkeys = 0;
@@ -222,7 +222,7 @@ public unsafe partial class SpiceLib
         int root = 0;
         int schlep = 0;
         int sum = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in for speed.
@@ -231,10 +231,10 @@ public unsafe partial class SpiceLib
 
         if ((*left == root) || (*right == root))
         {
-            CHKIN(_text + 195168 /* "ZZEKTRBN" */, 8);
-            SETMSG(_text + 195184 /* "Input node is root; only children can be balanced." */, 50);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 195168 /* "ZZEKTRBN" */, 8);
+            CHKIN(__text + 195168 /* "ZZEKTRBN" */, 8);
+            SETMSG(__text + 195184 /* "Input node is root; only children can be balanced." */, 50);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 195168 /* "ZZEKTRBN" */, 8);
         }
 
         //
@@ -256,16 +256,16 @@ public unsafe partial class SpiceLib
 
         if ((sum > 2 * mxkeyc) || (sum < 2 * mnkeyc))
         {
-            CHKIN(_text + 195168 /* "ZZEKTRBN" */, 8);
-            SETMSG(_text + 195240 /* "Node # and right sibling # contain # and # keys respectively; count sum should be in range #:#." */, 95);
-            ERRINT(_text + 992 /* "#" */, 1, left);
-            ERRINT(_text + 992 /* "#" */, 1, right);
-            ERRINT(_text + 992 /* "#" */, 1, &lnkeys);
-            ERRINT(_text + 992 /* "#" */, 1, &rnkeys);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 2 * mnkeyc));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 2 * mxkeyc));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 195168 /* "ZZEKTRBN" */, 8);
+            CHKIN(__text + 195168 /* "ZZEKTRBN" */, 8);
+            SETMSG(__text + 195240 /* "Node # and right sibling # contain # and # keys respectively; count sum should be in range #:#." */, 95);
+            ERRINT(__text + 992 /* "#" */, 1, left);
+            ERRINT(__text + 992 /* "#" */, 1, right);
+            ERRINT(__text + 992 /* "#" */, 1, &lnkeys);
+            ERRINT(__text + 992 /* "#" */, 1, &rnkeys);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 2 * mnkeyc));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 2 * mxkeyc));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 195168 /* "ZZEKTRBN" */, 8);
             return;
         }
 

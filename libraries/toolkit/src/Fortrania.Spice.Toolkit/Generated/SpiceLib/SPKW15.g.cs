@@ -356,7 +356,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sidlen = 40;
         const int fprint = 32;
         const int lprint = 126;
@@ -364,19 +364,19 @@ public unsafe partial class SpiceLib
         const int datsiz = 16;
         double angle = 0;
         double dot = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
-        double* mytp = (double*)(_locals + 40);
-        double* mypa = (double*)(_locals + 64);
-        double* record = (double*)(_locals + 88);
+        double* descr = (double*)__locals;
+        double* mytp = (double*)(__locals + 40);
+        double* mypa = (double*)(__locals + 64);
+        double* record = (double*)(__locals + 88);
         int i = 0;
         int value = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -386,7 +386,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 122608 /* "SPKW15" */, 6);
+        _CHKIN_core(__text + 122608 /* "SPKW15" */, 6);
 
         //
         // Fetch the various entities from the inputs and put them into
@@ -442,55 +442,55 @@ public unsafe partial class SpiceLib
 
         if (*p <= 0)
         {
-            SETMSG(_text + 111952 /* "The semi-latus rectum supplied to the SPK type 15 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 133);
-            _ERRDP_core(_text + 992 /* "#" */, 1, p);
-            SIGERR(_text + 112088 /* "SPICE(BADLATUSRECTUM)" */, 21);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 111952 /* "The semi-latus rectum supplied to the SPK type 15 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 133);
+            _ERRDP_core(__text + 992 /* "#" */, 1, p);
+            SIGERR(__text + 112088 /* "SPICE(BADLATUSRECTUM)" */, 21);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
         else if (*ecc < 0.0)
         {
-            SETMSG(_text + 112112 /* "The eccentricity supplied for a type 15 segment is negative.  It must be non-negative. The value supplied to the type 15 evaluator was #. " */, 138);
-            _ERRDP_core(_text + 992 /* "#" */, 1, ecc);
-            SIGERR(_text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 112112 /* "The eccentricity supplied for a type 15 segment is negative.  It must be non-negative. The value supplied to the type 15 evaluator was #. " */, 138);
+            _ERRDP_core(__text + 992 /* "#" */, 1, ecc);
+            SIGERR(__text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
         else if (*gm <= 0.0)
         {
-            SETMSG(_text + 112256 /* "The mass supplied for the central body of a type 15 segment was non-positive. Masses must be positive.  The value supplied was #. " */, 130);
-            _ERRDP_core(_text + 992 /* "#" */, 1, gm);
-            SIGERR(_text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 112256 /* "The mass supplied for the central body of a type 15 segment was non-positive. Masses must be positive.  The value supplied was #. " */, 130);
+            _ERRDP_core(__text + 992 /* "#" */, 1, gm);
+            SIGERR(__text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
         else if (VZERO(tp))
         {
-            SETMSG(_text + 122616 /* "The trajectory pole vector supplied to SPKW15 had length zero. The most likely cause of this problem is an uninitialized vector." */, 128);
-            SIGERR(_text + 112536 /* "SPICE(BADVECTOR)" */, 16);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 122616 /* "The trajectory pole vector supplied to SPKW15 had length zero. The most likely cause of this problem is an uninitialized vector." */, 128);
+            SIGERR(__text + 112536 /* "SPICE(BADVECTOR)" */, 16);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
         else if (VZERO(pa))
         {
-            SETMSG(_text + 122752 /* "The periapse vector supplied to SPKW15 had length zero. The most likely cause of this problem is an uninitialized vector." */, 121);
-            SIGERR(_text + 112536 /* "SPICE(BADVECTOR)" */, 16);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 122752 /* "The periapse vector supplied to SPKW15 had length zero. The most likely cause of this problem is an uninitialized vector." */, 121);
+            SIGERR(__text + 112536 /* "SPICE(BADVECTOR)" */, 16);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
         else if (VZERO(pv))
         {
-            SETMSG(_text + 122880 /* "The central pole vector supplied to SPKW15 had length zero. The most likely cause of this problem is an uninitialized vector. " */, 126);
-            SIGERR(_text + 112536 /* "SPICE(BADVECTOR)" */, 16);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 122880 /* "The central pole vector supplied to SPKW15 had length zero. The most likely cause of this problem is an uninitialized vector. " */, 126);
+            SIGERR(__text + 112536 /* "SPICE(BADVECTOR)" */, 16);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
         else if (*radius < 0.0)
         {
-            SETMSG(_text + 112832 /* "The central body radius was negative. It must be zero or positive.  The value supplied was #. " */, 94);
-            _ERRDP_core(_text + 992 /* "#" */, 1, radius);
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 112832 /* "The central body radius was negative. It must be zero or positive.  The value supplied was #. " */, 94);
+            _ERRDP_core(__text + 992 /* "#" */, 1, radius);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
 
@@ -505,10 +505,10 @@ public unsafe partial class SpiceLib
         {
             angle = _VSEP_core(pa, tp) * DPR();
 
-            SETMSG(_text + 123008 /* "The periapsis and trajectory pole vectors are not orthogonal. The angle between them is # degrees. " */, 99);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &angle);
-            SIGERR(_text + 113032 /* "SPICE(BADINITSTATE)" */, 19);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 123008 /* "The periapsis and trajectory pole vectors are not orthogonal. The angle between them is # degrees. " */, 99);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &angle);
+            SIGERR(__text + 113032 /* "SPICE(BADINITSTATE)" */, 19);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
 
@@ -517,26 +517,26 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
 
         //
         // Make sure it has only printing characters.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             value = (int)(segid + i - 1)[0];
 
             if ((value < fprint) || (value > lprint))
             {
-                SETMSG(_text + 123112 /* "The segment identifier contains the nonprintable character having ascii code #." */, 79);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &value);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+                SETMSG(__text + 123112 /* "The segment identifier contains the nonprintable character having ascii code #." */, 79);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &value);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
                 return;
             }
         }
@@ -546,11 +546,11 @@ public unsafe partial class SpiceLib
         // record.  Create the segment descriptor. (FIRST and LAST are
         // checked by SPKPDS as well as consistency between BODY and CENTER).
         //
-        _SPKPDS_core(body, center, frame, frame_len, Arg(&_i1, type), first, last, descr);
+        _SPKPDS_core(body, center, frame, frame_len, Arg(&__i1, type), first, last, descr);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
 
@@ -561,18 +561,18 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+            _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
             return;
         }
 
-        DAFADA(record, Arg(&_i1, datsiz));
+        DAFADA(record, Arg(&__i1, datsiz));
 
         if (!FAILED())
         {
             DAFENA();
         }
 
-        _CHKOUT_core(_text + 122608 /* "SPKW15" */, 6);
+        _CHKOUT_core(__text + 122608 /* "SPKW15" */, 6);
         return;
     }
 
@@ -580,14 +580,14 @@ public unsafe partial class SpiceLib
     private void _SPKW15_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* tp, double* pa, double* p, double* ecc, double* j2flg, double* pv, double* gm, double* j2, double* radius)
     {
         // SPKW15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW15_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, tp, pa, p, ecc, j2flg, pv, gm, j2, radius);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

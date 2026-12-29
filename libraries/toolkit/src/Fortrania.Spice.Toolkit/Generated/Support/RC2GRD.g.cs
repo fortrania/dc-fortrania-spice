@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RC2GRD()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        _state_RC2GRD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(48);
+        _state_RC2GRD = __state;
+        return __state;
     }
 
     // $Procedure RC2GRD ( DSKBRIEF, rectangles to pixel grid )
@@ -259,24 +259,24 @@ public unsafe partial class Support
         // Saved values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_RC2GRD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_RC2GRD;
+        if (__state == null)
         {
-            _state = _load_RC2GRD();
+            __state = _load_RC2GRD();
         }
-        int* bsize = (int*)(_state + 0);
-        int* col = (int*)(_state + 4);
-        int* i = (int*)(_state + 8);
-        int* j = (int*)(_state + 12);
-        int* k = (int*)(_state + 16);
-        int* maxpxx = (int*)(_state + 20);
-        int* maxpxy = (int*)(_state + 24);
-        int* minpxx = (int*)(_state + 28);
-        int* minpxy = (int*)(_state + 32);
-        int* ngrid = (int*)(_state + 36);
-        int* rngmax = (int*)(_state + 40);
-        int* row = (int*)(_state + 44);
+        int* bsize = (int*)(__state + 0);
+        int* col = (int*)(__state + 4);
+        int* i = (int*)(__state + 8);
+        int* j = (int*)(__state + 12);
+        int* k = (int*)(__state + 16);
+        int* maxpxx = (int*)(__state + 20);
+        int* maxpxy = (int*)(__state + 24);
+        int* minpxx = (int*)(__state + 28);
+        int* minpxy = (int*)(__state + 32);
+        int* ngrid = (int*)(__state + 36);
+        int* rngmax = (int*)(__state + 40);
+        int* row = (int*)(__state + 44);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nrec_value = *nrec;
         int value_value = *value;
@@ -310,18 +310,18 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 53744 /* "RC2GRD" */, 6);
+        _SpiceLib.CHKIN(__text + 53744 /* "RC2GRD" */, 6);
 
         //
         // Check input size arguments for obvious initialization errors.
         //
         if (nrec_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 53752 /* "NREC is #; must be positive." */, 28);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, nrec);
+            _SpiceLib.SETMSG(__text + 53752 /* "NREC is #; must be positive." */, 28);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, nrec);
             nrec_value = *nrec;
-            _SpiceLib.SIGERR(_text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+            _SpiceLib.SIGERR(__text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
             *nrows = nrows_value;
             *ncols = ncols_value;
             *col = col_value;
@@ -339,10 +339,10 @@ public unsafe partial class Support
 
         if (*maxgrd < 1)
         {
-            _SpiceLib.SETMSG(_text + 53808 /* "MAXGRD is #; must be positive." */, 30);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, maxgrd);
-            _SpiceLib.SIGERR(_text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+            _SpiceLib.SETMSG(__text + 53808 /* "MAXGRD is #; must be positive." */, 30);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, maxgrd);
+            _SpiceLib.SIGERR(__text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
             *nrows = nrows_value;
             *ncols = ncols_value;
             *col = col_value;
@@ -360,10 +360,10 @@ public unsafe partial class Support
 
         if (*maxord < 1)
         {
-            _SpiceLib.SETMSG(_text + 53840 /* "MAXORD is #; must be positive." */, 30);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, maxord);
-            _SpiceLib.SIGERR(_text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+            _SpiceLib.SETMSG(__text + 53840 /* "MAXORD is #; must be positive." */, 30);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, maxord);
+            _SpiceLib.SIGERR(__text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
             *nrows = nrows_value;
             *ncols = ncols_value;
             *col = col_value;
@@ -383,22 +383,22 @@ public unsafe partial class Support
         // All input rectangle heights and widths must be strictly
         // positive.
         //
-        int _last1 = nrec_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = nrec_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if (bnds1[i_value * 2 - 1] <= bnds1[i_value * 2 - 2])
             {
-                _SpiceLib.SETMSG(_text + 53872 /* "BNDS1(2,#) = #; BNDS1(1,#) = #. Rectangle widths (and heights) must be positive." */, 80);
+                _SpiceLib.SETMSG(__text + 53872 /* "BNDS1(2,#) = #; BNDS1(1,#) = #. Rectangle widths (and heights) must be positive." */, 80);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, &bnds1[i_value * 2 - 1]);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, &bnds1[i_value * 2 - 1]);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, &bnds1[i_value * 2 - 2]);
-                _SpiceLib.SIGERR(_text + 53960 /* "SPICE(INVALIDBOUNDS)" */, 20);
-                _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, &bnds1[i_value * 2 - 2]);
+                _SpiceLib.SIGERR(__text + 53960 /* "SPICE(INVALIDBOUNDS)" */, 20);
+                _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
                 *nrows = nrows_value;
                 *ncols = ncols_value;
                 *col = col_value;
@@ -416,17 +416,17 @@ public unsafe partial class Support
 
             if (bnds2[i_value * 2 - 1] <= bnds2[i_value * 2 - 2])
             {
-                _SpiceLib.SETMSG(_text + 53984 /* "BNDS2(2,#) = #; BNDS2(1,#) = #. Rectangle heights (and widths) must be positive." */, 80);
+                _SpiceLib.SETMSG(__text + 53984 /* "BNDS2(2,#) = #; BNDS2(1,#) = #. Rectangle heights (and widths) must be positive." */, 80);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, &bnds2[i_value * 2 - 1]);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, &bnds2[i_value * 2 - 1]);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, i);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, i);
                 i_value = *i;
-                _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, &bnds2[i_value * 2 - 2]);
-                _SpiceLib.SIGERR(_text + 53960 /* "SPICE(INVALIDBOUNDS)" */, 20);
-                _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+                _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, &bnds2[i_value * 2 - 2]);
+                _SpiceLib.SIGERR(__text + 53960 /* "SPICE(INVALIDBOUNDS)" */, 20);
+                _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
                 *nrows = nrows_value;
                 *ncols = ncols_value;
                 *col = col_value;
@@ -460,7 +460,7 @@ public unsafe partial class Support
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+            _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
             *nrows = nrows_value;
             *ncols = ncols_value;
             *col = col_value;
@@ -476,8 +476,8 @@ public unsafe partial class Support
             return;
         }
 
-        int _last2 = *bsize;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *bsize;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             j_value = ord1[i_value - 1];
 
@@ -499,7 +499,7 @@ public unsafe partial class Support
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+            _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
             *nrows = nrows_value;
             *ncols = ncols_value;
             *col = col_value;
@@ -529,13 +529,13 @@ public unsafe partial class Support
 
         if (*maxgrd < ngrid_value)
         {
-            _SpiceLib.SETMSG(_text + 54072 /* "MAXGRD is #; must be have size at least # in order to hold pixels for current set of rectangles." */, 96);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, maxgrd);
+            _SpiceLib.SETMSG(__text + 54072 /* "MAXGRD is #; must be have size at least # in order to hold pixels for current set of rectangles." */, 96);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, maxgrd);
             *ngrid = ngrid_value;
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, ngrid);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, ngrid);
             ngrid_value = *ngrid;
-            _SpiceLib.SIGERR(_text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+            _SpiceLib.SIGERR(__text + 53784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
             *nrows = nrows_value;
             *ncols = ncols_value;
             *col = col_value;
@@ -579,8 +579,8 @@ public unsafe partial class Support
         // arrays of length BSIZE.
         //
 
-        int _last3 = *bsize;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *bsize;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             pxmap1[civor1[i_value - 1] - 1] = i_value;
             pxmap2[civor2[i_value - 1] - 1] = i_value;
@@ -605,8 +605,8 @@ public unsafe partial class Support
         // Initialize the grid to indicate that it consists of one
         // large gap.
         //
-        int _last4 = ngrid_value;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = ngrid_value;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             grid[i_value - 1] = !(value_value != 0) ? 1 : 0;
         }
@@ -617,8 +617,8 @@ public unsafe partial class Support
         // are less by one than those of the corresponding rectangle
         // upper bound indices.
         //
-        int _last5 = nrec_value;
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = nrec_value;
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             //
             // Compute the bounds of the current rectangle in pixel
@@ -635,11 +635,11 @@ public unsafe partial class Support
             maxpxx_value = civor1[k_value - 1];
             maxpxy_value = civor2[k_value - 1];
 
-            int _last6 = maxpxx_value - 1;
-            for (col_value = minpxx_value; col_value <= _last6; col_value += 1)
+            int __last6 = maxpxx_value - 1;
+            for (col_value = minpxx_value; col_value <= __last6; col_value += 1)
             {
-                int _last7 = maxpxy_value - 1;
-                for (row_value = minpxy_value; row_value <= _last7; row_value += 1)
+                int __last7 = maxpxy_value - 1;
+                for (row_value = minpxy_value; row_value <= __last7; row_value += 1)
                 {
                     //
                     // Mark the pixel at indices (ROW, COL) as
@@ -652,7 +652,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 53744 /* "RC2GRD" */, 6);
+        _SpiceLib.CHKOUT(__text + 53744 /* "RC2GRD" */, 6);
         *nrows = nrows_value;
         *ncols = ncols_value;
         *col = col_value;

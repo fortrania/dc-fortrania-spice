@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPHSH()
     {
-        byte* _state = _stateMemory.Allocate(552);
-        int* first = (int*)(_state + 544);
-        int* divisr = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(552);
+        int* first = (int*)(__state + 544);
+        int* divisr = (int*)(__state + 4);
         first[0] = 1;
         divisr[0] = -1;
-        _state_ZZPHSH = _state;
-        return _state;
+        _state_ZZPHSH = __state;
+        return __state;
     }
 
     // $Procedure ZZPHSH ( Private---kernel POOL hash function umbrella )
@@ -221,19 +221,19 @@ public unsafe partial class SpiceLib
     // $Procedure ZZSHSH ( Private---Set up POOL hash function )
     public int ZZSHSH(int* m)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZPHSH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZPHSH;
+        if (__state == null)
         {
-            _state = _load_ZZPHSH();
+            __state = _load_ZZPHSH();
         }
-        int* i = (int*)(_state + 0);
-        int* divisr = (int*)(_state + 4);
-        int* val = (int*)(_state + 8);
-        int* @base = (int*)(_state + 528);
-        int* blank = (int*)(_state + 532);
-        int* maxdiv = (int*)(_state + 540);
-        int* first = (int*)(_state + 544);
+        int* i = (int*)(__state + 0);
+        int* divisr = (int*)(__state + 4);
+        int* val = (int*)(__state + 8);
+        int* @base = (int*)(__state + 528);
+        int* blank = (int*)(__state + 532);
+        int* maxdiv = (int*)(__state + 540);
+        int* first = (int*)(__state + 544);
         int zzshsh = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int m_value = *m;
@@ -390,7 +390,7 @@ public unsafe partial class SpiceLib
             first_value = 0;
 
             @base_value = 68;
-            *blank = (int)(_text + 488 /* " " */)[0];
+            *blank = (int)(__text + 488 /* " " */)[0];
 
             *maxdiv = INTMAX() / @base_value - 1;
 
@@ -399,106 +399,106 @@ public unsafe partial class SpiceLib
                 val[i_value] = 0;
             }
 
-            val[(int)(_text + 22080 /* "0" */)[0]] = 1;
-            val[(int)(_text + 22072 /* "1" */)[0]] = 2;
-            val[(int)(_text + 84136 /* "2" */)[0]] = 3;
-            val[(int)(_text + 84144 /* "3" */)[0]] = 4;
-            val[(int)(_text + 84152 /* "4" */)[0]] = 5;
-            val[(int)(_text + 84160 /* "5" */)[0]] = 6;
-            val[(int)(_text + 84168 /* "6" */)[0]] = 7;
-            val[(int)(_text + 84176 /* "7" */)[0]] = 8;
-            val[(int)(_text + 84184 /* "8" */)[0]] = 9;
-            val[(int)(_text + 71664 /* "9" */)[0]] = 10;
-            val[(int)_text /* "A" */[0]] = 11;
-            val[(int)(_text + 53352 /* "B" */)[0]] = 12;
-            val[(int)(_text + 2280 /* "C" */)[0]] = 13;
-            val[(int)(_text + 53376 /* "D" */)[0]] = 14;
-            val[(int)(_text + 53392 /* "E" */)[0]] = 15;
-            val[(int)(_text + 96 /* "F" */)[0]] = 16;
-            val[(int)(_text + 53416 /* "G" */)[0]] = 17;
-            val[(int)(_text + 64 /* "H" */)[0]] = 18;
-            val[(int)(_text + 53440 /* "I" */)[0]] = 19;
-            val[(int)(_text + 53456 /* "J" */)[0]] = 20;
-            val[(int)(_text + 53472 /* "K" */)[0]] = 21;
-            val[(int)(_text + 104 /* "L" */)[0]] = 22;
-            val[(int)(_text + 112 /* "M" */)[0]] = 23;
-            val[(int)(_text + 120 /* "N" */)[0]] = 24;
-            val[(int)(_text + 53512 /* "O" */)[0]] = 25;
-            val[(int)(_text + 53528 /* "P" */)[0]] = 26;
-            val[(int)(_text + 53544 /* "Q" */)[0]] = 27;
-            val[(int)(_text + 128 /* "R" */)[0]] = 28;
-            val[(int)(_text + 136 /* "S" */)[0]] = 29;
-            val[(int)(_text + 53576 /* "T" */)[0]] = 30;
-            val[(int)(_text + 472 /* "U" */)[0]] = 31;
-            val[(int)(_text + 53600 /* "V" */)[0]] = 32;
-            val[(int)(_text + 53616 /* "W" */)[0]] = 33;
-            val[(int)(_text + 144 /* "X" */)[0]] = 34;
-            val[(int)(_text + 53640 /* "Y" */)[0]] = 35;
-            val[(int)(_text + 53656 /* "Z" */)[0]] = 36;
-            val[(int)(_text + 38184 /* "-" */)[0]] = 37;
-            val[(int)(_text + 3616 /* "_" */)[0]] = 38;
-            val[(int)(_text + 2680 /* "." */)[0]] = 39;
-            val[(int)(_text + 72056 /* "/" */)[0]] = 40;
-            val[(int)(_text + 231512 /* "!" */)[0]] = 41;
-            val[(int)(_text + 76384 /* "@" */)[0]] = 42;
-            val[(int)(_text + 992 /* "#" */)[0]] = 43;
-            val[(int)(_text + 77264 /* "$" */)[0]] = 44;
-            val[(int)(_text + 94192 /* "%" */)[0]] = 45;
-            val[(int)(_text + 38024 /* "^" */)[0]] = 46;
-            val[(int)(_text + 101008 /* "&" */)[0]] = 47;
-            val[(int)(_text + 600 /* "*" */)[0]] = 48;
-            val[(int)(_text + 96640 /* "(" */)[0]] = 49;
-            val[(int)(_text + 96648 /* ")" */)[0]] = 50;
-            val[(int)(_text + 38176 /* "+" */)[0]] = 51;
-            val[(int)(_text + 1704 /* "=" */)[0]] = 52;
-            val[(int)(_text + 86000 /* "[" */)[0]] = 53;
-            val[(int)(_text + 231520 /* "{" */)[0]] = 54;
-            val[(int)(_text + 85992 /* "]" */)[0]] = 55;
-            val[(int)(_text + 231528 /* "}" */)[0]] = 56;
-            val[(int)(_text + 231536 /* "|" */)[0]] = 57;
+            val[(int)(__text + 22080 /* "0" */)[0]] = 1;
+            val[(int)(__text + 22072 /* "1" */)[0]] = 2;
+            val[(int)(__text + 84136 /* "2" */)[0]] = 3;
+            val[(int)(__text + 84144 /* "3" */)[0]] = 4;
+            val[(int)(__text + 84152 /* "4" */)[0]] = 5;
+            val[(int)(__text + 84160 /* "5" */)[0]] = 6;
+            val[(int)(__text + 84168 /* "6" */)[0]] = 7;
+            val[(int)(__text + 84176 /* "7" */)[0]] = 8;
+            val[(int)(__text + 84184 /* "8" */)[0]] = 9;
+            val[(int)(__text + 71664 /* "9" */)[0]] = 10;
+            val[(int)__text /* "A" */[0]] = 11;
+            val[(int)(__text + 53352 /* "B" */)[0]] = 12;
+            val[(int)(__text + 2280 /* "C" */)[0]] = 13;
+            val[(int)(__text + 53376 /* "D" */)[0]] = 14;
+            val[(int)(__text + 53392 /* "E" */)[0]] = 15;
+            val[(int)(__text + 96 /* "F" */)[0]] = 16;
+            val[(int)(__text + 53416 /* "G" */)[0]] = 17;
+            val[(int)(__text + 64 /* "H" */)[0]] = 18;
+            val[(int)(__text + 53440 /* "I" */)[0]] = 19;
+            val[(int)(__text + 53456 /* "J" */)[0]] = 20;
+            val[(int)(__text + 53472 /* "K" */)[0]] = 21;
+            val[(int)(__text + 104 /* "L" */)[0]] = 22;
+            val[(int)(__text + 112 /* "M" */)[0]] = 23;
+            val[(int)(__text + 120 /* "N" */)[0]] = 24;
+            val[(int)(__text + 53512 /* "O" */)[0]] = 25;
+            val[(int)(__text + 53528 /* "P" */)[0]] = 26;
+            val[(int)(__text + 53544 /* "Q" */)[0]] = 27;
+            val[(int)(__text + 128 /* "R" */)[0]] = 28;
+            val[(int)(__text + 136 /* "S" */)[0]] = 29;
+            val[(int)(__text + 53576 /* "T" */)[0]] = 30;
+            val[(int)(__text + 472 /* "U" */)[0]] = 31;
+            val[(int)(__text + 53600 /* "V" */)[0]] = 32;
+            val[(int)(__text + 53616 /* "W" */)[0]] = 33;
+            val[(int)(__text + 144 /* "X" */)[0]] = 34;
+            val[(int)(__text + 53640 /* "Y" */)[0]] = 35;
+            val[(int)(__text + 53656 /* "Z" */)[0]] = 36;
+            val[(int)(__text + 38184 /* "-" */)[0]] = 37;
+            val[(int)(__text + 3616 /* "_" */)[0]] = 38;
+            val[(int)(__text + 2680 /* "." */)[0]] = 39;
+            val[(int)(__text + 72056 /* "/" */)[0]] = 40;
+            val[(int)(__text + 231512 /* "!" */)[0]] = 41;
+            val[(int)(__text + 76384 /* "@" */)[0]] = 42;
+            val[(int)(__text + 992 /* "#" */)[0]] = 43;
+            val[(int)(__text + 77264 /* "$" */)[0]] = 44;
+            val[(int)(__text + 94192 /* "%" */)[0]] = 45;
+            val[(int)(__text + 38024 /* "^" */)[0]] = 46;
+            val[(int)(__text + 101008 /* "&" */)[0]] = 47;
+            val[(int)(__text + 600 /* "*" */)[0]] = 48;
+            val[(int)(__text + 96640 /* "(" */)[0]] = 49;
+            val[(int)(__text + 96648 /* ")" */)[0]] = 50;
+            val[(int)(__text + 38176 /* "+" */)[0]] = 51;
+            val[(int)(__text + 1704 /* "=" */)[0]] = 52;
+            val[(int)(__text + 86000 /* "[" */)[0]] = 53;
+            val[(int)(__text + 231520 /* "{" */)[0]] = 54;
+            val[(int)(__text + 85992 /* "]" */)[0]] = 55;
+            val[(int)(__text + 231528 /* "}" */)[0]] = 56;
+            val[(int)(__text + 231536 /* "|" */)[0]] = 57;
             val[92] = 58;
-            val[(int)(_text + 55760 /* ":" */)[0]] = 59;
-            val[(int)(_text + 231544 /* ";" */)[0]] = 60;
-            val[(int)(_text + 1712 /* "<" */)[0]] = 61;
-            val[(int)(_text + 54792 /* "," */)[0]] = 62;
-            val[(int)(_text + 1720 /* ">" */)[0]] = 63;
-            val[(int)(_text + 6624 /* "?" */)[0]] = 64;
+            val[(int)(__text + 55760 /* ":" */)[0]] = 59;
+            val[(int)(__text + 231544 /* ";" */)[0]] = 60;
+            val[(int)(__text + 1712 /* "<" */)[0]] = 61;
+            val[(int)(__text + 54792 /* "," */)[0]] = 62;
+            val[(int)(__text + 1720 /* ">" */)[0]] = 63;
+            val[(int)(__text + 6624 /* "?" */)[0]] = 64;
 
             //
             // Note, ICHAR('''') returns the ASCII value for the single
             // quote -> '.
             //
-            val[(int)(_text + 480 /* "'" */)[0]] = 65;
-            val[(int)(_text + 496 /* "\"" */)[0]] = 66;
-            val[(int)(_text + 231552 /* "`" */)[0]] = 67;
-            val[(int)(_text + 101016 /* "~" */)[0]] = 68;
+            val[(int)(__text + 480 /* "'" */)[0]] = 65;
+            val[(int)(__text + 496 /* "\"" */)[0]] = 66;
+            val[(int)(__text + 231552 /* "`" */)[0]] = 67;
+            val[(int)(__text + 101016 /* "~" */)[0]] = 68;
 
-            val[(int)(_text + 8 /* "a" */)[0]] = val[(int)_text /* "A" */[0]];
-            val[(int)(_text + 53344 /* "b" */)[0]] = val[(int)(_text + 53352 /* "B" */)[0]];
-            val[(int)(_text + 53360 /* "c" */)[0]] = val[(int)(_text + 2280 /* "C" */)[0]];
-            val[(int)(_text + 53368 /* "d" */)[0]] = val[(int)(_text + 53376 /* "D" */)[0]];
-            val[(int)(_text + 53384 /* "e" */)[0]] = val[(int)(_text + 53392 /* "E" */)[0]];
-            val[(int)(_text + 53400 /* "f" */)[0]] = val[(int)(_text + 96 /* "F" */)[0]];
-            val[(int)(_text + 53408 /* "g" */)[0]] = val[(int)(_text + 53416 /* "G" */)[0]];
-            val[(int)(_text + 53424 /* "h" */)[0]] = val[(int)(_text + 64 /* "H" */)[0]];
-            val[(int)(_text + 53432 /* "i" */)[0]] = val[(int)(_text + 53440 /* "I" */)[0]];
-            val[(int)(_text + 53448 /* "j" */)[0]] = val[(int)(_text + 53456 /* "J" */)[0]];
-            val[(int)(_text + 53464 /* "k" */)[0]] = val[(int)(_text + 53472 /* "K" */)[0]];
-            val[(int)(_text + 53480 /* "l" */)[0]] = val[(int)(_text + 104 /* "L" */)[0]];
-            val[(int)(_text + 53488 /* "m" */)[0]] = val[(int)(_text + 112 /* "M" */)[0]];
-            val[(int)(_text + 53496 /* "n" */)[0]] = val[(int)(_text + 120 /* "N" */)[0]];
-            val[(int)(_text + 53504 /* "o" */)[0]] = val[(int)(_text + 53512 /* "O" */)[0]];
-            val[(int)(_text + 53520 /* "p" */)[0]] = val[(int)(_text + 53528 /* "P" */)[0]];
-            val[(int)(_text + 53536 /* "q" */)[0]] = val[(int)(_text + 53544 /* "Q" */)[0]];
-            val[(int)(_text + 53552 /* "r" */)[0]] = val[(int)(_text + 128 /* "R" */)[0]];
-            val[(int)(_text + 53560 /* "s" */)[0]] = val[(int)(_text + 136 /* "S" */)[0]];
-            val[(int)(_text + 53568 /* "t" */)[0]] = val[(int)(_text + 53576 /* "T" */)[0]];
-            val[(int)(_text + 53584 /* "u" */)[0]] = val[(int)(_text + 472 /* "U" */)[0]];
-            val[(int)(_text + 53592 /* "v" */)[0]] = val[(int)(_text + 53600 /* "V" */)[0]];
-            val[(int)(_text + 53608 /* "w" */)[0]] = val[(int)(_text + 53616 /* "W" */)[0]];
-            val[(int)(_text + 53624 /* "x" */)[0]] = val[(int)(_text + 144 /* "X" */)[0]];
-            val[(int)(_text + 53632 /* "y" */)[0]] = val[(int)(_text + 53640 /* "Y" */)[0]];
-            val[(int)(_text + 53648 /* "z" */)[0]] = val[(int)(_text + 53656 /* "Z" */)[0]];
+            val[(int)(__text + 8 /* "a" */)[0]] = val[(int)__text /* "A" */[0]];
+            val[(int)(__text + 53344 /* "b" */)[0]] = val[(int)(__text + 53352 /* "B" */)[0]];
+            val[(int)(__text + 53360 /* "c" */)[0]] = val[(int)(__text + 2280 /* "C" */)[0]];
+            val[(int)(__text + 53368 /* "d" */)[0]] = val[(int)(__text + 53376 /* "D" */)[0]];
+            val[(int)(__text + 53384 /* "e" */)[0]] = val[(int)(__text + 53392 /* "E" */)[0]];
+            val[(int)(__text + 53400 /* "f" */)[0]] = val[(int)(__text + 96 /* "F" */)[0]];
+            val[(int)(__text + 53408 /* "g" */)[0]] = val[(int)(__text + 53416 /* "G" */)[0]];
+            val[(int)(__text + 53424 /* "h" */)[0]] = val[(int)(__text + 64 /* "H" */)[0]];
+            val[(int)(__text + 53432 /* "i" */)[0]] = val[(int)(__text + 53440 /* "I" */)[0]];
+            val[(int)(__text + 53448 /* "j" */)[0]] = val[(int)(__text + 53456 /* "J" */)[0]];
+            val[(int)(__text + 53464 /* "k" */)[0]] = val[(int)(__text + 53472 /* "K" */)[0]];
+            val[(int)(__text + 53480 /* "l" */)[0]] = val[(int)(__text + 104 /* "L" */)[0]];
+            val[(int)(__text + 53488 /* "m" */)[0]] = val[(int)(__text + 112 /* "M" */)[0]];
+            val[(int)(__text + 53496 /* "n" */)[0]] = val[(int)(__text + 120 /* "N" */)[0]];
+            val[(int)(__text + 53504 /* "o" */)[0]] = val[(int)(__text + 53512 /* "O" */)[0]];
+            val[(int)(__text + 53520 /* "p" */)[0]] = val[(int)(__text + 53528 /* "P" */)[0]];
+            val[(int)(__text + 53536 /* "q" */)[0]] = val[(int)(__text + 53544 /* "Q" */)[0]];
+            val[(int)(__text + 53552 /* "r" */)[0]] = val[(int)(__text + 128 /* "R" */)[0]];
+            val[(int)(__text + 53560 /* "s" */)[0]] = val[(int)(__text + 136 /* "S" */)[0]];
+            val[(int)(__text + 53568 /* "t" */)[0]] = val[(int)(__text + 53576 /* "T" */)[0]];
+            val[(int)(__text + 53584 /* "u" */)[0]] = val[(int)(__text + 472 /* "U" */)[0]];
+            val[(int)(__text + 53592 /* "v" */)[0]] = val[(int)(__text + 53600 /* "V" */)[0]];
+            val[(int)(__text + 53608 /* "w" */)[0]] = val[(int)(__text + 53616 /* "W" */)[0]];
+            val[(int)(__text + 53624 /* "x" */)[0]] = val[(int)(__text + 144 /* "X" */)[0]];
+            val[(int)(__text + 53632 /* "y" */)[0]] = val[(int)(__text + 53640 /* "Y" */)[0]];
+            val[(int)(__text + 53648 /* "z" */)[0]] = val[(int)(__text + 53656 /* "Z" */)[0]];
         }
 
         //
@@ -506,13 +506,13 @@ public unsafe partial class SpiceLib
         //
         if (m_value <= 0 || m_value > *maxdiv)
         {
-            CHKIN(_text + 231560 /* "ZZSHSH" */, 6);
-            SETMSG(_text + 231568 /* "The input hash function divisor was not in the allowed range from 1 to #. It was #." */, 83);
-            ERRINT(_text + 992 /* "#" */, 1, maxdiv);
-            ERRINT(_text + 992 /* "#" */, 1, m);
+            CHKIN(__text + 231560 /* "ZZSHSH" */, 6);
+            SETMSG(__text + 231568 /* "The input hash function divisor was not in the allowed range from 1 to #. It was #." */, 83);
+            ERRINT(__text + 992 /* "#" */, 1, maxdiv);
+            ERRINT(__text + 992 /* "#" */, 1, m);
             m_value = *m;
-            SIGERR(_text + 215304 /* "SPICE(INVALIDDIVISOR)" */, 21);
-            CHKOUT(_text + 231560 /* "ZZSHSH" */, 6);
+            SIGERR(__text + 215304 /* "SPICE(INVALIDDIVISOR)" */, 21);
+            CHKOUT(__text + 231560 /* "ZZSHSH" */, 6);
             *i = i_value;
             *@base = @base_value;
             *first = first_value;
@@ -530,19 +530,19 @@ public unsafe partial class SpiceLib
     // $Procedure ZZHASH ( Private---POOL Hash function )
     public int ZZHASH(byte* word, int word_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZPHSH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZPHSH;
+        if (__state == null)
         {
-            _state = _load_ZZPHSH();
+            __state = _load_ZZPHSH();
         }
-        int* i = (int*)(_state + 0);
-        int* divisr = (int*)(_state + 4);
-        int* val = (int*)(_state + 8);
-        int* f = (int*)(_state + 524);
-        int* @base = (int*)(_state + 528);
-        int* blank = (int*)(_state + 532);
-        int* length = (int*)(_state + 536);
+        int* i = (int*)(__state + 0);
+        int* divisr = (int*)(__state + 4);
+        int* val = (int*)(__state + 8);
+        int* f = (int*)(__state + 524);
+        int* @base = (int*)(__state + 528);
+        int* blank = (int*)(__state + 532);
+        int* length = (int*)(__state + 536);
         int zzhash = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
@@ -684,10 +684,10 @@ public unsafe partial class SpiceLib
         {
             zzhash = 0;
 
-            CHKIN(_text + 231656 /* "ZZHASH" */, 6);
-            SETMSG(_text + 231664 /* "The ZZHASH function was called before the POOL hash parameters were initialized by a call to ZZSHSH." */, 100);
-            SIGERR(_text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
-            CHKOUT(_text + 231656 /* "ZZHASH" */, 6);
+            CHKIN(__text + 231656 /* "ZZHASH" */, 6);
+            SETMSG(__text + 231664 /* "The ZZHASH function was called before the POOL hash parameters were initialized by a call to ZZSHSH." */, 100);
+            SIGERR(__text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
+            CHKOUT(__text + 231656 /* "ZZHASH" */, 6);
             *i = i_value;
             *f = f_value;
             *length = length_value;
@@ -700,8 +700,8 @@ public unsafe partial class SpiceLib
         f_value = 0;
         length_value = word_len;
 
-        int _last1 = length_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = length_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if ((int)(word + i_value - 1)[0] == blank_value)
             {
@@ -712,11 +712,11 @@ public unsafe partial class SpiceLib
                 //
                 if (zzhash < 0)
                 {
-                    CHKIN(_text + 231656 /* "ZZHASH" */, 6);
-                    SETMSG(_text + 231768 /* "The ZZHASH function calculated a negative value for string $1. Contact NAIF." */, 76);
-                    ERRCH(_text + 152808 /* "$1" */, 2, word, word_len);
-                    SIGERR(_text + 231848 /* "SPICE(NEGATIVEHASHVALUE1)" */, 25);
-                    CHKOUT(_text + 231656 /* "ZZHASH" */, 6);
+                    CHKIN(__text + 231656 /* "ZZHASH" */, 6);
+                    SETMSG(__text + 231768 /* "The ZZHASH function calculated a negative value for string $1. Contact NAIF." */, 76);
+                    ERRCH(__text + 152808 /* "$1" */, 2, word, word_len);
+                    SIGERR(__text + 231848 /* "SPICE(NEGATIVEHASHVALUE1)" */, 25);
+                    CHKOUT(__text + 231656 /* "ZZHASH" */, 6);
                 }
 
                 *i = i_value;
@@ -736,11 +736,11 @@ public unsafe partial class SpiceLib
         //
         if (zzhash < 0)
         {
-            CHKIN(_text + 231656 /* "ZZHASH" */, 6);
-            SETMSG(_text + 231768 /* "The ZZHASH function calculated a negative value for string $1. Contact NAIF." */, 76);
-            ERRCH(_text + 152808 /* "$1" */, 2, word, word_len);
-            SIGERR(_text + 231880 /* "SPICE(NEGATIVEHASHVALUE2)" */, 25);
-            CHKOUT(_text + 231656 /* "ZZHASH" */, 6);
+            CHKIN(__text + 231656 /* "ZZHASH" */, 6);
+            SETMSG(__text + 231768 /* "The ZZHASH function calculated a negative value for string $1. Contact NAIF." */, 76);
+            ERRCH(__text + 152808 /* "$1" */, 2, word, word_len);
+            SIGERR(__text + 231880 /* "SPICE(NEGATIVEHASHVALUE2)" */, 25);
+            CHKOUT(__text + 231656 /* "ZZHASH" */, 6);
         }
 
         *i = i_value;
@@ -752,20 +752,20 @@ public unsafe partial class SpiceLib
     // $Procedure ZZHASH2 ( Private---Arbitrary divisor hash function )
     public int ZZHASH2(byte* word, int word_len, int* m2)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZPHSH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZPHSH;
+        if (__state == null)
         {
-            _state = _load_ZZPHSH();
+            __state = _load_ZZPHSH();
         }
-        int* i = (int*)(_state + 0);
-        int* val = (int*)(_state + 8);
-        int* f = (int*)(_state + 524);
-        int* @base = (int*)(_state + 528);
-        int* blank = (int*)(_state + 532);
-        int* length = (int*)(_state + 536);
-        int* maxdiv = (int*)(_state + 540);
-        int* first = (int*)(_state + 544);
+        int* i = (int*)(__state + 0);
+        int* val = (int*)(__state + 8);
+        int* f = (int*)(__state + 524);
+        int* @base = (int*)(__state + 528);
+        int* blank = (int*)(__state + 532);
+        int* length = (int*)(__state + 536);
+        int* maxdiv = (int*)(__state + 540);
+        int* first = (int*)(__state + 544);
         int zzhash2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int m2_value = *m2;
@@ -920,7 +920,7 @@ public unsafe partial class SpiceLib
             first_value = 0;
 
             @base_value = 68;
-            blank_value = (int)(_text + 488 /* " " */)[0];
+            blank_value = (int)(__text + 488 /* " " */)[0];
 
             *maxdiv = INTMAX() / @base_value - 1;
 
@@ -929,106 +929,106 @@ public unsafe partial class SpiceLib
                 val[i_value] = 0;
             }
 
-            val[(int)(_text + 22080 /* "0" */)[0]] = 1;
-            val[(int)(_text + 22072 /* "1" */)[0]] = 2;
-            val[(int)(_text + 84136 /* "2" */)[0]] = 3;
-            val[(int)(_text + 84144 /* "3" */)[0]] = 4;
-            val[(int)(_text + 84152 /* "4" */)[0]] = 5;
-            val[(int)(_text + 84160 /* "5" */)[0]] = 6;
-            val[(int)(_text + 84168 /* "6" */)[0]] = 7;
-            val[(int)(_text + 84176 /* "7" */)[0]] = 8;
-            val[(int)(_text + 84184 /* "8" */)[0]] = 9;
-            val[(int)(_text + 71664 /* "9" */)[0]] = 10;
-            val[(int)_text /* "A" */[0]] = 11;
-            val[(int)(_text + 53352 /* "B" */)[0]] = 12;
-            val[(int)(_text + 2280 /* "C" */)[0]] = 13;
-            val[(int)(_text + 53376 /* "D" */)[0]] = 14;
-            val[(int)(_text + 53392 /* "E" */)[0]] = 15;
-            val[(int)(_text + 96 /* "F" */)[0]] = 16;
-            val[(int)(_text + 53416 /* "G" */)[0]] = 17;
-            val[(int)(_text + 64 /* "H" */)[0]] = 18;
-            val[(int)(_text + 53440 /* "I" */)[0]] = 19;
-            val[(int)(_text + 53456 /* "J" */)[0]] = 20;
-            val[(int)(_text + 53472 /* "K" */)[0]] = 21;
-            val[(int)(_text + 104 /* "L" */)[0]] = 22;
-            val[(int)(_text + 112 /* "M" */)[0]] = 23;
-            val[(int)(_text + 120 /* "N" */)[0]] = 24;
-            val[(int)(_text + 53512 /* "O" */)[0]] = 25;
-            val[(int)(_text + 53528 /* "P" */)[0]] = 26;
-            val[(int)(_text + 53544 /* "Q" */)[0]] = 27;
-            val[(int)(_text + 128 /* "R" */)[0]] = 28;
-            val[(int)(_text + 136 /* "S" */)[0]] = 29;
-            val[(int)(_text + 53576 /* "T" */)[0]] = 30;
-            val[(int)(_text + 472 /* "U" */)[0]] = 31;
-            val[(int)(_text + 53600 /* "V" */)[0]] = 32;
-            val[(int)(_text + 53616 /* "W" */)[0]] = 33;
-            val[(int)(_text + 144 /* "X" */)[0]] = 34;
-            val[(int)(_text + 53640 /* "Y" */)[0]] = 35;
-            val[(int)(_text + 53656 /* "Z" */)[0]] = 36;
-            val[(int)(_text + 38184 /* "-" */)[0]] = 37;
-            val[(int)(_text + 3616 /* "_" */)[0]] = 38;
-            val[(int)(_text + 2680 /* "." */)[0]] = 39;
-            val[(int)(_text + 72056 /* "/" */)[0]] = 40;
-            val[(int)(_text + 231512 /* "!" */)[0]] = 41;
-            val[(int)(_text + 76384 /* "@" */)[0]] = 42;
-            val[(int)(_text + 992 /* "#" */)[0]] = 43;
-            val[(int)(_text + 77264 /* "$" */)[0]] = 44;
-            val[(int)(_text + 94192 /* "%" */)[0]] = 45;
-            val[(int)(_text + 38024 /* "^" */)[0]] = 46;
-            val[(int)(_text + 101008 /* "&" */)[0]] = 47;
-            val[(int)(_text + 600 /* "*" */)[0]] = 48;
-            val[(int)(_text + 96640 /* "(" */)[0]] = 49;
-            val[(int)(_text + 96648 /* ")" */)[0]] = 50;
-            val[(int)(_text + 38176 /* "+" */)[0]] = 51;
-            val[(int)(_text + 1704 /* "=" */)[0]] = 52;
-            val[(int)(_text + 86000 /* "[" */)[0]] = 53;
-            val[(int)(_text + 231520 /* "{" */)[0]] = 54;
-            val[(int)(_text + 85992 /* "]" */)[0]] = 55;
-            val[(int)(_text + 231528 /* "}" */)[0]] = 56;
-            val[(int)(_text + 231536 /* "|" */)[0]] = 57;
+            val[(int)(__text + 22080 /* "0" */)[0]] = 1;
+            val[(int)(__text + 22072 /* "1" */)[0]] = 2;
+            val[(int)(__text + 84136 /* "2" */)[0]] = 3;
+            val[(int)(__text + 84144 /* "3" */)[0]] = 4;
+            val[(int)(__text + 84152 /* "4" */)[0]] = 5;
+            val[(int)(__text + 84160 /* "5" */)[0]] = 6;
+            val[(int)(__text + 84168 /* "6" */)[0]] = 7;
+            val[(int)(__text + 84176 /* "7" */)[0]] = 8;
+            val[(int)(__text + 84184 /* "8" */)[0]] = 9;
+            val[(int)(__text + 71664 /* "9" */)[0]] = 10;
+            val[(int)__text /* "A" */[0]] = 11;
+            val[(int)(__text + 53352 /* "B" */)[0]] = 12;
+            val[(int)(__text + 2280 /* "C" */)[0]] = 13;
+            val[(int)(__text + 53376 /* "D" */)[0]] = 14;
+            val[(int)(__text + 53392 /* "E" */)[0]] = 15;
+            val[(int)(__text + 96 /* "F" */)[0]] = 16;
+            val[(int)(__text + 53416 /* "G" */)[0]] = 17;
+            val[(int)(__text + 64 /* "H" */)[0]] = 18;
+            val[(int)(__text + 53440 /* "I" */)[0]] = 19;
+            val[(int)(__text + 53456 /* "J" */)[0]] = 20;
+            val[(int)(__text + 53472 /* "K" */)[0]] = 21;
+            val[(int)(__text + 104 /* "L" */)[0]] = 22;
+            val[(int)(__text + 112 /* "M" */)[0]] = 23;
+            val[(int)(__text + 120 /* "N" */)[0]] = 24;
+            val[(int)(__text + 53512 /* "O" */)[0]] = 25;
+            val[(int)(__text + 53528 /* "P" */)[0]] = 26;
+            val[(int)(__text + 53544 /* "Q" */)[0]] = 27;
+            val[(int)(__text + 128 /* "R" */)[0]] = 28;
+            val[(int)(__text + 136 /* "S" */)[0]] = 29;
+            val[(int)(__text + 53576 /* "T" */)[0]] = 30;
+            val[(int)(__text + 472 /* "U" */)[0]] = 31;
+            val[(int)(__text + 53600 /* "V" */)[0]] = 32;
+            val[(int)(__text + 53616 /* "W" */)[0]] = 33;
+            val[(int)(__text + 144 /* "X" */)[0]] = 34;
+            val[(int)(__text + 53640 /* "Y" */)[0]] = 35;
+            val[(int)(__text + 53656 /* "Z" */)[0]] = 36;
+            val[(int)(__text + 38184 /* "-" */)[0]] = 37;
+            val[(int)(__text + 3616 /* "_" */)[0]] = 38;
+            val[(int)(__text + 2680 /* "." */)[0]] = 39;
+            val[(int)(__text + 72056 /* "/" */)[0]] = 40;
+            val[(int)(__text + 231512 /* "!" */)[0]] = 41;
+            val[(int)(__text + 76384 /* "@" */)[0]] = 42;
+            val[(int)(__text + 992 /* "#" */)[0]] = 43;
+            val[(int)(__text + 77264 /* "$" */)[0]] = 44;
+            val[(int)(__text + 94192 /* "%" */)[0]] = 45;
+            val[(int)(__text + 38024 /* "^" */)[0]] = 46;
+            val[(int)(__text + 101008 /* "&" */)[0]] = 47;
+            val[(int)(__text + 600 /* "*" */)[0]] = 48;
+            val[(int)(__text + 96640 /* "(" */)[0]] = 49;
+            val[(int)(__text + 96648 /* ")" */)[0]] = 50;
+            val[(int)(__text + 38176 /* "+" */)[0]] = 51;
+            val[(int)(__text + 1704 /* "=" */)[0]] = 52;
+            val[(int)(__text + 86000 /* "[" */)[0]] = 53;
+            val[(int)(__text + 231520 /* "{" */)[0]] = 54;
+            val[(int)(__text + 85992 /* "]" */)[0]] = 55;
+            val[(int)(__text + 231528 /* "}" */)[0]] = 56;
+            val[(int)(__text + 231536 /* "|" */)[0]] = 57;
             val[92] = 58;
-            val[(int)(_text + 55760 /* ":" */)[0]] = 59;
-            val[(int)(_text + 231544 /* ";" */)[0]] = 60;
-            val[(int)(_text + 1712 /* "<" */)[0]] = 61;
-            val[(int)(_text + 54792 /* "," */)[0]] = 62;
-            val[(int)(_text + 1720 /* ">" */)[0]] = 63;
-            val[(int)(_text + 6624 /* "?" */)[0]] = 64;
+            val[(int)(__text + 55760 /* ":" */)[0]] = 59;
+            val[(int)(__text + 231544 /* ";" */)[0]] = 60;
+            val[(int)(__text + 1712 /* "<" */)[0]] = 61;
+            val[(int)(__text + 54792 /* "," */)[0]] = 62;
+            val[(int)(__text + 1720 /* ">" */)[0]] = 63;
+            val[(int)(__text + 6624 /* "?" */)[0]] = 64;
 
             //
             // Note, ICHAR('''') returns the ASCII value for the single
             // quote -> '.
             //
-            val[(int)(_text + 480 /* "'" */)[0]] = 65;
-            val[(int)(_text + 496 /* "\"" */)[0]] = 66;
-            val[(int)(_text + 231552 /* "`" */)[0]] = 67;
-            val[(int)(_text + 101016 /* "~" */)[0]] = 68;
+            val[(int)(__text + 480 /* "'" */)[0]] = 65;
+            val[(int)(__text + 496 /* "\"" */)[0]] = 66;
+            val[(int)(__text + 231552 /* "`" */)[0]] = 67;
+            val[(int)(__text + 101016 /* "~" */)[0]] = 68;
 
-            val[(int)(_text + 8 /* "a" */)[0]] = val[(int)_text /* "A" */[0]];
-            val[(int)(_text + 53344 /* "b" */)[0]] = val[(int)(_text + 53352 /* "B" */)[0]];
-            val[(int)(_text + 53360 /* "c" */)[0]] = val[(int)(_text + 2280 /* "C" */)[0]];
-            val[(int)(_text + 53368 /* "d" */)[0]] = val[(int)(_text + 53376 /* "D" */)[0]];
-            val[(int)(_text + 53384 /* "e" */)[0]] = val[(int)(_text + 53392 /* "E" */)[0]];
-            val[(int)(_text + 53400 /* "f" */)[0]] = val[(int)(_text + 96 /* "F" */)[0]];
-            val[(int)(_text + 53408 /* "g" */)[0]] = val[(int)(_text + 53416 /* "G" */)[0]];
-            val[(int)(_text + 53424 /* "h" */)[0]] = val[(int)(_text + 64 /* "H" */)[0]];
-            val[(int)(_text + 53432 /* "i" */)[0]] = val[(int)(_text + 53440 /* "I" */)[0]];
-            val[(int)(_text + 53448 /* "j" */)[0]] = val[(int)(_text + 53456 /* "J" */)[0]];
-            val[(int)(_text + 53464 /* "k" */)[0]] = val[(int)(_text + 53472 /* "K" */)[0]];
-            val[(int)(_text + 53480 /* "l" */)[0]] = val[(int)(_text + 104 /* "L" */)[0]];
-            val[(int)(_text + 53488 /* "m" */)[0]] = val[(int)(_text + 112 /* "M" */)[0]];
-            val[(int)(_text + 53496 /* "n" */)[0]] = val[(int)(_text + 120 /* "N" */)[0]];
-            val[(int)(_text + 53504 /* "o" */)[0]] = val[(int)(_text + 53512 /* "O" */)[0]];
-            val[(int)(_text + 53520 /* "p" */)[0]] = val[(int)(_text + 53528 /* "P" */)[0]];
-            val[(int)(_text + 53536 /* "q" */)[0]] = val[(int)(_text + 53544 /* "Q" */)[0]];
-            val[(int)(_text + 53552 /* "r" */)[0]] = val[(int)(_text + 128 /* "R" */)[0]];
-            val[(int)(_text + 53560 /* "s" */)[0]] = val[(int)(_text + 136 /* "S" */)[0]];
-            val[(int)(_text + 53568 /* "t" */)[0]] = val[(int)(_text + 53576 /* "T" */)[0]];
-            val[(int)(_text + 53584 /* "u" */)[0]] = val[(int)(_text + 472 /* "U" */)[0]];
-            val[(int)(_text + 53592 /* "v" */)[0]] = val[(int)(_text + 53600 /* "V" */)[0]];
-            val[(int)(_text + 53608 /* "w" */)[0]] = val[(int)(_text + 53616 /* "W" */)[0]];
-            val[(int)(_text + 53624 /* "x" */)[0]] = val[(int)(_text + 144 /* "X" */)[0]];
-            val[(int)(_text + 53632 /* "y" */)[0]] = val[(int)(_text + 53640 /* "Y" */)[0]];
-            val[(int)(_text + 53648 /* "z" */)[0]] = val[(int)(_text + 53656 /* "Z" */)[0]];
+            val[(int)(__text + 8 /* "a" */)[0]] = val[(int)__text /* "A" */[0]];
+            val[(int)(__text + 53344 /* "b" */)[0]] = val[(int)(__text + 53352 /* "B" */)[0]];
+            val[(int)(__text + 53360 /* "c" */)[0]] = val[(int)(__text + 2280 /* "C" */)[0]];
+            val[(int)(__text + 53368 /* "d" */)[0]] = val[(int)(__text + 53376 /* "D" */)[0]];
+            val[(int)(__text + 53384 /* "e" */)[0]] = val[(int)(__text + 53392 /* "E" */)[0]];
+            val[(int)(__text + 53400 /* "f" */)[0]] = val[(int)(__text + 96 /* "F" */)[0]];
+            val[(int)(__text + 53408 /* "g" */)[0]] = val[(int)(__text + 53416 /* "G" */)[0]];
+            val[(int)(__text + 53424 /* "h" */)[0]] = val[(int)(__text + 64 /* "H" */)[0]];
+            val[(int)(__text + 53432 /* "i" */)[0]] = val[(int)(__text + 53440 /* "I" */)[0]];
+            val[(int)(__text + 53448 /* "j" */)[0]] = val[(int)(__text + 53456 /* "J" */)[0]];
+            val[(int)(__text + 53464 /* "k" */)[0]] = val[(int)(__text + 53472 /* "K" */)[0]];
+            val[(int)(__text + 53480 /* "l" */)[0]] = val[(int)(__text + 104 /* "L" */)[0]];
+            val[(int)(__text + 53488 /* "m" */)[0]] = val[(int)(__text + 112 /* "M" */)[0]];
+            val[(int)(__text + 53496 /* "n" */)[0]] = val[(int)(__text + 120 /* "N" */)[0]];
+            val[(int)(__text + 53504 /* "o" */)[0]] = val[(int)(__text + 53512 /* "O" */)[0]];
+            val[(int)(__text + 53520 /* "p" */)[0]] = val[(int)(__text + 53528 /* "P" */)[0]];
+            val[(int)(__text + 53536 /* "q" */)[0]] = val[(int)(__text + 53544 /* "Q" */)[0]];
+            val[(int)(__text + 53552 /* "r" */)[0]] = val[(int)(__text + 128 /* "R" */)[0]];
+            val[(int)(__text + 53560 /* "s" */)[0]] = val[(int)(__text + 136 /* "S" */)[0]];
+            val[(int)(__text + 53568 /* "t" */)[0]] = val[(int)(__text + 53576 /* "T" */)[0]];
+            val[(int)(__text + 53584 /* "u" */)[0]] = val[(int)(__text + 472 /* "U" */)[0]];
+            val[(int)(__text + 53592 /* "v" */)[0]] = val[(int)(__text + 53600 /* "V" */)[0]];
+            val[(int)(__text + 53608 /* "w" */)[0]] = val[(int)(__text + 53616 /* "W" */)[0]];
+            val[(int)(__text + 53624 /* "x" */)[0]] = val[(int)(__text + 144 /* "X" */)[0]];
+            val[(int)(__text + 53632 /* "y" */)[0]] = val[(int)(__text + 53640 /* "Y" */)[0]];
+            val[(int)(__text + 53648 /* "z" */)[0]] = val[(int)(__text + 53656 /* "Z" */)[0]];
         }
 
         //
@@ -1038,13 +1038,13 @@ public unsafe partial class SpiceLib
         {
             zzhash2 = 0;
 
-            CHKIN(_text + 231912 /* "ZZHASH2" */, 7);
-            SETMSG(_text + 231568 /* "The input hash function divisor was not in the allowed range from 1 to #. It was #." */, 83);
-            ERRINT(_text + 992 /* "#" */, 1, maxdiv);
-            ERRINT(_text + 992 /* "#" */, 1, m2);
+            CHKIN(__text + 231912 /* "ZZHASH2" */, 7);
+            SETMSG(__text + 231568 /* "The input hash function divisor was not in the allowed range from 1 to #. It was #." */, 83);
+            ERRINT(__text + 992 /* "#" */, 1, maxdiv);
+            ERRINT(__text + 992 /* "#" */, 1, m2);
             m2_value = *m2;
-            SIGERR(_text + 215304 /* "SPICE(INVALIDDIVISOR)" */, 21);
-            CHKOUT(_text + 231912 /* "ZZHASH2" */, 7);
+            SIGERR(__text + 215304 /* "SPICE(INVALIDDIVISOR)" */, 21);
+            CHKOUT(__text + 231912 /* "ZZHASH2" */, 7);
             *i = i_value;
             *f = f_value;
             *@base = @base_value;
@@ -1060,8 +1060,8 @@ public unsafe partial class SpiceLib
         f_value = 0;
         length_value = word_len;
 
-        int _last2 = length_value;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = length_value;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             if ((int)(word + i_value - 1)[0] == blank_value)
             {
@@ -1072,11 +1072,11 @@ public unsafe partial class SpiceLib
                 //
                 if (zzhash2 < 0)
                 {
-                    CHKIN(_text + 231912 /* "ZZHASH2" */, 7);
-                    SETMSG(_text + 231920 /* "The ZZHASH2 function calculated a negative value for string $1. Contact NAIF." */, 77);
-                    ERRCH(_text + 152808 /* "$1" */, 2, word, word_len);
-                    SIGERR(_text + 231848 /* "SPICE(NEGATIVEHASHVALUE1)" */, 25);
-                    CHKOUT(_text + 231912 /* "ZZHASH2" */, 7);
+                    CHKIN(__text + 231912 /* "ZZHASH2" */, 7);
+                    SETMSG(__text + 231920 /* "The ZZHASH2 function calculated a negative value for string $1. Contact NAIF." */, 77);
+                    ERRCH(__text + 152808 /* "$1" */, 2, word, word_len);
+                    SIGERR(__text + 231848 /* "SPICE(NEGATIVEHASHVALUE1)" */, 25);
+                    CHKOUT(__text + 231912 /* "ZZHASH2" */, 7);
                 }
 
                 *i = i_value;
@@ -1099,11 +1099,11 @@ public unsafe partial class SpiceLib
         //
         if (zzhash2 < 0)
         {
-            CHKIN(_text + 231912 /* "ZZHASH2" */, 7);
-            SETMSG(_text + 231920 /* "The ZZHASH2 function calculated a negative value for string $1. Contact NAIF." */, 77);
-            ERRCH(_text + 152808 /* "$1" */, 2, word, word_len);
-            SIGERR(_text + 231880 /* "SPICE(NEGATIVEHASHVALUE2)" */, 25);
-            CHKOUT(_text + 231912 /* "ZZHASH2" */, 7);
+            CHKIN(__text + 231912 /* "ZZHASH2" */, 7);
+            SETMSG(__text + 231920 /* "The ZZHASH2 function calculated a negative value for string $1. Contact NAIF." */, 77);
+            ERRCH(__text + 152808 /* "$1" */, 2, word, word_len);
+            SIGERR(__text + 231880 /* "SPICE(NEGATIVEHASHVALUE2)" */, 25);
+            CHKOUT(__text + 231912 /* "ZZHASH2" */, 7);
         }
 
         *i = i_value;

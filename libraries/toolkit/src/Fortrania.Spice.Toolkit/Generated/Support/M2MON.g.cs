@@ -33,36 +33,36 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2MON()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(184);
-        byte* @short = _state + 18;
-        byte* months = _state + 56;
-        Assign(@short, 3, _text + 4904 /* "APR" */, 3);
-        Assign(@short + 3, 3, _text + 4936 /* "AUG" */, 3);
-        Assign(@short + 6, 3, _text + 3496 /* "DEC" */, 3);
-        Assign(@short + 9, 3, _text + 4888 /* "FEB" */, 3);
-        Assign(@short + 12, 3, _text + 4880 /* "JAN" */, 3);
-        Assign(@short + 15, 3, _text + 4928 /* "JUL" */, 3);
-        Assign(@short + 18, 3, _text + 4920 /* "JUN" */, 3);
-        Assign(@short + 21, 3, _text + 4896 /* "MAR" */, 3);
-        Assign(@short + 24, 3, _text + 4912 /* "MAY" */, 3);
-        Assign(@short + 27, 3, _text + 4960 /* "NOV" */, 3);
-        Assign(@short + 30, 3, _text + 4952 /* "OCT" */, 3);
-        Assign(@short + 33, 3, _text + 4944 /* "SEP" */, 3);
-        Assign(months, 9, _text + 48560 /* "APRIL" */, 5);
-        Assign(months + 9, 9, _text + 48568 /* "AUGUST" */, 6);
-        Assign(months + 18, 9, _text + 48576 /* "DECEMBER" */, 8);
-        Assign(months + 27, 9, _text + 48592 /* "FEBRUARY" */, 8);
-        Assign(months + 36, 9, _text + 48608 /* "JANUARY" */, 7);
-        Assign(months + 45, 9, _text + 48616 /* "JULY" */, 4);
-        Assign(months + 54, 9, _text + 48624 /* "JUNE" */, 4);
-        Assign(months + 63, 9, _text + 48632 /* "MARCH" */, 5);
-        Assign(months + 72, 9, _text + 4912 /* "MAY" */, 3);
-        Assign(months + 81, 9, _text + 48640 /* "NOVEMBER" */, 8);
-        Assign(months + 90, 9, _text + 48656 /* "OCTOBER" */, 7);
-        Assign(months + 99, 9, _text + 48664 /* "SEPTEMBER" */, 9);
-        _state_M2MON = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(184);
+        byte* @short = __state + 18;
+        byte* months = __state + 56;
+        Assign(@short, 3, __text + 4904 /* "APR" */, 3);
+        Assign(@short + 3, 3, __text + 4936 /* "AUG" */, 3);
+        Assign(@short + 6, 3, __text + 3496 /* "DEC" */, 3);
+        Assign(@short + 9, 3, __text + 4888 /* "FEB" */, 3);
+        Assign(@short + 12, 3, __text + 4880 /* "JAN" */, 3);
+        Assign(@short + 15, 3, __text + 4928 /* "JUL" */, 3);
+        Assign(@short + 18, 3, __text + 4920 /* "JUN" */, 3);
+        Assign(@short + 21, 3, __text + 4896 /* "MAR" */, 3);
+        Assign(@short + 24, 3, __text + 4912 /* "MAY" */, 3);
+        Assign(@short + 27, 3, __text + 4960 /* "NOV" */, 3);
+        Assign(@short + 30, 3, __text + 4952 /* "OCT" */, 3);
+        Assign(@short + 33, 3, __text + 4944 /* "SEP" */, 3);
+        Assign(months, 9, __text + 48560 /* "APRIL" */, 5);
+        Assign(months + 9, 9, __text + 48568 /* "AUGUST" */, 6);
+        Assign(months + 18, 9, __text + 48576 /* "DECEMBER" */, 8);
+        Assign(months + 27, 9, __text + 48592 /* "FEBRUARY" */, 8);
+        Assign(months + 36, 9, __text + 48608 /* "JANUARY" */, 7);
+        Assign(months + 45, 9, __text + 48616 /* "JULY" */, 4);
+        Assign(months + 54, 9, __text + 48624 /* "JUNE" */, 4);
+        Assign(months + 63, 9, __text + 48632 /* "MARCH" */, 5);
+        Assign(months + 72, 9, __text + 4912 /* "MAY" */, 3);
+        Assign(months + 81, 9, __text + 48640 /* "NOVEMBER" */, 8);
+        Assign(months + 90, 9, __text + 48656 /* "OCTOBER" */, 7);
+        Assign(months + 99, 9, __text + 48664 /* "SEPTEMBER" */, 9);
+        _state_M2MON = __state;
+        return __state;
     }
 
     // $Procedure      M2MON ( Determine whether or not a word is a month )
@@ -201,21 +201,21 @@ public unsafe partial class Support
         //
 
 
-        byte* _state = _state_M2MON;
-        if (_state == null)
+        byte* __state = _state_M2MON;
+        if (__state == null)
         {
-            _state = _load_M2MON();
+            __state = _load_M2MON();
         }
-        int* i = (int*)(_state + 0);
-        int* length = (int*)(_state + 4);
-        int* start = (int*)(_state + 8);
-        int* end = (int*)(_state + 12);
-        byte* @short = _state + 18;
-        byte* months = _state + 56;
-        byte* copy = _state + 168;
-        int* month = (int*)(_state + 180);
+        int* i = (int*)(__state + 0);
+        int* length = (int*)(__state + 4);
+        int* start = (int*)(__state + 8);
+        int* end = (int*)(__state + 12);
+        byte* @short = __state + 18;
+        byte* months = __state + 56;
+        byte* copy = __state + 168;
+        int* month = (int*)(__state + 180);
         int m2mon = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int length_value = *length;
@@ -257,7 +257,7 @@ public unsafe partial class Support
         //
         // See if the first three letters match anything we've got so far.
         //
-        month_value = _SpiceLib.BSRCHC(copy + start_value - 1, start_value + 2 - start_value + 1, Arg(&_i1, 12), @short, 3);
+        month_value = _SpiceLib.BSRCHC(copy + start_value - 1, start_value + 2 - start_value + 1, Arg(&__i1, 12), @short, 3);
 
         if (month_value == 0)
         {

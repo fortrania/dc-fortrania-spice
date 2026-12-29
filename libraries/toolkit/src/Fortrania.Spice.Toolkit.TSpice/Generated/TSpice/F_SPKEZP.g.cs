@@ -168,128 +168,128 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[608];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[608];
+            __locals = __onStack;
         }
-        byte* error = _locals + 528;
+        byte* error = __locals + 528;
         int handle = 0;
         double et = 0;
-        double* state = (double*)_locals;
+        double* state = (double*)__locals;
         double elt = 0;
         double lt = 0;
-        double* estate = (double*)(_locals + 48);
-        double* tstate = (double*)(_locals + 96);
-        double* sobs = (double*)(_locals + 144);
-        double* xform = (double*)(_locals + 192);
+        double* estate = (double*)(__locals + 48);
+        double* tstate = (double*)(__locals + 96);
+        double* sobs = (double*)(__locals + 144);
+        double* xform = (double*)(__locals + 192);
         double clt = 0;
-        double* istate = (double*)(_locals + 480);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        double* istate = (double*)(__locals + 480);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 358752 /* "F_SPKEZP" */, 8);
+        _TestUtil.TOPEN(__text + 358752 /* "F_SPKEZP" */, 8);
 
-        _TestUtil.KILFIL(_text + 357848 /* "phoenix2.bsp" */, 12);
-        _TestUtil.KILFIL(_text + 357864 /* "phoenix2.ker" */, 12);
+        _TestUtil.KILFIL(__text + 357848 /* "phoenix2.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 357864 /* "phoenix2.ker" */, 12);
 
-        _TestUtil._TSTSPK_core(_text + 357848 /* "phoenix2.bsp" */, 12, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(__text + 357848 /* "phoenix2.bsp" */, 12, Arg(&__i1, 1), &handle);
 
-        _TestUtil.TSTPCK(_text + 357864 /* "phoenix2.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _TestUtil.TSTPCK(__text + 357864 /* "phoenix2.ker" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
 
-        _TestUtil.TCASE(_text + 358768 /* "Make sure that SPKEZP and SPKGEO return the same information when the correction requested is NONE. " */, 100);
+        _TestUtil.TCASE(__text + 358768 /* "Make sure that SPKEZP and SPKGEO return the same information when the correction requested is NONE. " */, 100);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 301001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, __text + 5248 /* "NONE" */, 4, Arg(&__i2, 301001), state, &lt);
 
-        _SpiceLib.SPKGEO(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 301001), estate, &elt);
+        _SpiceLib.SPKGEO(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 301001), estate, &elt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 3), Arg(&_d1, 1E-13), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 3), Arg(&__d1, 1E-13), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 358872 /* "Make sure that SPKEZP returns the same thing as the combination of SPKSSB and SPKAPO when an inertial frame is the requested output frame. Light time only correction." */, 166);
+        _TestUtil.TCASE(__text + 358872 /* "Make sure that SPKEZP returns the same thing as the combination of SPKSSB and SPKAPO when an inertial frame is the requested output frame. Light time only correction." */, 166);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, _text + 141624 /* "LT" */, 2, Arg(&_i2, 399001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, __text + 141624 /* "LT" */, 2, Arg(&__i2, 399001), state, &lt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399001), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPO(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, sobs, _text + 141624 /* "LT" */, 2, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399001), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPO(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, sobs, __text + 141624 /* "LT" */, 2, estate, &elt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 1192 /* "=" */, 1, estate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 1192 /* "=" */, 1, &elt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 1192 /* "=" */, 1, estate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 1192 /* "=" */, 1, &elt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 358120 /* "Repeat the previous test for the transmission case." */, 51);
+        _TestUtil.TCASE(__text + 358120 /* "Repeat the previous test for the transmission case." */, 51);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, _text + 141640 /* "XLT" */, 3, Arg(&_i2, 399001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, __text + 141640 /* "XLT" */, 3, Arg(&__i2, 399001), state, &lt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399001), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPO(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, sobs, _text + 141640 /* "XLT" */, 3, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399001), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPO(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, sobs, __text + 141640 /* "XLT" */, 3, estate, &elt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 1192 /* "=" */, 1, estate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 1192 /* "=" */, 1, &elt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 1192 /* "=" */, 1, estate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 1192 /* "=" */, 1, &elt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 359040 /* "Make sure that SPKEZP returns the same thing as the combination of SPKSSB and SPKAPO when an inertial frame is the requested output frame. Converged Newtonian plus stellar aberation" */, 181);
+        _TestUtil.TCASE(__text + 359040 /* "Make sure that SPKEZP returns the same thing as the combination of SPKSSB and SPKAPO when an inertial frame is the requested output frame. Converged Newtonian plus stellar aberation" */, 181);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, _text + 141664 /* "CN+S" */, 4, Arg(&_i2, 399001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, __text + 141664 /* "CN+S" */, 4, Arg(&__i2, 399001), state, &lt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399001), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPO(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, sobs, _text + 141664 /* "CN+S" */, 4, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399001), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPO(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, sobs, __text + 141664 /* "CN+S" */, 4, estate, &elt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 1192 /* "=" */, 1, estate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 1192 /* "=" */, 1, &elt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 1192 /* "=" */, 1, estate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 1192 /* "=" */, 1, &elt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 358120 /* "Repeat the previous test for the transmission case." */, 51);
+        _TestUtil.TCASE(__text + 358120 /* "Repeat the previous test for the transmission case." */, 51);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, _text + 141680 /* "XCN+S" */, 5, Arg(&_i2, 399001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, __text + 141680 /* "XCN+S" */, 5, Arg(&__i2, 399001), state, &lt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 399001), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPO(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, sobs, _text + 141680 /* "XCN+S" */, 5, estate, &elt);
+        _SpiceLib.SPKSSB(Arg(&__i1, 399001), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPO(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, sobs, __text + 141680 /* "XCN+S" */, 5, estate, &elt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 1192 /* "=" */, 1, estate, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 1192 /* "=" */, 1, &elt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 1192 /* "=" */, 1, estate, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 1192 /* "=" */, 1, &elt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 359224 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. " */, 105);
+        _TestUtil.TCASE(__text + 359224 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. " */, 105);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141664 /* "CN+S" */, 4, Arg(&_i2, 301001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, __text + 141664 /* "CN+S" */, 4, Arg(&__i2, 301001), state, &lt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 401001), &et, _text /* "J2000" */, 5, sobs, _text + 141664 /* "CN+S" */, 4, istate, &elt);
-        _SpiceLib.SPKAPP(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, sobs, _text + 141664 /* "CN+S" */, 4, tstate, &clt);
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_d1, et - clt), xform);
+        _SpiceLib.SPKSSB(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 401001), &et, __text /* "J2000" */, 5, sobs, __text + 141664 /* "CN+S" */, 4, istate, &elt);
+        _SpiceLib.SPKAPP(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, sobs, __text + 141664 /* "CN+S" */, 4, tstate, &clt);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__d1, et - clt), xform);
 
-        _SpiceLib.MXVG(xform, istate, Arg(&_i1, 6), Arg(&_i2, 6), estate);
+        _SpiceLib.MXVG(xform, istate, Arg(&__i1, 6), Arg(&__i2, 6), estate);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 3), Arg(&_d1, 1E-11), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 3), Arg(&__d1, 1E-11), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-12), ok);
 
-        _TestUtil.TCASE(_text + 358120 /* "Repeat the previous test for the transmission case." */, 51);
+        _TestUtil.TCASE(__text + 358120 /* "Repeat the previous test for the transmission case." */, 51);
 
-        _SpiceLib.SPKEZP(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141680 /* "XCN+S" */, 5, Arg(&_i2, 301001), state, &lt);
+        _SpiceLib.SPKEZP(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, __text + 141680 /* "XCN+S" */, 5, Arg(&__i2, 301001), state, &lt);
 
-        _SpiceLib.SPKSSB(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, sobs);
-        _SpiceLib.SPKAPP(Arg(&_i1, 401001), &et, _text /* "J2000" */, 5, sobs, _text + 141680 /* "XCN+S" */, 5, istate, &elt);
-        _SpiceLib.SPKAPP(Arg(&_i1, 399), &et, _text /* "J2000" */, 5, sobs, _text + 141680 /* "XCN+S" */, 5, tstate, &clt);
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_d1, et + clt), xform);
+        _SpiceLib.SPKSSB(Arg(&__i1, 301001), &et, __text /* "J2000" */, 5, sobs);
+        _SpiceLib.SPKAPP(Arg(&__i1, 401001), &et, __text /* "J2000" */, 5, sobs, __text + 141680 /* "XCN+S" */, 5, istate, &elt);
+        _SpiceLib.SPKAPP(Arg(&__i1, 399), &et, __text /* "J2000" */, 5, sobs, __text + 141680 /* "XCN+S" */, 5, tstate, &clt);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__d1, et + clt), xform);
 
-        _SpiceLib.MXVG(xform, istate, Arg(&_i1, 6), Arg(&_i2, 6), estate);
+        _SpiceLib.MXVG(xform, istate, Arg(&__i1, 6), Arg(&__i2, 6), estate);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, estate, Arg(&_i1, 3), Arg(&_d1, 1E-12), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &elt, Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, estate, Arg(&__i1, 3), Arg(&__d1, 1E-12), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &elt, Arg(&__d1, 1E-12), ok);
 
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil.KILFIL(_text + 357848 /* "phoenix2.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 357848 /* "phoenix2.bsp" */, 12);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -299,14 +299,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKEZP_scoped(int* ok)
     {
         // F_SPKEZP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKEZP_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

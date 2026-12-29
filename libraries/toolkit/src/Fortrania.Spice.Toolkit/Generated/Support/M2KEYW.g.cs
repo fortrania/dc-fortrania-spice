@@ -33,32 +33,32 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2KEYW()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(688);
-        byte* quick = _state + 36;
-        int* checks = (int*)(_state + 116);
-        int* pntrs = (int*)(_state + 196);
-        byte* slow = _state + 280;
-        Assign(quick, 4, _text + 1736 /* ")" */, 1);
-        Assign(quick + 4, 4, _text + 48280 /* "@alp" */, 4);
-        Assign(quick + 8, 4, _text + 48288 /* "@bod" */, 4);
-        Assign(quick + 12, 4, _text + 48296 /* "@cal" */, 4);
-        Assign(quick + 16, 4, _text + 44080 /* "@day" */, 4);
-        Assign(quick + 20, 4, _text + 44368 /* "@end" */, 4);
-        Assign(quick + 24, 4, _text + 48304 /* "@eng" */, 4);
-        Assign(quick + 28, 4, _text + 48312 /* "@epo" */, 4);
-        Assign(quick + 32, 4, _text + 43912 /* "@int" */, 4);
-        Assign(quick + 36, 4, _text + 48320 /* "@mon" */, 4);
-        Assign(quick + 40, 4, _text + 48328 /* "@nam" */, 4);
-        Assign(quick + 44, 4, _text + 48336 /* "@num" */, 4);
-        Assign(quick + 48, 4, _text + 48344 /* "@the" */, 4);
-        Assign(quick + 52, 4, _text + 48352 /* "@tim" */, 4);
-        Assign(quick + 56, 4, _text + 48360 /* "@uni" */, 4);
-        Assign(quick + 60, 4, _text + 48368 /* "@wor" */, 4);
-        Assign(quick + 64, 4, _text + 48376 /* "@yea" */, 4);
-        Assign(quick + 68, 4, _text + 48384 /* "{" */, 1);
-        Assign(quick + 72, 4, _text + 46592 /* "|" */, 1);
-        Assign(quick + 76, 4, _text + 46504 /* "}" */, 1);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(688);
+        byte* quick = __state + 36;
+        int* checks = (int*)(__state + 116);
+        int* pntrs = (int*)(__state + 196);
+        byte* slow = __state + 280;
+        Assign(quick, 4, __text + 1736 /* ")" */, 1);
+        Assign(quick + 4, 4, __text + 48280 /* "@alp" */, 4);
+        Assign(quick + 8, 4, __text + 48288 /* "@bod" */, 4);
+        Assign(quick + 12, 4, __text + 48296 /* "@cal" */, 4);
+        Assign(quick + 16, 4, __text + 44080 /* "@day" */, 4);
+        Assign(quick + 20, 4, __text + 44368 /* "@end" */, 4);
+        Assign(quick + 24, 4, __text + 48304 /* "@eng" */, 4);
+        Assign(quick + 28, 4, __text + 48312 /* "@epo" */, 4);
+        Assign(quick + 32, 4, __text + 43912 /* "@int" */, 4);
+        Assign(quick + 36, 4, __text + 48320 /* "@mon" */, 4);
+        Assign(quick + 40, 4, __text + 48328 /* "@nam" */, 4);
+        Assign(quick + 44, 4, __text + 48336 /* "@num" */, 4);
+        Assign(quick + 48, 4, __text + 48344 /* "@the" */, 4);
+        Assign(quick + 52, 4, __text + 48352 /* "@tim" */, 4);
+        Assign(quick + 56, 4, __text + 48360 /* "@uni" */, 4);
+        Assign(quick + 60, 4, __text + 48368 /* "@wor" */, 4);
+        Assign(quick + 64, 4, __text + 48376 /* "@yea" */, 4);
+        Assign(quick + 68, 4, __text + 48384 /* "{" */, 1);
+        Assign(quick + 72, 4, __text + 46592 /* "|" */, 1);
+        Assign(quick + 76, 4, __text + 46504 /* "}" */, 1);
         checks[1] = 2;
         new Span<int>(checks + 2, 4).Fill(1);
         checks[6] = 2;
@@ -84,33 +84,33 @@ public unsafe partial class Support
         pntrs[14] = 21;
         pntrs[15] = 23;
         new Span<int>(pntrs + 16, 4).Fill(25);
-        Assign(slow, 16, _text + 44064 /* "@alpha" */, 6);
-        Assign(slow + 16, 16, _text + 48392 /* "@alpha(%*)" */, 10);
-        Assign(slow + 32, 16, _text + 44072 /* "@body" */, 5);
-        Assign(slow + 48, 16, _text + 44184 /* "@calendar" */, 9);
-        Assign(slow + 64, 16, _text + 44080 /* "@day" */, 4);
-        Assign(slow + 80, 16, _text + 44368 /* "@end" */, 4);
-        Assign(slow + 96, 16, _text + 44088 /* "@english" */, 8);
-        Assign(slow + 112, 16, _text + 48408 /* "@english(%*)" */, 12);
-        Assign(slow + 128, 16, _text + 44104 /* "@epoch" */, 6);
-        Assign(slow + 144, 16, _text + 43912 /* "@int" */, 4);
-        Assign(slow + 160, 16, _text + 48424 /* "@int(*:*)" */, 9);
-        Assign(slow + 176, 16, _text + 44112 /* "@month" */, 6);
-        Assign(slow + 192, 16, _text + 48440 /* "@month(%*)" */, 10);
-        Assign(slow + 208, 16, _text + 44120 /* "@name" */, 5);
-        Assign(slow + 224, 16, _text + 48456 /* "@name(%*)" */, 9);
-        Assign(slow + 240, 16, _text + 44008 /* "@number" */, 7);
-        Assign(slow + 256, 16, _text + 48472 /* "@number(*:*)" */, 12);
-        Assign(slow + 272, 16, _text + 46512 /* "@then" */, 5);
-        Assign(slow + 288, 16, _text + 48488 /* "@then(%*)" */, 9);
-        Assign(slow + 304, 16, _text + 44128 /* "@time" */, 5);
-        Assign(slow + 320, 16, _text + 44016 /* "@unit" */, 5);
-        Assign(slow + 336, 16, _text + 48504 /* "@unit(%*)" */, 9);
-        Assign(slow + 352, 16, _text + 44144 /* "@word" */, 5);
-        Assign(slow + 368, 16, _text + 48520 /* "@word(%*)" */, 9);
-        Assign(slow + 384, 16, _text + 44136 /* "@year" */, 5);
-        _state_M2KEYW = _state;
-        return _state;
+        Assign(slow, 16, __text + 44064 /* "@alpha" */, 6);
+        Assign(slow + 16, 16, __text + 48392 /* "@alpha(%*)" */, 10);
+        Assign(slow + 32, 16, __text + 44072 /* "@body" */, 5);
+        Assign(slow + 48, 16, __text + 44184 /* "@calendar" */, 9);
+        Assign(slow + 64, 16, __text + 44080 /* "@day" */, 4);
+        Assign(slow + 80, 16, __text + 44368 /* "@end" */, 4);
+        Assign(slow + 96, 16, __text + 44088 /* "@english" */, 8);
+        Assign(slow + 112, 16, __text + 48408 /* "@english(%*)" */, 12);
+        Assign(slow + 128, 16, __text + 44104 /* "@epoch" */, 6);
+        Assign(slow + 144, 16, __text + 43912 /* "@int" */, 4);
+        Assign(slow + 160, 16, __text + 48424 /* "@int(*:*)" */, 9);
+        Assign(slow + 176, 16, __text + 44112 /* "@month" */, 6);
+        Assign(slow + 192, 16, __text + 48440 /* "@month(%*)" */, 10);
+        Assign(slow + 208, 16, __text + 44120 /* "@name" */, 5);
+        Assign(slow + 224, 16, __text + 48456 /* "@name(%*)" */, 9);
+        Assign(slow + 240, 16, __text + 44008 /* "@number" */, 7);
+        Assign(slow + 256, 16, __text + 48472 /* "@number(*:*)" */, 12);
+        Assign(slow + 272, 16, __text + 46512 /* "@then" */, 5);
+        Assign(slow + 288, 16, __text + 48488 /* "@then(%*)" */, 9);
+        Assign(slow + 304, 16, __text + 44128 /* "@time" */, 5);
+        Assign(slow + 320, 16, __text + 44016 /* "@unit" */, 5);
+        Assign(slow + 336, 16, __text + 48504 /* "@unit(%*)" */, 9);
+        Assign(slow + 352, 16, __text + 44144 /* "@word" */, 5);
+        Assign(slow + 368, 16, __text + 48520 /* "@word(%*)" */, 9);
+        Assign(slow + 384, 16, __text + 44136 /* "@year" */, 5);
+        _state_M2KEYW = __state;
+        return __state;
     }
 
     // $Procedure      M2KEYW ( Determine whether or not a word is a keyword )
@@ -280,29 +280,29 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nquick = 20;
-        byte* _state = _state_M2KEYW;
-        if (_state == null)
+        byte* __state = _state_M2KEYW;
+        if (__state == null)
         {
-            _state = _load_M2KEYW();
+            __state = _load_M2KEYW();
         }
-        int* end = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        int* j = (int*)(_state + 8);
-        int* k = (int*)(_state + 12);
-        int* l = (int*)(_state + 16);
-        int* lbrace = (int*)(_state + 20);
-        int* rbrace = (int*)(_state + 24);
-        int* blank = (int*)(_state + 28);
-        byte* cword = _state + 32;
-        byte* quick = _state + 36;
-        int* checks = (int*)(_state + 116);
-        int* pntrs = (int*)(_state + 196);
-        byte* slow = _state + 280;
-        int* match = (int*)(_state + 680);
+        int* end = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        int* j = (int*)(__state + 8);
+        int* k = (int*)(__state + 12);
+        int* l = (int*)(__state + 16);
+        int* lbrace = (int*)(__state + 20);
+        int* rbrace = (int*)(__state + 24);
+        int* blank = (int*)(__state + 28);
+        byte* cword = __state + 32;
+        byte* quick = __state + 36;
+        int* checks = (int*)(__state + 116);
+        int* pntrs = (int*)(__state + 196);
+        byte* slow = __state + 280;
+        int* match = (int*)(__state + 680);
         int m2keyw = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int end_value = *end;
         int i_value = *i;
@@ -314,7 +314,7 @@ public unsafe partial class Support
         int blank_value = *blank;
         int match_value = *match;
         Assign(cword, 4, word, word_len);
-        i_value = _SpiceLib.BSRCHC(cword, 4, Arg(&_i1, nquick), quick, 4);
+        i_value = _SpiceLib.BSRCHC(cword, 4, Arg(&__i1, nquick), quick, 4);
 
         if (i_value == 0)
         {
@@ -336,9 +336,9 @@ public unsafe partial class Support
         // a parsing qualifier.  First locate the last non-blank character
         // of the word.
         //
-        lbrace_value = (int)(_text + 48536 /* "[" */)[0];
-        rbrace_value = (int)(_text + 48544 /* "]" */)[0];
-        blank_value = (int)(_text + 48 /* " " */)[0];
+        lbrace_value = (int)(__text + 48536 /* "[" */)[0];
+        rbrace_value = (int)(__text + 48544 /* "]" */)[0];
+        blank_value = (int)(__text + 48 /* " " */)[0];
         end_value = word_len;
 
         while (end_value > 1 && (int)(word + end_value - 1)[0] == blank_value)
@@ -381,7 +381,7 @@ public unsafe partial class Support
 
         while ((j_value <= checks[i_value - 1]) && !(match_value != 0))
         {
-            match_value = _SpiceLib.MATCHW(word, end_value, slow + (k_value - 1) * 16, 16, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1) ? 1 : 0;
+            match_value = _SpiceLib.MATCHW(word, end_value, slow + (k_value - 1) * 16, 16, __text + 1744 /* "*" */, 1, __text + 48552 /* "%" */, 1) ? 1 : 0;
             m2keyw = !(match_value != 0) ? 1 : 0;
 
             k_value = k_value + 1;

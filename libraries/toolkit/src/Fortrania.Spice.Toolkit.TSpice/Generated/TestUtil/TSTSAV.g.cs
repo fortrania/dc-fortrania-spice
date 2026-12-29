@@ -33,18 +33,18 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTSAV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(496);
-        byte* myver = _state + 0;
-        byte* myenv = _state + 80;
-        byte* mytime = _state + 160;
-        byte* myfile = _state + 240;
-        Assign(myver, 80, _text + 248 /* " " */, 1);
-        Assign(myenv, 80, _text + 248 /* " " */, 1);
-        Assign(mytime, 80, _text + 248 /* " " */, 1);
-        Assign(myfile, 255, _text + 248 /* " " */, 1);
-        _state_TSTSAV = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(496);
+        byte* myver = __state + 0;
+        byte* myenv = __state + 80;
+        byte* mytime = __state + 160;
+        byte* myfile = __state + 240;
+        Assign(myver, 80, __text + 248 /* " " */, 1);
+        Assign(myenv, 80, __text + 248 /* " " */, 1);
+        Assign(mytime, 80, __text + 248 /* " " */, 1);
+        Assign(myfile, 255, __text + 248 /* " " */, 1);
+        _state_TSTSAV = __state;
+        return __state;
     }
 
     // $Procedure      TSTSAV ( Save test info )
@@ -160,14 +160,14 @@ public unsafe partial class TestUtil
         // -&
 
 
-        byte* _state = _state_TSTSAV;
-        if (_state == null)
+        byte* __state = _state_TSTSAV;
+        if (__state == null)
         {
-            _state = _load_TSTSAV();
+            __state = _load_TSTSAV();
         }
-        byte* myver = _state + 0;
-        byte* myenv = _state + 80;
-        byte* mytime = _state + 160;
+        byte* myver = __state + 0;
+        byte* myenv = __state + 80;
+        byte* mytime = __state + 160;
         Assign(myenv, 80, env, env_len);
         Assign(myver, 80, versn, versn_len);
         Assign(mytime, 80, time, time_len);
@@ -180,14 +180,14 @@ public unsafe partial class TestUtil
     //
     public void TSTGET(byte* env, int env_len, byte* versn, int versn_len, byte* time, int time_len)
     {
-        byte* _state = _state_TSTSAV;
-        if (_state == null)
+        byte* __state = _state_TSTSAV;
+        if (__state == null)
         {
-            _state = _load_TSTSAV();
+            __state = _load_TSTSAV();
         }
-        byte* myver = _state + 0;
-        byte* myenv = _state + 80;
-        byte* mytime = _state + 160;
+        byte* myver = __state + 0;
+        byte* myenv = __state + 80;
+        byte* mytime = __state + 160;
         Assign(env, env_len, myenv, 80);
         Assign(versn, versn_len, myver, 80);
         Assign(time, time_len, mytime, 80);
@@ -199,12 +199,12 @@ public unsafe partial class TestUtil
     //
     public void TSTSLF(byte* env, int env_len)
     {
-        byte* _state = _state_TSTSAV;
-        if (_state == null)
+        byte* __state = _state_TSTSAV;
+        if (__state == null)
         {
-            _state = _load_TSTSAV();
+            __state = _load_TSTSAV();
         }
-        byte* myfile = _state + 240;
+        byte* myfile = __state + 240;
         Assign(myfile, 255, env, env_len);
         return;
     }
@@ -215,12 +215,12 @@ public unsafe partial class TestUtil
     //
     public void TSTGLF(byte* env, int env_len)
     {
-        byte* _state = _state_TSTSAV;
-        if (_state == null)
+        byte* __state = _state_TSTSAV;
+        if (__state == null)
         {
-            _state = _load_TSTSAV();
+            __state = _load_TSTSAV();
         }
-        byte* myfile = _state + 240;
+        byte* myfile = __state + 240;
         Assign(env, env_len, myfile, 255);
         return;
     }

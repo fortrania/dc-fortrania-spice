@@ -382,24 +382,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        byte* arch = _locals + 80;
-        byte* kertyp = _locals + 160;
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        byte* arch = __locals + 80;
+        byte* kertyp = __locals + 160;
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         int handle = 0;
-        int* ic = (int*)(_locals + 56);
+        int* ic = (int*)(__locals + 56);
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -409,7 +409,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 89368 /* "PCKFRM" */, 6);
+        _CHKIN_core(__text + 89368 /* "PCKFRM" */, 6);
 
         //
         // See whether GETFAT thinks we've got a PCK file.
@@ -418,35 +418,35 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 89368 /* "PCKFRM" */, 6);
+            _CHKOUT_core(__text + 89368 /* "PCKFRM" */, 6);
             return;
         }
 
-        if (IsEqual(arch, 80, _text + 7312 /* "XFR" */, 3))
+        if (IsEqual(arch, 80, __text + 7312 /* "XFR" */, 3))
         {
-            SETMSG(_text + 88480 /* "Input file # has architecture #. The file must be a binary PCK file to be readable by this routine.  If the input file is an PCK file in transfer format, run TOBIN on the file to convert it to binary format." */, 207);
-            _ERRCH_core(_text + 992 /* "#" */, 1, pckfnm, pckfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 80);
-            SIGERR(_text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
-            _CHKOUT_core(_text + 89368 /* "PCKFRM" */, 6);
+            SETMSG(__text + 88480 /* "Input file # has architecture #. The file must be a binary PCK file to be readable by this routine.  If the input file is an PCK file in transfer format, run TOBIN on the file to convert it to binary format." */, 207);
+            _ERRCH_core(__text + 992 /* "#" */, 1, pckfnm, pckfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 80);
+            SIGERR(__text + 7528 /* "SPICE(INVALIDFORMAT)" */, 20);
+            _CHKOUT_core(__text + 89368 /* "PCKFRM" */, 6);
             return;
         }
-        else if (!IsEqual(arch, 80, _text + 7552 /* "DAF" */, 3))
+        else if (!IsEqual(arch, 80, __text + 7552 /* "DAF" */, 3))
         {
-            SETMSG(_text + 88688 /* "Input file # has architecture #. The file must be a binary PCK file to be readable by this routine.  Binary PCK files have DAF architecture.  If you expected the file to be a binary PCK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 343);
-            _ERRCH_core(_text + 992 /* "#" */, 1, pckfnm, pckfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 80);
-            SIGERR(_text + 7904 /* "SPICE(INVALIDARCHTYPE)" */, 22);
-            _CHKOUT_core(_text + 89368 /* "PCKFRM" */, 6);
+            SETMSG(__text + 88688 /* "Input file # has architecture #. The file must be a binary PCK file to be readable by this routine.  Binary PCK files have DAF architecture.  If you expected the file to be a binary PCK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 343);
+            _ERRCH_core(__text + 992 /* "#" */, 1, pckfnm, pckfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 80);
+            SIGERR(__text + 7904 /* "SPICE(INVALIDARCHTYPE)" */, 22);
+            _CHKOUT_core(__text + 89368 /* "PCKFRM" */, 6);
             return;
         }
-        else if (!IsEqual(kertyp, 80, _text + 77904 /* "PCK" */, 3))
+        else if (!IsEqual(kertyp, 80, __text + 77904 /* "PCK" */, 3))
         {
-            SETMSG(_text + 89032 /* "Input file # has file type #. The file must be a binary PCK file to be readable by this routine. If you expected the file to be a binary PCK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 298);
-            _ERRCH_core(_text + 992 /* "#" */, 1, pckfnm, pckfnm_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kertyp, 80);
-            SIGERR(_text + 8240 /* "SPICE(INVALIDFILETYPE)" */, 22);
-            _CHKOUT_core(_text + 89368 /* "PCKFRM" */, 6);
+            SETMSG(__text + 89032 /* "Input file # has file type #. The file must be a binary PCK file to be readable by this routine. If you expected the file to be a binary PCK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 298);
+            _ERRCH_core(__text + 992 /* "#" */, 1, pckfnm, pckfnm_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kertyp, 80);
+            SIGERR(__text + 8240 /* "SPICE(INVALIDFILETYPE)" */, 22);
+            _CHKOUT_core(__text + 89368 /* "PCKFRM" */, 6);
             return;
         }
 
@@ -457,7 +457,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 89368 /* "PCKFRM" */, 6);
+            _CHKOUT_core(__text + 89368 /* "PCKFRM" */, 6);
             return;
         }
 
@@ -481,7 +481,7 @@ public unsafe partial class SpiceLib
             // Fetch and unpack the segment descriptor.
             //
             DAFGS(descr);
-            _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+            _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
             //
             // Insert the current ID code into the output set.
@@ -498,7 +498,7 @@ public unsafe partial class SpiceLib
         //
         DAFCLS(&handle);
 
-        _CHKOUT_core(_text + 89368 /* "PCKFRM" */, 6);
+        _CHKOUT_core(__text + 89368 /* "PCKFRM" */, 6);
         return;
     }
 
@@ -506,14 +506,14 @@ public unsafe partial class SpiceLib
     private void _PCKFRM_scoped(byte* pckfnm, int pckfnm_len, int* ids)
     {
         // PCKFRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKFRM_core(pckfnm, pckfnm_len, ids);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

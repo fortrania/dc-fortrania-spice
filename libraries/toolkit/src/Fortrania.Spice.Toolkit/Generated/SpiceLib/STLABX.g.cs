@@ -376,14 +376,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 139496;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 139496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* negvel = (double*)_locals;
+        double* negvel = (double*)__locals;
 
         //
         // Standard SPICE error handling.
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 127760 /* "STLABX" */, 6);
+            _CHKIN_core(__text + 127760 /* "STLABX" */, 6);
         }
 
         //
@@ -407,7 +407,7 @@ public unsafe partial class SpiceLib
 
         _STELAB_core(pobj, negvel, corpos);
 
-        _CHKOUT_core(_text + 127760 /* "STLABX" */, 6);
+        _CHKOUT_core(__text + 127760 /* "STLABX" */, 6);
         return;
     }
 
@@ -415,14 +415,14 @@ public unsafe partial class SpiceLib
     private void _STLABX_scoped(double* pobj, double* vobs, double* corpos)
     {
         // STLABX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STLABX_core(pobj, vobs, corpos);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

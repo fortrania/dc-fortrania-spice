@@ -209,16 +209,16 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int room = 10;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        int* best = (int*)_locals;
-        int* scores = (int*)(_locals + 64);
+        int* best = (int*)__locals;
+        int* scores = (int*)(__locals + 64);
         int b = 0;
         int bst = 0;
         int cutoff = 0;
@@ -230,25 +230,25 @@ public unsafe partial class Support
         int ptr = 0;
         int found = 0;
         int unknwn = 0;
-        byte* keywrd = _locals + 128;
-        byte* mssg = _locals + 160;
-        int _i1 = 0;
+        byte* keywrd = __locals + 128;
+        byte* mssg = __locals + 160;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
-            Assign(error, error_len, _text + 43072 /* "M2CHCK: The function RETURN was set to .TRUE. This situation is not supposed to happen." */, 87);
+            Assign(error, error_len, __text + 43072 /* "M2CHCK: The function RETURN was set to .TRUE. This situation is not supposed to happen." */, 87);
             return;
         }
 
         //
         // Initialize the cell BEST and SCORES.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, room), best);
-        _SpiceLib.SSIZEI(Arg(&_i1, room), scores);
+        _SpiceLib.SSIZEI(Arg(&__i1, room), best);
+        _SpiceLib.SSIZEI(Arg(&__i1, room), scores);
 
         //
         // Get the first word of the input string.
         //
-        _SpiceLib.FNDNWD(statmn, statmn_len, Arg(&_i1, 1), &b, &e);
+        _SpiceLib.FNDNWD(statmn, statmn_len, Arg(&__i1, 1), &b, &e);
         _SpiceLib.UCASE(statmn + b - 1, e - b + 1, keywrd, 32);
 
         //
@@ -281,9 +281,9 @@ public unsafe partial class Support
 
             if (unknwn != 0)
             {
-                Assign(error, error_len, _text + 43160 /* "Sorry but I didn't recognize the word" */, 37);
-                _SpiceLib.SUFFIX(keywrd, 32, Arg(&_i1, 1), error, error_len);
-                _SpiceLib.SUFFIX(_text + 43200 /* "as the beginning of any valid statement. " */, 41, Arg(&_i1, 1), error, error_len);
+                Assign(error, error_len, __text + 43160 /* "Sorry but I didn't recognize the word" */, 37);
+                _SpiceLib.SUFFIX(keywrd, 32, Arg(&__i1, 1), error, error_len);
+                _SpiceLib.SUFFIX(__text + 43200 /* "as the beginning of any valid statement. " */, 41, Arg(&__i1, 1), error, error_len);
                 return;
             }
 
@@ -292,8 +292,8 @@ public unsafe partial class Support
             //
             mxscor = 0;
 
-            int _last1 = _SpiceLib.CARDI(best);
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = _SpiceLib.CARDI(best);
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (scores[i + 5] > mxscor)
                 {
@@ -313,9 +313,9 @@ public unsafe partial class Support
         //
         META_2(statmn, statmn_len, synval + (ptr + 5) * synval_len, synval_len, &n, synval, synval_len, &bst, error, error_len);
 
-        if (!IsEqual(error, error_len, _text + 48 /* " " */, 1))
+        if (!IsEqual(error, error_len, __text + 48 /* " " */, 1))
         {
-            _SpiceLib.PREFIX(_text + 43248 /* "M2CHCK:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
+            _SpiceLib.PREFIX(__text + 43248 /* "M2CHCK:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
         }
 
         return;
@@ -325,14 +325,14 @@ public unsafe partial class Support
     private void _M2CHCK_scoped(byte* statmn, int statmn_len, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len, byte* error, int error_len)
     {
         // M2CHCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2CHCK_core(statmn, statmn_len, synkey, synkey_len, synptr, synval, synval_len, error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

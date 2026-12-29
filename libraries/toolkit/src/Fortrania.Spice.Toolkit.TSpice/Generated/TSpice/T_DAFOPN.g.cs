@@ -149,7 +149,7 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
         int iostat = 0;
 
@@ -162,7 +162,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 632112 /* "T_DAFOPN" */, 8);
+            _SpiceLib.CHKIN(__text + 632112 /* "T_DAFOPN" */, 8);
         }
 
         //
@@ -185,15 +185,15 @@ public unsafe partial class TSpiceMain
         //
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 632128 /* "Unable to open file, #.  IOSTAT was #." */, 38);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, fname, fname_len);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
-            _SpiceLib.CHKOUT(_text + 632112 /* "T_DAFOPN" */, 8);
+            _SpiceLib.SETMSG(__text + 632128 /* "Unable to open file, #.  IOSTAT was #." */, 38);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, fname, fname_len);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
+            _SpiceLib.CHKOUT(__text + 632112 /* "T_DAFOPN" */, 8);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 632112 /* "T_DAFOPN" */, 8);
+        _SpiceLib.CHKOUT(__text + 632112 /* "T_DAFOPN" */, 8);
         return;
     }
 }

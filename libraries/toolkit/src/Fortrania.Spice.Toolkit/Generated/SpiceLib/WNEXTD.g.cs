@@ -203,7 +203,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int i = 0;
 
@@ -216,7 +216,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 148568 /* "WNEXTD" */, 6);
+            CHKIN(__text + 148568 /* "WNEXTD" */, 6);
         }
 
         //
@@ -232,28 +232,28 @@ public unsafe partial class SpiceLib
         //
         if (*side == 'L' || *side == 'l')
         {
-            int _last1 = card;
-            for (i = 1; i <= _last1; i += 2)
+            int __last1 = card;
+            for (i = 1; i <= __last1; i += 2)
             {
                 window[i + 1 + 5] = window[i + 5];
             }
         }
         else if (*side == 'R' || *side == 'r')
         {
-            int _last2 = card;
-            for (i = 1; i <= _last2; i += 2)
+            int __last2 = card;
+            for (i = 1; i <= __last2; i += 2)
             {
                 window[i + 5] = window[i + 1 + 5];
             }
         }
         else
         {
-            SETMSG(_text + 148576 /* "SIDE was *." */, 11);
-            ERRCH(_text + 600 /* "*" */, 1, side, 1);
-            SIGERR(_text + 148592 /* "SPICE(INVALIDENDPNTSPEC)" */, 24);
+            SETMSG(__text + 148576 /* "SIDE was *." */, 11);
+            ERRCH(__text + 600 /* "*" */, 1, side, 1);
+            SIGERR(__text + 148592 /* "SPICE(INVALIDENDPNTSPEC)" */, 24);
         }
 
-        CHKOUT(_text + 148568 /* "WNEXTD" */, 6);
+        CHKOUT(__text + 148568 /* "WNEXTD" */, 6);
         return;
     }
 }

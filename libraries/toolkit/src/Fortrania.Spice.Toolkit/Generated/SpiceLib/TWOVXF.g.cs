@@ -522,14 +522,14 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        double* xi = (double*)_locals;
+        double* xi = (double*)__locals;
 
         //
         // Standard SPICE error handling
@@ -539,7 +539,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 146360 /* "TWOVXF" */, 6);
+        _CHKIN_core(__text + 146360 /* "TWOVXF" */, 6);
 
         //
         // Get the matrix XI that transforms states from the frame
@@ -552,7 +552,7 @@ public unsafe partial class SpiceLib
         //
         INVSTM(xi, xform);
 
-        _CHKOUT_core(_text + 146360 /* "TWOVXF" */, 6);
+        _CHKOUT_core(__text + 146360 /* "TWOVXF" */, 6);
         return;
     }
 
@@ -560,14 +560,14 @@ public unsafe partial class SpiceLib
     private void _TWOVXF_scoped(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
         // TWOVXF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TWOVXF_core(axdef, indexa, plndef, indexp, xform);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

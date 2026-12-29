@@ -149,57 +149,57 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-12;
         double val = 0;
         double colat = 0;
         double lon = 0;
         double mag_log = 0;
         double mag = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[728];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[728];
+            __locals = __onStack;
         }
-        double* vel = (double*)_locals;
-        double* rec1 = (double*)(_locals + 24);
-        double* rec2 = (double*)(_locals + 48);
-        double* crss1 = (double*)(_locals + 72);
-        double* crss2 = (double*)(_locals + 96);
-        double* s1 = (double*)(_locals + 120);
-        double* s2 = (double*)(_locals + 168);
-        double* s1_t = (double*)(_locals + 216);
-        double* s2_t = (double*)(_locals + 264);
-        double* trans = (double*)(_locals + 312);
+        double* vel = (double*)__locals;
+        double* rec1 = (double*)(__locals + 24);
+        double* rec2 = (double*)(__locals + 48);
+        double* crss1 = (double*)(__locals + 72);
+        double* crss2 = (double*)(__locals + 96);
+        double* s1 = (double*)(__locals + 120);
+        double* s2 = (double*)(__locals + 168);
+        double* s1_t = (double*)(__locals + 216);
+        double* s2_t = (double*)(__locals + 264);
+        double* trans = (double*)(__locals + 312);
         int i = 0;
         int seed1 = 0;
         int seed2 = 0;
-        byte* txt = _locals + 600;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* txt = __locals + 600;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 139720 /* "F_DVSEP" */, 7);
+        _TestUtil.TOPEN(__text + 139720 /* "F_DVSEP" */, 7);
 
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil._T_PCK08_core(_text + 139728 /* PCK = "dvsep.pck" */, 9, Arg(&_i1, 0), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_PCK08_core(__text + 139728 /* PCK = "dvsep.pck" */, 9, Arg(&__i1, 0), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 139728 /* PCK = "dvsep.pck" */, 9);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 139728 /* PCK = "dvsep.pck" */, 9);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Case 1
         //
-        _TestUtil.TCASE(_text + 139744 /* "DVSEP overflow." */, 15);
+        _TestUtil.TCASE(__text + 139744 /* "DVSEP overflow." */, 15);
 
         //
         // Two state vectors, one rather odd.
@@ -222,12 +222,12 @@ public unsafe partial class TSpiceMain
         s2[5] = 0.0;
 
         val = _SpiceLib.DVSEP(s1, s2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139760 /* "SPICE(NUMERICOVERFLOW)" */, 22, ok);
 
         //
         // Case 2
         //
-        _TestUtil.TCASE(_text + 139784 /* "DVSEP S1xS2 = 0" */, 15);
+        _TestUtil.TCASE(__text + 139784 /* "DVSEP S1xS2 = 0" */, 15);
 
         s1[0] = 25.0;
         s1[1] = 0.0;
@@ -244,12 +244,12 @@ public unsafe partial class TSpiceMain
         s2[5] = -s1[5];
 
         val = _SpiceLib.DVSEP(s1, s2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Expect a separation angle rate of zero.
         //
-        _TestUtil._CHCKSD_core(_text + 139800 /* "DVSEP S1xS2 = 0 (1)" */, 19, &val, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 139800 /* "DVSEP S1xS2 = 0 (1)" */, 19, &val, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // Case 3
@@ -288,31 +288,31 @@ public unsafe partial class TSpiceMain
         // not referenced against earth rotation at an arbitrary
         // ephemeris time, ET = 0 in this case.
         //
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 6640 /* "IAU_MOON" */, 8, Arg(&_d1, 0.0), trans);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 6640 /* "IAU_MOON" */, 8, Arg(&__d1, 0.0), trans);
 
         //
         // Note, 5000 is also an arbitrary value.
         //
         for (i = 1; i <= 5000; i += 1)
         {
-            Assign(txt, 128, _text + 139824 /* "S1, S2 random test #, MAG_LOG #" */, 31);
+            Assign(txt, 128, __text + 139824 /* "S1, S2 random test #, MAG_LOG #" */, 31);
 
-            _SpiceLib.REPMI(txt, 128, _text + 1000 /* "#" */, 1, &i, txt, 128);
+            _SpiceLib.REPMI(txt, 128, __text + 1000 /* "#" */, 1, &i, txt, 128);
 
-            mag_log = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 25.0), &seed1);
+            mag_log = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 25.0), &seed1);
             mag = Math.Pow(10, mag_log);
 
-            _SpiceLib.REPMD(txt, 128, _text + 1000 /* "#" */, 1, &mag_log, Arg(&_i1, 8), txt, 128);
+            _SpiceLib.REPMD(txt, 128, __text + 1000 /* "#" */, 1, &mag_log, Arg(&__i1, 8), txt, 128);
 
             _TestUtil.TCASE(txt, 128);
 
-            colat = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.PI()), &seed1);
-            lon = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.TWOPI()), &seed2);
+            colat = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.PI()), &seed1);
+            lon = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.TWOPI()), &seed2);
 
             _SpiceLib.SPHREC(&mag, &colat, &lon, rec1);
 
-            colat = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.PI()), &seed1);
-            lon = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.TWOPI()), &seed2);
+            colat = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.PI()), &seed1);
+            lon = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.TWOPI()), &seed2);
 
             _SpiceLib.SPHREC(&mag, &colat, &lon, rec2);
 
@@ -325,30 +325,30 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(&vel[0], &vel[1], &vel[2], &s1[3]);
 
             _SpiceLib.VPACK(&rec2[0], &rec2[1], &rec2[2], &s2[0]);
-            _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &s2[3]);
+            _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &s2[3]);
 
             //
             // Apply the transformation, TRANS, to S1 and S2, creating new
             // vectors without or with fewer zero components, particularly
             // the S2 velocity components.
             //
-            _SpiceLib.MXVG(trans, s1, Arg(&_i1, 6), Arg(&_i2, 6), s1_t);
-            _SpiceLib.MXVG(trans, s2, Arg(&_i1, 6), Arg(&_i2, 6), s2_t);
+            _SpiceLib.MXVG(trans, s1, Arg(&__i1, 6), Arg(&__i2, 6), s1_t);
+            _SpiceLib.MXVG(trans, s2, Arg(&__i1, 6), Arg(&__i2, 6), s2_t);
 
             val = _SpiceLib.DVSEP(s1_t, s2_t);
 
-            _TestUtil._CHCKSD_core(txt, 128, &val, _text + 3432 /* "~" */, 1, Arg(&_d1, -(1.0 / mag)), Arg(&_d2, tight), ok);
+            _TestUtil._CHCKSD_core(txt, 128, &val, __text + 3432 /* "~" */, 1, Arg(&__d1, -(1.0 / mag)), Arg(&__d2, tight), ok);
         }
 
         //
         // Case n
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 139728 /* PCK = "dvsep.pck" */, 9);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 139728 /* PCK = "dvsep.pck" */, 9);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -359,14 +359,14 @@ public unsafe partial class TSpiceMain
     private void _F_DVSEP_scoped(int* ok)
     {
         // F_DVSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DVSEP_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

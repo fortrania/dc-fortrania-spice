@@ -180,7 +180,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int head = 0;
         int tail = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -194,7 +194,7 @@ public unsafe partial class SpiceLib
         //
         // First remove the data...
         //
-        CHKIN(_text + 156400 /* "ZZCLN" */, 5);
+        CHKIN(__text + 156400 /* "ZZCLN" */, 5);
 
         head = datlst[nameat_value - 1];
 
@@ -239,7 +239,7 @@ public unsafe partial class SpiceLib
 
         LNKFSL(&head, &tail, nmpool);
 
-        CHKOUT(_text + 156400 /* "ZZCLN" */, 5);
+        CHKOUT(__text + 156400 /* "ZZCLN" */, 5);
         return;
     }
 }

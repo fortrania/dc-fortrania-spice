@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DLA()
     {
-        byte* _state = _stateMemory.Allocate(18688);
-        _state_F_DLA = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(18688);
+        _state_F_DLA = __state;
+        return __state;
     }
 
     // $Procedure F_DLA ( Test DLA routines )
@@ -176,7 +176,7 @@ public unsafe partial class TSpiceMain
         // platforms.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int veridx = 1;
         const int fmtver = 1000000;
         const int llbidx = 2;
@@ -187,46 +187,46 @@ public unsafe partial class TSpiceMain
         const int cbufsz = 100;
         const int cbufln = 80;
         const int dladsz = 8;
-        byte* _state = _state_F_DLA;
-        if (_state == null)
+        byte* __state = _state_F_DLA;
+        if (__state == null)
         {
-            _state = _load_F_DLA();
+            __state = _load_F_DLA();
         }
-        byte* cdata = _state + 0;
-        byte* label = _state + 8000;
-        byte* xdatac = _state + 8080;
-        double* ddata = (double*)(_state + 16080);
-        double* xdatad = (double*)(_state + 16880);
-        int* dladsc = (int*)(_state + 17680);
-        int* han0 = (int*)(_state + 17712);
-        int* han1 = (int*)(_state + 17716);
-        int* handle = (int*)(_state + 17720);
-        int* i = (int*)(_state + 17724);
-        int* idata = (int*)(_state + 17728);
-        int* j = (int*)(_state + 18128);
-        int* ncadd = (int*)(_state + 18132);
-        int* ncomch = (int*)(_state + 18136);
-        int* nfound = (int*)(_state + 18140);
-        int* nseg = (int*)(_state + 18144);
-        int* nxtdsc = (int*)(_state + 18148);
-        int* prvdsc = (int*)(_state + 18180);
-        int* xbasec = (int*)(_state + 18212);
-        int* xbased = (int*)(_state + 18216);
-        int* xbasei = (int*)(_state + 18220);
-        int* xdatai = (int*)(_state + 18224);
-        int* xbwd = (int*)(_state + 18624);
-        int* xdsc = (int*)(_state + 18628);
-        int* xfwd = (int*)(_state + 18660);
-        int* xsizec = (int*)(_state + 18664);
-        int* xsized = (int*)(_state + 18668);
-        int* xsizei = (int*)(_state + 18672);
-        int* found = (int*)(_state + 18676);
-        int* issame = (int*)(_state + 18680);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
+        byte* cdata = __state + 0;
+        byte* label = __state + 8000;
+        byte* xdatac = __state + 8080;
+        double* ddata = (double*)(__state + 16080);
+        double* xdatad = (double*)(__state + 16880);
+        int* dladsc = (int*)(__state + 17680);
+        int* han0 = (int*)(__state + 17712);
+        int* han1 = (int*)(__state + 17716);
+        int* handle = (int*)(__state + 17720);
+        int* i = (int*)(__state + 17724);
+        int* idata = (int*)(__state + 17728);
+        int* j = (int*)(__state + 18128);
+        int* ncadd = (int*)(__state + 18132);
+        int* ncomch = (int*)(__state + 18136);
+        int* nfound = (int*)(__state + 18140);
+        int* nseg = (int*)(__state + 18144);
+        int* nxtdsc = (int*)(__state + 18148);
+        int* prvdsc = (int*)(__state + 18180);
+        int* xbasec = (int*)(__state + 18212);
+        int* xbased = (int*)(__state + 18216);
+        int* xbasei = (int*)(__state + 18220);
+        int* xdatai = (int*)(__state + 18224);
+        int* xbwd = (int*)(__state + 18624);
+        int* xdsc = (int*)(__state + 18628);
+        int* xfwd = (int*)(__state + 18660);
+        int* xsizec = (int*)(__state + 18664);
+        int* xsized = (int*)(__state + 18668);
+        int* xsizei = (int*)(__state + 18672);
+        int* found = (int*)(__state + 18676);
+        int* issame = (int*)(__state + 18680);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int nfound_value = *nfound;
@@ -250,7 +250,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TOPEN(_text + 122600 /* "F_DLA" */, 5);
+        _TestUtil.TOPEN(__text + 122600 /* "F_DLA" */, 5);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -280,7 +280,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122608 /* "Blank DLA file name" */, 19);
+        _TestUtil.TCASE(__text + 122608 /* "Blank DLA file name" */, 19);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -291,9 +291,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        if (_SpiceLib.EXISTS(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12))
+        if (_SpiceLib.EXISTS(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
+            _SpiceLib.DELFIL(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -303,7 +303,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -317,7 +317,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 1072 /* " " */, 1, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(__text + 1072 /* " " */, 1, __text + 114856 /* "DSK" */, 3, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -327,7 +327,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 107896 /* "SPICE(BLANKFILENAME)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 107896 /* "SPICE(BLANKFILENAME)" */, 20, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -350,7 +350,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122648 /* "File exists" */, 11);
+        _TestUtil.TCASE(__text + 122648 /* "File exists" */, 11);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, __text + 114856 /* "DSK" */, 3, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -384,7 +384,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, han1);
+        _SpiceLib.DLAOPN(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, __text + 114856 /* "DSK" */, 3, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, han1);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -394,7 +394,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 119920 /* "SPICE(FILEOPENFAIL)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 119920 /* "SPICE(FILEOPENFAIL)" */, 19, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -415,7 +415,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DELFIL(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
+        _SpiceLib.DELFIL(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -436,7 +436,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -459,7 +459,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122664 /* "Blank file type" */, 15);
+        _TestUtil.TCASE(__text + 122664 /* "Blank file type" */, 15);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -472,7 +472,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 1072 /* " " */, 1, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, __text + 1072 /* " " */, 1, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -482,7 +482,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 107960 /* "SPICE(BLANKFILETYPE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 107960 /* "SPICE(BLANKFILETYPE)" */, 20, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -505,7 +505,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122680 /* "Non-printing character in file type" */, 35);
+        _TestUtil.TCASE(__text + 122680 /* "Non-printing character in file type" */, 35);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -518,7 +518,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ToCharacter(0), 1, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ToCharacter(0), 1, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 108040 /* "SPICE(ILLEGALCHARACTER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 108040 /* "SPICE(ILLEGALCHARACTER)" */, 23, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122720 /* "Bad comment record count" */, 24);
+        _TestUtil.TCASE(__text + 122720 /* "Bad comment record count" */, 24);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -564,7 +564,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = -1;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, __text + 114856 /* "DSK" */, 3, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -574,7 +574,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122752 /* "SPICE(BADRECORDCOUNT)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122752 /* "SPICE(BADRECORDCOUNT)" */, 21, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -599,7 +599,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122776 /* "Create DLA file without data" */, 28);
+        _TestUtil.TCASE(__text + 122776 /* "Create DLA file without data" */, 28);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -612,7 +612,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, han0);
+        _SpiceLib.DLAOPN(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, __text + 114856 /* "DSK" */, 3, __text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, han0);
 
         //
         // Close file and re-open for read access.
@@ -627,7 +627,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -638,7 +638,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DASOPR(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, han0);
+        _SpiceLib.DASOPR(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12, han0);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -662,7 +662,7 @@ public unsafe partial class TSpiceMain
         //
         // Check DLA version.
         //
-        _SpiceLib.DASRDI(han0, Arg(&_i1, veridx), Arg(&_i2, veridx), idata);
+        _SpiceLib.DASRDI(han0, Arg(&__i1, veridx), Arg(&__i2, veridx), idata);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -692,7 +692,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSI(_text + 122808 /* "DLA version" */, 11, &idata[0], _text + 1192 /* "=" */, 1, Arg(&_i1, fmtver), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 122808 /* "DLA version" */, 11, &idata[0], __text + 1192 /* "=" */, 1, Arg(&__i1, fmtver), Arg(&__i2, 0), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -706,7 +706,7 @@ public unsafe partial class TSpiceMain
         //
         // Check forward and backward pointers.
         //
-        _SpiceLib.DASRDI(han0, Arg(&_i1, llbidx), Arg(&_i2, llbidx), idata);
+        _SpiceLib.DASRDI(han0, Arg(&__i1, llbidx), Arg(&__i2, llbidx), idata);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -716,7 +716,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -736,7 +736,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSI(_text + 122824 /* "Begin ptr" */, 9, &idata[0], _text + 1192 /* "=" */, 1, Arg(&_i1, nulptr), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 122824 /* "Begin ptr" */, 9, &idata[0], __text + 1192 /* "=" */, 1, Arg(&__i1, nulptr), Arg(&__i2, 0), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -747,7 +747,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DASRDI(han0, Arg(&_i1, lleidx), Arg(&_i2, lleidx), idata);
+        _SpiceLib.DASRDI(han0, Arg(&__i1, lleidx), Arg(&__i2, lleidx), idata);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -757,7 +757,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -777,7 +777,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSI(_text + 122840 /* "End ptr" */, 7, &idata[0], _text + 1192 /* "=" */, 1, Arg(&_i1, nulptr), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 122840 /* "End ptr" */, 7, &idata[0], __text + 1192 /* "=" */, 1, Arg(&__i1, nulptr), Arg(&__i2, 0), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -802,7 +802,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122848 /* "Create DLA file with 10 segments." */, 33);
+        _TestUtil.TCASE(__text + 122848 /* "Create DLA file with 10 segments." */, 33);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -817,9 +817,9 @@ public unsafe partial class TSpiceMain
         // Note that we can't use a DSK for these tests, since DSKs don't
         // contain character data.
         //
-        if (_SpiceLib.EXISTS(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12))
+        if (_SpiceLib.EXISTS(__text + 122888 /* DLA1 = "dlatest1.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12);
+            _SpiceLib.DELFIL(__text + 122888 /* DLA1 = "dlatest1.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -829,7 +829,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -847,7 +847,7 @@ public unsafe partial class TSpiceMain
         //
         *ncomch = 4096;
 
-        _SpiceLib.DLAOPN(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122888 /* DLA1 = "dlatest1.dla" */, 12, ncomch, han1);
+        _SpiceLib.DLAOPN(__text + 122888 /* DLA1 = "dlatest1.dla" */, 12, __text + 114856 /* "DSK" */, 3, __text + 122888 /* DLA1 = "dlatest1.dla" */, 12, ncomch, han1);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -857,7 +857,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -873,8 +873,8 @@ public unsafe partial class TSpiceMain
         //
         nseg_value = 10;
 
-        int _last1 = nseg_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = nseg_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             _SpiceLib.DLABNS(han1);
             *i = i_value;
@@ -886,7 +886,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -897,25 +897,25 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            int _last2 = ibufsz - i_value;
-            for (*j = 1; *j <= _last2; *j += 1)
+            int __last2 = ibufsz - i_value;
+            for (*j = 1; *j <= __last2; *j += 1)
             {
                 idata[*j - 1] = 1000 * i_value + *j;
             }
 
-            int _last3 = dbufsz - i_value;
-            for (*j = 1; *j <= _last3; *j += 1)
+            int __last3 = dbufsz - i_value;
+            for (*j = 1; *j <= __last3; *j += 1)
             {
                 ddata[*j - 1] = (double)(1000 * i_value + *j);
             }
 
-            int _last4 = cbufsz - i_value;
-            for (*j = 1; *j <= _last4; *j += 1)
+            int __last4 = cbufsz - i_value;
+            for (*j = 1; *j <= __last4; *j += 1)
             {
-                Assign(cdata + (*j - 1) * 80, 80, _text + 122904 /* "Segment # line #." */, 17);
+                Assign(cdata + (*j - 1) * 80, 80, __text + 122904 /* "Segment # line #." */, 17);
 
                 *i = i_value;
-                _SpiceLib.REPMI(cdata + (*j - 1) * 80, 80, _text + 1000 /* "#" */, 1, i, cdata + (*j - 1) * 80, 80);
+                _SpiceLib.REPMI(cdata + (*j - 1) * 80, 80, __text + 1000 /* "#" */, 1, i, cdata + (*j - 1) * 80, 80);
                 i_value = *i;
                 *i = i_value;
                 *nfound = nfound_value;
@@ -926,7 +926,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
                 xsizei_value = *xsizei;
                 found_value = *found;
 
-                _SpiceLib.REPMI(cdata + (*j - 1) * 80, 80, _text + 1000 /* "#" */, 1, j, cdata + (*j - 1) * 80, 80);
+                _SpiceLib.REPMI(cdata + (*j - 1) * 80, 80, __text + 1000 /* "#" */, 1, j, cdata + (*j - 1) * 80, 80);
                 *i = i_value;
                 *nfound = nfound_value;
                 *nseg = nseg_value;
@@ -947,7 +947,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -958,10 +958,10 @@ public unsafe partial class TSpiceMain
                 xsizei_value = *xsizei;
                 found_value = *found;
 
-                Assign(cdata + (*j - 1) * 80 + 77, 3, _text + 122928 /* "-->" */, 3);
+                Assign(cdata + (*j - 1) * 80 + 77, 3, __text + 122928 /* "-->" */, 3);
             }
 
-            _SpiceLib.DASADI(han1, Arg(&_i1, ibufsz - i_value), idata);
+            _SpiceLib.DASADI(han1, Arg(&__i1, ibufsz - i_value), idata);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -971,7 +971,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -982,7 +982,7 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            _SpiceLib.DASADD(han1, Arg(&_i1, dbufsz - i_value), ddata);
+            _SpiceLib.DASADD(han1, Arg(&__i1, dbufsz - i_value), ddata);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -992,7 +992,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1005,7 +1005,7 @@ public unsafe partial class TSpiceMain
 
             *ncadd = (cbufsz - i_value) * cbufln;
 
-            _SpiceLib.DASADC(han1, ncadd, Arg(&_i1, 1), Arg(&_i2, cbufln), cdata, 80);
+            _SpiceLib.DASADC(han1, ncadd, Arg(&__i1, 1), Arg(&__i2, cbufln), cdata, 80);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -1015,7 +1015,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1036,7 +1036,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1061,7 +1061,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1072,7 +1072,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DASOPR(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12, han1);
+        _SpiceLib.DASOPR(__text + 122888 /* DLA1 = "dlatest1.dla" */, 12, han1);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -1082,7 +1082,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1110,7 +1110,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122936 /* "DLABFS: bad handle" */, 18);
+        _TestUtil.TCASE(__text + 122936 /* "DLABFS: bad handle" */, 18);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1122,7 +1122,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.DLABFS(Arg(&_i1, -999), dladsc, found);
+        _SpiceLib.DLABFS(Arg(&__i1, -999), dladsc, found);
         found_value = *found;
         *i = i_value;
         *nfound = nfound_value;
@@ -1133,53 +1133,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.TCASE(_text + 122960 /* "DLAFNS: bad handle" */, 18);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.DLAFNS(Arg(&_i1, -999), dladsc, nxtdsc, found);
-        found_value = *found;
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1202,7 +1156,53 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 122984 /* "DLABFS: Start forward search on empty list" */, 42);
+        _TestUtil.TCASE(__text + 122960 /* "DLAFNS: bad handle" */, 18);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        *found = found_value;
+        _SpiceLib.DLAFNS(Arg(&__i1, -999), dladsc, nxtdsc, found);
+        found_value = *found;
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.TCASE(__text + 122984 /* "DLABFS: Start forward search on empty list" */, 42);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1217,7 +1217,7 @@ public unsafe partial class TSpiceMain
         // DLA0 is assumed to be open at this point.
         //
 
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), dladsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), dladsc);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -1227,7 +1227,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1238,7 +1238,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), xdsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), xdsc);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -1248,7 +1248,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1271,7 +1271,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1291,7 +1291,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1311,7 +1311,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKAI(_text + 123032 /* "DLADSC" */, 6, dladsc, _text + 1192 /* "=" */, 1, xdsc, Arg(&_i1, dladsz), ok);
+        _TestUtil.CHCKAI(__text + 123032 /* "DLADSC" */, 6, dladsc, __text + 1192 /* "=" */, 1, xdsc, Arg(&__i1, dladsz), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1334,7 +1334,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123040 /* "DLABFS/DLAFNS: perform forward search on 10-segment DLA." */, 56);
+        _TestUtil.TCASE(__text + 123040 /* "DLABFS/DLAFNS: perform forward search on 10-segment DLA." */, 56);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1348,7 +1348,7 @@ public unsafe partial class TSpiceMain
         //
         // DLA1 is assumed to be open at this point.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), prvdsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), prvdsc);
 
         nfound_value = 0;
 
@@ -1364,7 +1364,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1384,7 +1384,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -1416,9 +1416,9 @@ public unsafe partial class TSpiceMain
             //
             xbasei_value = xbasei_value + dladsz + prvdsc[3];
 
-            Assign(label, 80, _text + 123104 /* "IBASE segment #" */, 15);
+            Assign(label, 80, __text + 123104 /* "IBASE segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1429,7 +1429,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1449,7 +1449,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[2], _text + 1192 /* "=" */, 1, xbasei, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[2], __text + 1192 /* "=" */, 1, xbasei, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1466,9 +1466,9 @@ public unsafe partial class TSpiceMain
             //
             xsizei_value = ibufsz - nfound_value;
 
-            Assign(label, 80, _text + 123120 /* "ISIZE segment #" */, 15);
+            Assign(label, 80, __text + 123120 /* "ISIZE segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1479,7 +1479,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1499,7 +1499,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[3], _text + 1192 /* "=" */, 1, xsizei, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[3], __text + 1192 /* "=" */, 1, xsizei, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1515,9 +1515,9 @@ public unsafe partial class TSpiceMain
             //
             xbased_value = xbased_value + prvdsc[5];
 
-            Assign(label, 80, _text + 123136 /* "DBASE segment #" */, 15);
+            Assign(label, 80, __text + 123136 /* "DBASE segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1528,7 +1528,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1548,7 +1548,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[4], _text + 1192 /* "=" */, 1, xbased, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[4], __text + 1192 /* "=" */, 1, xbased, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1565,9 +1565,9 @@ public unsafe partial class TSpiceMain
             //
             xsized_value = dbufsz - nfound_value;
 
-            Assign(label, 80, _text + 123152 /* "DSIZE segment #" */, 15);
+            Assign(label, 80, __text + 123152 /* "DSIZE segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1578,7 +1578,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1598,7 +1598,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[5], _text + 1192 /* "=" */, 1, xsized, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[5], __text + 1192 /* "=" */, 1, xsized, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1614,9 +1614,9 @@ public unsafe partial class TSpiceMain
             //
             xbasec_value = xbasec_value + prvdsc[7];
 
-            Assign(label, 80, _text + 123168 /* "CBASE segment #" */, 15);
+            Assign(label, 80, __text + 123168 /* "CBASE segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1627,7 +1627,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1647,7 +1647,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[6], _text + 1192 /* "=" */, 1, xbasec, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[6], __text + 1192 /* "=" */, 1, xbasec, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1664,9 +1664,9 @@ public unsafe partial class TSpiceMain
             //
             *xsizec = (cbufsz - nfound_value) * cbufln;
 
-            Assign(label, 80, _text + 123184 /* "CSIZE segment #" */, 15);
+            Assign(label, 80, __text + 123184 /* "CSIZE segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1677,7 +1677,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1697,7 +1697,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[7], _text + 1192 /* "=" */, 1, xsizec, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[7], __text + 1192 /* "=" */, 1, xsizec, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1723,9 +1723,9 @@ public unsafe partial class TSpiceMain
                 *xfwd = nulptr;
             }
 
-            Assign(label, 80, _text + 123200 /* "FWD PTR segment #" */, 17);
+            Assign(label, 80, __text + 123200 /* "FWD PTR segment #" */, 17);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1736,7 +1736,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1756,7 +1756,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[1], _text + 1192 /* "=" */, 1, xfwd, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[1], __text + 1192 /* "=" */, 1, xfwd, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1782,9 +1782,9 @@ public unsafe partial class TSpiceMain
                 *xbwd = nulptr;
             }
 
-            Assign(label, 80, _text + 123224 /* "BWD PTR segment #" */, 17);
+            Assign(label, 80, __text + 123224 /* "BWD PTR segment #" */, 17);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1795,7 +1795,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1815,7 +1815,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSI(label, 80, &dladsc[0], _text + 1192 /* "=" */, 1, xbwd, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(label, 80, &dladsc[0], __text + 1192 /* "=" */, 1, xbwd, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1830,25 +1830,25 @@ public unsafe partial class TSpiceMain
             // Prepare to check data. Fill buffers with expected
             // values.
             //
-            int _last5 = ibufsz - nfound_value;
-            for (*j = 1; *j <= _last5; *j += 1)
+            int __last5 = ibufsz - nfound_value;
+            for (*j = 1; *j <= __last5; *j += 1)
             {
                 xdatai[*j - 1] = 1000 * nfound_value + *j;
             }
 
-            int _last6 = dbufsz - nfound_value;
-            for (*j = 1; *j <= _last6; *j += 1)
+            int __last6 = dbufsz - nfound_value;
+            for (*j = 1; *j <= __last6; *j += 1)
             {
                 xdatad[*j - 1] = (double)(1000 * nfound_value + *j);
             }
 
-            int _last7 = cbufsz - nfound_value;
-            for (*j = 1; *j <= _last7; *j += 1)
+            int __last7 = cbufsz - nfound_value;
+            for (*j = 1; *j <= __last7; *j += 1)
             {
-                Assign(xdatac + (*j - 1) * 80, 80, _text + 122904 /* "Segment # line #." */, 17);
+                Assign(xdatac + (*j - 1) * 80, 80, __text + 122904 /* "Segment # line #." */, 17);
 
                 *nfound = nfound_value;
-                _SpiceLib.REPMI(xdatac + (*j - 1) * 80, 80, _text + 1000 /* "#" */, 1, nfound, xdatac + (*j - 1) * 80, 80);
+                _SpiceLib.REPMI(xdatac + (*j - 1) * 80, 80, __text + 1000 /* "#" */, 1, nfound, xdatac + (*j - 1) * 80, 80);
                 nfound_value = *nfound;
                 *i = i_value;
                 *nfound = nfound_value;
@@ -1859,7 +1859,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -1870,7 +1870,7 @@ public unsafe partial class TSpiceMain
                 xsizei_value = *xsizei;
                 found_value = *found;
 
-                _SpiceLib.REPMI(xdatac + (*j - 1) * 80, 80, _text + 1000 /* "#" */, 1, j, xdatac + (*j - 1) * 80, 80);
+                _SpiceLib.REPMI(xdatac + (*j - 1) * 80, 80, __text + 1000 /* "#" */, 1, j, xdatac + (*j - 1) * 80, 80);
                 *i = i_value;
                 *nfound = nfound_value;
                 *nseg = nseg_value;
@@ -1880,7 +1880,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -1891,13 +1891,13 @@ public unsafe partial class TSpiceMain
                 xsizei_value = *xsizei;
                 found_value = *found;
 
-                Assign(xdatac + (*j - 1) * 80 + 77, 3, _text + 122928 /* "-->" */, 3);
+                Assign(xdatac + (*j - 1) * 80 + 77, 3, __text + 122928 /* "-->" */, 3);
             }
 
             //
             // Check integer data.
             //
-            _SpiceLib.DASRDI(han1, Arg(&_i1, xbasei_value + 1), Arg(&_i2, xbasei_value + xsizei_value), idata);
+            _SpiceLib.DASRDI(han1, Arg(&__i1, xbasei_value + 1), Arg(&__i2, xbasei_value + xsizei_value), idata);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -1907,7 +1907,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1918,9 +1918,9 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            Assign(label, 80, _text + 123248 /* "IDATA segment #" */, 15);
+            Assign(label, 80, __text + 123248 /* "IDATA segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1931,7 +1931,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1951,7 +1951,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKAI(label, 80, idata, _text + 1192 /* "=" */, 1, xdatai, xsizei, ok);
+            _TestUtil.CHCKAI(label, 80, idata, __text + 1192 /* "=" */, 1, xdatai, xsizei, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1965,7 +1965,7 @@ public unsafe partial class TSpiceMain
             //
             // Check d.p. data.
             //
-            _SpiceLib.DASRDD(han1, Arg(&_i1, xbased_value + 1), Arg(&_i2, xbased_value + xsized_value), ddata);
+            _SpiceLib.DASRDD(han1, Arg(&__i1, xbased_value + 1), Arg(&__i2, xbased_value + xsized_value), ddata);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -1975,7 +1975,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -1986,9 +1986,9 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            Assign(label, 80, _text + 123264 /* "DDATA segment #" */, 15);
+            Assign(label, 80, __text + 123264 /* "DDATA segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -1999,7 +1999,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2019,7 +2019,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKAD(label, 80, ddata, _text + 1192 /* "=" */, 1, xdatad, xsized, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 80, ddata, __text + 1192 /* "=" */, 1, xdatad, xsized, Arg(&__d1, 0.0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2033,7 +2033,7 @@ public unsafe partial class TSpiceMain
             //
             // Check character data.
             //
-            _SpiceLib.DASRDC(han1, Arg(&_i1, xbasec_value + 1), Arg(&_i2, xbasec_value + *xsizec), Arg(&_i3, 1), Arg(&_i4, cbufln), cdata, 80);
+            _SpiceLib.DASRDC(han1, Arg(&__i1, xbasec_value + 1), Arg(&__i2, xbasec_value + *xsizec), Arg(&__i3, 1), Arg(&__i4, cbufln), cdata, 80);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -2043,7 +2043,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2054,9 +2054,9 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            Assign(label, 80, _text + 123280 /* "CDATA segment #" */, 15);
+            Assign(label, 80, __text + 123280 /* "CDATA segment #" */, 15);
             *nfound = nfound_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, nfound, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, nfound, label, 80);
             nfound_value = *nfound;
             *i = i_value;
             *nfound = nfound_value;
@@ -2067,7 +2067,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2091,7 +2091,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKAC(label, 80, cdata, 80, _text + 1192 /* "=" */, 1, xdatac, 80, Arg(&_i1, *xsizec / cbufln), ok);
+            _TestUtil.CHCKAC(label, 80, cdata, 80, __text + 1192 /* "=" */, 1, xdatac, 80, Arg(&__i1, *xsizec / cbufln), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
             //
             // Fetch next segment.
             //
-            _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), prvdsc);
+            _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), prvdsc);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -2115,7 +2115,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2138,7 +2138,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2167,7 +2167,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSI(_text + 123296 /* "NFOUND" */, 6, nfound, _text + 1192 /* "=" */, 1, nseg, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 123296 /* "NFOUND" */, 6, nfound, __text + 1192 /* "=" */, 1, nseg, Arg(&__i1, 0), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2195,7 +2195,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123304 /* "DLABBS: bad handle" */, 18);
+        _TestUtil.TCASE(__text + 123304 /* "DLABBS: bad handle" */, 18);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2207,7 +2207,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *found = found_value;
-        _SpiceLib.DLABBS(Arg(&_i1, -999), dladsc, found);
+        _SpiceLib.DLABBS(Arg(&__i1, -999), dladsc, found);
         found_value = *found;
         *i = i_value;
         *nfound = nfound_value;
@@ -2218,53 +2218,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.TCASE(_text + 123328 /* "DLAFPS: bad handle" */, 18);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        *found = found_value;
-        _SpiceLib.DLAFPS(Arg(&_i1, -999), dladsc, prvdsc, found);
-        found_value = *found;
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2287,7 +2241,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123352 /* "DLABBS: Start backward search on empty list" */, 43);
+        _TestUtil.TCASE(__text + 123328 /* "DLAFPS: bad handle" */, 18);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2298,7 +2252,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), dladsc);
+        *found = found_value;
+        _SpiceLib.DLAFPS(Arg(&__i1, -999), dladsc, prvdsc, found);
+        found_value = *found;
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -2308,7 +2264,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2319,7 +2275,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), xdsc);
+        //
+        // --- Case --------------------------------------------------------
+        //
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -2329,7 +2287,49 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TCASE(__text + 123352 /* "DLABBS: Start backward search on empty list" */, 43);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), dladsc);
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), xdsc);
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2352,7 +2352,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2372,7 +2372,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2392,7 +2392,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKAI(_text + 123032 /* "DLADSC" */, 6, dladsc, _text + 1192 /* "=" */, 1, xdsc, Arg(&_i1, dladsz), ok);
+        _TestUtil.CHCKAI(__text + 123032 /* "DLADSC" */, 6, dladsc, __text + 1192 /* "=" */, 1, xdsc, Arg(&__i1, dladsz), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2415,7 +2415,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123400 /* "DLABBS/DLAFPS: perform backward search on 10-segment DLA." */, 57);
+        _TestUtil.TCASE(__text + 123400 /* "DLABBS/DLAFPS: perform backward search on 10-segment DLA." */, 57);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2443,7 +2443,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2463,7 +2463,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2479,8 +2479,8 @@ public unsafe partial class TSpiceMain
         // search routines are working. We'll use them to produce
         // the expected descriptors.
         //
-        int _last8 = nseg_value;
-        for (i_value = 1; i_value <= _last8; i_value += 1)
+        int __last8 = nseg_value;
+        for (i_value = 1; i_value <= __last8; i_value += 1)
         {
             //
             // Produce the expected descriptor for the Ith segment.
@@ -2497,7 +2497,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2508,10 +2508,10 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            int _last9 = i_value - 1;
-            for (*j = 1; *j <= _last9; *j += 1)
+            int __last9 = i_value - 1;
+            for (*j = 1; *j <= __last9; *j += 1)
             {
-                _SpiceLib.MOVEI(xdsc, Arg(&_i1, dladsz), dladsc);
+                _SpiceLib.MOVEI(xdsc, Arg(&__i1, dladsz), dladsc);
                 *i = i_value;
                 *nfound = nfound_value;
                 *nseg = nseg_value;
@@ -2521,7 +2521,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -2544,7 +2544,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -2571,7 +2571,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2591,7 +2591,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2602,8 +2602,8 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            int _last10 = nseg_value - i_value;
-            for (*j = 1; *j <= _last10; *j += 1)
+            int __last10 = nseg_value - i_value;
+            for (*j = 1; *j <= __last10; *j += 1)
             {
                 *found = found_value;
                 _SpiceLib.DLAFPS(han1, dladsc, prvdsc, found);
@@ -2617,7 +2617,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -2628,7 +2628,7 @@ public unsafe partial class TSpiceMain
                 xsizei_value = *xsizei;
                 found_value = *found;
 
-                _SpiceLib.MOVEI(prvdsc, Arg(&_i1, dladsz), dladsc);
+                _SpiceLib.MOVEI(prvdsc, Arg(&__i1, dladsz), dladsc);
                 *i = i_value;
                 *nfound = nfound_value;
                 *nseg = nseg_value;
@@ -2638,7 +2638,7 @@ public unsafe partial class TSpiceMain
                 *xsized = xsized_value;
                 *xsizei = xsizei_value;
                 *found = found_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
                 nfound_value = *nfound;
                 nseg_value = *nseg;
@@ -2653,9 +2653,9 @@ public unsafe partial class TSpiceMain
             //
             // Compare descriptors.
             //
-            Assign(label, 80, _text + 123464 /* "DLADSC segment #" */, 16);
+            Assign(label, 80, __text + 123464 /* "DLADSC segment #" */, 16);
             *i = i_value;
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
             *i = i_value;
             *nfound = nfound_value;
@@ -2666,7 +2666,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2686,7 +2686,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKAI(label, 80, dladsc, _text + 1192 /* "=" */, 1, xdsc, Arg(&_i1, dladsz), ok);
+            _TestUtil.CHCKAI(label, 80, dladsc, __text + 1192 /* "=" */, 1, xdsc, Arg(&__i1, dladsz), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2715,7 +2715,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123488 /* "DLASSG: compare DLA descriptors in 10-segment DLA file." */, 55);
+        _TestUtil.TCASE(__text + 123488 /* "DLASSG: compare DLA descriptors in 10-segment DLA file." */, 55);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2738,7 +2738,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2758,7 +2758,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2783,7 +2783,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2803,7 +2803,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2824,7 +2824,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2844,7 +2844,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSL(_text + 123544 /* "ISSAME" */, 6, issame, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(__text + 123544 /* "ISSAME" */, 6, issame, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -2855,7 +2855,7 @@ public unsafe partial class TSpiceMain
             xsizei_value = *xsizei;
             found_value = *found;
 
-            _SpiceLib.MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+            _SpiceLib.MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
         }
 
         //
@@ -2870,7 +2870,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123552 /* "DLASSG: compare matching descriptors and handles." */, 49);
+        _TestUtil.TCASE(__text + 123552 /* "DLASSG: compare matching descriptors and handles." */, 49);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2891,7 +2891,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2911,71 +2911,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKSL(_text + 123544 /* "ISSAME" */, 6, issame, Arg(&_i1, 1), ok);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.TCASE(_text + 123608 /* "DLASSG: compare matching descriptors and different handles." */, 59);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        *issame = _SpiceLib.DLASSG(han1, Arg(&_i1, *han1 + 1), dladsc, dladsc) ? 1 : 0;
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-        nfound_value = *nfound;
-        nseg_value = *nseg;
-        xbasec_value = *xbasec;
-        xbased_value = *xbased;
-        xbasei_value = *xbasei;
-        xsized_value = *xsized;
-        xsizei_value = *xsizei;
-        found_value = *found;
-
-        *i = i_value;
-        *nfound = nfound_value;
-        *nseg = nseg_value;
-        *xbasec = xbasec_value;
-        *xbased = xbased_value;
-        *xbasei = xbasei_value;
-        *xsized = xsized_value;
-        *xsizei = xsizei_value;
-        *found = found_value;
-        _TestUtil.CHCKSL(_text + 123544 /* "ISSAME" */, 6, issame, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 123544 /* "ISSAME" */, 6, issame, Arg(&__i1, 1), ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -2998,7 +2934,71 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123672 /* "DLASSG: compare matching handles and different descriptors." */, 59);
+        _TestUtil.TCASE(__text + 123608 /* "DLASSG: compare matching descriptors and different handles." */, 59);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        *issame = _SpiceLib.DLASSG(han1, Arg(&__i1, *han1 + 1), dladsc, dladsc) ? 1 : 0;
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.CHCKSL(__text + 123544 /* "ISSAME" */, 6, issame, Arg(&__i1, 0), ok);
+        i_value = *i;
+        nfound_value = *nfound;
+        nseg_value = *nseg;
+        xbasec_value = *xbasec;
+        xbased_value = *xbased;
+        xbasei_value = *xbasei;
+        xsized_value = *xsized;
+        xsizei_value = *xsizei;
+        found_value = *found;
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        *i = i_value;
+        *nfound = nfound_value;
+        *nseg = nseg_value;
+        *xbasec = xbasec_value;
+        *xbased = xbased_value;
+        *xbasei = xbasei_value;
+        *xsized = xsized_value;
+        *xsizei = xsizei_value;
+        *found = found_value;
+        _TestUtil.TCASE(__text + 123672 /* "DLASSG: compare matching handles and different descriptors." */, 59);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -3013,7 +3013,7 @@ public unsafe partial class TSpiceMain
         // Make sure that a difference in any descriptor element is
         // detected.
         //
-        _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), nxtdsc);
+        _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), nxtdsc);
 
         for (i_value = 1; i_value <= dladsz; i_value += 1)
         {
@@ -3032,7 +3032,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -3052,7 +3052,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKSL(_text + 123544 /* "ISSAME" */, 6, issame, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(__text + 123544 /* "ISSAME" */, 6, issame, Arg(&__i1, 0), ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -3081,7 +3081,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 123736 /* "Clean up DLA files" */, 18);
+        _TestUtil.TCASE(__text + 123736 /* "Clean up DLA files" */, 18);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -3102,7 +3102,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -3113,9 +3113,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        if (_SpiceLib.EXISTS(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12))
+        if (_SpiceLib.EXISTS(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
+            _SpiceLib.DELFIL(__text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -3125,7 +3125,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;
@@ -3147,7 +3147,7 @@ public unsafe partial class TSpiceMain
         *xsized = xsized_value;
         *xsizei = xsizei_value;
         *found = found_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         nfound_value = *nfound;
         nseg_value = *nseg;
@@ -3158,9 +3158,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        if (_SpiceLib.EXISTS(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12))
+        if (_SpiceLib.EXISTS(__text + 122888 /* DLA1 = "dlatest1.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12);
+            _SpiceLib.DELFIL(__text + 122888 /* DLA1 = "dlatest1.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -3170,7 +3170,7 @@ public unsafe partial class TSpiceMain
             *xsized = xsized_value;
             *xsizei = xsizei_value;
             *found = found_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
             nfound_value = *nfound;
             nseg_value = *nseg;

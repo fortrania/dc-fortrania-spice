@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_INRYPL()
     {
-        byte* _state = _stateMemory.Allocate(1192);
-        double* plnorm = (double*)(_state + 616);
-        double* vertex = (double*)(_state + 880);
-        double* dir = (double*)(_state + 0);
-        int* expno = (int*)(_state + 1144);
-        double* plcons = (double*)(_state + 528);
-        double* expxpt = (double*)(_state + 264);
+        byte* __state = _stateMemory.Allocate(1192);
+        double* plnorm = (double*)(__state + 616);
+        double* vertex = (double*)(__state + 880);
+        double* dir = (double*)(__state + 0);
+        int* expno = (int*)(__state + 1144);
+        double* plcons = (double*)(__state + 528);
+        double* expxpt = (double*)(__state + 264);
         plnorm[2] = 1.0;
         vertex[2] = 2.0;
         dir[2] = -1.0;
@@ -106,8 +106,8 @@ public unsafe partial class TSpiceMain
         plnorm[32] = 1.0;
         dir[30] = 1.0;
         dir[32] = -1.0;
-        _state_F_INRYPL = _state;
-        return _state;
+        _state_F_INRYPL = __state;
+        return __state;
     }
 
     // $Procedure F_INRYPL ( INRYPL tests )
@@ -423,60 +423,60 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nbasic = 11;
         const double maxre = 1E-11;
         const int nrand = 5000;
         const int emax = 306;
-        byte* _state = _state_F_INRYPL;
-        if (_state == null)
+        byte* __state = _state_F_INRYPL;
+        if (__state == null)
         {
-            _state = _load_F_INRYPL();
+            __state = _load_F_INRYPL();
         }
-        double* dir = (double*)(_state + 0);
-        double* expxpt = (double*)(_state + 264);
-        double* plcons = (double*)(_state + 528);
-        double* plnorm = (double*)(_state + 616);
-        double* vertex = (double*)(_state + 880);
-        int* expno = (int*)(_state + 1144);
-        byte* _locals = _region.Start + 1024;
+        double* dir = (double*)(__state + 0);
+        double* expxpt = (double*)(__state + 264);
+        double* plcons = (double*)(__state + 528);
+        double* plnorm = (double*)(__state + 616);
+        double* vertex = (double*)(__state + 880);
+        int* expno = (int*)(__state + 1144);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[560];
+            __locals = __onStack;
         }
-        byte* title = _locals + 320;
+        byte* title = __locals + 320;
         double c = 0;
         double cons = 0;
-        double* d = (double*)_locals;
-        double* diff = (double*)(_locals + 24);
+        double* d = (double*)__locals;
+        double* diff = (double*)(__locals + 24);
         double errc = 0;
-        double* errd = (double*)(_locals + 48);
-        double* errn = (double*)(_locals + 72);
-        double* error = (double*)(_locals + 96);
-        double* errv = (double*)(_locals + 120);
-        double* n = (double*)(_locals + 144);
-        double* normal = (double*)(_locals + 168);
-        double* plane = (double*)(_locals + 192);
+        double* errd = (double*)(__locals + 48);
+        double* errn = (double*)(__locals + 72);
+        double* error = (double*)(__locals + 96);
+        double* errv = (double*)(__locals + 120);
+        double* n = (double*)(__locals + 144);
+        double* normal = (double*)(__locals + 168);
+        double* plane = (double*)(__locals + 192);
         double scale = 0;
         double sep = 0;
         double toobig = 0;
-        double* v = (double*)(_locals + 224);
-        double* v2 = (double*)(_locals + 248);
-        double* vprj = (double*)(_locals + 272);
-        double* xpt = (double*)(_locals + 296);
+        double* v = (double*)(__locals + 224);
+        double* v2 = (double*)(__locals + 248);
+        double* vprj = (double*)(__locals + 272);
+        double* xpt = (double*)(__locals + 296);
         int nxpts = 0;
         int i = 0;
         int seed = 0;
         int sepok = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 242088 /* "F_INRYPL" */, 8);
+        _TestUtil.TOPEN(__text + 242088 /* "F_INRYPL" */, 8);
 
         //
         // We'll start out with some easy-to-check cases (11 of them).
@@ -486,8 +486,8 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 242104 /* "Basic case #" */, 12);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 242104 /* "Basic case #" */, 12);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil.TCASE(title, 240);
 
             //
@@ -495,20 +495,20 @@ public unsafe partial class TSpiceMain
             // vector.
             //
             _SpiceLib.NVC2PL(&plnorm[i * 3 - 3], &plcons[i - 1], plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.PL2NVC(plane, normal, &cons);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Call the routine to be tested.
             //
             _SpiceLib.INRYPL(&vertex[i * 3 - 3], &dir[i * 3 - 3], plane, &nxpts, xpt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSI_core(_text + 242120 /* "NXPTS---number of intercept points" */, 34, &nxpts, _text + 1192 /* "=" */, 1, &expno[i - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 242120 /* "NXPTS---number of intercept points" */, 34, &nxpts, __text + 1192 /* "=" */, 1, &expno[i - 1], Arg(&__i1, 0), ok);
 
-            _TestUtil._CHCKAD_core(_text + 242160 /* "XPT---intercept" */, 15, xpt, _text + 3584 /* "~~/" */, 3, &expxpt[i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, maxre), ok);
+            _TestUtil._CHCKAD_core(__text + 242160 /* "XPT---intercept" */, 15, xpt, __text + 3584 /* "~~/" */, 3, &expxpt[i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, maxre), ok);
         }
 
         //
@@ -521,50 +521,50 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 242176 /* "Random case #" */, 13);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 242176 /* "Random case #" */, 13);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil.TCASE(title, 240);
 
             //
             // Generate a random scale factor.
             //
-            scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -(double)emax), Arg(&_d2, (double)emax), &seed));
+            scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -(double)emax), Arg(&__d2, (double)emax), &seed));
 
             //
             // Generate a normal vector and plane constant, and from these
             // a SPICELIB plane.
             //
-            n[0] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
-            n[1] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
-            n[2] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
+            n[0] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
+            n[1] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
+            n[2] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
 
             _SpiceLib.VHATIP(n);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            c = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed) * scale;
+            c = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed) * scale;
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             _SpiceLib.NVC2PL(n, &c, plane);
 
             //
             // Now generate a random ray vertex and ray direction vector.
             //
-            v[0] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
-            v[1] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
-            v[2] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
+            v[0] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
+            v[1] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
+            v[2] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
 
             _SpiceLib.VSCLIP(&scale, v);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            d[0] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
-            d[1] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
-            d[2] = _TestUtil.T_RANDD(Arg(&_d1, -2.0), Arg(&_d2, 2.0), &seed);
+            d[0] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
+            d[1] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
+            d[2] = _TestUtil.T_RANDD(Arg(&__d1, -2.0), Arg(&__d2, 2.0), &seed);
 
             //
             // The call.
             //
             _SpiceLib.INRYPL(v, d, plane, &nxpts, xpt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // We can pretty safely assume that we won't see a value of
@@ -576,11 +576,11 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VSUB(v, xpt, diff);
 
                 _SpiceLib.VHATIP(d);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0), xpt, Arg(&_d2, -_SpiceLib.VNORM(diff)), d, v2);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0), xpt, Arg(&__d2, -_SpiceLib.VNORM(diff)), d, v2);
 
-                _TestUtil._CHCKAD_core(_text + 242192 /* "V2" */, 2, v2, _text + 3584 /* "~~/" */, 3, v, Arg(&_i1, 3), Arg(&_d1, maxre), ok);
+                _TestUtil._CHCKAD_core(__text + 242192 /* "V2" */, 2, v2, __text + 3584 /* "~~/" */, 3, v, Arg(&__i1, 3), Arg(&__d1, maxre), ok);
 
                 _SpiceLib.VSUB(v, v2, error);
             }
@@ -592,7 +592,7 @@ public unsafe partial class TSpiceMain
                 // projection to the plane.
                 //
                 _SpiceLib.VPRJP(v, plane, vprj);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _SpiceLib.VSUB(vprj, v, diff);
 
                 sep = _SpiceLib.VSEP(diff, d);
@@ -623,7 +623,7 @@ public unsafe partial class TSpiceMain
                     sepok = 0;
                 }
 
-                _TestUtil._CHCKSL_core(_text + 242200 /* "SEPOK---is angular separation of ray and plane consistent with return code?" */, 75, &sepok, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 242200 /* "SEPOK---is angular separation of ray and plane consistent with return code?" */, 75, &sepok, Arg(&__i1, 1), ok);
             }
         }
 
@@ -633,29 +633,29 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 242280 /* "Exception:  ray's direction is the zero vector." */, 47);
+        _TestUtil.TCASE(__text + 242280 /* "Exception:  ray's direction is the zero vector." */, 47);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errv);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errd);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errn);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errv);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errd);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errn);
 
         errn[2] = 1.0;
         errc = 0.0;
 
         _SpiceLib.NVC2PL(errn, &errc, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.INRYPL(errv, errd, plane, &nxpts, xpt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 242328 /* "Exception:  ray's vertex is just too big." */, 41);
+        _TestUtil.TCASE(__text + 242328 /* "Exception:  ray's vertex is just too big." */, 41);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errv);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errd);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errn);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errv);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errd);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errn);
 
         errv[2] = 1E+308;
         errd[2] = -1.0;
@@ -663,19 +663,19 @@ public unsafe partial class TSpiceMain
         errc = 0.0;
 
         _SpiceLib.NVC2PL(errn, &errc, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.INRYPL(errv, errd, plane, &nxpts, xpt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 242376 /* "SPICE(VECTORTOOBIG)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 242376 /* "SPICE(VECTORTOOBIG)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 242400 /* "Exception:  Plane is too far from the origin." */, 45);
+        _TestUtil.TCASE(__text + 242400 /* "Exception:  Plane is too far from the origin." */, 45);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errv);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errd);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), errn);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errv);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errd);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), errn);
 
         errv[2] = 1.0;
         errd[2] = -1.0;
@@ -683,10 +683,10 @@ public unsafe partial class TSpiceMain
         errc = 1E+308;
 
         _SpiceLib.NVC2PL(errn, &errc, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.INRYPL(errv, errd, plane, &nxpts, xpt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 242376 /* "SPICE(VECTORTOOBIG)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 242376 /* "SPICE(VECTORTOOBIG)" */, 19, ok);
 
         //
         // Close out the test family.
@@ -699,14 +699,14 @@ public unsafe partial class TSpiceMain
     private void _F_INRYPL_scoped(int* ok)
     {
         // F_INRYPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_INRYPL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

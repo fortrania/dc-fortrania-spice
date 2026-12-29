@@ -197,7 +197,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int blank = 0;
         int l = 0;
         int i = 0;
@@ -211,7 +211,7 @@ public unsafe partial class SpiceLib
         //
         // Set up neede parameters and check obvious out-of-bound cases.
         //
-        blank = (int)(_text + 488 /* " " */)[0];
+        blank = (int)(__text + 488 /* " " */)[0];
         size = string_len;
 
         if (start_value > size)
@@ -261,8 +261,8 @@ public unsafe partial class SpiceLib
         //
         *b = n;
 
-        int _last1 = size;
-        for (i = n + 1; i <= _last1; i += 1)
+        int __last1 = size;
+        for (i = n + 1; i <= __last1; i += 1)
         {
             if ((int)(@string + i - 1)[0] == blank)
             {

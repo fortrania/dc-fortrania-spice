@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFWDA()
     {
-        byte* _state = _stateMemory.Allocate(1024);
-        _state_DAFWDA = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1024);
+        _state_DAFWDA = __state;
+        return __state;
     }
 
     // $Procedure DAFWDA ( DAF, write data to address )
@@ -223,14 +223,14 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bsize = 128;
-        byte* _state = _state_DAFWDA;
-        if (_state == null)
+        byte* __state = _state_DAFWDA;
+        if (__state == null)
         {
-            _state = _load_DAFWDA();
+            __state = _load_DAFWDA();
         }
-        double* buffer = (double*)(_state + 0);
+        double* buffer = (double*)(__state + 0);
         int begr = 0;
         int begw = 0;
         int endr = 0;
@@ -240,8 +240,8 @@ public unsafe partial class SpiceLib
         int n = 0;
         int next = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -251,26 +251,26 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 26184 /* "DAFWDA" */, 6);
+        CHKIN(__text + 26184 /* "DAFWDA" */, 6);
 
         //
         // Bad addresses?
         //
         if (*begin <= 0)
         {
-            SETMSG(_text + 26192 /* "Negative beginning address: #" */, 29);
-            ERRINT(_text + 992 /* "#" */, 1, begin);
-            SIGERR(_text + 23488 /* "SPICE(DAFNEGADDR)" */, 17);
-            CHKOUT(_text + 26184 /* "DAFWDA" */, 6);
+            SETMSG(__text + 26192 /* "Negative beginning address: #" */, 29);
+            ERRINT(__text + 992 /* "#" */, 1, begin);
+            SIGERR(__text + 23488 /* "SPICE(DAFNEGADDR)" */, 17);
+            CHKOUT(__text + 26184 /* "DAFWDA" */, 6);
             return;
         }
         else if (*begin > *end)
         {
-            SETMSG(_text + 26224 /* "Beginning address (#) greater than ending address (#)" */, 53);
-            ERRINT(_text + 992 /* "#" */, 1, begin);
-            ERRINT(_text + 992 /* "#" */, 1, end);
-            SIGERR(_text + 23568 /* "SPICE(DAFBEGGTEND)" */, 18);
-            CHKOUT(_text + 26184 /* "DAFWDA" */, 6);
+            SETMSG(__text + 26224 /* "Beginning address (#) greater than ending address (#)" */, 53);
+            ERRINT(__text + 992 /* "#" */, 1, begin);
+            ERRINT(__text + 992 /* "#" */, 1, end);
+            SIGERR(__text + 23568 /* "SPICE(DAFBEGGTEND)" */, 18);
+            CHKOUT(__text + 26184 /* "DAFWDA" */, 6);
             return;
         }
 
@@ -286,16 +286,16 @@ public unsafe partial class SpiceLib
         //
         next = 1;
 
-        int _last1 = endr;
-        for (recno = begr; recno <= _last1; recno += 1)
+        int __last1 = endr;
+        for (recno = begr; recno <= __last1; recno += 1)
         {
             if (recno == begr || recno == endr)
             {
-                DAFRDR(handle, &recno, Arg(&_i1, 1), Arg(&_i2, bsize), buffer, &found);
+                DAFRDR(handle, &recno, Arg(&__i1, 1), Arg(&__i2, bsize), buffer, &found);
 
                 if (!(found != 0))
                 {
-                    CLEARD(Arg(&_i1, bsize), buffer);
+                    CLEARD(Arg(&__i1, bsize), buffer);
                 }
             }
 
@@ -326,7 +326,7 @@ public unsafe partial class SpiceLib
             DAFWDR(handle, &recno, buffer);
         }
 
-        CHKOUT(_text + 26184 /* "DAFWDA" */, 6);
+        CHKOUT(__text + 26184 /* "DAFWDA" */, 6);
         return;
     }
 }

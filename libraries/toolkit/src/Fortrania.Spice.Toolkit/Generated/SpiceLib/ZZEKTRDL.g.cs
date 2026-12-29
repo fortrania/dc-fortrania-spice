@@ -282,7 +282,7 @@ public unsafe partial class SpiceLib
         int trgkey = 0;
         int trust = 0;
         int undrfl = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in for speed.
@@ -469,7 +469,7 @@ public unsafe partial class SpiceLib
                         //
                         ZZEKTRPI(handle, tree, &lkey, &parent, &pkey, &poffst, &lpidx, &lpkey, &llsib, &rpidx, &rpkey, &lrsib);
 
-                        ZZEKTRRK(handle, tree, &llsib, &lsib, &parent, &lpidx, Arg(&_i1, 1));
+                        ZZEKTRRK(handle, tree, &llsib, &lsib, &parent, &lpidx, Arg(&__i1, 1));
 
                         //
                         // Now LSIB has a one-key surplus, so we can balance
@@ -531,7 +531,7 @@ public unsafe partial class SpiceLib
                         //
                         ZZEKTRPI(handle, tree, &rkey, &parent, &pkey, &poffst, &lpidx, &lpkey, &rlsib, &rpidx, &rpkey, &rrsib);
 
-                        ZZEKTRRK(handle, tree, &rsib, &rrsib, &parent, &rpidx, Arg(&_i1, -1));
+                        ZZEKTRRK(handle, tree, &rsib, &rrsib, &parent, &rpidx, Arg(&__i1, -1));
 
                         //
                         // Now RSIB has a one-key surplus, so we can balance
@@ -606,7 +606,7 @@ public unsafe partial class SpiceLib
                 // leftmost node LNODE.  The first key of LNODE won't be
                 // touched by the merge.
                 //
-                ZZEKTRKI(handle, tree, &lnkey, Arg(&_i1, 1), &trust);
+                ZZEKTRKI(handle, tree, &lnkey, Arg(&__i1, 1), &trust);
 
                 ZZEKTRPI(handle, tree, &lnkey, &parent, &pkey, &poffst, &lpidx, &lpkey, &rlsib, &rpidx, &rpkey, &rrsib);
 

@@ -224,24 +224,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int inlen = 0;
         int strlen = 0;
         int outlen = 0;
         int remain = 0;
-        byte* _locals = _region.Start + 374808;
+        byte* __locals = _region.Start + 374808;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        int* use = (int*)_locals;
+        int* use = (int*)__locals;
         int end = 0;
         int next = 0;
         int i = 0;
         int myleft = 0;
         int myrght = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int left_value = *left;
         int right_value = *right;
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         // is longer than the original substring. The main thing is to
         // avoid overwriting characters that have yet to be moved.
         //
-        end = SUMAI(use, Arg(&_i1, 3));
+        end = SUMAI(use, Arg(&__i1, 3));
 
         if (myleft + strlen > right_value)
         {
@@ -315,8 +315,8 @@ public unsafe partial class SpiceLib
         {
             next = myleft + strlen;
 
-            int _last2 = use[2];
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = use[2];
+            for (i = 1; i <= __last2; i += 1)
             {
                 *(@out + next - 1) = *(@in + right_value + i - 1);
                 next = next + 1;
@@ -329,15 +329,15 @@ public unsafe partial class SpiceLib
         //
         next = 1;
 
-        int _last3 = use[0];
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = use[0];
+        for (i = 1; i <= __last3; i += 1)
         {
             *(@out + next - 1) = *(@in + i - 1);
             next = next + 1;
         }
 
-        int _last4 = use[1];
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = use[1];
+        for (i = 1; i <= __last4; i += 1)
         {
             *(@out + next - 1) = *(@string + i - 1);
             next = next + 1;
@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
         //
         if (end < outlen)
         {
-            Assign(@out + end + 1 - 1, out_len - (end + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(@out + end + 1 - 1, out_len - (end + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         return;
@@ -358,14 +358,14 @@ public unsafe partial class SpiceLib
     private void _ZZREPSUB_scoped(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
         // ZZREPSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZREPSUB_core(@in, in_len, left, right, @string, string_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

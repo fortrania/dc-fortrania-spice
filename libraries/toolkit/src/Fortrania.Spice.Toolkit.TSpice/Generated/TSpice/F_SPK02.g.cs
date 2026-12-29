@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPK02()
     {
-        byte* _state = _stateMemory.Allocate(328);
-        double* dscepc = (double*)(_state + 288);
-        double* chbcf2 = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(328);
+        double* dscepc = (double*)(__state + 288);
+        double* chbcf2 = (double*)(__state + 0);
         dscepc[0] = 100.0;
         dscepc[1] = 200.0;
         dscepc[2] = 300.0;
@@ -77,8 +77,8 @@ public unsafe partial class TSpiceMain
         chbcf2[33] = 4.0301;
         chbcf2[34] = 4.0302;
         chbcf2[35] = 4.0303;
-        _state_F_SPK02 = _state;
-        return _state;
+        _state_F_SPK02 = __state;
+        return __state;
     }
 
     // $Procedure F_SPK02 ( SPK type 2 tests )
@@ -240,7 +240,7 @@ public unsafe partial class TSpiceMain
         //    n
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chbdeg = 2;
         const int nchbrc = 4;
         const int maxrec = 198;
@@ -249,70 +249,70 @@ public unsafe partial class TSpiceMain
         const int ni = 6;
         const int nepoch = 5;
         const int bign = 10101;
-        byte* _state = _state_F_SPK02;
-        if (_state == null)
+        byte* __state = _state_F_SPK02;
+        if (__state == null)
         {
-            _state = _load_F_SPK02();
+            __state = _load_F_SPK02();
         }
-        double* chbcf2 = (double*)(_state + 0);
-        double* dscepc = (double*)(_state + 288);
-        byte* _locals = _region.Start + 1024;
+        double* chbcf2 = (double*)(__state + 0);
+        double* dscepc = (double*)(__state + 288);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1912];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1912];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2936;
+        byte* __large = _region.Start + 2936;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[808088];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[808088];
+            __large = __largeOnStack;
         }
-        byte* segid = _locals + 1760;
-        byte* segid2 = _locals + 1820;
-        byte* xref = _locals + 1880;
-        double* beplst = (double*)_large;
-        double* chbcfb = (double*)(_large + 80816);
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        byte* segid = __locals + 1760;
+        byte* segid2 = __locals + 1820;
+        byte* xref = __locals + 1880;
+        double* beplst = (double*)__large;
+        double* chbcfb = (double*)(__large + 80816);
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         double et = 0;
         double intlen = 0;
         double lt = 0;
         double midpt = 0;
         double radius = 0;
-        double* record = (double*)(_locals + 56);
-        double* state = (double*)(_locals + 1640);
+        double* record = (double*)(__locals + 56);
+        double* state = (double*)(__locals + 1640);
         double theta = 0;
-        double* xstate = (double*)(_locals + 1688);
+        double* xstate = (double*)(__locals + 1688);
         int handle = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 1736);
+        int* ic = (int*)(__locals + 1736);
         int j = 0;
         int k = 0;
         int newh = 0;
         int xbody = 0;
         int xcentr = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         static double t(int n, double theta) => Math.Cos(n * Math.Acos(Math.Min(1.0, Math.Max(-1.0, theta))));
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 329000 /* "F_SPK02" */, 7);
+        _TestUtil.TOPEN(__text + 329000 /* "F_SPK02" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 100784 /* "Setup" */, 5);
+        _TestUtil.TCASE(__text + 100784 /* "Setup" */, 5);
 
         //
         // Create and load a leapseconds kernel.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test SPKW02:  start out with error handling.
@@ -321,81 +321,81 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329008 /* "Bad coefficient set count." */, 26);
+        _TestUtil.TCASE(__text + 329008 /* "Bad coefficient set count." */, 26);
 
-        if (_SpiceLib.EXISTS(_text + 329040 /* SPK2E = "test2err.bsp" */, 12))
+        if (_SpiceLib.EXISTS(__text + 329040 /* SPK2E = "test2err.bsp" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 329040 /* SPK2E = "test2err.bsp" */, 12);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 329040 /* SPK2E = "test2err.bsp" */, 12);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.SPKOPN(_text + 329040 /* SPK2E = "test2err.bsp" */, 12, _text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&_i1, 4), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 329040 /* SPK2E = "test2err.bsp" */, 12, __text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&__i1, 4), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xbody = 301;
         xcentr = 3;
-        Assign(xref, 32, _text /* "J2000" */, 5);
-        Assign(segid, 60, _text + 329088 /* "SPK Type 2 test segment" */, 23);
+        Assign(xref, 32, __text /* "J2000" */, 5);
+        Assign(segid, 60, __text + 329088 /* "SPK Type 2 test segment" */, 23);
 
         intlen = dscepc[1] - dscepc[0];
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&_i1, 0), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&__i1, 0), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 329112 /* "SPICE(NUMCOEFFSNOTPOS)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 329112 /* "SPICE(NUMCOEFFSNOTPOS)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 263680 /* "Polynomial degree too high." */, 27);
+        _TestUtil.TCASE(__text + 263680 /* "Polynomial degree too high." */, 27);
 
         //
         // POLYDG = MAXDEG + 1
         //
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, 28), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, 28), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 263712 /* "Polynomial degree too low." */, 26);
-
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, -1), chbcf2, &dscepc[0]);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329136 /* "Invalid interval length." */, 24);
+        _TestUtil.TCASE(__text + 263712 /* "Polynomial degree too low." */, 26);
+
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, -1), chbcf2, &dscepc[0]);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 329136 /* "Invalid interval length." */, 24);
 
         intlen = dscepc[0] - dscepc[1];
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 264016 /* "SPICE(INTLENNOTPOS)" */, 19, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 329168 /* "Invalid reference frame." */, 24);
-
-        intlen = dscepc[1] - dscepc[0];
-
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, _text + 82304 /* "SPUD" */, 4, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 264016 /* "SPICE(INTLENNOTPOS)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329200 /* "Descriptor times out of order." */, 30);
+        _TestUtil.TCASE(__text + 329168 /* "Invalid reference frame." */, 24);
 
         intlen = dscepc[1] - dscepc[0];
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[4], &dscepc[0], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, __text + 82304 /* "SPUD" */, 4, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 329200 /* "Descriptor times out of order." */, 30);
+
+        intlen = dscepc[1] - dscepc[0];
+
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[4], &dscepc[0], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
 
         // CALL DAFCLS ( HANDLE )
         // CALL CHCKXC ( .FALSE., ' ', OK )
@@ -403,115 +403,115 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329232 /* "Descriptor start time is too early." */, 35);
+        _TestUtil.TCASE(__text + 329232 /* "Descriptor start time is too early." */, 35);
 
         intlen = dscepc[1] - dscepc[0];
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, Arg(&_d1, dscepc[0] - 0.001), &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, Arg(&__d1, dscepc[0] - 0.001), &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, Arg(&_d1, dscepc[0] - 1E-13), &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, Arg(&__d1, dscepc[0] - 1E-13), &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329272 /* "Descriptor stop time is too late." */, 33);
+        _TestUtil.TCASE(__text + 329272 /* "Descriptor stop time is too late." */, 33);
 
         intlen = dscepc[1] - dscepc[0];
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], Arg(&_d1, dscepc[4] + 0.001), segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], Arg(&__d1, dscepc[4] + 0.001), segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
 
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], Arg(&_d1, dscepc[4] + 1E-13), segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], Arg(&__d1, dscepc[4] + 1E-13), segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close this file.  Note that the file contains no segments,
         // so SPKCLS won't close it.
         //
         _SpiceLib.DAFCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329312 /* "Test SPKE02: bad coefficient count." */, 35);
+        _TestUtil.TCASE(__text + 329312 /* "Test SPKE02: bad coefficient count." */, 35);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxrec), record);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, maxrec), record);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         record[0] = 0;
 
-        _SpiceLib.SPKE02(Arg(&_d1, 0.0), record, state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.SPKE02(Arg(&__d1, 0.0), record, state);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329352 /* "Test SPKE02: bad interval radius." */, 33);
+        _TestUtil.TCASE(__text + 329352 /* "Test SPKE02: bad interval radius." */, 33);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxrec), record);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, maxrec), record);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         record[0] = 5;
         record[2] = 0.0;
 
-        _SpiceLib.SPKE02(Arg(&_d1, 0.0), record, state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        _SpiceLib.SPKE02(Arg(&__d1, 0.0), record, state);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329392 /* "Test SPKW02: write small segment." */, 33);
+        _TestUtil.TCASE(__text + 329392 /* "Test SPKW02: write small segment." */, 33);
 
         xbody = 3;
         xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 329432 /* "SPK type 2 test segment" */, 23);
+        Assign(segid, 60, __text + 329432 /* "SPK type 2 test segment" */, 23);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 329456 /* SPK2 = "test2.bsp" */, 9))
+        if (_SpiceLib.EXISTS(__text + 329456 /* SPK2 = "test2.bsp" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 329456 /* SPK2 = "test2.bsp" */, 9);
+            _SpiceLib.DELFIL(__text + 329456 /* SPK2 = "test2.bsp" */, 9);
         }
 
-        _SpiceLib.SPKOPN(_text + 329456 /* SPK2 = "test2.bsp" */, 9, _text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&_i1, 4), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 329456 /* SPK2 = "test2.bsp" */, 9, __text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&__i1, 4), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         intlen = dscepc[1] - dscepc[0];
 
         //
         // Create a type 2 segment.
         //
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&_i1, nchbrc), Arg(&_i2, chbdeg), chbcf2, &dscepc[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &dscepc[0], &dscepc[4], segid, 60, &intlen, Arg(&__i1, nchbrc), Arg(&__i2, chbdeg), chbcf2, &dscepc[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the SPK file.
         //
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329472 /* "Test SPKR02, SPKE02: read small segment." */, 40);
+        _TestUtil.TCASE(__text + 329472 /* "Test SPKR02, SPKE02: read small segment." */, 40);
 
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 329456 /* SPK2 = "test2.bsp" */, 9, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKLEF(__text + 329456 /* SPK2 = "test2.bsp" */, 9, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Look up states for each epoch in our list.  Compare.
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
             et = midpt + 0.5 * radius;
 
             _SpiceLib.SPKGEO(&xbody, &et, xref, 32, &xcentr, state, &lt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Evaluate the position "manually."
@@ -544,57 +544,57 @@ public unsafe partial class TSpiceMain
                 }
             }
 
-            _TestUtil._CHCKAD_core(_text + 329520 /* "type 2 position" */, 15, state, _text + 3432 /* "~" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 329520 /* "type 2 position" */, 15, state, __text + 3432 /* "~" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //
         // Unload the SPK file.
         //
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329536 /* "Test SPKS02: write new file having a segment created by subsetting small segment from SPK2." */, 91);
+        _TestUtil.TCASE(__text + 329536 /* "Test SPKS02: write new file having a segment created by subsetting small segment from SPK2." */, 91);
 
         xbody = 3;
         xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 329632 /* "SPK type 2 test subset segment" */, 30);
+        Assign(segid, 60, __text + 329632 /* "SPK type 2 test subset segment" */, 30);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 329664 /* SPK2S = "test2sub.bsp" */, 12))
+        if (_SpiceLib.EXISTS(__text + 329664 /* SPK2S = "test2sub.bsp" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 329664 /* SPK2S = "test2sub.bsp" */, 12);
+            _SpiceLib.DELFIL(__text + 329664 /* SPK2S = "test2sub.bsp" */, 12);
         }
 
-        _SpiceLib.SPKOPN(_text + 329664 /* SPK2S = "test2sub.bsp" */, 12, _text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&_i1, 0), &newh);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 329664 /* SPK2S = "test2sub.bsp" */, 12, __text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&__i1, 0), &newh);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Open SPK2 and extract segment descriptor and ID of first segment.
         //
-        _SpiceLib.DAFOPR(_text + 329456 /* SPK2 = "test2.bsp" */, 9, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFOPR(__text + 329456 /* SPK2 = "test2.bsp" */, 9, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFFNA(&found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFGS(descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFGN(segid2, 60);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create a type 2 segment in new file.  Shorten the time
@@ -603,69 +603,69 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKSUB(&handle, descr, segid, 60, &dscepc[1], &dscepc[3], &newh);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the new SPK file.
         //
         _SpiceLib.SPKCLS(&newh);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the old SPK file.
         //
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329680 /* "Test SPKS02: check descriptor bounds on subsetted file." */, 55);
+        _TestUtil.TCASE(__text + 329680 /* "Test SPKS02: check descriptor bounds on subsetted file." */, 55);
 
         //
         // Open SPK2S and extract segment descriptor and ID of first
         // segment.
         //
-        _SpiceLib.DAFOPR(_text + 329664 /* SPK2S = "test2sub.bsp" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFOPR(__text + 329664 /* SPK2S = "test2sub.bsp" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFFNA(&found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFGS(descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the time bounds.
         //
         i = nepoch - 1;
 
-        _TestUtil._CHCKSD_core(_text + 329736 /* "Segment start" */, 13, &dc[0], _text + 1192 /* "=" */, 1, &dscepc[1], Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 329752 /* "Segment end" */, 11, &dc[1], _text + 1192 /* "=" */, 1, &dscepc[i - 1], Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 329736 /* "Segment start" */, 13, &dc[0], __text + 1192 /* "=" */, 1, &dscepc[1], Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 329752 /* "Segment end" */, 11, &dc[1], __text + 1192 /* "=" */, 1, &dscepc[i - 1], Arg(&__d1, 0.0), ok);
 
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329768 /* "Test SPKS02: read states from subsetted file." */, 45);
+        _TestUtil.TCASE(__text + 329768 /* "Test SPKS02: read states from subsetted file." */, 45);
 
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 329664 /* SPK2S = "test2sub.bsp" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKLEF(__text + 329664 /* SPK2S = "test2sub.bsp" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xbody = 3;
         xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
         intlen = dscepc[1] - dscepc[0];
 
         //
@@ -682,7 +682,7 @@ public unsafe partial class TSpiceMain
             et = midpt + 0.5 * radius;
 
             _SpiceLib.SPKGEO(&xbody, &et, xref, 32, &xcentr, state, &lt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Evaluate the position "manually."
@@ -699,19 +699,19 @@ public unsafe partial class TSpiceMain
                 }
             }
 
-            _TestUtil._CHCKAD_core(_text + 329520 /* "type 2 position" */, 15, state, _text + 3432 /* "~" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 329520 /* "type 2 position" */, 15, state, __text + 3432 /* "~" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //
         // Unload the SPK file.
         //
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329816 /* "SPKR02/SPKE02 test:  create a large segment with multiple directories." */, 70);
+        _TestUtil.TCASE(__text + 329816 /* "SPKR02/SPKE02 test:  create a large segment with multiple directories." */, 70);
 
         //
         // Create the coefficient and epoch values we'll use. We're going to
@@ -744,53 +744,53 @@ public unsafe partial class TSpiceMain
 
         xbody = 3;
         xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 329888 /* "SPK type 2 big test segment" */, 27);
+        Assign(segid, 60, __text + 329888 /* "SPK type 2 big test segment" */, 27);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 329920 /* SPK2B = "test2big.bsp" */, 12))
+        if (_SpiceLib.EXISTS(__text + 329920 /* SPK2B = "test2big.bsp" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 329920 /* SPK2B = "test2big.bsp" */, 12);
+            _SpiceLib.DELFIL(__text + 329920 /* SPK2B = "test2big.bsp" */, 12);
         }
 
-        _SpiceLib.SPKOPN(_text + 329920 /* SPK2B = "test2big.bsp" */, 12, _text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 329920 /* SPK2B = "test2big.bsp" */, 12, __text + 329056 /* "Type 2 SPK internal file name" */, 29, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         intlen = dscepc[1] - dscepc[0];
 
         //
         // Create a type 2 segment.
         //
-        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &beplst[0], &beplst[10101], segid, 60, &intlen, Arg(&_i1, bign), Arg(&_i2, chbdeg), chbcfb, &beplst[0]);
+        _SpiceLib.SPKW02(&handle, &xbody, &xcentr, xref, 32, &beplst[0], &beplst[10101], segid, 60, &intlen, Arg(&__i1, bign), Arg(&__i2, chbdeg), chbcfb, &beplst[0]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the SPK file.
         //
         _SpiceLib.SPKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329936 /* "Test SPKS02: read states from large file." */, 41);
+        _TestUtil.TCASE(__text + 329936 /* "Test SPKS02: read states from large file." */, 41);
 
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 329920 /* SPK2B = "test2big.bsp" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKLEF(__text + 329920 /* SPK2B = "test2big.bsp" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xbody = 3;
         xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
         intlen = dscepc[1] - dscepc[0];
 
         //
@@ -807,7 +807,7 @@ public unsafe partial class TSpiceMain
             et = midpt + 0.5 * radius;
 
             _SpiceLib.SPKGEO(&xbody, &et, xref, 32, &xcentr, state, &lt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Evaluate the position "manually."
@@ -824,34 +824,34 @@ public unsafe partial class TSpiceMain
                 }
             }
 
-            _TestUtil._CHCKAD_core(_text + 329520 /* "type 2 position" */, 15, state, _text + 3432 /* "~" */, 1, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 329520 /* "type 2 position" */, 15, state, __text + 3432 /* "~" */, 1, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //
         // Unload the SPK file.
         //
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 329984 /* "Deleting SPK files at clean-up time." */, 36);
+        _TestUtil.TCASE(__text + 329984 /* "Deleting SPK files at clean-up time." */, 36);
 
         //
         // Clean up the SPK files.
         //
-        _SpiceLib.DELFIL(_text + 329456 /* SPK2 = "test2.bsp" */, 9);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 329456 /* SPK2 = "test2.bsp" */, 9);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 329040 /* SPK2E = "test2err.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 329040 /* SPK2E = "test2err.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 329664 /* SPK2S = "test2sub.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 329664 /* SPK2S = "test2sub.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 329920 /* SPK2B = "test2big.bsp" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 329920 /* SPK2B = "test2big.bsp" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -864,14 +864,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPK02_scoped(int* ok)
     {
         // F_SPK02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPK02_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

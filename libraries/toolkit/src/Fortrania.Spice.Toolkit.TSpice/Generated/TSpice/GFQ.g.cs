@@ -147,18 +147,18 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int targ = 0;
         int obs = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* @ref = _locals + 48;
-        byte* abcorr = _locals + 60;
-        double* state = (double*)_locals;
+        byte* @ref = __locals + 48;
+        byte* abcorr = __locals + 60;
+        double* state = (double*)__locals;
         double lt = 0;
 
         //
@@ -167,8 +167,8 @@ public unsafe partial class TSpiceMain
         // correction.
         //
         targ = 301;
-        Assign(@ref, 12, _text /* "J2000" */, 5);
-        Assign(abcorr, 12, _text + 5248 /* "NONE" */, 4);
+        Assign(@ref, 12, __text /* "J2000" */, 5);
+        Assign(abcorr, 12, __text + 5248 /* "NONE" */, 4);
         obs = 10;
 
         _SpiceLib.SPKEZ(&targ, et, @ref, 12, abcorr, 12, &obs, state, &lt);
@@ -184,14 +184,14 @@ public unsafe partial class TSpiceMain
     private void _GFQ_scoped(double* et, double* value)
     {
         // GFQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFQ_core(et, value);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

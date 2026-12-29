@@ -343,26 +343,26 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bsize = 100;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3872];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3872];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3872;
+        byte* __large = _region.Start + 3872;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[2008];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[2008];
+            __large = __largeOnStack;
         }
-        byte* idword = _locals + 2800;
-        byte* ifname = _locals + 2808;
-        byte* name = _locals + 2868;
-        double* buffer = (double*)_locals;
-        double* dc = (double*)(_locals + 800);
-        double* sum = (double*)(_locals + 1800);
+        byte* idword = __locals + 2800;
+        byte* ifname = __locals + 2808;
+        byte* name = __locals + 2868;
+        double* buffer = (double*)__locals;
+        double* dc = (double*)(__locals + 800);
+        double* sum = (double*)(__locals + 1800);
         int begin = 0;
         int bward = 0;
         int chunk = 0;
@@ -373,15 +373,15 @@ public unsafe partial class SpiceLib
         int fward = 0;
         int handle = 0;
         int i = 0;
-        int* ic = (int*)_large;
+        int* ic = (int*)__large;
         int iostat = 0;
         int isize = 0;
         int lsize = 0;
         int nd = 0;
         int ni = 0;
         int found = 0;
-        byte* _s1 = _large + 1000;
-        int _i1 = 0;
+        byte* __s1 = __large + 1000;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int text_value = *text;
 
@@ -394,13 +394,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 21928 /* "DAFB2T" */, 6);
+            _CHKIN_core(__text + 21928 /* "DAFB2T" */, 6);
         }
 
         //
         // Initialize the IDWORD.
         //
-        Assign(idword, 8, _text + 488 /* " " */, 1);
+        Assign(idword, 8, __text + 488 /* " " */, 1);
 
         //
         // Open the binary file for reading and read the ID word from the
@@ -410,7 +410,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
@@ -423,25 +423,25 @@ public unsafe partial class SpiceLib
         // unit. We need to do this in order to accurately move the file
         // ID word to the text file.
         //
-        _ZZDDHHLU_core(&handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &daflun);
+        _ZZDDHHLU_core(&handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &daflun);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFB2T.Value, daflun, record: 1);
-        _reader1.Read(idword, 8, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFB2T.Value, daflun, record: 1);
+        __reader1.Read(idword, 8, 1);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 21936 /* "Could not read ID word from file '#'. IOSTAT = #." */, 49);
-            _ERRCH_core(_text + 992 /* "#" */, 1, binary, binary_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            SETMSG(__text + 21936 /* "Could not read ID word from file '#'. IOSTAT = #." */, 49);
+            _ERRCH_core(__text + 992 /* "#" */, 1, binary, binary_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
@@ -454,71 +454,71 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
-        var _writer2 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-        _writer2.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        __writer2.Write(Concat(__s1, 10).Add(__text + 480 /* "'" */, 1).Add(idword, 8).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
-        var _writer3 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-        _writer3.Write(nd);
-        iostat = _writer3.End();
+        var __writer3 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        __writer3.Write(nd);
+        iostat = __writer3.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
-        var _writer4 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-        _writer4.Write(ni);
-        iostat = _writer4.End();
+        var __writer4 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        __writer4.Write(ni);
+        iostat = __writer4.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
-        var _writer5 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-        _writer5.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer5.End();
+        var __writer5 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        __writer5.Write(Concat(__s1, 62).Add(__text + 480 /* "'" */, 1).Add(ifname, 60).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer5.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
@@ -540,7 +540,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
@@ -552,79 +552,79 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
-            var _writer6 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-            _writer6.Write(_text + 22072 /* "1" */, 1);
-            iostat = _writer6.End();
+            var __writer6 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            __writer6.Write(__text + 22072 /* "1" */, 1);
+            iostat = __writer6.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
-            var _writer7 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-            _writer7.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, isize).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-            iostat = _writer7.End();
+            var __writer7 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            __writer7.Write(Concat(__s1, 1002).Add(__text + 480 /* "'" */, 1).Add(name, isize).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+            iostat = __writer7.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
-            var _writer8 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-            int _last1 = nd;
-            for (i = 1; i <= _last1; i += 1)
+            var __writer8 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            int __last1 = nd;
+            for (i = 1; i <= __last1; i += 1)
             {
-                _writer8.Write(dc[i - 1]);
+                __writer8.Write(dc[i - 1]);
             }
-            iostat = _writer8.End();
+            iostat = __writer8.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
-            var _writer9 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-            int _last2 = ni - 2;
-            for (i = 1; i <= _last2; i += 1)
+            var __writer9 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            int __last2 = ni - 2;
+            for (i = 1; i <= __last2; i += 1)
             {
-                _writer9.Write(ic[i - 1]);
+                __writer9.Write(ic[i - 1]);
             }
-            iostat = _writer9.End();
+            iostat = __writer9.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
@@ -640,78 +640,78 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                    _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                     return;
                 }
 
-                var _writer10 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-                _writer10.Write(csize);
-                iostat = _writer10.End();
+                var __writer10 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+                __writer10.Write(csize);
+                iostat = __writer10.End();
 
                 if (iostat != 0)
                 {
                     DAFCLS(&handle);
-                    SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                    SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                     text_value = *text;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                    _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                    _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                     return;
                 }
 
-                var _writer11 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-                int _last3 = csize;
-                for (i = 1; i <= _last3; i += 1)
+                var __writer11 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+                int __last3 = csize;
+                for (i = 1; i <= __last3; i += 1)
                 {
-                    _writer11.Write(buffer[i - 1]);
+                    __writer11.Write(buffer[i - 1]);
                 }
-                iostat = _writer11.End();
+                iostat = __writer11.End();
 
                 if (iostat != 0)
                 {
                     DAFCLS(&handle);
-                    SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                    SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                     text_value = *text;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                    _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                    _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                     return;
                 }
 
                 begin = begin + bsize;
             }
 
-            var _writer12 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-            _writer12.Write(_text + 22080 /* "0" */, 1);
-            iostat = _writer12.End();
+            var __writer12 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            __writer12.Write(__text + 22080 /* "0" */, 1);
+            iostat = __writer12.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
-            var _writer13 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-            _writer13.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, isize).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-            iostat = _writer13.End();
+            var __writer13 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            __writer13.Write(Concat(__s1, 1002).Add(__text + 480 /* "'" */, 1).Add(name, isize).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+            iostat = __writer13.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
 
@@ -719,7 +719,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+                _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
                 return;
             }
         }
@@ -728,35 +728,35 @@ public unsafe partial class SpiceLib
         // A final '0' indicates that no arrays remain. The first shall be
         // last: the internal file name brings up the rear.
         //
-        var _writer14 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-        _writer14.Write(_text + 22080 /* "0" */, 1);
-        iostat = _writer14.End();
+        var __writer14 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        __writer14.Write(__text + 22080 /* "0" */, 1);
+        iostat = __writer14.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
-        var _writer15 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
-        _writer15.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _writer15.End();
+        var __writer15 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        __writer15.Write(Concat(__s1, 62).Add(__text + 480 /* "'" */, 1).Add(ifname, 60).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+        iostat = __writer15.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 22016 /* "The attempt to write to file '#' failed. IOSTAT = #." */, 52);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
-            _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20768 /* "SPICE(DAFWRITEFAIL)" */, 19);
+            _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
             return;
         }
 
@@ -765,7 +765,7 @@ public unsafe partial class SpiceLib
         //
         DAFCLS(&handle);
 
-        _CHKOUT_core(_text + 21928 /* "DAFB2T" */, 6);
+        _CHKOUT_core(__text + 21928 /* "DAFB2T" */, 6);
         return;
     }
 
@@ -773,14 +773,14 @@ public unsafe partial class SpiceLib
     private void _DAFB2T_scoped(byte* binary, int binary_len, int* text)
     {
         // DAFB2T called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFB2T_core(binary, binary_len, text);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

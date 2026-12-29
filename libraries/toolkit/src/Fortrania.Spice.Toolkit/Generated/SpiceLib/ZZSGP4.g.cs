@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSGP4()
     {
-        byte* _state = _stateMemory.Allocate(760);
-        _state_ZZSGP4 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(760);
+        _state_ZZSGP4 = __state;
+        return __state;
     }
 
     // $Procedure ZZSGP4 ( SGP4 wrapper )
@@ -492,11 +492,11 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 242232 /* "ZZSGP4" */, 6);
-        SETMSG(_text + 242240 /* "The routine ZZSGP4 is an umbrella for the SGP4 initializer and propagator entry points. Do not call ZZSGP4. It is likely that a programming error has been made." */, 160);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 242232 /* "ZZSGP4" */, 6);
+        byte* __text = _textBlock;
+        CHKIN(__text + 242232 /* "ZZSGP4" */, 6);
+        SETMSG(__text + 242240 /* "The routine ZZSGP4 is an umbrella for the SGP4 initializer and propagator entry points. Do not call ZZSGP4. It is likely that a programming error has been made." */, 160);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 242232 /* "ZZSGP4" */, 6);
 
         return;
     }
@@ -516,109 +516,109 @@ public unsafe partial class SpiceLib
     // What XXSGP4I does, reached from its entry and from the cores of the project that call it.
     internal void _XXSGP4I_core(double* geophs, double* elems, int* opmode)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSGP4;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSGP4;
+        if (__state == null)
         {
-            _state = _load_ZZSGP4();
+            __state = _load_ZZSGP4();
         }
-        double* a = (double*)(_state + 0);
-        double* alta = (double*)(_state + 8);
-        double* altp = (double*)(_state + 16);
-        double* argpdot = (double*)(_state + 24);
-        double* aycof = (double*)(_state + 32);
-        double* cc1 = (double*)(_state + 40);
-        double* cc4 = (double*)(_state + 48);
-        double* cc5 = (double*)(_state + 56);
-        double* con41 = (double*)(_state + 64);
-        double* eta = (double*)(_state + 72);
-        double* inclo = (double*)(_state + 80);
-        double* mdot = (double*)(_state + 88);
-        double* nodedot = (double*)(_state + 96);
-        double* omgcof = (double*)(_state + 104);
-        double* sinmao = (double*)(_state + 112);
-        double* t2cof = (double*)(_state + 120);
-        double* t3cof = (double*)(_state + 128);
-        double* t4cof = (double*)(_state + 136);
-        double* t5cof = (double*)(_state + 144);
-        double* x1mth2 = (double*)(_state + 152);
-        double* x7thm1 = (double*)(_state + 160);
-        double* xlcof = (double*)(_state + 168);
-        double* xmcof = (double*)(_state + 176);
-        double* xnodcf = (double*)(_state + 184);
-        double* e3 = (double*)(_state + 192);
-        double* ee2 = (double*)(_state + 200);
-        double* peo = (double*)(_state + 208);
-        double* pgho = (double*)(_state + 216);
-        double* pho = (double*)(_state + 224);
-        double* pinco = (double*)(_state + 232);
-        double* plo = (double*)(_state + 240);
-        double* gsto = (double*)(_state + 248);
-        double* xfact = (double*)(_state + 256);
-        double* xgh2 = (double*)(_state + 264);
-        double* xgh3 = (double*)(_state + 272);
-        double* xgh4 = (double*)(_state + 280);
-        double* xh2 = (double*)(_state + 288);
-        double* xh3 = (double*)(_state + 296);
-        double* xi2 = (double*)(_state + 304);
-        double* xi3 = (double*)(_state + 312);
-        double* xl2 = (double*)(_state + 320);
-        double* xl3 = (double*)(_state + 328);
-        double* xl4 = (double*)(_state + 336);
-        double* xlamo = (double*)(_state + 344);
-        double* zmol = (double*)(_state + 352);
-        double* zmos = (double*)(_state + 360);
-        double* atime = (double*)(_state + 368);
-        double* xli = (double*)(_state + 376);
-        double* xni = (double*)(_state + 384);
-        double* argpo = (double*)(_state + 392);
-        double* bstar = (double*)(_state + 400);
-        double* d2 = (double*)(_state + 408);
-        double* d2201 = (double*)(_state + 416);
-        double* d2211 = (double*)(_state + 424);
-        double* d3 = (double*)(_state + 432);
-        double* d3210 = (double*)(_state + 440);
-        double* d3222 = (double*)(_state + 448);
-        double* d4 = (double*)(_state + 456);
-        double* d4410 = (double*)(_state + 464);
-        double* d4422 = (double*)(_state + 472);
-        double* d5220 = (double*)(_state + 480);
-        double* d5232 = (double*)(_state + 488);
-        double* d5421 = (double*)(_state + 496);
-        double* d5433 = (double*)(_state + 504);
-        double* dedt = (double*)(_state + 512);
-        double* del1 = (double*)(_state + 520);
-        double* del2 = (double*)(_state + 528);
-        double* del3 = (double*)(_state + 536);
-        double* delmo = (double*)(_state + 544);
-        double* didt = (double*)(_state + 552);
-        double* dmdt = (double*)(_state + 560);
-        double* dnodt = (double*)(_state + 568);
-        double* domdt = (double*)(_state + 576);
-        double* ecco = (double*)(_state + 584);
-        double* er = (double*)(_state + 592);
-        double* j2 = (double*)(_state + 600);
-        double* j3oj2 = (double*)(_state + 608);
-        double* mo = (double*)(_state + 616);
-        double* no = (double*)(_state + 624);
-        double* nodeo = (double*)(_state + 632);
-        double* se2 = (double*)(_state + 640);
-        double* se3 = (double*)(_state + 648);
-        double* sgh2 = (double*)(_state + 656);
-        double* sgh3 = (double*)(_state + 664);
-        double* sgh4 = (double*)(_state + 672);
-        double* sh2 = (double*)(_state + 680);
-        double* sh3 = (double*)(_state + 688);
-        double* si2 = (double*)(_state + 696);
-        double* si3 = (double*)(_state + 704);
-        double* sl2 = (double*)(_state + 712);
-        double* sl3 = (double*)(_state + 720);
-        double* sl4 = (double*)(_state + 728);
-        double* xke = (double*)(_state + 736);
-        int* svmode = (int*)(_state + 744);
-        int* irez = (int*)(_state + 748);
-        int* dosimp = (int*)(_state + 752);
-        int* dodeep = (int*)(_state + 756);
+        double* a = (double*)(__state + 0);
+        double* alta = (double*)(__state + 8);
+        double* altp = (double*)(__state + 16);
+        double* argpdot = (double*)(__state + 24);
+        double* aycof = (double*)(__state + 32);
+        double* cc1 = (double*)(__state + 40);
+        double* cc4 = (double*)(__state + 48);
+        double* cc5 = (double*)(__state + 56);
+        double* con41 = (double*)(__state + 64);
+        double* eta = (double*)(__state + 72);
+        double* inclo = (double*)(__state + 80);
+        double* mdot = (double*)(__state + 88);
+        double* nodedot = (double*)(__state + 96);
+        double* omgcof = (double*)(__state + 104);
+        double* sinmao = (double*)(__state + 112);
+        double* t2cof = (double*)(__state + 120);
+        double* t3cof = (double*)(__state + 128);
+        double* t4cof = (double*)(__state + 136);
+        double* t5cof = (double*)(__state + 144);
+        double* x1mth2 = (double*)(__state + 152);
+        double* x7thm1 = (double*)(__state + 160);
+        double* xlcof = (double*)(__state + 168);
+        double* xmcof = (double*)(__state + 176);
+        double* xnodcf = (double*)(__state + 184);
+        double* e3 = (double*)(__state + 192);
+        double* ee2 = (double*)(__state + 200);
+        double* peo = (double*)(__state + 208);
+        double* pgho = (double*)(__state + 216);
+        double* pho = (double*)(__state + 224);
+        double* pinco = (double*)(__state + 232);
+        double* plo = (double*)(__state + 240);
+        double* gsto = (double*)(__state + 248);
+        double* xfact = (double*)(__state + 256);
+        double* xgh2 = (double*)(__state + 264);
+        double* xgh3 = (double*)(__state + 272);
+        double* xgh4 = (double*)(__state + 280);
+        double* xh2 = (double*)(__state + 288);
+        double* xh3 = (double*)(__state + 296);
+        double* xi2 = (double*)(__state + 304);
+        double* xi3 = (double*)(__state + 312);
+        double* xl2 = (double*)(__state + 320);
+        double* xl3 = (double*)(__state + 328);
+        double* xl4 = (double*)(__state + 336);
+        double* xlamo = (double*)(__state + 344);
+        double* zmol = (double*)(__state + 352);
+        double* zmos = (double*)(__state + 360);
+        double* atime = (double*)(__state + 368);
+        double* xli = (double*)(__state + 376);
+        double* xni = (double*)(__state + 384);
+        double* argpo = (double*)(__state + 392);
+        double* bstar = (double*)(__state + 400);
+        double* d2 = (double*)(__state + 408);
+        double* d2201 = (double*)(__state + 416);
+        double* d2211 = (double*)(__state + 424);
+        double* d3 = (double*)(__state + 432);
+        double* d3210 = (double*)(__state + 440);
+        double* d3222 = (double*)(__state + 448);
+        double* d4 = (double*)(__state + 456);
+        double* d4410 = (double*)(__state + 464);
+        double* d4422 = (double*)(__state + 472);
+        double* d5220 = (double*)(__state + 480);
+        double* d5232 = (double*)(__state + 488);
+        double* d5421 = (double*)(__state + 496);
+        double* d5433 = (double*)(__state + 504);
+        double* dedt = (double*)(__state + 512);
+        double* del1 = (double*)(__state + 520);
+        double* del2 = (double*)(__state + 528);
+        double* del3 = (double*)(__state + 536);
+        double* delmo = (double*)(__state + 544);
+        double* didt = (double*)(__state + 552);
+        double* dmdt = (double*)(__state + 560);
+        double* dnodt = (double*)(__state + 568);
+        double* domdt = (double*)(__state + 576);
+        double* ecco = (double*)(__state + 584);
+        double* er = (double*)(__state + 592);
+        double* j2 = (double*)(__state + 600);
+        double* j3oj2 = (double*)(__state + 608);
+        double* mo = (double*)(__state + 616);
+        double* no = (double*)(__state + 624);
+        double* nodeo = (double*)(__state + 632);
+        double* se2 = (double*)(__state + 640);
+        double* se3 = (double*)(__state + 648);
+        double* sgh2 = (double*)(__state + 656);
+        double* sgh3 = (double*)(__state + 664);
+        double* sgh4 = (double*)(__state + 672);
+        double* sh2 = (double*)(__state + 680);
+        double* sh3 = (double*)(__state + 688);
+        double* si2 = (double*)(__state + 696);
+        double* si3 = (double*)(__state + 704);
+        double* sl2 = (double*)(__state + 712);
+        double* sl3 = (double*)(__state + 720);
+        double* sl4 = (double*)(__state + 728);
+        double* xke = (double*)(__state + 736);
+        int* svmode = (int*)(__state + 744);
+        int* irez = (int*)(__state + 748);
+        int* dosimp = (int*)(__state + 752);
+        int* dodeep = (int*)(__state + 756);
         double ainv = 0;
         double ao = 0;
         double argpm = 0;
@@ -698,13 +698,13 @@ public unsafe partial class SpiceLib
         double temp4 = 0;
         double tsi = 0;
         double tumin = 0;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        double* tvec = (double*)_locals;
+        double* tvec = (double*)__locals;
         double tzero = 0;
         double x2o3 = 0;
         double xhdot1 = 0;
@@ -1002,7 +1002,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 242408 /* "XXSGP4I" */, 7);
+        _CHKIN_core(__text + 242408 /* "XXSGP4I" */, 7);
 
         //
         // Initialize.
@@ -1053,12 +1053,12 @@ public unsafe partial class SpiceLib
         //
 
         tvec[0] = elems[9];
-        TTRANS(_text + 8264 /* "TDB" */, 3, _text + 56088 /* "JDUTC" */, 5, tvec);
+        TTRANS(__text + 8264 /* "TDB" */, 3, __text + 56088 /* "JDUTC" */, 5, tvec);
         epoch = tvec[0] - 2433281.5;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242408 /* "XXSGP4I" */, 7);
+            _CHKOUT_core(__text + 242408 /* "XXSGP4I" */, 7);
             *a = a_value;
             *argpdot = argpdot_value;
             *cc1 = cc1_value;
@@ -1132,7 +1132,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242408 /* "XXSGP4I" */, 7);
+            _CHKOUT_core(__text + 242408 /* "XXSGP4I" */, 7);
             *a = a_value;
             *argpdot = argpdot_value;
             *cc1 = cc1_value;
@@ -1157,9 +1157,9 @@ public unsafe partial class SpiceLib
         //
         if (rp < 1.0)
         {
-            SETMSG(_text + 242416 /* "TLE elements suborbital." */, 24);
-            SIGERR(_text + 242448 /* "SPICE(SUBORBITAL)" */, 17);
-            _CHKOUT_core(_text + 242408 /* "XXSGP4I" */, 7);
+            SETMSG(__text + 242416 /* "TLE elements suborbital." */, 24);
+            SIGERR(__text + 242448 /* "SPICE(SUBORBITAL)" */, 17);
+            _CHKOUT_core(__text + 242408 /* "XXSGP4I" */, 7);
             *a = a_value;
             *argpdot = argpdot_value;
             *cc1 = cc1_value;
@@ -1326,7 +1326,7 @@ public unsafe partial class SpiceLib
 
         doinit = 0;
 
-        _CHKOUT_core(_text + 242408 /* "XXSGP4I" */, 7);
+        _CHKOUT_core(__text + 242408 /* "XXSGP4I" */, 7);
         *a = a_value;
         *argpdot = argpdot_value;
         *cc1 = cc1_value;
@@ -1349,120 +1349,120 @@ public unsafe partial class SpiceLib
     private void _XXSGP4I_scoped(double* geophs, double* elems, int* opmode)
     {
         // XXSGP4I called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XXSGP4I_core(geophs, elems, opmode);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure XXSGP4E ( SGP4 evaluator )
     public void XXSGP4E(double* t, double* state)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSGP4;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSGP4;
+        if (__state == null)
         {
-            _state = _load_ZZSGP4();
+            __state = _load_ZZSGP4();
         }
-        double* argpdot = (double*)(_state + 24);
-        double* aycof = (double*)(_state + 32);
-        double* cc1 = (double*)(_state + 40);
-        double* cc4 = (double*)(_state + 48);
-        double* cc5 = (double*)(_state + 56);
-        double* con41 = (double*)(_state + 64);
-        double* eta = (double*)(_state + 72);
-        double* inclo = (double*)(_state + 80);
-        double* mdot = (double*)(_state + 88);
-        double* nodedot = (double*)(_state + 96);
-        double* omgcof = (double*)(_state + 104);
-        double* sinmao = (double*)(_state + 112);
-        double* t2cof = (double*)(_state + 120);
-        double* t3cof = (double*)(_state + 128);
-        double* t4cof = (double*)(_state + 136);
-        double* t5cof = (double*)(_state + 144);
-        double* x1mth2 = (double*)(_state + 152);
-        double* x7thm1 = (double*)(_state + 160);
-        double* xlcof = (double*)(_state + 168);
-        double* xmcof = (double*)(_state + 176);
-        double* xnodcf = (double*)(_state + 184);
-        double* e3 = (double*)(_state + 192);
-        double* ee2 = (double*)(_state + 200);
-        double* peo = (double*)(_state + 208);
-        double* pgho = (double*)(_state + 216);
-        double* pho = (double*)(_state + 224);
-        double* pinco = (double*)(_state + 232);
-        double* plo = (double*)(_state + 240);
-        double* gsto = (double*)(_state + 248);
-        double* xfact = (double*)(_state + 256);
-        double* xgh2 = (double*)(_state + 264);
-        double* xgh3 = (double*)(_state + 272);
-        double* xgh4 = (double*)(_state + 280);
-        double* xh2 = (double*)(_state + 288);
-        double* xh3 = (double*)(_state + 296);
-        double* xi2 = (double*)(_state + 304);
-        double* xi3 = (double*)(_state + 312);
-        double* xl2 = (double*)(_state + 320);
-        double* xl3 = (double*)(_state + 328);
-        double* xl4 = (double*)(_state + 336);
-        double* xlamo = (double*)(_state + 344);
-        double* zmol = (double*)(_state + 352);
-        double* zmos = (double*)(_state + 360);
-        double* atime = (double*)(_state + 368);
-        double* xli = (double*)(_state + 376);
-        double* xni = (double*)(_state + 384);
-        double* argpo = (double*)(_state + 392);
-        double* bstar = (double*)(_state + 400);
-        double* d2 = (double*)(_state + 408);
-        double* d2201 = (double*)(_state + 416);
-        double* d2211 = (double*)(_state + 424);
-        double* d3 = (double*)(_state + 432);
-        double* d3210 = (double*)(_state + 440);
-        double* d3222 = (double*)(_state + 448);
-        double* d4 = (double*)(_state + 456);
-        double* d4410 = (double*)(_state + 464);
-        double* d4422 = (double*)(_state + 472);
-        double* d5220 = (double*)(_state + 480);
-        double* d5232 = (double*)(_state + 488);
-        double* d5421 = (double*)(_state + 496);
-        double* d5433 = (double*)(_state + 504);
-        double* dedt = (double*)(_state + 512);
-        double* del1 = (double*)(_state + 520);
-        double* del2 = (double*)(_state + 528);
-        double* del3 = (double*)(_state + 536);
-        double* delmo = (double*)(_state + 544);
-        double* didt = (double*)(_state + 552);
-        double* dmdt = (double*)(_state + 560);
-        double* dnodt = (double*)(_state + 568);
-        double* domdt = (double*)(_state + 576);
-        double* ecco = (double*)(_state + 584);
-        double* er = (double*)(_state + 592);
-        double* j2 = (double*)(_state + 600);
-        double* j3oj2 = (double*)(_state + 608);
-        double* mo = (double*)(_state + 616);
-        double* no = (double*)(_state + 624);
-        double* nodeo = (double*)(_state + 632);
-        double* se2 = (double*)(_state + 640);
-        double* se3 = (double*)(_state + 648);
-        double* sgh2 = (double*)(_state + 656);
-        double* sgh3 = (double*)(_state + 664);
-        double* sgh4 = (double*)(_state + 672);
-        double* sh2 = (double*)(_state + 680);
-        double* sh3 = (double*)(_state + 688);
-        double* si2 = (double*)(_state + 696);
-        double* si3 = (double*)(_state + 704);
-        double* sl2 = (double*)(_state + 712);
-        double* sl3 = (double*)(_state + 720);
-        double* sl4 = (double*)(_state + 728);
-        double* xke = (double*)(_state + 736);
-        int* svmode = (int*)(_state + 744);
-        int* irez = (int*)(_state + 748);
-        int* dosimp = (int*)(_state + 752);
-        int* dodeep = (int*)(_state + 756);
+        double* argpdot = (double*)(__state + 24);
+        double* aycof = (double*)(__state + 32);
+        double* cc1 = (double*)(__state + 40);
+        double* cc4 = (double*)(__state + 48);
+        double* cc5 = (double*)(__state + 56);
+        double* con41 = (double*)(__state + 64);
+        double* eta = (double*)(__state + 72);
+        double* inclo = (double*)(__state + 80);
+        double* mdot = (double*)(__state + 88);
+        double* nodedot = (double*)(__state + 96);
+        double* omgcof = (double*)(__state + 104);
+        double* sinmao = (double*)(__state + 112);
+        double* t2cof = (double*)(__state + 120);
+        double* t3cof = (double*)(__state + 128);
+        double* t4cof = (double*)(__state + 136);
+        double* t5cof = (double*)(__state + 144);
+        double* x1mth2 = (double*)(__state + 152);
+        double* x7thm1 = (double*)(__state + 160);
+        double* xlcof = (double*)(__state + 168);
+        double* xmcof = (double*)(__state + 176);
+        double* xnodcf = (double*)(__state + 184);
+        double* e3 = (double*)(__state + 192);
+        double* ee2 = (double*)(__state + 200);
+        double* peo = (double*)(__state + 208);
+        double* pgho = (double*)(__state + 216);
+        double* pho = (double*)(__state + 224);
+        double* pinco = (double*)(__state + 232);
+        double* plo = (double*)(__state + 240);
+        double* gsto = (double*)(__state + 248);
+        double* xfact = (double*)(__state + 256);
+        double* xgh2 = (double*)(__state + 264);
+        double* xgh3 = (double*)(__state + 272);
+        double* xgh4 = (double*)(__state + 280);
+        double* xh2 = (double*)(__state + 288);
+        double* xh3 = (double*)(__state + 296);
+        double* xi2 = (double*)(__state + 304);
+        double* xi3 = (double*)(__state + 312);
+        double* xl2 = (double*)(__state + 320);
+        double* xl3 = (double*)(__state + 328);
+        double* xl4 = (double*)(__state + 336);
+        double* xlamo = (double*)(__state + 344);
+        double* zmol = (double*)(__state + 352);
+        double* zmos = (double*)(__state + 360);
+        double* atime = (double*)(__state + 368);
+        double* xli = (double*)(__state + 376);
+        double* xni = (double*)(__state + 384);
+        double* argpo = (double*)(__state + 392);
+        double* bstar = (double*)(__state + 400);
+        double* d2 = (double*)(__state + 408);
+        double* d2201 = (double*)(__state + 416);
+        double* d2211 = (double*)(__state + 424);
+        double* d3 = (double*)(__state + 432);
+        double* d3210 = (double*)(__state + 440);
+        double* d3222 = (double*)(__state + 448);
+        double* d4 = (double*)(__state + 456);
+        double* d4410 = (double*)(__state + 464);
+        double* d4422 = (double*)(__state + 472);
+        double* d5220 = (double*)(__state + 480);
+        double* d5232 = (double*)(__state + 488);
+        double* d5421 = (double*)(__state + 496);
+        double* d5433 = (double*)(__state + 504);
+        double* dedt = (double*)(__state + 512);
+        double* del1 = (double*)(__state + 520);
+        double* del2 = (double*)(__state + 528);
+        double* del3 = (double*)(__state + 536);
+        double* delmo = (double*)(__state + 544);
+        double* didt = (double*)(__state + 552);
+        double* dmdt = (double*)(__state + 560);
+        double* dnodt = (double*)(__state + 568);
+        double* domdt = (double*)(__state + 576);
+        double* ecco = (double*)(__state + 584);
+        double* er = (double*)(__state + 592);
+        double* j2 = (double*)(__state + 600);
+        double* j3oj2 = (double*)(__state + 608);
+        double* mo = (double*)(__state + 616);
+        double* no = (double*)(__state + 624);
+        double* nodeo = (double*)(__state + 632);
+        double* se2 = (double*)(__state + 640);
+        double* se3 = (double*)(__state + 648);
+        double* sgh2 = (double*)(__state + 656);
+        double* sgh3 = (double*)(__state + 664);
+        double* sgh4 = (double*)(__state + 672);
+        double* sh2 = (double*)(__state + 680);
+        double* sh3 = (double*)(__state + 688);
+        double* si2 = (double*)(__state + 696);
+        double* si3 = (double*)(__state + 704);
+        double* sl2 = (double*)(__state + 712);
+        double* sl3 = (double*)(__state + 720);
+        double* sl4 = (double*)(__state + 728);
+        double* xke = (double*)(__state + 736);
+        int* svmode = (int*)(__state + 744);
+        int* irez = (int*)(__state + 748);
+        int* dosimp = (int*)(__state + 752);
+        int* dodeep = (int*)(__state + 756);
         double am = 0;
         double argpm = 0;
         double argpp = 0;
@@ -1542,7 +1542,7 @@ public unsafe partial class SpiceLib
         double xnoddf = 0;
         double xnode = 0;
         int iter = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double t_value = *t;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1749,7 +1749,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 242472 /* "XXSGP4E" */, 7);
+        CHKIN(__text + 242472 /* "XXSGP4E" */, 7);
 
         //
         // Local constants. Keep compiler ok for warnings on
@@ -1825,9 +1825,9 @@ public unsafe partial class SpiceLib
         //
         if (xn <= 0.0)
         {
-            SETMSG(_text + 242480 /* "Mean motion less-than zero. This error may indicate a bad TLE set." */, 66);
-            SIGERR(_text + 242552 /* "SPICE(BADMEANMOTION)" */, 20);
-            CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+            SETMSG(__text + 242480 /* "Mean motion less-than zero. This error may indicate a bad TLE set." */, 66);
+            SIGERR(__text + 242552 /* "SPICE(BADMEANMOTION)" */, 20);
+            CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
             *aycof = aycof_value;
             *con41 = con41_value;
             *x1mth2 = x1mth2_value;
@@ -1847,10 +1847,10 @@ public unsafe partial class SpiceLib
         //
         if (eccm >= 1.0 || eccm < -0.001)
         {
-            SETMSG(_text + 242576 /* "Mean eccentricity value, #, beyond allowed bounds [-0.001,1.0). This error may indicate a bad TLE set." */, 102);
-            ERRDP(_text + 992 /* "#" */, 1, &eccm);
-            SIGERR(_text + 242680 /* "SPICE(BADMECCENTRICITY)" */, 23);
-            CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+            SETMSG(__text + 242576 /* "Mean eccentricity value, #, beyond allowed bounds [-0.001,1.0). This error may indicate a bad TLE set." */, 102);
+            ERRDP(__text + 992 /* "#" */, 1, &eccm);
+            SIGERR(__text + 242680 /* "SPICE(BADMECCENTRICITY)" */, 23);
+            CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
             *aycof = aycof_value;
             *con41 = con41_value;
             *x1mth2 = x1mth2_value;
@@ -1861,10 +1861,10 @@ public unsafe partial class SpiceLib
 
         if (am < 0.95)
         {
-            SETMSG(_text + 242704 /* "Mean semi-major axis value, #, below allowed minimum of 0.95. This error may indicate a bad TLE set or a decayed orbit." */, 119);
-            ERRDP(_text + 992 /* "#" */, 1, &eccm);
-            SIGERR(_text + 242824 /* "SPICE(BADMSEMIMAJOR)" */, 20);
-            CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+            SETMSG(__text + 242704 /* "Mean semi-major axis value, #, below allowed minimum of 0.95. This error may indicate a bad TLE set or a decayed orbit." */, 119);
+            ERRDP(__text + 992 /* "#" */, 1, &eccm);
+            SIGERR(__text + 242824 /* "SPICE(BADMSEMIMAJOR)" */, 20);
+            CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
             *aycof = aycof_value;
             *con41 = con41_value;
             *x1mth2 = x1mth2_value;
@@ -1913,7 +1913,7 @@ public unsafe partial class SpiceLib
 
         if (dodeep_value != 0)
         {
-            ZZDSPR(svmode, e3, ee2, peo, pgho, pho, pinco, plo, se2, se3, sgh2, sgh3, sgh4, sh2, sh3, si2, si3, sl2, sl3, sl4, t, xgh2, xgh3, xgh4, xh2, xh3, xi2, xi3, xl2, xl3, xl4, zmol, zmos, inclo, Arg(&_i1, 0), &eccp, &xincp, &nodep, &argpp, &mp);
+            ZZDSPR(svmode, e3, ee2, peo, pgho, pho, pinco, plo, se2, se3, sgh2, sgh3, sgh4, sh2, sh3, si2, si3, sl2, sl3, sl4, t, xgh2, xgh3, xgh4, xh2, xh3, xi2, xi3, xl2, xl3, xl4, zmol, zmos, inclo, Arg(&__i1, 0), &eccp, &xincp, &nodep, &argpp, &mp);
             t_value = *t;
 
             if (xincp < 0.0)
@@ -1925,10 +1925,10 @@ public unsafe partial class SpiceLib
 
             if ((eccp < 0.0) || (eccp > 1.0))
             {
-                SETMSG(_text + 242848 /* "Perturbed eccentricity value, #, beyond allowed bounds [0,1]. This error may indicate a bad TLE set." */, 100);
-                ERRDP(_text + 992 /* "#" */, 1, &eccp);
-                SIGERR(_text + 242952 /* "SPICE(BADPECCENTRICITY)" */, 23);
-                CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+                SETMSG(__text + 242848 /* "Perturbed eccentricity value, #, beyond allowed bounds [0,1]. This error may indicate a bad TLE set." */, 100);
+                ERRDP(__text + 992 /* "#" */, 1, &eccp);
+                SIGERR(__text + 242952 /* "SPICE(BADPECCENTRICITY)" */, 23);
+                CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
                 *aycof = aycof_value;
                 *con41 = con41_value;
                 *x1mth2 = x1mth2_value;
@@ -2014,9 +2014,9 @@ public unsafe partial class SpiceLib
         //
         if (pl < 0.0)
         {
-            SETMSG(_text + 242976 /* "Semi-latus rectum less-than zero." */, 33);
-            SIGERR(_text + 243016 /* "SPICE(BADSEMILATUS)" */, 19);
-            CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+            SETMSG(__text + 242976 /* "Semi-latus rectum less-than zero." */, 33);
+            SIGERR(__text + 243016 /* "SPICE(BADSEMILATUS)" */, 19);
+            CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
             *aycof = aycof_value;
             *con41 = con41_value;
             *x1mth2 = x1mth2_value;
@@ -2095,9 +2095,9 @@ public unsafe partial class SpiceLib
         //
         if (mr < 1.0)
         {
-            SETMSG(_text + 243040 /* "Satellite has decayed." */, 22);
-            SIGERR(_text + 243064 /* "SPICE(ORBITDECAY)" */, 17);
-            CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+            SETMSG(__text + 243040 /* "Satellite has decayed." */, 22);
+            SIGERR(__text + 243064 /* "SPICE(ORBITDECAY)" */, 17);
+            CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
             *aycof = aycof_value;
             *con41 = con41_value;
             *x1mth2 = x1mth2_value;
@@ -2106,7 +2106,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKOUT(_text + 242472 /* "XXSGP4E" */, 7);
+        CHKOUT(__text + 242472 /* "XXSGP4E" */, 7);
 
         *aycof = aycof_value;
         *con41 = con41_value;

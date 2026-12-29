@@ -156,90 +156,90 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxval = 20000;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1344;
+        byte* __large = _region.Start + 1344;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[160048];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[160048];
+            __large = __largeOnStack;
         }
-        byte* msg = _locals;
-        double* result = (double*)_large;
+        byte* msg = __locals;
+        double* result = (double*)__large;
         int m = 0;
         double meas = 0;
         double avg = 0;
         double stddev = 0;
         int @short = 0;
         int @long = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 465520 /* "F_WIN" */, 5);
+        _TestUtil.TOPEN(__text + 465520 /* "F_WIN" */, 5);
 
         //
         // Case 1
         //
         //
-        _TestUtil.TCASE(_text + 465528 /* "Check ZZWNINSD error cases" */, 26);
+        _TestUtil.TCASE(__text + 465528 /* "Check ZZWNINSD error cases" */, 26);
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxval), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxval), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
 
         //
         // Try to add an invalid interval to the window.
         //
-        _SpiceLib.ZZWNINSD(Arg(&_d1, 0.0), Arg(&_d2, -1.0), _text + 465560 /* "TEST_STRING_1" */, 13, result);
+        _SpiceLib.ZZWNINSD(Arg(&__d1, 0.0), Arg(&__d2, -1.0), __text + 465560 /* "TEST_STRING_1" */, 13, result);
 
-        _SpiceLib.GETMSG(_text + 102320 /* "LONG" */, 4, msg, 320);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 228672 /* "SPICE(BADENDPOINTS)" */, 19, ok);
+        _SpiceLib.GETMSG(__text + 102320 /* "LONG" */, 4, msg, 320);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 228672 /* "SPICE(BADENDPOINTS)" */, 19, ok);
 
-        m = _SpiceLib.POS(msg, 320, _text + 465560 /* "TEST_STRING_1" */, 13, Arg(&_i1, 1));
-        _TestUtil._CHCKSI_core(_text + 465560 /* "TEST_STRING_1" */, 13, &m, _text + 1192 /* "=" */, 1, Arg(&_i1, 115), Arg(&_i2, 0), ok);
+        m = _SpiceLib.POS(msg, 320, __text + 465560 /* "TEST_STRING_1" */, 13, Arg(&__i1, 1));
+        _TestUtil._CHCKSI_core(__text + 465560 /* "TEST_STRING_1" */, 13, &m, __text + 1192 /* "=" */, 1, Arg(&__i1, 115), Arg(&__i2, 0), ok);
 
         //
         // Empty the window, then reduce size to zero.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
 
         //
         // Try to add an interval to the window.
         //
-        _SpiceLib.ZZWNINSD(Arg(&_d1, 0.0), Arg(&_d2, 1.0), _text + 465576 /* "TEST_STRING_2" */, 13, result);
+        _SpiceLib.ZZWNINSD(Arg(&__d1, 0.0), Arg(&__d2, 1.0), __text + 465576 /* "TEST_STRING_2" */, 13, result);
 
-        _SpiceLib.GETMSG(_text + 102320 /* "LONG" */, 4, msg, 320);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
+        _SpiceLib.GETMSG(__text + 102320 /* "LONG" */, 4, msg, 320);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 215608 /* "SPICE(WINDOWEXCESS)" */, 19, ok);
 
-        m = _SpiceLib.POS(msg, 320, _text + 465576 /* "TEST_STRING_2" */, 13, Arg(&_i1, 1));
-        _TestUtil._CHCKSI_core(_text + 465576 /* "TEST_STRING_2" */, 13, &m, _text + 1192 /* "=" */, 1, Arg(&_i1, 90), Arg(&_i2, 0), ok);
+        m = _SpiceLib.POS(msg, 320, __text + 465576 /* "TEST_STRING_2" */, 13, Arg(&__i1, 1));
+        _TestUtil._CHCKSI_core(__text + 465576 /* "TEST_STRING_2" */, 13, &m, __text + 1192 /* "=" */, 1, Arg(&__i1, 90), Arg(&__i2, 0), ok);
 
         //
         // Case 2
         //
         //
-        _TestUtil.TCASE(_text + 465592 /* "Check WNSUMD error case" */, 23);
+        _TestUtil.TCASE(__text + 465592 /* "Check WNSUMD error case" */, 23);
 
         //
         // An odd cardinality for a WNSUMD input window should
         // signal an error.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxval), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 13), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxval), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 13), result);
 
         _SpiceLib.WNSUMD(result, &meas, &avg, &stddev, &@short, &@long);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 465616 /* "SPICE(INVALIDCARDINALITY)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 465616 /* "SPICE(INVALIDCARDINALITY)" */, 25, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -250,14 +250,14 @@ public unsafe partial class TSpiceMain
     private void _F_WIN_scoped(int* ok)
     {
         // F_WIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_WIN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 

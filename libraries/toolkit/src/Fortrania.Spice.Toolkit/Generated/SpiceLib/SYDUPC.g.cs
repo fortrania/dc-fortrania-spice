@@ -226,25 +226,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int nptr = 0;
         int nval = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        int* locsym = (int*)_locals;
-        int* locval = (int*)(_locals + 8);
-        int* dimval = (int*)(_locals + 16);
-        int* oldsym = (int*)(_locals + 24);
+        int* locsym = (int*)__locals;
+        int* locval = (int*)(__locals + 8);
+        int* dimval = (int*)(__locals + 16);
+        int* oldsym = (int*)(__locals + 24);
         int newsym = 0;
         int newval = 0;
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -255,7 +255,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 132312 /* "SYDUPC" */, 6);
+            _CHKIN_core(__text + 132312 /* "SYDUPC" */, 6);
         }
 
         //
@@ -280,9 +280,9 @@ public unsafe partial class SpiceLib
         //
         if (!(oldsym[0] != 0))
         {
-            SETMSG(_text + 132320 /* "SYDUPC: The symbol to be duplicated, #, is not in the symbol table." */, 67);
-            _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 58720 /* "SPICE(NOSUCHSYMBOL)" */, 19);
+            SETMSG(__text + 132320 /* "SYDUPC: The symbol to be duplicated, #, is not in the symbol table." */, 67);
+            _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 58720 /* "SPICE(NOSUCHSYMBOL)" */, 19);
         }
         else
         {
@@ -290,7 +290,7 @@ public unsafe partial class SpiceLib
             // Otherwise, we need to know the dimension, to check for overflow.
             //
 
-            locval[0] = SUMAI(&tabptr[6], Arg(&_i1, locsym[0] - 1)) + 1;
+            locval[0] = SUMAI(&tabptr[6], Arg(&__i1, locsym[0] - 1)) + 1;
             dimval[0] = tabptr[locsym[0] + 5];
 
             //
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
             //
             if (oldsym[1] != 0)
             {
-                locval[1] = SUMAI(&tabptr[6], Arg(&_i1, locsym[1] - 1)) + 1;
+                locval[1] = SUMAI(&tabptr[6], Arg(&__i1, locsym[1] - 1)) + 1;
                 dimval[1] = tabptr[locsym[1] + 5];
                 newsym = 0;
             }
@@ -317,21 +317,21 @@ public unsafe partial class SpiceLib
             //
             if (nsym + newsym > SIZEC(tabsym, tabsym_len))
             {
-                SETMSG(_text + 132392 /* "SYDUPC: Duplication of the symbol # causes an overflow in the name table." */, 73);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-                SIGERR(_text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20);
+                SETMSG(__text + 132392 /* "SYDUPC: Duplication of the symbol # causes an overflow in the name table." */, 73);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+                SIGERR(__text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20);
             }
             else if (nptr + newsym > SIZEI(tabptr))
             {
-                SETMSG(_text + 132472 /* "SYDUPC: Duplication of the symbol # causes an overflow in the pointer table." */, 76);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-                SIGERR(_text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23);
+                SETMSG(__text + 132472 /* "SYDUPC: Duplication of the symbol # causes an overflow in the pointer table." */, 76);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+                SIGERR(__text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23);
             }
             else if (nval + newval > SIZEC(tabval, tabval_len))
             {
-                SETMSG(_text + 132552 /* "SYDUPC: Duplication of the symbol # causes an overflow in the value table." */, 74);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-                SIGERR(_text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
+                SETMSG(__text + 132552 /* "SYDUPC: Duplication of the symbol # causes an overflow in the value table." */, 74);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+                SIGERR(__text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21);
             }
             else
             {
@@ -358,10 +358,10 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    INSLAC(copy, copy_len, Arg(&_i1, 1), Arg(&_i2, locsym[1] + 1), tabsym + 6 * tabsym_len, tabsym_len, &nsym);
+                    INSLAC(copy, copy_len, Arg(&__i1, 1), Arg(&__i2, locsym[1] + 1), tabsym + 6 * tabsym_len, tabsym_len, &nsym);
                     SCARDC(&nsym, tabsym, tabsym_len);
 
-                    INSLAI(&dimval[0], Arg(&_i1, 1), Arg(&_i2, locsym[1] + 1), &tabptr[6], &nptr);
+                    INSLAI(&dimval[0], Arg(&__i1, 1), Arg(&__i2, locsym[1] + 1), &tabptr[6], &nptr);
                     SCARDI(&nptr, tabptr);
                 }
 
@@ -370,8 +370,8 @@ public unsafe partial class SpiceLib
                 // and copy them in one by one. (INSLAx won't work if the
                 // copy is earlier in the table than the original.)
                 //
-                int _last1 = locval[1];
-                for (i = nval; i >= _last1; i -= 1)
+                int __last1 = locval[1];
+                for (i = nval; i >= __last1; i -= 1)
                 {
                     Assign(tabval + (i + dimval[0] + 5) * tabval_len, tabval_len, tabval + (i + 5) * tabval_len, tabval_len);
                 }
@@ -381,17 +381,17 @@ public unsafe partial class SpiceLib
                     locval[0] = locval[0] + dimval[0];
                 }
 
-                int _last2 = dimval[0] - 1;
-                for (i = 0; i <= _last2; i += 1)
+                int __last2 = dimval[0] - 1;
+                for (i = 0; i <= __last2; i += 1)
                 {
                     Assign(tabval + (locval[1] + i + 5) * tabval_len, tabval_len, tabval + (locval[0] + i + 5) * tabval_len, tabval_len);
                 }
 
-                SCARDC(Arg(&_i1, nval + dimval[0]), tabval, tabval_len);
+                SCARDC(Arg(&__i1, nval + dimval[0]), tabval, tabval_len);
             }
         }
 
-        _CHKOUT_core(_text + 132312 /* "SYDUPC" */, 6);
+        _CHKOUT_core(__text + 132312 /* "SYDUPC" */, 6);
         return;
     }
 
@@ -399,14 +399,14 @@ public unsafe partial class SpiceLib
     private void _SYDUPC_scoped(byte* name, int name_len, byte* copy, int copy_len, byte* tabsym, int tabsym_len, int* tabptr, byte* tabval, int tabval_len)
     {
         // SYDUPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SYDUPC_core(name, name_len, copy, copy_len, tabsym, tabsym_len, tabptr, tabval, tabval_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

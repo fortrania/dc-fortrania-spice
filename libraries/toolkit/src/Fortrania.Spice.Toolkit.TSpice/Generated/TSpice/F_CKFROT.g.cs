@@ -170,35 +170,35 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* error = _locals + 240;
-        double* av = (double*)_locals;
+        byte* error = __locals + 240;
+        double* av = (double*)__locals;
         double et = 0;
-        double* rot = (double*)(_locals + 24);
-        double* xform = (double*)(_locals + 96);
-        double* xform2 = (double*)(_locals + 168);
+        double* rot = (double*)(__locals + 24);
+        double* xform = (double*)(__locals + 96);
+        double* xform2 = (double*)(__locals + 168);
         int eframe = 0;
         int frame = 0;
         int handle = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 97624 /* "F_CKFROT" */, 8);
+        _TestUtil.TOPEN(__text + 97624 /* "F_CKFROT" */, 8);
 
-        _TestUtil.KILFIL(_text + 97640 /* "TEST.CK" */, 7);
-        _TestUtil.KILFIL(_text + 97648 /* "TEST.SCLK" */, 9);
+        _TestUtil.KILFIL(__text + 97640 /* "TEST.CK" */, 7);
+        _TestUtil.KILFIL(__text + 97648 /* "TEST.SCLK" */, 9);
 
         //
         // *****************************************************************
@@ -209,115 +209,115 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 97664 /* "Make sure that we do not signal an error when no C or SCLK kernels have been loaded. " */, 85);
+        _TestUtil.TCASE(__text + 97664 /* "Make sure that we do not signal an error when no C or SCLK kernels have been loaded. " */, 85);
 
-        _SpiceLib.TPARSE(_text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
-        _SpiceLib.CKFROT(Arg(&_i1, -9998), &et, xform, &frame, &found);
+        _SpiceLib.TPARSE(__text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
+        _SpiceLib.CKFROT(Arg(&__i1, -9998), &et, xform, &frame, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 97768 /* "Make sure nothing is found if we don't have a C-kernel. " */, 56);
+        _TestUtil.TCASE(__text + 97768 /* "Make sure nothing is found if we don't have a C-kernel. " */, 56);
 
         //
         // Create a test (but don't load) C-kernel; load the
         // associated SCLK.
         //
-        _TestUtil.TSTCKN(_text + 97640 /* "TEST.CK" */, 7, _text + 97648 /* "TEST.SCLK" */, 9, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 1), &handle);
+        _TestUtil.TSTCKN(__text + 97640 /* "TEST.CK" */, 7, __text + 97648 /* "TEST.SCLK" */, 9, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 1), &handle);
 
-        _SpiceLib.TPARSE(_text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
-        _SpiceLib.CKFROT(Arg(&_i1, -9998), &et, xform, &frame, &found);
+        _SpiceLib.TPARSE(__text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
+        _SpiceLib.CKFROT(Arg(&__i1, -9998), &et, xform, &frame, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 97832 /* "Make sure nothing is found if we don't have an instrument in the C-kernel. " */, 75);
+        _TestUtil.TCASE(__text + 97832 /* "Make sure nothing is found if we don't have an instrument in the C-kernel. " */, 75);
 
         //
         // Load a test C-kernel.
         //
-        _SpiceLib.CKLPF(_text + 97640 /* "TEST.CK" */, 7, &handle);
+        _SpiceLib.CKLPF(__text + 97640 /* "TEST.CK" */, 7, &handle);
 
-        _SpiceLib.TPARSE(_text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
-        _SpiceLib.CKFROT(Arg(&_i1, -9998), &et, xform, &frame, &found);
+        _SpiceLib.TPARSE(__text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
+        _SpiceLib.CKFROT(Arg(&__i1, -9998), &et, xform, &frame, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 97912 /* "Make sure that when data is available, that a frame transformation if found and that it has the correct value. " */, 111);
+        _TestUtil.TCASE(__text + 97912 /* "Make sure that when data is available, that a frame transformation if found and that it has the correct value. " */, 111);
 
-        _SpiceLib.CKFROT(Arg(&_i1, -9999), &et, xform, &frame, &found);
+        _SpiceLib.CKFROT(Arg(&__i1, -9999), &et, xform, &frame, &found);
         _TestUtil.TSTATD(&et, rot, av);
         _SpiceLib.XPOSE(rot, xform2);
 
-        _SpiceLib.NAMFRM(_text + 328 /* "GALACTIC" */, 8, &eframe);
+        _SpiceLib.NAMFRM(__text + 328 /* "GALACTIC" */, 8, &eframe);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, &eframe, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 98040 /* "||" */, 2, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3584 /* "~~/" */, 3, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, &eframe, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 98040 /* "||" */, 2, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3584 /* "~~/" */, 3, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 98048 /* "Check to make sure CKMETA is properly used and that we get the expected frame transformation. (Object -10000)" */, 109);
+        _TestUtil.TCASE(__text + 98048 /* "Check to make sure CKMETA is properly used and that we get the expected frame transformation. (Object -10000)" */, 109);
 
-        _SpiceLib.CKFROT(Arg(&_i1, -10000), &et, xform, &frame, &found);
+        _SpiceLib.CKFROT(Arg(&__i1, -10000), &et, xform, &frame, &found);
         _TestUtil.TSTATD(&et, rot, av);
         _SpiceLib.XPOSE(rot, xform2);
 
-        _SpiceLib.NAMFRM(_text + 88 /* "FK4" */, 3, &eframe);
+        _SpiceLib.NAMFRM(__text + 88 /* "FK4" */, 3, &eframe);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, &eframe, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 98040 /* "||" */, 2, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3584 /* "~~/" */, 3, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, &eframe, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 98040 /* "||" */, 2, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3584 /* "~~/" */, 3, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 98160 /* "Same test for object -10001" */, 27);
+        _TestUtil.TCASE(__text + 98160 /* "Same test for object -10001" */, 27);
 
-        _SpiceLib.CKFROT(Arg(&_i1, -10001), &et, xform, &frame, &found);
+        _SpiceLib.CKFROT(Arg(&__i1, -10001), &et, xform, &frame, &found);
         _TestUtil.TSTATD(&et, rot, av);
 
         _SpiceLib.XPOSE(rot, xform2);
 
-        _SpiceLib.NAMFRM(_text /* "J2000" */, 5, &eframe);
+        _SpiceLib.NAMFRM(__text /* "J2000" */, 5, &eframe);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, &eframe, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 98040 /* "||" */, 2, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3584 /* "~~/" */, 3, xform2, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, &eframe, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 98040 /* "||" */, 2, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3584 /* "~~/" */, 3, xform2, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 98192 /* "Perform the same test as before, but clear the kernel pool first. We should not find a transformation now, because there is no SCLK data available. " */, 148);
+        _TestUtil.TCASE(__text + 98192 /* "Perform the same test as before, but clear the kernel pool first. We should not find a transformation now, because there is no SCLK data available. " */, 148);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.TPARSE(_text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
-        _SpiceLib.CKFROT(Arg(&_i1, -10001), &et, xform, &frame, &found);
+        _SpiceLib.TPARSE(__text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
+        _SpiceLib.CKFROT(Arg(&__i1, -10001), &et, xform, &frame, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         _SpiceLib.CKUPF(&handle);
-        _TestUtil.KILFIL(_text + 97640 /* "TEST.CK" */, 7);
-        _TestUtil.KILFIL(_text + 97648 /* "TEST.SCLK" */, 9);
+        _TestUtil.KILFIL(__text + 97640 /* "TEST.CK" */, 7);
+        _TestUtil.KILFIL(__text + 97648 /* "TEST.SCLK" */, 9);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -327,14 +327,14 @@ public unsafe partial class TSpiceMain
     private void _F_CKFROT_scoped(int* ok)
     {
         // F_CKFROT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CKFROT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

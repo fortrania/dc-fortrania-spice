@@ -334,30 +334,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ck = 3;
-        byte* _locals = _region.Start + 148608;
+        byte* __locals = _region.Start + 148608;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[792];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[792];
+            __locals = __onStack;
         }
-        byte* bname = _locals + 24;
-        byte* name = _locals + 88;
-        byte* phrase = _locals + 152;
-        byte* timstr = _locals + 752;
-        int* endps = (int*)_locals;
+        byte* bname = __locals + 24;
+        byte* name = __locals + 88;
+        byte* phrase = __locals + 152;
+        byte* timstr = __locals + 752;
+        int* endps = (int*)__locals;
         int center = 0;
         int @class = 0;
         int clssid = 0;
-        int* frames = (int*)(_locals + 8);
+        int* frames = (int*)(__locals + 8);
         int i = 0;
         int sclkid = 0;
         int ckmiss = 0;
         int found = 0;
-        int* havnam = (int*)(_locals + 16);
+        int* havnam = (int*)(__locals + 16);
         int scmiss = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Because this routine might cause a SPICE error to be
@@ -368,7 +368,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 228368 /* "ZZNOFCON" */, 8);
+        _CHKIN_core(__text + 228368 /* "ZZNOFCON" */, 8);
 
         //
         // Capture input IDs in arrays.
@@ -403,15 +403,15 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 228368 /* "ZZNOFCON" */, 8);
+            _CHKOUT_core(__text + 228368 /* "ZZNOFCON" */, 8);
             return;
         }
 
         for (i = 1; i <= 2; i += 1)
         {
-            if (IsEqual(name + (i - 1) * 32, 32, _text + 488 /* " " */, 1))
+            if (IsEqual(name + (i - 1) * 32, 32, __text + 488 /* " " */, 1))
             {
-                Assign(name + (i - 1) * 32, 32, _text + 228384 /* "Name not available" */, 18);
+                Assign(name + (i - 1) * 32, 32, __text + 228384 /* "Name not available" */, 18);
                 havnam[i - 1] = 0;
             }
             else
@@ -419,21 +419,21 @@ public unsafe partial class SpiceLib
                 havnam[i - 1] = 1;
             }
 
-            if (IsEqual(bname + (i - 1) * 32, 32, _text + 488 /* " " */, 1))
+            if (IsEqual(bname + (i - 1) * 32, 32, __text + 488 /* " " */, 1))
             {
-                Assign(bname + (i - 1) * 32, 32, _text + 228384 /* "Name not available" */, 18);
+                Assign(bname + (i - 1) * 32, 32, __text + 228384 /* "Name not available" */, 18);
             }
         }
 
-        Assign(errmsg, errmsg_len, _text + 228408 /* "At epoch # TDB (# TDB), there is insufficient information available to transform from reference frame # (@) to reference frame # (@)." */, 133);
+        Assign(errmsg, errmsg_len, __text + 228408 /* "At epoch # TDB (# TDB), there is insufficient information available to transform from reference frame # (@) to reference frame # (@)." */, 133);
 
-        _REPMF_core(errmsg, errmsg_len, _text + 992 /* "#" */, 1, et, Arg(&_i1, 14), _text + 53392 /* "E" */, 1, errmsg, errmsg_len);
-        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, timstr, 35, errmsg, errmsg_len);
+        _REPMF_core(errmsg, errmsg_len, __text + 992 /* "#" */, 1, et, Arg(&__i1, 14), __text + 53392 /* "E" */, 1, errmsg, errmsg_len);
+        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, timstr, 35, errmsg, errmsg_len);
 
         for (i = 1; i <= 2; i += 1)
         {
-            _REPMI_core(errmsg, errmsg_len, _text + 992 /* "#" */, 1, &frames[i - 1], errmsg, errmsg_len);
-            REPMC(errmsg, errmsg_len, _text + 76384 /* "@" */, 1, name + (i - 1) * 32, 32, errmsg, errmsg_len);
+            _REPMI_core(errmsg, errmsg_len, __text + 992 /* "#" */, 1, &frames[i - 1], errmsg, errmsg_len);
+            REPMC(errmsg, errmsg_len, __text + 76384 /* "@" */, 1, name + (i - 1) * 32, 32, errmsg, errmsg_len);
         }
 
         //
@@ -445,21 +445,21 @@ public unsafe partial class SpiceLib
         {
             if (frames[i - 1] != endps[i - 1])
             {
-                Assign(phrase, 600, _text + 228544 /* "Frame # could be transformed to frame # (@)." */, 44);
+                Assign(phrase, 600, __text + 228544 /* "Frame # could be transformed to frame # (@)." */, 44);
 
                 if (havnam[i - 1] != 0)
                 {
-                    REPMC(phrase, 600, _text + 992 /* "#" */, 1, name + (i - 1) * 32, 32, phrase, 600);
+                    REPMC(phrase, 600, __text + 992 /* "#" */, 1, name + (i - 1) * 32, 32, phrase, 600);
                 }
                 else
                 {
-                    _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &frames[i - 1], phrase, 600);
+                    _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &frames[i - 1], phrase, 600);
                 }
 
-                _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &endps[i - 1], phrase, 600);
-                REPMC(phrase, 600, _text + 76384 /* "@" */, 1, bname + (i - 1) * 32, 32, phrase, 600);
+                _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &endps[i - 1], phrase, 600);
+                REPMC(phrase, 600, __text + 76384 /* "@" */, 1, bname + (i - 1) * 32, 32, phrase, 600);
 
-                SUFFIX(phrase, 600, Arg(&_i1, 1), errmsg, errmsg_len);
+                SUFFIX(phrase, 600, Arg(&__i1, 1), errmsg, errmsg_len);
 
                 //
                 // The error messages below are appended only if they're not
@@ -475,7 +475,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 228368 /* "ZZNOFCON" */, 8);
+                        _CHKOUT_core(__text + 228368 /* "ZZNOFCON" */, 8);
                         return;
                     }
 
@@ -483,28 +483,28 @@ public unsafe partial class SpiceLib
                     {
                         if (@class == ck)
                         {
-                            Assign(phrase, 600, _text + 228592 /* "The latter is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 190);
+                            Assign(phrase, 600, __text + 228592 /* "The latter is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 190);
 
-                            _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &clssid, phrase, 600);
+                            _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &clssid, phrase, 600);
 
-                            SUFFIX(phrase, 600, Arg(&_i1, 1), errmsg, errmsg_len);
+                            SUFFIX(phrase, 600, Arg(&__i1, 1), errmsg, errmsg_len);
 
                             //
                             // Find out whether we have SCLK data for this
                             // CK ID.
                             //
-                            CKMETA(&clssid, _text + 208 /* "SCLK" */, 4, &sclkid);
+                            CKMETA(&clssid, __text + 208 /* "SCLK" */, 4, &sclkid);
 
                             if (!_ZZSCLK_core(&clssid, &sclkid))
                             {
                                 scmiss = 1;
 
-                                Assign(phrase, 600, _text + 228784 /* "No SCLK kernel for instrument or structure #, with corresponding SCLK ID #, is currently loaded." */, 96);
+                                Assign(phrase, 600, __text + 228784 /* "No SCLK kernel for instrument or structure #, with corresponding SCLK ID #, is currently loaded." */, 96);
 
-                                _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &clssid, phrase, 600);
-                                _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &sclkid, phrase, 600);
+                                _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &clssid, phrase, 600);
+                                _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &sclkid, phrase, 600);
 
-                                SUFFIX(phrase, 600, Arg(&_i1, 1), errmsg, errmsg_len);
+                                SUFFIX(phrase, 600, Arg(&__i1, 1), errmsg, errmsg_len);
                             }
                             else
                             {
@@ -544,7 +544,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 228368 /* "ZZNOFCON" */, 8);
+                    _CHKOUT_core(__text + 228368 /* "ZZNOFCON" */, 8);
                     return;
                 }
 
@@ -552,37 +552,37 @@ public unsafe partial class SpiceLib
                 {
                     if (@class == ck)
                     {
-                        Assign(phrase, 600, _text + 228888 /* "# is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 181);
+                        Assign(phrase, 600, __text + 228888 /* "# is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 181);
 
                         if (havnam[i - 1] != 0)
                         {
-                            REPMC(phrase, 600, _text + 992 /* "#" */, 1, name + (i - 1) * 32, 32, phrase, 600);
+                            REPMC(phrase, 600, __text + 992 /* "#" */, 1, name + (i - 1) * 32, 32, phrase, 600);
                         }
                         else
                         {
-                            _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &frames[i - 1], phrase, 600);
+                            _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &frames[i - 1], phrase, 600);
                         }
 
-                        _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &clssid, phrase, 600);
+                        _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &clssid, phrase, 600);
 
-                        SUFFIX(phrase, 600, Arg(&_i1, 1), errmsg, errmsg_len);
+                        SUFFIX(phrase, 600, Arg(&__i1, 1), errmsg, errmsg_len);
 
                         //
                         // Find out whether we have SCLK data for this
                         // CK ID.
                         //
-                        CKMETA(&clssid, _text + 208 /* "SCLK" */, 4, &sclkid);
+                        CKMETA(&clssid, __text + 208 /* "SCLK" */, 4, &sclkid);
 
                         if (!_ZZSCLK_core(&clssid, &sclkid))
                         {
                             scmiss = 1;
 
-                            Assign(phrase, 600, _text + 228784 /* "No SCLK kernel for instrument or structure #, with corresponding SCLK ID #, is currently loaded." */, 96);
+                            Assign(phrase, 600, __text + 228784 /* "No SCLK kernel for instrument or structure #, with corresponding SCLK ID #, is currently loaded." */, 96);
 
-                            _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &clssid, phrase, 600);
-                            _REPMI_core(phrase, 600, _text + 992 /* "#" */, 1, &sclkid, phrase, 600);
+                            _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &clssid, phrase, 600);
+                            _REPMI_core(phrase, 600, __text + 992 /* "#" */, 1, &sclkid, phrase, 600);
 
-                            SUFFIX(phrase, 600, Arg(&_i1, 1), errmsg, errmsg_len);
+                            SUFFIX(phrase, 600, Arg(&__i1, 1), errmsg, errmsg_len);
                         }
                         else
                         {
@@ -626,20 +626,20 @@ public unsafe partial class SpiceLib
                 //
                 // We lack SCLK data for one frame and CK data for another.
                 //
-                Assign(phrase, 600, _text + 229072 /* "For a CK frame for which the corresponding SCLK kernel has been loaded, failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 520);
+                Assign(phrase, 600, __text + 229072 /* "For a CK frame for which the corresponding SCLK kernel has been loaded, failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 520);
             }
             else
             {
                 //
                 // We have SCLK data but lack CK data.
                 //
-                Assign(phrase, 600, _text + 229600 /* "Failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 448);
+                Assign(phrase, 600, __text + 229600 /* "Failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 448);
             }
 
-            SUFFIX(phrase, 600, Arg(&_i1, 1), errmsg, errmsg_len);
+            SUFFIX(phrase, 600, Arg(&__i1, 1), errmsg, errmsg_len);
         }
 
-        _CHKOUT_core(_text + 228368 /* "ZZNOFCON" */, 8);
+        _CHKOUT_core(__text + 228368 /* "ZZNOFCON" */, 8);
         return;
     }
 
@@ -647,14 +647,14 @@ public unsafe partial class SpiceLib
     private void _ZZNOFCON_scoped(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
     {
         // ZZNOFCON called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZNOFCON_core(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

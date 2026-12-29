@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSETUP()
     {
-        byte* _state = _stateMemory.Allocate(552);
-        _state_TSETUP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(552);
+        _state_TSETUP = __state;
+        return __state;
     }
 
     // $Procedure TSETUP ( Test utility setup )
@@ -234,74 +234,74 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TSETUP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSETUP;
+        if (__state == null)
         {
-            _state = _load_TSETUP();
+            __state = _load_TSETUP();
         }
-        byte* sstyle = _state + 0;
-        byte* lstyle = _state + 128;
-        byte* vstyle = _state + 256;
-        byte* hstyle = _state + 384;
-        byte* word = _state + 512;
-        int* on = (int*)(_state + 544);
-        int* dummy = (int*)(_state + 548);
+        byte* sstyle = __state + 0;
+        byte* lstyle = __state + 128;
+        byte* vstyle = __state + 256;
+        byte* hstyle = __state + 384;
+        byte* word = __state + 512;
+        int* on = (int*)(__state + 544);
+        int* dummy = (int*)(__state + 548);
 
         //
         // The following styles are for reporting errors to the
         // screen and log file respectively.
         //
-        Assign(sstyle, 128, _text + 23056 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG Failure: " */, 47);
+        Assign(sstyle, 128, __text + 23056 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG Failure: " */, 47);
 
-        Assign(lstyle, 128, _text + 23104 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG Failure: LEADER -- LEFT 1 RIGHT 72 " */, 73);
+        Assign(lstyle, 128, __text + 23104 /* "HARDSPACE ^ NEWLINE /cr VTAB /vt FLAG Failure: LEADER -- LEFT 1 RIGHT 72 " */, 73);
 
         //
         // Set the exception handling status to OFF and set the debugging
         // status to OFF.
         //
-        *dummy = SETOFF(_text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
-        *dummy = SETOFF(_text + 6440 /* "DEBUGGING" */, 9) ? 1 : 0;
+        *dummy = SETOFF(__text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
+        *dummy = SETOFF(__text + 6440 /* "DEBUGGING" */, 9) ? 1 : 0;
 
         //
         // The following styles will be used for logging of
         // commands and for commenting them out.
         //
-        Assign(vstyle, 128, _text + 23184 /* "LEFT 1 RIGHT 78 " */, 16);
-        Assign(hstyle, 128, _text + 23208 /* "LEFT 1 RIGHT 78 LEADER -- FLAG -- " */, 34);
+        Assign(vstyle, 128, __text + 23184 /* "LEFT 1 RIGHT 78 " */, 16);
+        Assign(hstyle, 128, __text + 23208 /* "LEFT 1 RIGHT 78 LEADER -- FLAG -- " */, 34);
 
         TSTLGS(vstyle, 128, hstyle, 128);
 
-        while (!IsEqual(cmline, cmline_len, _text + 248 /* " " */, 1))
+        while (!IsEqual(cmline, cmline_len, __text + 248 /* " " */, 1))
         {
             _SpiceLib.NEXTWD(cmline, cmline_len, word, 32, cmline, cmline_len);
             _SpiceLib.UCASE(word, 32, word, 32);
 
-            if (IsEqual(word, 32, _text + 23248 /* "-V" */, 2))
+            if (IsEqual(word, 32, __text + 23248 /* "-V" */, 2))
             {
                 *on = VERBON() ? 1 : 0;
             }
-            else if (IsEqual(word, 32, _text + 23256 /* "-C" */, 2))
+            else if (IsEqual(word, 32, __text + 23256 /* "-C" */, 2))
             {
                 TSTLCY();
             }
-            else if (IsEqual(word, 32, _text + 23264 /* "-D" */, 2))
+            else if (IsEqual(word, 32, __text + 23264 /* "-D" */, 2))
             {
                 //
                 // We want to run in debugging mode. This means
                 // files are not automatically deleted when a new
                 // test family is initiated.
                 //
-                *on = SETON(_text + 6440 /* "DEBUGGING" */, 9) ? 1 : 0;
+                *on = SETON(__text + 6440 /* "DEBUGGING" */, 9) ? 1 : 0;
             }
 
             //
             // Check for quiet mode; supress all output to the
             // standard IO device.
             //
-            if (IsEqual(word, 32, _text + 23272 /* "-Q" */, 2))
+            if (IsEqual(word, 32, __text + 23272 /* "-Q" */, 2))
             {
-                LCKOUT(_text + 22560 /* "SCREEN" */, 6);
+                LCKOUT(__text + 22560 /* "SCREEN" */, 6);
             }
         }
 
@@ -313,8 +313,8 @@ public unsafe partial class TestUtil
         //
         // Now, set up the SPICELIB error handling.
         //
-        _SpiceLib.ERRACT(_text + 22552 /* "SET" */, 3, _text + 23280 /* "RETURN" */, 6);
-        _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22648 /* "NULL" */, 4);
+        _SpiceLib.ERRACT(__text + 22552 /* "SET" */, 3, __text + 23280 /* "RETURN" */, 6);
+        _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22648 /* "NULL" */, 4);
 
         return;
     }

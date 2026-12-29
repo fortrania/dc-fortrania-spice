@@ -195,25 +195,25 @@ public unsafe partial class VersionMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1072];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1072];
+            __locals = __onStack;
         }
-        byte* cmplr = _locals;
-        byte* fform = _locals + 80;
-        byte* line = _locals + 160;
-        byte* linout = _locals + 240;
-        byte* os = _locals + 720;
-        byte* sys = _locals + 800;
-        byte* tform = _locals + 880;
-        byte* vrsn = _locals + 960;
+        byte* cmplr = __locals;
+        byte* fform = __locals + 80;
+        byte* line = __locals + 160;
+        byte* linout = __locals + 240;
+        byte* os = __locals + 720;
+        byte* sys = __locals + 800;
+        byte* tform = __locals + 880;
+        byte* vrsn = __locals + 960;
         int i = 0;
-        byte* _s1 = _locals + 966;
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 966;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Get command line.
@@ -221,7 +221,7 @@ public unsafe partial class VersionMain
         _Support.GETCML(line, 80);
         _SpiceLib.UCASE(line, 80, line, 80);
 
-        _SpiceLib.TKVRSN(_text /* "TOOLKIT" */, 7, vrsn, 6);
+        _SpiceLib.TKVRSN(__text /* "TOOLKIT" */, 7, vrsn, 6);
 
         //
         // Parse the command line for arguments. Appropriately respond.
@@ -233,76 +233,76 @@ public unsafe partial class VersionMain
             //
             _SpiceLib.TOSTDO(vrsn, _SpiceLib.RTRIM(vrsn, 6));
         }
-        else if ((_SpiceLib.POS(line, 80, _text + 8 /* "-A" */, 2, Arg(&_i1, 1)) == 1))
+        else if ((_SpiceLib.POS(line, 80, __text + 8 /* "-A" */, 2, Arg(&__i1, 1)) == 1))
         {
             //
             // All. Output everything.
             //
-            _SpiceLib.TOSTDO(_text + 16 /* " " */, 1);
-            _SpiceLib.TOSTDO(Concat(_s1, 25).Add(_text + 24 /* "Toolkit version  : " */, 19).Add(vrsn, 6).End(&_i1), _i1);
+            _SpiceLib.TOSTDO(__text + 16 /* " " */, 1);
+            _SpiceLib.TOSTDO(Concat(__s1, 25).Add(__text + 24 /* "Toolkit version  : " */, 19).Add(vrsn, 6).End(&__i1), __i1);
 
-            _SpiceLib.ZZPLATFM(_text + 48 /* "SYSTEM" */, 6, sys, 80);
-            _SpiceLib.TOSTDO(Concat(_s1, 99).Add(_text + 56 /* "System           : " */, 19).Add(sys, 80).End(&_i1), _i1);
+            _SpiceLib.ZZPLATFM(__text + 48 /* "SYSTEM" */, 6, sys, 80);
+            _SpiceLib.TOSTDO(Concat(__s1, 99).Add(__text + 56 /* "System           : " */, 19).Add(sys, 80).End(&__i1), __i1);
 
-            _SpiceLib.ZZPLATFM(_text + 80 /* "O/S" */, 3, os, 80);
-            _SpiceLib.TOSTDO(Concat(_s1, 99).Add(_text + 88 /* "Operating System : " */, 19).Add(os, 80).End(&_i1), _i1);
+            _SpiceLib.ZZPLATFM(__text + 80 /* "O/S" */, 3, os, 80);
+            _SpiceLib.TOSTDO(Concat(__s1, 99).Add(__text + 88 /* "Operating System : " */, 19).Add(os, 80).End(&__i1), __i1);
 
-            _SpiceLib.ZZPLATFM(_text + 112 /* "COMPILER" */, 8, cmplr, 80);
-            _SpiceLib.TOSTDO(Concat(_s1, 99).Add(_text + 128 /* "Compiler         : " */, 19).Add(cmplr, 80).End(&_i1), _i1);
+            _SpiceLib.ZZPLATFM(__text + 112 /* "COMPILER" */, 8, cmplr, 80);
+            _SpiceLib.TOSTDO(Concat(__s1, 99).Add(__text + 128 /* "Compiler         : " */, 19).Add(cmplr, 80).End(&__i1), __i1);
 
-            _SpiceLib.ZZPLATFM(_text + 152 /* "FILE_FORMAT" */, 11, fform, 80);
-            _SpiceLib.TOSTDO(Concat(_s1, 99).Add(_text + 168 /* "File Format      : " */, 19).Add(fform, 80).End(&_i1), _i1);
+            _SpiceLib.ZZPLATFM(__text + 152 /* "FILE_FORMAT" */, 11, fform, 80);
+            _SpiceLib.TOSTDO(Concat(__s1, 99).Add(__text + 168 /* "File Format      : " */, 19).Add(fform, 80).End(&__i1), __i1);
 
-            _SpiceLib.ZZPLATFM(_text + 192 /* "TEXT_FORMAT" */, 11, tform, 80);
-            _SpiceLib.TOSTDO(Concat(_s1, 99).Add(_text + 208 /* "Text File Format : " */, 19).Add(tform, 80).End(&_i1), _i1);
+            _SpiceLib.ZZPLATFM(__text + 192 /* "TEXT_FORMAT" */, 11, tform, 80);
+            _SpiceLib.TOSTDO(Concat(__s1, 99).Add(__text + 208 /* "Text File Format : " */, 19).Add(tform, 80).End(&__i1), __i1);
 
-            Assign(linout, 80, _text + 232 /* "MAX DP           :  #" */, 21);
-            _SpiceLib.REPMD(linout, 80, _text + 256 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPMAX()), Arg(&_i1, 23), linout, 80);
+            Assign(linout, 80, __text + 232 /* "MAX DP           :  #" */, 21);
+            _SpiceLib.REPMD(linout, 80, __text + 256 /* "#" */, 1, Arg(&__d1, _SpiceLib.DPMAX()), Arg(&__i1, 23), linout, 80);
             _SpiceLib.TOSTDO(linout, 80);
 
-            Assign(linout + 1 * 80, 80, _text + 264 /* "MIN DP           : #" */, 20);
-            _SpiceLib.REPMD(linout + 1 * 80, 80, _text + 256 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPMIN()), Arg(&_i1, 23), linout + 1 * 80, 80);
+            Assign(linout + 1 * 80, 80, __text + 264 /* "MIN DP           : #" */, 20);
+            _SpiceLib.REPMD(linout + 1 * 80, 80, __text + 256 /* "#" */, 1, Arg(&__d1, _SpiceLib.DPMIN()), Arg(&__i1, 23), linout + 1 * 80, 80);
             _SpiceLib.TOSTDO(linout + 1 * 80, 80);
 
-            Assign(linout + 2 * 80, 80, _text + 288 /* "MAX INT          :  #" */, 21);
-            _SpiceLib.REPMI(linout + 2 * 80, 80, _text + 256 /* "#" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), linout + 2 * 80, 80);
+            Assign(linout + 2 * 80, 80, __text + 288 /* "MAX INT          :  #" */, 21);
+            _SpiceLib.REPMI(linout + 2 * 80, 80, __text + 256 /* "#" */, 1, Arg(&__i1, _SpiceLib.INTMAX()), linout + 2 * 80, 80);
             _SpiceLib.TOSTDO(linout + 2 * 80, 80);
 
-            Assign(linout + 3 * 80, 80, _text + 312 /* "MIN INT          : #" */, 20);
-            _SpiceLib.REPMI(linout + 3 * 80, 80, _text + 256 /* "#" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), linout + 3 * 80, 80);
+            Assign(linout + 3 * 80, 80, __text + 312 /* "MIN INT          : #" */, 20);
+            _SpiceLib.REPMI(linout + 3 * 80, 80, __text + 256 /* "#" */, 1, Arg(&__i1, _SpiceLib.INTMIN()), linout + 3 * 80, 80);
             _SpiceLib.TOSTDO(linout + 3 * 80, 80);
 
-            _SpiceLib.TOSTDO(_text + 16 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 16 /* " " */, 1);
         }
-        else if ((_SpiceLib.POS(line, 80, _text + 336 /* "-V" */, 2, Arg(&_i1, 1)) == 1))
+        else if ((_SpiceLib.POS(line, 80, __text + 336 /* "-V" */, 2, Arg(&__i1, 1)) == 1))
         {
             //
             // Version. Output the utility version string.
             //
-            Concat(linout, 80).Add(_text + 344 /* "Version Utility for SPICE Toolkit edition " */, 42).Add(vrsn, _SpiceLib.RTRIM(vrsn, 6)).Add(_text + 392 /* ", last update: 1.1.0, 07-JAN-2002  " */, 35).Pad();
+            Concat(linout, 80).Add(__text + 344 /* "Version Utility for SPICE Toolkit edition " */, 42).Add(vrsn, _SpiceLib.RTRIM(vrsn, 6)).Add(__text + 392 /* ", last update: 1.1.0, 07-JAN-2002  " */, 35).Pad();
 
-            _SpiceLib.TOSTDO(_text + 16 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 16 /* " " */, 1);
             _SpiceLib.TOSTDO(linout, 80);
-            _SpiceLib.TOSTDO(_text + 16 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 16 /* " " */, 1);
         }
-        else if ((_SpiceLib.POS(line, 80, _text + 432 /* "-H" */, 2, Arg(&_i1, 1)) == 1))
+        else if ((_SpiceLib.POS(line, 80, __text + 432 /* "-H" */, 2, Arg(&__i1, 1)) == 1))
         {
             //
             // Help. How does does one use this perplexing routine?
             //
-            Assign(linout, 80, _text + 440 /* "Usage: version [OPTION]" */, 23);
-            Assign(linout + 1 * 80, 80, _text + 464 /* " no arguments   output only the SPICE toolkit version string." */, 61);
-            Assign(linout + 2 * 80, 80, _text + 528 /* " -a(ll)         output all environment variables; SPICE toolkit version, system" */, 79);
-            Assign(linout + 3 * 80, 80, _text + 608 /* "                ID, operating system, compiler, and binary file format, " */, 72);
-            Assign(linout + 4 * 80, 80, _text + 688 /* "                max and min values for double precision and integer numbers." */, 76);
-            Assign(linout + 5 * 80, 80, _text + 768 /* " -v(ersion)     output the version of the utility." */, 50);
+            Assign(linout, 80, __text + 440 /* "Usage: version [OPTION]" */, 23);
+            Assign(linout + 1 * 80, 80, __text + 464 /* " no arguments   output only the SPICE toolkit version string." */, 61);
+            Assign(linout + 2 * 80, 80, __text + 528 /* " -a(ll)         output all environment variables; SPICE toolkit version, system" */, 79);
+            Assign(linout + 3 * 80, 80, __text + 608 /* "                ID, operating system, compiler, and binary file format, " */, 72);
+            Assign(linout + 4 * 80, 80, __text + 688 /* "                max and min values for double precision and integer numbers." */, 76);
+            Assign(linout + 5 * 80, 80, __text + 768 /* " -v(ersion)     output the version of the utility." */, 50);
 
-            _SpiceLib.TOSTDO(_text + 16 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 16 /* " " */, 1);
             for (i = 1; i <= 6; i += 1)
             {
                 _SpiceLib.TOSTDO(linout + (i - 1) * 80, _SpiceLib.RTRIM(linout + (i - 1) * 80, 80));
             }
-            _SpiceLib.TOSTDO(_text + 16 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 16 /* " " */, 1);
         }
         else
         {
@@ -316,7 +316,7 @@ public unsafe partial class VersionMain
         //
         // Done. Indicate as much. Say bye.
         //
-        _SpiceLib.BYEBYE(_text + 824 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 824 /* "SUCCESS" */, 7);
 
         throw new FortranStopException(this, ProgramUnits.VERSION.Value, 0);
     }
@@ -325,14 +325,14 @@ public unsafe partial class VersionMain
     private void _VERSION_scoped()
     {
         // VERSION called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VERSION_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

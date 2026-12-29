@@ -28,11 +28,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPLATFM_windows()
     {
-        byte* _state = _stateMemory.Allocate(616);
-        int* first = (int*)(_state + 608);
+        byte* __state = _stateMemory.Allocate(616);
+        int* first = (int*)(__state + 608);
         first[0] = 1;
-        _state_ZZPLATFM_windows = _state;
-        return _state;
+        _state_ZZPLATFM_windows = __state;
+        return __state;
     }
 
     // $Procedure ZZPLATFM ( Private --- Get platform attributes )
@@ -367,25 +367,25 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nattr = 6;
-        byte* _state = _state_ZZPLATFM_windows;
-        if (_state == null)
+        byte* __state = _state_ZZPLATFM_windows;
+        if (__state == null)
         {
-            _state = _load_ZZPLATFM_windows();
+            __state = _load_ZZPLATFM_windows();
         }
-        byte* keyval = _state + 0;
-        byte* attcpy = _state + 384;
-        int* first = (int*)(_state + 608);
-        byte* _locals = _region.Start + 157648;
+        byte* keyval = __state + 0;
+        byte* attcpy = __state + 384;
+        int* first = (int*)(__state + 608);
+        byte* __locals = _region.Start + 157648;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* keycpy = _locals;
+        byte* keycpy = __locals;
         int index = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -397,26 +397,26 @@ public unsafe partial class SpiceLib
             //
             // Store the keys in the KEYVAL array.
             //
-            Assign(keyval, 64, _text + 128024 /* "SYSTEM" */, 6);
-            Assign(keyval + 1 * 64, 64, _text + 232008 /* "O/S" */, 3);
-            Assign(keyval + 2 * 64, 64, _text + 232016 /* "COMPILER" */, 8);
-            Assign(keyval + 3 * 64, 64, _text + 20688 /* "FILE_FORMAT" */, 11);
-            Assign(keyval + 4 * 64, 64, _text + 152640 /* "TEXT_FORMAT" */, 11);
-            Assign(keyval + 5 * 64, 64, _text + 158392 /* "READS_BFF" */, 9);
+            Assign(keyval, 64, __text + 128024 /* "SYSTEM" */, 6);
+            Assign(keyval + 1 * 64, 64, __text + 232008 /* "O/S" */, 3);
+            Assign(keyval + 2 * 64, 64, __text + 232016 /* "COMPILER" */, 8);
+            Assign(keyval + 3 * 64, 64, __text + 20688 /* "FILE_FORMAT" */, 11);
+            Assign(keyval + 4 * 64, 64, __text + 152640 /* "TEXT_FORMAT" */, 11);
+            Assign(keyval + 5 * 64, 64, __text + 158392 /* "READS_BFF" */, 9);
 
             //
             // Set the default reply to be the zero'th component of ATTCPY.
             // This obviates IF-THEN-ELSE branching all together.
             //
-            Assign(attcpy, 32, _text + 232032 /* DEFRPY = "<UNAVAILABLE>                   " */, 32);
+            Assign(attcpy, 32, __text + 232032 /* DEFRPY = "<UNAVAILABLE>                   " */, 32);
 
             //
             // Platform/Environment specific assignments follow.
             //
 
-            Assign(attcpy + 1 * 32, 32, _text + 232072 /* "PC" */, 2);
+            Assign(attcpy + 1 * 32, 32, __text + 232072 /* "PC" */, 2);
 
-            Assign(attcpy + 2 * 32, 32, _text + 232160 /* "MICROSOFT WINDOWS" */, 17);
+            Assign(attcpy + 2 * 32, 32, __text + 232160 /* "MICROSOFT WINDOWS" */, 17);
 
             if (Environment.Is64BitProcess)
             {
@@ -449,7 +449,7 @@ public unsafe partial class SpiceLib
                 Assign(attcpy + 5 * 32, 32, AddrOf("LF"u8), 2);
             }
 
-            Assign(attcpy + 6 * 32, 32, _text + 232104 /* "BIG-IEEE LTL-IEEE" */, 17);
+            Assign(attcpy + 6 * 32, 32, __text + 232104 /* "BIG-IEEE LTL-IEEE" */, 17);
 
             //
             // Don't execute these assignments again.
@@ -470,7 +470,7 @@ public unsafe partial class SpiceLib
         // KEYVALs (or some equivalent string) was not passed in, ISRCHC
         // returns a value of zero.
         //
-        index = ISRCHC(keycpy, 64, Arg(&_i1, nattr), keyval, 64);
+        index = ISRCHC(keycpy, 64, Arg(&__i1, nattr), keyval, 64);
         Assign(value, value_len, attcpy + index * 32, 32);
 
         *first = first_value;
@@ -481,14 +481,14 @@ public unsafe partial class SpiceLib
     private void _ZZPLATFM_windows_scoped(byte* key, int key_len, byte* value, int value_len)
     {
         // _ZZPLATFM_windows called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPLATFM_windows_core(key, key_len, value, value_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

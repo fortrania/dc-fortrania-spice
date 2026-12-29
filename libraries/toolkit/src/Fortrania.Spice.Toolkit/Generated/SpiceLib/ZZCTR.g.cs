@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZCTR()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
         first[0] = 1;
-        _state_ZZCTR = _state;
-        return _state;
+        _state_ZZCTR = __state;
+        return __state;
     }
 
     // $Procedure ZZCTR ( Manipulate Counter Array )
@@ -295,7 +295,7 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -309,13 +309,13 @@ public unsafe partial class SpiceLib
         // This routine should never be called. If this routine is called,
         // an error is signaled.
         //
-        CHKIN(_text + 156456 /* "ZZCTR" */, 5);
+        CHKIN(__text + 156456 /* "ZZCTR" */, 5);
 
-        SETMSG(_text + 156464 /* "ZZCTR: You have called an entry which performs performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine ZZCTR." */, 159);
+        SETMSG(__text + 156464 /* "ZZCTR: You have called an entry which performs performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine ZZCTR." */, 159);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 156456 /* "ZZCTR" */, 5);
+        CHKOUT(__text + 156456 /* "ZZCTR" */, 5);
 
         return;
     }
@@ -323,14 +323,14 @@ public unsafe partial class SpiceLib
     // $Procedure ZZCTRUIN ( CounTeR array, User counter INitialization )
     public void ZZCTRUIN(int* oldctr)
     {
-        byte* _state = _state_ZZCTR;
-        if (_state == null)
+        byte* __state = _state_ZZCTR;
+        if (__state == null)
         {
-            _state = _load_ZZCTR();
+            __state = _load_ZZCTR();
         }
-        int* ctrhgh = (int*)(_state + 0);
-        int* ctrlow = (int*)(_state + 4);
-        int* first = (int*)(_state + 8);
+        int* ctrhgh = (int*)(__state + 0);
+        int* ctrlow = (int*)(__state + 4);
+        int* first = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ctrhgh_value = *ctrhgh;
         int first_value = *first;
@@ -475,14 +475,14 @@ public unsafe partial class SpiceLib
     // $Procedure ZZCTRSIN ( CounTeR array, Subsystem counter INitialization )
     public void ZZCTRSIN(int* oldctr)
     {
-        byte* _state = _state_ZZCTR;
-        if (_state == null)
+        byte* __state = _state_ZZCTR;
+        if (__state == null)
         {
-            _state = _load_ZZCTR();
+            __state = _load_ZZCTR();
         }
-        int* ctrhgh = (int*)(_state + 0);
-        int* ctrlow = (int*)(_state + 4);
-        int* first = (int*)(_state + 8);
+        int* ctrhgh = (int*)(__state + 0);
+        int* ctrlow = (int*)(__state + 4);
+        int* first = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ctrlow_value = *ctrlow;
         int first_value = *first;
@@ -628,15 +628,15 @@ public unsafe partial class SpiceLib
     // $Procedure ZZCTRINC ( CounTeR Array, INCrement counter )
     public void ZZCTRINC(int* oldctr)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZCTR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZCTR;
+        if (__state == null)
         {
-            _state = _load_ZZCTR();
+            __state = _load_ZZCTR();
         }
-        int* ctrhgh = (int*)(_state + 0);
-        int* ctrlow = (int*)(_state + 4);
-        int* first = (int*)(_state + 8);
+        int* ctrhgh = (int*)(__state + 0);
+        int* ctrlow = (int*)(__state + 4);
+        int* first = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ctrhgh_value = *ctrhgh;
         int ctrlow_value = *ctrlow;
@@ -774,13 +774,13 @@ public unsafe partial class SpiceLib
         //
         if (oldctr[0] == ctrhgh_value && oldctr[1] == ctrhgh_value)
         {
-            CHKIN(_text + 156624 /* "ZZCTRINC" */, 8);
+            CHKIN(__text + 156624 /* "ZZCTRINC" */, 8);
 
-            SETMSG(_text + 156640 /* "A subsystem state counter overflowed. For this to happen there must be a SPICE bug or you must have been running your SPICE-based application for a very long time. Please contact NAIF.and report the circumstances under which this happened." */, 239);
+            SETMSG(__text + 156640 /* "A subsystem state counter overflowed. For this to happen there must be a SPICE bug or you must have been running your SPICE-based application for a very long time. Please contact NAIF.and report the circumstances under which this happened." */, 239);
 
-            SIGERR(_text + 156880 /* "SPICE(SPICEISTIRED)" */, 19);
+            SIGERR(__text + 156880 /* "SPICE(SPICEISTIRED)" */, 19);
 
-            CHKOUT(_text + 156624 /* "ZZCTRINC" */, 8);
+            CHKOUT(__text + 156624 /* "ZZCTRINC" */, 8);
 
             *ctrhgh = ctrhgh_value;
             *ctrlow = ctrlow_value;

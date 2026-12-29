@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZINLAT0()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
-        double* pi2 = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
+        double* pi2 = (double*)(__state + 0);
         first[0] = 1;
         pi2[0] = -1.0;
-        _state_ZZINLAT0 = _state;
-        return _state;
+        _state_ZZINLAT0 = __state;
+        return __state;
     }
 
     // $Procedure ZZINLAT0 ( DSK, in latitudinal element, w/o margin? )
@@ -289,13 +289,13 @@ public unsafe partial class SpiceLib
         const int lonidx = 1;
         const double angmrg = 1E-12;
         const double lonali = 1E-12;
-        byte* _state = _state_ZZINLAT0;
-        if (_state == null)
+        byte* __state = _state_ZZINLAT0;
+        if (__state == null)
         {
-            _state = _load_ZZINLAT0();
+            __state = _load_ZZINLAT0();
         }
-        double* pi2 = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
+        double* pi2 = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
         double loclon = 0;
         double maxlat = 0;
         double maxlon = 0;
@@ -303,7 +303,7 @@ public unsafe partial class SpiceLib
         double minlat = 0;
         double minlon = 0;
         double minr = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double r_value = *r;
         double lon_value = *lon;
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
             //
             // Put the local longitude bounds in order, if necessary.
             //
-            ZZNRMLON(&bounds[0], &bounds[1], Arg(&_d1, angmrg), &minlon, &maxlon);
+            ZZNRMLON(&bounds[0], &bounds[1], Arg(&__d1, angmrg), &minlon, &maxlon);
 
             //
             // Compare the point's longitude to the segment's longitude

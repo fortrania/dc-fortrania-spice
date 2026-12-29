@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_XDDA()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* next = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* next = (int*)(__state + 0);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_XDDA = _state;
-        return _state;
+        _state_XDDA = __state;
+        return __state;
     }
 
     // $Procedure XDDA  ( list voxels intersected by a ray )
@@ -317,37 +317,37 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double grdtol = 1E-12;
         const double eps = 1E-20;
-        byte* _state = _state_XDDA;
-        if (_state == null)
+        byte* __state = _state_XDDA;
+        if (__state == null)
         {
-            _state = _load_XDDA();
+            __state = _load_XDDA();
         }
-        int* next = (int*)(_state + 0);
+        int* next = (int*)(__state + 0);
         double ax2err = 0;
         double ax3err = 0;
         double limit = 0;
         double maxcmp = 0;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* vtxoff = (double*)_locals;
+        double* vtxoff = (double*)__locals;
         double s12 = 0;
         double s13 = 0;
         int i = 0;
-        int* iaxis = (int*)(_locals + 24);
-        int* icoord = (int*)(_locals + 36);
-        int* intvtx = (int*)(_locals + 48);
-        int* step = (int*)(_locals + 60);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int* iaxis = (int*)(__locals + 24);
+        int* icoord = (int*)(__locals + 36);
+        int* intvtx = (int*)(__locals + 48);
+        int* step = (int*)(__locals + 60);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int maxnvx_value = *maxnvx;
         int nvx_value = *nvx;
@@ -451,10 +451,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(raydir))
         {
-            _CHKIN_core(_text + 149608 /* "XDDA" */, 4);
-            SETMSG(_text + 149616 /* "Ray is the zero vector." */, 23);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 149608 /* "XDDA" */, 4);
+            _CHKIN_core(__text + 149608 /* "XDDA" */, 4);
+            SETMSG(__text + 149616 /* "Ray is the zero vector." */, 23);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 149608 /* "XDDA" */, 4);
             *nvx = nvx_value;
             return;
         }
@@ -464,13 +464,13 @@ public unsafe partial class SpiceLib
         //
         if (Math.Min(Math.Min(grdext[0], grdext[1]), grdext[2]) < 1)
         {
-            _CHKIN_core(_text + 149608 /* "XDDA" */, 4);
-            SETMSG(_text + 149640 /* "Voxel grid dimensions must be strictly positive but are # # #." */, 62);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &grdext[0]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &grdext[1]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &grdext[2]);
-            SIGERR(_text + 149704 /* "SPICE(BADDIMENSIONS)" */, 20);
-            _CHKOUT_core(_text + 149608 /* "XDDA" */, 4);
+            _CHKIN_core(__text + 149608 /* "XDDA" */, 4);
+            SETMSG(__text + 149640 /* "Voxel grid dimensions must be strictly positive but are # # #." */, 62);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &grdext[0]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &grdext[1]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &grdext[2]);
+            SIGERR(__text + 149704 /* "SPICE(BADDIMENSIONS)" */, 20);
+            _CHKOUT_core(__text + 149608 /* "XDDA" */, 4);
             *nvx = nvx_value;
             return;
         }
@@ -482,16 +482,16 @@ public unsafe partial class SpiceLib
         {
             if ((vertex[i - 1] < -(grdtol * grdext[i - 1])) || (vertex[i - 1] > (1 + grdtol) * grdext[i - 1]))
             {
-                _CHKIN_core(_text + 149608 /* "XDDA" */, 4);
-                SETMSG(_text + 149728 /* "Vertex # # # is outside of voxel grid defined by extents # # #." */, 63);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &vertex[0]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &vertex[1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &vertex[2]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &grdext[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &grdext[1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &grdext[2]);
-                SIGERR(_text + 149792 /* "SPICE(VERTEXNOTINGRID)" */, 22);
-                _CHKOUT_core(_text + 149608 /* "XDDA" */, 4);
+                _CHKIN_core(__text + 149608 /* "XDDA" */, 4);
+                SETMSG(__text + 149728 /* "Vertex # # # is outside of voxel grid defined by extents # # #." */, 63);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &vertex[0]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &vertex[1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &vertex[2]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &grdext[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &grdext[1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &grdext[2]);
+                SIGERR(__text + 149792 /* "SPICE(VERTEXNOTINGRID)" */, 22);
+                _CHKOUT_core(__text + 149608 /* "XDDA" */, 4);
                 *nvx = nvx_value;
                 return;
             }
@@ -502,12 +502,12 @@ public unsafe partial class SpiceLib
         //
         if (maxnvx_value < 1)
         {
-            _CHKIN_core(_text + 149608 /* "XDDA" */, 4);
-            SETMSG(_text + 149816 /* "Maximum voxel list size must be positive but was #." */, 51);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxnvx);
+            _CHKIN_core(__text + 149608 /* "XDDA" */, 4);
+            SETMSG(__text + 149816 /* "Maximum voxel list size must be positive but was #." */, 51);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxnvx);
             maxnvx_value = *maxnvx;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 149608 /* "XDDA" */, 4);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            _CHKOUT_core(__text + 149608 /* "XDDA" */, 4);
             *nvx = nvx_value;
             return;
         }
@@ -547,7 +547,7 @@ public unsafe partial class SpiceLib
 
             icoord[i - 1] = 1 + intvtx[i - 1];
 
-            icoord[i - 1] = BRCKTI(&icoord[i - 1], Arg(&_i1, 1), &grdext[iaxis[i - 1] - 1]);
+            icoord[i - 1] = BRCKTI(&icoord[i - 1], Arg(&__i1, 1), &grdext[iaxis[i - 1] - 1]);
 
             voxlst[iaxis[i - 1] - 1] = icoord[i - 1];
         }
@@ -573,7 +573,7 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 3; i += 1)
         {
-            vtxoff[i - 1] = BRCKTD(Arg(&_d1, vertex[iaxis[i - 1] - 1] - (icoord[i - 1] - 1)), Arg(&_d2, 0.0), Arg(&_d3, 1.0));
+            vtxoff[i - 1] = BRCKTD(Arg(&__d1, vertex[iaxis[i - 1] - 1] - (icoord[i - 1] - 1)), Arg(&__d2, 0.0), Arg(&__d3, 1.0));
         }
 
         //
@@ -837,16 +837,16 @@ public unsafe partial class SpiceLib
             //
             if (nvx_value > maxnvx_value)
             {
-                _CHKIN_core(_text + 149608 /* "XDDA" */, 4);
-                SETMSG(_text + 149872 /* "Index larger than array. Index = #1. Array size = #2." */, 53);
+                _CHKIN_core(__text + 149608 /* "XDDA" */, 4);
+                SETMSG(__text + 149872 /* "Index larger than array. Index = #1. Array size = #2." */, 53);
                 *nvx = nvx_value;
-                _ERRINT_core(_text + 24184 /* "#1" */, 2, nvx);
+                _ERRINT_core(__text + 24184 /* "#1" */, 2, nvx);
                 nvx_value = *nvx;
-                _ERRINT_core(_text + 24192 /* "#2" */, 2, maxnvx);
+                _ERRINT_core(__text + 24192 /* "#2" */, 2, maxnvx);
                 maxnvx_value = *maxnvx;
-                SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
 
-                _CHKOUT_core(_text + 149608 /* "XDDA" */, 4);
+                _CHKOUT_core(__text + 149608 /* "XDDA" */, 4);
                 *nvx = nvx_value;
                 return;
             }
@@ -875,14 +875,14 @@ public unsafe partial class SpiceLib
     private void _XDDA_scoped(double* vertex, double* raydir, int* grdext, int* maxnvx, int* nvx, int* voxlst)
     {
         // XDDA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XDDA_core(vertex, raydir, grdext, maxnvx, nvx, voxlst);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -143,7 +143,7 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 10;
         int width = 0;
         int lskip = 0;
@@ -151,24 +151,24 @@ public unsafe partial class InspektMain
         int indent = 0;
         int nsize = 0;
         int nskip = 0;
-        byte* _locals = _region.Start + 40;
+        byte* __locals = _region.Start + 40;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1584];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1584];
+            __locals = __onStack;
         }
-        byte* line = _locals;
+        byte* line = __locals;
         int nl = 0;
-        byte* token = _locals + 132;
+        byte* token = __locals + 132;
         int l = 0;
         int pgwid = 0;
         int begin = 0;
         int beginn = 0;
         int remain = 0;
         int i = 0;
-        byte* names = _locals + 264;
+        byte* names = __locals + 264;
         int nn = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling
@@ -179,54 +179,54 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 14752 /* "PARAM" */, 5);
+            _SpiceLib.CHKIN(__text + 14752 /* "PARAM" */, 5);
         }
 
         //
         // Retrieve the required parameters.
         //
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, &width);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3808 /* "LEFTSKIP" */, 8, &lskip);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6056 /* "RIGHTSKIP" */, 9, &rskip);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, &indent);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6360 /* "PARAMNAMESIZE" */, 13, &nsize);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6376 /* "PARAMNAMESKIP" */, 13, &nskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, &width);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3808 /* "LEFTSKIP" */, 8, &lskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6056 /* "RIGHTSKIP" */, 9, &rskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, &indent);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6360 /* "PARAMNAMESIZE" */, 13, &nsize);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6376 /* "PARAMNAMESKIP" */, 13, &nskip);
 
         //
         // The first token should be @param.
         //
-        _TOKENS_core(_text + 6072 /* "NEW" */, 3, source, source_len, n, token, 132, &l);
+        _TOKENS_core(__text + 6072 /* "NEW" */, 3, source, source_len, n, token, 132, &l);
 
         //
         // The next set of tokens (up to a delimiting period) is the
         // set of variable names. Begin a new one every time a carriage
         // return (@cr) is encountered. Store up to 10.
         //
-        _SpiceLib.CLEARC(Arg(&_i1, maxvar), names, 132);
+        _SpiceLib.CLEARC(Arg(&__i1, maxvar), names, 132);
         nn = 1;
 
-        if (IsEqual(token, 132, _text + 14760 /* "@param" */, 6))
+        if (IsEqual(token, 132, __text + 14760 /* "@param" */, 6))
         {
-            _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, 132, &l);
+            _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, 132, &l);
 
-            while (_SpiceLib.POS(token, 132, _text + 1360 /* "." */, 1, Arg(&_i1, 1)) == 0)
+            while (_SpiceLib.POS(token, 132, __text + 1360 /* "." */, 1, Arg(&__i1, 1)) == 0)
             {
-                if (IsEqual(token, 132, _text + 14768 /* "@cr" */, 3))
+                if (IsEqual(token, 132, __text + 14768 /* "@cr" */, 3))
                 {
                     nn = nn + 1;
                 }
                 else if (nn <= maxvar)
                 {
-                    _SpiceLib.SUFFIX(token, 132, Arg(&_i1, 1), names + (nn - 1) * 132, 132);
+                    _SpiceLib.SUFFIX(token, 132, Arg(&__i1, 1), names + (nn - 1) * 132, 132);
                 }
 
-                _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, 132, &l);
+                _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, 132, &l);
             }
 
-            if (!IsEqual(token, 132, _text + 1360 /* "." */, 1) && !IsEqual(token, 132, _text + 14776 /* "@cr." */, 4) && nn < maxvar)
+            if (!IsEqual(token, 132, __text + 1360 /* "." */, 1) && !IsEqual(token, 132, __text + 14776 /* "@cr." */, 4) && nn < maxvar)
             {
-                i = _SpiceLib.POS(token, 132, _text + 1360 /* "." */, 1, Arg(&_i1, 1)) - 1;
-                _SpiceLib.SUFFIX(token, i, Arg(&_i1, 1), names + (nn - 1) * 132, 132);
+                i = _SpiceLib.POS(token, 132, __text + 1360 /* "." */, 1, Arg(&__i1, 1)) - 1;
+                _SpiceLib.SUFFIX(token, i, Arg(&__i1, 1), names + (nn - 1) * 132, 132);
             }
         }
 
@@ -261,49 +261,49 @@ public unsafe partial class InspektMain
         remain = pgwid;
 
         nl = 1;
-        Assign(line, 132, _text + 16 /* " " */, 1);
-        Assign(token, 132, _text + 16 /* " " */, 1);
-        _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
+        Assign(line, 132, __text + 16 /* " " */, 1);
+        Assign(token, 132, __text + 16 /* " " */, 1);
+        _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
 
-        while (!IsEqual(token, 132, _text + 16 /* " " */, 1))
+        while (!IsEqual(token, 132, __text + 16 /* " " */, 1))
         {
-            if (l > remain || IsEqual(token, 132, _text + 6176 /* "@newline" */, 8))
+            if (l > remain || IsEqual(token, 132, __text + 6176 /* "@newline" */, 8))
             {
                 if (nl <= nn)
                 {
                     _SpiceLib.LJUST(names + (nl - 1) * 132, 132, line + beginn - 1, beginn + nsize - 1 - beginn + 1);
                 }
 
-                _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+                _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
                 nl = nl + 1;
-                Assign(line, 132, _text + 16 /* " " */, 1);
+                Assign(line, 132, __text + 16 /* " " */, 1);
                 remain = pgwid;
 
                 Assign(line + begin - 1, 132 - begin + 1, token, 132);
                 remain = remain - l - 1;
             }
-            else if (IsEqual(line + begin - 1, 132 - begin + 1, _text + 16 /* " " */, 1))
+            else if (IsEqual(line + begin - 1, 132 - begin + 1, __text + 16 /* " " */, 1))
             {
                 Assign(line + begin - 1, 132 - begin + 1, token, 132);
                 remain = remain - l - 1;
             }
             else
             {
-                _SpiceLib.SUFFIX(token, 132, Arg(&_i1, 1), line + begin - 1, 132 - begin + 1);
+                _SpiceLib.SUFFIX(token, 132, Arg(&__i1, 1), line + begin - 1, 132 - begin + 1);
                 remain = remain - l - 1;
             }
 
-            _TOKENS_core(_text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
+            _TOKENS_core(__text + 6168 /* "NEXT" */, 4, source, source_len, n, token, pgwid, &l);
         }
 
-        if (!IsEqual(line, 132, _text + 16 /* " " */, 1))
+        if (!IsEqual(line, 132, __text + 16 /* " " */, 1))
         {
             if (nl <= nn)
             {
                 _SpiceLib.LJUST(names + (nl - 1) * 132, 132, line + beginn - 1, beginn + nsize - 1 - beginn + 1);
             }
 
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
             nl = nl + 1;
         }
 
@@ -311,26 +311,26 @@ public unsafe partial class InspektMain
         // There may, in fact, be more lines of names than lines
         // of text.
         //
-        int _last1 = nn;
-        for (i = nl; i <= _last1; i += 1)
+        int __last1 = nn;
+        for (i = nl; i <= __last1; i += 1)
         {
-            Assign(line, 132, _text + 16 /* " " */, 1);
+            Assign(line, 132, __text + 16 /* " " */, 1);
 
             if (i <= nn)
             {
                 _SpiceLib.LJUST(names + (i - 1) * 132, 132, line + beginn - 1, beginn + nsize - 1 - beginn + 1);
             }
 
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
-            Assign(line, 132, _text + 16 /* " " */, 1);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
+            Assign(line, 132, __text + 16 /* " " */, 1);
         }
 
         //
         // Every parameter item is followed by a blank line.
         //
-        _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+        _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 14752 /* "PARAM" */, 5);
+        _SpiceLib.CHKOUT(__text + 14752 /* "PARAM" */, 5);
         return;
     }
 
@@ -338,14 +338,14 @@ public unsafe partial class InspektMain
     private void _PARAM_scoped(byte* source, int source_len, int* n)
     {
         // PARAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARAM_core(source, source_len, n);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

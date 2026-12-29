@@ -338,20 +338,20 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 152592;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[200];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[200];
+            __locals = __onStack;
         }
-        double* quat = (double*)_locals;
-        double* cbase = (double*)(_locals + 32);
-        double* rot = (double*)(_locals + 104);
-        double* avtemp = (double*)(_locals + 176);
+        double* quat = (double*)__locals;
+        double* cbase = (double*)(__locals + 32);
+        double* rot = (double*)(__locals + 104);
+        double* avtemp = (double*)(__locals + 176);
         double angle = 0;
         double time = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -362,7 +362,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 8512 /* "CKE02" */, 5);
+            _CHKIN_core(__text + 8512 /* "CKE02" */, 5);
         }
 
         //
@@ -386,7 +386,7 @@ public unsafe partial class SpiceLib
         //    RECORD ( 9  ) = av2
         //    RECORD ( 10 ) = av3
         //
-        VEQUG(&record[3], Arg(&_i1, 4), quat);
+        VEQUG(&record[3], Arg(&__i1, 4), quat);
         VEQU(&record[7], avtemp);
 
         //
@@ -438,7 +438,7 @@ public unsafe partial class SpiceLib
             VEQU(avtemp, av);
         }
 
-        _CHKOUT_core(_text + 8512 /* "CKE02" */, 5);
+        _CHKOUT_core(__text + 8512 /* "CKE02" */, 5);
         return;
     }
 
@@ -446,14 +446,14 @@ public unsafe partial class SpiceLib
     private void _CKE02_scoped(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
         // CKE02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKE02_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,109 +33,109 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKSCAN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(5472);
-        byte* keywds = _state + 112;
-        int* kwvals = (int*)(_state + 5208);
-        byte* spcstr = _state + 2;
-        int* spctok = (int*)(_state + 5360);
-        int* spcval = (int*)(_state + 5412);
-        int* pass1 = (int*)(_state + 5464);
-        Assign(keywds, 32, _text + 54800 /* "ALL" */, 3);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(5472);
+        byte* keywds = __state + 112;
+        int* kwvals = (int*)(__state + 5208);
+        byte* spcstr = __state + 2;
+        int* spctok = (int*)(__state + 5360);
+        int* spcval = (int*)(__state + 5412);
+        int* pass1 = (int*)(__state + 5464);
+        Assign(keywds, 32, __text + 54800 /* "ALL" */, 3);
         kwvals[0] = 1;
-        Assign(keywds + 32, 32, _text + 191800 /* "AND" */, 3);
+        Assign(keywds + 32, 32, __text + 191800 /* "AND" */, 3);
         kwvals[1] = 2;
-        Assign(keywds + 64, 32, _text + 191808 /* "ASC " */, 4);
+        Assign(keywds + 64, 32, __text + 191808 /* "ASC " */, 4);
         kwvals[2] = 3;
-        Assign(keywds + 96, 32, _text + 191816 /* "AVG " */, 4);
+        Assign(keywds + 96, 32, __text + 191816 /* "AVG " */, 4);
         kwvals[3] = 4;
-        Assign(keywds + 128, 32, _text + 191824 /* "BETWEEN" */, 7);
+        Assign(keywds + 128, 32, __text + 191824 /* "BETWEEN" */, 7);
         kwvals[4] = 5;
-        Assign(keywds + 160, 32, _text + 191832 /* "BY" */, 2);
+        Assign(keywds + 160, 32, __text + 191832 /* "BY" */, 2);
         kwvals[5] = 6;
-        Assign(keywds + 192, 32, _text + 191840 /* "COUNT" */, 5);
+        Assign(keywds + 192, 32, __text + 191840 /* "COUNT" */, 5);
         kwvals[6] = 7;
-        Assign(keywds + 224, 32, _text + 191848 /* "DESC" */, 4);
+        Assign(keywds + 224, 32, __text + 191848 /* "DESC" */, 4);
         kwvals[7] = 8;
-        Assign(keywds + 256, 32, _text + 191856 /* "DISTINCT" */, 8);
+        Assign(keywds + 256, 32, __text + 191856 /* "DISTINCT" */, 8);
         kwvals[8] = 9;
-        Assign(keywds + 288, 32, _text + 191872 /* "EQ" */, 2);
+        Assign(keywds + 288, 32, __text + 191872 /* "EQ" */, 2);
         kwvals[9] = 10;
-        Assign(keywds + 320, 32, _text + 191880 /* "FROM" */, 4);
+        Assign(keywds + 320, 32, __text + 191880 /* "FROM" */, 4);
         kwvals[10] = 11;
-        Assign(keywds + 352, 32, _text + 191888 /* "GE" */, 2);
+        Assign(keywds + 352, 32, __text + 191888 /* "GE" */, 2);
         kwvals[11] = 12;
-        Assign(keywds + 384, 32, _text + 191896 /* "GROUP" */, 5);
+        Assign(keywds + 384, 32, __text + 191896 /* "GROUP" */, 5);
         kwvals[12] = 13;
-        Assign(keywds + 416, 32, _text + 191904 /* "GT" */, 2);
+        Assign(keywds + 416, 32, __text + 191904 /* "GT" */, 2);
         kwvals[13] = 14;
-        Assign(keywds + 448, 32, _text + 191912 /* "HAVING" */, 6);
+        Assign(keywds + 448, 32, __text + 191912 /* "HAVING" */, 6);
         kwvals[14] = 15;
-        Assign(keywds + 480, 32, _text + 191920 /* "IS" */, 2);
+        Assign(keywds + 480, 32, __text + 191920 /* "IS" */, 2);
         kwvals[15] = 16;
-        Assign(keywds + 512, 32, _text + 191928 /* "LE" */, 2);
+        Assign(keywds + 512, 32, __text + 191928 /* "LE" */, 2);
         kwvals[16] = 17;
-        Assign(keywds + 544, 32, _text + 191936 /* "LIKE" */, 4);
+        Assign(keywds + 544, 32, __text + 191936 /* "LIKE" */, 4);
         kwvals[17] = 18;
-        Assign(keywds + 576, 32, _text + 110072 /* "LT" */, 2);
+        Assign(keywds + 576, 32, __text + 110072 /* "LT" */, 2);
         kwvals[18] = 19;
-        Assign(keywds + 608, 32, _text + 153344 /* "MAX" */, 3);
+        Assign(keywds + 608, 32, __text + 153344 /* "MAX" */, 3);
         kwvals[19] = 20;
-        Assign(keywds + 640, 32, _text + 153336 /* "MIN" */, 3);
+        Assign(keywds + 640, 32, __text + 153336 /* "MIN" */, 3);
         kwvals[20] = 21;
-        Assign(keywds + 672, 32, _text + 191944 /* "NE" */, 2);
+        Assign(keywds + 672, 32, __text + 191944 /* "NE" */, 2);
         kwvals[21] = 22;
-        Assign(keywds + 704, 32, _text + 191952 /* "NOT" */, 3);
+        Assign(keywds + 704, 32, __text + 191952 /* "NOT" */, 3);
         kwvals[22] = 23;
-        Assign(keywds + 736, 32, _text + 54552 /* "NULL" */, 4);
+        Assign(keywds + 736, 32, __text + 54552 /* "NULL" */, 4);
         kwvals[23] = 24;
-        Assign(keywds + 768, 32, _text + 191960 /* "OR" */, 2);
+        Assign(keywds + 768, 32, __text + 191960 /* "OR" */, 2);
         kwvals[24] = 25;
-        Assign(keywds + 800, 32, _text + 191968 /* "ORDER" */, 5);
+        Assign(keywds + 800, 32, __text + 191968 /* "ORDER" */, 5);
         kwvals[25] = 26;
-        Assign(keywds + 832, 32, _text + 191976 /* "SELECT" */, 6);
+        Assign(keywds + 832, 32, __text + 191976 /* "SELECT" */, 6);
         kwvals[26] = 27;
-        Assign(keywds + 864, 32, _text + 191984 /* "SUM" */, 3);
+        Assign(keywds + 864, 32, __text + 191984 /* "SUM" */, 3);
         kwvals[27] = 28;
-        Assign(keywds + 896, 32, _text + 191992 /* "WHERE" */, 5);
+        Assign(keywds + 896, 32, __text + 191992 /* "WHERE" */, 5);
         kwvals[28] = 29;
-        Assign(spcstr, 2, _text + 192000 /* "!=" */, 2);
+        Assign(spcstr, 2, __text + 192000 /* "!=" */, 2);
         spctok[0] = 1;
         spcval[0] = 22;
-        Assign(spcstr + 2, 2, _text + 192008 /* "^=" */, 2);
+        Assign(spcstr + 2, 2, __text + 192008 /* "^=" */, 2);
         spctok[1] = 1;
         spcval[1] = 22;
-        Assign(spcstr + 4, 2, _text + 100992 /* "<>" */, 2);
+        Assign(spcstr + 4, 2, __text + 100992 /* "<>" */, 2);
         spctok[2] = 1;
         spcval[2] = 22;
-        Assign(spcstr + 6, 2, _text + 1728 /* "<=" */, 2);
+        Assign(spcstr + 6, 2, __text + 1728 /* "<=" */, 2);
         spctok[3] = 1;
         spcval[3] = 17;
-        Assign(spcstr + 8, 2, _text + 101000 /* ">=" */, 2);
+        Assign(spcstr + 8, 2, __text + 101000 /* ">=" */, 2);
         spctok[4] = 1;
         spcval[4] = 12;
-        Assign(spcstr + 10, 2, _text + 1712 /* "<" */, 1);
+        Assign(spcstr + 10, 2, __text + 1712 /* "<" */, 1);
         spctok[5] = 1;
         spcval[5] = 19;
-        Assign(spcstr + 12, 2, _text + 1720 /* ">" */, 1);
+        Assign(spcstr + 12, 2, __text + 1720 /* ">" */, 1);
         spctok[6] = 1;
         spcval[6] = 14;
-        Assign(spcstr + 14, 2, _text + 1704 /* "=" */, 1);
+        Assign(spcstr + 14, 2, __text + 1704 /* "=" */, 1);
         spctok[7] = 1;
         spcval[7] = 10;
-        Assign(spcstr + 16, 2, _text + 96640 /* "(" */, 1);
+        Assign(spcstr + 16, 2, __text + 96640 /* "(" */, 1);
         spctok[8] = 6;
-        Assign(spcstr + 18, 2, _text + 96648 /* ")" */, 1);
+        Assign(spcstr + 18, 2, __text + 96648 /* ")" */, 1);
         spctok[9] = 7;
-        Assign(spcstr + 20, 2, _text + 54792 /* "," */, 1);
+        Assign(spcstr + 20, 2, __text + 54792 /* "," */, 1);
         spctok[10] = 8;
-        Assign(spcstr + 22, 2, _text + 2680 /* "." */, 1);
+        Assign(spcstr + 22, 2, __text + 2680 /* "." */, 1);
         spctok[11] = 9;
-        Assign(spcstr + 24, 2, _text + 600 /* "*" */, 1);
+        Assign(spcstr + 24, 2, __text + 600 /* "*" */, 1);
         spctok[12] = 10;
         pass1[0] = 1;
-        _state_ZZEKSCAN = _state;
-        return _state;
+        _state_ZZEKSCAN = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKSCAN ( EK, scan query )
@@ -473,7 +473,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxspec = 512;
         const int nxttok = 1;
         const int term = 3;
@@ -491,36 +491,36 @@ public unsafe partial class SpiceLib
         const int tkid = 2;
         const int spclen = 2;
         const int nspec = 13;
-        byte* _state = _state_ZZEKSCAN;
-        if (_state == null)
+        byte* __state = _state_ZZEKSCAN;
+        if (__state == null)
         {
-            _state = _load_ZZEKSCAN();
+            __state = _load_ZZEKSCAN();
         }
-        byte* chr = _state + 0;
-        byte* spcstr = _state + 2;
-        byte* hdchrs = _state + 32;
-        byte* keywds = _state + 112;
-        byte* tlchrs = _state + 1040;
-        byte* tquery = _state + 1120;
-        int* chcard = (int*)(_state + 3120);
-        int* cptr = (int*)(_state + 3124);
-        int* i = (int*)(_state + 3128);
-        int* idspec = (int*)(_state + 3132);
-        int* j = (int*)(_state + 5204);
-        int* kwvals = (int*)(_state + 5208);
-        int* l = (int*)(_state + 5324);
-        int* last = (int*)(_state + 5328);
-        int* length = (int*)(_state + 5332);
-        int* nchars = (int*)(_state + 5336);
-        int* nnums = (int*)(_state + 5340);
-        int* nstrs = (int*)(_state + 5344);
-        int* ptr = (int*)(_state + 5348);
-        int* room = (int*)(_state + 5352);
-        int* state = (int*)(_state + 5356);
-        int* spctok = (int*)(_state + 5360);
-        int* spcval = (int*)(_state + 5412);
-        int* pass1 = (int*)(_state + 5464);
-        int _i1 = 0;
+        byte* chr = __state + 0;
+        byte* spcstr = __state + 2;
+        byte* hdchrs = __state + 32;
+        byte* keywds = __state + 112;
+        byte* tlchrs = __state + 1040;
+        byte* tquery = __state + 1120;
+        int* chcard = (int*)(__state + 3120);
+        int* cptr = (int*)(__state + 3124);
+        int* i = (int*)(__state + 3128);
+        int* idspec = (int*)(__state + 3132);
+        int* j = (int*)(__state + 5204);
+        int* kwvals = (int*)(__state + 5208);
+        int* l = (int*)(__state + 5324);
+        int* last = (int*)(__state + 5328);
+        int* length = (int*)(__state + 5332);
+        int* nchars = (int*)(__state + 5336);
+        int* nnums = (int*)(__state + 5340);
+        int* nstrs = (int*)(__state + 5344);
+        int* ptr = (int*)(__state + 5348);
+        int* room = (int*)(__state + 5352);
+        int* state = (int*)(__state + 5356);
+        int* spctok = (int*)(__state + 5360);
+        int* spcval = (int*)(__state + 5412);
+        int* pass1 = (int*)(__state + 5464);
+        int __i1 = 0;
         static bool isquot(byte* chr) => (Compare(chr, 1, AddrOf("'"u8 /* SQUOTE */), 1) == 0) || (Compare(chr, 1, AddrOf("\""u8 /* DQUOTE */), 1) == 0);
         static bool isdot(byte* chr) => (Compare(chr, 1, AddrOf("."u8), 1) == 0);
         static bool isdigt(byte* chr) => (((int)chr[0] >= (int)AddrOf("0"u8)[0]) && ((int)chr[0] <= (int)AddrOf("9"u8)[0]));
@@ -570,7 +570,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 192016 /* "ZZEKSCAN" */, 8);
+            CHKIN(__text + 192016 /* "ZZEKSCAN" */, 8);
         }
 
         //
@@ -583,11 +583,11 @@ public unsafe partial class SpiceLib
             // The subsequent characters must be letters, numbers, dollar
             // signs or underscores.
             //
-            Assign(hdchrs, 80, _text + 192032 /* "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" */, 52);
+            Assign(hdchrs, 80, __text + 192032 /* "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" */, 52);
 
-            Assign(tlchrs, 80, _text + 192088 /* "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$_" */, 64);
+            Assign(tlchrs, 80, __text + 192088 /* "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$_" */, 64);
 
-            SSIZEI(Arg(&_i1, mxspec), idspec);
+            SSIZEI(Arg(&__i1, mxspec), idspec);
             LXCSID(hdchrs, 80, tlchrs, 80, idspec);
 
             pass1_value = 0;
@@ -676,13 +676,13 @@ public unsafe partial class SpiceLib
                 //
                 if (ntoken_value == maxntk_value)
                 {
-                    Assign(errmsg, errmsg_len, _text + 192160 /* "Maximum allowed number of tokens is #; at least # tokens are present in QUERY." */, 78);
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, maxntk, errmsg, errmsg_len);
+                    Assign(errmsg, errmsg_len, __text + 192160 /* "Maximum allowed number of tokens is #; at least # tokens are present in QUERY." */, 78);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, maxntk, errmsg, errmsg_len);
                     maxntk_value = *maxntk;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxntk_value + 1), errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxntk_value + 1), errmsg, errmsg_len);
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -742,13 +742,13 @@ public unsafe partial class SpiceLib
 
                 if (nchars_value == 0)
                 {
-                    Assign(errmsg, errmsg_len, _text + 192240 /* "Invalid quoted string at location #." */, 36);
+                    Assign(errmsg, errmsg_len, __text + 192240 /* "Invalid quoted string at location #." */, 36);
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -774,19 +774,19 @@ public unsafe partial class SpiceLib
 
                 if (nchars_value > room_value)
                 {
-                    Assign(errmsg, errmsg_len, _text + 192280 /* "Insufficient space to store quoted string at location #; # chars needed; only # are available." */, 94);
+                    Assign(errmsg, errmsg_len, __text + 192280 /* "Insufficient space to store quoted string at location #; # chars needed; only # are available." */, 94);
 
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, nchars, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, nchars, errmsg, errmsg_len);
                     nchars_value = *nchars;
                     *room = room_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, room, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, room, errmsg, errmsg_len);
                     room_value = *room;
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -811,17 +811,17 @@ public unsafe partial class SpiceLib
 
                 if (scnerr_value != 0)
                 {
-                    PREFIX(_text + 992 /* "#" */, 1, Arg(&_i1, 2), errmsg, errmsg_len);
+                    PREFIX(__text + 992 /* "#" */, 1, Arg(&__i1, 2), errmsg, errmsg_len);
 
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, _text + 192376 /* "Error occurred while parsing quoted string token at location #:" */, 63, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, __text + 192376 /* "Error occurred while parsing quoted string token at location #:" */, 63, errmsg, errmsg_len);
 
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
 
                     scnerr_value = 1;
 
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -901,13 +901,13 @@ public unsafe partial class SpiceLib
 
                 if (nchars_value == 0)
                 {
-                    Assign(errmsg, errmsg_len, _text + 192440 /* "Invalid numeric token at location #." */, 36);
+                    Assign(errmsg, errmsg_len, __text + 192440 /* "Invalid numeric token at location #." */, 36);
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -932,17 +932,17 @@ public unsafe partial class SpiceLib
 
                 if (room_value < 1)
                 {
-                    Assign(errmsg, errmsg_len, _text + 192480 /* "Insufficient space to store value of number at location #; # elements are available in the NUMVLS array; # are required." */, 120);
+                    Assign(errmsg, errmsg_len, __text + 192480 /* "Insufficient space to store value of number at location #; # elements are available in the NUMVLS array; # are required." */, 120);
 
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, maxnum, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, maxnum, errmsg, errmsg_len);
                     maxnum_value = *maxnum;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_i1, maxnum_value + 1), errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, Arg(&__i1, maxnum_value + 1), errmsg, errmsg_len);
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -962,7 +962,7 @@ public unsafe partial class SpiceLib
                 NPARSD(tquery + cptr_value - 1, last_value - cptr_value + 1, &numvls[nnums_value + 1 - 1], errmsg, errmsg_len, ptr);
                 ptr_value = *ptr;
 
-                if (!IsEqual(errmsg, errmsg_len, _text + 488 /* " " */, 1))
+                if (!IsEqual(errmsg, errmsg_len, __text + 488 /* " " */, 1))
                 {
                     //
                     // This check is done for safety; by construction, we
@@ -971,14 +971,14 @@ public unsafe partial class SpiceLib
                     // should always be blank.
                     //
 
-                    PREFIX(_text + 992 /* "#" */, 1, Arg(&_i1, 2), errmsg, errmsg_len);
+                    PREFIX(__text + 992 /* "#" */, 1, Arg(&__i1, 2), errmsg, errmsg_len);
 
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, _text + 192608 /* "Error found in numeric token at location #:" */, 43, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, __text + 192608 /* "Error found in numeric token at location #:" */, 43, errmsg, errmsg_len);
 
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_i1, cptr_value + ptr_value - 1), errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, Arg(&__i1, cptr_value + ptr_value - 1), errmsg, errmsg_len);
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -1045,13 +1045,13 @@ public unsafe partial class SpiceLib
                     // character if we get to the IDENT state, so in fact
                     // NCHARS should never equal zero.
                     //
-                    Assign(errmsg, errmsg_len, _text + 192656 /* "Invalid identifier at location #." */, 33);
+                    Assign(errmsg, errmsg_len, __text + 192656 /* "Invalid identifier at location #." */, 33);
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -1076,19 +1076,19 @@ public unsafe partial class SpiceLib
 
                 if (nchars_value > room_value)
                 {
-                    Assign(errmsg, errmsg_len, _text + 192696 /* "Insufficient space to store identifier string at location #; # chars needed; only # are available." */, 98);
+                    Assign(errmsg, errmsg_len, __text + 192696 /* "Insufficient space to store identifier string at location #; # chars needed; only # are available." */, 98);
 
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, nchars, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, nchars, errmsg, errmsg_len);
                     nchars_value = *nchars;
                     *room = room_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, room, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, room, errmsg, errmsg_len);
                     room_value = *room;
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -1113,7 +1113,7 @@ public unsafe partial class SpiceLib
 
                 UCASE(tquery + cptr_value - 1, last_value - cptr_value + 1, chrbuf + chcard_value + 1 - 1, chcard_value + nchars_value - (chcard_value + 1) + 1);
 
-                i_value = BSRCHC(chrbuf + chcard_value + 1 - 1, chcard_value + nchars_value - (chcard_value + 1) + 1, Arg(&_i1, nkeywd), keywds, 32);
+                i_value = BSRCHC(chrbuf + chcard_value + 1 - 1, chcard_value + nchars_value - (chcard_value + 1) + 1, Arg(&__i1, nkeywd), keywds, 32);
 
                 if (i_value > 0)
                 {
@@ -1169,7 +1169,7 @@ public unsafe partial class SpiceLib
                 while ((i_value >= 1) && (j_value == 0))
                 {
                     last_value = cptr_value + i_value - 1;
-                    j_value = ISRCHC(tquery + cptr_value - 1, last_value - cptr_value + 1, Arg(&_i1, nspec), spcstr, 2);
+                    j_value = ISRCHC(tquery + cptr_value - 1, last_value - cptr_value + 1, Arg(&__i1, nspec), spcstr, 2);
 
                     if (j_value == 0)
                     {
@@ -1193,9 +1193,9 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    Assign(errmsg, errmsg_len, _text + 192800 /* "Invalid character found at location #. " */, 39);
+                    Assign(errmsg, errmsg_len, __text + 192800 /* "Invalid character found at location #. " */, 39);
                     *cptr = cptr_value;
-                    REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
+                    REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, cptr, errmsg, errmsg_len);
                     cptr_value = *cptr;
 
                     //
@@ -1205,17 +1205,17 @@ public unsafe partial class SpiceLib
                     //
                     if (FRSTPC(chr, 1) > 0)
                     {
-                        SUFFIX(_text + 192840 /* "<character> = '#'" */, 17, Arg(&_i1, 2), errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, chr, 1, errmsg, errmsg_len);
+                        SUFFIX(__text + 192840 /* "<character> = '#'" */, 17, Arg(&__i1, 2), errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, chr, 1, errmsg, errmsg_len);
                     }
                     else
                     {
-                        SUFFIX(_text + 192864 /* "ICHAR(<character>) = #" */, 22, Arg(&_i1, 2), errmsg, errmsg_len);
-                        REPMI(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_i1, (int)chr[0]), errmsg, errmsg_len);
+                        SUFFIX(__text + 192864 /* "ICHAR(<character>) = #" */, 22, Arg(&__i1, 2), errmsg, errmsg_len);
+                        REPMI(errmsg, errmsg_len, __text + 992 /* "#" */, 1, Arg(&__i1, (int)chr[0]), errmsg, errmsg_len);
                     }
 
                     scnerr_value = 1;
-                    CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+                    CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
                     *ntoken = ntoken_value;
                     *scnerr = scnerr_value;
                     *chcard = chcard_value;
@@ -1242,9 +1242,9 @@ public unsafe partial class SpiceLib
         // If we got this far, we've found the tokens in the query.
         //
         scnerr_value = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
 
-        CHKOUT(_text + 192016 /* "ZZEKSCAN" */, 8);
+        CHKOUT(__text + 192016 /* "ZZEKSCAN" */, 8);
         *ntoken = ntoken_value;
         *scnerr = scnerr_value;
         *chcard = chcard_value;

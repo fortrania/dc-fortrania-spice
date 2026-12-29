@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @char = 1;
         const int nwc = 1024;
         int chr = 0;
@@ -470,8 +470,8 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int rcpos = 0;
         int wordno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int bpos_value = *bpos;
@@ -482,27 +482,27 @@ public unsafe partial class SpiceLib
         //
         if ((bpos_value < 1) || (epos_value < 1) || (bpos_value > data_len) || (epos_value > data_len))
         {
-            CHKIN(_text + 30896 /* "DASRDC" */, 6);
-            SETMSG(_text + 27344 /* "Substring bounds must be in range [1,#]. Actual range [BPOS,EPOS] was [#,#]." */, 76);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, data_len));
-            ERRINT(_text + 992 /* "#" */, 1, bpos);
+            CHKIN(__text + 30896 /* "DASRDC" */, 6);
+            SETMSG(__text + 27344 /* "Substring bounds must be in range [1,#]. Actual range [BPOS,EPOS] was [#,#]." */, 76);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, data_len));
+            ERRINT(__text + 992 /* "#" */, 1, bpos);
             bpos_value = *bpos;
-            ERRINT(_text + 992 /* "#" */, 1, epos);
+            ERRINT(__text + 992 /* "#" */, 1, epos);
             epos_value = *epos;
-            SIGERR(_text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
-            CHKOUT(_text + 30896 /* "DASRDC" */, 6);
+            SIGERR(__text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
+            CHKOUT(__text + 30896 /* "DASRDC" */, 6);
             return;
         }
         else if (epos_value < bpos_value)
         {
-            CHKIN(_text + 30896 /* "DASRDC" */, 6);
-            SETMSG(_text + 27456 /* "Substring upper bound must not be less than lower bound.  Actual range [BPOS,EPOS] was [#,#]." */, 93);
-            ERRINT(_text + 992 /* "#" */, 1, bpos);
+            CHKIN(__text + 30896 /* "DASRDC" */, 6);
+            SETMSG(__text + 27456 /* "Substring upper bound must not be less than lower bound.  Actual range [BPOS,EPOS] was [#,#]." */, 93);
+            ERRINT(__text + 992 /* "#" */, 1, bpos);
             bpos_value = *bpos;
-            ERRINT(_text + 992 /* "#" */, 1, epos);
+            ERRINT(__text + 992 /* "#" */, 1, epos);
             epos_value = *epos;
-            SIGERR(_text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
-            CHKOUT(_text + 30896 /* "DASRDC" */, 6);
+            SIGERR(__text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
+            CHKOUT(__text + 30896 /* "DASRDC" */, 6);
             return;
         }
 
@@ -510,7 +510,7 @@ public unsafe partial class SpiceLib
         // Find out the physical location of the first character to read.  If
         // FIRST is out of range, DASA2L will cause an error to be signaled.
         //
-        DASA2L(handle, Arg(&_i1, @char), first, &clbase, &clsize, &recno, &wordno);
+        DASA2L(handle, Arg(&__i1, @char), first, &clbase, &clsize, &recno, &wordno);
         first_value = *first;
 
         if (FAILED())
@@ -555,7 +555,7 @@ public unsafe partial class SpiceLib
             //
             nmove = Math.Min(numchr - nmoved, epos_value - chr + 1);
 
-            DASRRC(handle, &recno, &rcpos, Arg(&_i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
+            DASRRC(handle, &recno, &rcpos, Arg(&__i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
 
             nmoved = nmoved + nmove;
             rcpos = rcpos + nmove;
@@ -608,7 +608,7 @@ public unsafe partial class SpiceLib
                     //
                     nmove = Math.Min(numchr - nmoved, epos_value - chr + 1);
 
-                    DASRRC(handle, &recno, &rcpos, Arg(&_i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
+                    DASRRC(handle, &recno, &rcpos, Arg(&__i1, rcpos + nmove - 1), data + (elt - 1) * data_len + chr - 1, chr + nmove - 1 - chr + 1);
 
                     nmoved = nmoved + nmove;
                     rcpos = rcpos + nmove;
@@ -625,7 +625,7 @@ public unsafe partial class SpiceLib
                 // read from.  The first character in this
                 // cluster has address FIRST + NREAD.
                 //
-                DASA2L(handle, Arg(&_i1, @char), Arg(&_i2, first_value + nread), &clbase, &clsize, &recno, &wordno);
+                DASA2L(handle, Arg(&__i1, @char), Arg(&__i2, first_value + nread), &clbase, &clsize, &recno, &wordno);
             }
         }
 

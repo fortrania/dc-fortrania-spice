@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFLORP()
     {
-        byte* _state = _stateMemory.Allocate(788144);
-        _state_F_GFLORP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(788144);
+        _state_F_GFLORP = __state;
+        return __state;
     }
 
     private static void _F_GFLORP_passes_GFSTEP(object target, double* a1, double* a2)
@@ -208,62 +208,62 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 200;
         const int mxpass = 20;
         const int nwmax = 15;
         const double cnvtol = 1E-06;
         const int mxcall = 20000;
         const double tight = 1E-06;
-        byte* _state = _state_F_GFLORP;
-        if (_state == null)
+        byte* __state = _state_F_GFLORP;
+        if (__state == null)
         {
-            _state = _load_F_GFLORP();
+            __state = _load_F_GFLORP();
         }
-        byte* gquant = _state + 0;
-        byte* msglog = _state + 80;
-        byte* op = _state + 3200;
-        byte* qname = _state + 3280;
-        byte* qcpars = _state + 3360;
-        byte* qpnams = _state + 4960;
-        byte* xprefx = _state + 6560;
-        double* adjust = (double*)(_state + 6640);
-        double* centrl = (double*)(_state + 6648);
-        double* cnfine = (double*)(_state + 6656);
-        double* cnflog = (double*)(_state + 8304);
-        double* cnfmes = (double*)(_state + 41264);
-        double* et0 = (double*)(_state + 41272);
-        double* et1 = (double*)(_state + 41280);
-        double* measur = (double*)(_state + 41288);
-        double* qdpars = (double*)(_state + 41296);
-        double* refval = (double*)(_state + 41456);
-        double* replog = (double*)(_state + 41464);
-        double* result = (double*)(_state + 521464);
-        double* step = (double*)(_state + 523112);
-        double* tol = (double*)(_state + 523120);
-        double* work = (double*)(_state + 523128);
-        int* handle = (int*)(_state + 547848);
-        int* i = (int*)(_state + 547852);
-        int* isqlog = (int*)(_state + 547856);
-        int* j = (int*)(_state + 547936);
-        int* mw = (int*)(_state + 547940);
-        int* ncalls = (int*)(_state + 547944);
-        int* nivl = (int*)(_state + 547948);
-        int* npass = (int*)(_state + 547952);
-        int* nupdat = (int*)(_state + 547956);
-        int* nw = (int*)(_state + 547960);
-        int* qipars = (int*)(_state + 547964);
-        int* qnpars = (int*)(_state + 548044);
-        int* seqlog = (int*)(_state + 548048);
-        int* totcal = (int*)(_state + 628048);
-        int* trmlog = (int*)(_state + 628052);
-        int* xsqlog = (int*)(_state + 708052);
-        int* bail = (int*)(_state + 788052);
-        int* qlpars = (int*)(_state + 788056);
-        int* rpt = (int*)(_state + 788136);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* gquant = __state + 0;
+        byte* msglog = __state + 80;
+        byte* op = __state + 3200;
+        byte* qname = __state + 3280;
+        byte* qcpars = __state + 3360;
+        byte* qpnams = __state + 4960;
+        byte* xprefx = __state + 6560;
+        double* adjust = (double*)(__state + 6640);
+        double* centrl = (double*)(__state + 6648);
+        double* cnfine = (double*)(__state + 6656);
+        double* cnflog = (double*)(__state + 8304);
+        double* cnfmes = (double*)(__state + 41264);
+        double* et0 = (double*)(__state + 41272);
+        double* et1 = (double*)(__state + 41280);
+        double* measur = (double*)(__state + 41288);
+        double* qdpars = (double*)(__state + 41296);
+        double* refval = (double*)(__state + 41456);
+        double* replog = (double*)(__state + 41464);
+        double* result = (double*)(__state + 521464);
+        double* step = (double*)(__state + 523112);
+        double* tol = (double*)(__state + 523120);
+        double* work = (double*)(__state + 523128);
+        int* handle = (int*)(__state + 547848);
+        int* i = (int*)(__state + 547852);
+        int* isqlog = (int*)(__state + 547856);
+        int* j = (int*)(__state + 547936);
+        int* mw = (int*)(__state + 547940);
+        int* ncalls = (int*)(__state + 547944);
+        int* nivl = (int*)(__state + 547948);
+        int* npass = (int*)(__state + 547952);
+        int* nupdat = (int*)(__state + 547956);
+        int* nw = (int*)(__state + 547960);
+        int* qipars = (int*)(__state + 547964);
+        int* qnpars = (int*)(__state + 548044);
+        int* seqlog = (int*)(__state + 548048);
+        int* totcal = (int*)(__state + 628048);
+        int* trmlog = (int*)(__state + 628052);
+        int* xsqlog = (int*)(__state + 708052);
+        int* bail = (int*)(__state + 788052);
+        int* qlpars = (int*)(__state + 788056);
+        int* rpt = (int*)(__state + 788136);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double centrl_value = *centrl;
         double cnfmes_value = *cnfmes;
@@ -286,7 +286,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TOPEN(_text + 221648 /* "F_GFLORP" */, 8);
+        _TestUtil.TOPEN(__text + 221648 /* "F_GFLORP" */, 8);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -304,7 +304,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -335,19 +335,19 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 221664 /* PCK = "gflorp.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 221664 /* PCK = "gflorp.tpc" */, 10, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 221680 /* SPK = "gflorp.bsp" */, 10, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 221680 /* SPK = "gflorp.bsp" */, 10, Arg(&__i1, 1), handle);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -371,7 +371,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 221696 /* "Run a longitude LOCMIN search using GFEVNT." */, 43);
+        _TestUtil.TCASE(__text + 221696 /* "Run a longitude LOCMIN search using GFEVNT." */, 43);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -380,8 +380,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -393,7 +393,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -407,14 +407,14 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= mxpass; *i += 1)
         {
-            _SpiceLib.SSIZED(Arg(&_i1, maxwin), &cnflog[*i * 206 - 206]);
+            _SpiceLib.SSIZED(Arg(&__i1, maxwin), &cnflog[*i * 206 - 206]);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -433,14 +433,14 @@ public unsafe partial class TSpiceMain
         // Note: the epoch below was derived using SPK and
         // PCK files created by the test utilities called above.
         //
-        _SpiceLib.STR2ET(_text + 221744 /* "2000 JUN 05 04:09:54.717 TDB" */, 28, centrl);
+        _SpiceLib.STR2ET(__text + 221744 /* "2000 JUN 05 04:09:54.717 TDB" */, 28, centrl);
         centrl_value = *centrl;
 
         *nivl = 3;
         cnfmes_value = 0.0;
 
-        int _last2 = *nivl;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = *nivl;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             et0_value = -_SpiceLib.SPD() + 4 * (*i - 2) * _SpiceLib.SPD() + centrl_value;
             et1_value = et0_value + 2 * _SpiceLib.SPD();
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -468,36 +468,36 @@ public unsafe partial class TSpiceMain
             cnfmes_value = cnfmes_value + et1_value - et0_value;
         }
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 1 * 80, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 1 * 80, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214872 /* "LOCMIN" */, 6);
+        Assign(op, 80, __text + 214872 /* "LOCMIN" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -546,7 +546,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -557,14 +557,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -586,7 +586,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -604,7 +604,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -616,18 +616,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last3 = *npass;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *npass;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -636,30 +636,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221792 /* "Coordinate pass * of 6" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221792 /* "Coordinate pass * of 6" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -674,7 +659,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -688,7 +688,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -715,7 +715,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -727,14 +727,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -748,8 +748,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last4 = *npass;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = *npass;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -761,21 +761,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last5 = ncalls_value;
-            for (j_value = 1; j_value <= _last5; j_value += 1)
+            int __last5 = ncalls_value;
+            for (j_value = 1; j_value <= __last5; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -790,7 +790,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -814,18 +814,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last6 = *nupdat;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = *nupdat;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -840,7 +840,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -854,7 +854,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -870,15 +870,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -893,7 +893,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -913,11 +913,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last7 = *npass;
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = *npass;
+        for (*i = 1; *i <= __last7; *i += 1)
         {
-            int _last8 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last8; j_value += 2)
+            int __last8 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last8; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -934,7 +934,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -952,7 +952,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 221816 /* "Run a longitude LOCMAX search using GFEVNT." */, 43);
+        _TestUtil.TCASE(__text + 221816 /* "Run a longitude LOCMAX search using GFEVNT." */, 43);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -965,16 +965,16 @@ public unsafe partial class TSpiceMain
         // We'll use all inputs from the previous case except for the
         // relational operator and the confinement window.
         //
-        Assign(op, 80, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(op, 80, __text + 215048 /* "LOCMAX" */, 6);
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -988,14 +988,14 @@ public unsafe partial class TSpiceMain
         // as the central epoch of the middle interval a time
         // when a local maximum occurs.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1008,14 +1008,14 @@ public unsafe partial class TSpiceMain
         // Note: the epoch below was derived using SPK and
         // PCK files created by the test utilities called above.
         //
-        _SpiceLib.STR2ET(_text + 221864 /* "2000 JUN 16 04:37:06.960 TDB" */, 28, centrl);
+        _SpiceLib.STR2ET(__text + 221864 /* "2000 JUN 16 04:37:06.960 TDB" */, 28, centrl);
         centrl_value = *centrl;
 
         *nivl = 3;
         cnfmes_value = 0.0;
 
-        int _last9 = *nivl;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = *nivl;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             et0_value = -_SpiceLib.SPD() + 4 * (*i - 2) * _SpiceLib.SPD() + centrl_value;
             et1_value = et0_value + 2 * _SpiceLib.SPD();
@@ -1031,7 +1031,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1053,7 +1053,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1094,14 +1094,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1123,7 +1123,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1141,7 +1141,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1153,18 +1153,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last10 = *npass;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = *npass;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1173,30 +1173,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221792 /* "Coordinate pass * of 6" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221792 /* "Coordinate pass * of 6" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1211,7 +1196,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1225,7 +1225,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -1233,7 +1233,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1252,7 +1252,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1264,14 +1264,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1285,8 +1285,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last11 = *npass;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = *npass;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -1298,21 +1298,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last12 = ncalls_value;
-            for (j_value = 1; j_value <= _last12; j_value += 1)
+            int __last12 = ncalls_value;
+            for (j_value = 1; j_value <= __last12; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1327,7 +1327,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1351,18 +1351,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last13 = *nupdat;
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = *nupdat;
+        for (*i = 1; *i <= __last13; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1377,7 +1377,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1391,7 +1391,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1407,15 +1407,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -1430,7 +1430,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -1450,11 +1450,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last14 = *npass;
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = *npass;
+        for (*i = 1; *i <= __last14; *i += 1)
         {
-            int _last15 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last15; j_value += 2)
+            int __last15 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last15; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -1471,7 +1471,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1489,7 +1489,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 221896 /* "Run a longitude ABSMAX search using GFEVNT. Max is in 2nd quadrant." */, 67);
+        _TestUtil.TCASE(__text + 221896 /* "Run a longitude ABSMAX search using GFEVNT. Max is in 2nd quadrant." */, 67);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1498,8 +1498,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -1511,7 +1511,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1530,7 +1530,7 @@ public unsafe partial class TSpiceMain
         // near the epoch of the absolute minimum.
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 221968 /* "1999 SEP 25" */, 11, et0);
+        _SpiceLib.STR2ET(__text + 221968 /* "1999 SEP 25" */, 11, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -1546,7 +1546,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1569,7 +1569,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1592,7 +1592,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1601,36 +1601,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(op, 80, __text + 215104 /* "ABSMAX" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -1649,7 +1649,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1679,7 +1679,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1690,14 +1690,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1718,7 +1718,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1736,7 +1736,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1748,18 +1748,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last16 = *npass;
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = *npass;
+        for (*i = 1; *i <= __last16; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1768,30 +1768,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221984 /* "Coordinate pass * of 7" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221984 /* "Coordinate pass * of 7" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1806,7 +1791,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1820,7 +1820,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -1828,7 +1828,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1847,7 +1847,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1859,14 +1859,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -1880,8 +1880,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last17 = *npass;
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = *npass;
+        for (*i = 1; *i <= __last17; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -1893,21 +1893,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last18 = ncalls_value;
-            for (j_value = 1; j_value <= _last18; j_value += 1)
+            int __last18 = ncalls_value;
+            for (j_value = 1; j_value <= __last18; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1922,7 +1922,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1946,18 +1946,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last19 = *nupdat;
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = *nupdat;
+        for (*i = 1; *i <= __last19; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1972,7 +1972,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -1986,7 +1986,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2002,15 +2002,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -2025,7 +2025,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -2045,11 +2045,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last20 = *npass;
-        for (*i = 1; *i <= _last20; *i += 1)
+        int __last20 = *npass;
+        for (*i = 1; *i <= __last20; *i += 1)
         {
-            int _last21 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last21; j_value += 2)
+            int __last21 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last21; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -2066,7 +2066,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2084,7 +2084,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222008 /* "Run a longitude ABSMAX search using GFEVNT. Max is in right half circle." */, 72);
+        _TestUtil.TCASE(__text + 222008 /* "Run a longitude ABSMAX search using GFEVNT. Max is in right half circle." */, 72);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2093,8 +2093,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -2106,7 +2106,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2125,7 +2125,7 @@ public unsafe partial class TSpiceMain
         // near the epoch of the absolute minimum.
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 221968 /* "1999 SEP 25" */, 11, et0);
+        _SpiceLib.STR2ET(__text + 221968 /* "1999 SEP 25" */, 11, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -2141,7 +2141,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2164,7 +2164,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2187,7 +2187,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2196,36 +2196,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(op, 80, __text + 215104 /* "ABSMAX" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -2244,7 +2244,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2274,7 +2274,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2285,14 +2285,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2313,7 +2313,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2331,7 +2331,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2343,18 +2343,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last22 = *npass;
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = *npass;
+        for (*i = 1; *i <= __last22; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2363,30 +2363,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221984 /* "Coordinate pass * of 7" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221984 /* "Coordinate pass * of 7" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2401,7 +2386,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2415,7 +2415,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -2423,7 +2423,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2442,7 +2442,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2454,14 +2454,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2475,8 +2475,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last23 = *npass;
-        for (*i = 1; *i <= _last23; *i += 1)
+        int __last23 = *npass;
+        for (*i = 1; *i <= __last23; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -2488,21 +2488,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last24 = ncalls_value;
-            for (j_value = 1; j_value <= _last24; j_value += 1)
+            int __last24 = ncalls_value;
+            for (j_value = 1; j_value <= __last24; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2517,7 +2517,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2541,18 +2541,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last25 = *nupdat;
-        for (*i = 1; *i <= _last25; *i += 1)
+        int __last25 = *nupdat;
+        for (*i = 1; *i <= __last25; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2567,7 +2567,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2581,7 +2581,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2597,15 +2597,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -2620,7 +2620,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -2640,11 +2640,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last26 = *npass;
-        for (*i = 1; *i <= _last26; *i += 1)
+        int __last26 = *npass;
+        for (*i = 1; *i <= __last26; *i += 1)
         {
-            int _last27 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last27; j_value += 2)
+            int __last27 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last27; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -2661,7 +2661,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2679,7 +2679,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222088 /* "Run a longitude ABSMAX search using GFEVNT. Max is in 4th quadrant." */, 67);
+        _TestUtil.TCASE(__text + 222088 /* "Run a longitude ABSMAX search using GFEVNT. Max is in 4th quadrant." */, 67);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2688,8 +2688,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -2701,7 +2701,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2720,7 +2720,7 @@ public unsafe partial class TSpiceMain
         // near the epoch of the absolute minimum.
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 221968 /* "1999 SEP 25" */, 11, et0);
+        _SpiceLib.STR2ET(__text + 221968 /* "1999 SEP 25" */, 11, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -2736,7 +2736,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2759,7 +2759,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2782,7 +2782,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2791,36 +2791,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(op, 80, __text + 215104 /* "ABSMAX" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -2839,7 +2839,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2869,7 +2869,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2880,14 +2880,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2908,7 +2908,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2926,7 +2926,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -2938,18 +2938,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last28 = *npass;
-        for (*i = 1; *i <= _last28; *i += 1)
+        int __last28 = *npass;
+        for (*i = 1; *i <= __last28; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2958,30 +2958,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221984 /* "Coordinate pass * of 7" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221984 /* "Coordinate pass * of 7" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -2996,7 +2981,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3010,7 +3010,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -3018,7 +3018,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3037,7 +3037,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3049,14 +3049,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3070,8 +3070,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last29 = *npass;
-        for (*i = 1; *i <= _last29; *i += 1)
+        int __last29 = *npass;
+        for (*i = 1; *i <= __last29; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -3083,21 +3083,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last30 = ncalls_value;
-            for (j_value = 1; j_value <= _last30; j_value += 1)
+            int __last30 = ncalls_value;
+            for (j_value = 1; j_value <= __last30; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3112,7 +3112,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3136,18 +3136,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last31 = *nupdat;
-        for (*i = 1; *i <= _last31; *i += 1)
+        int __last31 = *nupdat;
+        for (*i = 1; *i <= __last31; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3162,7 +3162,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3176,7 +3176,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3192,15 +3192,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -3215,7 +3215,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -3235,11 +3235,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last32 = *npass;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = *npass;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
-            int _last33 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last33; j_value += 2)
+            int __last33 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last33; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -3256,7 +3256,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3274,7 +3274,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222160 /* "Run a longitude ABSMIN search using GFEVNT. Min is in 2nd quadrant." */, 67);
+        _TestUtil.TCASE(__text + 222160 /* "Run a longitude ABSMIN search using GFEVNT. Min is in 2nd quadrant." */, 67);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3283,8 +3283,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -3296,7 +3296,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3315,7 +3315,7 @@ public unsafe partial class TSpiceMain
         // near the epoch of the absolute minimum.
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222232 /* "2000 JUL 15" */, 11, et0);
+        _SpiceLib.STR2ET(__text + 222232 /* "2000 JUL 15" */, 11, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -3331,7 +3331,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3354,7 +3354,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3377,7 +3377,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3386,36 +3386,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(op, 80, __text + 214992 /* "ABSMIN" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -3434,7 +3434,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3464,7 +3464,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3475,14 +3475,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3503,7 +3503,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3521,7 +3521,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3533,18 +3533,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last34 = *npass;
-        for (*i = 1; *i <= _last34; *i += 1)
+        int __last34 = *npass;
+        for (*i = 1; *i <= __last34; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3553,30 +3553,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221984 /* "Coordinate pass * of 7" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221984 /* "Coordinate pass * of 7" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3591,7 +3576,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3605,7 +3605,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -3613,7 +3613,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3632,7 +3632,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3644,14 +3644,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3665,8 +3665,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last35 = *npass;
-        for (*i = 1; *i <= _last35; *i += 1)
+        int __last35 = *npass;
+        for (*i = 1; *i <= __last35; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -3678,21 +3678,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last36 = ncalls_value;
-            for (j_value = 1; j_value <= _last36; j_value += 1)
+            int __last36 = ncalls_value;
+            for (j_value = 1; j_value <= __last36; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3707,7 +3707,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3731,18 +3731,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last37 = *nupdat;
-        for (*i = 1; *i <= _last37; *i += 1)
+        int __last37 = *nupdat;
+        for (*i = 1; *i <= __last37; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3757,7 +3757,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3771,7 +3771,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -3787,15 +3787,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -3810,7 +3810,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -3830,11 +3830,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last38 = *npass;
-        for (*i = 1; *i <= _last38; *i += 1)
+        int __last38 = *npass;
+        for (*i = 1; *i <= __last38; *i += 1)
         {
-            int _last39 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last39; j_value += 2)
+            int __last39 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last39; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -3851,7 +3851,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3869,7 +3869,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222248 /* "Run a longitude ABSMIN search using GFEVNT. Min is in right half." */, 65);
+        _TestUtil.TCASE(__text + 222248 /* "Run a longitude ABSMIN search using GFEVNT. Min is in right half." */, 65);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3878,8 +3878,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -3891,7 +3891,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3910,7 +3910,7 @@ public unsafe partial class TSpiceMain
         // near the epoch of the absolute minimum.
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222320 /* "2000 FEB 15" */, 11, et0);
+        _SpiceLib.STR2ET(__text + 222320 /* "2000 FEB 15" */, 11, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -3926,7 +3926,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3949,7 +3949,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3972,7 +3972,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -3981,36 +3981,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(op, 80, __text + 214992 /* "ABSMIN" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -4029,7 +4029,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4059,7 +4059,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4070,14 +4070,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4098,7 +4098,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4116,7 +4116,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4128,18 +4128,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last40 = *npass;
-        for (*i = 1; *i <= _last40; *i += 1)
+        int __last40 = *npass;
+        for (*i = 1; *i <= __last40; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4148,30 +4148,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221984 /* "Coordinate pass * of 7" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221984 /* "Coordinate pass * of 7" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4186,7 +4171,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4200,7 +4200,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -4208,7 +4208,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4227,7 +4227,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4239,14 +4239,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4260,8 +4260,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last41 = *npass;
-        for (*i = 1; *i <= _last41; *i += 1)
+        int __last41 = *npass;
+        for (*i = 1; *i <= __last41; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -4273,21 +4273,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last42 = ncalls_value;
-            for (j_value = 1; j_value <= _last42; j_value += 1)
+            int __last42 = ncalls_value;
+            for (j_value = 1; j_value <= __last42; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4302,7 +4302,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4326,18 +4326,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last43 = *nupdat;
-        for (*i = 1; *i <= _last43; *i += 1)
+        int __last43 = *nupdat;
+        for (*i = 1; *i <= __last43; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4352,7 +4352,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4366,7 +4366,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4382,15 +4382,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -4405,7 +4405,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -4425,11 +4425,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last44 = *npass;
-        for (*i = 1; *i <= _last44; *i += 1)
+        int __last44 = *npass;
+        for (*i = 1; *i <= __last44; *i += 1)
         {
-            int _last45 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last45; j_value += 2)
+            int __last45 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last45; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -4446,7 +4446,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4464,7 +4464,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222336 /* "Run a longitude ABSMIN search using GFEVNT. Min is in 3rd quadrant." */, 67);
+        _TestUtil.TCASE(__text + 222336 /* "Run a longitude ABSMIN search using GFEVNT. Min is in 3rd quadrant." */, 67);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4473,8 +4473,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -4486,7 +4486,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4505,7 +4505,7 @@ public unsafe partial class TSpiceMain
         // near the epoch of the absolute minimum.
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222408 /* "2000 OCT 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222408 /* "2000 OCT 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -4521,7 +4521,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4544,7 +4544,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4567,7 +4567,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4576,36 +4576,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(op, 80, __text + 214992 /* "ABSMIN" */, 6);
         *refval = 0.0;
 
         *adjust = 0.0;
@@ -4624,7 +4624,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4654,7 +4654,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4665,14 +4665,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4693,7 +4693,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4711,7 +4711,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4723,18 +4723,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last46 = *npass;
-        for (*i = 1; *i <= _last46; *i += 1)
+        int __last46 = *npass;
+        for (*i = 1; *i <= __last46; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4743,30 +4743,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 221984 /* "Coordinate pass * of 7" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 221984 /* "Coordinate pass * of 7" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4781,7 +4766,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4795,7 +4795,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -4803,7 +4803,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4822,7 +4822,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 7), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4834,14 +4834,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -4855,8 +4855,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last47 = *npass;
-        for (*i = 1; *i <= _last47; *i += 1)
+        int __last47 = *npass;
+        for (*i = 1; *i <= __last47; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -4868,21 +4868,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last48 = ncalls_value;
-            for (j_value = 1; j_value <= _last48; j_value += 1)
+            int __last48 = ncalls_value;
+            for (j_value = 1; j_value <= __last48; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4897,7 +4897,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4921,18 +4921,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last49 = *nupdat;
-        for (*i = 1; *i <= _last49; *i += 1)
+        int __last49 = *nupdat;
+        for (*i = 1; *i <= __last49; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4947,7 +4947,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4961,7 +4961,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -4977,15 +4977,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -5000,7 +5000,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -5020,11 +5020,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last50 = *npass;
-        for (*i = 1; *i <= _last50; *i += 1)
+        int __last50 = *npass;
+        for (*i = 1; *i <= __last50; *i += 1)
         {
-            int _last51 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last51; j_value += 2)
+            int __last51 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last51; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -5041,7 +5041,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5059,7 +5059,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222424 /* "Run an RA adjusted ABSMAX search using GFEVNT. Max is in 4th quadrant." */, 70);
+        _TestUtil.TCASE(__text + 222424 /* "Run an RA adjusted ABSMAX search using GFEVNT. Max is in 4th quadrant." */, 70);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5068,8 +5068,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -5081,7 +5081,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5101,7 +5101,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222496 /* "2000 FEB 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222496 /* "2000 FEB 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -5117,7 +5117,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5140,7 +5140,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5163,7 +5163,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5172,36 +5172,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(op, 80, __text + 215104 /* "ABSMAX" */, 6);
         *refval = 0.0;
 
         //
@@ -5223,7 +5223,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5253,7 +5253,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5264,14 +5264,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5292,7 +5292,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5310,7 +5310,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5322,18 +5322,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last52 = *npass;
-        for (*i = 1; *i <= _last52; *i += 1)
+        int __last52 = *npass;
+        for (*i = 1; *i <= __last52; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5342,30 +5342,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 222536 /* "Coordinate pass * of 7-9" */, 24);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 222536 /* "Coordinate pass * of 7-9" */, 24);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5380,7 +5365,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5394,7 +5394,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -5402,7 +5402,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5421,7 +5421,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5433,14 +5433,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5454,8 +5454,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last53 = *npass;
-        for (*i = 1; *i <= _last53; *i += 1)
+        int __last53 = *npass;
+        for (*i = 1; *i <= __last53; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -5467,21 +5467,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last54 = ncalls_value;
-            for (j_value = 1; j_value <= _last54; j_value += 1)
+            int __last54 = ncalls_value;
+            for (j_value = 1; j_value <= __last54; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5496,7 +5496,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5520,18 +5520,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last55 = *nupdat;
-        for (*i = 1; *i <= _last55; *i += 1)
+        int __last55 = *nupdat;
+        for (*i = 1; *i <= __last55; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5546,7 +5546,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5560,7 +5560,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5576,15 +5576,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -5599,7 +5599,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -5619,11 +5619,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last56 = *npass;
-        for (*i = 1; *i <= _last56; *i += 1)
+        int __last56 = *npass;
+        for (*i = 1; *i <= __last56; *i += 1)
         {
-            int _last57 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last57; j_value += 2)
+            int __last57 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last57; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -5640,7 +5640,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5658,7 +5658,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222568 /* "Run an RA adjusted ABSMAX search using GFEVNT. Max is in left half circle." */, 74);
+        _TestUtil.TCASE(__text + 222568 /* "Run an RA adjusted ABSMAX search using GFEVNT. Max is in left half circle." */, 74);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5667,8 +5667,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -5680,7 +5680,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5700,7 +5700,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222648 /* "2000 SEP 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222648 /* "2000 SEP 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -5716,7 +5716,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5739,7 +5739,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5762,7 +5762,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5771,36 +5771,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(op, 80, __text + 215104 /* "ABSMAX" */, 6);
         *refval = 0.0;
 
         //
@@ -5822,7 +5822,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5852,7 +5852,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5863,14 +5863,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5891,7 +5891,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5909,7 +5909,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -5921,18 +5921,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last58 = *npass;
-        for (*i = 1; *i <= _last58; *i += 1)
+        int __last58 = *npass;
+        for (*i = 1; *i <= __last58; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5941,30 +5941,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 222536 /* "Coordinate pass * of 7-9" */, 24);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 222536 /* "Coordinate pass * of 7-9" */, 24);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5979,7 +5964,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -5993,7 +5993,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -6001,7 +6001,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6020,7 +6020,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6032,14 +6032,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6053,8 +6053,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last59 = *npass;
-        for (*i = 1; *i <= _last59; *i += 1)
+        int __last59 = *npass;
+        for (*i = 1; *i <= __last59; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -6066,21 +6066,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last60 = ncalls_value;
-            for (j_value = 1; j_value <= _last60; j_value += 1)
+            int __last60 = ncalls_value;
+            for (j_value = 1; j_value <= __last60; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6095,7 +6095,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6119,18 +6119,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last61 = *nupdat;
-        for (*i = 1; *i <= _last61; *i += 1)
+        int __last61 = *nupdat;
+        for (*i = 1; *i <= __last61; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6145,7 +6145,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6159,7 +6159,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6175,15 +6175,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -6198,7 +6198,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -6218,11 +6218,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last62 = *npass;
-        for (*i = 1; *i <= _last62; *i += 1)
+        int __last62 = *npass;
+        for (*i = 1; *i <= __last62; *i += 1)
         {
-            int _last63 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last63; j_value += 2)
+            int __last63 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last63; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -6239,7 +6239,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6257,7 +6257,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222664 /* "Run an RA adjusted ABSMAX search using GFEVNT. Max is in 1st quadrant." */, 70);
+        _TestUtil.TCASE(__text + 222664 /* "Run an RA adjusted ABSMAX search using GFEVNT. Max is in 1st quadrant." */, 70);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6266,8 +6266,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -6279,7 +6279,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6299,7 +6299,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222736 /* "2000 APR 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222736 /* "2000 APR 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -6315,7 +6315,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6338,7 +6338,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6361,7 +6361,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6370,36 +6370,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(op, 80, __text + 215104 /* "ABSMAX" */, 6);
         *refval = 0.0;
 
         //
@@ -6421,7 +6421,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6451,7 +6451,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6462,14 +6462,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6490,7 +6490,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6508,7 +6508,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6520,18 +6520,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last64 = *npass;
-        for (*i = 1; *i <= _last64; *i += 1)
+        int __last64 = *npass;
+        for (*i = 1; *i <= __last64; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6540,30 +6540,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 222536 /* "Coordinate pass * of 7-9" */, 24);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 222536 /* "Coordinate pass * of 7-9" */, 24);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6578,7 +6563,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6592,7 +6592,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -6600,7 +6600,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6619,7 +6619,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6631,14 +6631,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6652,8 +6652,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last65 = *npass;
-        for (*i = 1; *i <= _last65; *i += 1)
+        int __last65 = *npass;
+        for (*i = 1; *i <= __last65; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -6665,21 +6665,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last66 = ncalls_value;
-            for (j_value = 1; j_value <= _last66; j_value += 1)
+            int __last66 = ncalls_value;
+            for (j_value = 1; j_value <= __last66; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6694,7 +6694,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6718,18 +6718,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last67 = *nupdat;
-        for (*i = 1; *i <= _last67; *i += 1)
+        int __last67 = *nupdat;
+        for (*i = 1; *i <= __last67; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6744,7 +6744,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6758,7 +6758,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -6774,15 +6774,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -6797,7 +6797,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -6817,11 +6817,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last68 = *npass;
-        for (*i = 1; *i <= _last68; *i += 1)
+        int __last68 = *npass;
+        for (*i = 1; *i <= __last68; *i += 1)
         {
-            int _last69 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last69; j_value += 2)
+            int __last69 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last69; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -6838,7 +6838,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6856,7 +6856,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222752 /* "Run an RA adjusted ABSMIN search using GFEVNT. Min is in 4th quadrant." */, 70);
+        _TestUtil.TCASE(__text + 222752 /* "Run an RA adjusted ABSMIN search using GFEVNT. Min is in 4th quadrant." */, 70);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6865,8 +6865,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -6878,7 +6878,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6898,7 +6898,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222496 /* "2000 FEB 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222496 /* "2000 FEB 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -6914,7 +6914,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6937,7 +6937,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6960,7 +6960,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -6969,36 +6969,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(op, 80, __text + 214992 /* "ABSMIN" */, 6);
         *refval = 0.0;
 
         //
@@ -7020,7 +7020,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7050,7 +7050,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7061,14 +7061,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7089,7 +7089,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7107,7 +7107,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7119,18 +7119,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last70 = *npass;
-        for (*i = 1; *i <= _last70; *i += 1)
+        int __last70 = *npass;
+        for (*i = 1; *i <= __last70; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7139,30 +7139,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 222536 /* "Coordinate pass * of 7-9" */, 24);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 222536 /* "Coordinate pass * of 7-9" */, 24);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7177,7 +7162,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7191,7 +7191,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -7199,7 +7199,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7218,7 +7218,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7230,14 +7230,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7251,8 +7251,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last71 = *npass;
-        for (*i = 1; *i <= _last71; *i += 1)
+        int __last71 = *npass;
+        for (*i = 1; *i <= __last71; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -7264,21 +7264,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last72 = ncalls_value;
-            for (j_value = 1; j_value <= _last72; j_value += 1)
+            int __last72 = ncalls_value;
+            for (j_value = 1; j_value <= __last72; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7293,7 +7293,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7317,18 +7317,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last73 = *nupdat;
-        for (*i = 1; *i <= _last73; *i += 1)
+        int __last73 = *nupdat;
+        for (*i = 1; *i <= __last73; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7343,7 +7343,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7357,7 +7357,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7373,15 +7373,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -7396,7 +7396,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -7416,11 +7416,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last74 = *npass;
-        for (*i = 1; *i <= _last74; *i += 1)
+        int __last74 = *npass;
+        for (*i = 1; *i <= __last74; *i += 1)
         {
-            int _last75 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last75; j_value += 2)
+            int __last75 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last75; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -7437,7 +7437,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7455,7 +7455,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222824 /* "Run an RA adjusted ABSMIN search using GFEVNT. Min is in left half circle." */, 74);
+        _TestUtil.TCASE(__text + 222824 /* "Run an RA adjusted ABSMIN search using GFEVNT. Min is in left half circle." */, 74);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7464,8 +7464,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -7477,7 +7477,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7497,7 +7497,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222648 /* "2000 SEP 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222648 /* "2000 SEP 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -7513,7 +7513,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7536,7 +7536,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7559,7 +7559,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7568,36 +7568,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(op, 80, __text + 214992 /* "ABSMIN" */, 6);
         *refval = 0.0;
 
         //
@@ -7619,7 +7619,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7649,7 +7649,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7660,14 +7660,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7688,7 +7688,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7706,7 +7706,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7718,18 +7718,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last76 = *npass;
-        for (*i = 1; *i <= _last76; *i += 1)
+        int __last76 = *npass;
+        for (*i = 1; *i <= __last76; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7738,30 +7738,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 222536 /* "Coordinate pass * of 7-9" */, 24);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 222536 /* "Coordinate pass * of 7-9" */, 24);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7776,7 +7761,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7790,7 +7790,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -7798,7 +7798,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7817,7 +7817,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7829,14 +7829,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -7850,8 +7850,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last77 = *npass;
-        for (*i = 1; *i <= _last77; *i += 1)
+        int __last77 = *npass;
+        for (*i = 1; *i <= __last77; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -7863,21 +7863,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last78 = ncalls_value;
-            for (j_value = 1; j_value <= _last78; j_value += 1)
+            int __last78 = ncalls_value;
+            for (j_value = 1; j_value <= __last78; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7892,7 +7892,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7916,18 +7916,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last79 = *nupdat;
-        for (*i = 1; *i <= _last79; *i += 1)
+        int __last79 = *nupdat;
+        for (*i = 1; *i <= __last79; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7942,7 +7942,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7956,7 +7956,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -7972,15 +7972,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -7995,7 +7995,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -8015,11 +8015,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last80 = *npass;
-        for (*i = 1; *i <= _last80; *i += 1)
+        int __last80 = *npass;
+        for (*i = 1; *i <= __last80; *i += 1)
         {
-            int _last81 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last81; j_value += 2)
+            int __last81 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last81; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -8036,7 +8036,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8054,7 +8054,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222904 /* "Run an RA adjusted ABSMIN search using GFEVNT. Min is in 1st quadrant." */, 70);
+        _TestUtil.TCASE(__text + 222904 /* "Run an RA adjusted ABSMIN search using GFEVNT. Min is in 1st quadrant." */, 70);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8063,8 +8063,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -8076,7 +8076,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8096,7 +8096,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222736 /* "2000 APR 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222736 /* "2000 APR 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -8112,7 +8112,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8135,7 +8135,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8158,7 +8158,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8167,36 +8167,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(op, 80, __text + 214992 /* "ABSMIN" */, 6);
         *refval = 0.0;
 
         //
@@ -8218,7 +8218,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8248,7 +8248,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8259,14 +8259,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8287,7 +8287,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8305,7 +8305,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8317,18 +8317,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last82 = *npass;
-        for (*i = 1; *i <= _last82; *i += 1)
+        int __last82 = *npass;
+        for (*i = 1; *i <= __last82; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8337,30 +8337,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 222536 /* "Coordinate pass * of 7-9" */, 24);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 222536 /* "Coordinate pass * of 7-9" */, 24);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8375,7 +8360,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8389,7 +8389,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -8397,7 +8397,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8416,7 +8416,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8428,14 +8428,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8449,8 +8449,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last83 = *npass;
-        for (*i = 1; *i <= _last83; *i += 1)
+        int __last83 = *npass;
+        for (*i = 1; *i <= __last83; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -8462,21 +8462,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last84 = ncalls_value;
-            for (j_value = 1; j_value <= _last84; j_value += 1)
+            int __last84 = ncalls_value;
+            for (j_value = 1; j_value <= __last84; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8491,7 +8491,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8515,18 +8515,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last85 = *nupdat;
-        for (*i = 1; *i <= _last85; *i += 1)
+        int __last85 = *nupdat;
+        for (*i = 1; *i <= __last85; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8541,7 +8541,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8555,7 +8555,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8571,15 +8571,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -8594,7 +8594,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -8614,11 +8614,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last86 = *npass;
-        for (*i = 1; *i <= _last86; *i += 1)
+        int __last86 = *npass;
+        for (*i = 1; *i <= __last86; *i += 1)
         {
-            int _last87 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last87; j_value += 2)
+            int __last87 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last87; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -8635,7 +8635,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8653,7 +8653,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 222976 /* "Run an RA < (inequality) search using GFEVNT. Reference value is in 1st quadrant." */, 81);
+        _TestUtil.TCASE(__text + 222976 /* "Run an RA < (inequality) search using GFEVNT. Reference value is in 1st quadrant." */, 81);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8662,8 +8662,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -8675,7 +8675,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8695,7 +8695,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222736 /* "2000 APR 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222736 /* "2000 APR 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -8711,7 +8711,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8734,7 +8734,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8757,7 +8757,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8766,36 +8766,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 222512 /* "RA/DEC" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 222512 /* "RA/DEC" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 222520 /* "RIGHT ASCENSION" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 7688 /* "<" */, 1);
+        Assign(op, 80, __text + 7688 /* "<" */, 1);
         *refval = _SpiceLib.PI() / 4;
 
         *adjust = 0.0;
@@ -8814,7 +8814,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8844,7 +8844,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8855,14 +8855,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8882,7 +8882,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8900,7 +8900,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -8912,18 +8912,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last88 = *npass;
-        for (*i = 1; *i <= _last88; *i += 1)
+        int __last88 = *npass;
+        for (*i = 1; *i <= __last88; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8932,30 +8932,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 223064 /* "Coordinate pass * of 8" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 223064 /* "Coordinate pass * of 8" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8970,7 +8955,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -8984,7 +8984,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -8992,7 +8992,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9011,7 +9011,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9023,14 +9023,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9044,8 +9044,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last89 = *npass;
-        for (*i = 1; *i <= _last89; *i += 1)
+        int __last89 = *npass;
+        for (*i = 1; *i <= __last89; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -9057,21 +9057,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last90 = ncalls_value;
-            for (j_value = 1; j_value <= _last90; j_value += 1)
+            int __last90 = ncalls_value;
+            for (j_value = 1; j_value <= __last90; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9086,7 +9086,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9110,18 +9110,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last91 = *nupdat;
-        for (*i = 1; *i <= _last91; *i += 1)
+        int __last91 = *nupdat;
+        for (*i = 1; *i <= __last91; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9136,7 +9136,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9150,7 +9150,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9166,15 +9166,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -9189,7 +9189,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -9209,11 +9209,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last92 = *npass;
-        for (*i = 1; *i <= _last92; *i += 1)
+        int __last92 = *npass;
+        for (*i = 1; *i <= __last92; *i += 1)
         {
-            int _last93 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last93; j_value += 2)
+            int __last93 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last93; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -9230,7 +9230,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9248,7 +9248,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 223088 /* "Run a longitude > (inequality) search using GFEVNT. Reference value is in 1st quadrant." */, 87);
+        _TestUtil.TCASE(__text + 223088 /* "Run a longitude > (inequality) search using GFEVNT. Reference value is in 1st quadrant." */, 87);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9257,8 +9257,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -9270,7 +9270,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9290,7 +9290,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222736 /* "2000 APR 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222736 /* "2000 APR 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -9306,7 +9306,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9329,7 +9329,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9352,7 +9352,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9361,36 +9361,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 7344 /* ">" */, 1);
+        Assign(op, 80, __text + 7344 /* ">" */, 1);
         *refval = _SpiceLib.PI() / 4;
 
         *adjust = 0.0;
@@ -9409,7 +9409,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9439,7 +9439,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9450,14 +9450,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9477,7 +9477,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9495,7 +9495,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9507,18 +9507,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last94 = *npass;
-        for (*i = 1; *i <= _last94; *i += 1)
+        int __last94 = *npass;
+        for (*i = 1; *i <= __last94; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9527,30 +9527,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 223064 /* "Coordinate pass * of 8" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 223064 /* "Coordinate pass * of 8" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9565,7 +9550,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9579,7 +9579,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -9587,7 +9587,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9606,7 +9606,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 8), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 8), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9618,14 +9618,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9639,8 +9639,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last95 = *npass;
-        for (*i = 1; *i <= _last95; *i += 1)
+        int __last95 = *npass;
+        for (*i = 1; *i <= __last95; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -9652,21 +9652,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last96 = ncalls_value;
-            for (j_value = 1; j_value <= _last96; j_value += 1)
+            int __last96 = ncalls_value;
+            for (j_value = 1; j_value <= __last96; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9681,7 +9681,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9705,18 +9705,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last97 = *nupdat;
-        for (*i = 1; *i <= _last97; *i += 1)
+        int __last97 = *nupdat;
+        for (*i = 1; *i <= __last97; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9731,7 +9731,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9745,7 +9745,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -9761,15 +9761,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -9784,7 +9784,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -9804,11 +9804,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last98 = *npass;
-        for (*i = 1; *i <= _last98; *i += 1)
+        int __last98 = *npass;
+        for (*i = 1; *i <= __last98; *i += 1)
         {
-            int _last99 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last99; j_value += 2)
+            int __last99 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last99; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -9825,7 +9825,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9843,7 +9843,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 223176 /* "Run a longitude equality search using GFEVNT. Reference value is in 1st quadrant." */, 81);
+        _TestUtil.TCASE(__text + 223176 /* "Run a longitude equality search using GFEVNT. Reference value is in 1st quadrant." */, 81);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9852,8 +9852,8 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // Initialize the progress reporting test utility package.
@@ -9865,7 +9865,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9885,7 +9885,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *et0 = et0_value;
-        _SpiceLib.STR2ET(_text + 222736 /* "2000 APR 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 222736 /* "2000 APR 1" */, 10, et0);
         et0_value = *et0;
 
         et1_value = et0_value + 10 * _SpiceLib.SPD();
@@ -9901,7 +9901,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9924,7 +9924,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9947,7 +9947,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -9956,36 +9956,36 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        Assign(gquant, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(gquant, 80, __text + 217496 /* "COORDINATE" */, 10);
 
         *qnpars = 10;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
 
-        Assign(qcpars, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qcpars + 3 * 80, 80, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(qcpars + 4 * 80, 80, _text + 159368 /* "LONGITUDE" */, 9);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(qcpars, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qcpars + 3 * 80, 80, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(qcpars + 4 * 80, 80, __text + 159368 /* "LONGITUDE" */, 9);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), qdpars);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), qdpars);
 
         *mw = maxwin;
         *nw = nwmax;
 
-        Assign(op, 80, _text + 1192 /* "=" */, 1);
+        Assign(op, 80, __text + 1192 /* "=" */, 1);
         *refval = _SpiceLib.PI() / 4;
 
         *adjust = 0.0;
@@ -10004,7 +10004,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10034,7 +10034,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10045,14 +10045,14 @@ public unsafe partial class TSpiceMain
 
         *mw = maxwin;
 
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, npass, isqlog, cnflog, msglog, 78);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10072,7 +10072,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, npass, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10090,7 +10090,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &isqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10102,18 +10102,18 @@ public unsafe partial class TSpiceMain
         //
         // Check the progress report message prefixes and suffixes.
         //
-        int _last100 = *npass;
-        for (*i = 1; *i <= _last100; *i += 1)
+        int __last100 = *npass;
+        for (*i = 1; *i <= __last100; *i += 1)
         {
-            Assign(qname, 80, _text + 214880 /* "Prefix *" */, 8);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214880 /* "Prefix *" */, 8);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10122,30 +10122,15 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             ncalls_value = *ncalls;
 
-            Assign(xprefx, 78, _text + 223264 /* "Coordinate pass * of 2" */, 22);
-            _SpiceLib.REPMI(xprefx, 78, _text + 84000 /* "*" */, 1, i, xprefx, 78);
+            Assign(xprefx, 78, __text + 223264 /* "Coordinate pass * of 2" */, 22);
+            _SpiceLib.REPMI(xprefx, 78, __text + 84000 /* "*" */, 1, i, xprefx, 78);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            centrl_value = *centrl;
-            cnfmes_value = *cnfmes;
-            et0_value = *et0;
-            et1_value = *et1;
-            measur_value = *measur;
-            j_value = *j;
-            ncalls_value = *ncalls;
-
-            *cnfmes = cnfmes_value;
-            *et0 = et0_value;
-            *et1 = et1_value;
-            *measur = measur_value;
-            *j = j_value;
-            *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, _text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10160,7 +10145,22 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+            _TestUtil.CHCKSC(qname, 80, msglog + (*i * 2 - 2) * 78, 78, __text + 1192 /* "=" */, 1, xprefx, 78, ok);
+            centrl_value = *centrl;
+            cnfmes_value = *cnfmes;
+            et0_value = *et0;
+            et1_value = *et1;
+            measur_value = *measur;
+            j_value = *j;
+            ncalls_value = *ncalls;
+
+            *cnfmes = cnfmes_value;
+            *et0 = et0_value;
+            *et1 = et1_value;
+            *measur = measur_value;
+            *j = j_value;
+            *ncalls = ncalls_value;
+            _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + (*i * 2 - 1) * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10174,7 +10174,7 @@ public unsafe partial class TSpiceMain
         // Get the log of the report termination calls.
         //
         *ncalls = ncalls_value;
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         ncalls_value = *ncalls;
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
@@ -10182,7 +10182,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10201,7 +10201,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10213,14 +10213,14 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10234,8 +10234,8 @@ public unsafe partial class TSpiceMain
         //
         *totcal = 0;
 
-        int _last101 = *npass;
-        for (*i = 1; *i <= _last101; *i += 1)
+        int __last101 = *npass;
+        for (*i = 1; *i <= __last101; *i += 1)
         {
             //
             // Check the sequence numbers of the calls. They should
@@ -10247,21 +10247,21 @@ public unsafe partial class TSpiceMain
 
             ncalls_value = trmlog[*i - 1] - isqlog[*i - 1] - 1;
 
-            int _last102 = ncalls_value;
-            for (j_value = 1; j_value <= _last102; j_value += 1)
+            int __last102 = ncalls_value;
+            for (j_value = 1; j_value <= __last102; j_value += 1)
             {
                 xsqlog[j_value - 1] = isqlog[*i - 1] + j_value;
             }
 
-            Assign(qname, 80, _text + 214920 /* "Update SEQLOG, pass *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214920 /* "Update SEQLOG, pass *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10276,7 +10276,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], _text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
+            _TestUtil.CHCKAI(qname, 80, &seqlog[*totcal + 1 - 1], __text + 1192 /* "=" */, 1, xsqlog, ncalls, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10300,18 +10300,18 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last103 = *nupdat;
-        for (*i = 1; *i <= _last103; *i += 1)
+        int __last103 = *nupdat;
+        for (*i = 1; *i <= __last103; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *cnfmes = cnfmes_value;
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10326,7 +10326,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10340,7 +10340,7 @@ public unsafe partial class TSpiceMain
             *measur = measur_value;
             *j = j_value;
             *ncalls = ncalls_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             centrl_value = *centrl;
             cnfmes_value = *cnfmes;
             et0_value = *et0;
@@ -10356,15 +10356,15 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *cnfmes = cnfmes_value;
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -10379,7 +10379,7 @@ public unsafe partial class TSpiceMain
                     *measur = measur_value;
                     *j = j_value;
                     *ncalls = ncalls_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     centrl_value = *centrl;
                     cnfmes_value = *cnfmes;
                     et0_value = *et0;
@@ -10399,11 +10399,11 @@ public unsafe partial class TSpiceMain
         //
         cnfmes_value = 0.0;
 
-        int _last104 = *npass;
-        for (*i = 1; *i <= _last104; *i += 1)
+        int __last104 = *npass;
+        for (*i = 1; *i <= __last104; *i += 1)
         {
-            int _last105 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
-            for (j_value = 2; j_value <= _last105; j_value += 2)
+            int __last105 = _SpiceLib.CARDD(&cnflog[*i * 206 - 206]);
+            for (j_value = 2; j_value <= __last105; j_value += 2)
             {
                 cnfmes_value = cnfmes_value + cnflog[j_value + *i * 206 - 201] - cnflog[j_value - 1 + *i * 206 - 201];
             }
@@ -10420,7 +10420,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, cnfmes, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, cnfmes, Arg(&__d1, tight), ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10438,7 +10438,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10454,7 +10454,7 @@ public unsafe partial class TSpiceMain
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;
@@ -10463,14 +10463,14 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         ncalls_value = *ncalls;
 
-        _SpiceLib.DELFIL(_text + 221680 /* SPK = "gflorp.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 221680 /* SPK = "gflorp.bsp" */, 10);
         *cnfmes = cnfmes_value;
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *j = j_value;
         *ncalls = ncalls_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         centrl_value = *centrl;
         cnfmes_value = *cnfmes;
         et0_value = *et0;

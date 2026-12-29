@@ -89,28 +89,28 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[920];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[920];
+            __locals = __onStack;
         }
-        byte* cknm = _locals + 600;
-        byte* error = _locals + 680;
-        byte* pcknm = _locals + 760;
-        byte* sclknm = _locals + 840;
-        double* angvel = (double*)_locals;
-        double* cmat = (double*)(_locals + 24);
-        double* ecmat = (double*)(_locals + 96);
+        byte* cknm = __locals + 600;
+        byte* error = __locals + 680;
+        byte* pcknm = __locals + 760;
+        byte* sclknm = __locals + 840;
+        double* angvel = (double*)__locals;
+        double* cmat = (double*)(__locals + 24);
+        double* ecmat = (double*)(__locals + 96);
         double eout = 0;
         double et = 0;
-        double* rot = (double*)(_locals + 168);
+        double* rot = (double*)(__locals + 168);
         double ticks = 0;
-        double* tmat = (double*)(_locals + 240);
+        double* tmat = (double*)(__locals + 240);
         double tol = 0;
         double tout = 0;
-        double* xform = (double*)(_locals + 312);
+        double* xform = (double*)(__locals + 312);
         int handle = 0;
         int i = 0;
         int id = 0;
@@ -123,17 +123,17 @@ public unsafe partial class TSpiceMain
         int loadck = 0;
         int loadpc = 0;
         int loadsc = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 98512 /* "F_CKGP" */, 6);
+        _TestUtil.TOPEN(__text + 98512 /* "F_CKGP" */, 6);
 
-        Assign(cknm, 80, _text + 98520 /* "phoenix.bc" */, 10);
-        Assign(pcknm, 80, _text + 98536 /* "phoenix.pck" */, 11);
-        Assign(sclknm, 80, _text + 98552 /* "phoenix.sclk" */, 12);
+        Assign(cknm, 80, __text + 98520 /* "phoenix.bc" */, 10);
+        Assign(pcknm, 80, __text + 98536 /* "phoenix.pck" */, 11);
+        Assign(sclknm, 80, __text + 98552 /* "phoenix.sclk" */, 12);
         loadck = 1;
         loadsc = 1;
         keepsc = 1;
@@ -146,31 +146,31 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TSTCKN(cknm, 80, sclknm, 80, &loadck, &loadsc, &keepsc, &handle);
         _TestUtil.TSTPCK(pcknm, 80, &loadpc, &keeppc);
-        _SpiceLib.CKMETA(Arg(&_i1, -10000), _text + 1584 /* "SCLK" */, 4, &sclk);
+        _SpiceLib.CKMETA(Arg(&__i1, -10000), __text + 1584 /* "SCLK" */, 4, &sclk);
 
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
         _SpiceLib.SCE2T(&sclk, &et, &ticks);
 
-        _TestUtil.TCASE(_text + 98584 /* "Check that the old version of CKGP and the new version yield the same result when the frame requested is an inertial frame. " */, 124);
+        _TestUtil.TCASE(__text + 98584 /* "Check that the old version of CKGP and the new version yield the same result when the frame requested is an inertial frame. " */, 124);
 
         id = -10000;
 
-        _SpiceLib.CKGP(&id, &ticks, Arg(&_d1, 0.0), _text /* "J2000" */, 5, cmat, &tout, &found);
-        _CKGP_O_core(&id, &ticks, Arg(&_d1, 0.0), _text /* "J2000" */, 5, ecmat, &eout, &efound);
+        _SpiceLib.CKGP(&id, &ticks, Arg(&__d1, 0.0), __text /* "J2000" */, 5, cmat, &tout, &found);
+        _CKGP_O_core(&id, &ticks, Arg(&__d1, 0.0), __text /* "J2000" */, 5, ecmat, &eout, &efound);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKAD_core(_text + 79984 /* "CMAT" */, 4, cmat, _text + 1192 /* "=" */, 1, ecmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 98712 /* "TOUT" */, 4, &tout, _text + 1192 /* "=" */, 1, &ticks, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKAD_core(__text + 79984 /* "CMAT" */, 4, cmat, __text + 1192 /* "=" */, 1, ecmat, Arg(&__i1, 9), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 98712 /* "TOUT" */, 4, &tout, __text + 1192 /* "=" */, 1, &ticks, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 98720 /* "Perform an independent computation of the attitude of object -9999 and compare this with the value returned by CKGP. " */, 117);
+        _TestUtil.TCASE(__text + 98720 /* "Perform an independent computation of the attitude of object -9999 and compare this with the value returned by CKGP. " */, 117);
 
         id = -9999;
         tol = 0.0;
 
-        _SpiceLib.CKMETA(&id, _text + 1584 /* "SCLK" */, 4, &sclk);
+        _SpiceLib.CKMETA(&id, __text + 1584 /* "SCLK" */, 4, &sclk);
 
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
         _SpiceLib.SCE2T(&sclk, &et, &ticks);
 
         //
@@ -180,7 +180,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SCT2E(&sclk, &ticks, &et);
 
-        _SpiceLib.CKGP(&id, &ticks, &tol, _text + 4456 /* "IAU_EARTH" */, 9, cmat, &tout, &found);
+        _SpiceLib.CKGP(&id, &ticks, &tol, __text + 4456 /* "IAU_EARTH" */, 9, cmat, &tout, &found);
 
         //
         // CMAT now contains the transformation from IAU_EARTH to the
@@ -194,7 +194,7 @@ public unsafe partial class TSpiceMain
         // GALACTIC reference frame.  (TMAT is the transformation from
         // galactic to S.C. frame.)
         //
-        _SpiceLib.SXFORM(_text + 4456 /* "IAU_EARTH" */, 9, _text + 328 /* "GALACTIC" */, 8, &et, xform);
+        _SpiceLib.SXFORM(__text + 4456 /* "IAU_EARTH" */, 9, __text + 328 /* "GALACTIC" */, 8, &et, xform);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -211,10 +211,10 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.MXM(tmat, rot, ecmat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, &efound, ok);
-        _TestUtil._CHCKAD_core(_text + 79984 /* "CMAT" */, 4, cmat, _text + 3440 /* "~/" */, 2, ecmat, Arg(&_i1, 9), Arg(&_d1, 1E-13), ok);
-        _TestUtil._CHCKSD_core(_text + 98712 /* "TOUT" */, 4, &tout, _text + 1192 /* "=" */, 1, &ticks, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, &efound, ok);
+        _TestUtil._CHCKAD_core(__text + 79984 /* "CMAT" */, 4, cmat, __text + 3440 /* "~/" */, 2, ecmat, Arg(&__i1, 9), Arg(&__d1, 1E-13), ok);
+        _TestUtil._CHCKSD_core(__text + 98712 /* "TOUT" */, 4, &tout, __text + 1192 /* "=" */, 1, &ticks, Arg(&__d1, 0.0), ok);
 
         _SpiceLib.CKUPF(&handle);
         _TestUtil.KILFIL(cknm, 80);
@@ -229,14 +229,14 @@ public unsafe partial class TSpiceMain
     private void _F_CKGP_scoped(int* ok)
     {
         // F_CKGP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CKGP_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

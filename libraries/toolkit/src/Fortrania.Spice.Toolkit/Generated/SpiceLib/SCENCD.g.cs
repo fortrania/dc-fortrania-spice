@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SCENCD()
     {
-        byte* _state = _stateMemory.Allocate(239976);
-        _state_SCENCD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(239976);
+        _state_SCENCD = __state;
+        return __state;
     }
 
     // $Procedure SCENCD ( Encode spacecraft clock )
@@ -564,30 +564,30 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxpart = 9999;
-        byte* _state = _state_SCENCD;
-        if (_state == null)
+        byte* __state = _state_SCENCD;
+        if (__state == null)
         {
-            _state = _load_SCENCD();
+            __state = _load_SCENCD();
         }
-        double* pstart = (double*)(_state + 0);
-        double* pstop = (double*)(_state + 79992);
-        double* ptotls = (double*)(_state + 159984);
+        double* pstart = (double*)(__state + 0);
+        double* pstop = (double*)(__state + 79992);
+        double* ptotls = (double*)(__state + 159984);
         int pos = 0;
         int nparts = 0;
         int pnter = 0;
         int part = 0;
         int i = 0;
         double ticks = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* error = _locals;
-        int _i1 = 0;
+        byte* error = __locals;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -597,7 +597,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 99224 /* "SCENCD" */, 6);
+        _CHKIN_core(__text + 99224 /* "SCENCD" */, 6);
 
         //
         // Read the partition start and stop times (in ticks) for this
@@ -607,7 +607,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+            _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
             return;
         }
 
@@ -616,35 +616,35 @@ public unsafe partial class SpiceLib
             //
             // This code should be unreachable. It is included for safety.
             //
-            SETMSG(_text + 98848 /* "The number of partitions, #, for spacecraft # exceeds the value for parameter MXPART, #." */, 88);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nparts);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxpart));
-            SIGERR(_text + 98944 /* "SPICE(TOOMANYPARTS)" */, 19);
-            _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+            SETMSG(__text + 98848 /* "The number of partitions, #, for spacecraft # exceeds the value for parameter MXPART, #." */, 88);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nparts);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxpart));
+            SIGERR(__text + 98944 /* "SPICE(TOOMANYPARTS)" */, 19);
+            _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
             return;
         }
 
         //
         // Convert the non-partition portion of the clock string to ticks.
         //
-        pos = CPOS(sclkch, sclkch_len, _text + 72056 /* "/" */, 1, Arg(&_i1, 1));
+        pos = CPOS(sclkch, sclkch_len, __text + 72056 /* "/" */, 1, Arg(&__i1, 1));
 
         if (pos == 1)
         {
-            SETMSG(_text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
-            _ERRCH_core(_text + 992 /* "#" */, 1, sclkch, sclkch_len);
-            SIGERR(_text + 99296 /* "SPICE(BADPARTNUMBER)" */, 20);
-            _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+            SETMSG(__text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
+            _ERRCH_core(__text + 992 /* "#" */, 1, sclkch, sclkch_len);
+            SIGERR(__text + 99296 /* "SPICE(BADPARTNUMBER)" */, 20);
+            _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
             return;
         }
 
         if (pos == sclkch_len)
         {
-            SETMSG(_text + 99320 /* "No SCLK components follow slash in SCLK string #." */, 49);
-            _ERRCH_core(_text + 992 /* "#" */, 1, sclkch, sclkch_len);
-            SIGERR(_text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
-            _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+            SETMSG(__text + 99320 /* "No SCLK components follow slash in SCLK string #." */, 49);
+            _ERRCH_core(__text + 992 /* "#" */, 1, sclkch, sclkch_len);
+            SIGERR(__text + 97976 /* "SPICE(INVALIDSCLKSTRING)" */, 24);
+            _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
             return;
         }
 
@@ -652,7 +652,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+            _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
             return;
         }
 
@@ -663,8 +663,8 @@ public unsafe partial class SpiceLib
         // kernel pool as double precision numbers. Make them whole
         // numbers so that logical tests may be performed with them.
         //
-        int _last1 = nparts;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nparts;
+        for (i = 1; i <= __last1; i += 1)
         {
             pstop[i - 1] = Math.Round(pstop[i - 1], MidpointRounding.AwayFromZero);
             pstart[i - 1] = Math.Round(pstart[i - 1], MidpointRounding.AwayFromZero);
@@ -676,8 +676,8 @@ public unsafe partial class SpiceLib
         //
         ptotls[0] = Math.Round(pstop[0] - pstart[0], MidpointRounding.AwayFromZero);
 
-        int _last2 = nparts;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = nparts;
+        for (i = 2; i <= __last2; i += 1)
         {
             ptotls[i - 1] = Math.Round(ptotls[i - 1 - 1] + pstop[i - 1] - pstart[i - 1], MidpointRounding.AwayFromZero);
         }
@@ -711,31 +711,31 @@ public unsafe partial class SpiceLib
 
             NPARSI(sclkch, pos - 1, &part, error, 25, &pnter);
 
-            if (!IsEqual(error, 25, _text + 488 /* " " */, 1))
+            if (!IsEqual(error, 25, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
-                _ERRCH_core(_text + 992 /* "#" */, 1, sclkch, sclkch_len);
-                SIGERR(_text + 99296 /* "SPICE(BADPARTNUMBER)" */, 20);
-                _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+                SETMSG(__text + 99232 /* "Unable to parse the partition number from SCLK string #." */, 56);
+                _ERRCH_core(__text + 992 /* "#" */, 1, sclkch, sclkch_len);
+                SIGERR(__text + 99296 /* "SPICE(BADPARTNUMBER)" */, 20);
+                _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
                 return;
             }
             else if (part <= 0 || part > nparts)
             {
-                SETMSG(_text + 99376 /* "Partition number # taken from SCLK string # is not in acceptable range 1 to #." */, 78);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &part);
-                _ERRCH_core(_text + 992 /* "#" */, 1, sclkch, sclkch_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nparts);
-                SIGERR(_text + 99296 /* "SPICE(BADPARTNUMBER)" */, 20);
-                _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+                SETMSG(__text + 99376 /* "Partition number # taken from SCLK string # is not in acceptable range 1 to #." */, 78);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &part);
+                _ERRCH_core(__text + 992 /* "#" */, 1, sclkch, sclkch_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nparts);
+                SIGERR(__text + 99296 /* "SPICE(BADPARTNUMBER)" */, 20);
+                _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
                 return;
             }
             else if (ticks < pstart[part - 1] || ticks > pstop[part - 1])
             {
-                SETMSG(_text + 99456 /* "SCLK count # does not fall in the boundaries of partition number #." */, 67);
-                _ERRCH_core(_text + 992 /* "#" */, 1, sclkch, sclkch_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &part);
-                SIGERR(_text + 99528 /* "SPICE(NOTINPART)" */, 16);
-                _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+                SETMSG(__text + 99456 /* "SCLK count # does not fall in the boundaries of partition number #." */, 67);
+                _ERRCH_core(__text + 992 /* "#" */, 1, sclkch, sclkch_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &part);
+                SIGERR(__text + 99528 /* "SPICE(NOTINPART)" */, 16);
+                _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
                 return;
             }
         }
@@ -750,11 +750,11 @@ public unsafe partial class SpiceLib
 
             if (part > nparts)
             {
-                SETMSG(_text + 99552 /* "SCLK count # does not fall in the boundaries of any of the partitions for spacecraft #." */, 87);
-                _ERRCH_core(_text + 992 /* "#" */, 1, sclkch, sclkch_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-                SIGERR(_text + 99640 /* "SPICE(NOPARTITION)" */, 18);
-                _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+                SETMSG(__text + 99552 /* "SCLK count # does not fall in the boundaries of any of the partitions for spacecraft #." */, 87);
+                _ERRCH_core(__text + 992 /* "#" */, 1, sclkch, sclkch_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+                SIGERR(__text + 99640 /* "SPICE(NOPARTITION)" */, 18);
+                _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
                 return;
             }
         }
@@ -774,7 +774,7 @@ public unsafe partial class SpiceLib
             *sclkdp = ticks - pstart[part - 1];
         }
 
-        _CHKOUT_core(_text + 99224 /* "SCENCD" */, 6);
+        _CHKOUT_core(__text + 99224 /* "SCENCD" */, 6);
         return;
     }
 
@@ -782,14 +782,14 @@ public unsafe partial class SpiceLib
     private void _SCENCD_scoped(int* sc, byte* sclkch, int sclkch_len, double* sclkdp)
     {
         // SCENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCENCD_core(sc, sclkch, sclkch_len, sclkdp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

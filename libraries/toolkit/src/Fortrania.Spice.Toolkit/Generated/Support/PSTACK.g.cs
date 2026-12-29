@@ -33,13 +33,13 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PSTACK()
     {
-        byte* _state = _stateMemory.Allocate(53016);
-        int* currnt = (int*)(_state + 52964);
-        int* first = (int*)(_state + 53012);
+        byte* __state = _stateMemory.Allocate(53016);
+        int* currnt = (int*)(__state + 52964);
+        int* first = (int*)(__state + 53012);
         currnt[0] = 1;
         first[0] = 1;
-        _state_PSTACK = _state;
-        return _state;
+        _state_PSTACK = __state;
+        return __state;
     }
 
     // $Procedure      PSTACK (Save paragraphs of text in a paragraph stack)
@@ -310,22 +310,22 @@ public unsafe partial class Support
     // $Procedure      RSTBUF (Reset paragraph buffering)
     public void RSTBUF()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlin = 400;
         const int npgrph = 20;
-        byte* _state = _state_PSTACK;
-        if (_state == null)
+        byte* __state = _state_PSTACK;
+        if (__state == null)
         {
-            _state = _load_PSTACK();
+            __state = _load_PSTACK();
         }
-        byte* lines = _state + 0;
-        int* begend = (int*)(_state + 52800);
-        int* buffrd = (int*)(_state + 52960);
-        int* currnt = (int*)(_state + 52964);
-        int* range = (int*)(_state + 52972);
-        int* i = (int*)(_state + 52992);
-        int* last = (int*)(_state + 52996);
-        int* first = (int*)(_state + 53012);
+        byte* lines = __state + 0;
+        int* begend = (int*)(__state + 52800);
+        int* buffrd = (int*)(__state + 52960);
+        int* currnt = (int*)(__state + 52964);
+        int* range = (int*)(__state + 52972);
+        int* i = (int*)(__state + 52992);
+        int* last = (int*)(__state + 52996);
+        int* first = (int*)(__state + 53012);
         static int next(int n, int range) => (n + 1) - (n / range) * range;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int buffrd_value = *buffrd;
@@ -460,7 +460,7 @@ public unsafe partial class Support
 
             for (i_value = 1; i_value <= maxlin; i_value += 1)
             {
-                Assign(lines + (i_value - 1) * 132, 132, _text + 48 /* " " */, 1);
+                Assign(lines + (i_value - 1) * 132, 132, __text + 48 /* " " */, 1);
             }
         }
         else
@@ -493,21 +493,21 @@ public unsafe partial class Support
     // $Procedure      PUTBUF ( Put a line of text in the paragraph buffer )
     public void PUTBUF(byte* line, int line_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlin = 400;
-        byte* _state = _state_PSTACK;
-        if (_state == null)
+        byte* __state = _state_PSTACK;
+        if (__state == null)
         {
-            _state = _load_PSTACK();
+            __state = _load_PSTACK();
         }
-        byte* lines = _state + 0;
-        int* begend = (int*)(_state + 52800);
-        int* buffrd = (int*)(_state + 52960);
-        int* currnt = (int*)(_state + 52964);
-        int* range = (int*)(_state + 52972);
-        int* i = (int*)(_state + 52992);
-        int* putat = (int*)(_state + 53000);
-        int* first = (int*)(_state + 53012);
+        byte* lines = __state + 0;
+        int* begend = (int*)(__state + 52800);
+        int* buffrd = (int*)(__state + 52960);
+        int* currnt = (int*)(__state + 52964);
+        int* range = (int*)(__state + 52972);
+        int* i = (int*)(__state + 52992);
+        int* putat = (int*)(__state + 53000);
+        int* first = (int*)(__state + 53012);
         static int next(int n, int range) => (n + 1) - (n / range) * range;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int currnt_value = *currnt;
@@ -643,7 +643,7 @@ public unsafe partial class Support
 
             for (i_value = 1; i_value <= maxlin; i_value += 1)
             {
-                Assign(lines + (i_value - 1) * 132, 132, _text + 48 /* " " */, 1);
+                Assign(lines + (i_value - 1) * 132, 132, __text + 48 /* " " */, 1);
             }
         }
 
@@ -671,23 +671,23 @@ public unsafe partial class Support
     {
         const int npgrph = 20;
         const int maxlin = 400;
-        byte* _state = _state_PSTACK;
-        if (_state == null)
+        byte* __state = _state_PSTACK;
+        if (__state == null)
         {
-            _state = _load_PSTACK();
+            __state = _load_PSTACK();
         }
-        byte* lines = _state + 0;
-        int* begend = (int*)(_state + 52800);
-        int* buffrd = (int*)(_state + 52960);
-        int* currnt = (int*)(_state + 52964);
-        int* range = (int*)(_state + 52972);
-        int* backup = (int*)(_state + 52976);
-        int* bsize = (int*)(_state + 52980);
-        int* getat = (int*)(_state + 52984);
-        int* gotten = (int*)(_state + 52988);
-        int* i = (int*)(_state + 52992);
-        int* quit = (int*)(_state + 53004);
-        int* start = (int*)(_state + 53008);
+        byte* lines = __state + 0;
+        int* begend = (int*)(__state + 52800);
+        int* buffrd = (int*)(__state + 52960);
+        int* currnt = (int*)(__state + 52964);
+        int* range = (int*)(__state + 52972);
+        int* backup = (int*)(__state + 52976);
+        int* bsize = (int*)(__state + 52980);
+        int* getat = (int*)(__state + 52984);
+        int* gotten = (int*)(__state + 52988);
+        int* i = (int*)(__state + 52992);
+        int* quit = (int*)(__state + 53004);
+        int* start = (int*)(__state + 53008);
         static int prev(int n, int range) => (n - 1) + ((range - n + 1) / range) * range;
         static int next(int n, int range) => (n + 1) - (n / range) * range;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -876,8 +876,8 @@ public unsafe partial class Support
         getat_value = *currnt;
         *range = npgrph;
 
-        int _last1 = backup_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = backup_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             getat_value = prev(getat_value, *range);
         }
@@ -911,12 +911,12 @@ public unsafe partial class Support
     // $Procedure      GETBSZ (Get current size of paragraph buffer)
     public void GETBSZ(int* depth)
     {
-        byte* _state = _state_PSTACK;
-        if (_state == null)
+        byte* __state = _state_PSTACK;
+        if (__state == null)
         {
-            _state = _load_PSTACK();
+            __state = _load_PSTACK();
         }
-        int* buffrd = (int*)(_state + 52960);
+        int* buffrd = (int*)(__state + 52960);
 
         // $ Abstract
         //
@@ -1064,14 +1064,14 @@ public unsafe partial class Support
     public void DMPBUF()
     {
         const int npgrph = 20;
-        byte* _state = _state_PSTACK;
-        if (_state == null)
+        byte* __state = _state_PSTACK;
+        if (__state == null)
         {
-            _state = _load_PSTACK();
+            __state = _load_PSTACK();
         }
-        int* buffrd = (int*)(_state + 52960);
-        int* currnt = (int*)(_state + 52964);
-        int* range = (int*)(_state + 52972);
+        int* buffrd = (int*)(__state + 52960);
+        int* currnt = (int*)(__state + 52964);
+        int* range = (int*)(__state + 52972);
         static int prev(int n, int range) => (n - 1) + ((range - n + 1) / range) * range;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int buffrd_value = *buffrd;

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZMKSPIN()
     {
-        byte* _state = _stateMemory.Allocate(2320528);
-        _state_F_ZZMKSPIN = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2320528);
+        _state_F_ZZMKSPIN = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZMKSPIN ( Test ZZMKSPIN )
@@ -158,80 +158,80 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 10000;
         const int maxp = 20000;
         const int defpsz = 60000;
         const int deflsz = 100000;
         const int maxvox = 100000000;
         const double tight = 1E-12;
-        byte* _state = _state_F_ZZMKSPIN;
-        if (_state == null)
+        byte* __state = _state_F_ZZMKSPIN;
+        if (__state == null)
         {
-            _state = _load_F_ZZMKSPIN();
+            __state = _load_F_ZZMKSPIN();
         }
-        byte* label = _state + 0;
-        double* a = (double*)(_state + 40);
-        double* b = (double*)(_state + 48);
-        double* c = (double*)(_state + 56);
-        double* extent = (double*)(_state + 64);
-        double* finscl = (double*)(_state + 112);
-        double* highpt = (double*)(_state + 120);
-        double* lowpt = (double*)(_state + 144);
-        double* mdltol = (double*)(_state + 168);
-        double* pltext = (double*)(_state + 176);
-        double* tol = (double*)(_state + 224);
-        double* ub = (double*)(_state + 232);
-        double* verts = (double*)(_state + 240);
-        double* voxori = (double*)(_state + 240240);
-        double* voxsiz = (double*)(_state + 240264);
-        double* vtxbds = (double*)(_state + 240272);
-        int* cells = (int*)(_state + 240320);
-        int* cg3 = (int*)(_state + 1040320);
-        int* cgof1d = (int*)(_state + 1040324);
-        int* cgoff = (int*)(_state + 1040328);
-        int* cgp = (int*)(_state + 1040340);
-        int* cgrptr = (int*)(_state + 1040344);
-        int* cgxyz = (int*)(_state + 1440344);
-        int* corscl = (int*)(_state + 1440356);
-        int* cvoxid = (int*)(_state + 1440360);
-        int* hivox = (int*)(_state + 1440364);
-        int* i = (int*)(_state + 1440376);
-        int* j = (int*)(_state + 1440380);
-        int* k = (int*)(_state + 1440384);
-        int* loc = (int*)(_state + 1440388);
-        int* lowvox = (int*)(_state + 1440392);
-        int* ncgr = (int*)(_state + 1440404);
-        int* ncgvox = (int*)(_state + 1440408);
-        int* nlat = (int*)(_state + 1440420);
-        int* nlon = (int*)(_state + 1440424);
-        int* np = (int*)(_state + 1440428);
-        int* nv = (int*)(_state + 1440432);
-        int* nvox = (int*)(_state + 1440436);
-        int* nvp = (int*)(_state + 1440448);
-        int* nvxlst = (int*)(_state + 1440452);
-        int* nvxptr = (int*)(_state + 1440456);
-        int* nvxtot = (int*)(_state + 1440460);
-        int* nx = (int*)(_state + 1440464);
-        int* nxy = (int*)(_state + 1440468);
-        int* pid = (int*)(_state + 1440472);
-        int* pix = (int*)(_state + 1440476);
-        int* plates = (int*)(_state + 1440480);
-        int* pltco = (int*)(_state + 1680480);
-        int* r = (int*)(_state + 1680484);
-        int* vix = (int*)(_state + 1680488);
-        int* voxcor = (int*)(_state + 1680492);
-        int* voxid = (int*)(_state + 1680504);
-        int* voxptr = (int*)(_state + 1680508);
-        int* vptr = (int*)(_state + 1920508);
-        int* vrtco = (int*)(_state + 1920512);
-        int* vxlist = (int*)(_state + 1920516);
-        int* inbox = (int*)(_state + 2320516);
-        int* includ = (int*)(_state + 2320520);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        byte* label = __state + 0;
+        double* a = (double*)(__state + 40);
+        double* b = (double*)(__state + 48);
+        double* c = (double*)(__state + 56);
+        double* extent = (double*)(__state + 64);
+        double* finscl = (double*)(__state + 112);
+        double* highpt = (double*)(__state + 120);
+        double* lowpt = (double*)(__state + 144);
+        double* mdltol = (double*)(__state + 168);
+        double* pltext = (double*)(__state + 176);
+        double* tol = (double*)(__state + 224);
+        double* ub = (double*)(__state + 232);
+        double* verts = (double*)(__state + 240);
+        double* voxori = (double*)(__state + 240240);
+        double* voxsiz = (double*)(__state + 240264);
+        double* vtxbds = (double*)(__state + 240272);
+        int* cells = (int*)(__state + 240320);
+        int* cg3 = (int*)(__state + 1040320);
+        int* cgof1d = (int*)(__state + 1040324);
+        int* cgoff = (int*)(__state + 1040328);
+        int* cgp = (int*)(__state + 1040340);
+        int* cgrptr = (int*)(__state + 1040344);
+        int* cgxyz = (int*)(__state + 1440344);
+        int* corscl = (int*)(__state + 1440356);
+        int* cvoxid = (int*)(__state + 1440360);
+        int* hivox = (int*)(__state + 1440364);
+        int* i = (int*)(__state + 1440376);
+        int* j = (int*)(__state + 1440380);
+        int* k = (int*)(__state + 1440384);
+        int* loc = (int*)(__state + 1440388);
+        int* lowvox = (int*)(__state + 1440392);
+        int* ncgr = (int*)(__state + 1440404);
+        int* ncgvox = (int*)(__state + 1440408);
+        int* nlat = (int*)(__state + 1440420);
+        int* nlon = (int*)(__state + 1440424);
+        int* np = (int*)(__state + 1440428);
+        int* nv = (int*)(__state + 1440432);
+        int* nvox = (int*)(__state + 1440436);
+        int* nvp = (int*)(__state + 1440448);
+        int* nvxlst = (int*)(__state + 1440452);
+        int* nvxptr = (int*)(__state + 1440456);
+        int* nvxtot = (int*)(__state + 1440460);
+        int* nx = (int*)(__state + 1440464);
+        int* nxy = (int*)(__state + 1440468);
+        int* pid = (int*)(__state + 1440472);
+        int* pix = (int*)(__state + 1440476);
+        int* plates = (int*)(__state + 1440480);
+        int* pltco = (int*)(__state + 1680480);
+        int* r = (int*)(__state + 1680484);
+        int* vix = (int*)(__state + 1680488);
+        int* voxcor = (int*)(__state + 1680492);
+        int* voxid = (int*)(__state + 1680504);
+        int* voxptr = (int*)(__state + 1680508);
+        int* vptr = (int*)(__state + 1920508);
+        int* vrtco = (int*)(__state + 1920512);
+        int* vxlist = (int*)(__state + 1920516);
+        int* inbox = (int*)(__state + 2320516);
+        int* includ = (int*)(__state + 2320520);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double mdltol_value = *mdltol;
         double voxsiz_value = *voxsiz;
@@ -275,7 +275,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TOPEN(_text + 537664 /* "F_ZZMKSPIN" */, 10);
+        _TestUtil.TOPEN(__text + 537664 /* "F_ZZMKSPIN" */, 10);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -324,7 +324,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
+        _TestUtil.TCASE(__text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
         *nlon = 100;
         *nlat = 50;
 
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, verts, np, plates);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, verts, np, plates);
         *mdltol = mdltol_value;
         *cgp = cgp_value;
         *corscl = corscl_value;
@@ -372,7 +372,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -415,7 +415,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 130184 /* "Setup: create spatial index using the plate set from the previous case. Call ZZMKSPIN directly." */, 95);
+        _TestUtil.TCASE(__text + 130184 /* "Setup: create spatial index using the plate set from the previous case. Call ZZMKSPIN directly." */, 95);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -444,7 +444,7 @@ public unsafe partial class TSpiceMain
         corscl_value = 4;
 
         *corscl = corscl_value;
-        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&_i1, defpsz), Arg(&_i2, deflsz), Arg(&_i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&__i1, defpsz), Arg(&__i2, deflsz), Arg(&__i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
         voxsiz_value = *voxsiz;
         corscl_value = *corscl;
 
@@ -466,7 +466,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -515,7 +515,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 537680 /* "Check voxel grid dimensions." */, 28);
+        _TestUtil.TCASE(__text + 537680 /* "Check voxel grid dimensions." */, 28);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -539,8 +539,8 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 3; *i += 1)
         {
-            Assign(label, 40, _text + 537712 /* "voxel grid dimension @" */, 22);
-            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+            Assign(label, 40, __text + 537712 /* "voxel grid dimension @" */, 22);
+            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
             *mdltol = mdltol_value;
             *cgp = cgp_value;
             *corscl = corscl_value;
@@ -559,7 +559,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -599,7 +599,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKSI(label, 40, &nvox[*i - 1], _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, &nvox[*i - 1], __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -643,7 +643,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 537736 /* "Check total voxel count." */, 24);
+        _TestUtil.TCASE(__text + 537736 /* "Check total voxel count." */, 24);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -685,7 +685,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKSI(_text + 128408 /* "NVXTOT" */, 6, nvxtot, _text + 1192 /* "=" */, 1, j, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 128408 /* "NVXTOT" */, 6, nvxtot, __text + 1192 /* "=" */, 1, j, Arg(&__i1, 0), ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -725,129 +725,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKSI(_text + 128408 /* "NVXTOT" */, 6, nvxtot, _text + 7688 /* "<" */, 1, Arg(&_i1, maxvox + 1), Arg(&_i2, 0), ok);
-        mdltol_value = *mdltol;
-        voxsiz_value = *voxsiz;
-        cgof1d_value = *cgof1d;
-        cgp_value = *cgp;
-        corscl_value = *corscl;
-        cvoxid_value = *cvoxid;
-        j_value = *j;
-        k_value = *k;
-        loc_value = *loc;
-        nvp_value = *nvp;
-        nx_value = *nx;
-        nxy_value = *nxy;
-        pid_value = *pid;
-        pix_value = *pix;
-        pltco_value = *pltco;
-        r_value = *r;
-        vix_value = *vix;
-        vptr_value = *vptr;
-        vrtco_value = *vrtco;
-        includ_value = *includ;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *mdltol = mdltol_value;
-        *cgp = cgp_value;
-        *corscl = corscl_value;
-        *cvoxid = cvoxid_value;
-        *j = j_value;
-        *k = k_value;
-        *loc = loc_value;
-        *nvp = nvp_value;
-        *nx = nx_value;
-        *nxy = nxy_value;
-        *pid = pid_value;
-        *pix = pix_value;
-        *pltco = pltco_value;
-        *r = r_value;
-        *vix = vix_value;
-        *vptr = vptr_value;
-        *vrtco = vrtco_value;
-        *includ = includ_value;
-        _TestUtil.TCASE(_text + 537768 /* "Check voxel pointer array count." */, 32);
-        mdltol_value = *mdltol;
-        voxsiz_value = *voxsiz;
-        cgof1d_value = *cgof1d;
-        cgp_value = *cgp;
-        corscl_value = *corscl;
-        cvoxid_value = *cvoxid;
-        j_value = *j;
-        k_value = *k;
-        loc_value = *loc;
-        nvp_value = *nvp;
-        nx_value = *nx;
-        nxy_value = *nxy;
-        pid_value = *pid;
-        pix_value = *pix;
-        pltco_value = *pltco;
-        r_value = *r;
-        vix_value = *vix;
-        vptr_value = *vptr;
-        vrtco_value = *vrtco;
-        includ_value = *includ;
-
-        *mdltol = mdltol_value;
-        *cgp = cgp_value;
-        *corscl = corscl_value;
-        *cvoxid = cvoxid_value;
-        *j = j_value;
-        *k = k_value;
-        *loc = loc_value;
-        *nvp = nvp_value;
-        *nx = nx_value;
-        *nxy = nxy_value;
-        *pid = pid_value;
-        *pix = pix_value;
-        *pltco = pltco_value;
-        *r = r_value;
-        *vix = vix_value;
-        *vptr = vptr_value;
-        *vrtco = vrtco_value;
-        *includ = includ_value;
-        _TestUtil.CHCKSI(_text + 537808 /* "NVXPTR" */, 6, nvxptr, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        mdltol_value = *mdltol;
-        voxsiz_value = *voxsiz;
-        cgof1d_value = *cgof1d;
-        cgp_value = *cgp;
-        corscl_value = *corscl;
-        cvoxid_value = *cvoxid;
-        j_value = *j;
-        k_value = *k;
-        loc_value = *loc;
-        nvp_value = *nvp;
-        nx_value = *nx;
-        nxy_value = *nxy;
-        pid_value = *pid;
-        pix_value = *pix;
-        pltco_value = *pltco;
-        r_value = *r;
-        vix_value = *vix;
-        vptr_value = *vptr;
-        vrtco_value = *vrtco;
-        includ_value = *includ;
-        *mdltol = mdltol_value;
-        *cgp = cgp_value;
-        *corscl = corscl_value;
-        *cvoxid = cvoxid_value;
-        *j = j_value;
-        *k = k_value;
-        *loc = loc_value;
-        *nvp = nvp_value;
-        *nx = nx_value;
-        *nxy = nxy_value;
-        *pid = pid_value;
-        *pix = pix_value;
-        *pltco = pltco_value;
-        *r = r_value;
-        *vix = vix_value;
-        *vptr = vptr_value;
-        *vrtco = vrtco_value;
-        *includ = includ_value;
-        _TestUtil.CHCKSI(_text + 537808 /* "NVXPTR" */, 6, nvxptr, _text + 7688 /* "<" */, 1, Arg(&_i1, defpsz + 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 128408 /* "NVXTOT" */, 6, nvxtot, __text + 7688 /* "<" */, 1, Arg(&__i1, maxvox + 1), Arg(&__i2, 0), ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -890,7 +768,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 537816 /* "Check voxel list count." */, 23);
+        _TestUtil.TCASE(__text + 537768 /* "Check voxel pointer array count." */, 32);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -930,7 +808,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKSI(_text + 537840 /* "NVXLST" */, 6, nvxlst, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 537808 /* "NVXPTR" */, 6, nvxptr, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -969,7 +847,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKSI(_text + 537840 /* "NVXLST" */, 6, nvxlst, _text + 7688 /* "<" */, 1, Arg(&_i1, deflsz + 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 537808 /* "NVXPTR" */, 6, nvxptr, __text + 7688 /* "<" */, 1, Arg(&__i1, defpsz + 1), Arg(&__i2, 0), ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1012,7 +890,129 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 537848 /* "Check the model extents." */, 24);
+        _TestUtil.TCASE(__text + 537816 /* "Check voxel list count." */, 23);
+        mdltol_value = *mdltol;
+        voxsiz_value = *voxsiz;
+        cgof1d_value = *cgof1d;
+        cgp_value = *cgp;
+        corscl_value = *corscl;
+        cvoxid_value = *cvoxid;
+        j_value = *j;
+        k_value = *k;
+        loc_value = *loc;
+        nvp_value = *nvp;
+        nx_value = *nx;
+        nxy_value = *nxy;
+        pid_value = *pid;
+        pix_value = *pix;
+        pltco_value = *pltco;
+        r_value = *r;
+        vix_value = *vix;
+        vptr_value = *vptr;
+        vrtco_value = *vrtco;
+        includ_value = *includ;
+
+        *mdltol = mdltol_value;
+        *cgp = cgp_value;
+        *corscl = corscl_value;
+        *cvoxid = cvoxid_value;
+        *j = j_value;
+        *k = k_value;
+        *loc = loc_value;
+        *nvp = nvp_value;
+        *nx = nx_value;
+        *nxy = nxy_value;
+        *pid = pid_value;
+        *pix = pix_value;
+        *pltco = pltco_value;
+        *r = r_value;
+        *vix = vix_value;
+        *vptr = vptr_value;
+        *vrtco = vrtco_value;
+        *includ = includ_value;
+        _TestUtil.CHCKSI(__text + 537840 /* "NVXLST" */, 6, nvxlst, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        mdltol_value = *mdltol;
+        voxsiz_value = *voxsiz;
+        cgof1d_value = *cgof1d;
+        cgp_value = *cgp;
+        corscl_value = *corscl;
+        cvoxid_value = *cvoxid;
+        j_value = *j;
+        k_value = *k;
+        loc_value = *loc;
+        nvp_value = *nvp;
+        nx_value = *nx;
+        nxy_value = *nxy;
+        pid_value = *pid;
+        pix_value = *pix;
+        pltco_value = *pltco;
+        r_value = *r;
+        vix_value = *vix;
+        vptr_value = *vptr;
+        vrtco_value = *vrtco;
+        includ_value = *includ;
+        *mdltol = mdltol_value;
+        *cgp = cgp_value;
+        *corscl = corscl_value;
+        *cvoxid = cvoxid_value;
+        *j = j_value;
+        *k = k_value;
+        *loc = loc_value;
+        *nvp = nvp_value;
+        *nx = nx_value;
+        *nxy = nxy_value;
+        *pid = pid_value;
+        *pix = pix_value;
+        *pltco = pltco_value;
+        *r = r_value;
+        *vix = vix_value;
+        *vptr = vptr_value;
+        *vrtco = vrtco_value;
+        *includ = includ_value;
+        _TestUtil.CHCKSI(__text + 537840 /* "NVXLST" */, 6, nvxlst, __text + 7688 /* "<" */, 1, Arg(&__i1, deflsz + 1), Arg(&__i2, 0), ok);
+        mdltol_value = *mdltol;
+        voxsiz_value = *voxsiz;
+        cgof1d_value = *cgof1d;
+        cgp_value = *cgp;
+        corscl_value = *corscl;
+        cvoxid_value = *cvoxid;
+        j_value = *j;
+        k_value = *k;
+        loc_value = *loc;
+        nvp_value = *nvp;
+        nx_value = *nx;
+        nxy_value = *nxy;
+        pid_value = *pid;
+        pix_value = *pix;
+        pltco_value = *pltco;
+        r_value = *r;
+        vix_value = *vix;
+        vptr_value = *vptr;
+        vrtco_value = *vrtco;
+        includ_value = *includ;
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        *mdltol = mdltol_value;
+        *cgp = cgp_value;
+        *corscl = corscl_value;
+        *cvoxid = cvoxid_value;
+        *j = j_value;
+        *k = k_value;
+        *loc = loc_value;
+        *nvp = nvp_value;
+        *nx = nx_value;
+        *nxy = nxy_value;
+        *pid = pid_value;
+        *pix = pix_value;
+        *pltco = pltco_value;
+        *r = r_value;
+        *vix = vix_value;
+        *vptr = vptr_value;
+        *vrtco = vrtco_value;
+        *includ = includ_value;
+        _TestUtil.TCASE(__text + 537848 /* "Check the model extents." */, 24);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1045,8 +1045,8 @@ public unsafe partial class TSpiceMain
             vtxbds[*i * 2 - 1] = _SpiceLib.DPMIN();
         }
 
-        int _last3 = *nv;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *nv;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -1075,7 +1075,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKAD(_text + 537880 /* "EXTENT" */, 6, extent, _text + 3584 /* "~~/" */, 3, vtxbds, Arg(&_i1, 6), tol, ok);
+        _TestUtil.CHCKAD(__text + 537880 /* "EXTENT" */, 6, extent, __text + 3584 /* "~~/" */, 3, vtxbds, Arg(&__i1, 6), tol, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1118,7 +1118,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 537888 /* "Check the voxel grid origin: compare to vertex extents." */, 55);
+        _TestUtil.TCASE(__text + 537888 /* "Check the voxel grid origin: compare to vertex extents." */, 55);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1146,8 +1146,8 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= 3; *i += 1)
         {
-            Assign(label, 40, _text + 537944 /* "voxel origin @" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+            Assign(label, 40, __text + 537944 /* "voxel origin @" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
             *mdltol = mdltol_value;
             *cgp = cgp_value;
             *corscl = corscl_value;
@@ -1166,7 +1166,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1208,7 +1208,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKSD(label, 40, &voxori[*i - 1], _text + 7688 /* "<" */, 1, &vtxbds[*i * 2 - 2], tol, ok);
+            _TestUtil.CHCKSD(label, 40, &voxori[*i - 1], __text + 7688 /* "<" */, 1, &vtxbds[*i * 2 - 2], tol, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1252,7 +1252,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 537960 /* "Check the voxel grid boundaries: compare to vertex extents." */, 59);
+        _TestUtil.TCASE(__text + 537960 /* "Check the voxel grid boundaries: compare to vertex extents." */, 59);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1282,8 +1282,8 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= 3; *i += 1)
         {
-            Assign(label, 40, _text + 538024 /* "voxel grid upper bound @" */, 24);
-            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+            Assign(label, 40, __text + 538024 /* "voxel grid upper bound @" */, 24);
+            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
             *mdltol = mdltol_value;
             *cgp = cgp_value;
             *corscl = corscl_value;
@@ -1302,7 +1302,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1346,7 +1346,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKSD(label, 40, ub, _text + 7344 /* ">" */, 1, &vtxbds[*i * 2 - 1], tol, ok);
+            _TestUtil.CHCKSD(label, 40, ub, __text + 7344 /* ">" */, 1, &vtxbds[*i * 2 - 1], tol, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1390,7 +1390,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538056 /* "Test coarse grid pointer array: make sure all pointers are in the range 0:NVXPTR." */, 81);
+        _TestUtil.TCASE(__text + 538056 /* "Test coarse grid pointer array: make sure all pointers are in the range 0:NVXPTR." */, 81);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1420,11 +1420,11 @@ public unsafe partial class TSpiceMain
 
         j_value = 0;
 
-        int _last7 = *ncgr;
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = *ncgr;
+        for (*i = 1; *i <= __last7; *i += 1)
         {
-            Assign(label, 40, _text + 538144 /* "coarse grid pointer @" */, 21);
-            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+            Assign(label, 40, __text + 538144 /* "coarse grid pointer @" */, 21);
+            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
             *mdltol = mdltol_value;
             *cgp = cgp_value;
             *corscl = corscl_value;
@@ -1443,7 +1443,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1483,7 +1483,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKSI(label, 40, &cgrptr[*i - 1], _text + 7344 /* ">" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, &cgrptr[*i - 1], __text + 7344 /* ">" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1522,7 +1522,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKSI(label, 40, &cgrptr[*i - 1], _text + 7688 /* "<" */, 1, Arg(&_i1, *nvxptr + 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(label, 40, &cgrptr[*i - 1], __text + 7688 /* "<" */, 1, Arg(&__i1, *nvxptr + 1), Arg(&__i2, 0), ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1566,7 +1566,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538168 /* "Test voxel-plate pointer array: make sure all pointers are either -1 or are in the range 1:NVXLST." */, 98);
+        _TestUtil.TCASE(__text + 538168 /* "Test voxel-plate pointer array: make sure all pointers are either -1 or are in the range 1:NVXLST." */, 98);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1588,11 +1588,11 @@ public unsafe partial class TSpiceMain
         vrtco_value = *vrtco;
         includ_value = *includ;
 
-        int _last8 = *nvxptr;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = *nvxptr;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
-            Assign(label, 40, _text + 538272 /* "voxel list pointer @" */, 20);
-            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+            Assign(label, 40, __text + 538272 /* "voxel list pointer @" */, 20);
+            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
             *mdltol = mdltol_value;
             *cgp = cgp_value;
             *corscl = corscl_value;
@@ -1611,7 +1611,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -1653,7 +1653,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKSI(label, 40, &voxptr[*i - 1], _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(label, 40, &voxptr[*i - 1], __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -1692,7 +1692,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKSI(label, 40, &voxptr[*i - 1], _text + 7688 /* "<" */, 1, Arg(&_i1, *nvxlst + 1), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(label, 40, &voxptr[*i - 1], __text + 7688 /* "<" */, 1, Arg(&__i1, *nvxlst + 1), Arg(&__i2, 0), ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -1737,7 +1737,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538296 /* "Test plate counts in voxel-plate list: make sure all counts are in the range 1:NP." */, 82);
+        _TestUtil.TCASE(__text + 538296 /* "Test plate counts in voxel-plate list: make sure all counts are in the range 1:NP." */, 82);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1762,8 +1762,8 @@ public unsafe partial class TSpiceMain
         //
         // Access the plate counts using the voxel pointer array.
         //
-        int _last9 = *nvxptr;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = *nvxptr;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             j_value = voxptr[*i - 1];
 
@@ -1771,8 +1771,8 @@ public unsafe partial class TSpiceMain
             {
                 k_value = vxlist[j_value - 1];
 
-                Assign(label, 40, _text + 538384 /* "plate count for voxel pointer @" */, 31);
-                _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+                Assign(label, 40, __text + 538384 /* "plate count for voxel pointer @" */, 31);
+                _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
                 *mdltol = mdltol_value;
                 *cgp = cgp_value;
                 *corscl = corscl_value;
@@ -1791,7 +1791,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -1831,7 +1831,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKSI(label, 40, k, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(label, 40, k, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -1870,7 +1870,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKSI(label, 40, k, _text + 7688 /* "<" */, 1, Arg(&_i1, *np + 1), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(label, 40, k, __text + 7688 /* "<" */, 1, Arg(&__i1, *np + 1), Arg(&__i2, 0), ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -1921,7 +1921,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538416 /* "Test the voxel-plate map: look up the plate list for each voxel. Check each plate to make sure its minimal bounding box intersects the voxel." */, 141);
+        _TestUtil.TCASE(__text + 538416 /* "Test the voxel-plate map: look up the plate list for each voxel. Check each plate to make sure its minimal bounding box intersects the voxel." */, 141);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -1964,8 +1964,8 @@ public unsafe partial class TSpiceMain
         //
         mdltol_value = 0.001 * voxsiz_value;
 
-        int _last11 = *nvxtot;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = *nvxtot;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             //
             // Map the Ith fine voxel to its plate list, if the list is
@@ -2010,7 +2010,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -2076,7 +2076,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKSI(_text + 538560 /* "K" */, 1, k, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 538560 /* "K" */, 1, k, __text + 7344 /* ">" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -2115,7 +2115,7 @@ public unsafe partial class TSpiceMain
                 *vptr = vptr_value;
                 *vrtco = vrtco_value;
                 *includ = includ_value;
-                _TestUtil.CHCKSI(_text + 538560 /* "K" */, 1, k, _text + 7688 /* "<" */, 1, Arg(&_i1, *nvxptr + 1), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(__text + 538560 /* "K" */, 1, k, __text + 7688 /* "<" */, 1, Arg(&__i1, *nvxptr + 1), Arg(&__i2, 0), ok);
                 mdltol_value = *mdltol;
                 voxsiz_value = *voxsiz;
                 cgof1d_value = *cgof1d;
@@ -2151,8 +2151,8 @@ public unsafe partial class TSpiceMain
                     //
                     // Check each plate.
                     //
-                    int _last12 = nvp_value;
-                    for (pix_value = 1; pix_value <= _last12; pix_value += 1)
+                    int __last12 = nvp_value;
+                    for (pix_value = 1; pix_value <= __last12; pix_value += 1)
                     {
                         //
                         // Compute the extents of the vertices of the current
@@ -2216,7 +2216,7 @@ public unsafe partial class TSpiceMain
                         *vptr = vptr_value;
                         *vrtco = vrtco_value;
                         *includ = includ_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         mdltol_value = *mdltol;
                         voxsiz_value = *voxsiz;
                         cgof1d_value = *cgof1d;
@@ -2258,7 +2258,7 @@ public unsafe partial class TSpiceMain
                         *vptr = vptr_value;
                         *vrtco = vrtco_value;
                         *includ = includ_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         mdltol_value = *mdltol;
                         voxsiz_value = *voxsiz;
                         cgof1d_value = *cgof1d;
@@ -2298,10 +2298,10 @@ public unsafe partial class TSpiceMain
                         //
                         if (!(includ_value != 0))
                         {
-                            Assign(label, 40, _text + 538568 /* "Plate @ intersects voxel @" */, 26);
+                            Assign(label, 40, __text + 538568 /* "Plate @ intersects voxel @" */, 26);
 
                             *pid = pid_value;
-                            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, pid, label, 40);
+                            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, pid, label, 40);
                             pid_value = *pid;
                             *mdltol = mdltol_value;
                             *cgp = cgp_value;
@@ -2321,7 +2321,7 @@ public unsafe partial class TSpiceMain
                             *vptr = vptr_value;
                             *vrtco = vrtco_value;
                             *includ = includ_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             mdltol_value = *mdltol;
                             voxsiz_value = *voxsiz;
                             cgof1d_value = *cgof1d;
@@ -2342,7 +2342,7 @@ public unsafe partial class TSpiceMain
                             vptr_value = *vptr;
                             vrtco_value = *vrtco;
                             includ_value = *includ;
-                            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
+                            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, i, label, 40);
                             *mdltol = mdltol_value;
                             *cgp = cgp_value;
                             *corscl = corscl_value;
@@ -2361,7 +2361,7 @@ public unsafe partial class TSpiceMain
                             *vptr = vptr_value;
                             *vrtco = vrtco_value;
                             *includ = includ_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             mdltol_value = *mdltol;
                             voxsiz_value = *voxsiz;
                             cgof1d_value = *cgof1d;
@@ -2401,7 +2401,7 @@ public unsafe partial class TSpiceMain
                             *vptr = vptr_value;
                             *vrtco = vrtco_value;
                             *includ = includ_value;
-                            _TestUtil.CHCKSL(label, 40, includ, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(label, 40, includ, Arg(&__i1, 1), ok);
                             mdltol_value = *mdltol;
                             voxsiz_value = *voxsiz;
                             cgof1d_value = *cgof1d;
@@ -2449,7 +2449,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538600 /* "Test the voxel-plate map: find the set of  voxels touched by each plate. Check each voxel associated with a given plate to verify that the plate is on that voxel's plate list." */, 175);
+        _TestUtil.TCASE(__text + 538600 /* "Test the voxel-plate map: find the set of  voxels touched by each plate. Check each voxel associated with a given plate to verify that the plate is on that voxel's plate list." */, 175);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -2476,8 +2476,8 @@ public unsafe partial class TSpiceMain
         // routines should be written to handle these computations.
         //
 
-        int _last18 = *np;
-        for (pid_value = 1; pid_value <= _last18; pid_value += 1)
+        int __last18 = *np;
+        for (pid_value = 1; pid_value <= __last18; pid_value += 1)
         {
             //
             // Find the extents of the Ith plate.
@@ -2538,7 +2538,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -2580,7 +2580,7 @@ public unsafe partial class TSpiceMain
             *vptr = vptr_value;
             *vrtco = vrtco_value;
             *includ = includ_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             mdltol_value = *mdltol;
             voxsiz_value = *voxsiz;
             cgof1d_value = *cgof1d;
@@ -2606,18 +2606,18 @@ public unsafe partial class TSpiceMain
             // For each voxel in the box bounded by LOWVOX and HIVOX, check
             // the Ith plate against that voxel's plate list.
             //
-            int _last23 = hivox[0];
-            for (*i = lowvox[0]; *i <= _last23; *i += 1)
+            int __last23 = hivox[0];
+            for (*i = lowvox[0]; *i <= __last23; *i += 1)
             {
                 voxcor[0] = *i;
 
-                int _last24 = hivox[1];
-                for (j_value = lowvox[1]; j_value <= _last24; j_value += 1)
+                int __last24 = hivox[1];
+                for (j_value = lowvox[1]; j_value <= __last24; j_value += 1)
                 {
                     voxcor[1] = j_value;
 
-                    int _last25 = hivox[2];
-                    for (k_value = lowvox[2]; k_value <= _last25; k_value += 1)
+                    int __last25 = hivox[2];
+                    for (k_value = lowvox[2]; k_value <= __last25; k_value += 1)
                     {
                         voxcor[2] = k_value;
 
@@ -2649,7 +2649,7 @@ public unsafe partial class TSpiceMain
                         *vptr = vptr_value;
                         *vrtco = vrtco_value;
                         *includ = includ_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         mdltol_value = *mdltol;
                         voxsiz_value = *voxsiz;
                         cgof1d_value = *cgof1d;
@@ -2721,10 +2721,10 @@ public unsafe partial class TSpiceMain
                         {
                             *voxid = _SpiceLib.ZZVOX2ID(voxcor, nvox);
 
-                            Assign(label, 40, _text + 538568 /* "Plate @ intersects voxel @" */, 26);
+                            Assign(label, 40, __text + 538568 /* "Plate @ intersects voxel @" */, 26);
 
                             *pid = pid_value;
-                            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, pid, label, 40);
+                            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, pid, label, 40);
                             pid_value = *pid;
                             *mdltol = mdltol_value;
                             *cgp = cgp_value;
@@ -2744,7 +2744,7 @@ public unsafe partial class TSpiceMain
                             *vptr = vptr_value;
                             *vrtco = vrtco_value;
                             *includ = includ_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             mdltol_value = *mdltol;
                             voxsiz_value = *voxsiz;
                             cgof1d_value = *cgof1d;
@@ -2765,7 +2765,7 @@ public unsafe partial class TSpiceMain
                             vptr_value = *vptr;
                             vrtco_value = *vrtco;
                             includ_value = *includ;
-                            _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, voxid, label, 40);
+                            _SpiceLib.REPMI(label, 40, __text + 2120 /* "@" */, 1, voxid, label, 40);
                             *mdltol = mdltol_value;
                             *cgp = cgp_value;
                             *corscl = corscl_value;
@@ -2784,7 +2784,7 @@ public unsafe partial class TSpiceMain
                             *vptr = vptr_value;
                             *vrtco = vrtco_value;
                             *includ = includ_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             mdltol_value = *mdltol;
                             voxsiz_value = *voxsiz;
                             cgof1d_value = *cgof1d;
@@ -2824,7 +2824,7 @@ public unsafe partial class TSpiceMain
                             *vptr = vptr_value;
                             *vrtco = vrtco_value;
                             *includ = includ_value;
-                            _TestUtil.CHCKSL(label, 40, includ, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(label, 40, includ, Arg(&__i1, 1), ok);
                             mdltol_value = *mdltol;
                             voxsiz_value = *voxsiz;
                             cgof1d_value = *cgof1d;
@@ -2878,7 +2878,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538776 /* "Error: bad plate count." */, 23);
+        _TestUtil.TCASE(__text + 538776 /* "Error: bad plate count." */, 23);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -2901,7 +2901,7 @@ public unsafe partial class TSpiceMain
         includ_value = *includ;
 
         *corscl = corscl_value;
-        _SpiceLib.ZZMKSPIN(Arg(&_i1, 0), plates, verts, finscl, corscl, Arg(&_i2, defpsz), Arg(&_i3, deflsz), Arg(&_i4, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(Arg(&__i1, 0), plates, verts, finscl, corscl, Arg(&__i2, defpsz), Arg(&__i3, deflsz), Arg(&__i4, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
         voxsiz_value = *voxsiz;
         corscl_value = *corscl;
 
@@ -2923,7 +2923,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -2946,7 +2946,7 @@ public unsafe partial class TSpiceMain
         includ_value = *includ;
 
         *corscl = corscl_value;
-        _SpiceLib.ZZMKSPIN(Arg(&_i1, -1), plates, verts, finscl, corscl, Arg(&_i2, defpsz), Arg(&_i3, deflsz), Arg(&_i4, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(Arg(&__i1, -1), plates, verts, finscl, corscl, Arg(&__i2, defpsz), Arg(&__i3, deflsz), Arg(&__i4, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
         voxsiz_value = *voxsiz;
         corscl_value = *corscl;
 
@@ -2968,7 +2968,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -3011,7 +3011,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538800 /* "Error: coarse voxel scale out of range." */, 39);
+        _TestUtil.TCASE(__text + 538800 /* "Error: coarse voxel scale out of range." */, 39);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -3036,7 +3036,7 @@ public unsafe partial class TSpiceMain
         corscl_value = 0;
 
         *corscl = corscl_value;
-        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&_i1, defpsz), Arg(&_i2, deflsz), Arg(&_i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&__i1, defpsz), Arg(&__i2, deflsz), Arg(&__i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
         voxsiz_value = *voxsiz;
         corscl_value = *corscl;
 
@@ -3058,7 +3058,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -3101,7 +3101,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538840 /* "Error: too many fine voxels." */, 28);
+        _TestUtil.TCASE(__text + 538840 /* "Error: too many fine voxels." */, 28);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -3127,7 +3127,7 @@ public unsafe partial class TSpiceMain
         corscl_value = 100;
 
         *corscl = corscl_value;
-        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&_i1, defpsz), Arg(&_i2, deflsz), Arg(&_i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&__i1, defpsz), Arg(&__i2, deflsz), Arg(&__i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
         voxsiz_value = *voxsiz;
         corscl_value = *corscl;
 
@@ -3149,7 +3149,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -3192,7 +3192,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.TCASE(_text + 538872 /* "Error: too many coarse voxels." */, 30);
+        _TestUtil.TCASE(__text + 538872 /* "Error: too many coarse voxels." */, 30);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;
@@ -3224,7 +3224,7 @@ public unsafe partial class TSpiceMain
         // Set sizes of the workspace and output arrays.
         //
         *corscl = corscl_value;
-        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&_i1, defpsz), Arg(&_i2, deflsz), Arg(&_i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&__i1, defpsz), Arg(&__i2, deflsz), Arg(&__i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
         voxsiz_value = *voxsiz;
         corscl_value = *corscl;
 
@@ -3246,7 +3246,7 @@ public unsafe partial class TSpiceMain
         *vptr = vptr_value;
         *vrtco = vrtco_value;
         *includ = includ_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 538904 /* "SPICE(COARSEGRIDOVERFLOW)" */, 25, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 538904 /* "SPICE(COARSEGRIDOVERFLOW)" */, 25, ok);
         mdltol_value = *mdltol;
         voxsiz_value = *voxsiz;
         cgof1d_value = *cgof1d;

@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int keysgr = 2;
         const double radscl = 1.01;
         const int maxhit = 1000;
@@ -356,38 +356,38 @@ public unsafe partial class SpiceLib
         double dmin = 0;
         double maxrad = 0;
         double minrad = 0;
-        byte* _locals = _region.Start + 16896;
+        byte* __locals = _region.Start + 16896;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4216];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 21112;
+        byte* __large = _region.Start + 21112;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[84000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[84000];
+            __large = __largeOnStack;
         }
-        double* segdir = (double*)_locals;
-        double* segvtx = (double*)(_locals + 24);
-        double* pnear = (double*)(_locals + 48);
-        double* sgdist = (double*)_large;
+        double* segdir = (double*)__locals;
+        double* segvtx = (double*)(__locals + 24);
+        double* pnear = (double*)(__locals + 48);
+        double* sgdist = (double*)__large;
         double sgmarg = 0;
-        double* sgxbuf = (double*)(_large + 8000);
-        double* sphvtx = (double*)(_locals + 72);
-        double* srfx = (double*)(_locals + 96);
-        double* vtemp = (double*)(_locals + 120);
-        double* xform = (double*)(_locals + 144);
+        double* sgxbuf = (double*)(__large + 8000);
+        double* sphvtx = (double*)(__locals + 72);
+        double* srfx = (double*)(__locals + 96);
+        double* vtemp = (double*)(__locals + 120);
+        double* xform = (double*)(__locals + 144);
         int dtype = 0;
         int i = 0;
-        int* iorder = (int*)(_locals + 216);
+        int* iorder = (int*)(__locals + 216);
         int j = 0;
         int k = 0;
         int nhit = 0;
         int nxpts = 0;
         int prvfrm = 0;
         int segfid = 0;
-        int* sghit = (int*)(_large + 80000);
+        int* sghit = (int*)(__large + 80000);
         int surfce = 0;
         int winner = 0;
         int bodyok = 0;
@@ -396,7 +396,7 @@ public unsafe partial class SpiceLib
         int surfok = 0;
         int timeok = 0;
         int xfnd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bodyid_value = *bodyid;
         int nsurf_value = *nsurf;
@@ -418,18 +418,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+        _CHKIN_core(__text + 164632 /* "ZZDSKBUX" */, 8);
 
         //
         // Check the incoming segment count.
         //
         if (nseg_value <= 0)
         {
-            SETMSG(_text + 164040 /* "Input segment list was empty. This may be due to no DSKs containing data for body # having been loaded." */, 103);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
+            SETMSG(__text + 164040 /* "Input segment list was empty. This may be due to no DSKs containing data for body # having been loaded." */, 103);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
             bodyid_value = *bodyid;
-            SIGERR(_text + 164144 /* "SPICE(NODSKSEGMENTS)" */, 20);
-            _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+            SIGERR(__text + 164144 /* "SPICE(NODSKSEGMENTS)" */, 20);
+            _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
             *found = found_value;
             return;
         }
@@ -449,7 +449,7 @@ public unsafe partial class SpiceLib
         //
         // Obtain the "greedy" segment margin.
         //
-        DSKGTL(Arg(&_i1, keysgr), &sgmarg);
+        DSKGTL(Arg(&__i1, keysgr), &sgmarg);
 
         //
         // Make a local copy of the ray. We'll update this copy
@@ -468,7 +468,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+            _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
             *found = found_value;
             return;
         }
@@ -506,7 +506,7 @@ public unsafe partial class SpiceLib
                 // It would be highly unusual for the SURFPT call to
                 // fail to produce an intercept. Check anyway.
                 //
-                _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+                _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
                 *found = found_value;
                 return;
             }
@@ -526,8 +526,8 @@ public unsafe partial class SpiceLib
         nhit = 0;
         prvfrm = 0;
 
-        int _last1 = nseg_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nseg_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // BODYOK indicates whether the input body ID matches that
@@ -602,7 +602,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+                            _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
                             *found = found_value;
                             return;
                         }
@@ -653,7 +653,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+                        _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
                         *found = found_value;
                         return;
                     }
@@ -668,10 +668,10 @@ public unsafe partial class SpiceLib
 
                         if (nhit == maxhit)
                         {
-                            SETMSG(_text + 164648 /* "Too many segments were hit by the input ray. Buffer size is #." */, 62);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxhit));
-                            SIGERR(_text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-                            _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+                            SETMSG(__text + 164648 /* "Too many segments were hit by the input ray. Buffer size is #." */, 62);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxhit));
+                            SIGERR(__text + 36968 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+                            _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
                             *found = found_value;
                             return;
                         }
@@ -683,7 +683,7 @@ public unsafe partial class SpiceLib
                         //
                         // Save the frame transformation for this segment.
                         //
-                        MOVED(xform, Arg(&_i1, 9), &sgxbuf[nhit * 9 - 9]);
+                        MOVED(xform, Arg(&__i1, 9), &sgxbuf[nhit * 9 - 9]);
                     }
                 }
 
@@ -702,7 +702,7 @@ public unsafe partial class SpiceLib
         //
         if (nhit == 0)
         {
-            _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+            _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
             *found = found_value;
             return;
         }
@@ -750,7 +750,7 @@ public unsafe partial class SpiceLib
                     // Here J is an index in the hit list and K is
                     // an index in the input arrays.
                     //
-                    MOVED(&sgxbuf[j * 9 - 9], Arg(&_i1, 9), xform);
+                    MOVED(&sgxbuf[j * 9 - 9], Arg(&__i1, 9), xform);
 
                     _MXV_core(xform, vertex, segvtx);
                     _MXV_core(xform, raydir, segdir);
@@ -776,7 +776,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+                _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
                 *found = found_value;
                 return;
             }
@@ -912,7 +912,7 @@ public unsafe partial class SpiceLib
                     VEQU(vtemp, xpt);
                 }
 
-                MOVED(&sgxbuf[winner * 9 - 9], Arg(&_i1, 9), xform);
+                MOVED(&sgxbuf[winner * 9 - 9], Arg(&__i1, 9), xform);
 
                 _MTXV_core(xform, xpt, vtemp);
                 VEQU(vtemp, xpt);
@@ -922,7 +922,7 @@ public unsafe partial class SpiceLib
         //
         // FOUND and XPT are set.
         //
-        _CHKOUT_core(_text + 164632 /* "ZZDSKBUX" */, 8);
+        _CHKOUT_core(__text + 164632 /* "ZZDSKBUX" */, 8);
         *found = found_value;
         return;
     }
@@ -931,14 +931,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKBUX_scoped(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* vertex, double* raydir, double* xpt, int* segidx, double* dc, int* ic, int* found)
     {
         // ZZDSKBUX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKBUX_core(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, vertex, raydir, xpt, segidx, dc, ic, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

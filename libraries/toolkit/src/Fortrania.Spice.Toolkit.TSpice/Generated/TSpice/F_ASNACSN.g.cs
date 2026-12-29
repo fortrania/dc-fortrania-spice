@@ -79,19 +79,19 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double tstarg = 0;
         double tol = 0;
         double tstang = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
 
-        _TestUtil.TOPEN(_text + 2928 /* "F_ASNACSN" */, 9);
+        _TestUtil.TOPEN(__text + 2928 /* "F_ASNACSN" */, 9);
 
         //
         // Test for tolerance negative error.
@@ -99,17 +99,17 @@ public unsafe partial class TSpiceMain
 
         tol = -1E-12;
 
-        _TestUtil.TCASE(_text + 2944 /* "Tolerance negative, error in DASINE" */, 35);
+        _TestUtil.TCASE(__text + 2944 /* "Tolerance negative, error in DASINE" */, 35);
 
-        tstang = _SpiceLib.DASINE(Arg(&_d1, 0.0), &tol);
+        tstang = _SpiceLib.DASINE(Arg(&__d1, 0.0), &tol);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
-        _TestUtil.TCASE(_text + 2984 /* "Tolerance negative, error in DACOSN" */, 35);
+        _TestUtil.TCASE(__text + 2984 /* "Tolerance negative, error in DACOSN" */, 35);
 
-        tstang = _SpiceLib.DACOSN(Arg(&_d1, 1.0), &tol);
+        tstang = _SpiceLib.DACOSN(Arg(&__d1, 1.0), &tol);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // Test for error when argument is too large
@@ -119,25 +119,25 @@ public unsafe partial class TSpiceMain
 
         tstarg = 1.0 + 1E-11;
 
-        _TestUtil.TCASE(_text + 3024 /* "Argument too large in DASINE." */, 29);
+        _TestUtil.TCASE(__text + 3024 /* "Argument too large in DASINE." */, 29);
 
         tstang = _SpiceLib.DASINE(&tstarg, &tol);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
 
-        _TestUtil.TCASE(_text + 3080 /* "Is value = ASIN (1.0) in DASINE?)" */, 33);
+        _TestUtil.TCASE(__text + 3080 /* "Is value = ASIN (1.0) in DASINE?)" */, 33);
 
-        _TestUtil.CHCKSD(_text + 3120 /* "TSTANG" */, 6, &tstang, _text + 1192 /* "=" */, 1, Arg(&_d1, _SpiceLib.HALFPI()), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 3120 /* "TSTANG" */, 6, &tstang, __text + 1192 /* "=" */, 1, Arg(&__d1, _SpiceLib.HALFPI()), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 3128 /* "Argument too large in DACOSN." */, 29);
+        _TestUtil.TCASE(__text + 3128 /* "Argument too large in DACOSN." */, 29);
 
         tstang = _SpiceLib.DACOSN(&tstarg, &tol);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
 
-        _TestUtil.TCASE(_text + 3160 /* "Is value = ACOS (1.0) in DACOSN?)" */, 33);
+        _TestUtil.TCASE(__text + 3160 /* "Is value = ACOS (1.0) in DACOSN?)" */, 33);
 
-        _TestUtil.CHCKSD(_text + 3120 /* "TSTANG" */, 6, &tstang, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 3120 /* "TSTANG" */, 6, &tstang, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
         //
         // Test for error when argument is too small
@@ -147,25 +147,25 @@ public unsafe partial class TSpiceMain
 
         tstarg = -1.0 - 1E-11;
 
-        _TestUtil.TCASE(_text + 3200 /* "Argument too small in DASINE." */, 29);
+        _TestUtil.TCASE(__text + 3200 /* "Argument too small in DASINE." */, 29);
 
         tstang = _SpiceLib.DASINE(&tstarg, &tol);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
 
-        _TestUtil.TCASE(_text + 3232 /* "Is value = ASIN (-1.0) in DASINE?)" */, 34);
+        _TestUtil.TCASE(__text + 3232 /* "Is value = ASIN (-1.0) in DASINE?)" */, 34);
 
-        _TestUtil.CHCKSD(_text + 3120 /* "TSTANG" */, 6, &tstang, _text + 1192 /* "=" */, 1, Arg(&_d1, -_SpiceLib.HALFPI()), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 3120 /* "TSTANG" */, 6, &tstang, __text + 1192 /* "=" */, 1, Arg(&__d1, -_SpiceLib.HALFPI()), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 3272 /* "Argument too small in DACOSN." */, 29);
+        _TestUtil.TCASE(__text + 3272 /* "Argument too small in DACOSN." */, 29);
 
         tstang = _SpiceLib.DACOSN(&tstarg, &tol);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 3056 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23, ok);
 
-        _TestUtil.TCASE(_text + 3304 /* "Is value = ACOS (-1.0) in DACOSN?)" */, 34);
+        _TestUtil.TCASE(__text + 3304 /* "Is value = ACOS (-1.0) in DACOSN?)" */, 34);
 
-        _TestUtil.CHCKSD(_text + 3120 /* "TSTANG" */, 6, &tstang, _text + 1192 /* "=" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 3120 /* "TSTANG" */, 6, &tstang, __text + 1192 /* "=" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, 0.0), ok);
 
         //
         // All done.

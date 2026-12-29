@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RPTSYM()
     {
-        byte* _state = _stateMemory.Allocate(2032);
-        _state_RPTSYM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2032);
+        _state_RPTSYM = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -100,14 +100,14 @@ public unsafe partial class Support
 
     public void SETSYM(byte* name, int name_len, byte* def, int def_len, byte* value, int value_len)
     {
-        byte* _state = _state_RPTSYM;
-        if (_state == null)
+        byte* __state = _state_RPTSYM;
+        if (__state == null)
         {
-            _state = _load_RPTSYM();
+            __state = _load_RPTSYM();
         }
-        byte* symnam = _state + 0;
-        byte* symdef = _state + 32;
-        byte* symval = _state + 1032;
+        byte* symnam = __state + 0;
+        byte* symdef = __state + 32;
+        byte* symval = __state + 1032;
         Assign(symnam, 32, name, name_len);
         Assign(symdef, 1000, def, def_len);
         Assign(symval, 1000, value, value_len);
@@ -117,20 +117,20 @@ public unsafe partial class Support
 
     public void RETSYM(int* id, int* comp, byte* @string, int string_len, int* wdth)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_RPTSYM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_RPTSYM;
+        if (__state == null)
         {
-            _state = _load_RPTSYM();
+            __state = _load_RPTSYM();
         }
-        byte* symnam = _state + 0;
-        byte* symdef = _state + 32;
-        byte* symval = _state + 1032;
+        byte* symnam = __state + 0;
+        byte* symdef = __state + 32;
+        byte* symval = __state + 1032;
         if (*id == 1)
         {
             if (*comp != 1)
             {
-                Assign(@string, string_len, _text + 48 /* " " */, 1);
+                Assign(@string, string_len, __text + 48 /* " " */, 1);
             }
             else
             {
@@ -149,7 +149,7 @@ public unsafe partial class Support
             }
             else
             {
-                Assign(@string, string_len, _text + 48 /* " " */, 1);
+                Assign(@string, string_len, __text + 48 /* " " */, 1);
             }
         }
         else if (*id == 3)
@@ -160,7 +160,7 @@ public unsafe partial class Support
             }
             else
             {
-                Assign(@string, string_len, _text + 48 /* " " */, 1);
+                Assign(@string, string_len, __text + 48 /* " " */, 1);
             }
         }
 

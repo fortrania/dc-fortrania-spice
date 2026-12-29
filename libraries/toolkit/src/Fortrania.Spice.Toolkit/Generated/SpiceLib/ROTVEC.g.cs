@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ROTVEC()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* indexs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* indexs = (int*)(__state + 0);
         indexs[0] = 3;
         indexs[1] = 1;
         indexs[2] = 2;
         indexs[3] = 3;
         indexs[4] = 1;
-        _state_ROTVEC = _state;
-        return _state;
+        _state_ROTVEC = __state;
+        return __state;
     }
 
     // $Procedure ROTVEC ( Transform a vector via a rotation )
@@ -311,25 +311,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _state = _state_ROTVEC;
-        if (_state == null)
+        byte* __state = _state_ROTVEC;
+        if (__state == null)
         {
-            _state = _load_ROTVEC();
+            __state = _load_ROTVEC();
         }
-        int* indexs = (int*)(_state + 0);
+        int* indexs = (int*)(__state + 0);
         double s = 0;
         double c = 0;
         int tmp = 0;
         int i1 = 0;
         int i2 = 0;
         int i3 = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* temp = (double*)_locals;
+        double* temp = (double*)__locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double angle_value = *angle;
 
@@ -371,14 +371,14 @@ public unsafe partial class SpiceLib
     private void _ROTVEC_scoped(double* v1, double* angle, int* iaxis, double* vout)
     {
         // ROTVEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ROTVEC_core(v1, angle, iaxis, vout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

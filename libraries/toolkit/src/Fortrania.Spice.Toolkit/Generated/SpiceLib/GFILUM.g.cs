@@ -1342,7 +1342,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwilum = 5;
         const int zzget = -1;
         const int gf_tol = 3;
@@ -1350,23 +1350,23 @@ public unsafe partial class SpiceLib
         const int qnpars = 8;
         const bool norpt = false;
         const bool nobail = false;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1408];
+            __locals = __onStack;
         }
-        byte* qcpars = _locals + 128;
-        byte* qpnams = _locals + 768;
-        double* qdpars = (double*)_locals;
-        int* qipars = (int*)(_locals + 64);
-        int* qlpars = (int*)(_locals + 96);
+        byte* qcpars = __locals + 128;
+        byte* qpnams = __locals + 768;
+        double* qdpars = (double*)__locals;
+        int* qipars = (int*)(__locals + 64);
+        int* qlpars = (int*)(__locals + 96);
         double tol = 0;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1376,17 +1376,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 70152 /* "GFILUM" */, 6);
+        _CHKIN_core(__text + 70152 /* "GFILUM" */, 6);
 
         //
         // Check the result window's size.
         //
         if (SIZED(result) < 2)
         {
-            SETMSG(_text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 70152 /* "GFILUM" */, 6);
+            SETMSG(__text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 70152 /* "GFILUM" */, 6);
             return;
         }
 
@@ -1395,52 +1395,52 @@ public unsafe partial class SpiceLib
         //
         if (*mw < 2)
         {
-            SETMSG(_text + 68512 /* "Workspace window size was #; size must be at least 2." */, 53);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mw);
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 70152 /* "GFILUM" */, 6);
+            SETMSG(__text + 68512 /* "Workspace window size was #; size must be at least 2." */, 53);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mw);
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 70152 /* "GFILUM" */, 6);
             return;
         }
 
         if (*nw < nwilum)
         {
-            SETMSG(_text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwilum));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 70152 /* "GFILUM" */, 6);
+            SETMSG(__text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwilum));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 70152 /* "GFILUM" */, 6);
             return;
         }
 
         //
         // Set up a call to GFEVNT, which will handle the search.
         //
-        Assign(qpnams, 80, _text + 68680 /* "TARGET" */, 6);
+        Assign(qpnams, 80, __text + 68680 /* "TARGET" */, 6);
         Assign(qcpars, 80, target, target_len);
 
-        Assign(qpnams + 1 * 80, 80, _text + 68960 /* "ILLUM" */, 5);
+        Assign(qpnams + 1 * 80, 80, __text + 68960 /* "ILLUM" */, 5);
         Assign(qcpars + 1 * 80, 80, illmn, illmn_len);
 
-        Assign(qpnams + 2 * 80, 80, _text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpnams + 2 * 80, 80, __text + 1408 /* "OBSERVER" */, 8);
         Assign(qcpars + 2 * 80, 80, obsrvr, obsrvr_len);
 
-        Assign(qpnams + 3 * 80, 80, _text + 68688 /* "ABCORR" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 68688 /* "ABCORR" */, 6);
         Assign(qcpars + 3 * 80, 80, abcorr, abcorr_len);
 
-        Assign(qpnams + 4 * 80, 80, _text + 68896 /* "REFERENCE FRAME" */, 15);
+        Assign(qpnams + 4 * 80, 80, __text + 68896 /* "REFERENCE FRAME" */, 15);
         Assign(qcpars + 4 * 80, 80, fixref, fixref_len);
 
-        Assign(qpnams + 5 * 80, 80, _text + 68968 /* "ANGTYP" */, 6);
+        Assign(qpnams + 5 * 80, 80, __text + 68968 /* "ANGTYP" */, 6);
         Assign(qcpars + 5 * 80, 80, angtyp, angtyp_len);
 
-        Assign(qpnams + 6 * 80, 80, _text + 68936 /* "METHOD" */, 6);
+        Assign(qpnams + 6 * 80, 80, __text + 68936 /* "METHOD" */, 6);
         Assign(qcpars + 6 * 80, 80, method, method_len);
 
         //
         // Copy SPOINT to elements 1-3 of the QDPARS array.
         //
-        Assign(qpnams + 7 * 80, 80, _text + 68976 /* "SPOINT" */, 6);
-        MOVED(spoint, Arg(&_i1, 3), qdpars);
+        Assign(qpnams + 7 * 80, 80, __text + 68976 /* "SPOINT" */, 6);
+        MOVED(spoint, Arg(&__i1, 3), qdpars);
 
         //
         // Initialize the corresponding character parameter, even though
@@ -1448,17 +1448,17 @@ public unsafe partial class SpiceLib
         // it to upper case. Memory usage checkers such as Valgrind dislike
         // code that operates on uninitialized variables.
         //
-        Assign(qcpars + 7 * 80, 80, _text + 488 /* " " */, 1);
+        Assign(qcpars + 7 * 80, 80, __text + 488 /* " " */, 1);
 
         //
         // Set the step size.
         //
         if (*step <= 0.0)
         {
-            SETMSG(_text + 70160 /* "Step size was #; step size must be positive." */, 44);
-            _ERRDP_core(_text + 992 /* "#" */, 1, step);
-            SIGERR(_text + 70208 /* "SPICE(INVALIDSTEP)" */, 18);
-            _CHKOUT_core(_text + 70152 /* "GFILUM" */, 6);
+            SETMSG(__text + 70160 /* "Step size was #; step size must be positive." */, 44);
+            _ERRDP_core(__text + 992 /* "#" */, 1, step);
+            SIGERR(__text + 70208 /* "SPICE(INVALIDSTEP)" */, 18);
+            _CHKOUT_core(__text + 70152 /* "GFILUM" */, 6);
             return;
         }
 
@@ -1467,7 +1467,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if there's no stored tolerance
@@ -1481,16 +1481,16 @@ public unsafe partial class SpiceLib
         //
         // Initialize the RESULT window.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Look for solutions.
         //
         // Progress report and bail-out options are set to .FALSE.
         //
-        _GFEVNT_core((void*)(delegate*<object, double*, double*, void>)&_GFILUM_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFILUM_passes_GFREFN, this, _text + 68768 /* "ILLUMINATION ANGLE" */, 18, Arg(&_i1, qnpars), qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, relate_len, refval, &tol, adjust, cnfine, Arg(&_i2, norpt ? 1 : 0), (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_GFILUM_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFILUM_passes_GFREPU, this, (void*)(delegate*<object, void>)&_GFILUM_passes_GFREPF, this, mw, Arg(&_i3, nwilum), work, Arg(&_i4, nobail ? 1 : 0), (void*)(delegate*<object, bool>)&_GFILUM_passes_GFBAIL, this, result);
+        _GFEVNT_core((void*)(delegate*<object, double*, double*, void>)&_GFILUM_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFILUM_passes_GFREFN, this, __text + 68768 /* "ILLUMINATION ANGLE" */, 18, Arg(&__i1, qnpars), qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, relate_len, refval, &tol, adjust, cnfine, Arg(&__i2, norpt ? 1 : 0), (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_GFILUM_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFILUM_passes_GFREPU, this, (void*)(delegate*<object, void>)&_GFILUM_passes_GFREPF, this, mw, Arg(&__i3, nwilum), work, Arg(&__i4, nobail ? 1 : 0), (void*)(delegate*<object, bool>)&_GFILUM_passes_GFBAIL, this, result);
 
-        _CHKOUT_core(_text + 70152 /* "GFILUM" */, 6);
+        _CHKOUT_core(__text + 70152 /* "GFILUM" */, 6);
         return;
     }
 
@@ -1498,14 +1498,14 @@ public unsafe partial class SpiceLib
     private void _GFILUM_scoped(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illmn, int illmn_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFILUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFILUM_core(method, method_len, angtyp, angtyp_len, target, target_len, illmn, illmn_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

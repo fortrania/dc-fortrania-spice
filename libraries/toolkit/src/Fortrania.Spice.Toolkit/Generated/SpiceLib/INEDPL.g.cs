@@ -472,31 +472,31 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 17032;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 17032;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[248];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[248];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double @const = 0;
-        double* dplane = (double*)(_locals + 24);
+        double* dplane = (double*)(__locals + 24);
         double dist = 0;
-        double* dstort = (double*)(_locals + 56);
-        double* invdst = (double*)(_locals + 80);
+        double* dstort = (double*)(__locals + 56);
+        double* invdst = (double*)(__locals + 80);
         double maxrad = 0;
-        double* normal = (double*)(_locals + 104);
-        double* point = (double*)(_locals + 128);
+        double* normal = (double*)(__locals + 104);
+        double* point = (double*)(__locals + 128);
         double rcircl = 0;
-        double* span1 = (double*)(_locals + 152);
-        double* span2 = (double*)(_locals + 176);
-        double* vec1 = (double*)(_locals + 200);
-        double* vec2 = (double*)(_locals + 224);
+        double* span1 = (double*)(__locals + 152);
+        double* span2 = (double*)(__locals + 176);
+        double* vec1 = (double*)(__locals + 200);
+        double* vec2 = (double*)(__locals + 224);
         int i = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -511,7 +511,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 73800 /* "INEDPL" */, 6);
+            _CHKIN_core(__text + 73800 /* "INEDPL" */, 6);
         }
 
         //
@@ -521,15 +521,15 @@ public unsafe partial class SpiceLib
         {
             *found = 0;
 
-            SETMSG(_text + 73808 /* "Semi-axes: A = #,  B = #,  C = #." */, 33);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
+            SETMSG(__text + 73808 /* "Semi-axes: A = #,  B = #,  C = #." */, 33);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
             c_value = *c;
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 73800 /* "INEDPL" */, 6);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 73800 /* "INEDPL" */, 6);
             return;
         }
 
@@ -540,9 +540,9 @@ public unsafe partial class SpiceLib
 
         if (VZERO(normal))
         {
-            SETMSG(_text + 73848 /* "Normal vector of the input PLANE is the zero vector." */, 52);
-            SIGERR(_text + 73904 /* "SPICE(INVALIDPLANE)" */, 19);
-            _CHKOUT_core(_text + 73800 /* "INEDPL" */, 6);
+            SETMSG(__text + 73848 /* "Normal vector of the input PLANE is the zero vector." */, 52);
+            SIGERR(__text + 73904 /* "SPICE(INVALIDPLANE)" */, 19);
+            _CHKOUT_core(__text + 73800 /* "INEDPL" */, 6);
             return;
         }
 
@@ -586,7 +586,7 @@ public unsafe partial class SpiceLib
         if (VNORM(point) > maxrad)
         {
             *found = 0;
-            _CHKOUT_core(_text + 73800 /* "INEDPL" */, 6);
+            _CHKOUT_core(__text + 73800 /* "INEDPL" */, 6);
             return;
         }
 
@@ -657,7 +657,7 @@ public unsafe partial class SpiceLib
         if (dist > 1.0)
         {
             *found = 0;
-            _CHKOUT_core(_text + 73800 /* "INEDPL" */, 6);
+            _CHKOUT_core(__text + 73800 /* "INEDPL" */, 6);
             return;
         }
 
@@ -665,7 +665,7 @@ public unsafe partial class SpiceLib
         // Scale the generating vectors by the radius of the intersection
         // circle.
         //
-        rcircl = Math.Sqrt(BRCKTD(Arg(&_d1, 1.0 - dist * dist), Arg(&_d2, 0.0), Arg(&_d3, 1.0)));
+        rcircl = Math.Sqrt(BRCKTD(Arg(&__d1, 1.0 - dist * dist), Arg(&__d2, 0.0), Arg(&__d3, 1.0)));
 
         VSCLIP(&rcircl, vec1);
         VSCLIP(&rcircl, vec2);
@@ -690,7 +690,7 @@ public unsafe partial class SpiceLib
 
         *found = 1;
 
-        _CHKOUT_core(_text + 73800 /* "INEDPL" */, 6);
+        _CHKOUT_core(__text + 73800 /* "INEDPL" */, 6);
         return;
     }
 
@@ -698,14 +698,14 @@ public unsafe partial class SpiceLib
     private void _INEDPL_scoped(double* a, double* b, double* c, double* plane, double* ellips, int* found)
     {
         // INEDPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INEDPL_core(a, b, c, plane, ellips, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

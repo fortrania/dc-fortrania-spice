@@ -466,29 +466,29 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double t = 0;
         double t1 = 0;
         double t2 = 0;
-        byte* _locals = _region.Start + 152592;
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[424];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[424];
+            __locals = __onStack;
         }
-        double* q1 = (double*)_locals;
-        double* q2 = (double*)(_locals + 32);
-        double* cmat1 = (double*)(_locals + 64);
-        double* cmat2 = (double*)(_locals + 136);
-        double* av1 = (double*)(_locals + 208);
-        double* av2 = (double*)(_locals + 232);
-        double* axis = (double*)(_locals + 256);
-        double* rot = (double*)(_locals + 280);
-        double* delta = (double*)(_locals + 352);
+        double* q1 = (double*)__locals;
+        double* q2 = (double*)(__locals + 32);
+        double* cmat1 = (double*)(__locals + 64);
+        double* cmat2 = (double*)(__locals + 136);
+        double* av1 = (double*)(__locals + 208);
+        double* av2 = (double*)(__locals + 232);
+        double* axis = (double*)(__locals + 256);
+        double* rot = (double*)(__locals + 280);
+        double* delta = (double*)(__locals + 352);
         double frac = 0;
         double angle = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int needav_value = *needav;
 
@@ -501,7 +501,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 8520 /* "CKE03" */, 5);
+            _CHKIN_core(__text + 8520 /* "CKE03" */, 5);
         }
 
         //
@@ -511,10 +511,10 @@ public unsafe partial class SpiceLib
         t1 = record[0];
         t2 = record[8];
 
-        MOVED(&record[1], Arg(&_i1, 4), q1);
-        MOVED(&record[5], Arg(&_i1, 3), av1);
-        MOVED(&record[9], Arg(&_i1, 4), q2);
-        MOVED(&record[13], Arg(&_i1, 3), av2);
+        MOVED(&record[1], Arg(&__i1, 4), q1);
+        MOVED(&record[5], Arg(&__i1, 3), av1);
+        MOVED(&record[9], Arg(&__i1, 4), q2);
+        MOVED(&record[13], Arg(&__i1, 3), av2);
 
         //
         // If T1 and T2 are the same then no interpolation or extrapolation
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
                 VEQU(av1, av);
             }
 
-            _CHKOUT_core(_text + 8520 /* "CKE03" */, 5);
+            _CHKOUT_core(__text + 8520 /* "CKE03" */, 5);
 
             return;
         }
@@ -572,7 +572,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 8520 /* "CKE03" */, 5);
+            _CHKOUT_core(__text + 8520 /* "CKE03" */, 5);
             return;
         }
 
@@ -580,7 +580,7 @@ public unsafe partial class SpiceLib
         // Calculate the matrix that rotates vectors about the vector AXIS
         // by the angle ANGLE * FRAC.
         //
-        _AXISAR_core(axis, Arg(&_d1, angle * frac), delta);
+        _AXISAR_core(axis, Arg(&__d1, angle * frac), delta);
 
         //
         // The interpolated pointing at the request time is given by CMAT
@@ -608,10 +608,10 @@ public unsafe partial class SpiceLib
 
         if (needav_value != 0)
         {
-            VLCOM(Arg(&_d1, 1.0 - frac), av1, &frac, av2, av);
+            VLCOM(Arg(&__d1, 1.0 - frac), av1, &frac, av2, av);
         }
 
-        _CHKOUT_core(_text + 8520 /* "CKE03" */, 5);
+        _CHKOUT_core(__text + 8520 /* "CKE03" */, 5);
 
         return;
     }
@@ -620,14 +620,14 @@ public unsafe partial class SpiceLib
     private void _CKE03_scoped(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
         // CKE03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKE03_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

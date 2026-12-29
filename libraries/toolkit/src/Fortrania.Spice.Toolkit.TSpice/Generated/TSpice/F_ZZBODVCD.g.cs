@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZBODVCD()
     {
-        byte* _state = _stateMemory.Allocate(160320);
-        _state_F_ZZBODVCD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(160320);
+        _state_F_ZZBODVCD = __state;
+        return __state;
     }
 
     // $Procedure F_ZZBODVCD ( ZZBODVCD tests )
@@ -154,27 +154,27 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ctrsiz = 2;
         const int bufsiz = 10000;
-        byte* _state = _state_F_ZZBODVCD;
-        if (_state == null)
+        byte* __state = _state_F_ZZBODVCD;
+        if (__state == null)
         {
-            _state = _load_F_ZZBODVCD();
+            __state = _load_F_ZZBODVCD();
         }
-        byte* item = _state + 0;
-        byte* title = _state + 32;
-        double* dpbuff = (double*)(_state + 288);
-        double* xbuff = (double*)(_state + 80288);
-        int* bodyid = (int*)(_state + 160288);
-        int* n = (int*)(_state + 160292);
-        int* xn = (int*)(_state + 160296);
-        int* varctr = (int*)(_state + 160300);
-        int* xctr = (int*)(_state + 160308);
-        int* update = (int*)(_state + 160316);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* item = __state + 0;
+        byte* title = __state + 32;
+        double* dpbuff = (double*)(__state + 288);
+        double* xbuff = (double*)(__state + 80288);
+        int* bodyid = (int*)(__state + 160288);
+        int* n = (int*)(__state + 160292);
+        int* xn = (int*)(__state + 160296);
+        int* varctr = (int*)(__state + 160300);
+        int* xctr = (int*)(__state + 160308);
+        int* update = (int*)(__state + 160316);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Initial values
@@ -183,7 +183,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 487256 /* "F_ZZBODVCD" */, 10);
+        _TestUtil.TOPEN(__text + 487256 /* "F_ZZBODVCD" */, 10);
 
         // **********************************************************************
         //
@@ -194,152 +194,152 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 487272 /* "Set-up: create PCK." */, 19);
+        _TestUtil.TCASE(__text + 487272 /* "Set-up: create PCK." */, 19);
 
-        if (_SpiceLib.EXISTS(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_PCK08(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_PCK08(__text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 1));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Initialize the user counters.
         //
         _SpiceLib.ZZCTRUIN(varctr);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZCTRUIN(xctr);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 487312 /* "Fetch moon radii." */, 17);
+        Assign(title, 255, __text + 487312 /* "Fetch moon radii." */, 17);
 
         _TestUtil.TCASE(title, 255);
 
-        Assign(item, 32, _text + 11824 /* "RADII" */, 5);
+        Assign(item, 32, __text + 11824 /* "RADII" */, 5);
         *bodyid = 399;
 
         //
         // Get expected values.
         //
-        _SpiceLib.BODVCD(bodyid, item, 32, Arg(&_i1, 3), xn, xbuff);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVCD(bodyid, item, 32, Arg(&__i1, 3), xn, xbuff);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&_i1, 3), varctr, n, dpbuff);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        //
-        // Check counter.
-        //
-        _SpiceLib.ZZPCTRCK(xctr, update);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
-
-        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
-
-        //
-        // Check data size and values.
-        //
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
-
-        _TestUtil.CHCKAD(item, 32, dpbuff, _text + 1192 /* "=" */, 1, xbuff, xn, Arg(&_d1, 0.0), ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 255, _text + 487344 /* "Fetch moon radii a second time. Counter should remain unchanged." */, 64);
-
-        _TestUtil.TCASE(title, 255);
-
-        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&_i1, 3), varctr, n, dpbuff);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        //
-        // Check counter.
-        //
-        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
-
-        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
-
-        //
-        // Check data size and values.
-        //
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
-
-        _TestUtil.CHCKAD(item, 32, dpbuff, _text + 1192 /* "=" */, 1, xbuff, xn, Arg(&_d1, 0.0), ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        Assign(title, 255, _text + 487416 /* "Touch the pool; fetch moon radii a third time. Counter should be updated." */, 73);
-
-        _SpiceLib.DVPOOL(_text + 487496 /* "BODY599_PM" */, 10);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&_i1, 3), varctr, n, dpbuff);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&__i1, 3), varctr, n, dpbuff);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check counter.
         //
         _SpiceLib.ZZPCTRCK(xctr, update);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 473648 /* "UPDATE" */, 6, update, Arg(&__i1, 1), ok);
 
-        //
-        // Check counter.
-        //
-        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
-
-        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil.CHCKAI(__text + 487336 /* "VARCTR" */, 6, varctr, __text + 1192 /* "=" */, 1, xctr, Arg(&__i1, ctrsiz), ok);
 
         //
         // Check data size and values.
         //
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
 
-        _TestUtil.CHCKAD(item, 32, dpbuff, _text + 1192 /* "=" */, 1, xbuff, xn, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(item, 32, dpbuff, __text + 1192 /* "=" */, 1, xbuff, xn, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 487512 /* "Verify that input values are returned if the pool wasn't touched." */, 65);
+        Assign(title, 255, __text + 487344 /* "Fetch moon radii a second time. Counter should remain unchanged." */, 64);
 
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.CLEARD(Arg(&_i1, bufsiz), dpbuff);
-        _SpiceLib.CLEARD(Arg(&_i1, bufsiz), xbuff);
+        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&__i1, 3), varctr, n, dpbuff);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        //
+        // Check counter.
+        //
+        _TestUtil.CHCKSL(__text + 473648 /* "UPDATE" */, 6, update, Arg(&__i1, 1), ok);
+
+        _TestUtil.CHCKAI(__text + 487336 /* "VARCTR" */, 6, varctr, __text + 1192 /* "=" */, 1, xctr, Arg(&__i1, ctrsiz), ok);
+
+        //
+        // Check data size and values.
+        //
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
+
+        _TestUtil.CHCKAD(item, 32, dpbuff, __text + 1192 /* "=" */, 1, xbuff, xn, Arg(&__d1, 0.0), ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 255, __text + 487416 /* "Touch the pool; fetch moon radii a third time. Counter should be updated." */, 73);
+
+        _SpiceLib.DVPOOL(__text + 487496 /* "BODY599_PM" */, 10);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&__i1, 3), varctr, n, dpbuff);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        //
+        // Check counter.
+        //
+        _SpiceLib.ZZPCTRCK(xctr, update);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil.CHCKSL(__text + 473648 /* "UPDATE" */, 6, update, Arg(&__i1, 1), ok);
+
+        //
+        // Check counter.
+        //
+        _TestUtil.CHCKSL(__text + 473648 /* "UPDATE" */, 6, update, Arg(&__i1, 1), ok);
+
+        _TestUtil.CHCKAI(__text + 487336 /* "VARCTR" */, 6, varctr, __text + 1192 /* "=" */, 1, xctr, Arg(&__i1, ctrsiz), ok);
+
+        //
+        // Check data size and values.
+        //
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
+
+        _TestUtil.CHCKAD(item, 32, dpbuff, __text + 1192 /* "=" */, 1, xbuff, xn, Arg(&__d1, 0.0), ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        Assign(title, 255, __text + 487512 /* "Verify that input values are returned if the pool wasn't touched." */, 65);
+
+        _TestUtil.TCASE(title, 255);
+
+        _SpiceLib.CLEARD(Arg(&__i1, bufsiz), dpbuff);
+        _SpiceLib.CLEARD(Arg(&__i1, bufsiz), xbuff);
         *n = 0;
 
-        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&_i1, 3), varctr, n, dpbuff);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&__i1, 3), varctr, n, dpbuff);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check counter.
         //
-        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil.CHCKAI(__text + 487336 /* "VARCTR" */, 6, varctr, __text + 1192 /* "=" */, 1, xctr, Arg(&__i1, ctrsiz), ok);
 
         //
         // Check data size and values.
         //
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil.CHCKAD(item, 32, dpbuff, _text + 1192 /* "=" */, 1, xbuff, Arg(&_i1, bufsiz), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(item, 32, dpbuff, __text + 1192 /* "=" */, 1, xbuff, Arg(&__i1, bufsiz), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
 
-        _SpiceLib.DELFIL(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.

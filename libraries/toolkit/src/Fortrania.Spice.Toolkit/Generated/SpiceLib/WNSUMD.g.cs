@@ -375,7 +375,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double m = 0;
         double sum = 0;
         double sumsqr = 0;
@@ -407,10 +407,10 @@ public unsafe partial class SpiceLib
         //
         if (!EVEN(&card))
         {
-            CHKIN(_text + 148768 /* "WNSUMD" */, 6);
-            SETMSG(_text + 148776 /* "Input window has odd cardinality. A valid SPICE window must have even element cardinality." */, 90);
-            SIGERR(_text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
-            CHKOUT(_text + 148768 /* "WNSUMD" */, 6);
+            CHKIN(__text + 148768 /* "WNSUMD" */, 6);
+            SETMSG(__text + 148776 /* "Input window has odd cardinality. A valid SPICE window must have even element cardinality." */, 90);
+            SIGERR(__text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
+            CHKOUT(__text + 148768 /* "WNSUMD" */, 6);
             *meas = meas_value;
             *avg = avg_value;
             return;
@@ -444,8 +444,8 @@ public unsafe partial class SpiceLib
             *idxlon = 1;
             mlong = window[7] - window[6];
 
-            int _last1 = card;
-            for (i = 1; i <= _last1; i += 2)
+            int __last1 = card;
+            for (i = 1; i <= __last1; i += 2)
             {
                 m = window[i + 1 + 5] - window[i + 5];
                 sum = sum + m;

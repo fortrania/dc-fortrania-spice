@@ -161,53 +161,53 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numbff = 4;
         const int numdp = 128;
         const int recl = 1024;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3968];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3968];
+            __locals = __onStack;
         }
-        byte* fname = _locals + 2096;
-        byte* fnmtmp = _locals + 2351;
-        byte* native = _locals + 2606;
-        byte* chars = _locals + 2861;
-        byte* stramh = _locals + 3885;
-        byte* strarc = _locals + 3917;
-        byte* strbff = _locals + 3933;
-        double* dps = (double*)_locals;
+        byte* fname = __locals + 2096;
+        byte* fnmtmp = __locals + 2351;
+        byte* native = __locals + 2606;
+        byte* chars = __locals + 2861;
+        byte* stramh = __locals + 3885;
+        byte* strarc = __locals + 3917;
+        byte* strbff = __locals + 3933;
+        double* dps = (double*)__locals;
         int handle = 0;
         int i = 0;
         int iostat = 0;
-        int* ints = (int*)(_locals + 1024);
+        int* ints = (int*)(__locals + 1024);
         int natbff = 0;
         int nati = 0;
-        int* nnbff = (int*)(_locals + 2048);
+        int* nnbff = (int*)(__locals + 2048);
         int numnn = 0;
         int numsup = 0;
-        int* supbff = (int*)(_locals + 2064);
+        int* supbff = (int*)(__locals + 2064);
         int numhan = 0;
-        int* hanlst = (int*)(_locals + 2080);
+        int* hanlst = (int*)(__locals + 2080);
         int unit = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 104160 /* "F_DAFNN" */, 7);
+        _TestUtil.TOPEN(__text + 104160 /* "F_DAFNN" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104168 /* "F_DAFNN Initialization" */, 22);
+        _TestUtil.TCASE(__text + 104168 /* "F_DAFNN Initialization" */, 22);
 
         //
         // Retrieve the native format and other related information.
@@ -231,8 +231,8 @@ public unsafe partial class TSpiceMain
         nati = 0;
         numnn = 0;
 
-        int _last1 = numsup;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = numsup;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (supbff[i - 1] == natbff)
             {
@@ -248,31 +248,31 @@ public unsafe partial class TSpiceMain
         //
         // Check the value of NATI, it should be non-zero.
         //
-        _TestUtil._CHCKSI_core(_text + 104192 /* "NATIVE_INDEX" */, 12, &nati, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 104192 /* "NATIVE_INDEX" */, 12, &nati, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Check the value of NUMNN, it should be at least 1.
         //
-        _TestUtil._CHCKSI_core(_text + 104208 /* "NUMBER_NN_BFFS" */, 14, &numnn, _text + 104224 /* ">=" */, 2, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 104208 /* "NUMBER_NN_BFFS" */, 14, &numnn, __text + 104224 /* ">=" */, 2, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Construct a native file first.
         //
-        Assign(native, 255, _text + 104232 /* "daf.daf" */, 7);
-        _TestUtil._TSTSPK_core(native, 255, Arg(&_i1, 0), &handle);
+        Assign(native, 255, __text + 104232 /* "daf.daf" */, 7);
+        _TestUtil._TSTSPK_core(native, 255, Arg(&__i1, 0), &handle);
 
         //
         // Setup the non-native filename template.
         //
-        Assign(fnmtmp, 255, _text + 104240 /* "nndaf#.daf" */, 10);
+        Assign(fnmtmp, 255, __text + 104240 /* "nndaf#.daf" */, 10);
 
         //
         // Construct the DAFs for each non-native file format.
         //
-        int _last2 = numnn;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = numnn;
+        for (i = 1; i <= __last2; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
 
             //
             // Convert the native source DAF into the appropriate
@@ -284,7 +284,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104256 /* "DAFOPW on Native and Non-Native Formats" */, 39);
+        _TestUtil.TCASE(__text + 104256 /* "DAFOPW on Native and Non-Native Formats" */, 39);
 
         //
         // Attempt to open the native format for write, this should work.
@@ -295,8 +295,8 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of errors.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Unload the file.
@@ -306,44 +306,44 @@ public unsafe partial class TSpiceMain
         //
         // Now attempt the same for each of the non-native files.
         //
-        int _last3 = numnn;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = numnn;
+        for (i = 1; i <= __last3; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _SpiceLib.DAFOPW(fname, 255, &handle);
 
             //
             // Check for the exception.
             //
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104320 /* "Check DAF routines requiring write access" */, 41);
+        _TestUtil.TCASE(__text + 104320 /* "Check DAF routines requiring write access" */, 41);
 
         //
         // Clear the handle list.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, numbff), hanlst);
+        _SpiceLib.CLEARI(Arg(&__i1, numbff), hanlst);
 
         //
         // Open all the non-native files for read access.
         // This should work.
         //
-        int _last4 = numnn;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = numnn;
+        for (i = 1; i <= __last4; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _SpiceLib.DAFOPR(fname, 255, &hanlst[i - 1]);
 
             //
             // Check for the absence of an exception.
             //
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &hanlst[i - 1], _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &hanlst[i - 1], __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
@@ -356,86 +356,86 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &hanlst[numhan - 1], _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &hanlst[numhan - 1], __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now loop over every file in the handle list, checking each
         // of the routines and entry points that require write access
         // for DAFs.
         //
-        Assign(chars, 1024, _text + 1072 /* " " */, 1);
-        _SpiceLib.CLEARD(Arg(&_i1, numdp), dps);
+        Assign(chars, 1024, __text + 1072 /* " " */, 1);
+        _SpiceLib.CLEARD(Arg(&__i1, numdp), dps);
 
-        int _last5 = numhan;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = numhan;
+        for (i = 1; i <= __last5; i += 1)
         {
             handle = hanlst[i - 1];
 
             _SpiceLib.DAFBFS(&handle);
             _SpiceLib.DAFFNA(&found);
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
             _SpiceLib.DAFRS(dps);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
-            _SpiceLib.DAFRN(_text + 5248 /* "NONE" */, 4);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _SpiceLib.DAFRN(__text + 5248 /* "NONE" */, 4);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
             _SpiceLib.DAFWS(dps);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
 
             _SpiceLib.DAFBNA(&handle, dps, chars, 1024);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
             _SpiceLib.DAFCAD(&handle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
-            _SpiceLib.DAFARR(&handle, Arg(&_i1, 5));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _SpiceLib.DAFARR(&handle, Arg(&__i1, 5));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
             ints[0] = 1;
             ints[1] = 3;
             ints[2] = 2;
 
-            _SpiceLib.DAFRA(&handle, ints, Arg(&_i1, 3));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
+            _SpiceLib.DAFRA(&handle, ints, Arg(&__i1, 3));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
 
-            _SpiceLib.DAFRRR(&handle, Arg(&_i1, 5));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _SpiceLib.DAFRRR(&handle, Arg(&__i1, 5));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
-            _SpiceLib.DAFWDR(&handle, Arg(&_i1, 2), dps);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
+            _SpiceLib.DAFWDR(&handle, Arg(&__i1, 2), dps);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
 
-            _SpiceLib.DAFWCR(&handle, Arg(&_i1, 2), chars, 1024);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _SpiceLib.DAFWCR(&handle, Arg(&__i1, 2), chars, 1024);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
             //
             // The following routine signals different errors depending
             // on whether or not the HANDLE is associated with a native
             // or non-native file.
             //
-            _SpiceLib.DAFWDA(&handle, Arg(&_i1, 128), Arg(&_i2, 250), dps);
+            _SpiceLib.DAFWDA(&handle, Arg(&__i1, 128), Arg(&__i2, 250), dps);
 
             if (i != numhan)
             {
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
             }
             else
             {
-                _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104368 /* "SPICE(DAFILLEGWRITE)" */, 20, ok);
             }
 
-            _SpiceLib.DAFWFR(&handle, Arg(&_i1, 2), Arg(&_i2, 6), _text + 5248 /* "NONE" */, 4, Arg(&_i3, 2), Arg(&_i4, 2), Arg(&_i5, 1205));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+            _SpiceLib.DAFWFR(&handle, Arg(&__i1, 2), Arg(&__i2, 6), __text + 5248 /* "NONE" */, 4, Arg(&__i3, 2), Arg(&__i4, 2), Arg(&__i5, 1205));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
         }
 
         //
         // Close the files.
         //
-        int _last6 = numhan;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = numhan;
+        for (i = 1; i <= __last6; i += 1)
         {
             _SpiceLib.DAFCLS(&hanlst[i - 1]);
         }
@@ -443,28 +443,28 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104392 /* "Check obsolete DAF routines requiring native" */, 44);
+        _TestUtil.TCASE(__text + 104392 /* "Check obsolete DAF routines requiring native" */, 44);
 
         //
         // Clear the handle list.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, numbff), hanlst);
+        _SpiceLib.CLEARI(Arg(&__i1, numbff), hanlst);
 
         //
         // Open all the non-native files for read access.
         // This should work.
         //
-        int _last7 = numnn;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = numnn;
+        for (i = 1; i <= __last7; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _SpiceLib.DAFOPR(fname, 255, &hanlst[i - 1]);
 
             //
             // Check for the absence of an exception.
             //
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &hanlst[i - 1], _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &hanlst[i - 1], __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
@@ -477,24 +477,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &hanlst[numhan - 1], _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &hanlst[numhan - 1], __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Loop over all non-native files, checking for the appropriate
         // exceptions.
         //
-        int _last8 = numnn;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = numnn;
+        for (i = 1; i <= __last8; i += 1)
         {
             handle = hanlst[i - 1];
 
-            _SpiceLib.DAFRDA(&handle, Arg(&_i1, 128), Arg(&_i2, 250), dps);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
+            _SpiceLib.DAFRDA(&handle, Arg(&__i1, 128), Arg(&__i2, 250), dps);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
 
-            _SpiceLib.DAFRDR(&handle, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 128), dps, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+            _SpiceLib.DAFRDR(&handle, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__i3, 128), dps, &found);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
         }
 
         //
@@ -502,18 +502,18 @@ public unsafe partial class TSpiceMain
         //
         handle = hanlst[numhan - 1];
 
-        _SpiceLib.DAFRDA(&handle, Arg(&_i1, 385), Arg(&_i2, 390), dps);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFRDA(&handle, Arg(&__i1, 385), Arg(&__i2, 390), dps);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DAFRDR(&handle, Arg(&_i1, 4), Arg(&_i2, 2), Arg(&_i3, 10), dps, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.DAFRDR(&handle, Arg(&__i1, 4), Arg(&__i2, 2), Arg(&__i3, 10), dps, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Close the files.
         //
-        int _last9 = numhan;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = numhan;
+        for (i = 1; i <= __last9; i += 1)
         {
             _SpiceLib.DAFCLS(&hanlst[i - 1]);
         }
@@ -521,7 +521,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104440 /* "Check native NULL BFFID File Records Load" */, 41);
+        _TestUtil.TCASE(__text + 104440 /* "Check native NULL BFFID File Records Load" */, 41);
 
         //
         // Note: This test modifies the file record of the file
@@ -536,19 +536,19 @@ public unsafe partial class TSpiceMain
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 104488 /* "OPEN IOSTAT" */, 11, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 104488 /* "OPEN IOSTAT" */, 11, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Read the file record into the CHARS buffer.
         //
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.F_DAFNN.Value, unit, record: 1);
-        _reader1.Read(chars, 1024, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.F_DAFNN.Value, unit, record: 1);
+        __reader1.Read(chars, 1024, 1);
+        iostat = __reader1.End();
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 104504 /* "READ IOSTAT" */, 11, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 104504 /* "READ IOSTAT" */, 11, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Replace the BFF ID with nulls.
@@ -558,14 +558,14 @@ public unsafe partial class TSpiceMain
             *(chars + i - 1) = *ToCharacter(0);
         }
 
-        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.F_DAFNN.Value, unit, record: 1);
-        _writer2.Write(chars, 1024, 1);
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginUnformattedWrite(ProgramUnits.F_DAFNN.Value, unit, record: 1);
+        __writer2.Write(chars, 1024, 1);
+        iostat = __writer2.End();
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 104520 /* "WRITE IOSTAT" */, 12, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 104520 /* "WRITE IOSTAT" */, 12, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close the file.
@@ -575,7 +575,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for any exceptions; there should be none.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Attempt to open the file with DAFOPR.
@@ -585,7 +585,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception; again we expect none.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the file and try DAFOPW.
@@ -600,7 +600,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for any exceptions; again we expect none.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the file.
@@ -610,10 +610,10 @@ public unsafe partial class TSpiceMain
         //
         // Clean up by removing the test files.
         //
-        int _last11 = numnn;
-        for (i = 1; i <= _last11; i += 1)
+        int __last11 = numnn;
+        for (i = 1; i <= __last11; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
         }
 
@@ -630,14 +630,14 @@ public unsafe partial class TSpiceMain
     private void _F_DAFNN_scoped(int* ok)
     {
         // F_DAFNN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _F_DAFNN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

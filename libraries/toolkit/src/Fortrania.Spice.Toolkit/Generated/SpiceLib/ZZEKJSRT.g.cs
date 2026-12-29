@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKJSRT()
     {
-        byte* _state = _stateMemory.Allocate(12250000);
-        _state_ZZEKJSRT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(12250000);
+        _state_ZZEKJSRT = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKJSRT ( EK, join row set union sort )
@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int jrcidx = 2;
         const int jtcidx = 3;
         const int limit1 = 250000;
@@ -368,16 +368,16 @@ public unsafe partial class SpiceLib
         const int @int = 3;
         const int eqasnd = 0;
         const int le = 4;
-        byte* _state = _state_ZZEKJSRT;
-        if (_state == null)
+        byte* __state = _state_ZZEKJSRT;
+        if (__state == null)
         {
-            _state = _load_ZZEKJSRT();
+            __state = _load_ZZEKJSRT();
         }
-        byte* cdat = _state + 0;
-        byte* nf = _state + 8000000;
-        double* ddat = (double*)(_state + 8250000);
-        int* idat = (int*)(_state + 10250000);
-        int* ordvec = (int*)(_state + 11250000);
+        byte* cdat = __state + 0;
+        byte* nf = __state + 8000000;
+        double* ddat = (double*)(__state + 8250000);
+        int* idat = (int*)(__state + 10250000);
+        int* ordvec = (int*)(__state + 11250000);
         int addrj = 0;
         int addrjg = 0;
         int cprime = 0;
@@ -398,22 +398,22 @@ public unsafe partial class SpiceLib
         int row = 0;
         int rj = 0;
         int rjg = 0;
-        byte* _locals = _region.Start + 131240;
+        byte* __locals = _region.Start + 131240;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        int* rowvec = (int*)_locals;
-        int* rvecj = (int*)(_locals + 44);
-        int* rvecjg = (int*)(_locals + 88);
+        int* rowvec = (int*)__locals;
+        int* rvecj = (int*)(__locals + 44);
+        int* rvecjg = (int*)(__locals + 88);
         int rvsize = 0;
         int rwvbas = 0;
         int seg = 0;
-        int* segvec = (int*)(_locals + 132);
+        int* segvec = (int*)(__locals + 132);
         int sgvbas = 0;
-        int* svecj = (int*)(_locals + 172);
-        int* svecjg = (int*)(_locals + 212);
+        int* svecj = (int*)(__locals + 172);
+        int* svecjg = (int*)(__locals + 212);
         int svsize = 0;
         int tabloc = 0;
         int tprime = 0;
@@ -424,8 +424,8 @@ public unsafe partial class SpiceLib
         int nfjg = 0;
         int @null = 0;
         int trunc = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         static bool intle(bool n1, bool n2, int i1, int i2) => n1 || ((!(n1 || n2)) && (i1 <= i2));
         static bool intge(bool n1, bool n2, int i1, int i2) => n2 || ((!(n1 || n2)) && (i1 >= i2));
         static bool inteq(bool n1, bool n2, int i1, int i2) => (n1 && n2) || ((!(n1 || n2)) && (i1 == i2));
@@ -447,7 +447,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+            _CHKIN_core(__text + 182920 /* "ZZEKJSRT" */, 8);
         }
 
         //
@@ -455,10 +455,10 @@ public unsafe partial class SpiceLib
         //
         if (*norder < 1)
         {
-            SETMSG(_text + 182936 /* "Number of order-by columns must be positive but was #." */, 54);
-            _ERRINT_core(_text + 992 /* "#" */, 1, norder);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+            SETMSG(__text + 182936 /* "Number of order-by columns must be positive but was #." */, 54);
+            _ERRINT_core(__text + 992 /* "#" */, 1, norder);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 182920 /* "ZZEKJSRT" */, 8);
             return;
         }
 
@@ -480,8 +480,8 @@ public unsafe partial class SpiceLib
         //
         nrows = 0;
 
-        int _last1 = *njrs;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *njrs;
+        for (i = 1; i <= __last1; i += 1)
         {
             nrloc = ubases[i - 1] + jrcidx;
 
@@ -509,16 +509,16 @@ public unsafe partial class SpiceLib
         // the locations of these vectors.
         //
         ZZEKVSET(njrs, ubases);
-        ZZEKVCAL(Arg(&_i1, 1), &rwvbas, &sgvbas);
-        ZZEKSRD(Arg(&_i1, sgvbas + 1), Arg(&_i2, sgvbas + svsize), segvec);
+        ZZEKVCAL(Arg(&__i1, 1), &rwvbas, &sgvbas);
+        ZZEKSRD(Arg(&__i1, sgvbas + 1), Arg(&__i2, sgvbas + svsize), segvec);
 
         tprime = otabs[0];
         cprime = ocols[0];
         seg = segvec[tprime - 1];
         colptr = stdtpt[seg - 1];
 
-        int _last2 = cprime;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = cprime;
+        for (i = 2; i <= __last2; i += 1)
         {
             colptr = LNKNXT(&colptr, dtpool);
         }
@@ -557,27 +557,27 @@ public unsafe partial class SpiceLib
             trunc = 0;
             prvbas = -1;
 
-            int _last3 = nrows;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = nrows;
+            for (i = 1; i <= __last3; i += 1)
             {
                 ZZEKVCAL(&i, &rwvbas, &sgvbas);
 
                 if ((i == 1) || (sgvbas != prvbas))
                 {
-                    ZZEKSRD(Arg(&_i1, sgvbas + 1), Arg(&_i2, sgvbas + svsize), segvec);
+                    ZZEKSRD(Arg(&__i1, sgvbas + 1), Arg(&__i2, sgvbas + svsize), segvec);
 
                     seg = segvec[tprime - 1];
                     handle = sthan[seg - 1];
                     colptr = stdtpt[seg - 1];
 
-                    int _last4 = cprime;
-                    for (j = 2; j <= _last4; j += 1)
+                    int __last4 = cprime;
+                    for (j = 2; j <= __last4; j += 1)
                     {
                         colptr = LNKNXT(&colptr, dtpool);
                     }
                 }
 
-                ZZEKSRD(Arg(&_i1, rwvbas + 1), Arg(&_i2, rwvbas + rvsize), rowvec);
+                ZZEKSRD(Arg(&__i1, rwvbas + 1), Arg(&__i2, rwvbas + rvsize), rowvec);
 
                 row = rowvec[tprime - 1];
                 eltidx = oelts[cprime - 1];
@@ -588,14 +588,14 @@ public unsafe partial class SpiceLib
 
                     if (!(found != 0))
                     {
-                        SETMSG(_text + 182992 /* "EK = #; SEG = #; ROW = #; COLIDX = #; ELT = #; column entry elt was not found." */, 78);
-                        _ERRHAN_core(_text + 992 /* "#" */, 1, &handle);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &seg);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &row);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtdscs[colptr * 11 - 3]);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eltidx);
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+                        SETMSG(__text + 182992 /* "EK = #; SEG = #; ROW = #; COLIDX = #; ELT = #; column entry elt was not found." */, 78);
+                        _ERRHAN_core(__text + 992 /* "#" */, 1, &handle);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &seg);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &row);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtdscs[colptr * 11 - 3]);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eltidx);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 182920 /* "ZZEKJSRT" */, 8);
                         return;
                     }
 
@@ -607,14 +607,14 @@ public unsafe partial class SpiceLib
 
                     if (!(found != 0))
                     {
-                        SETMSG(_text + 182992 /* "EK = #; SEG = #; ROW = #; COLIDX = #; ELT = #; column entry elt was not found." */, 78);
-                        _ERRHAN_core(_text + 992 /* "#" */, 1, &handle);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &seg);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &row);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtdscs[colptr * 11 - 3]);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eltidx);
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+                        SETMSG(__text + 182992 /* "EK = #; SEG = #; ROW = #; COLIDX = #; ELT = #; column entry elt was not found." */, 78);
+                        _ERRHAN_core(__text + 992 /* "#" */, 1, &handle);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &seg);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &row);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtdscs[colptr * 11 - 3]);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eltidx);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 182920 /* "ZZEKJSRT" */, 8);
                         return;
                     }
                 }
@@ -624,14 +624,14 @@ public unsafe partial class SpiceLib
 
                     if (!(found != 0))
                     {
-                        SETMSG(_text + 182992 /* "EK = #; SEG = #; ROW = #; COLIDX = #; ELT = #; column entry elt was not found." */, 78);
-                        _ERRHAN_core(_text + 992 /* "#" */, 1, &handle);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &seg);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &row);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &dtdscs[colptr * 11 - 3]);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &eltidx);
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+                        SETMSG(__text + 182992 /* "EK = #; SEG = #; ROW = #; COLIDX = #; ELT = #; column entry elt was not found." */, 78);
+                        _ERRHAN_core(__text + 992 /* "#" */, 1, &handle);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &seg);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &row);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &dtdscs[colptr * 11 - 3]);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &eltidx);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 182920 /* "ZZEKJSRT" */, 8);
                         return;
                     }
                 }
@@ -640,10 +640,10 @@ public unsafe partial class SpiceLib
                     //
                     // We must have a bogus column descriptor.
                     //
-                    SETMSG(_text + 183072 /* "Unrecognized data type # for first column." */, 42);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-                    SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-                    _CHKOUT_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+                    SETMSG(__text + 183072 /* "Unrecognized data type # for first column." */, 42);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+                    SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+                    _CHKOUT_core(__text + 182920 /* "ZZEKJSRT" */, 8);
                     return;
                 }
 
@@ -665,8 +665,8 @@ public unsafe partial class SpiceLib
             //
             // Initialize the order vector.
             //
-            int _last5 = nrows;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = nrows;
+            for (i = 1; i <= __last5; i += 1)
             {
                 ordvec[i - 1] = i;
             }
@@ -680,8 +680,8 @@ public unsafe partial class SpiceLib
 
             while (gap > 0)
             {
-                int _last6 = nrows;
-                for (i = gap + 1; i <= _last6; i += 1)
+                int __last6 = nrows;
+                for (i = gap + 1; i <= __last6; i += 1)
                 {
                     j = i - gap;
 
@@ -839,14 +839,14 @@ public unsafe partial class SpiceLib
                         if (brute != 0)
                         {
                             ZZEKVCAL(&rj, &rwvbas, &sgvbas);
-                            ZZEKSRD(Arg(&_i1, sgvbas + 1), Arg(&_i2, sgvbas + svsize), svecj);
-                            ZZEKSRD(Arg(&_i1, rwvbas + 1), Arg(&_i2, rwvbas + rvsize), rvecj);
+                            ZZEKSRD(Arg(&__i1, sgvbas + 1), Arg(&__i2, sgvbas + svsize), svecj);
+                            ZZEKSRD(Arg(&__i1, rwvbas + 1), Arg(&__i2, rwvbas + rvsize), rvecj);
 
                             ZZEKVCAL(&rjg, &rwvbas, &sgvbas);
-                            ZZEKSRD(Arg(&_i1, sgvbas + 1), Arg(&_i2, sgvbas + svsize), svecjg);
-                            ZZEKSRD(Arg(&_i1, rwvbas + 1), Arg(&_i2, rwvbas + rvsize), rvecjg);
+                            ZZEKSRD(Arg(&__i1, sgvbas + 1), Arg(&__i2, sgvbas + svsize), svecjg);
+                            ZZEKSRD(Arg(&__i1, rwvbas + 1), Arg(&__i2, rwvbas + rvsize), rvecjg);
 
-                            jle = _ZZEKVCMP_core(Arg(&_i1, le), norder, otabs, ocols, oelts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, svecj, rvecj, svecjg, rvecjg) ? 1 : 0;
+                            jle = _ZZEKVCMP_core(Arg(&__i1, le), norder, otabs, ocols, oelts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, svecj, rvecj, svecjg, rvecjg) ? 1 : 0;
                         }
 
                         //
@@ -895,10 +895,10 @@ public unsafe partial class SpiceLib
             ZZEKSTOP(ordbas);
             ordbas_value = *ordbas;
 
-            int _last7 = nrows;
-            for (i = 1; i <= _last7; i += 1)
+            int __last7 = nrows;
+            for (i = 1; i <= __last7; i += 1)
             {
-                ZZEKSPSH(Arg(&_i1, 1), &i);
+                ZZEKSPSH(Arg(&__i1, 1), &i);
             }
 
             //
@@ -911,8 +911,8 @@ public unsafe partial class SpiceLib
 
             while (gap > 0)
             {
-                int _last8 = nrows;
-                for (i = gap + 1; i <= _last8; i += 1)
+                int __last8 = nrows;
+                for (i = gap + 1; i <= __last8; i += 1)
                 {
                     j = i - gap;
 
@@ -924,21 +924,21 @@ public unsafe partial class SpiceLib
                         // Set the indices of the Jth and JGth
                         // row vectors, as indicated by the order vector.
                         //
-                        ZZEKSRD(Arg(&_i1, ordbas_value + j), Arg(&_i2, ordbas_value + j), &rj);
-                        ZZEKSRD(Arg(&_i1, ordbas_value + jg), Arg(&_i2, ordbas_value + jg), &rjg);
+                        ZZEKSRD(Arg(&__i1, ordbas_value + j), Arg(&__i2, ordbas_value + j), &rj);
+                        ZZEKSRD(Arg(&__i1, ordbas_value + jg), Arg(&__i2, ordbas_value + jg), &rjg);
 
                         //
                         // Compare the two row vectors.
                         //
                         ZZEKVCAL(&rj, &rwvbas, &sgvbas);
-                        ZZEKSRD(Arg(&_i1, sgvbas + 1), Arg(&_i2, sgvbas + svsize), svecj);
-                        ZZEKSRD(Arg(&_i1, rwvbas + 1), Arg(&_i2, rwvbas + rvsize), rvecj);
+                        ZZEKSRD(Arg(&__i1, sgvbas + 1), Arg(&__i2, sgvbas + svsize), svecj);
+                        ZZEKSRD(Arg(&__i1, rwvbas + 1), Arg(&__i2, rwvbas + rvsize), rvecj);
 
                         ZZEKVCAL(&rjg, &rwvbas, &sgvbas);
-                        ZZEKSRD(Arg(&_i1, sgvbas + 1), Arg(&_i2, sgvbas + svsize), svecjg);
-                        ZZEKSRD(Arg(&_i1, rwvbas + 1), Arg(&_i2, rwvbas + rvsize), rvecjg);
+                        ZZEKSRD(Arg(&__i1, sgvbas + 1), Arg(&__i2, sgvbas + svsize), svecjg);
+                        ZZEKSRD(Arg(&__i1, rwvbas + 1), Arg(&__i2, rwvbas + rvsize), rvecjg);
 
-                        if (_ZZEKVCMP_core(Arg(&_i1, le), norder, otabs, ocols, oelts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, svecj, rvecj, svecjg, rvecjg))
+                        if (_ZZEKVCMP_core(Arg(&__i1, le), norder, otabs, ocols, oelts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, svecj, rvecj, svecjg, rvecjg))
                         {
                             j = 0;
                         }
@@ -974,7 +974,7 @@ public unsafe partial class SpiceLib
         // We've sorted the row numbers, no matter how many there were.
         //
 
-        _CHKOUT_core(_text + 182920 /* "ZZEKJSRT" */, 8);
+        _CHKOUT_core(__text + 182920 /* "ZZEKJSRT" */, 8);
         return;
     }
 
@@ -982,14 +982,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKJSRT_scoped(int* njrs, int* ubases, int* norder, int* otabs, int* ocols, int* oelts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* ordbas)
     {
         // ZZEKJSRT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKJSRT_core(njrs, ubases, norder, otabs, ocols, oelts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, ordbas);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

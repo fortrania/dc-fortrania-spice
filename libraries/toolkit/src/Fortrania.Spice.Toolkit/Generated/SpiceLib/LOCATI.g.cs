@@ -345,7 +345,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int last = 0;
         int nfree = 0;
         int psize = 0;
@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int idsz_value = *idsz;
         int at_value = *at;
-        CHKIN(_text + 83376 /* "LOCATI" */, 6);
+        CHKIN(__text + 83376 /* "LOCATI" */, 6);
 
         //
         // We begin by looking through the list of items at our disposal.
@@ -377,28 +377,28 @@ public unsafe partial class SpiceLib
             LNKAN(pool, at);
             at_value = *at;
 
-            int _last1 = idsz_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = idsz_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 list[i + (at_value - 1) * (idsz_value) - 1] = id[i - 1];
             }
 
             *presnt = 0;
 
-            CHKOUT(_text + 83376 /* "LOCATI" */, 6);
+            CHKOUT(__text + 83376 /* "LOCATI" */, 6);
             *at = at_value;
             return;
         }
 
         if (at_value <= 0 || at_value > psize)
         {
-            SETMSG(_text + 83384 /* "The input value for the head of the ID address linked list is out of bounds. It should be between 0 and #. The value supplied was #." */, 132);
-            ERRINT(_text + 992 /* "#" */, 1, &psize);
+            SETMSG(__text + 83384 /* "The input value for the head of the ID address linked list is out of bounds. It should be between 0 and #. The value supplied was #." */, 132);
+            ERRINT(__text + 992 /* "#" */, 1, &psize);
             *at = at_value;
-            ERRINT(_text + 992 /* "#" */, 1, at);
+            ERRINT(__text + 992 /* "#" */, 1, at);
             at_value = *at;
-            SIGERR(_text + 83520 /* "SPICE(ADDRESSOUTOFBOUNDS)" */, 25);
-            CHKOUT(_text + 83376 /* "LOCATI" */, 6);
+            SIGERR(__text + 83520 /* "SPICE(ADDRESSOUTOFBOUNDS)" */, 25);
+            CHKOUT(__text + 83376 /* "LOCATI" */, 6);
             *at = at_value;
             return;
         }
@@ -519,7 +519,7 @@ public unsafe partial class SpiceLib
                 at_value = *at;
             }
 
-            CHKOUT(_text + 83376 /* "LOCATI" */, 6);
+            CHKOUT(__text + 83376 /* "LOCATI" */, 6);
             *at = at_value;
             return;
         }
@@ -540,8 +540,8 @@ public unsafe partial class SpiceLib
             // Allocate a free node and put our ID at the NEW address.
             //
             LNKAN(pool, &@new);
-            int _last2 = idsz_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = idsz_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 list[i + (@new - 1) * (idsz_value) - 1] = id[i - 1];
             }
@@ -562,8 +562,8 @@ public unsafe partial class SpiceLib
             //
             last = -pool[head * 2 + 11];
 
-            int _last3 = idsz_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = idsz_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 list[i + (last - 1) * (idsz_value) - 1] = id[i - 1];
             }
@@ -578,7 +578,7 @@ public unsafe partial class SpiceLib
             at_value = last;
         }
 
-        CHKOUT(_text + 83376 /* "LOCATI" */, 6);
+        CHKOUT(__text + 83376 /* "LOCATI" */, 6);
         *at = at_value;
         return;
     }

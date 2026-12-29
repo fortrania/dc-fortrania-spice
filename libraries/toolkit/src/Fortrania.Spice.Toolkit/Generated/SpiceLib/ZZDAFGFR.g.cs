@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDAFGFR()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* first = (int*)(_state + 36);
+        byte* __state = _stateMemory.Allocate(40);
+        int* first = (int*)(__state + 36);
         first[0] = 1;
-        _state_ZZDAFGFR = _state;
-        return _state;
+        _state_ZZDAFGFR = __state;
+        return __state;
     }
 
     // $Procedure ZZDAFGFR ( Private --- DAF Get File Record )
@@ -258,32 +258,32 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numbff = 4;
         const int frlocr = 1;
         const int idwlen = 8;
         const int ifnstr = 17;
         const int ifnlen = 60;
         const int inlen = 4;
-        byte* _state = _state_ZZDAFGFR;
-        if (_state == null)
+        byte* __state = _state_ZZDAFGFR;
+        if (__state == null)
         {
-            _state = _load_ZZDAFGFR();
+            __state = _load_ZZDAFGFR();
         }
-        byte* strbff = _state + 0;
-        int* natbff = (int*)(_state + 32);
-        int* first = (int*)(_state + 36);
-        byte* _locals = _region.Start + 150992;
+        byte* strbff = __state + 0;
+        int* natbff = (int*)(__state + 32);
+        int* first = (int*)(__state + 36);
+        byte* __locals = _region.Start + 150992;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1360];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1360];
+            __locals = __onStack;
         }
-        byte* chrbuf = _locals;
-        byte* fname = _locals + 1024;
-        byte* locidw = _locals + 1279;
-        byte* locifn = _locals + 1287;
-        byte* tmpstr = _locals + 1347;
+        byte* chrbuf = __locals;
+        byte* fname = __locals + 1024;
+        byte* locidw = __locals + 1279;
+        byte* locifn = __locals + 1287;
+        byte* tmpstr = __locals + 1347;
         int cindex = 0;
         int i = 0;
         int iamh = 0;
@@ -297,7 +297,7 @@ public unsafe partial class SpiceLib
         int locni = 0;
         int lun = 0;
         int locfnd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int natbff_value = *natbff;
         int first_value = *first;
@@ -313,7 +313,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+            _CHKIN_core(__text + 157312 /* "ZZDAFGFR" */, 8);
         }
 
         //
@@ -327,24 +327,24 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= numbff; i += 1)
             {
-                _ZZDDHGSD_core(_text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
+                _ZZDDHGSD_core(__text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
             }
 
             //
             // Fetch the native binary file format and determine its
             // integer code.
             //
-            ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
+            ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
             UCASE(tmpstr, 8, tmpstr, 8);
 
-            natbff_value = ISRCHC(tmpstr, 8, Arg(&_i1, numbff), strbff, 8);
+            natbff_value = ISRCHC(tmpstr, 8, Arg(&__i1, numbff), strbff, 8);
 
             if (natbff_value == 0)
             {
-                SETMSG(_text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tmpstr, 8);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+                SETMSG(__text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tmpstr, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -372,10 +372,10 @@ public unsafe partial class SpiceLib
 
         if (!(locfnd != 0))
         {
-            SETMSG(_text + 157144 /* "Unable to locate file associated with HANDLE, #.  The most likely cause of this is the file that you are trying to read has been closed." */, 136);
-            _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 157288 /* "SPICE(HANDLENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+            SETMSG(__text + 157144 /* "Unable to locate file associated with HANDLE, #.  The most likely cause of this is the file that you are trying to read has been closed." */, 136);
+            _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 157288 /* "SPICE(HANDLENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
             *natbff = natbff_value;
             *first = first_value;
             return;
@@ -385,11 +385,11 @@ public unsafe partial class SpiceLib
         // Now get a logical unit for the handle.  Check FAILED() in
         // case an error occurs.
         //
-        _ZZDDHHLU_core(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &lun);
+        _ZZDDHHLU_core(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &lun);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+            _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
             *natbff = natbff_value;
             *first = first_value;
             return;
@@ -406,15 +406,15 @@ public unsafe partial class SpiceLib
             // In the native case, just read the components of the file
             // record from the file.
             //
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
-            _reader1.Read(locidw, 8, 1);
-            _reader1.Read(&locnd, 4, 4);
-            _reader1.Read(&locni, 4, 4);
-            _reader1.Read(locifn, 60, 1);
-            _reader1.Read(&locfwd, 4, 4);
-            _reader1.Read(&locbwd, 4, 4);
-            _reader1.Read(&locfre, 4, 4);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
+            __reader1.Read(locidw, 8, 1);
+            __reader1.Read(&locnd, 4, 4);
+            __reader1.Read(&locni, 4, 4);
+            __reader1.Read(locifn, 60, 1);
+            __reader1.Read(&locfwd, 4, 4);
+            __reader1.Read(&locbwd, 4, 4);
+            __reader1.Read(&locfre, 4, 4);
+            iostat = __reader1.End();
 
             //
             // Since this routine does not signal any IOSTAT based
@@ -422,7 +422,7 @@ public unsafe partial class SpiceLib
             //
             if (iostat != 0)
             {
-                _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+                _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -437,9 +437,9 @@ public unsafe partial class SpiceLib
             //
             // Read the data record as characters.
             //
-            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
-            _reader2.Read(chrbuf, 1024, 1);
-            iostat = _reader2.End();
+            var __reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
+            __reader2.Read(chrbuf, 1024, 1);
+            iostat = __reader2.End();
 
             //
             // Again, since this routine does not signal any IOSTAT
@@ -447,7 +447,7 @@ public unsafe partial class SpiceLib
             //
             if (iostat != 0)
             {
-                _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+                _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -463,23 +463,23 @@ public unsafe partial class SpiceLib
             // Convert the integer components.
             //
             cindex = idwlen + 1;
-            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&_i1, 1), &locnd);
+            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&__i1, 1), &locnd);
 
             cindex = cindex + inlen;
-            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&_i1, 1), &locni);
+            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&__i1, 1), &locni);
 
             cindex = ifnstr + ifnlen;
-            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&_i1, 1), &locfwd);
+            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&__i1, 1), &locfwd);
 
             cindex = cindex + inlen;
-            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&_i1, 1), &locbwd);
+            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&__i1, 1), &locbwd);
 
             cindex = cindex + inlen;
-            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&_i1, 1), &locfre);
+            _ZZXLATEI_core(&ibff, chrbuf + cindex - 1, cindex + inlen - 1 - cindex + 1, Arg(&__i1, 1), &locfre);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+                _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -500,7 +500,7 @@ public unsafe partial class SpiceLib
         *bward = locbwd;
         *free = locfre;
 
-        _CHKOUT_core(_text + 157312 /* "ZZDAFGFR" */, 8);
+        _CHKOUT_core(__text + 157312 /* "ZZDAFGFR" */, 8);
         *natbff = natbff_value;
         *first = first_value;
         return;
@@ -510,14 +510,14 @@ public unsafe partial class SpiceLib
     private void _ZZDAFGFR_scoped(int* handle, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* found)
     {
         // ZZDAFGFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDAFGFR_core(handle, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

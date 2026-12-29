@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFACU()
     {
-        byte* _state = _stateMemory.Allocate(2000000);
-        _state_DAFACU = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2000000);
+        _state_DAFACU = __state;
+        return __state;
     }
 
     // $Procedure DAFACU ( DAF add comments from a logical unit )
@@ -453,24 +453,24 @@ public unsafe partial class Support
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 2000;
         const int maxpch = 126;
         const int minpch = 32;
-        byte* _state = _state_DAFACU;
-        if (_state == null)
+        byte* __state = _state_DAFACU;
+        if (__state == null)
         {
-            _state = _load_DAFACU();
+            __state = _load_DAFACU();
         }
-        byte* combuf = _state + 0;
-        byte* _locals = _region.Start;
+        byte* combuf = __state + 0;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1064];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1064];
+            __locals = __onStack;
         }
-        byte* ifname = _locals;
-        byte* line = _locals + 60;
+        byte* ifname = __locals;
+        byte* line = __locals + 60;
         int i = 0;
         int intchr = 0;
         int iostat = 0;
@@ -487,7 +487,7 @@ public unsafe partial class Support
         int eof = 0;
         int more = 0;
         int opened = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -498,18 +498,18 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib._CHKIN_core(__text + 5152 /* "DAFACU" */, 6);
         }
 
         //
         // Verify that the DAF file attached to HANDLE is opened with write
         // access.
         //
-        _SpiceLib.DAFSIH(handle, _text + 5160 /* "WRITE" */, 5);
+        _SpiceLib.DAFSIH(handle, __text + 5160 /* "WRITE" */, 5);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
@@ -518,10 +518,10 @@ public unsafe partial class Support
         //
         if (*comlun <= 0)
         {
-            _SpiceLib.SETMSG(_text + 5168 /* "# is not a valid logical unit. Logical units must be positive." */, 62);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, comlun);
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib.SETMSG(__text + 5168 /* "# is not a valid logical unit. Logical units must be positive." */, 62);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, comlun);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
@@ -532,20 +532,20 @@ public unsafe partial class Support
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 5256 /* "The INQUIRE on logical unit # failed. The value of IOSTAT was #." */, 64);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, comlun);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 5328 /* "SPICE(INQUIREFAILED)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib.SETMSG(__text + 5256 /* "The INQUIRE on logical unit # failed. The value of IOSTAT was #." */, 64);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, comlun);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 5328 /* "SPICE(INQUIREFAILED)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
         if (!(opened != 0))
         {
-            _SpiceLib.SETMSG(_text + 5352 /* "There is no open file attached to logical unit #, so no comments could be read." */, 79);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, comlun);
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib.SETMSG(__text + 5352 /* "There is no open file attached to logical unit #, so no comments could be read." */, 79);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, comlun);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
@@ -557,7 +557,7 @@ public unsafe partial class Support
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
@@ -573,7 +573,7 @@ public unsafe partial class Support
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
@@ -584,10 +584,10 @@ public unsafe partial class Support
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 5432 /* "Attempt to open a temporary file failed. IOSTAT = #." */, 52);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
-            _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+            _SpiceLib.SETMSG(__text + 5432 /* "Attempt to open a temporary file failed. IOSTAT = #." */, 52);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
+            _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
             return;
         }
 
@@ -598,7 +598,7 @@ public unsafe partial class Support
         // immediately following the line which contains the begin comments
         // marker.
         //
-        Assign(line, 1000, _text + 48 /* " " */, 1);
+        Assign(line, 1000, __text + 48 /* " " */, 1);
         eof = 0;
         while (!IsEqual(line, 1000, begmrk, begmrk_len))
         {
@@ -608,7 +608,7 @@ public unsafe partial class Support
             if (_SpiceLib.FAILED())
             {
                 _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                 return;
             }
 
@@ -621,11 +621,11 @@ public unsafe partial class Support
             if (eof != 0)
             {
                 _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                _SpiceLib.SETMSG(_text + 5512 /* "The begin comments marker '#' was not found in the comment file '#'." */, 68);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, begmrk, begmrk_len);
-                _SpiceLib._ERRFNM_core(_text + 112 /* "#" */, 1, comlun);
-                _SpiceLib.SIGERR(_text + 5584 /* "SPICE(MARKERNOTFOUND)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                _SpiceLib.SETMSG(__text + 5512 /* "The begin comments marker '#' was not found in the comment file '#'." */, 68);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, begmrk, begmrk_len);
+                _SpiceLib._ERRFNM_core(__text + 112 /* "#" */, 1, comlun);
+                _SpiceLib.SIGERR(__text + 5584 /* "SPICE(MARKERNOTFOUND)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                 return;
             }
         }
@@ -635,8 +635,8 @@ public unsafe partial class Support
         // placing them a buffer at a time into the temporary file.
         // We also scan each line for non printing characters.
         //
-        Assign(line, 1000, _text + 48 /* " " */, 1);
-        if (IsEqual(endmrk, endmrk_len, _text + 48 /* " " */, 1))
+        Assign(line, 1000, __text + 48 /* " " */, 1);
+        if (IsEqual(endmrk, endmrk_len, __text + 48 /* " " */, 1))
         {
             //
             // If the end mark is blank, then we want to go until we hit the
@@ -645,12 +645,12 @@ public unsafe partial class Support
             while (!(eof != 0))
             {
                 numcom = 0;
-                _SpiceLib.READLA(comlun, Arg(&_i1, bufsiz), &numcom, combuf, 1000, &eof);
+                _SpiceLib.READLA(comlun, Arg(&__i1, bufsiz), &numcom, combuf, 1000, &eof);
 
                 if (_SpiceLib.FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                    _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                     return;
                 }
 
@@ -660,16 +660,16 @@ public unsafe partial class Support
                 //
                 if (numcom > 0)
                 {
-                    int _last1 = numcom;
-                    for (i = 1; i <= _last1; i += 1)
+                    int __last1 = numcom;
+                    for (i = 1; i <= __last1; i += 1)
                     {
                         length = _SpiceLib.LASTNB(combuf + (i - 1) * 1000, 1000);
 
                         //
                         // Scan the comment line for non printinig characters.
                         //
-                        int _last2 = length;
-                        for (j = 1; j <= _last2; j += 1)
+                        int __last2 = length;
+                        for (j = 1; j <= __last2; j += 1)
                         {
                             //
                             // Check to see that the characters in the buffer
@@ -682,10 +682,10 @@ public unsafe partial class Support
                             if ((intchr > maxpch) || (intchr < minpch))
                             {
                                 _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                                _SpiceLib.SETMSG(_text + 5608 /* "A nonprinting character was encountered in the comments. Value: #" */, 65);
-                                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &intchr);
-                                _SpiceLib.SIGERR(_text + 5680 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                                _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                                _SpiceLib.SETMSG(__text + 5608 /* "A nonprinting character was encountered in the comments. Value: #" */, 65);
+                                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &intchr);
+                                _SpiceLib.SIGERR(__text + 5680 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                                _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                                 return;
                             }
                         }
@@ -700,7 +700,7 @@ public unsafe partial class Support
                 if (_SpiceLib.FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                    _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                     return;
                 }
             }
@@ -716,12 +716,12 @@ public unsafe partial class Support
             while (more != 0)
             {
                 numcom = 0;
-                _SpiceLib.READLA(comlun, Arg(&_i1, bufsiz), &numcom, combuf, 1000, &eof);
+                _SpiceLib.READLA(comlun, Arg(&__i1, bufsiz), &numcom, combuf, 1000, &eof);
 
                 if (_SpiceLib.FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                    _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                     return;
                 }
 
@@ -755,16 +755,16 @@ public unsafe partial class Support
                 //
                 if (numcom > 0)
                 {
-                    int _last3 = numcom;
-                    for (i = 1; i <= _last3; i += 1)
+                    int __last3 = numcom;
+                    for (i = 1; i <= __last3; i += 1)
                     {
                         length = _SpiceLib.LASTNB(combuf + (i - 1) * 1000, 1000);
 
                         //
                         // Scan the comment line for non printinig characters.
                         //
-                        int _last4 = length;
-                        for (j = 1; j <= _last4; j += 1)
+                        int __last4 = length;
+                        for (j = 1; j <= __last4; j += 1)
                         {
                             //
                             // Check to see that the characters in the buffer
@@ -777,10 +777,10 @@ public unsafe partial class Support
                             if ((intchr > maxpch) || (intchr < minpch))
                             {
                                 _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                                _SpiceLib.SETMSG(_text + 5704 /* "A nonprinting character was encountered in the comment buffer. Value: #" */, 71);
-                                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &intchr);
-                                _SpiceLib.SIGERR(_text + 5680 /* "SPICE(ILLEGALCHARACTER)" */, 23);
-                                _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                                _SpiceLib.SETMSG(__text + 5704 /* "A nonprinting character was encountered in the comment buffer. Value: #" */, 71);
+                                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &intchr);
+                                _SpiceLib.SIGERR(__text + 5680 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                                _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                                 return;
                             }
                         }
@@ -795,7 +795,7 @@ public unsafe partial class Support
                 if (_SpiceLib.FAILED())
                 {
                     _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                    _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                     return;
                 }
 
@@ -808,11 +808,11 @@ public unsafe partial class Support
                 if (more != 0 && eof != 0)
                 {
                     _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                    _SpiceLib.SETMSG(_text + 5776 /* "The end comments marker '#' was not found in the comment file '#'." */, 66);
-                    _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, endmrk, endmrk_len);
-                    _SpiceLib._ERRFNM_core(_text + 112 /* "#" */, 1, comlun);
-                    _SpiceLib.SIGERR(_text + 5584 /* "SPICE(MARKERNOTFOUND)" */, 21);
-                    _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                    _SpiceLib.SETMSG(__text + 5776 /* "The end comments marker '#' was not found in the comment file '#'." */, 66);
+                    _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, endmrk, endmrk_len);
+                    _SpiceLib._ERRFNM_core(__text + 112 /* "#" */, 1, comlun);
+                    _SpiceLib.SIGERR(__text + 5584 /* "SPICE(MARKERNOTFOUND)" */, 21);
+                    _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                     return;
                 }
             }
@@ -830,12 +830,12 @@ public unsafe partial class Support
         //
         if (*insbln != 0 && (ncomr > 0))
         {
-            _SpiceLib.DAFAC(handle, Arg(&_i1, 1), _text + 48 /* " " */, 1);
+            _SpiceLib.DAFAC(handle, Arg(&__i1, 1), __text + 48 /* " " */, 1);
 
             if (_SpiceLib.FAILED())
             {
                 _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                 return;
             }
         }
@@ -858,7 +858,7 @@ public unsafe partial class Support
             //
             // Read in a buffer of comment lines.
             //
-            _SpiceLib.READLA(&scrlun, Arg(&_i1, bufsiz), &numcom, combuf, 1000, &eof);
+            _SpiceLib.READLA(&scrlun, Arg(&__i1, bufsiz), &numcom, combuf, 1000, &eof);
 
             //
             // If we got some, add them to the comment area of the DAF file.
@@ -871,7 +871,7 @@ public unsafe partial class Support
             if (_SpiceLib.FAILED())
             {
                 _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
-                _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
                 return;
             }
         }
@@ -882,7 +882,7 @@ public unsafe partial class Support
         //
         _io.Require(_io.Close(ProgramUnits.DAFACU.Value, scrlun));
 
-        _SpiceLib._CHKOUT_core(_text + 5152 /* "DAFACU" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 5152 /* "DAFACU" */, 6);
         return;
     }
 
@@ -890,14 +890,14 @@ public unsafe partial class Support
     private void _DAFACU_scoped(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
         // DAFACU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,21 +33,21 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPFND()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(12952);
-        int* first = (int*)(_state + 12904);
-        int* thshld = (int*)(_state + 12884);
-        byte* rname = _state + 0;
-        byte* synval = _state + 408;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(12952);
+        int* first = (int*)(__state + 12904);
+        int* thshld = (int*)(__state + 12884);
+        byte* rname = __state + 0;
+        byte* synval = __state + 408;
         first[0] = 1;
         thshld[0] = 200;
-        Assign(rname, 6, _text + 6968 /* "NSPFND" */, 6);
-        for (var _k = 0; _k < 6; _k++)
+        Assign(rname, 6, __text + 6968 /* "NSPFND" */, 6);
+        for (var __k = 0; __k < 6; __k++)
         {
-            Assign(synval + _k * 700, 700, _text + 16 /* " " */, 1);
+            Assign(synval + __k * 700, 700, __text + 16 /* " " */, 1);
         }
-        _state_NSPFND = _state;
-        return _state;
+        _state_NSPFND = __state;
+        return __state;
     }
 
     private static void _NSPFND_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -154,58 +154,58 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nupper = 5;
         const int nsyn = 5;
-        byte* _state = _state_NSPFND;
-        if (_state == null)
+        byte* __state = _state_NSPFND;
+        if (__state == null)
         {
-            _state = _load_NSPFND();
+            __state = _load_NSPFND();
         }
-        byte* rname = _state + 0;
-        byte* synkey = _state + 8;
-        int* synptr = (int*)(_state + 360);
-        byte* synval = _state + 408;
-        byte* bs = _state + 8108;
-        byte* optnam = _state + 8109;
-        byte* copy = _state + 8112;
-        byte* messge = _state + 9136;
-        byte* opttxt = _state + 9936;
-        byte* style = _state + 10176;
-        byte* title = _state + 10256;
-        byte* cols = _state + 10336;
-        byte* query = _state + 11360;
-        byte* format = _state + 12384;
-        int* b = (int*)(_state + 12416);
-        int* center = (int*)(_state + 12420);
-        int* count = (int*)(_state + 12424);
-        int* e = (int*)(_state + 12428);
-        int* every = (int*)(_state + 12432);
-        int* from = (int*)(_state + 12436);
-        int* i = (int*)(_state + 12440);
-        int* idlist = (int*)(_state + 12444);
-        int* k = (int*)(_state + 12848);
-        int* last = (int*)(_state + 12852);
-        int* lradus = (int*)(_state + 12856);
-        int* n = (int*)(_state + 12860);
-        int* nopt = (int*)(_state + 12864);
-        int* num = (int*)(_state + 12868);
-        int* oindnt = (int*)(_state + 12872);
-        int* option = (int*)(_state + 12876);
-        int* r = (int*)(_state + 12880);
-        int* thshld = (int*)(_state + 12884);
-        int* tindnt = (int*)(_state + 12888);
-        int* to = (int*)(_state + 12892);
-        int* uradus = (int*)(_state + 12896);
-        int* disply = (int*)(_state + 12900);
-        int* first = (int*)(_state + 12904);
-        int* found = (int*)(_state + 12908);
-        int* lstat = (int*)(_state + 12912);
-        int* sample = (int*)(_state + 12924);
-        int* select = (int*)(_state + 12928);
-        int* sstat = (int*)(_state + 12932);
-        int* summrz = (int*)(_state + 12944);
-        int _i1 = 0;
+        byte* rname = __state + 0;
+        byte* synkey = __state + 8;
+        int* synptr = (int*)(__state + 360);
+        byte* synval = __state + 408;
+        byte* bs = __state + 8108;
+        byte* optnam = __state + 8109;
+        byte* copy = __state + 8112;
+        byte* messge = __state + 9136;
+        byte* opttxt = __state + 9936;
+        byte* style = __state + 10176;
+        byte* title = __state + 10256;
+        byte* cols = __state + 10336;
+        byte* query = __state + 11360;
+        byte* format = __state + 12384;
+        int* b = (int*)(__state + 12416);
+        int* center = (int*)(__state + 12420);
+        int* count = (int*)(__state + 12424);
+        int* e = (int*)(__state + 12428);
+        int* every = (int*)(__state + 12432);
+        int* from = (int*)(__state + 12436);
+        int* i = (int*)(__state + 12440);
+        int* idlist = (int*)(__state + 12444);
+        int* k = (int*)(__state + 12848);
+        int* last = (int*)(__state + 12852);
+        int* lradus = (int*)(__state + 12856);
+        int* n = (int*)(__state + 12860);
+        int* nopt = (int*)(__state + 12864);
+        int* num = (int*)(__state + 12868);
+        int* oindnt = (int*)(__state + 12872);
+        int* option = (int*)(__state + 12876);
+        int* r = (int*)(__state + 12880);
+        int* thshld = (int*)(__state + 12884);
+        int* tindnt = (int*)(__state + 12888);
+        int* to = (int*)(__state + 12892);
+        int* uradus = (int*)(__state + 12896);
+        int* disply = (int*)(__state + 12900);
+        int* first = (int*)(__state + 12904);
+        int* found = (int*)(__state + 12908);
+        int* lstat = (int*)(__state + 12912);
+        int* sample = (int*)(__state + 12924);
+        int* select = (int*)(__state + 12928);
+        int* sstat = (int*)(__state + 12932);
+        int* summrz = (int*)(__state + 12944);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int count_value = *count;
         int every_value = *every;
@@ -237,9 +237,9 @@ public unsafe partial class InspektMain
             *first = 0;
             *bs = (byte)'@';
 
-            Assign(synval + 6 * 700, 700, _text + 6976 /* "SELECT[select] *[wildcard] FROM[f] (1:)#word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 112);
+            Assign(synval + 6 * 700, 700, __text + 6976 /* "SELECT[select] *[wildcard] FROM[f] (1:)#word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 112);
 
-            Assign(synval + 7 * 700, 700, _text + 7096 /* "SELECT[select] (1:100)#word[columns] FROM[f] (1:)#word[query] (0:2){ ORDER BY (1:100)@word[by]   | WHERE (1:)#word[where] } " */, 124);
+            Assign(synval + 7 * 700, 700, __text + 7096 /* "SELECT[select] (1:100)#word[columns] FROM[f] (1:)#word[query] (0:2){ ORDER BY (1:100)@word[by]   | WHERE (1:)#word[where] } " */, 124);
 
             //
             //
@@ -285,18 +285,18 @@ public unsafe partial class InspektMain
             //
             //
 
-            Assign(synval + 8 * 700, 700, _text + 7224 /* "SAMPLE[sample] @int(1:)[count] (1:1){ SELECT[select] (1:100)@word[columns] | SELECT[select] *[wildcard] } FROM[f] (1:)@word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 191);
+            Assign(synval + 8 * 700, 700, __text + 7224 /* "SAMPLE[sample] @int(1:)[count] (1:1){ SELECT[select] (1:100)@word[columns] | SELECT[select] *[wildcard] } FROM[f] (1:)@word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 191);
 
-            Assign(synval + 9 * 700, 700, _text + 7416 /* "SAMPLE[sample] (1:1){ FIRST[first] @int(1:)[count] | LAST[last] @int(1:)[count] } (1:1){ SELECT[select] (1:100)@word[columns] | SELECT[select] *[wildcard] } FROM[f] (1:)@word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 242);
+            Assign(synval + 9 * 700, 700, __text + 7416 /* "SAMPLE[sample] (1:1){ FIRST[first] @int(1:)[count] | LAST[last] @int(1:)[count] } (1:1){ SELECT[select] (1:100)@word[columns] | SELECT[select] *[wildcard] } FROM[f] (1:)@word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 242);
 
-            Assign(synval + 10 * 700, 700, _text + 7664 /* "SAMPLE[sample] @int(1:)[count] (1:1){ UP TO @int(0:100)[upto] EVERY @int(1:)[every] | UP TO @int(0:100)[upto] | STARTING AT @int(0:100)[starting] EVERY @int(1:)[every] | STARTING AT @int(0:100)[starting] | CENTER AT @int(0:100)[center] EVERY @int(1:)[every] | CENTER AT @int(0:100)[center] | FROM @int(0:100)[from] TO @int(0:100)[to] } (1:1){ SELECT[select] (1:100)@word[columns] | SELECT[select] *[wildcard] } FROM[f] (1:)@word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 496);
+            Assign(synval + 10 * 700, 700, __text + 7664 /* "SAMPLE[sample] @int(1:)[count] (1:1){ UP TO @int(0:100)[upto] EVERY @int(1:)[every] | UP TO @int(0:100)[upto] | STARTING AT @int(0:100)[starting] EVERY @int(1:)[every] | STARTING AT @int(0:100)[starting] | CENTER AT @int(0:100)[center] EVERY @int(1:)[every] | CENTER AT @int(0:100)[center] | FROM @int(0:100)[from] TO @int(0:100)[to] } (1:1){ SELECT[select] (1:100)@word[columns] | SELECT[select] *[wildcard] } FROM[f] (1:)@word[query] (0:2){ ORDER BY (1:100)@word[by] | WHERE (1:)#word[where] } " */, 496);
 
             for (i_value = 1; i_value <= nupper; i_value += 1)
             {
-                _SpiceLib.REPLCH(synval + (i_value + 5) * 700, 700, _text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 700, 700);
+                _SpiceLib.REPLCH(synval + (i_value + 5) * 700, 700, __text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 700, 700);
             }
 
-            _Support.M2INTS(Arg(&_i1, nsyn), synkey, 32, synptr, synval, 700);
+            _Support.M2INTS(Arg(&__i1, nsyn), synkey, 32, synptr, synval, 700);
         }
 
         //
@@ -320,19 +320,19 @@ public unsafe partial class InspektMain
         // templates first. Get the portion of the input command
         // that corresponds to the "query" portion.
         //
-        *last = _Support.M2HAVE(_text + 8168 /* "query" */, 5);
+        *last = _Support.M2HAVE(__text + 8168 /* "query" */, 5);
 
         *i = i_value;
-        _Support.M2VGET(_text + 8168 /* "query" */, 5, Arg(&_i1, 1), found, b, i);
+        _Support.M2VGET(__text + 8168 /* "query" */, 5, Arg(&__i1, 1), found, b, i);
         i_value = *i;
         *i = i_value;
-        _Support.M2VGET(_text + 8168 /* "query" */, 5, last, found, i, e);
+        _Support.M2VGET(__text + 8168 /* "query" */, 5, last, found, i, e);
         i_value = *i;
 
         Assign(copy, 1024, commnd, commnd_len);
         Assign(query, 1024, commnd + *b - 1, *e - *b + 1);
 
-        NAMXPN(query, 1024, _text + 904 /* "TABLE" */, 5, error, error_len);
+        NAMXPN(query, 1024, __text + 904 /* "TABLE" */, 5, error, error_len);
 
         if (_Support.HAVE(error, error_len))
         {
@@ -351,7 +351,7 @@ public unsafe partial class InspektMain
         *r = _SpiceLib.RTRIM(query, 1024);
 
         _SpiceLib.REPSUB(commnd, commnd_len, b, e, query, *r, commnd, commnd_len);
-        NAMXPN(commnd, commnd_len, _text + 6472 /* "COLUMN" */, 6, error, error_len);
+        NAMXPN(commnd, commnd_len, __text + 6472 /* "COLUMN" */, 6, error, error_len);
 
         if (_Support.HAVE(error, error_len))
         {
@@ -373,7 +373,7 @@ public unsafe partial class InspektMain
         //
         if (!IsEqual(copy, 1024, commnd, commnd_len))
         {
-            _Support.NSPLOG(commnd, commnd_len, Arg(&_i1, 1));
+            _Support.NSPLOG(commnd, commnd_len, Arg(&__i1, 1));
             _Support.M2CHCK(commnd, commnd_len, synkey, 32, synptr, synval, 700, error, error_len);
 
             if (_Support.HAVE(error, error_len))
@@ -407,19 +407,19 @@ public unsafe partial class InspektMain
         // things are going to go from here.
         //
 
-        _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 816 /* "FORMAT" */, 6, n, format, 32);
+        _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 816 /* "FORMAT" */, 6, n, format, 32);
 
-        if (_Support.M2XIST(_text + 8176 /* "wildcard" */, 8))
+        if (_Support.M2XIST(__text + 8176 /* "wildcard" */, 8))
         {
-            Assign(cols, 1024, _text + 880 /* "*" */, 1);
+            Assign(cols, 1024, __text + 880 /* "*" */, 1);
 
-            _Support.M2VGET(_text + 8168 /* "query" */, 5, Arg(&_i1, 1), found, b, e);
+            _Support.M2VGET(__text + 8168 /* "query" */, 5, Arg(&__i1, 1), found, b, e);
             Assign(query, 1024, commnd + *b - 1, *e - *b + 1);
         }
         else
         {
-            _Support.M2GETA(_text + 8192 /* "columns" */, 7, commnd, commnd_len, found, cols, 1024);
-            _Support.M2VGET(_text + 8168 /* "query" */, 5, Arg(&_i1, 1), found, b, e);
+            _Support.M2GETA(__text + 8192 /* "columns" */, 7, commnd, commnd_len, found, cols, 1024);
+            _Support.M2VGET(__text + 8168 /* "query" */, 5, Arg(&__i1, 1), found, b, e);
             Assign(query, 1024, commnd + *b - 1, commnd_len - *b + 1);
         }
 
@@ -443,9 +443,9 @@ public unsafe partial class InspektMain
 
         if (num_value == 0)
         {
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
-            _Support.NSPWLN(_text + 8200 /* "  There were no matches to the supplied query." */, 46);
-            _Support.NSPWLN(_text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
+            _Support.NSPWLN(__text + 8200 /* "  There were no matches to the supplied query." */, 46);
+            _Support.NSPWLN(__text + 16 /* " " */, 1);
 
             _SpiceLib.CHKOUT(rname, 6);
             *every = every_value;
@@ -459,8 +459,8 @@ public unsafe partial class InspektMain
         // Determine what kind of query we have.  Is it a subsample,
         // summarize or straigh selection.
         //
-        *sample = _Support.M2XIST(_text + 8248 /* "sample" */, 6) ? 1 : 0;
-        *summrz = _Support.M2XIST(_text + 8256 /* "summarize" */, 9) ? 1 : 0;
+        *sample = _Support.M2XIST(__text + 8248 /* "sample" */, 6) ? 1 : 0;
+        *summrz = _Support.M2XIST(__text + 8256 /* "summarize" */, 9) ? 1 : 0;
 
         *select = !(*sample != 0 || *summrz != 0) ? 1 : 0;
 
@@ -471,10 +471,10 @@ public unsafe partial class InspektMain
             // All subsamples require the user to supply a number of
             // items to choose from the selection match.
             //
-            _Support.M2GETI(_text + 8272 /* "count" */, 5, commnd, commnd_len, found, count);
+            _Support.M2GETI(__text + 8272 /* "count" */, 5, commnd, commnd_len, found, count);
             count_value = *count;
 
-            if (_Support.M2XIST(_text + 8280 /* "last" */, 4))
+            if (_Support.M2XIST(__text + 8280 /* "last" */, 4))
             {
                 //
                 // In this case we show the last count items.
@@ -483,7 +483,7 @@ public unsafe partial class InspektMain
                 from_value = Math.Max(num_value - count_value + 1, 1);
                 to_value = num_value;
             }
-            else if (_Support.M2XIST(_text + 8288 /* "first" */, 5))
+            else if (_Support.M2XIST(__text + 8288 /* "first" */, 5))
             {
                 //
                 // Here we show the first count.
@@ -492,7 +492,7 @@ public unsafe partial class InspektMain
                 from_value = 1;
                 to_value = Math.Min(count_value, num_value);
             }
-            else if (_Support.M2XIST(_text + 8296 /* "from" */, 4))
+            else if (_Support.M2XIST(__text + 8296 /* "from" */, 4))
             {
                 //
                 // In this case we use the percentiles specified
@@ -500,17 +500,17 @@ public unsafe partial class InspektMain
                 // the skip factor using the count supplied.
                 //
                 *from = from_value;
-                _Support.M2GETI(_text + 8296 /* "from" */, 4, commnd, commnd_len, found, from);
+                _Support.M2GETI(__text + 8296 /* "from" */, 4, commnd, commnd_len, found, from);
                 from_value = *from;
                 *to = to_value;
-                _Support.M2GETI(_text + 8304 /* "to" */, 2, commnd, commnd_len, found, to);
+                _Support.M2GETI(__text + 8304 /* "to" */, 2, commnd, commnd_len, found, to);
                 to_value = *to;
 
                 from_value = 1 + ((num_value - 1) * from_value) / 100;
                 to_value = 1 + ((num_value - 1) * to_value) / 100;
                 every_value = Math.Max(1, (to_value - from_value) / count_value);
             }
-            else if (_Support.M2XIST(_text + 8312 /* "upto" */, 4))
+            else if (_Support.M2XIST(__text + 8312 /* "upto" */, 4))
             {
                 //
                 // In this case, we have want to show some subset
@@ -519,16 +519,16 @@ public unsafe partial class InspektMain
                 every_value = 1;
 
                 *to = to_value;
-                _Support.M2GETI(_text + 8312 /* "upto" */, 4, commnd, commnd_len, found, to);
+                _Support.M2GETI(__text + 8312 /* "upto" */, 4, commnd, commnd_len, found, to);
                 to_value = *to;
                 *every = every_value;
-                _Support.M2GETI(_text + 8320 /* "every" */, 5, commnd, commnd_len, found, every);
+                _Support.M2GETI(__text + 8320 /* "every" */, 5, commnd, commnd_len, found, every);
                 every_value = *every;
 
                 to_value = 1 + ((num_value - 1) * to_value) / 100;
                 from_value = Math.Max(1, to_value - (count_value - 1) * every_value);
             }
-            else if (_Support.M2XIST(_text + 8328 /* "starting" */, 8))
+            else if (_Support.M2XIST(__text + 8328 /* "starting" */, 8))
             {
                 //
                 // Here we want to show samples starting at a specified
@@ -536,16 +536,16 @@ public unsafe partial class InspektMain
                 //
                 every_value = 1;
                 *from = from_value;
-                _Support.M2GETI(_text + 8328 /* "starting" */, 8, commnd, commnd_len, found, from);
+                _Support.M2GETI(__text + 8328 /* "starting" */, 8, commnd, commnd_len, found, from);
                 from_value = *from;
                 *every = every_value;
-                _Support.M2GETI(_text + 8320 /* "every" */, 5, commnd, commnd_len, found, every);
+                _Support.M2GETI(__text + 8320 /* "every" */, 5, commnd, commnd_len, found, every);
                 every_value = *every;
 
                 from_value = 1 + ((num_value - 1) * from_value) / 100;
                 to_value = Math.Min(num_value, from_value + (count_value - 1) * every_value);
             }
-            else if (_Support.M2XIST(_text + 8344 /* "center" */, 6))
+            else if (_Support.M2XIST(__text + 8344 /* "center" */, 6))
             {
                 //
                 // In this case we want to show samples centered about
@@ -553,9 +553,9 @@ public unsafe partial class InspektMain
                 //
                 every_value = 1;
 
-                _Support.M2GETI(_text + 8344 /* "center" */, 6, commnd, commnd_len, found, center);
+                _Support.M2GETI(__text + 8344 /* "center" */, 6, commnd, commnd_len, found, center);
                 *every = every_value;
-                _Support.M2GETI(_text + 8320 /* "every" */, 5, commnd, commnd_len, found, every);
+                _Support.M2GETI(__text + 8320 /* "every" */, 5, commnd, commnd_len, found, every);
                 every_value = *every;
 
                 *center = 1 + ((num_value - 1) * *center) / 100;
@@ -587,7 +587,7 @@ public unsafe partial class InspektMain
             // This is a straight selection.  We need to see if we
             // are going to exceed the deluge warning limit.
             //
-            _Support.BBGETI_1(_text + 864 /* "COPY" */, 4, _text + 8352 /* "REPORTLIMIT" */, 11, k, thshld);
+            _Support.BBGETI_1(__text + 864 /* "COPY" */, 4, __text + 8352 /* "REPORTLIMIT" */, 11, k, thshld);
 
             //
             // And until we have other information, we are going to
@@ -605,17 +605,17 @@ public unsafe partial class InspektMain
             // selection request into a SAMPLE DELUGE LIMIT SELECT ...
             // request.
             //
-            Assign(messge, 800, _text + 8368 /* "There were # matches to the supplied query. The threshold for automatic display is #. " */, 86);
+            Assign(messge, 800, __text + 8368 /* "There were # matches to the supplied query. The threshold for automatic display is #. " */, 86);
 
-            _SpiceLib.REPMI(messge, 800, _text + 704 /* "#" */, 1, num, messge, 800);
+            _SpiceLib.REPMI(messge, 800, __text + 704 /* "#" */, 1, num, messge, 800);
             num_value = *num;
-            _SpiceLib.REPMI(messge, 800, _text + 704 /* "#" */, 1, thshld, messge, 800);
+            _SpiceLib.REPMI(messge, 800, __text + 704 /* "#" */, 1, thshld, messge, 800);
 
-            _Support.NSPGST(_text + 3992 /* "LOG" */, 3, lstat);
-            _Support.NSPIOH(_text + 3992 /* "LOG" */, 3);
+            _Support.NSPGST(__text + 3992 /* "LOG" */, 3, lstat);
+            _Support.NSPIOH(__text + 3992 /* "LOG" */, 3);
 
-            _Support.NSPGST(_text + 4000 /* "SAVE" */, 4, sstat);
-            _Support.NSPIOH(_text + 4000 /* "SAVE" */, 4);
+            _Support.NSPGST(__text + 4000 /* "SAVE" */, 4, sstat);
+            _Support.NSPIOH(__text + 4000 /* "SAVE" */, 4);
 
             _Support.NSPMRG(style, 80);
             *every = every_value;
@@ -630,17 +630,17 @@ public unsafe partial class InspektMain
             num_value = *num;
             to_value = *to;
 
-            Assign(title, 80, _text + 8456 /* "Do you want to display all, some or none?" */, 41);
+            Assign(title, 80, __text + 8456 /* "Do you want to display all, some or none?" */, 41);
             *tindnt = 2;
             *nopt = 3;
             *oindnt = 5;
             *optnam = (byte)'A';
-            Assign(opttxt, 80, _text + 8504 /* "All.  Display all requested items" */, 33);
+            Assign(opttxt, 80, __text + 8504 /* "All.  Display all requested items" */, 33);
             *(optnam + 1) = (byte)'S';
-            Assign(opttxt + 1 * 80, 80, _text + 8544 /* "Some. Display a sub-sample of #." */, 32);
+            Assign(opttxt + 1 * 80, 80, __text + 8544 /* "Some. Display a sub-sample of #." */, 32);
             *(optnam + 2) = (byte)'N';
-            Assign(opttxt + 2 * 80, 80, _text + 8584 /* "None. Discard this query." */, 25);
-            _SpiceLib.REPMI(opttxt + 1 * 80, 80, _text + 704 /* "#" */, 1, thshld, opttxt + 1 * 80, 80);
+            Assign(opttxt + 2 * 80, 80, __text + 8584 /* "None. Discard this query." */, 25);
+            _SpiceLib.REPMI(opttxt + 1 * 80, 80, __text + 704 /* "#" */, 1, thshld, opttxt + 1 * 80, 80);
 
             if (!_Support.BATCH())
             {
@@ -663,15 +663,15 @@ public unsafe partial class InspektMain
                 to_value = 1 + every_value * (*thshld - 1);
             }
 
-            _Support.NSPPST(_text + 3992 /* "LOG" */, 3, lstat);
-            _Support.NSPPST(_text + 4000 /* "SAVE" */, 4, sstat);
+            _Support.NSPPST(__text + 3992 /* "LOG" */, 3, lstat);
+            _Support.NSPPST(__text + 4000 /* "SAVE" */, 4, sstat);
 
             if (!(*disply != 0))
             {
-                _SpiceLib.SUFFIX(_text + 8616 /* "No matching items were displayed. " */, 34, Arg(&_i1, 1), messge, 800);
-                _Support.NSPGST(_text + 8656 /* "SCREEN" */, 6, sstat);
-                _Support.NSPIOH(_text + 8656 /* "SCREEN" */, 6);
-                _Support.NSPWLN(_text + 16 /* " " */, 1);
+                _SpiceLib.SUFFIX(__text + 8616 /* "No matching items were displayed. " */, 34, Arg(&__i1, 1), messge, 800);
+                _Support.NSPGST(__text + 8656 /* "SCREEN" */, 6, sstat);
+                _Support.NSPIOH(__text + 8656 /* "SCREEN" */, 6);
+                _Support.NSPWLN(__text + 16 /* " " */, 1);
                 _Support.NSPMRG(style, 80);
                 *every = every_value;
                 *from = from_value;
@@ -684,7 +684,7 @@ public unsafe partial class InspektMain
                 i_value = *i;
                 num_value = *num;
                 to_value = *to;
-                _Support.NSPPST(_text + 8656 /* "SCREEN" */, 6, sstat);
+                _Support.NSPPST(__text + 8656 /* "SCREEN" */, 6, sstat);
                 _SpiceLib.CHKOUT(rname, 6);
                 *every = every_value;
                 *from = from_value;
@@ -694,7 +694,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        if (IsEqual(format, 32, _text + 8664 /* "DELIMITED" */, 9))
+        if (IsEqual(format, 32, __text + 8664 /* "DELIMITED" */, 9))
         {
             *every = every_value;
             *from = from_value;
@@ -704,7 +704,7 @@ public unsafe partial class InspektMain
             from_value = *from;
             to_value = *to;
         }
-        else if (IsEqual(format, 32, _text + 8680 /* "DELIMITED PRESERVED" */, 19))
+        else if (IsEqual(format, 32, __text + 8680 /* "DELIMITED PRESERVED" */, 19))
         {
             *every = every_value;
             *from = from_value;
@@ -714,7 +714,7 @@ public unsafe partial class InspektMain
             from_value = *from;
             to_value = *to;
         }
-        else if (IsEqual(format, 32, _text + 6912 /* "FLAGGED" */, 7))
+        else if (IsEqual(format, 32, __text + 6912 /* "FLAGGED" */, 7))
         {
             *every = every_value;
             *from = from_value;
@@ -728,7 +728,7 @@ public unsafe partial class InspektMain
             num_value = *num;
             to_value = *to;
         }
-        else if (IsEqual(format, 32, _text + 8704 /* "FLAGGED PRESERVED" */, 17))
+        else if (IsEqual(format, 32, __text + 8704 /* "FLAGGED PRESERVED" */, 17))
         {
             *every = every_value;
             *from = from_value;
@@ -742,7 +742,7 @@ public unsafe partial class InspektMain
             num_value = *num;
             to_value = *to;
         }
-        else if (IsEqual(format, 32, _text + 8728 /* "VERBATIM" */, 8))
+        else if (IsEqual(format, 32, __text + 8728 /* "VERBATIM" */, 8))
         {
             *every = every_value;
             *from = from_value;

@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZTWOVXF()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* seqnce = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* seqnce = (int*)(__state + 0);
         seqnce[0] = 1;
         seqnce[1] = 2;
         seqnce[2] = 3;
         seqnce[3] = 1;
         seqnce[4] = 2;
-        _state_ZZTWOVXF = _state;
-        return _state;
+        _state_ZZTWOVXF = __state;
+        return __state;
     }
 
     // $Procedure ZZTWOVXF ( Two states defining a frame transformation )
@@ -375,26 +375,26 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZTWOVXF;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZTWOVXF;
+        if (__state == null)
         {
-            _state = _load_ZZTWOVXF();
+            __state = _load_ZZTWOVXF();
         }
-        int* seqnce = (int*)(_state + 0);
-        byte* _locals = _region.Start + 144752;
+        int* seqnce = (int*)(__state + 0);
+        byte* __locals = _region.Start + 144752;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* tmpsta = (double*)_locals;
+        double* tmpsta = (double*)__locals;
         int i = 0;
         int i1 = 0;
         int i2 = 0;
         int i3 = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int indexa_value = *indexa;
         int indexp_value = *indexp;
@@ -407,29 +407,29 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 256600 /* "ZZTWOVXF" */, 8);
+        _CHKIN_core(__text + 256600 /* "ZZTWOVXF" */, 8);
 
         //
         // Check for obvious bad inputs.
         //
         if ((Math.Max(indexp_value, indexa_value) > 3) || (Math.Min(indexp_value, indexa_value) < 1))
         {
-            SETMSG(_text + 256616 /* "The definition indices must lie in the range from 1 to 3.  The value of INDEXA was #. The value of INDEXP was #. " */, 113);
-            _ERRINT_core(_text + 992 /* "#" */, 1, indexa);
+            SETMSG(__text + 256616 /* "The definition indices must lie in the range from 1 to 3.  The value of INDEXA was #. The value of INDEXP was #. " */, 113);
+            _ERRINT_core(__text + 992 /* "#" */, 1, indexa);
             indexa_value = *indexa;
-            _ERRINT_core(_text + 992 /* "#" */, 1, indexp);
+            _ERRINT_core(__text + 992 /* "#" */, 1, indexp);
             indexp_value = *indexp;
-            SIGERR(_text + 146136 /* "SPICE(BADINDEX)" */, 15);
-            _CHKOUT_core(_text + 256600 /* "ZZTWOVXF" */, 8);
+            SIGERR(__text + 146136 /* "SPICE(BADINDEX)" */, 15);
+            _CHKOUT_core(__text + 256600 /* "ZZTWOVXF" */, 8);
             return;
         }
         else if (indexa_value == indexp_value)
         {
-            SETMSG(_text + 146152 /* "The values of INDEXA and INDEXP were the same, namely #.  They are required to be different." */, 92);
-            _ERRINT_core(_text + 992 /* "#" */, 1, indexa);
+            SETMSG(__text + 146152 /* "The values of INDEXA and INDEXP were the same, namely #.  They are required to be different." */, 92);
+            _ERRINT_core(__text + 992 /* "#" */, 1, indexa);
             indexa_value = *indexa;
-            SIGERR(_text + 146248 /* "SPICE(UNDEFINEDFRAME)" */, 21);
-            _CHKOUT_core(_text + 256600 /* "ZZTWOVXF" */, 8);
+            SIGERR(__text + 146248 /* "SPICE(UNDEFINEDFRAME)" */, 21);
+            _CHKOUT_core(__text + 256600 /* "ZZTWOVXF" */, 8);
             return;
         }
 
@@ -467,13 +467,13 @@ public unsafe partial class SpiceLib
             //
             _DUCRSS_core(axdef, plndef, &xform[i3 * 6 - 6]);
             _DUCRSS_core(&xform[i3 * 6 - 6], axdef, tmpsta);
-            MOVED(tmpsta, Arg(&_i1, 6), &xform[i2 * 6 - 6]);
+            MOVED(tmpsta, Arg(&__i1, 6), &xform[i2 * 6 - 6]);
         }
         else
         {
             _DUCRSS_core(plndef, axdef, &xform[i2 * 6 - 6]);
             _DUCRSS_core(axdef, &xform[i2 * 6 - 6], tmpsta);
-            MOVED(tmpsta, Arg(&_i1, 6), &xform[i3 * 6 - 6]);
+            MOVED(tmpsta, Arg(&__i1, 6), &xform[i3 * 6 - 6]);
         }
 
         //
@@ -487,9 +487,9 @@ public unsafe partial class SpiceLib
         // The upper right block is the 3x3 zero matrix.
         // The lower right block matches the upper left block.
         //
-        CLEARD(Arg(&_i1, 3), &xform[18]);
-        CLEARD(Arg(&_i1, 3), &xform[24]);
-        CLEARD(Arg(&_i1, 3), &xform[30]);
+        CLEARD(Arg(&__i1, 3), &xform[18]);
+        CLEARD(Arg(&__i1, 3), &xform[24]);
+        CLEARD(Arg(&__i1, 3), &xform[30]);
 
         for (j = 1; j <= 3; j += 1)
         {
@@ -507,13 +507,13 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(&xform[i2 * 6 - 6]))
         {
-            SETMSG(_text + 256736 /* "The direction vectors associated with states AXDEF and PLNDEF are linearly dependent." */, 85);
-            SIGERR(_text + 146336 /* "SPICE(DEPENDENTVECTORS)" */, 23);
-            _CHKOUT_core(_text + 256600 /* "ZZTWOVXF" */, 8);
+            SETMSG(__text + 256736 /* "The direction vectors associated with states AXDEF and PLNDEF are linearly dependent." */, 85);
+            SIGERR(__text + 146336 /* "SPICE(DEPENDENTVECTORS)" */, 23);
+            _CHKOUT_core(__text + 256600 /* "ZZTWOVXF" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 256600 /* "ZZTWOVXF" */, 8);
+        _CHKOUT_core(__text + 256600 /* "ZZTWOVXF" */, 8);
         return;
     }
 
@@ -521,14 +521,14 @@ public unsafe partial class SpiceLib
     private void _ZZTWOVXF_scoped(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
         // ZZTWOVXF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTWOVXF_core(axdef, indexa, plndef, indexp, xform);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

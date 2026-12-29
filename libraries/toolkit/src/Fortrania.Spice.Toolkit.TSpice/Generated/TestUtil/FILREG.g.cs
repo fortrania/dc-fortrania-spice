@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FILREG()
     {
-        byte* _state = _stateMemory.Allocate(25504);
-        _state_FILREG = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(25504);
+        _state_FILREG = __state;
+        return __state;
     }
 
     // $Procedure      FILREG ( File Registry )
@@ -188,22 +188,22 @@ public unsafe partial class TestUtil
     //
     public void TFILES(byte* file, int file_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxfil = 100;
-        byte* _state = _state_FILREG;
-        if (_state == null)
+        byte* __state = _state_FILREG;
+        if (__state == null)
         {
-            _state = _load_FILREG();
+            __state = _load_FILREG();
         }
-        byte* files = _state + 0;
-        int* nfile = (int*)(_state + 25500);
+        byte* files = __state + 0;
+        int* nfile = (int*)(__state + 25500);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nfile_value = *nfile;
 
         //
         // Don't register files when we are in DEBUGGING mode.
         //
-        if (ISON(_text + 6440 /* "DEBUGGING" */, 9))
+        if (ISON(__text + 6440 /* "DEBUGGING" */, 9))
         {
             *nfile = nfile_value;
             return;
@@ -224,19 +224,19 @@ public unsafe partial class TestUtil
     //
     public void KFILES()
     {
-        byte* _state = _state_FILREG;
-        if (_state == null)
+        byte* __state = _state_FILREG;
+        if (__state == null)
         {
-            _state = _load_FILREG();
+            __state = _load_FILREG();
         }
-        byte* files = _state + 0;
-        int* nfile = (int*)(_state + 25500);
+        byte* files = __state + 0;
+        int* nfile = (int*)(__state + 25500);
         int i = 0;
         int r = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nfile_value = *nfile;
-        int _last1 = nfile_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nfile_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             r = _SpiceLib.RTRIM(files + (i - 1) * 255, 255);
             KILFIL(files + (i - 1) * 255, r);

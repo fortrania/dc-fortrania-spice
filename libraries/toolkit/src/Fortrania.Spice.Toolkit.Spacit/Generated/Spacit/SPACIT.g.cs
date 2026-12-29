@@ -33,33 +33,33 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPACIT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1280);
-        byte* maintl = _state + 824;
-        byte* mainvl = _state + 1088;
-        byte* maintx = _state + 848;
-        byte* mainnm = _state + 815;
-        Assign(maintl, 20, _text + 1744 /* "SPACIT Options      " */, 20);
-        Assign(mainvl, 20, _text + 1768 /* "QUIT                " */, 20);
-        Assign(mainvl + 20, 20, _text + 1792 /* "START_LOG_FILE      " */, 20);
-        Assign(mainvl + 40, 20, _text + 1816 /* "TRANSFER_TO_BINARY  " */, 20);
-        Assign(mainvl + 60, 20, _text + 1840 /* "BINARY_TO_TRANSFER  " */, 20);
-        Assign(mainvl + 80, 20, _text + 1864 /* "SUMMARIZE           " */, 20);
-        Assign(mainvl + 100, 20, _text + 1888 /* "READ_COMMENTS       " */, 20);
-        Assign(maintx, 40, _text + 1912 /* "Quit." */, 5);
-        Assign(maintx + 40, 40, _text + 1920 /* "Log SPACIT output to a file." */, 28);
-        Assign(maintx + 80, 40, _text + 1952 /* "Convert transfer file to binary file." */, 37);
-        Assign(maintx + 120, 40, _text + 1992 /* "Convert binary file to transfer file." */, 37);
-        Assign(maintx + 160, 40, _text + 2032 /* "Summarize binary file." */, 22);
-        Assign(maintx + 200, 40, _text + 2056 /* "Read comment area of binary file." */, 33);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1280);
+        byte* maintl = __state + 824;
+        byte* mainvl = __state + 1088;
+        byte* maintx = __state + 848;
+        byte* mainnm = __state + 815;
+        Assign(maintl, 20, __text + 1744 /* "SPACIT Options      " */, 20);
+        Assign(mainvl, 20, __text + 1768 /* "QUIT                " */, 20);
+        Assign(mainvl + 20, 20, __text + 1792 /* "START_LOG_FILE      " */, 20);
+        Assign(mainvl + 40, 20, __text + 1816 /* "TRANSFER_TO_BINARY  " */, 20);
+        Assign(mainvl + 60, 20, __text + 1840 /* "BINARY_TO_TRANSFER  " */, 20);
+        Assign(mainvl + 80, 20, __text + 1864 /* "SUMMARIZE           " */, 20);
+        Assign(mainvl + 100, 20, __text + 1888 /* "READ_COMMENTS       " */, 20);
+        Assign(maintx, 40, __text + 1912 /* "Quit." */, 5);
+        Assign(maintx + 40, 40, __text + 1920 /* "Log SPACIT output to a file." */, 28);
+        Assign(maintx + 80, 40, __text + 1952 /* "Convert transfer file to binary file." */, 37);
+        Assign(maintx + 120, 40, __text + 1992 /* "Convert binary file to transfer file." */, 37);
+        Assign(maintx + 160, 40, __text + 2032 /* "Summarize binary file." */, 22);
+        Assign(maintx + 200, 40, __text + 2056 /* "Read comment area of binary file." */, 33);
         *mainnm = (byte)'Q';
         *(mainnm + 1) = (byte)'L';
         *(mainnm + 2) = (byte)'T';
         *(mainnm + 3) = (byte)'B';
         *(mainnm + 4) = (byte)'S';
         *(mainnm + 5) = (byte)'R';
-        _state_SPACIT = _state;
-        return _state;
+        _state_SPACIT = __state;
+        return __state;
     }
 
     // $Program SPACIT ( SPACIT Utility Program )
@@ -497,31 +497,31 @@ public unsafe partial class SpacitMain
         // Define the main menu option names ...
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncmrcl = 7;
         const int mnopt = 6;
-        byte* _state = _state_SPACIT;
-        if (_state == null)
+        byte* __state = _state_SPACIT;
+        if (__state == null)
         {
-            _state = _load_SPACIT();
+            __state = _load_SPACIT();
         }
-        byte* cmrcl = _state + 0;
-        byte* line = _state + 560;
-        byte* mainnm = _state + 815;
-        byte* maintl = _state + 824;
-        byte* maintx = _state + 848;
-        byte* mainvl = _state + 1088;
-        byte* option = _state + 1208;
-        byte* tkv = _state + 1232;
-        int* iopt = (int*)(_state + 1244);
-        int* loglun = (int*)(_state + 1248);
-        int* r = (int*)(_state + 1252);
-        int* i = (int*)(_state + 1256);
-        int* contnu = (int*)(_state + 1260);
-        int* done = (int*)(_state + 1264);
-        int* found = (int*)(_state + 1268);
-        int* logfil = (int*)(_state + 1272);
-        int _i1 = 0;
+        byte* cmrcl = __state + 0;
+        byte* line = __state + 560;
+        byte* mainnm = __state + 815;
+        byte* maintl = __state + 824;
+        byte* maintx = __state + 848;
+        byte* mainvl = __state + 1088;
+        byte* option = __state + 1208;
+        byte* tkv = __state + 1232;
+        int* iopt = (int*)(__state + 1244);
+        int* loglun = (int*)(__state + 1248);
+        int* r = (int*)(__state + 1252);
+        int* i = (int*)(__state + 1256);
+        int* contnu = (int*)(__state + 1260);
+        int* done = (int*)(__state + 1264);
+        int* found = (int*)(__state + 1268);
+        int* logfil = (int*)(__state + 1272);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int iopt_value = *iopt;
         int r_value = *r;
@@ -532,8 +532,8 @@ public unsafe partial class SpacitMain
         //
         // Register the SPACIT main program with the SPICELIB error handler.
         //
-        _SpiceLib.CHKIN(_text + 2096 /* "SPACIT" */, 6);
-        _SpiceLib.TKVRSN(_text + 2104 /* "TOOLKIT" */, 7, tkv, 12);
+        _SpiceLib.CHKIN(__text + 2096 /* "SPACIT" */, 6);
+        _SpiceLib.TKVRSN(__text + 2104 /* "TOOLKIT" */, 7, tkv, 12);
         r_value = _SpiceLib.RTRIM(tkv, 12);
 
         //
@@ -543,7 +543,7 @@ public unsafe partial class SpacitMain
         // error, display an appropriate message, then call RESET at the
         // end of the loop to continue.
         //
-        _SpiceLib.ERRACT(_text + 2112 /* "SET" */, 3, _text + 2120 /* "RETURN" */, 6);
+        _SpiceLib.ERRACT(__text + 2112 /* "SET" */, 3, __text + 2120 /* "RETURN" */, 6);
 
         //
         // Set the error messages that we want to have displayed. We will
@@ -554,19 +554,19 @@ public unsafe partial class SpacitMain
         // possible to have an error signalled and not see any error
         // information. This is not a very useful thing.
         //
-        _SpiceLib.ERRPRT(_text + 2112 /* "SET" */, 3, _text + 2128 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 2112 /* "SET" */, 3, __text + 2128 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Set up the initial ``commercial'' for when the program is
         // executed.
         //
-        Assign(cmrcl, 80, _text + 696 /* " " */, 1);
-        Assign(cmrcl + 1 * 80, 80, _text + 696 /* " " */, 1);
-        Assign(cmrcl + 2 * 80, 80, _text + 696 /* " " */, 1);
-        Assign(cmrcl + 3 * 80, 80, _text + 2160 /* "    Welcome to SPACIT Version: 7.1.1" */, 36);
-        Concat(cmrcl + 4 * 80, 80).Add(_text + 2200 /* "          (Spice Toolkit " */, 25).Add(tkv, r_value).Add(_text + 2232 /* ")" */, 1).Pad();
-        Assign(cmrcl + 5 * 80, 80, _text + 696 /* " " */, 1);
-        Assign(cmrcl + 6 * 80, 80, _text + 696 /* " " */, 1);
+        Assign(cmrcl, 80, __text + 696 /* " " */, 1);
+        Assign(cmrcl + 1 * 80, 80, __text + 696 /* " " */, 1);
+        Assign(cmrcl + 2 * 80, 80, __text + 696 /* " " */, 1);
+        Assign(cmrcl + 3 * 80, 80, __text + 2160 /* "    Welcome to SPACIT Version: 7.1.1" */, 36);
+        Concat(cmrcl + 4 * 80, 80).Add(__text + 2200 /* "          (Spice Toolkit " */, 25).Add(tkv, r_value).Add(__text + 2232 /* ")" */, 1).Pad();
+        Assign(cmrcl + 5 * 80, 80, __text + 696 /* " " */, 1);
+        Assign(cmrcl + 6 * 80, 80, __text + 696 /* " " */, 1);
 
         //
         // Initialize the body ID to body name mapping by calling BODC2N.
@@ -575,7 +575,7 @@ public unsafe partial class SpacitMain
         // the initialization is hidden as part of the apparent loadin gof
         // the program.
         //
-        _SpiceLib.BODC2N(Arg(&_i1, 0), line, 255, found);
+        _SpiceLib.BODC2N(Arg(&__i1, 0), line, 255, found);
 
         if (_SpiceLib.FAILED())
         {
@@ -583,10 +583,10 @@ public unsafe partial class SpacitMain
             // If anything failed when initializing the body ID code and name
             // tables, then we cannot proceed, so exit.
             //
-            Assign(line, 255, _text + 2240 /* "Error building the NAIF body code and name tables. Cannot continue." */, 67);
-            _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+            Assign(line, 255, __text + 2240 /* "Error building the NAIF body code and name tables. Cannot continue." */, 67);
+            _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
             _SpiceLib.TOSTDO(line, 255);
-            _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
             *r = r_value;
             *i = i_value;
             *contnu = contnu_value;
@@ -630,13 +630,13 @@ public unsafe partial class SpacitMain
             //
             // the option.
             //
-            Assign(option, 20, _text + 696 /* " " */, 1);
+            Assign(option, 20, __text + 696 /* " " */, 1);
 
             //
             // Get the option to be performed from the main menu.
             //
-            _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
-            _Support.GETOPT(maintl, 20, Arg(&_i1, mnopt), mainnm, 1, maintx, 40, iopt);
+            _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
+            _Support.GETOPT(maintl, 20, Arg(&__i1, mnopt), mainnm, 1, maintx, 40, iopt);
             iopt_value = *iopt;
 
             if (_SpiceLib.FAILED())
@@ -651,39 +651,39 @@ public unsafe partial class SpacitMain
             {
                 Assign(option, 20, mainvl + (iopt_value - 1) * 20, 20);
 
-                if (IsEqual(option, 20, _text + 2312 /* "QUIT" */, 4))
+                if (IsEqual(option, 20, __text + 2312 /* "QUIT" */, 4))
                 {
-                    Assign(line, 255, _text + 2320 /* "   Quitting SPACIT." */, 19);
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    Assign(line, 255, __text + 2320 /* "   Quitting SPACIT." */, 19);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, 255);
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
 
                     done_value = 1;
                 }
-                else if (IsEqual(option, 20, _text + 2344 /* "TRANSFER_TO_BINARY" */, 18))
+                else if (IsEqual(option, 20, __text + 2344 /* "TRANSFER_TO_BINARY" */, 18))
                 {
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                     SPAT2B(logfil, loglun);
                 }
-                else if (IsEqual(option, 20, _text + 2368 /* "BINARY_TO_TRANSFER" */, 18))
+                else if (IsEqual(option, 20, __text + 2368 /* "BINARY_TO_TRANSFER" */, 18))
                 {
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                     SPAB2T(logfil, loglun);
                 }
-                else if (IsEqual(option, 20, _text + 2392 /* "SUMMARIZE" */, 9))
+                else if (IsEqual(option, 20, __text + 2392 /* "SUMMARIZE" */, 9))
                 {
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                     SPASUM(logfil, loglun);
                 }
-                else if (IsEqual(option, 20, _text + 2408 /* "READ_COMMENTS" */, 13))
+                else if (IsEqual(option, 20, __text + 2408 /* "READ_COMMENTS" */, 13))
                 {
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                     SPARDC(logfil, loglun);
                 }
-                else if (IsEqual(option, 20, _text + 2424 /* "START_LOG_FILE" */, 14))
+                else if (IsEqual(option, 20, __text + 2424 /* "START_LOG_FILE" */, 14))
                 {
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
-                    SPALOG(_text + 2440 /* VER = "7.1.1" */, 5, logfil, loglun);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
+                    SPALOG(__text + 2440 /* VER = "7.1.1" */, 5, logfil, loglun);
                 }
                 else
                 {
@@ -694,12 +694,12 @@ public unsafe partial class SpacitMain
                     // this case.
                     //
                     contnu_value = 0;
-                    Assign(line, 255, _text + 2448 /* "'#' is not a recognized option." */, 31);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* REPMRK = "#" */, 1, mainvl + (iopt_value - 1) * 20, 20, line, 255);
+                    Assign(line, 255, __text + 2448 /* "'#' is not a recognized option." */, 31);
+                    _SpiceLib.REPMC(line, 255, __text + 656 /* REPMRK = "#" */, 1, mainvl + (iopt_value - 1) * 20, 20, line, 255);
 
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, _SpiceLib.RTRIM(line, 255));
-                    _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 696 /* " " */, 1);
                 }
             }
 
@@ -713,8 +713,8 @@ public unsafe partial class SpacitMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 2096 /* "SPACIT" */, 6);
-        _SpiceLib.BYEBYE(_text + 2480 /* "SUCCESS" */, 7);
+        _SpiceLib.CHKOUT(__text + 2096 /* "SPACIT" */, 6);
+        _SpiceLib.BYEBYE(__text + 2480 /* "SUCCESS" */, 7);
         *r = r_value;
         *i = i_value;
         *contnu = contnu_value;

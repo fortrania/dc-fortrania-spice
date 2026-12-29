@@ -33,31 +33,31 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPKCOR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(176);
-        byte* badcor = _state + 0;
-        byte* corlst = _state + 30;
-        byte* frmlst = _state + 80;
-        Assign(badcor, 5, _text + 141688 /* "S" */, 1);
-        Assign(badcor + 5, 5, _text + 237032 /* "RL" */, 2);
-        Assign(badcor + 10, 5, _text + 352608 /* "RL+S" */, 4);
-        Assign(badcor + 15, 5, _text + 141696 /* "XS" */, 2);
-        Assign(badcor + 20, 5, _text + 352616 /* "XRL" */, 3);
-        Assign(badcor + 25, 5, _text + 352624 /* "XRL+S" */, 5);
-        Assign(corlst, 5, _text + 5248 /* "NONE" */, 4);
-        Assign(corlst + 5, 5, _text + 141624 /* "LT" */, 2);
-        Assign(corlst + 10, 5, _text + 141632 /* "LT+S" */, 4);
-        Assign(corlst + 15, 5, _text + 141656 /* "CN" */, 2);
-        Assign(corlst + 20, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corlst + 25, 5, _text + 141640 /* "XLT" */, 3);
-        Assign(corlst + 30, 5, _text + 141648 /* "XLT+S" */, 5);
-        Assign(corlst + 35, 5, _text + 141672 /* "XCN" */, 3);
-        Assign(corlst + 40, 5, _text + 141680 /* "XCN+S" */, 5);
-        Assign(frmlst, 32, _text /* "J2000" */, 5);
-        Assign(frmlst + 32, 32, _text + 456 /* "ECLIPJ2000" */, 10);
-        Assign(frmlst + 64, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        _state_F_SPKCOR = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(176);
+        byte* badcor = __state + 0;
+        byte* corlst = __state + 30;
+        byte* frmlst = __state + 80;
+        Assign(badcor, 5, __text + 141688 /* "S" */, 1);
+        Assign(badcor + 5, 5, __text + 237032 /* "RL" */, 2);
+        Assign(badcor + 10, 5, __text + 352608 /* "RL+S" */, 4);
+        Assign(badcor + 15, 5, __text + 141696 /* "XS" */, 2);
+        Assign(badcor + 20, 5, __text + 352616 /* "XRL" */, 3);
+        Assign(badcor + 25, 5, __text + 352624 /* "XRL+S" */, 5);
+        Assign(corlst, 5, __text + 5248 /* "NONE" */, 4);
+        Assign(corlst + 5, 5, __text + 141624 /* "LT" */, 2);
+        Assign(corlst + 10, 5, __text + 141632 /* "LT+S" */, 4);
+        Assign(corlst + 15, 5, __text + 141656 /* "CN" */, 2);
+        Assign(corlst + 20, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corlst + 25, 5, __text + 141640 /* "XLT" */, 3);
+        Assign(corlst + 30, 5, __text + 141648 /* "XLT+S" */, 5);
+        Assign(corlst + 35, 5, __text + 141672 /* "XCN" */, 3);
+        Assign(corlst + 40, 5, __text + 141680 /* "XCN+S" */, 5);
+        Assign(frmlst, 32, __text /* "J2000" */, 5);
+        Assign(frmlst + 32, 32, __text + 456 /* "ECLIPJ2000" */, 10);
+        Assign(frmlst + 64, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        _state_F_SPKCOR = __state;
+        return __state;
     }
 
     private static double _F_SPKCOR_passes_T_GETX(object target, double* a1)
@@ -354,7 +354,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nframe = 3;
         const int ncorr = 9;
         const int maxdeg = 12;
@@ -366,35 +366,35 @@ public unsafe partial class TSpiceMain
         const double medium = 1E-10;
         const double low = 0.0001;
         const int nbad = 6;
-        byte* _state = _state_F_SPKCOR;
-        if (_state == null)
+        byte* __state = _state_F_SPKCOR;
+        if (__state == null)
         {
-            _state = _load_F_SPKCOR();
+            __state = _load_F_SPKCOR();
         }
-        byte* badcor = _state + 0;
-        byte* corlst = _state + 30;
-        byte* frmlst = _state + 80;
-        byte* _locals = _region.Start + 1024;
+        byte* badcor = __state + 0;
+        byte* corlst = __state + 30;
+        byte* frmlst = __state + 80;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1264];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals + 1100;
-        byte* @ref = _locals + 1105;
-        byte* timstr = _locals + 1137;
-        byte* title = _locals + 1177;
-        double* acc = (double*)_locals;
-        double* coeffs = (double*)(_locals + 24);
-        double* corpos = (double*)(_locals + 128);
+        byte* abcorr = __locals + 1100;
+        byte* @ref = __locals + 1105;
+        byte* timstr = __locals + 1137;
+        byte* title = __locals + 1177;
+        double* acc = (double*)__locals;
+        double* coeffs = (double*)(__locals + 24);
+        double* corpos = (double*)(__locals + 128);
         double delta = 0;
-        double* derivs = (double*)(_locals + 152);
+        double* derivs = (double*)(__locals + 152);
         double dlt = 0;
         double dlt0 = 0;
         double dlt1 = 0;
-        double* dpcor2 = (double*)(_locals + 176);
-        double* dpcorr = (double*)(_locals + 200);
-        double* dpos = (double*)(_locals + 224);
+        double* dpcor2 = (double*)(__locals + 176);
+        double* dpcorr = (double*)(__locals + 200);
+        double* dpos = (double*)(__locals + 224);
         double et = 0;
         double et0 = 0;
         double halfwn = 0;
@@ -403,21 +403,21 @@ public unsafe partial class TSpiceMain
         double lt0 = 0;
         double lt1 = 0;
         double ltssb = 0;
-        double* partdp = (double*)(_locals + 248);
-        double* pcorr = (double*)(_locals + 560);
-        double* pcorr2 = (double*)(_locals + 584);
-        double* pos = (double*)(_locals + 608);
+        double* partdp = (double*)(__locals + 248);
+        double* pcorr = (double*)(__locals + 560);
+        double* pcorr2 = (double*)(__locals + 584);
+        double* pos = (double*)(__locals + 608);
         double retval = 0;
         double right = 0;
-        double* ssbobs = (double*)(_locals + 632);
-        double* state = (double*)(_locals + 728);
-        double* state0 = (double*)(_locals + 776);
-        double* state1 = (double*)(_locals + 824);
-        double* stobs = (double*)(_locals + 872);
+        double* ssbobs = (double*)(__locals + 632);
+        double* state = (double*)(__locals + 728);
+        double* state0 = (double*)(__locals + 776);
+        double* state1 = (double*)(__locals + 824);
+        double* stobs = (double*)(__locals + 872);
         double t = 0;
         double tdelta = 0;
-        double* work = (double*)(_locals + 920);
-        double* x2s = (double*)(_locals + 1024);
+        double* work = (double*)(__locals + 920);
+        double* x2s = (double*)(__locals + 1024);
         int ac = 0;
         int degree = 0;
         int fr = 0;
@@ -428,32 +428,32 @@ public unsafe partial class TSpiceMain
         int nsamp = 0;
         int obsrvr = 0;
         int target = 0;
-        int* attblk = (int*)(_locals + 1040);
+        int* attblk = (int*)(__locals + 1040);
         int xmit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 352632 /* "F_SPKCOR" */, 8);
+        _TestUtil.TOPEN(__text + 352632 /* "F_SPKCOR" */, 8);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 352648 /* "Create kernel files." */, 20);
+        _TestUtil.TCASE(__text + 352648 /* "Create kernel files." */, 20);
 
-        _TestUtil.KILFIL(_text + 352672 /* SPK = "phoenix.bsp" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.KILFIL(_text + 352688 /* PCK = "phoenix.tpc" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.KILFIL(__text + 352672 /* SPK = "phoenix.bsp" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.KILFIL(__text + 352688 /* PCK = "phoenix.tpc" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 352672 /* SPK = "phoenix.bsp" */, 11, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 352672 /* SPK = "phoenix.bsp" */, 11, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTPCK(_text + 352688 /* PCK = "phoenix.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 352688 /* PCK = "phoenix.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // For improved numeric performance, use a DE-based SPK.
@@ -472,15 +472,15 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 352704 /* "SPKEZ: check Earth-Mars states; frame #, abcorr = #." */, 52);
+                Assign(title, 80, __text + 352704 /* "SPKEZ: check Earth-Mars states; frame #, abcorr = #." */, 52);
 
                 obsrvr = 399;
                 target = 499;
                 Assign(@ref, 32, frmlst + (fr - 1) * 32, 32);
                 Assign(abcorr, 5, corlst + (ac - 1) * 5, 5);
 
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
                 _TestUtil.TCASE(title, 80);
 
@@ -499,31 +499,31 @@ public unsafe partial class TSpiceMain
                 degree = 12;
                 maxn = degree + 1;
 
-                int _last3 = nsamp;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = nsamp;
+                for (i = 1; i <= __last3; i += 1)
                 {
                     et = et0 + (i - 1) * tdelta;
 
                     _SpiceLib.SPKEZ(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Check ZZSPKEZ0: state should match that
                     // from SPKEZ.
                     //
                     _SpiceLib.ZZSPKEZ0(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state0, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKAD_core(_text + 352760 /* "STATE0" */, 6, state0, _text + 1192 /* "=" */, 1, state, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+                    _TestUtil._CHCKAD_core(__text + 352760 /* "STATE0" */, 6, state0, __text + 1192 /* "=" */, 1, state, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
                     //
                     // Check ZZSPKEZ1: state should match that
                     // from SPKEZ.
                     //
                     _SpiceLib.ZZSPKEZ1(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state1, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKAD_core(_text + 352768 /* "STATE1" */, 6, state1, _text + 1192 /* "=" */, 1, state, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+                    _TestUtil._CHCKAD_core(__text + 352768 /* "STATE1" */, 6, state1, __text + 1192 /* "=" */, 1, state, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
                     //
                     // We're going to test each position component of our state
@@ -541,18 +541,18 @@ public unsafe partial class TSpiceMain
                             left = et - halfwn;
                             right = et + halfwn;
 
-                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETX, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETX, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
                         }
                         else if (j == 2)
                         {
-                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETY, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETY, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
                         }
                         else
                         {
-                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETZ, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETZ, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
                         }
 
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Find the derivatives of the current Cheby expansion.
@@ -560,9 +560,9 @@ public unsafe partial class TSpiceMain
                         x2s[0] = et;
                         x2s[1] = halfwn;
 
-                        _SpiceLib.CHBDER(coeffs, Arg(&_i1, maxn - 1), x2s, &et, Arg(&_i2, 1), partdp, derivs);
+                        _SpiceLib.CHBDER(coeffs, Arg(&__i1, maxn - 1), x2s, &et, Arg(&__i2, 1), partdp, derivs);
 
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         pos[0] = derivs[0];
                         dpos[0] = derivs[1];
@@ -579,22 +579,22 @@ public unsafe partial class TSpiceMain
                         // ET.
                         //
                         _SpiceLib.ETCAL(&et, timstr, 40);
-                        Assign(title, 80, _text + 352776 /* "Position component # at ET #." */, 29);
+                        Assign(title, 80, __text + 352776 /* "Position component # at ET #." */, 29);
 
-                        _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &j, title, 80);
-                        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                        _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &j, title, 80);
+                        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
-                        _TestUtil._CHCKSD_core(title, 80, &state[j - 1], _text + 3440 /* "~/" */, 2, &pos[0], Arg(&_d1, tight), ok);
+                        _TestUtil._CHCKSD_core(title, 80, &state[j - 1], __text + 3440 /* "~/" */, 2, &pos[0], Arg(&__d1, tight), ok);
 
                         //
                         // Compare the derivative of the expansion to the
                         // velocity from SPKEZ at ET.
                         //
                         _SpiceLib.ETCAL(&et, timstr, 40);
-                        Assign(title, 80, _text + 352808 /* "Velocity component # at ET #." */, 29);
+                        Assign(title, 80, __text + 352808 /* "Velocity component # at ET #." */, 29);
 
-                        _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &j, title, 80);
-                        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                        _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &j, title, 80);
+                        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
                         //
                         // For velocity components under 1 km/s, check
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
                         //
                         if (Math.Abs(state[j + 3 - 1]) < 1.0)
                         {
-                            _TestUtil._CHCKSD_core(title, 80, &state[j + 3 - 1], _text + 3432 /* "~" */, 1, &dpos[0], Arg(&_d1, abstol), ok);
+                            _TestUtil._CHCKSD_core(title, 80, &state[j + 3 - 1], __text + 3432 /* "~" */, 1, &dpos[0], Arg(&__d1, abstol), ok);
                         }
                         else
                         {
@@ -612,7 +612,7 @@ public unsafe partial class TSpiceMain
                             // the relative error.
                             //
 
-                            _TestUtil._CHCKSD_core(title, 80, &state[j + 3 - 1], _text + 3440 /* "~/" */, 2, &dpos[0], Arg(&_d1, nrsngl), ok);
+                            _TestUtil._CHCKSD_core(title, 80, &state[j + 3 - 1], __text + 3440 /* "~/" */, 2, &dpos[0], Arg(&__d1, nrsngl), ok);
                         }
                     }
 
@@ -647,15 +647,15 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 352840 /* "SPKLTC:  Earth-Mars light time/light time rate; frame #, abcorr = #." */, 68);
+                Assign(title, 80, __text + 352840 /* "SPKLTC:  Earth-Mars light time/light time rate; frame #, abcorr = #." */, 68);
 
                 obsrvr = 399;
                 target = 499;
                 Assign(@ref, 32, frmlst + (fr - 1) * 32, 32);
                 Assign(abcorr, 5, corlst + (ac - 1) * 5, 5);
 
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
                 _TestUtil.TCASE(title, 80);
 
@@ -674,64 +674,64 @@ public unsafe partial class TSpiceMain
                 degree = 12;
                 maxn = degree + 1;
 
-                int _last7 = nsamp;
-                for (i = 1; i <= _last7; i += 1)
+                int __last7 = nsamp;
+                for (i = 1; i <= __last7; i += 1)
                 {
                     et = et0 + (i - 1) * tdelta;
 
                     _SpiceLib.SPKSSB(&obsrvr, &et, @ref, 32, stobs);
                     _SpiceLib.SPKLTC(&target, &et, @ref, 32, abcorr, 5, stobs, state, &lt, &dlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Check SPKEZ: light time (but not state) should
                     // match that from SPKLTC.
                     //
                     _SpiceLib.SPKEZ(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state0, &lt0);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 352912 /* "SPKEZ light time at ET #." */, 25);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    Assign(title, 80, __text + 352912 /* "SPKEZ light time at ET #." */, 25);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
-                    _TestUtil._CHCKSD_core(title, 80, &lt0, _text + 3440 /* "~/" */, 2, &lt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(title, 80, &lt0, __text + 3440 /* "~/" */, 2, &lt, Arg(&__d1, tight), ok);
 
                     //
                     // Check ZZSPKLT0: state, light time, light time rate
                     // all should match those from SPKLTC.
                     //
                     _SpiceLib.ZZSPKLT0(&target, &et, @ref, 32, abcorr, 5, stobs, state0, &lt0, &dlt0);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    Assign(title, 80, _text + 352944 /* "ZZSPKLT0 state at ET #." */, 23);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state0, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 352944 /* "ZZSPKLT0 state at ET #." */, 23);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state0, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
-                    Assign(title, 80, _text + 352968 /* "ZZSPKLT0 light time at ET #." */, 28);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt0, _text + 1192 /* "=" */, 1, &lt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 352968 /* "ZZSPKLT0 light time at ET #." */, 28);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt0, __text + 1192 /* "=" */, 1, &lt, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353000 /* "ZZSPKLT0 light time rate at ET #." */, 33);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt0, _text + 1192 /* "=" */, 1, &dlt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353000 /* "ZZSPKLT0 light time rate at ET #." */, 33);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt0, __text + 1192 /* "=" */, 1, &dlt, Arg(&__d1, 0.0), ok);
 
                     // Check ZZSPKLT1: state, light time, light time rate
                     // all should match those from SPKLTC.
                     //
                     _SpiceLib.ZZSPKLT1(&target, &et, @ref, 32, abcorr, 5, stobs, state1, &lt1, &dlt1);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    Assign(title, 80, _text + 353040 /* "ZZSPKLT1 state at ET #." */, 23);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state1, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353040 /* "ZZSPKLT1 state at ET #." */, 23);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state1, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
-                    Assign(title, 80, _text + 353064 /* "ZZSPKLT1 light time at ET #." */, 28);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt1, _text + 1192 /* "=" */, 1, &lt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353064 /* "ZZSPKLT1 light time at ET #." */, 28);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt1, __text + 1192 /* "=" */, 1, &lt, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353096 /* "ZZSPKLT1 light time rate at ET #." */, 33);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt1, _text + 1192 /* "=" */, 1, &dlt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353096 /* "ZZSPKLT1 light time rate at ET #." */, 33);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt1, __text + 1192 /* "=" */, 1, &dlt, Arg(&__d1, 0.0), ok);
 
                     //
                     // Fit a Cheby expansion of degree MAXDEG to the light time
@@ -741,9 +741,9 @@ public unsafe partial class TSpiceMain
                     left = et - halfwn;
                     right = et + halfwn;
 
-                    _Support.CHBFIT(&_F_SPKCOR_passes_T_GETLT, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                    _Support.CHBFIT(&_F_SPKCOR_passes_T_GETLT, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Find the derivatives of the current Cheby expansion.
@@ -751,9 +751,9 @@ public unsafe partial class TSpiceMain
                     x2s[0] = et;
                     x2s[1] = halfwn;
 
-                    _SpiceLib.CHBDER(coeffs, Arg(&_i1, maxn - 1), x2s, &et, Arg(&_i2, 1), partdp, derivs);
+                    _SpiceLib.CHBDER(coeffs, Arg(&__i1, maxn - 1), x2s, &et, Arg(&__i2, 1), partdp, derivs);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     pos[0] = derivs[0];
                     dpos[0] = derivs[1];
@@ -769,19 +769,19 @@ public unsafe partial class TSpiceMain
                     // Compare the expansion to the light time from SPKLTC at
                     // ET.
                     //
-                    Assign(title, 80, _text + 353136 /* "SPKLTC Light time at ET #." */, 26);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    Assign(title, 80, __text + 353136 /* "SPKLTC Light time at ET #." */, 26);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
-                    _TestUtil._CHCKSD_core(title, 80, &lt, _text + 3440 /* "~/" */, 2, &pos[0], Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(title, 80, &lt, __text + 3440 /* "~/" */, 2, &pos[0], Arg(&__d1, tight), ok);
 
                     //
                     // Compare the derivative of the expansion to the
                     // light time from SPKLTC at ET.
                     //
-                    Assign(title, 80, _text + 353168 /* "SPKLTC Light time rate at ET #." */, 31);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    Assign(title, 80, __text + 353168 /* "SPKLTC Light time rate at ET #." */, 31);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
-                    _TestUtil._CHCKSD_core(title, 80, &dlt, _text + 3440 /* "~/" */, 2, &dpos[0], Arg(&_d1, nrsngl), ok);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt, __text + 3440 /* "~/" */, 2, &dpos[0], Arg(&__d1, nrsngl), ok);
                 }
 
                 //
@@ -811,15 +811,15 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 353200 /* "SPKACS:  Earth-Mars state, light time/rate; frame #, abcorr = #." */, 64);
+                Assign(title, 80, __text + 353200 /* "SPKACS:  Earth-Mars state, light time/rate; frame #, abcorr = #." */, 64);
 
                 obsrvr = 399;
                 target = 499;
                 Assign(@ref, 32, frmlst + (fr - 1) * 32, 32);
                 Assign(abcorr, 5, corlst + (ac - 1) * 5, 5);
 
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
                 _TestUtil.TCASE(title, 80);
 
@@ -830,8 +830,8 @@ public unsafe partial class TSpiceMain
                 nsamp = 24;
                 et0 = 0.0;
 
-                int _last10 = nsamp;
-                for (i = 1; i <= _last10; i += 1)
+                int __last10 = nsamp;
+                for (i = 1; i <= __last10; i += 1)
                 {
                     et = et0 + (i - 1) * tdelta;
 
@@ -839,32 +839,32 @@ public unsafe partial class TSpiceMain
                     // Test SPKACS and its mirror routines:
                     //
                     _SpiceLib.SPKACS(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state, &lt, &dlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.SPKSSB(&obsrvr, &et, @ref, 32, stobs);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.SPKLTC(&target, &et, @ref, 32, abcorr, 5, stobs, state0, &lt0, &dlt0);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    Assign(title, 80, _text + 353272 /* "SPKACS light time at ET #." */, 26);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt, _text + 1192 /* "=" */, 1, &lt0, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353272 /* "SPKACS light time at ET #." */, 26);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt, __text + 1192 /* "=" */, 1, &lt0, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353304 /* "SPKACS light time rate at ET #." */, 31);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt, _text + 1192 /* "=" */, 1, &dlt0, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353304 /* "SPKACS light time rate at ET #." */, 31);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt, __text + 1192 /* "=" */, 1, &dlt0, Arg(&__d1, 0.0), ok);
 
                     //
                     // Check against SPKEZ: state should match that from SPKACS.
                     //
                     _SpiceLib.SPKEZ(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state1, &lt1);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 353336 /* "SPKACS state at ET #." */, 21);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state, _text + 3584 /* "~~/" */, 3, state1, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353336 /* "SPKACS state at ET #." */, 21);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state, __text + 3584 /* "~~/" */, 3, state1, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
                     //
                     // Check against ZZSPKAC0: state, light time, and light
@@ -872,21 +872,21 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.ZZSPKAC0(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state0, &lt0, &dlt0);
 
-                    Assign(title, 80, _text + 353360 /* "ZZSPKAC0 light time at ET #." */, 28);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt0, _text + 1192 /* "=" */, 1, &lt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353360 /* "ZZSPKAC0 light time at ET #." */, 28);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt0, __text + 1192 /* "=" */, 1, &lt, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353392 /* "ZZSPKAC0 light time rate at ET #." */, 33);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt0, _text + 1192 /* "=" */, 1, &dlt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353392 /* "ZZSPKAC0 light time rate at ET #." */, 33);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt0, __text + 1192 /* "=" */, 1, &dlt, Arg(&__d1, 0.0), ok);
 
                     //
                     // Check state from ZZSPKAC0: should match that from SPKACS.
                     //
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 353432 /* "ZZSPKAC0 state at ET #." */, 23);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state0, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353432 /* "ZZSPKAC0 state at ET #." */, 23);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state0, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
                     //
                     // Check against ZZSPKAC1: state, light time, and light
@@ -894,21 +894,21 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.ZZSPKAC1(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state1, &lt1, &dlt1);
 
-                    Assign(title, 80, _text + 353456 /* "ZZSPKAC1 light time at ET #." */, 28);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt1, _text + 1192 /* "=" */, 1, &lt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353456 /* "ZZSPKAC1 light time at ET #." */, 28);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt1, __text + 1192 /* "=" */, 1, &lt, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353488 /* "ZZSPKAC1 light time rate at ET #." */, 33);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt1, _text + 1192 /* "=" */, 1, &dlt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353488 /* "ZZSPKAC1 light time rate at ET #." */, 33);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt1, __text + 1192 /* "=" */, 1, &dlt, Arg(&__d1, 0.0), ok);
 
                     //
                     // Check state from ZZSPKAC1: should match that from SPKACS.
                     //
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 353528 /* "ZZSPKAC1 state at ET #." */, 23);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state1, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353528 /* "ZZSPKAC1 state at ET #." */, 23);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state1, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
                     //
                     // Test SPKAPS and its mirror routines:
@@ -919,75 +919,75 @@ public unsafe partial class TSpiceMain
                     // observer relative to the solar system barycenter.
                     //
                     _SpiceLib.SPKSSB(&obsrvr, &et, @ref, 32, stobs);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _SpiceLib.SPKSSB(&obsrvr, Arg(&_d1, et - 1), @ref, 32, state0);
-                    _SpiceLib.SPKSSB(&obsrvr, Arg(&_d1, et + 1), @ref, 32, state1);
+                    _SpiceLib.SPKSSB(&obsrvr, Arg(&__d1, et - 1), @ref, 32, state0);
+                    _SpiceLib.SPKSSB(&obsrvr, Arg(&__d1, et + 1), @ref, 32, state1);
 
-                    _SpiceLib.QDERIV(Arg(&_i1, 3), &state0[3], &state1[3], Arg(&_d1, 1.0), acc);
+                    _SpiceLib.QDERIV(Arg(&__i1, 3), &state0[3], &state1[3], Arg(&__d1, 1.0), acc);
 
                     //
                     // Call SPKAPS; make sure its outputs are consistent with
                     // those of SPKACS.
                     //
                     _SpiceLib.SPKAPS(&target, &et, @ref, 32, abcorr, 5, stobs, acc, state, &lt, &dlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.SPKACS(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state0, &lt0, &dlt0);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    Assign(title, 80, _text + 353552 /* "SPKAPS light time at ET #." */, 26);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt, _text + 3440 /* "~/" */, 2, &lt0, Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353552 /* "SPKAPS light time at ET #." */, 26);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt, __text + 3440 /* "~/" */, 2, &lt0, Arg(&__d1, tight), ok);
 
-                    Assign(title, 80, _text + 353584 /* "SPKAPS light time rate at ET #." */, 31);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt, _text + 3440 /* "~/" */, 2, &dlt0, Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353584 /* "SPKAPS light time rate at ET #." */, 31);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt, __text + 3440 /* "~/" */, 2, &dlt0, Arg(&__d1, tight), ok);
 
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 353616 /* "SPKAPS state at ET #." */, 21);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state, _text + 3584 /* "~~/" */, 3, state0, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353616 /* "SPKAPS state at ET #." */, 21);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state, __text + 3584 /* "~~/" */, 3, state0, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
                     //
                     // Check against ZZSPKAS0: state, light time, and light
                     // time rate should match those from SPKAPS.
                     //
                     _SpiceLib.ZZSPKAS0(&target, &et, @ref, 32, abcorr, 5, stobs, acc, state, &lt, &dlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    Assign(title, 80, _text + 353640 /* "ZZSPKAS0 light time at ET #." */, 28);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt0, _text + 1192 /* "=" */, 1, &lt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353640 /* "ZZSPKAS0 light time at ET #." */, 28);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt0, __text + 1192 /* "=" */, 1, &lt, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353672 /* "ZZSPKAS0 light time rate at ET #." */, 33);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt0, _text + 1192 /* "=" */, 1, &dlt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353672 /* "ZZSPKAS0 light time rate at ET #." */, 33);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt0, __text + 1192 /* "=" */, 1, &dlt, Arg(&__d1, 0.0), ok);
 
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 353712 /* "ZZSPKAS0 state at ET #." */, 23);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state0, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353712 /* "ZZSPKAS0 state at ET #." */, 23);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state0, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 6), Arg(&__d1, tight), ok);
 
                     //
                     // Check against ZZSPKAS1: state, light time, and light
                     // time rate should match those from SPKAPS.
                     //
                     _SpiceLib.ZZSPKAS1(&target, &et, @ref, 32, abcorr, 5, stobs, acc, state, &lt, &dlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    Assign(title, 80, _text + 353736 /* "ZZSPKAS1 light time at ET #." */, 28);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &lt0, _text + 1192 /* "=" */, 1, &lt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353736 /* "ZZSPKAS1 light time at ET #." */, 28);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &lt0, __text + 1192 /* "=" */, 1, &lt, Arg(&__d1, 0.0), ok);
 
-                    Assign(title, 80, _text + 353768 /* "ZZSPKAS1 light time rate at ET #." */, 33);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKSD_core(title, 80, &dlt0, _text + 1192 /* "=" */, 1, &dlt, Arg(&_d1, 0.0), ok);
+                    Assign(title, 80, __text + 353768 /* "ZZSPKAS1 light time rate at ET #." */, 33);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKSD_core(title, 80, &dlt0, __text + 1192 /* "=" */, 1, &dlt, Arg(&__d1, 0.0), ok);
 
                     _SpiceLib.ETCAL(&et, timstr, 40);
-                    Assign(title, 80, _text + 353808 /* "ZZSPKAS1 state at ET #." */, 23);
-                    _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
-                    _TestUtil._CHCKAD_core(title, 80, state0, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                    Assign(title, 80, __text + 353808 /* "ZZSPKAS1 state at ET #." */, 23);
+                    _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                    _TestUtil._CHCKAD_core(title, 80, state0, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 }
 
                 //
@@ -1016,14 +1016,14 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 353832 /* "ZZSTELAB: Earth-Mars stellar aberration/velocity; frame #, abcorr #." */, 68);
+                Assign(title, 80, __text + 353832 /* "ZZSTELAB: Earth-Mars stellar aberration/velocity; frame #, abcorr #." */, 68);
 
                 obsrvr = 399;
                 target = 499;
                 Assign(@ref, 32, frmlst + (fr - 1) * 32, 32);
                 Assign(abcorr, 5, corlst + (ac - 1) * 5, 5);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-                _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+                _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
                 _TestUtil.TCASE(title, 80);
 
@@ -1033,7 +1033,7 @@ public unsafe partial class TSpiceMain
                 // corrections.
                 //
                 _SpiceLib.ZZPRSCOR(abcorr, 5, attblk);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 xmit = attblk[4] != 0 ? 1 : 0;
 
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
                 // Set up our ephemeris utilities to enable Cheby fitting.
                 //
                 retval = _TestUtil.T_STCINI(&target, @ref, 32, abcorr, 5, &obsrvr);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Take four years' worth of samples, spaced 2 months apart.
@@ -1054,8 +1054,8 @@ public unsafe partial class TSpiceMain
                 maxn = degree + 1;
                 delta = 1.0;
 
-                int _last13 = nsamp;
-                for (i = 1; i <= _last13; i += 1)
+                int __last13 = nsamp;
+                for (i = 1; i <= __last13; i += 1)
                 {
                     et = et0 + (i - 1) * tdelta;
 
@@ -1065,10 +1065,10 @@ public unsafe partial class TSpiceMain
                     // the observer relative to the solar system barycenter.
                     //
                     _SpiceLib.SPKSSB(&obsrvr, &et, @ref, 32, stobs);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.SPKLTC(&target, &et, @ref, 32, abcorr, 5, stobs, state, &lt, &dlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Compute the acceleration of the observer with respect
@@ -1078,11 +1078,11 @@ public unsafe partial class TSpiceMain
                     {
                         t = et + (2 * j - 3) * delta;
 
-                        _SpiceLib.SPKGEO(&obsrvr, &t, @ref, 32, Arg(&_i1, ssb), &ssbobs[j * 6 - 6], &ltssb);
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _SpiceLib.SPKGEO(&obsrvr, &t, @ref, 32, Arg(&__i1, ssb), &ssbobs[j * 6 - 6], &ltssb);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     }
 
-                    _SpiceLib.QDERIV(Arg(&_i1, 3), &ssbobs[3], &ssbobs[9], &delta, acc);
+                    _SpiceLib.QDERIV(Arg(&__i1, 3), &ssbobs[3], &ssbobs[9], &delta, acc);
 
                     //
                     // Get the stellar aberration correction and its time
@@ -1091,7 +1091,7 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.ZZSTELAB(&xmit, acc, &stobs[3], state, pcorr, dpcorr);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Check the stellar aberration offset and its time
@@ -1100,11 +1100,11 @@ public unsafe partial class TSpiceMain
                     //
                     _TestUtil._T_ZZSTELAB_core(&xmit, acc, &stobs[3], state, pcorr2, dpcor2);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKAD_core(_text + 353904 /* "PCORR -0" */, 8, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                    _TestUtil._CHCKAD_core(__text + 353904 /* "PCORR -0" */, 8, pcorr, __text + 3584 /* "~~/" */, 3, pcorr2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
 
-                    _TestUtil._CHCKAD_core(_text + 353920 /* "DPCORR -0" */, 9, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                    _TestUtil._CHCKAD_core(__text + 353920 /* "DPCORR -0" */, 9, dpcorr, __text + 3584 /* "~~/" */, 3, dpcor2, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
 
                     //
                     // Check the stellar aberration offset and its time
@@ -1115,11 +1115,11 @@ public unsafe partial class TSpiceMain
                     //
                     _TestUtil._T_ZZSTLABN_core(&xmit, acc, &stobs[3], state, pcorr2, dpcor2);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKAD_core(_text + 353936 /* "PCORR -1" */, 8, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
+                    _TestUtil._CHCKAD_core(__text + 353936 /* "PCORR -1" */, 8, pcorr, __text + 3584 /* "~~/" */, 3, pcorr2, Arg(&__i1, 3), Arg(&__d1, medium), ok);
 
-                    _TestUtil._CHCKAD_core(_text + 353952 /* "DPCORR -1" */, 9, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, low), ok);
+                    _TestUtil._CHCKAD_core(__text + 353952 /* "DPCORR -1" */, 9, dpcorr, __text + 3584 /* "~~/" */, 3, dpcor2, Arg(&__i1, 3), Arg(&__d1, low), ok);
 
                     //
                     // Check the stellar aberration position offset against
@@ -1137,9 +1137,9 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.VSUB(corpos, state, pcorr2);
                     }
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKAD_core(_text + 353968 /* "PCORR -2" */, 8, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
+                    _TestUtil._CHCKAD_core(__text + 353968 /* "PCORR -2" */, 8, pcorr, __text + 3584 /* "~~/" */, 3, pcorr2, Arg(&__i1, 3), Arg(&__d1, medium), ok);
 
                     //
                     // Fit a Cheby expansion of degree MAXDEG to the each
@@ -1154,18 +1154,18 @@ public unsafe partial class TSpiceMain
                     {
                         if (j == 1)
                         {
-                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETSX, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETSX, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
                         }
                         else if (j == 2)
                         {
-                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETSY, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETSY, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
                         }
                         else
                         {
-                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETSZ, _TestUtil, &left, &right, Arg(&_i1, maxdeg + 1), work, coeffs);
+                            _Support.CHBFIT(&_F_SPKCOR_passes_T_GETSZ, _TestUtil, &left, &right, Arg(&__i1, maxdeg + 1), work, coeffs);
                         }
 
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         //
                         // Find the derivatives of the current Cheby expansion.
@@ -1173,9 +1173,9 @@ public unsafe partial class TSpiceMain
                         x2s[0] = et;
                         x2s[1] = halfwn;
 
-                        _SpiceLib.CHBDER(coeffs, Arg(&_i1, maxn - 1), x2s, &et, Arg(&_i2, 1), partdp, derivs);
+                        _SpiceLib.CHBDER(coeffs, Arg(&__i1, maxn - 1), x2s, &et, Arg(&__i2, 1), partdp, derivs);
 
-                        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                         pos[0] = derivs[0];
                         dpos[0] = derivs[1];
@@ -1191,28 +1191,28 @@ public unsafe partial class TSpiceMain
                         // from ZZSTELAB at ET.
                         //
                         _SpiceLib.ETCAL(&et, timstr, 40);
-                        Assign(title, 80, _text + 352776 /* "Position component # at ET #." */, 29);
+                        Assign(title, 80, __text + 352776 /* "Position component # at ET #." */, 29);
 
-                        _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &j, title, 80);
-                        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                        _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &j, title, 80);
+                        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
-                        _TestUtil._CHCKSD_core(title, 80, &pcorr[j - 1], _text + 3440 /* "~/" */, 2, &pos[0], Arg(&_d1, medium), ok);
+                        _TestUtil._CHCKSD_core(title, 80, &pcorr[j - 1], __text + 3440 /* "~/" */, 2, &pos[0], Arg(&__d1, medium), ok);
 
                         //
                         // Compare the derivative of the expansion to the
                         // velocity from ZZSTELAB at ET.
                         //
                         _SpiceLib.ETCAL(&et, timstr, 40);
-                        Assign(title, 80, _text + 352808 /* "Velocity component # at ET #." */, 29);
+                        Assign(title, 80, __text + 352808 /* "Velocity component # at ET #." */, 29);
 
-                        _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &j, title, 80);
-                        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, timstr, 40, title, 80);
+                        _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &j, title, 80);
+                        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, timstr, 40, title, 80);
 
                         //
                         // The relative error should be less than
                         // 1.D-4.
                         //
-                        _TestUtil._CHCKSD_core(title, 80, &dpcorr[j - 1], _text + 3440 /* "~/" */, 2, &dpos[0], Arg(&_d1, low), ok);
+                        _TestUtil._CHCKSD_core(title, 80, &dpcorr[j - 1], __text + 3440 /* "~/" */, 2, &dpos[0], Arg(&__d1, low), ok);
 
                         // IF ( .NOT. OK ) THEN
                         //    WRITE (*,*) 'PCORR  = ', PCORR
@@ -1223,7 +1223,7 @@ public unsafe partial class TSpiceMain
                         // Make sure the absolute velocity error is less
                         // than 10 microns/sec.
                         //
-                        _TestUtil._CHCKSD_core(title, 80, &dpcorr[j - 1], _text + 3432 /* "~" */, 1, &dpos[0], Arg(&_d1, 1E-08), ok);
+                        _TestUtil._CHCKSD_core(title, 80, &dpcorr[j - 1], __text + 3432 /* "~" */, 1, &dpos[0], Arg(&__d1, 1E-08), ok);
                     }
 
                     //
@@ -1251,262 +1251,262 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 353984 /* "SPKLTC, ZZSPKLT0, ZZSPKLT1: reject non-inertial frames" */, 54);
+        Assign(title, 80, __text + 353984 /* "SPKLTC, ZZSPKLT0, ZZSPKLT1: reject non-inertial frames" */, 54);
 
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141624 /* "LT" */, 2);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141624 /* "LT" */, 2);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         _SpiceLib.SPKSSB(&obsrvr, &et, @ref, 32, stobs);
         _SpiceLib.SPKLTC(&target, &et, @ref, 32, abcorr, 5, stobs, state, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         _SpiceLib.ZZSPKLT0(&target, &et, @ref, 32, abcorr, 5, stobs, state, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         _SpiceLib.ZZSPKLT1(&target, &et, @ref, 32, abcorr, 5, stobs, state, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354040 /* "SPKACS, ZZSPKAC0, ZZSPKAC1: reject non-inertial frames" */, 54);
+        Assign(title, 80, __text + 354040 /* "SPKACS, ZZSPKAC0, ZZSPKAC1: reject non-inertial frames" */, 54);
 
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141624 /* "LT" */, 2);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141624 /* "LT" */, 2);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         _SpiceLib.SPKACS(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         _SpiceLib.ZZSPKAC0(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         _SpiceLib.ZZSPKAC1(&target, &et, @ref, 32, abcorr, 5, &obsrvr, state, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354096 /* "SPKAPS, ZZSPKAS0, ZZSPKAS1: reject non-inertial frames" */, 54);
+        Assign(title, 80, __text + 354096 /* "SPKAPS, ZZSPKAS0, ZZSPKAS1: reject non-inertial frames" */, 54);
 
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141624 /* "LT" */, 2);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141624 /* "LT" */, 2);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         _SpiceLib.SPKAPS(&target, &et, @ref, 32, abcorr, 5, stobs, state, acc, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         _SpiceLib.ZZSPKAS0(&target, &et, @ref, 32, abcorr, 5, stobs, state, acc, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         _SpiceLib.ZZSPKAS1(&target, &et, @ref, 32, abcorr, 5, stobs, state, acc, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354152 /* "SPKAPS: reject S, XS, relativistic ABCORR values" */, 48);
+        Assign(title, 80, __text + 354152 /* "SPKAPS: reject S, XS, relativistic ABCORR values" */, 48);
 
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141624 /* "LT" */, 2);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141624 /* "LT" */, 2);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         for (i = 1; i <= nbad; i += 1)
         {
             _SpiceLib.SPKAPS(&target, &et, @ref, 32, badcor + (i - 1) * 5, 5, stobs, state, acc, &lt, &dlt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354208 /* "SPKAPS: reject random, invalid ABCORR value" */, 43);
+        Assign(title, 80, __text + 354208 /* "SPKAPS: reject random, invalid ABCORR value" */, 43);
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
-        _SpiceLib.SPKAPS(&target, &et, @ref, 32, _text + 5376 /* "XYZ" */, 3, stobs, state, acc, &lt, &dlt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.SPKAPS(&target, &et, @ref, 32, __text + 5376 /* "XYZ" */, 3, stobs, state, acc, &lt, &dlt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354256 /* "SPKACS: reject S, XS, relativistic ABCORR values" */, 48);
+        Assign(title, 80, __text + 354256 /* "SPKACS: reject S, XS, relativistic ABCORR values" */, 48);
 
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text /* "J2000" */, 5);
+        Assign(@ref, 32, __text /* "J2000" */, 5);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         for (i = 1; i <= nbad; i += 1)
         {
             _SpiceLib.SPKACS(&target, &et, @ref, 32, badcor + (i - 1) * 5, 5, &obsrvr, state, &lt, &dlt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354312 /* "SPKACS: reject random, invalid ABCORR value" */, 43);
+        Assign(title, 80, __text + 354312 /* "SPKACS: reject random, invalid ABCORR value" */, 43);
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
-        _SpiceLib.SPKACS(&target, &et, @ref, 32, _text + 5376 /* "XYZ" */, 3, &obsrvr, state, &lt, &dlt);
+        _SpiceLib.SPKACS(&target, &et, @ref, 32, __text + 5376 /* "XYZ" */, 3, &obsrvr, state, &lt, &dlt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354360 /* "SPKLTC: reject S, XS, relativistic ABCORR values" */, 48);
+        Assign(title, 80, __text + 354360 /* "SPKLTC: reject S, XS, relativistic ABCORR values" */, 48);
 
         target = 499;
-        Assign(@ref, 32, _text /* "J2000" */, 5);
+        Assign(@ref, 32, __text /* "J2000" */, 5);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         for (i = 1; i <= nbad; i += 1)
         {
             _SpiceLib.SPKLTC(&target, &et, @ref, 32, badcor + (i - 1) * 5, 5, stobs, state, &lt, &dlt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354416 /* "SPKLTC: reject random, invalid ABCORR value" */, 43);
+        Assign(title, 80, __text + 354416 /* "SPKLTC: reject random, invalid ABCORR value" */, 43);
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
-        _SpiceLib.SPKLTC(&target, &et, @ref, 32, _text + 5376 /* "XYZ" */, 3, stobs, state, &lt, &dlt);
+        _SpiceLib.SPKLTC(&target, &et, @ref, 32, __text + 5376 /* "XYZ" */, 3, stobs, state, &lt, &dlt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354464 /* "SPKEZ: reject S, XS, relativistic ABCORR values" */, 47);
+        Assign(title, 80, __text + 354464 /* "SPKEZ: reject S, XS, relativistic ABCORR values" */, 47);
 
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
         for (i = 1; i <= nbad; i += 1)
         {
             _SpiceLib.SPKEZ(&target, &et, @ref, 32, badcor + (i - 1) * 5, 5, &obsrvr, state, &lt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         }
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354512 /* "SPKEZ: reject random, invalid ABCORR value" */, 42);
+        Assign(title, 80, __text + 354512 /* "SPKEZ: reject random, invalid ABCORR value" */, 42);
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
-        _SpiceLib.SPKEZ(&target, &et, @ref, 32, _text + 5376 /* "XYZ" */, 3, &obsrvr, state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.SPKEZ(&target, &et, @ref, 32, __text + 5376 /* "XYZ" */, 3, &obsrvr, state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354560 /* "SPKEZ: bad frame name" */, 21);
+        Assign(title, 80, __text + 354560 /* "SPKEZ: bad frame name" */, 21);
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 354584 /* "IAU_MOOON" */, 9);
+        Assign(@ref, 32, __text + 354584 /* "IAU_MOOON" */, 9);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
-        _SpiceLib.SPKEZ(&target, &et, @ref, 32, _text + 141632 /* "LT+S" */, 4, &obsrvr, state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        _SpiceLib.SPKEZ(&target, &et, @ref, 32, __text + 141632 /* "LT+S" */, 4, &obsrvr, state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 80, _text + 354600 /* "SPKEZ: REFCHG failure" */, 21);
+        Assign(title, 80, __text + 354600 /* "SPKEZ: REFCHG failure" */, 21);
         obsrvr = 399;
         target = 499;
-        Assign(@ref, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(@ref, 32, __text + 179304 /* "ITRF93" */, 6);
 
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, @ref, 32, title, 80);
-        _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, @ref, 32, title, 80);
+        _SpiceLib.REPMC(title, 80, __text + 1000 /* "#" */, 1, abcorr, 5, title, 80);
 
         _TestUtil.TCASE(title, 80);
 
-        _SpiceLib.SPKEZ(&target, &et, @ref, 32, _text + 141632 /* "LT+S" */, 4, &obsrvr, state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.SPKEZ(&target, &et, @ref, 32, __text + 141632 /* "LT+S" */, 4, &obsrvr, state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         //
         // Clean up the kernels.
         //
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 352672 /* SPK = "phoenix.bsp" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 352672 /* SPK = "phoenix.bsp" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -1516,14 +1516,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKCOR_scoped(int* ok)
     {
         // F_SPKCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKCOR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

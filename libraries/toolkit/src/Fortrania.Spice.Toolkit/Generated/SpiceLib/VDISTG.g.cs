@@ -220,8 +220,8 @@ public unsafe partial class SpiceLib
         //
         scale = 0.0;
 
-        int _last1 = ndim_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ndim_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             scale = Math.Max(scale, Math.Abs(v1[i - 1] - v2[i - 1]));
         }
@@ -235,8 +235,8 @@ public unsafe partial class SpiceLib
         {
             vdistg = 0.0;
 
-            int _last2 = ndim_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = ndim_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 vdistg = vdistg + Pow(((v1[i - 1] - v2[i - 1]) / scale), 2);
             }

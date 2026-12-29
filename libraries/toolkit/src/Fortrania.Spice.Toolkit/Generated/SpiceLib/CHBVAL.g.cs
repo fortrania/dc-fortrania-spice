@@ -331,13 +331,13 @@ public unsafe partial class SpiceLib
         //
 
         int j = 0;
-        byte* _locals = _region.Start + 152688;
+        byte* __locals = _region.Start + 152688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* w = (double*)_locals;
+        double* w = (double*)__locals;
         double s = 0;
         double s2 = 0;
 
@@ -370,14 +370,14 @@ public unsafe partial class SpiceLib
     private void _CHBVAL_scoped(double* cp, int* degp, double* x2s, double* x, double* p)
     {
         // CHBVAL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHBVAL_core(cp, degp, x2s, x, p);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

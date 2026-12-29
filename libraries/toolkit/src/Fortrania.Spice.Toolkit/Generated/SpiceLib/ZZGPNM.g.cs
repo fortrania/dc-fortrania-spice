@@ -202,7 +202,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int node = 0;
         int full = 0;
         int head = 0;
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 215152 /* "ZZGPNM" */, 6);
+        CHKIN(__text + 215152 /* "ZZGPNM" */, 6);
 
         *nameat = 0;
 
@@ -286,15 +286,15 @@ public unsafe partial class SpiceLib
         //
         if (full != 0 && !(found_value != 0))
         {
-            SETMSG(_text + 215160 /* "The kernel pool does not have room for any more variables." */, 58);
-            SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-            CHKOUT(_text + 215152 /* "ZZGPNM" */, 6);
+            SETMSG(__text + 215160 /* "The kernel pool does not have room for any more variables." */, 58);
+            SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+            CHKOUT(__text + 215152 /* "ZZGPNM" */, 6);
             *found = found_value;
             *lookat = lookat_value;
             return;
         }
 
-        CHKOUT(_text + 215152 /* "ZZGPNM" */, 6);
+        CHKOUT(__text + 215152 /* "ZZGPNM" */, 6);
         *found = found_value;
         *lookat = lookat_value;
         return;

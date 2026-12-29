@@ -175,46 +175,46 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int first = 1000;
         const int maxbod = 300;
         const int maxang = 100;
         const int mxpoly = 3;
         const double tight = 1E-12;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2256];
+            __locals = __onStack;
         }
-        byte* line = _locals + 2176;
+        byte* line = __locals + 2176;
         int bodyid = 0;
         int refid = 0;
         int i = 0;
         int j = 0;
         int frmid = 0;
         int nangls = 0;
-        double* dvals = (double*)_locals;
+        double* dvals = (double*)__locals;
         double et = 0;
         double ra = 0;
         double dec = 0;
         double w = 0;
         double lambda = 0;
-        double* meul = (double*)(_locals + 1600);
-        double* mbod = (double*)(_locals + 1672);
-        double* mtip = (double*)(_locals + 1744);
-        double* mtis = (double*)(_locals + 1816);
-        double* m6x6 = (double*)(_locals + 1888);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* meul = (double*)(__locals + 1600);
+        double* mbod = (double*)(__locals + 1672);
+        double* mtip = (double*)(__locals + 1744);
+        double* mtis = (double*)(__locals + 1816);
+        double* m6x6 = (double*)(__locals + 1888);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 268656 /* "F_PCKBUF" */, 8);
+        _TestUtil.TOPEN(__text + 268656 /* "F_PCKBUF" */, 8);
 
         //
         // Clear pool and fill it with bogus PCK data.
@@ -229,53 +229,53 @@ public unsafe partial class TSpiceMain
 
             nangls = bodyid % maxang + 1;
 
-            _SpiceLib.FILLD(Arg(&_d1, (double)bodyid / (double)first), Arg(&_i1, maxang * 2), dvals);
+            _SpiceLib.FILLD(Arg(&__d1, (double)bodyid / (double)first), Arg(&__i1, maxang * 2), dvals);
 
-            Assign(line, 80, _text + 268672 /* "BODY#_POLE_RA" */, 13);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _SpiceLib.PDPOOL(line, 80, Arg(&_i1, mxpoly), dvals);
+            Assign(line, 80, __text + 268672 /* "BODY#_POLE_RA" */, 13);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _SpiceLib.PDPOOL(line, 80, Arg(&__i1, mxpoly), dvals);
 
-            Assign(line, 80, _text + 268688 /* "BODY#_POLE_DEC" */, 14);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _SpiceLib.PDPOOL(line, 80, Arg(&_i1, mxpoly), dvals);
+            Assign(line, 80, __text + 268688 /* "BODY#_POLE_DEC" */, 14);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _SpiceLib.PDPOOL(line, 80, Arg(&__i1, mxpoly), dvals);
 
-            Assign(line, 80, _text + 174616 /* "BODY#_PM" */, 8);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _SpiceLib.PDPOOL(line, 80, Arg(&_i1, mxpoly), dvals);
+            Assign(line, 80, __text + 174616 /* "BODY#_PM" */, 8);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _SpiceLib.PDPOOL(line, 80, Arg(&__i1, mxpoly), dvals);
 
-            Assign(line, 80, _text + 268704 /* "BODY#_NUT_PREC_RA" */, 17);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            Assign(line, 80, __text + 268704 /* "BODY#_NUT_PREC_RA" */, 17);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
             _SpiceLib.PDPOOL(line, 80, &nangls, dvals);
 
-            Assign(line, 80, _text + 268728 /* "BODY#_NUT_PREC_DEC" */, 18);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            Assign(line, 80, __text + 268728 /* "BODY#_NUT_PREC_DEC" */, 18);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
             _SpiceLib.PDPOOL(line, 80, &nangls, dvals);
 
-            Assign(line, 80, _text + 268752 /* "BODY#_NUT_PREC_PM" */, 17);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            Assign(line, 80, __text + 268752 /* "BODY#_NUT_PREC_PM" */, 17);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
             _SpiceLib.PDPOOL(line, 80, &nangls, dvals);
 
-            Assign(line, 80, _text + 268776 /* "BODY#_CONSTANTS_JED_EPOCH" */, 25);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
-            _SpiceLib.PDPOOL(line, 80, Arg(&_i1, 1), Arg(&_d1, dvals[0] + _SpiceLib.J2000()));
+            Assign(line, 80, __text + 268776 /* "BODY#_CONSTANTS_JED_EPOCH" */, 25);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
+            _SpiceLib.PDPOOL(line, 80, Arg(&__i1, 1), Arg(&__d1, dvals[0] + _SpiceLib.J2000()));
 
-            Assign(line, 80, _text + 268808 /* "BODY#_CONSTANTS_REF_FRAME" */, 25);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
-            _SpiceLib.PIPOOL(line, 80, Arg(&_i1, 1), &frmid);
+            Assign(line, 80, __text + 268808 /* "BODY#_CONSTANTS_REF_FRAME" */, 25);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
+            _SpiceLib.PIPOOL(line, 80, Arg(&__i1, 1), &frmid);
 
-            Assign(line, 80, _text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
-            _SpiceLib.PDPOOL(line, 80, Arg(&_i1, nangls * 2), dvals);
+            Assign(line, 80, __text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
+            _SpiceLib.PDPOOL(line, 80, Arg(&__i1, nangls * 2), dvals);
 
-            Assign(line, 80, _text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _SpiceLib.PIPOOL(line, 80, Arg(&_i1, 1), Arg(&_i2, 1));
+            Assign(line, 80, __text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _SpiceLib.PIPOOL(line, 80, Arg(&__i1, 1), Arg(&__i2, 1));
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 268888 /* "Check PCK rotations with un-disturbed POOL" */, 42);
+        _TestUtil.TCASE(__text + 268888 /* "Check PCK rotations with un-disturbed POOL" */, 42);
 
         et = _SpiceLib.SPD() * maxbod;
 
@@ -285,19 +285,19 @@ public unsafe partial class TSpiceMain
             // Get rotations using all four PCK routines.
             //
             _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.EUL2M(&w, Arg(&_d1, _SpiceLib.HALFPI() - dec), Arg(&_d2, _SpiceLib.HALFPI() + ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), meul);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EUL2M(&w, Arg(&__d1, _SpiceLib.HALFPI() - dec), Arg(&__d2, _SpiceLib.HALFPI() + ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), meul);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.BODMAT(&bodyid, &et, mbod);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (i = 1; i <= 3; i += 1)
             {
@@ -310,23 +310,23 @@ public unsafe partial class TSpiceMain
             //
             // Check all matrices against BODEUL matrix.
             //
-            Assign(line, 80, _text + 268936 /* "BODMAT M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mbod, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 268936 /* "BODMAT M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mbod, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
 
-            Assign(line, 80, _text + 268968 /* "TIPBOD M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mtip, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 268968 /* "TIPBOD M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mtip, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
 
-            Assign(line, 80, _text + 269000 /* "TISBOD M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mtis, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 269000 /* "TISBOD M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mtis, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 269032 /* "Check PCK rotations with disturbed POOL" */, 39);
+        _TestUtil.TCASE(__text + 269032 /* "Check PCK rotations with disturbed POOL" */, 39);
 
         et = _SpiceLib.SPD() * maxbod;
 
@@ -337,25 +337,25 @@ public unsafe partial class TSpiceMain
             // before all of them but BODEUL.
             //
             _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.EUL2M(&w, Arg(&_d1, _SpiceLib.HALFPI() - dec), Arg(&_d2, _SpiceLib.HALFPI() + ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), meul);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EUL2M(&w, Arg(&__d1, _SpiceLib.HALFPI() - dec), Arg(&__d2, _SpiceLib.HALFPI() + ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), meul);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PIPOOL(_text + 269072 /* "I" */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
+            _SpiceLib.PIPOOL(__text + 269072 /* "I" */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
 
             _SpiceLib.BODMAT(&bodyid, &et, mbod);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PIPOOL(_text + 269072 /* "I" */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
+            _SpiceLib.PIPOOL(__text + 269072 /* "I" */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
 
-            _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PIPOOL(_text + 269072 /* "I" */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
+            _SpiceLib.PIPOOL(__text + 269072 /* "I" */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
 
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (i = 1; i <= 3; i += 1)
             {
@@ -368,23 +368,23 @@ public unsafe partial class TSpiceMain
             //
             // Check all matrices against BODEUL matrix.
             //
-            Assign(line, 80, _text + 268936 /* "BODMAT M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mbod, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 268936 /* "BODMAT M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mbod, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
 
-            Assign(line, 80, _text + 268968 /* "TIPBOD M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mtip, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 268968 /* "TIPBOD M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mtip, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
 
-            Assign(line, 80, _text + 269000 /* "TISBOD M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mtis, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 269000 /* "TISBOD M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mtis, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         }
 
         //
         // --- Some success cases with partial data ------------------------
         //
-        _TestUtil.TCASE(_text + 269080 /* "Check PCK rotations with partial data" */, 37);
+        _TestUtil.TCASE(__text + 269080 /* "Check PCK rotations with partial data" */, 37);
 
         et = _SpiceLib.SPD() * maxbod;
 
@@ -397,56 +397,56 @@ public unsafe partial class TSpiceMain
 
             if (bodyid == first + maxbod - 6)
             {
-                Assign(line, 80, _text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268864 /* "BODY#_MAX_PHASE_DEGREE" */, 22);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
             else if (bodyid == first + maxbod - 5)
             {
-                Assign(line, 80, _text + 268704 /* "BODY#_NUT_PREC_RA" */, 17);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268704 /* "BODY#_NUT_PREC_RA" */, 17);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
             else if (bodyid == first + maxbod - 4)
             {
-                Assign(line, 80, _text + 268728 /* "BODY#_NUT_PREC_DEC" */, 18);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268728 /* "BODY#_NUT_PREC_DEC" */, 18);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
             else if (bodyid == first + maxbod - 3)
             {
-                Assign(line, 80, _text + 268752 /* "BODY#_NUT_PREC_PM" */, 17);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268752 /* "BODY#_NUT_PREC_PM" */, 17);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
             else if (bodyid == first + maxbod - 2)
             {
-                Assign(line, 80, _text + 268776 /* "BODY#_CONSTANTS_JED_EPOCH" */, 25);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
+                Assign(line, 80, __text + 268776 /* "BODY#_CONSTANTS_JED_EPOCH" */, 25);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
             else if (bodyid == first + maxbod - 1)
             {
-                Assign(line, 80, _text + 268808 /* "BODY#_CONSTANTS_REF_FRAME" */, 25);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
+                Assign(line, 80, __text + 268808 /* "BODY#_CONSTANTS_REF_FRAME" */, 25);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
             else if (bodyid == first + maxbod)
             {
-                Assign(line, 80, _text + 268704 /* "BODY#_NUT_PREC_RA" */, 17);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268704 /* "BODY#_NUT_PREC_RA" */, 17);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
 
-                Assign(line, 80, _text + 268728 /* "BODY#_NUT_PREC_DEC" */, 18);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268728 /* "BODY#_NUT_PREC_DEC" */, 18);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
 
-                Assign(line, 80, _text + 268752 /* "BODY#_NUT_PREC_PM" */, 17);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+                Assign(line, 80, __text + 268752 /* "BODY#_NUT_PREC_PM" */, 17);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
 
-                Assign(line, 80, _text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
-                _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
+                Assign(line, 80, __text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
+                _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
                 _SpiceLib.DVPOOL(line, 80);
             }
 
@@ -454,25 +454,25 @@ public unsafe partial class TSpiceMain
             // Get rotations using all four PCK routines.
             //
             _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.EUL2M(&w, Arg(&_d1, _SpiceLib.HALFPI() - dec), Arg(&_d2, _SpiceLib.HALFPI() + ra), Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), meul);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EUL2M(&w, Arg(&__d1, _SpiceLib.HALFPI() - dec), Arg(&__d2, _SpiceLib.HALFPI() + ra), Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), meul);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PIPOOL(_text + 269072 /* "I" */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
+            _SpiceLib.PIPOOL(__text + 269072 /* "I" */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
 
             _SpiceLib.BODMAT(&bodyid, &et, mbod);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PIPOOL(_text + 269072 /* "I" */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
+            _SpiceLib.PIPOOL(__text + 269072 /* "I" */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
 
-            _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PIPOOL(_text + 269072 /* "I" */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
+            _SpiceLib.PIPOOL(__text + 269072 /* "I" */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
 
-            _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (i = 1; i <= 3; i += 1)
             {
@@ -485,17 +485,17 @@ public unsafe partial class TSpiceMain
             //
             // Check all matrices against BODEUL matrix.
             //
-            Assign(line, 80, _text + 268936 /* "BODMAT M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mbod, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 268936 /* "BODMAT M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mbod, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
 
-            Assign(line, 80, _text + 268968 /* "TIPBOD M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mtip, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 268968 /* "TIPBOD M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mtip, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
 
-            Assign(line, 80, _text + 269000 /* "TISBOD M vs BODEUL M for body #" */, 31);
-            _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
-            _TestUtil._CHCKAD_core(line, 80, mtis, _text + 3432 /* "~" */, 1, meul, Arg(&_i1, 9), Arg(&_d1, tight), ok);
+            Assign(line, 80, __text + 269000 /* "TISBOD M vs BODEUL M for body #" */, 31);
+            _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
+            _TestUtil._CHCKAD_core(line, 80, mtis, __text + 3432 /* "~" */, 1, meul, Arg(&__i1, 9), Arg(&__d1, tight), ok);
         }
 
         //
@@ -511,114 +511,114 @@ public unsafe partial class TSpiceMain
         // Try without _PM keyword.
         //
         bodyid = first;
-        Assign(line, 80, _text + 174616 /* "BODY#_PM" */, 8);
-        _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+        Assign(line, 80, __text + 174616 /* "BODY#_PM" */, 8);
+        _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
         _SpiceLib.DVPOOL(line, 80);
 
-        _TestUtil.TCASE(_text + 269120 /* "Check for missing _PM, BODEUL" */, 29);
+        _TestUtil.TCASE(__text + 269120 /* "Check for missing _PM, BODEUL" */, 29);
 
         _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269152 /* "Check for missing _PM, BODMAT" */, 29);
+        _TestUtil.TCASE(__text + 269152 /* "Check for missing _PM, BODMAT" */, 29);
 
         _SpiceLib.BODMAT(&bodyid, &et, mbod);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269184 /* "Check for missing _PM, TIPBOD" */, 29);
+        _TestUtil.TCASE(__text + 269184 /* "Check for missing _PM, TIPBOD" */, 29);
 
-        _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269216 /* "Check for missing _PM, TISBOD" */, 29);
+        _TestUtil.TCASE(__text + 269216 /* "Check for missing _PM, TISBOD" */, 29);
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         //
         // Try without _POLE_RA keyword.
         //
         bodyid = first + 1;
-        Assign(line, 80, _text + 268672 /* "BODY#_POLE_RA" */, 13);
-        _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+        Assign(line, 80, __text + 268672 /* "BODY#_POLE_RA" */, 13);
+        _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
         _SpiceLib.DVPOOL(line, 80);
 
-        _TestUtil.TCASE(_text + 269248 /* "Check for missing _POLE_RA, BODEUL" */, 34);
+        _TestUtil.TCASE(__text + 269248 /* "Check for missing _POLE_RA, BODEUL" */, 34);
 
         _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269288 /* "Check for missing _POLE_RA, BODMAT" */, 34);
+        _TestUtil.TCASE(__text + 269288 /* "Check for missing _POLE_RA, BODMAT" */, 34);
 
         _SpiceLib.BODMAT(&bodyid, &et, mbod);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269328 /* "Check for missing _POLE_RA, TIPBOD" */, 34);
+        _TestUtil.TCASE(__text + 269328 /* "Check for missing _POLE_RA, TIPBOD" */, 34);
 
-        _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269368 /* "Check for missing _POLE_RA, TISBOD" */, 34);
+        _TestUtil.TCASE(__text + 269368 /* "Check for missing _POLE_RA, TISBOD" */, 34);
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // Try without _POLE_DEC keyword.
         //
         bodyid = first + 2;
-        Assign(line, 80, _text + 268688 /* "BODY#_POLE_DEC" */, 14);
-        _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &bodyid, line, 80);
+        Assign(line, 80, __text + 268688 /* "BODY#_POLE_DEC" */, 14);
+        _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &bodyid, line, 80);
         _SpiceLib.DVPOOL(line, 80);
 
-        _TestUtil.TCASE(_text + 269408 /* "Check for missing _POLE_DEC, BODEUL" */, 35);
+        _TestUtil.TCASE(__text + 269408 /* "Check for missing _POLE_DEC, BODEUL" */, 35);
 
         _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269448 /* "Check for missing _POLE_DEC, BODMAT" */, 35);
+        _TestUtil.TCASE(__text + 269448 /* "Check for missing _POLE_DEC, BODMAT" */, 35);
 
         _SpiceLib.BODMAT(&bodyid, &et, mbod);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269488 /* "Check for missing _POLE_DEC, TIPBOD" */, 35);
+        _TestUtil.TCASE(__text + 269488 /* "Check for missing _POLE_DEC, TIPBOD" */, 35);
 
-        _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 269528 /* "Check for missing _POLE_DEC, TISBOD" */, 35);
+        _TestUtil.TCASE(__text + 269528 /* "Check for missing _POLE_DEC, TISBOD" */, 35);
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // Try with _NUT_PREC_ANGLES that has too few values.
         //
         bodyid = first + 3;
         refid = _SpiceLib.ZZBODBRY(&bodyid);
-        Assign(line, 80, _text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
-        _SpiceLib.REPMI(line, 80, _text + 1000 /* "#" */, 1, &refid, line, 80);
-        _SpiceLib.PDPOOL(line, 80, Arg(&_i1, 2), dvals);
+        Assign(line, 80, __text + 268840 /* "BODY#_NUT_PREC_ANGLES" */, 21);
+        _SpiceLib.REPMI(line, 80, __text + 1000 /* "#" */, 1, &refid, line, 80);
+        _SpiceLib.PDPOOL(line, 80, Arg(&__i1, 2), dvals);
 
-        _TestUtil.TCASE(_text + 269568 /* "Check for too small _NUT_PREC_ANGLES, BODEUL" */, 44);
+        _TestUtil.TCASE(__text + 269568 /* "Check for too small _NUT_PREC_ANGLES, BODEUL" */, 44);
 
         _SpiceLib.BODEUL(&bodyid, &et, &ra, &dec, &w, &lambda);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
 
-        _TestUtil.TCASE(_text + 269648 /* "Check for too small _NUT_PREC_ANGLES, BODMAT" */, 44);
+        _TestUtil.TCASE(__text + 269648 /* "Check for too small _NUT_PREC_ANGLES, BODMAT" */, 44);
 
         _SpiceLib.BODMAT(&bodyid, &et, mbod);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
 
-        _TestUtil.TCASE(_text + 269696 /* "Check for too small _NUT_PREC_ANGLES, TIPBOD" */, 44);
+        _TestUtil.TCASE(__text + 269696 /* "Check for too small _NUT_PREC_ANGLES, TIPBOD" */, 44);
 
-        _SpiceLib.TIPBOD(_text /* "J2000" */, 5, &bodyid, &et, mtip);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
+        _SpiceLib.TIPBOD(__text /* "J2000" */, 5, &bodyid, &et, mtip);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
 
-        _TestUtil.TCASE(_text + 269744 /* "Check for too small _NUT_PREC_ANGLES, TISBOD" */, 44);
+        _TestUtil.TCASE(__text + 269744 /* "Check for too small _NUT_PREC_ANGLES, TISBOD" */, 44);
 
-        _SpiceLib.TISBOD(_text /* "J2000" */, 5, &bodyid, &et, m6x6);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
+        _SpiceLib.TISBOD(__text /* "J2000" */, 5, &bodyid, &et, m6x6);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 269616 /* "SPICE(INSUFFICIENTANGLES)" */, 25, ok);
 
         //
         // Clear POOL before leaving.
@@ -636,14 +636,14 @@ public unsafe partial class TSpiceMain
     private void _F_PCKBUF_scoped(int* ok)
     {
         // F_PCKBUF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_PCKBUF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

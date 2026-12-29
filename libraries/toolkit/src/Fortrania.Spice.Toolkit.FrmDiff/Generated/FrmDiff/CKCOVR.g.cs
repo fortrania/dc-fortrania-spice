@@ -184,7 +184,7 @@ public unsafe partial class FrmDiffMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double factor = 3.0;
         double et2 = 0;
         double et1 = 0;
@@ -195,8 +195,8 @@ public unsafe partial class FrmDiffMain
         double sign = 0;
         int i = 0;
         int sclkid = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -206,17 +206,17 @@ public unsafe partial class FrmDiffMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 14992 /* "CKCOVR" */, 6);
+        _SpiceLib.CHKIN(__text + 14992 /* "CKCOVR" */, 6);
 
         //
         // Pass all inputs directly to CKCOV to get SCLK coverage window.
         //
-        _SpiceLib.CKCOV(ck, ck_len, idcode, needav, level, level_len, tol, _text + 13608 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(ck, ck_len, idcode, needav, level, level_len, tol, __text + 13608 /* "SCLK" */, 4, cover);
 
         //
         // Get spacecraft ID that will be used for time conversions.
         //
-        _SpiceLib.CKMETA(idcode, _text + 13608 /* "SCLK" */, 4, &sclkid);
+        _SpiceLib.CKMETA(idcode, __text + 13608 /* "SCLK" */, 4, &sclkid);
 
         //
         // Convert each SCLK to ET, then back to SCLK and compute
@@ -224,8 +224,8 @@ public unsafe partial class FrmDiffMain
         //
         maxdif = 0.0;
 
-        int _last1 = 2 * _SpiceLib.WNCARD(cover);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = 2 * _SpiceLib.WNCARD(cover);
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.SCT2E(&sclkid, &cover[i + 5], &hdp1);
             _SpiceLib.SCE2C(&sclkid, &hdp1, &hdp2);
@@ -244,24 +244,24 @@ public unsafe partial class FrmDiffMain
 
             if (Math.Abs(et1) > Math.Abs(et2))
             {
-                et1 = _SpiceLib.TOUCHD(Arg(&_d1, Math.Abs(et1)));
+                et1 = _SpiceLib.TOUCHD(Arg(&__d1, Math.Abs(et1)));
                 sclk1 = cover[6];
                 sign = 1.0;
             }
             else
             {
-                et1 = _SpiceLib.TOUCHD(Arg(&_d1, Math.Abs(et2)));
+                et1 = _SpiceLib.TOUCHD(Arg(&__d1, Math.Abs(et2)));
                 sclk1 = cover[2 * _SpiceLib.WNCARD(cover) + 5];
                 sign = -1.0;
             }
 
-            _SpiceLib.SCT2E(&sclkid, Arg(&_d1, sclk1 + sign * maxdif), &et2);
+            _SpiceLib.SCT2E(&sclkid, Arg(&__d1, sclk1 + sign * maxdif), &et2);
 
             while (et1 == et2)
             {
                 maxdif = maxdif * 2.0;
 
-                _SpiceLib.SCT2E(&sclkid, Arg(&_d1, sclk1 + sign * maxdif), &et2);
+                _SpiceLib.SCT2E(&sclkid, Arg(&__d1, sclk1 + sign * maxdif), &et2);
             }
         }
 
@@ -271,14 +271,14 @@ public unsafe partial class FrmDiffMain
         //
         if (maxdif != 0.0)
         {
-            _SpiceLib.WNCOND(Arg(&_d1, maxdif * factor), Arg(&_d2, maxdif * factor), cover);
+            _SpiceLib.WNCOND(Arg(&__d1, maxdif * factor), Arg(&__d2, maxdif * factor), cover);
         }
 
         //
         // Convert SCLK window to ET.
         //
-        int _last2 = 2 * _SpiceLib.WNCARD(cover);
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = 2 * _SpiceLib.WNCARD(cover);
+        for (i = 1; i <= __last2; i += 1)
         {
             _SpiceLib.SCT2E(&sclkid, &cover[i + 5], &hdp1);
             cover[i + 5] = hdp1;
@@ -287,7 +287,7 @@ public unsafe partial class FrmDiffMain
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 14992 /* "CKCOVR" */, 6);
+        _SpiceLib.CHKOUT(__text + 14992 /* "CKCOVR" */, 6);
         return;
     }
 }

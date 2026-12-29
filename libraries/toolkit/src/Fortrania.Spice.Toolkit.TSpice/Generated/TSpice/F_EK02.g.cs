@@ -170,59 +170,59 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nresvc = 0;
         const int ncols = 6;
         const int nrows = 100;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2160];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3184;
+        byte* __large = _region.Start + 3184;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[23200];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[23200];
+            __large = __largeOnStack;
         }
-        byte* cdecls = _large;
-        byte* cnames = _large + 20000;
-        byte* cvals = _locals + 240;
-        byte* xcvals = _locals + 1040;
-        byte* label = _locals + 1840;
-        byte* msg = _locals + 1920;
-        double* dvals = (double*)_locals;
-        double* xdvals = (double*)(_locals + 80);
+        byte* cdecls = __large;
+        byte* cnames = __large + 20000;
+        byte* cvals = __locals + 240;
+        byte* xcvals = __locals + 1040;
+        byte* label = __locals + 1840;
+        byte* msg = __locals + 1920;
+        double* dvals = (double*)__locals;
+        double* xdvals = (double*)(__locals + 80);
         int handle = 0;
         int i = 0;
-        int* ivals = (int*)(_locals + 160);
+        int* ivals = (int*)(__locals + 160);
         int j = 0;
         int nvals = 0;
-        int* xivals = (int*)(_locals + 200);
+        int* xivals = (int*)(__locals + 200);
         int recno = 0;
         int segno = 0;
         int isnull = 0;
         int xnull = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 171360 /* "F_EK02" */, 6);
+        _TestUtil.TOPEN(__text + 171360 /* "F_EK02" */, 6);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 171368 /* "Create a new EK using the record-oriented writing routines." */, 59);
+        _TestUtil.TCASE(__text + 171368 /* "Create a new EK using the record-oriented writing routines." */, 59);
 
         //
         // Load a leapseconds kernel for UTC/ET conversion.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Open a new EK file. For simplicity, we will not reserve any space
@@ -230,44 +230,44 @@ public unsafe partial class TSpiceMain
         // characters is zero. The constant IFNAME is the internal file
         // name.
         //
-        if (_SpiceLib.EXISTS(_text + 167960 /* EK1 = "test1.ek" */, 8))
+        if (_SpiceLib.EXISTS(__text + 167960 /* EK1 = "test1.ek" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 167960 /* EK1 = "test1.ek" */, 8);
+            _SpiceLib.DELFIL(__text + 167960 /* EK1 = "test1.ek" */, 8);
         }
 
         //
         // Create an EK.
         //
-        _SpiceLib.EKOPN(_text + 167960 /* EK1 = "test1.ek" */, 8, _text + 171432 /* IFNAME = "Test EK" */, 7, Arg(&_i1, nresvc), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EKOPN(__text + 167960 /* EK1 = "test1.ek" */, 8, __text + 171432 /* IFNAME = "Test EK" */, 7, Arg(&__i1, nresvc), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set up the table and column names and declarations for the first
         // segment.  We'll index all of the scalar columns.
         //
-        Assign(cnames, 32, _text + 171440 /* "INT_COL_1" */, 9);
-        Assign(cdecls, 200, _text + 171456 /* "DATATYPE = INTEGER, INDEXED  = TRUE, NULLS_OK = TRUE" */, 52);
+        Assign(cnames, 32, __text + 171440 /* "INT_COL_1" */, 9);
+        Assign(cdecls, 200, __text + 171456 /* "DATATYPE = INTEGER, INDEXED  = TRUE, NULLS_OK = TRUE" */, 52);
 
-        Assign(cnames + 1 * 32, 32, _text + 171512 /* "DP_COL_1" */, 8);
-        Assign(cdecls + 1 * 200, 200, _text + 171528 /* "DATATYPE = DOUBLE PRECISION, INDEXED  = TRUE, NULLS_OK = TRUE" */, 61);
+        Assign(cnames + 1 * 32, 32, __text + 171512 /* "DP_COL_1" */, 8);
+        Assign(cdecls + 1 * 200, 200, __text + 171528 /* "DATATYPE = DOUBLE PRECISION, INDEXED  = TRUE, NULLS_OK = TRUE" */, 61);
 
-        Assign(cnames + 2 * 32, 32, _text + 171592 /* "CHR_COL_1" */, 9);
-        Assign(cdecls + 2 * 200, 200, _text + 171608 /* "DATATYPE = CHARACTER*(*), INDEXED  = TRUE, NULLS_OK = TRUE" */, 58);
+        Assign(cnames + 2 * 32, 32, __text + 171592 /* "CHR_COL_1" */, 9);
+        Assign(cdecls + 2 * 200, 200, __text + 171608 /* "DATATYPE = CHARACTER*(*), INDEXED  = TRUE, NULLS_OK = TRUE" */, 58);
 
-        Assign(cnames + 3 * 32, 32, _text + 171672 /* "INT_COL_2" */, 9);
-        Assign(cdecls + 3 * 200, 200, _text + 171688 /* "DATATYPE = INTEGER, SIZE     = VARIABLE, NULLS_OK = TRUE" */, 56);
+        Assign(cnames + 3 * 32, 32, __text + 171672 /* "INT_COL_2" */, 9);
+        Assign(cdecls + 3 * 200, 200, __text + 171688 /* "DATATYPE = INTEGER, SIZE     = VARIABLE, NULLS_OK = TRUE" */, 56);
 
-        Assign(cnames + 4 * 32, 32, _text + 171752 /* "DP_COL_2" */, 8);
-        Assign(cdecls + 4 * 200, 200, _text + 171768 /* "DATATYPE = DOUBLE PRECISION, SIZE     = VARIABLE, NULLS_OK = TRUE" */, 65);
+        Assign(cnames + 4 * 32, 32, __text + 171752 /* "DP_COL_2" */, 8);
+        Assign(cdecls + 4 * 200, 200, __text + 171768 /* "DATATYPE = DOUBLE PRECISION, SIZE     = VARIABLE, NULLS_OK = TRUE" */, 65);
 
-        Assign(cnames + 5 * 32, 32, _text + 171840 /* "CHR_COL_2" */, 9);
-        Assign(cdecls + 5 * 200, 200, _text + 171856 /* "DATATYPE = CHARACTER*(80), SIZE     = VARIABLE, NULLS_OK = TRUE" */, 63);
+        Assign(cnames + 5 * 32, 32, __text + 171840 /* "CHR_COL_2" */, 9);
+        Assign(cdecls + 5 * 200, 200, __text + 171856 /* "DATATYPE = CHARACTER*(80), SIZE     = VARIABLE, NULLS_OK = TRUE" */, 63);
 
         //
         // Start the segment.
         //
-        _SpiceLib.EKBSEG(&handle, _text + 171920 /* TABLE = "TEST_DATA" */, 9, Arg(&_i1, ncols), cnames, 32, cdecls, 200, &segno);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EKBSEG(&handle, __text + 171920 /* TABLE = "TEST_DATA" */, 9, Arg(&__i1, ncols), cnames, 32, cdecls, 200, &segno);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Load values into the columns.
@@ -278,7 +278,7 @@ public unsafe partial class TSpiceMain
             // Append an empty record to the segment.
             //
             _SpiceLib.EKAPPR(&handle, &segno, &recno);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add an integer column entry.
@@ -286,8 +286,8 @@ public unsafe partial class TSpiceMain
             ivals[0] = i;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames, 32, Arg(&_i1, 1), ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames, 32, Arg(&__i1, 1), ivals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add a d.p. column entry.
@@ -295,8 +295,8 @@ public unsafe partial class TSpiceMain
             dvals[0] = i;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 1 * 32, 32, Arg(&_i1, 1), dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 1 * 32, 32, Arg(&__i1, 1), dvals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add a character column entry.
@@ -304,8 +304,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.INTSTR(&i, cvals, 80);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 2 * 32, 32, Arg(&_i1, 1), cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 2 * 32, 32, Arg(&__i1, 1), cvals, 80, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Array-valued columns follow.
@@ -314,43 +314,43 @@ public unsafe partial class TSpiceMain
             ivals[1] = 10 * i + 1;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames + 3 * 32, 32, Arg(&_i1, 2), ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames + 3 * 32, 32, Arg(&__i1, 2), ivals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             dvals[0] = 10 * i;
             dvals[1] = 10 * i + 1;
             dvals[2] = 10 * i + 1;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 4 * 32, 32, Arg(&_i1, 3), dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 4 * 32, 32, Arg(&__i1, 3), dvals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.INTSTR(Arg(&_i1, 10 * i), cvals, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, 10 * i + 1), cvals + 1 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, 10 * i + 2), cvals + 2 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, 10 * i + 3), cvals + 3 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, 10 * i), cvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, 10 * i + 1), cvals + 1 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, 10 * i + 2), cvals + 2 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, 10 * i + 3), cvals + 3 * 80, 80);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 5 * 32, 32, Arg(&_i1, 4), cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 5 * 32, 32, Arg(&__i1, 4), cvals, 80, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // End the file.
         //
         _SpiceLib.EKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 171936 /* "Update the EK: knock out the odd-numbered records." */, 50);
+        _TestUtil.TCASE(__text + 171936 /* "Update the EK: knock out the odd-numbered records." */, 50);
 
         //
         // Open the file for write access.
         //
-        _SpiceLib.EKOPW(_text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EKOPW(__text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Knock out all of the records containing even numbers.
@@ -360,13 +360,13 @@ public unsafe partial class TSpiceMain
         for (recno = 1; recno <= nrows / 2; recno += 1)
         {
             _SpiceLib.EKDELR(&handle, &segno, &recno);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 171992 /* "Replace the missing records with records containing the negatives of the original values." */, 89);
+        _TestUtil.TCASE(__text + 171992 /* "Replace the missing records with records containing the negatives of the original values." */, 89);
 
         for (i = 0; i <= nrows - 1; i += 2)
         {
@@ -376,7 +376,7 @@ public unsafe partial class TSpiceMain
             // Insert a record at index RECNO.
             //
             _SpiceLib.EKINSR(&handle, &segno, &recno);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add a scalar integer column entry.
@@ -384,8 +384,8 @@ public unsafe partial class TSpiceMain
             ivals[0] = -i;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames, 32, Arg(&_i1, 1), ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames, 32, Arg(&__i1, 1), ivals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add a d.p. column entry.
@@ -393,17 +393,17 @@ public unsafe partial class TSpiceMain
             dvals[0] = -i;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 1 * 32, 32, Arg(&_i1, 1), dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 1 * 32, 32, Arg(&__i1, 1), dvals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add a character column entry.
             //
-            _SpiceLib.INTSTR(Arg(&_i1, -i), cvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -i), cvals, 80);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 2 * 32, 32, Arg(&_i1, 1), cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 2 * 32, 32, Arg(&__i1, 1), cvals, 80, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Array-valued columns follow.
@@ -412,31 +412,31 @@ public unsafe partial class TSpiceMain
             ivals[1] = -(10 * i + 1);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames + 3 * 32, 32, Arg(&_i1, 2), ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEI(&handle, &segno, &recno, cnames + 3 * 32, 32, Arg(&__i1, 2), ivals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             dvals[0] = -(10 * i);
             dvals[1] = -(10 * i + 1);
             dvals[2] = -(10 * i + 1);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 4 * 32, 32, Arg(&_i1, 3), dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACED(&handle, &segno, &recno, cnames + 4 * 32, 32, Arg(&__i1, 3), dvals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i)), cvals, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 1)), cvals + 1 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 2)), cvals + 2 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 3)), cvals + 3 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i)), cvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 1)), cvals + 1 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 2)), cvals + 2 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 3)), cvals + 3 * 80, 80);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 5 * 32, 32, Arg(&_i1, 4), cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKACEC(&handle, &segno, &recno, cnames + 5 * 32, 32, Arg(&__i1, 4), cvals, 80, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 172088 /* "Negate the values in the even-numbered records using the update routines." */, 73);
+        _TestUtil.TCASE(__text + 172088 /* "Negate the values in the even-numbered records using the update routines." */, 73);
 
         for (i = 1; i <= nrows - 1; i += 2)
         {
@@ -448,8 +448,8 @@ public unsafe partial class TSpiceMain
             ivals[0] = -i;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKUCEI(&handle, &segno, &recno, cnames, 32, Arg(&_i1, 1), ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKUCEI(&handle, &segno, &recno, cnames, 32, Arg(&__i1, 1), ivals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Update the d.p. column entry.
@@ -457,17 +457,17 @@ public unsafe partial class TSpiceMain
             dvals[0] = -i;
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKUCED(&handle, &segno, &recno, cnames + 1 * 32, 32, Arg(&_i1, 1), dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKUCED(&handle, &segno, &recno, cnames + 1 * 32, 32, Arg(&__i1, 1), dvals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Update the character column entry.
             //
-            _SpiceLib.INTSTR(Arg(&_i1, -i), cvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -i), cvals, 80);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKUCEC(&handle, &segno, &recno, cnames + 2 * 32, 32, Arg(&_i1, 1), cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKUCEC(&handle, &segno, &recno, cnames + 2 * 32, 32, Arg(&__i1, 1), cvals, 80, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Array-valued columns follow.
@@ -476,32 +476,32 @@ public unsafe partial class TSpiceMain
             ivals[1] = -(10 * i + 1);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKUCEI(&handle, &segno, &recno, cnames + 3 * 32, 32, Arg(&_i1, 2), ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKUCEI(&handle, &segno, &recno, cnames + 3 * 32, 32, Arg(&__i1, 2), ivals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             dvals[0] = -(10 * i);
             dvals[1] = -(10 * i + 1);
             dvals[2] = -(10 * i + 1);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKUCED(&handle, &segno, &recno, cnames + 4 * 32, 32, Arg(&_i1, 3), dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKUCED(&handle, &segno, &recno, cnames + 4 * 32, 32, Arg(&__i1, 3), dvals, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i)), cvals, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 1)), cvals + 1 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 2)), cvals + 2 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 3)), cvals + 3 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i)), cvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 1)), cvals + 1 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 2)), cvals + 2 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 3)), cvals + 3 * 80, 80);
             isnull = i == 1 ? 1 : 0;
 
-            _SpiceLib.EKUCEC(&handle, &segno, &recno, cnames + 5 * 32, 32, Arg(&_i1, 4), cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EKUCEC(&handle, &segno, &recno, cnames + 5 * 32, 32, Arg(&__i1, 4), cvals, 80, &isnull);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
         // End the file.
         //
         _SpiceLib.EKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -510,10 +510,10 @@ public unsafe partial class TSpiceMain
         //     Open the file for read access; check the values we've written.
         //
 
-        _TestUtil.TCASE(_text + 172168 /* "Opening the file for read access; checking values using the EK low-level readers." */, 81);
+        _TestUtil.TCASE(__text + 172168 /* "Opening the file for read access; checking values using the EK low-level readers." */, 81);
 
-        _SpiceLib.EKOPR(_text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EKOPR(__text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 0; i <= nrows - 1; i += 1)
         {
@@ -522,8 +522,8 @@ public unsafe partial class TSpiceMain
             //
             recno = i + 1;
 
-            Assign(msg, 240, _text + 172256 /* "Checking row number #." */, 22);
-            _SpiceLib.REPMI(msg, 240, _text + 1000 /* "#" */, 1, &recno, msg, 240);
+            Assign(msg, 240, __text + 172256 /* "Checking row number #." */, 22);
+            _SpiceLib.REPMI(msg, 240, __text + 1000 /* "#" */, 1, &recno, msg, 240);
 
             _TestUtil.TCASE(msg, 240);
 
@@ -534,17 +534,17 @@ public unsafe partial class TSpiceMain
             // Check the scalar integer column entry.
             //
             _SpiceLib.EKRCEI(&handle, &segno, &recno, cnames, 32, &nvals, ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 172280 /* "Null flag" */, 9, &isnull, &xnull, ok);
-            _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSL_core(__text + 172280 /* "Null flag" */, 9, &isnull, &xnull, ok);
+            _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
             if (!(isnull != 0))
             {
-                Assign(label, 80, _text + 172304 /* "Column" */, 6);
-                _SpiceLib.SUFFIX(cnames, 32, Arg(&_i1, 1), label, 80);
+                Assign(label, 80, __text + 172304 /* "Column" */, 6);
+                _SpiceLib.SUFFIX(cnames, 32, Arg(&__i1, 1), label, 80);
 
-                _TestUtil._CHCKSI_core(label, 80, &ivals[0], _text + 1192 /* "=" */, 1, &xivals[0], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(label, 80, &ivals[0], __text + 1192 /* "=" */, 1, &xivals[0], Arg(&__i1, 0), ok);
             }
 
             //
@@ -554,37 +554,37 @@ public unsafe partial class TSpiceMain
             xnull = i == 1 ? 1 : 0;
 
             _SpiceLib.EKRCED(&handle, &segno, &recno, cnames + 1 * 32, 32, &nvals, dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 172280 /* "Null flag" */, 9, &isnull, &xnull, ok);
-            _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSL_core(__text + 172280 /* "Null flag" */, 9, &isnull, &xnull, ok);
+            _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
             if (!(isnull != 0))
             {
-                Assign(label, 80, _text + 172304 /* "Column" */, 6);
-                _SpiceLib.SUFFIX(cnames + 1 * 32, 32, Arg(&_i1, 1), label, 80);
+                Assign(label, 80, __text + 172304 /* "Column" */, 6);
+                _SpiceLib.SUFFIX(cnames + 1 * 32, 32, Arg(&__i1, 1), label, 80);
 
-                _TestUtil._CHCKSD_core(label, 80, &dvals[0], _text + 1192 /* "=" */, 1, &xdvals[0], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(label, 80, &dvals[0], __text + 1192 /* "=" */, 1, &xdvals[0], Arg(&__d1, 0.0), ok);
             }
 
             //
             // Check the character column entry.
             //
-            _SpiceLib.INTSTR(Arg(&_i1, -i), xcvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -i), xcvals, 80);
             xnull = i == 1 ? 1 : 0;
 
             _SpiceLib.EKRCEC(&handle, &segno, &recno, cnames + 2 * 32, 32, &nvals, cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 172280 /* "Null flag" */, 9, &isnull, &xnull, ok);
-            _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSL_core(__text + 172280 /* "Null flag" */, 9, &isnull, &xnull, ok);
+            _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
             if (!(isnull != 0))
             {
-                Assign(label, 80, _text + 172304 /* "Column" */, 6);
-                _SpiceLib.SUFFIX(cnames + 2 * 32, 32, Arg(&_i1, 1), label, 80);
+                Assign(label, 80, __text + 172304 /* "Column" */, 6);
+                _SpiceLib.SUFFIX(cnames + 2 * 32, 32, Arg(&__i1, 1), label, 80);
 
-                _TestUtil._CHCKSC_core(label, 80, cvals, 80, _text + 1192 /* "=" */, 1, xcvals, 80, ok);
+                _TestUtil._CHCKSC_core(label, 80, cvals, 80, __text + 1192 /* "=" */, 1, xcvals, 80, ok);
             }
 
             //
@@ -595,20 +595,20 @@ public unsafe partial class TSpiceMain
             xnull = i == 1 ? 1 : 0;
 
             _SpiceLib.EKRCEI(&handle, &segno, &recno, cnames + 3 * 32, 32, &nvals, ivals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (isnull != 0)
             {
-                _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             }
             else
             {
-                _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
-                Assign(label, 80, _text + 172304 /* "Column" */, 6);
-                _SpiceLib.SUFFIX(cnames + 3 * 32, 32, Arg(&_i1, 1), label, 80);
+                Assign(label, 80, __text + 172304 /* "Column" */, 6);
+                _SpiceLib.SUFFIX(cnames + 3 * 32, 32, Arg(&__i1, 1), label, 80);
 
-                _TestUtil._CHCKAI_core(label, 80, ivals, _text + 1192 /* "=" */, 1, xivals, Arg(&_i1, 2), ok);
+                _TestUtil._CHCKAI_core(label, 80, ivals, __text + 1192 /* "=" */, 1, xivals, Arg(&__i1, 2), ok);
             }
 
             xdvals[0] = -(10 * i);
@@ -617,46 +617,46 @@ public unsafe partial class TSpiceMain
             xnull = i == 1 ? 1 : 0;
 
             _SpiceLib.EKRCED(&handle, &segno, &recno, cnames + 4 * 32, 32, &nvals, dvals, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (isnull != 0)
             {
-                _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             }
             else
             {
-                _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-                Assign(label, 80, _text + 172304 /* "Column" */, 6);
-                _SpiceLib.SUFFIX(cnames + 4 * 32, 32, Arg(&_i1, 1), label, 80);
+                Assign(label, 80, __text + 172304 /* "Column" */, 6);
+                _SpiceLib.SUFFIX(cnames + 4 * 32, 32, Arg(&__i1, 1), label, 80);
 
-                _TestUtil._CHCKAD_core(label, 80, dvals, _text + 1192 /* "=" */, 1, xdvals, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKAD_core(label, 80, dvals, __text + 1192 /* "=" */, 1, xdvals, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             }
 
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i)), xcvals, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 1)), xcvals + 1 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 2)), xcvals + 2 * 80, 80);
-            _SpiceLib.INTSTR(Arg(&_i1, -(10 * i + 3)), xcvals + 3 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i)), xcvals, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 1)), xcvals + 1 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 2)), xcvals + 2 * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, -(10 * i + 3)), xcvals + 3 * 80, 80);
             xnull = i == 1 ? 1 : 0;
 
             _SpiceLib.EKRCEC(&handle, &segno, &recno, cnames + 5 * 32, 32, &nvals, cvals, 80, &isnull);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (isnull != 0)
             {
-                _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             }
             else
             {
-                _TestUtil._CHCKSI_core(_text + 172296 /* "NVALS" */, 5, &nvals, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172296 /* "NVALS" */, 5, &nvals, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
-                Assign(label, 80, _text + 172304 /* "Column" */, 6);
-                _SpiceLib.SUFFIX(cnames + 5 * 32, 32, Arg(&_i1, 1), label, 80);
+                Assign(label, 80, __text + 172304 /* "Column" */, 6);
+                _SpiceLib.SUFFIX(cnames + 5 * 32, 32, Arg(&__i1, 1), label, 80);
 
-                int _last6 = nvals;
-                for (j = 1; j <= _last6; j += 1)
+                int __last6 = nvals;
+                for (j = 1; j <= __last6; j += 1)
                 {
-                    _TestUtil._CHCKSC_core(label, 80, cvals + (j - 1) * 80, 80, _text + 1192 /* "=" */, 1, xcvals + (j - 1) * 80, 80, ok);
+                    _TestUtil._CHCKSC_core(label, 80, cvals + (j - 1) * 80, 80, __text + 1192 /* "=" */, 1, xcvals + (j - 1) * 80, 80, ok);
                 }
             }
         }
@@ -665,14 +665,14 @@ public unsafe partial class TSpiceMain
         // End the file.
         //
         _SpiceLib.EKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // Unload the EK.  The TSPICE system will delete the file.
         //
-        _TestUtil.TCASE(_text + 172312 /* "Unload EK from query system." */, 28);
+        _TestUtil.TCASE(__text + 172312 /* "Unload EK from query system." */, 28);
 
-        _SpiceLib.UNLOAD(_text + 167960 /* EK1 = "test1.ek" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 167960 /* EK1 = "test1.ek" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -685,14 +685,14 @@ public unsafe partial class TSpiceMain
     private void _F_EK02_scoped(int* ok)
     {
         // F_EK02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_EK02_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

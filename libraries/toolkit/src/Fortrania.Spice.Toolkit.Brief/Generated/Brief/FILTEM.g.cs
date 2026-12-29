@@ -78,26 +78,26 @@ public unsafe partial class BriefMain
 
 
         int n = 0;
-        byte* _locals = _region.Start + 25024;
+        byte* __locals = _region.Start + 25024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        int* obj = (int*)_locals;
-        int* objn = (int*)(_locals + 8);
-        int* @object = (int*)(_locals + 16);
+        int* obj = (int*)__locals;
+        int* objn = (int*)(__locals + 8);
+        int* @object = (int*)(__locals + 16);
         int sobj = 0;
         int found = 0;
         int fnd = 0;
         int keep = 0;
-        byte* objnam = _locals + 28;
-        int _i1 = 0;
+        byte* objnam = __locals + 28;
+        int __i1 = 0;
         tmpwin[0] = 0.0;
 
         sobj = OBJSIZ(objlis);
 
-        OBJNTH(objlis, Arg(&_i1, 1), obj, &found);
+        OBJNTH(objlis, Arg(&__i1, 1), obj, &found);
 
         while (found != 0)
         {
@@ -141,14 +141,14 @@ public unsafe partial class BriefMain
     private void _FILTEM_scoped(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
         // FILTEM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FILTEM_core(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

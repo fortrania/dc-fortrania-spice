@@ -448,22 +448,22 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lleidx = 3;
         const int dladsz = 8;
-        byte* _locals = _region.Start + 312;
+        byte* __locals = _region.Start + 312;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        int* descr = (int*)_locals;
+        int* descr = (int*)__locals;
         int lastc = 0;
         int lastd = 0;
         int lasti = 0;
         int @this = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -473,7 +473,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 37760 /* "DLAENS" */, 6);
+        _CHKIN_core(__text + 37760 /* "DLAENS" */, 6);
 
         //
         // Now that the segment has been written, our only task is
@@ -483,8 +483,8 @@ public unsafe partial class SpiceLib
         // Look up the pointer to the last DLA segment descriptor in the
         // file.  Then look up the segment descriptor itself.
         //
-        DASRDI(handle, Arg(&_i1, lleidx), Arg(&_i2, lleidx), &@this);
-        DASRDI(handle, &@this, Arg(&_i1, @this + dladsz - 1), descr);
+        DASRDI(handle, Arg(&__i1, lleidx), Arg(&__i2, lleidx), &@this);
+        DASRDI(handle, &@this, Arg(&__i1, @this + dladsz - 1), descr);
 
         //
         // Find the last DAS logical addresses in use for each data type.
@@ -503,13 +503,13 @@ public unsafe partial class SpiceLib
         //
         // Update the descriptor in the file.
         //
-        DASUDI(handle, &@this, Arg(&_i1, @this + dladsz - 1), descr);
+        DASUDI(handle, &@this, Arg(&__i1, @this + dladsz - 1), descr);
 
         //
         // Leave the file open.  The file is now ready for the
         // addition of a new segment.
         //
-        _CHKOUT_core(_text + 37760 /* "DLAENS" */, 6);
+        _CHKOUT_core(__text + 37760 /* "DLAENS" */, 6);
         return;
     }
 
@@ -517,14 +517,14 @@ public unsafe partial class SpiceLib
     private void _DLAENS_scoped(int* handle)
     {
         // DLAENS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DLAENS_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

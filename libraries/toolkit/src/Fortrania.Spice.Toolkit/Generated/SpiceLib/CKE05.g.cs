@@ -459,7 +459,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c05tp0 = 0;
         const int c05ps0 = 8;
         const int c05tp1 = 1;
@@ -470,31 +470,31 @@ public unsafe partial class SpiceLib
         const int c05ps3 = 7;
         const int pktidx = 5;
         const int pktbas = 4;
-        byte* _locals = _region.Start + 152592;
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3024];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 155616;
+        byte* __large = _region.Start + 155616;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[10880];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[10880];
+            __large = __largeOnStack;
         }
-        double* dq = (double*)_locals;
-        double* ds = (double*)(_locals + 32);
-        double* locrec = (double*)(_locals + 64);
+        double* dq = (double*)__locals;
+        double* ds = (double*)(__locals + 32);
+        double* locrec = (double*)(__locals + 64);
         double mags = 0;
-        double* q = (double*)(_locals + 2784);
-        double* qneg = (double*)(_locals + 2816);
-        double* radtrm = (double*)(_locals + 2848);
+        double* q = (double*)(__locals + 2784);
+        double* qneg = (double*)(__locals + 2816);
+        double* radtrm = (double*)(__locals + 2848);
         double rate = 0;
-        double* sclddq = (double*)(_locals + 2880);
+        double* sclddq = (double*)(__locals + 2880);
         double sclkdp = 0;
-        double* state = (double*)(_locals + 2912);
-        double* vbuff = (double*)(_locals + 2976);
-        double* work = (double*)_large;
+        double* state = (double*)(__locals + 2912);
+        double* vbuff = (double*)(__locals + 2976);
+        double* work = (double*)__large;
         int from = 0;
         int i = 0;
         int j = 0;
@@ -507,9 +507,9 @@ public unsafe partial class SpiceLib
         int ub = 0;
         int xstart = 0;
         int ystart = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int needav_value = *needav;
 
@@ -521,7 +521,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 8528 /* "CKE05" */, 5);
+        _CHKIN_core(__text + 8528 /* "CKE05" */, 5);
 
         //
         // Capture the subtype from the record and set the packet size
@@ -547,10 +547,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 8536 /* "Unexpected CK type 5 subtype # found in type 5 segment." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 8528 /* "CKE05" */, 5);
+            SETMSG(__text + 8536 /* "Unexpected CK type 5 subtype # found in type 5 segment." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 8528 /* "CKE05" */, 5);
             return;
         }
 
@@ -582,8 +582,8 @@ public unsafe partial class SpiceLib
             //
             prvptr = pktidx;
 
-            int _last1 = n;
-            for (i = 2; i <= _last1; i += 1)
+            int __last1 = n;
+            for (i = 2; i <= __last1; i += 1)
             {
                 //
                 // NEWPTR points to the quaternion ahead of the one
@@ -591,15 +591,15 @@ public unsafe partial class SpiceLib
                 //
                 newptr = pktidx + packsz * (i - 1);
 
-                VMINUG(&record[newptr - 1], Arg(&_i1, 4), qneg);
+                VMINUG(&record[newptr - 1], Arg(&__i1, 4), qneg);
 
                 //
                 // Replace the Ith quaternion with QNEG if QNEG is closer
                 // than the current quaternion to the previous quaternion.
                 //
-                if (VDISTG(&record[prvptr - 1], qneg, Arg(&_i1, 4)) < VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&_i2, 4)))
+                if (VDISTG(&record[prvptr - 1], qneg, Arg(&__i1, 4)) < VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&__i2, 4)))
                 {
-                    MOVED(qneg, Arg(&_i1, 4), &record[newptr - 1]);
+                    MOVED(qneg, Arg(&__i1, 4), &record[newptr - 1]);
                 }
 
                 prvptr = newptr;
@@ -616,8 +616,8 @@ public unsafe partial class SpiceLib
             //
             prvptr = pktidx;
 
-            int _last2 = n;
-            for (i = 2; i <= _last2; i += 1)
+            int __last2 = n;
+            for (i = 2; i <= __last2; i += 1)
             {
                 //
                 // NEWPTR points to the quaternion ahead of the one
@@ -625,26 +625,26 @@ public unsafe partial class SpiceLib
                 //
                 newptr = pktidx + packsz * (i - 1);
 
-                VMINUG(&record[newptr - 1], Arg(&_i1, 4), qneg);
+                VMINUG(&record[newptr - 1], Arg(&__i1, 4), qneg);
 
                 //
                 // Replace the Ith quaternion with QNEG if QNEG is closer
                 // than the current quaternion to the previous quaternion.
                 //
-                if (VDISTG(&record[prvptr - 1], qneg, Arg(&_i1, 4)) < VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&_i2, 4)))
+                if (VDISTG(&record[prvptr - 1], qneg, Arg(&__i1, 4)) < VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&__i2, 4)))
                 {
-                    SETMSG(_text + 8592 /* "Quaternion sign error: quaternion at index # in the input record is farther than its negative from the preceding quaternion in the record. Quaternion is (#, #, #, #); predecessor is (#, #, #, #). This makes the quaternion sequence unsuitable for Hermite interpolation. The quaternions, and if applicable, their derivatives, must be adjusted before they are passed to this routine." */, 380);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[newptr - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[newptr + 1 - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[newptr + 2 - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[newptr + 3 - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[prvptr - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[prvptr + 1 - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[prvptr + 2 - 1]);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &record[prvptr + 3 - 1]);
-                    SIGERR(_text + 8976 /* "SPICE(BADQUATSIGN)" */, 18);
-                    _CHKOUT_core(_text + 8528 /* "CKE05" */, 5);
+                    SETMSG(__text + 8592 /* "Quaternion sign error: quaternion at index # in the input record is farther than its negative from the preceding quaternion in the record. Quaternion is (#, #, #, #); predecessor is (#, #, #, #). This makes the quaternion sequence unsuitable for Hermite interpolation. The quaternions, and if applicable, their derivatives, must be adjusted before they are passed to this routine." */, 380);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[newptr - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[newptr + 1 - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[newptr + 2 - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[newptr + 3 - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[prvptr - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[prvptr + 1 - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[prvptr + 2 - 1]);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &record[prvptr + 3 - 1]);
+                    SIGERR(__text + 8976 /* "SPICE(BADQUATSIGN)" */, 18);
+                    _CHKOUT_core(__text + 8528 /* "CKE05" */, 5);
                     return;
                 }
 
@@ -676,8 +676,8 @@ public unsafe partial class SpiceLib
             //
             xstart = pktidx + n * packsz;
 
-            int _last3 = packsz;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = packsz;
+            for (i = 1; i <= __last3; i += 1)
             {
                 ystart = pktidx + n * (i - 1);
 
@@ -688,18 +688,18 @@ public unsafe partial class SpiceLib
             // The output quaternion is a unitized version of the
             // interpolated state.
             //
-            mags = VNORMG(state, Arg(&_i1, 4));
+            mags = VNORMG(state, Arg(&__i1, 4));
 
             if (mags == 0.0)
             {
-                SETMSG(_text + 9000 /* "Quaternion magnitude at SCLK # was zero." */, 40);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp);
-                SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                _CHKOUT_core(_text + 8528 /* "CKE05" */, 5);
+                SETMSG(__text + 9000 /* "Quaternion magnitude at SCLK # was zero." */, 40);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp);
+                SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                _CHKOUT_core(__text + 8528 /* "CKE05" */, 5);
                 return;
             }
 
-            VSCLG(Arg(&_d1, 1.0 / mags), state, Arg(&_i1, 4), q);
+            VSCLG(Arg(&__d1, 1.0 / mags), state, Arg(&__i1, 4), q);
 
             if (needav_value != 0)
             {
@@ -720,12 +720,12 @@ public unsafe partial class SpiceLib
                 //                ||S||            ||S||
                 //
                 //
-                MOVED(&state[4], Arg(&_i1, 4), ds);
+                MOVED(&state[4], Arg(&__i1, 4), ds);
 
-                VSCLG(Arg(&_d1, 1.0 / mags), ds, Arg(&_i1, 4), sclddq);
-                VSCLG(Arg(&_d1, VDOTG(q, ds, Arg(&_i1, 4)) / mags), q, Arg(&_i2, 4), radtrm);
+                VSCLG(Arg(&__d1, 1.0 / mags), ds, Arg(&__i1, 4), sclddq);
+                VSCLG(Arg(&__d1, VDOTG(q, ds, Arg(&__i1, 4)) / mags), q, Arg(&__i2, 4), radtrm);
 
-                VSUBG(sclddq, radtrm, Arg(&_i1, 4), dq);
+                VSUBG(sclddq, radtrm, Arg(&__i1, 4), dq);
 
                 //
                 // Derive angular velocity from Q and dQ/dt:
@@ -735,7 +735,7 @@ public unsafe partial class SpiceLib
                 //
                 // Scale the AV from radians/tick to radians/second.
                 //
-                VSCLIP(Arg(&_d1, 1.0 / rate), av);
+                VSCLIP(Arg(&__d1, 1.0 / rate), av);
             }
         }
         else if (subtyp == c05tp3)
@@ -773,8 +773,8 @@ public unsafe partial class SpiceLib
                 ub = 4;
             }
 
-            int _last4 = ub;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = ub;
+            for (i = 1; i <= __last4; i += 1)
             {
                 ystart = pktidx + n * (i - 1);
 
@@ -785,7 +785,7 @@ public unsafe partial class SpiceLib
             // The output quaternion is a unitized version of the
             // interpolated state.
             //
-            VHATG(state, Arg(&_i1, 4), q);
+            VHATG(state, Arg(&__i1, 4), q);
 
             if (needav_value != 0)
             {
@@ -812,8 +812,8 @@ public unsafe partial class SpiceLib
 
             for (i = 1; i <= 4; i += 1)
             {
-                int _last6 = n;
-                for (j = 1; j <= _last6; j += 1)
+                int __last6 = n;
+                for (j = 1; j <= __last6; j += 1)
                 {
                     //
                     // For the Jth input packet, copy the Ith position and
@@ -843,18 +843,18 @@ public unsafe partial class SpiceLib
             // The output quaternion is a unitized version of the
             // interpolated state.
             //
-            mags = VNORMG(state, Arg(&_i1, 4));
+            mags = VNORMG(state, Arg(&__i1, 4));
 
             if (mags == 0.0)
             {
-                SETMSG(_text + 9000 /* "Quaternion magnitude at SCLK # was zero." */, 40);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp);
-                SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                _CHKOUT_core(_text + 8528 /* "CKE05" */, 5);
+                SETMSG(__text + 9000 /* "Quaternion magnitude at SCLK # was zero." */, 40);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp);
+                SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                _CHKOUT_core(__text + 8528 /* "CKE05" */, 5);
                 return;
             }
 
-            VSCLG(Arg(&_d1, 1.0 / mags), state, Arg(&_i1, 4), q);
+            VSCLG(Arg(&__d1, 1.0 / mags), state, Arg(&__i1, 4), q);
 
             if (needav_value != 0)
             {
@@ -877,12 +877,12 @@ public unsafe partial class SpiceLib
                     //                ||S||            ||S||
                     //
                     //
-                    MOVED(&state[4], Arg(&_i1, 4), ds);
+                    MOVED(&state[4], Arg(&__i1, 4), ds);
 
-                    VSCLG(Arg(&_d1, 1.0 / mags), ds, Arg(&_i1, 4), sclddq);
-                    VSCLG(Arg(&_d1, VDOTG(q, ds, Arg(&_i1, 4)) / mags), q, Arg(&_i2, 4), radtrm);
+                    VSCLG(Arg(&__d1, 1.0 / mags), ds, Arg(&__i1, 4), sclddq);
+                    VSCLG(Arg(&__d1, VDOTG(q, ds, Arg(&__i1, 4)) / mags), q, Arg(&__i2, 4), radtrm);
 
-                    VSUBG(sclddq, radtrm, Arg(&_i1, 4), dq);
+                    VSUBG(sclddq, radtrm, Arg(&__i1, 4), dq);
 
                     //
                     // Derive angular velocity from Q and dQ/dt:
@@ -892,7 +892,7 @@ public unsafe partial class SpiceLib
                     //
                     // Scale the AV from radians/tick to radians/second.
                     //
-                    VSCLIP(Arg(&_d1, 1.0 / rate), av);
+                    VSCLIP(Arg(&__d1, 1.0 / rate), av);
                 }
                 else
                 {
@@ -905,8 +905,8 @@ public unsafe partial class SpiceLib
                     //
                     for (i = 1; i <= 3; i += 1)
                     {
-                        int _last8 = n;
-                        for (j = 1; j <= _last8; j += 1)
+                        int __last8 = n;
+                        for (j = 1; j <= __last8; j += 1)
                         {
                             //
                             // For the Jth input packet, copy the Ith position
@@ -965,7 +965,7 @@ public unsafe partial class SpiceLib
 
         *clkout = record[0];
 
-        _CHKOUT_core(_text + 8528 /* "CKE05" */, 5);
+        _CHKOUT_core(__text + 8528 /* "CKE05" */, 5);
         return;
     }
 
@@ -973,14 +973,14 @@ public unsafe partial class SpiceLib
     private void _CKE05_scoped(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
         // CKE05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKE05_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -233,22 +233,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wrksiz = 64;
-        byte* _locals = _region.Start + 18848;
+        byte* __locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 18928;
+        byte* __large = _region.Start + 18928;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4096];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4096];
+            __large = __largeOnStack;
         }
-        byte* errmsg = _locals;
-        byte* work = _large;
+        byte* errmsg = __locals;
+        byte* work = __large;
         int i = 0;
         int itmbeg = 0;
         int nitms = 0;
@@ -267,7 +267,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 96232 /* "RDENCD" */, 6);
+            _CHKIN_core(__text + 96232 /* "RDENCD" */, 6);
         }
 
         //
@@ -276,11 +276,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 1)
         {
-            SETMSG(_text + 96024 /* "The number of data items to be read was not positive: #." */, 56);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 96024 /* "The number of data items to be read was not positive: #." */, 56);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 96232 /* "RDENCD" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 96232 /* "RDENCD" */, 6);
             return;
         }
 
@@ -318,13 +318,13 @@ public unsafe partial class SpiceLib
             //
             // Read in a block of data items to be decoded.
             //
-            var _reader1 = _io.BeginListRead(ProgramUnits.RDENCD.Value, unit_value);
-            int _last1 = nitms;
-            for (i = 1; i <= _last1; i += 1)
+            var __reader1 = _io.BeginListRead(ProgramUnits.RDENCD.Value, unit_value);
+            int __last1 = nitms;
+            for (i = 1; i <= __last1; i += 1)
             {
-                _reader1.Read(work + (i - 1) * 64, 64);
+                __reader1.Read(work + (i - 1) * 64, 64);
             }
-            iostat = _reader1.End();
+            iostat = __reader1.End();
 
             //
             // Check to see if we got a read error: IOSTAT .NE. 0. If we did,
@@ -333,12 +333,12 @@ public unsafe partial class SpiceLib
             //
             if (iostat != 0)
             {
-                SETMSG(_text + 96240 /* "Error reading from logical unit #, IOSTAT = #. One possible cause is an incomplete text transfer file." */, 102);
-                _ERRINT_core(_text + 992 /* "#" */, 1, unit);
+                SETMSG(__text + 96240 /* "Error reading from logical unit #, IOSTAT = #. One possible cause is an incomplete text transfer file." */, 102);
+                _ERRINT_core(__text + 992 /* "#" */, 1, unit);
                 unit_value = *unit;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 96232 /* "RDENCD" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 96232 /* "RDENCD" */, 6);
                 return;
             }
 
@@ -346,18 +346,18 @@ public unsafe partial class SpiceLib
             // Begin to decode the data items into the data array. Signal an
             // error if we cannot decode a data item.
             //
-            int _last2 = nitms;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nitms;
+            for (i = 1; i <= __last2; i += 1)
             {
                 _HX2DP_core(work + (i - 1) * 64, 64, &data[itmbeg + i - 1 - 1], &error, errmsg, 80);
                 if (error != 0)
                 {
-                    SETMSG(_text + 96344 /* "Decoding error occurred while attempting to decode item #: #. #" */, 63);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, work + (i - 1) * 64, 64);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 80);
-                    SIGERR(_text + 96208 /* "SPICE(DECODINGERROR)" */, 20);
-                    _CHKOUT_core(_text + 96232 /* "RDENCD" */, 6);
+                    SETMSG(__text + 96344 /* "Decoding error occurred while attempting to decode item #: #. #" */, 63);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, work + (i - 1) * 64, 64);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 80);
+                    SIGERR(__text + 96208 /* "SPICE(DECODINGERROR)" */, 20);
+                    _CHKOUT_core(__text + 96232 /* "RDENCD" */, 6);
                     return;
                 }
             }
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
             itmbeg = itmbeg + nitms;
         }
 
-        _CHKOUT_core(_text + 96232 /* "RDENCD" */, 6);
+        _CHKOUT_core(__text + 96232 /* "RDENCD" */, 6);
         return;
     }
 
@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
     private void _RDENCD_scoped(int* unit, int* n, double* data)
     {
         // RDENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDENCD_core(unit, n, data);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

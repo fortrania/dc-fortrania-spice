@@ -33,16 +33,16 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_SINCPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(240);
-        int* first = (int*)(_state + 12);
-        byte* loccor = _state + 0;
-        byte* prvcor = _state + 5;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(240);
+        int* first = (int*)(__state + 12);
+        byte* loccor = __state + 0;
+        byte* prvcor = __state + 5;
         first[0] = 1;
-        Assign(loccor, 5, _text + 1072 /* " " */, 1);
-        Assign(prvcor, 5, _text + 1072 /* " " */, 1);
-        _state_T_SINCPT = _state;
-        return _state;
+        Assign(loccor, 5, __text + 1072 /* " " */, 1);
+        Assign(prvcor, 5, __text + 1072 /* " " */, 1);
+        _state_T_SINCPT = __state;
+        return __state;
     }
 
     // $Procedure T_SINCPT ( TSPICE, Surface intercept )
@@ -1312,79 +1312,79 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const double cnvlim = 1E-17;
         const double margin = 1.01;
         const double rndtol = 1E-14;
         const int maxitr = 10;
-        byte* _state = _state_T_SINCPT;
-        if (_state == null)
+        byte* __state = _state_T_SINCPT;
+        if (__state == null)
         {
-            _state = _load_T_SINCPT();
+            __state = _load_T_SINCPT();
         }
-        byte* loccor = _state + 0;
-        byte* prvcor = _state + 5;
-        int* first = (int*)(_state + 12);
-        int* usecn = (int*)(_state + 16);
-        int* uselt = (int*)(_state + 20);
-        int* usestl = (int*)(_state + 24);
-        int* xmit = (int*)(_state + 28);
-        int* svctr1 = (int*)(_state + 32);
-        byte* svtarg = _state + 40;
-        int* svtcde = (int*)(_state + 76);
-        int* svfnd1 = (int*)(_state + 80);
-        int* svctr2 = (int*)(_state + 84);
-        byte* svobsr = _state + 96;
-        int* svobsc = (int*)(_state + 132);
-        int* svfnd2 = (int*)(_state + 136);
-        int* svctr3 = (int*)(_state + 140);
-        byte* svfref = _state + 152;
-        int* svfxfc = (int*)(_state + 184);
-        int* svctr4 = (int*)(_state + 188);
-        byte* svdref = _state + 200;
-        int* svdfrc = (int*)(_state + 232);
+        byte* loccor = __state + 0;
+        byte* prvcor = __state + 5;
+        int* first = (int*)(__state + 12);
+        int* usecn = (int*)(__state + 16);
+        int* uselt = (int*)(__state + 20);
+        int* usestl = (int*)(__state + 24);
+        int* xmit = (int*)(__state + 28);
+        int* svctr1 = (int*)(__state + 32);
+        byte* svtarg = __state + 40;
+        int* svtcde = (int*)(__state + 76);
+        int* svfnd1 = (int*)(__state + 80);
+        int* svctr2 = (int*)(__state + 84);
+        byte* svobsr = __state + 96;
+        int* svobsc = (int*)(__state + 132);
+        int* svfnd2 = (int*)(__state + 136);
+        int* svctr3 = (int*)(__state + 140);
+        byte* svfref = __state + 152;
+        int* svfxfc = (int*)(__state + 184);
+        int* svctr4 = (int*)(__state + 188);
+        byte* svdref = __state + 200;
+        int* svdfrc = (int*)(__state + 232);
         double dist = 0;
         double etdiff = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[736];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[736];
+            __locals = __onStack;
         }
-        double* j2dir = (double*)_locals;
-        double* j2est = (double*)(_locals + 24);
-        double* j2geom = (double*)(_locals + 48);
-        double* j2pos = (double*)(_locals + 72);
-        double* j2tmat = (double*)(_locals + 96);
+        double* j2dir = (double*)__locals;
+        double* j2est = (double*)(__locals + 24);
+        double* j2geom = (double*)(__locals + 48);
+        double* j2pos = (double*)(__locals + 72);
+        double* j2tmat = (double*)(__locals + 96);
         double lt = 0;
         double ltcent = 0;
         double ltdiff = 0;
         double maxrad = 0;
-        double* negpos = (double*)(_locals + 168);
-        double* obspos = (double*)(_locals + 192);
-        double* pnear = (double*)(_locals + 216);
+        double* negpos = (double*)(__locals + 168);
+        double* obspos = (double*)(__locals + 192);
+        double* pnear = (double*)(__locals + 216);
         double prevet = 0;
         double prevlt = 0;
-        double* r2jmat = (double*)(_locals + 240);
-        double* radii = (double*)(_locals + 312);
+        double* r2jmat = (double*)(__locals + 240);
+        double* radii = (double*)(__locals + 312);
         double range = 0;
         double rayalt = 0;
         double refepc = 0;
         double reject = 0;
         double relerr = 0;
-        double* rpos = (double*)(_locals + 336);
+        double* rpos = (double*)(__locals + 336);
         double s = 0;
         double srflen = 0;
-        double* ssbost = (double*)(_locals + 360);
-        double* ssbtst = (double*)(_locals + 408);
-        double* stldir = (double*)(_locals + 456);
-        double* stlerr = (double*)(_locals + 480);
-        double* stltmp = (double*)(_locals + 504);
-        double* tpos = (double*)(_locals + 528);
-        double* trgdir = (double*)(_locals + 552);
-        double* udir = (double*)(_locals + 576);
-        double* xform = (double*)(_locals + 600);
+        double* ssbost = (double*)(__locals + 360);
+        double* ssbtst = (double*)(__locals + 408);
+        double* stldir = (double*)(__locals + 456);
+        double* stlerr = (double*)(__locals + 480);
+        double* stltmp = (double*)(__locals + 504);
+        double* tpos = (double*)(__locals + 528);
+        double* trgdir = (double*)(__locals + 552);
+        double* udir = (double*)(__locals + 576);
+        double* xform = (double*)(__locals + 600);
         int dcentr = 0;
         int dclass = 0;
         int dtypid = 0;
@@ -1398,11 +1398,11 @@ public unsafe partial class TSpiceMain
         int nradii = 0;
         int obscde = 0;
         int trgcde = 0;
-        int* attblk = (int*)(_locals + 672);
+        int* attblk = (int*)(__locals + 672);
         int fnd = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double trgepc_value = *trgepc;
@@ -1429,7 +1429,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+        _SpiceLib.CHKIN(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
 
         //
         // Nothing has been found yet.
@@ -1460,7 +1460,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -1506,26 +1506,26 @@ public unsafe partial class TSpiceMain
             //
             if (attblk[0] != 0)
             {
-                Assign(loccor, 5, _text + 5248 /* "NONE" */, 4);
+                Assign(loccor, 5, __text + 5248 /* "NONE" */, 4);
             }
             else
             {
                 if (xmit_value != 0)
                 {
-                    Assign(loccor, 5, _text + 102184 /* "X" */, 1);
+                    Assign(loccor, 5, __text + 102184 /* "X" */, 1);
                 }
                 else
                 {
-                    Assign(loccor, 5, _text + 1072 /* " " */, 1);
+                    Assign(loccor, 5, __text + 1072 /* " " */, 1);
                 }
 
                 if (usecn_value != 0)
                 {
-                    _SpiceLib.SUFFIX(_text + 141656 /* "CN" */, 2, Arg(&_i1, 0), loccor, 5);
+                    _SpiceLib.SUFFIX(__text + 141656 /* "CN" */, 2, Arg(&__i1, 0), loccor, 5);
                 }
                 else if (uselt_value != 0)
                 {
-                    _SpiceLib.SUFFIX(_text + 141624 /* "LT" */, 2, Arg(&_i1, 0), loccor, 5);
+                    _SpiceLib.SUFFIX(__text + 141624 /* "LT" */, 2, Arg(&__i1, 0), loccor, 5);
                 }
             }
 
@@ -1542,10 +1542,10 @@ public unsafe partial class TSpiceMain
 
         if (!(fnd != 0))
         {
-            _SpiceLib.SETMSG(_text + 634544 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, target_len);
-            _SpiceLib.SIGERR(_text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 634544 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, target, target_len);
+            _SpiceLib.SIGERR(__text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1560,10 +1560,10 @@ public unsafe partial class TSpiceMain
 
         if (!(fnd != 0))
         {
-            _SpiceLib.SETMSG(_text + 634704 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
-            _SpiceLib.SIGERR(_text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 634704 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
+            _SpiceLib.SIGERR(__text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1580,10 +1580,10 @@ public unsafe partial class TSpiceMain
         //
         if (obscde == trgcde)
         {
-            _SpiceLib.SETMSG(_text + 634864 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
-            _SpiceLib.SIGERR(_text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 634864 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
+            _SpiceLib.SIGERR(__text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1616,10 +1616,10 @@ public unsafe partial class TSpiceMain
 
         if (!(fnd != 0))
         {
-            _SpiceLib.SETMSG(_text + 634968 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, fixref, fixref_len);
-            _SpiceLib.SIGERR(_text + 190584 /* "SPICE(NOFRAME)" */, 14);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 634968 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, fixref, fixref_len);
+            _SpiceLib.SIGERR(__text + 190584 /* "SPICE(NOFRAME)" */, 14);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1635,12 +1635,12 @@ public unsafe partial class TSpiceMain
         //
         if (fxcent != trgcde)
         {
-            _SpiceLib.SETMSG(_text + 635104 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, fixref, fixref_len);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, target_len);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &fxcent);
-            _SpiceLib.SIGERR(_text + 5648 /* "SPICE(INVALIDFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 635104 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, fixref, fixref_len);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, target, target_len);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &fxcent);
+            _SpiceLib.SIGERR(__text + 5648 /* "SPICE(INVALIDFRAME)" */, 19);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1656,9 +1656,9 @@ public unsafe partial class TSpiceMain
         //
         if (_SpiceLib.VZERO(dvec))
         {
-            _SpiceLib.SETMSG(_text + 635200 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
-            _SpiceLib.SIGERR(_text + 167424 /* "SPICE(ZEROVECTOR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 635200 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
+            _SpiceLib.SIGERR(__text + 167424 /* "SPICE(ZEROVECTOR)" */, 17);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1743,7 +1743,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1756,10 +1756,10 @@ public unsafe partial class TSpiceMain
 
         if (!(fnd != 0))
         {
-            _SpiceLib.SETMSG(_text + 634968 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, dref, dref_len);
-            _SpiceLib.SIGERR(_text + 190584 /* "SPICE(NOFRAME)" */, 14);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 634968 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, dref, dref_len);
+            _SpiceLib.SIGERR(__text + 190584 /* "SPICE(NOFRAME)" */, 14);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1812,12 +1812,12 @@ public unsafe partial class TSpiceMain
             // Find the light time from the observer to the center of
             // frame DREF.
             //
-            _SpiceLib.SPKEZP(&dcentr, et, _text /* "J2000" */, 5, abcorr, abcorr_len, &obscde, rpos, &ltcent);
+            _SpiceLib.SPKEZP(&dcentr, et, __text /* "J2000" */, 5, abcorr, abcorr_len, &obscde, rpos, &ltcent);
             et_value = *et;
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -1849,11 +1849,11 @@ public unsafe partial class TSpiceMain
         // other hand, so we don't have to recompute J2DIR. We need TRGDIR
         // in all cases.
         //
-        _SpiceLib.PXFORM(dref, dref_len, _text /* "J2000" */, 5, &refepc, r2jmat);
+        _SpiceLib.PXFORM(dref, dref_len, __text /* "J2000" */, 5, &refepc, r2jmat);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1878,12 +1878,12 @@ public unsafe partial class TSpiceMain
         // frame.
         //
         *trgepc = trgepc_value;
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, fixref, fixref_len, trgepc, j2tmat);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, fixref, fixref_len, trgepc, j2tmat);
         trgepc_value = *trgepc;
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1908,7 +1908,7 @@ public unsafe partial class TSpiceMain
         // the solar system barycenter at ET. We'll use this in
         // several places later.
         //
-        _SpiceLib.SPKSSB(&obscde, et, _text /* "J2000" */, 5, ssbost);
+        _SpiceLib.SPKSSB(&obscde, et, __text /* "J2000" */, 5, ssbost);
         et_value = *et;
 
         //
@@ -2032,7 +2032,7 @@ public unsafe partial class TSpiceMain
         // Find the surface intercept point and distance from observer to
         // intercept point using the specified geometric definition.
         //
-        if (_SpiceLib.EQSTR(method, method_len, _text + 218264 /* "Ellipsoid" */, 9))
+        if (_SpiceLib.EQSTR(method, method_len, __text + 218264 /* "Ellipsoid" */, 9))
         {
             //
             // Find the surface intercept given the target epoch,
@@ -2044,7 +2044,7 @@ public unsafe partial class TSpiceMain
             //
             // Get the radii of the target body from the kernel pool.
             //
-            _SpiceLib.BODVCD(&trgcde, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &nradii, radii);
+            _SpiceLib.BODVCD(&trgcde, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &nradii, radii);
 
             //
             // Make an easy test to see whether we can quit now because
@@ -2063,11 +2063,11 @@ public unsafe partial class TSpiceMain
                 // We've already ensured that observer and target are
                 // distinct, so this should be a very unusual occurrence.
                 //
-                _SpiceLib.SETMSG(_text + 635272 /* "Observer-target distance is zero. Observer is #; target is #." */, 61);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, target_len);
-                _SpiceLib.SIGERR(_text + 584424 /* "SPICE(NOSEPARATION)" */, 19);
-                _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                _SpiceLib.SETMSG(__text + 635272 /* "Observer-target distance is zero. Observer is #; target is #." */, 61);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, target, target_len);
+                _SpiceLib.SIGERR(__text + 584424 /* "SPICE(NOSEPARATION)" */, 19);
+                _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -2083,7 +2083,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Compute the arc sine with SPICE error checking.
                 //
-                reject = _SpiceLib.DASINE(Arg(&_d1, margin * maxrad / range), Arg(&_d2, rndtol));
+                reject = _SpiceLib.DASINE(Arg(&__d1, margin * maxrad / range), Arg(&__d2, rndtol));
 
                 _SpiceLib.VMINUS(obspos, negpos);
 
@@ -2094,7 +2094,7 @@ public unsafe partial class TSpiceMain
                     // for a solution to exist, even with a better light time
                     // estimate.
                     //
-                    _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2116,7 +2116,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -2136,7 +2136,7 @@ public unsafe partial class TSpiceMain
             {
                 _SpiceLib.VSUB(spoint, obspos, srfvec);
 
-                _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -2194,12 +2194,12 @@ public unsafe partial class TSpiceMain
                     // the solar system barycenter at the target epoch.
                     //
                     *trgepc = trgepc_value;
-                    _SpiceLib.SPKSSB(&trgcde, trgepc, _text /* "J2000" */, 5, ssbtst);
+                    _SpiceLib.SPKSSB(&trgcde, trgepc, __text /* "J2000" */, 5, ssbtst);
                     trgepc_value = *trgepc;
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                        _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                         *trgepc = trgepc_value;
                         *found = found_value;
                         *first = first_value;
@@ -2217,12 +2217,12 @@ public unsafe partial class TSpiceMain
                     //
                     _SpiceLib.VSUB(ssbost, ssbtst, j2pos);
                     *trgepc = trgepc_value;
-                    _SpiceLib.PXFORM(_text /* "J2000" */, 5, fixref, fixref_len, trgepc, xform);
+                    _SpiceLib.PXFORM(__text /* "J2000" */, 5, fixref, fixref_len, trgepc, xform);
                     trgepc_value = *trgepc;
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                        _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                         *trgepc = trgepc_value;
                         *found = found_value;
                         *first = first_value;
@@ -2261,7 +2261,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (!(found_value != 0))
                 {
-                    _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2311,12 +2311,12 @@ public unsafe partial class TSpiceMain
                 // the solar system barycenter at the target epoch.
                 //
                 *trgepc = trgepc_value;
-                _SpiceLib.SPKSSB(&trgcde, trgepc, _text /* "J2000" */, 5, ssbtst);
+                _SpiceLib.SPKSSB(&trgcde, trgepc, __text /* "J2000" */, 5, ssbtst);
                 trgepc_value = *trgepc;
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2337,12 +2337,12 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.VSUB(ssbost, ssbtst, j2pos);
                 *trgepc = trgepc_value;
-                _SpiceLib.PXFORM(_text /* "J2000" */, 5, fixref, fixref_len, trgepc, xform);
+                _SpiceLib.PXFORM(__text /* "J2000" */, 5, fixref, fixref_len, trgepc, xform);
                 trgepc_value = *trgepc;
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2378,7 +2378,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (!(found_value != 0))
                 {
-                    _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2411,8 +2411,8 @@ public unsafe partial class TSpiceMain
                 // variable doesn't solve the problem, because that variable
                 // can be optimized out of existence.
                 //
-                ltdiff = Math.Abs(_SpiceLib.TOUCHD(Arg(&_d1, lt - prevlt)));
-                etdiff = Math.Abs(_SpiceLib.TOUCHD(Arg(&_d1, trgepc_value - prevet)));
+                ltdiff = Math.Abs(_SpiceLib.TOUCHD(Arg(&__d1, lt - prevlt)));
+                etdiff = Math.Abs(_SpiceLib.TOUCHD(Arg(&__d1, trgepc_value - prevet)));
                 prevlt = lt;
                 prevet = trgepc_value;
                 i = i + 1;
@@ -2420,10 +2420,10 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 635336 /* "The computation method # was not recognized. " */, 45);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, method, method_len);
-            _SpiceLib.SIGERR(_text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+            _SpiceLib.SETMSG(__text + 635336 /* "The computation method # was not recognized. " */, 45);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, method, method_len);
+            _SpiceLib.SIGERR(__text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -2459,7 +2459,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VSCL(&srflen, udir, srfvec);
 
-        _SpiceLib.CHKOUT(_text + 634528 /* RNAME = "T_SINCPT" */, 8);
+        _SpiceLib.CHKOUT(__text + 634528 /* RNAME = "T_SINCPT" */, 8);
         *trgepc = trgepc_value;
         *found = found_value;
         *first = first_value;
@@ -2474,14 +2474,14 @@ public unsafe partial class TSpiceMain
     private void _T_SINCPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
         // T_SINCPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SINCPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

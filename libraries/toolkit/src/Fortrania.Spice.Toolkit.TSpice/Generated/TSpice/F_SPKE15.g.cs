@@ -187,16 +187,16 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int type15 = 1;
         const int type53 = 2;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[656];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[656];
+            __locals = __onStack;
         }
-        int* item = (int*)(_locals + 568);
+        int* item = (int*)(__locals + 568);
         int i = 0;
         double myj2 = 0;
         double myp = 0;
@@ -205,27 +205,27 @@ public unsafe partial class TSpiceMain
         double radius = 0;
         double edperi = 0;
         double adperi = 0;
-        double* record = (double*)_locals;
-        double* state = (double*)(_locals + 272);
-        double* state2 = (double*)(_locals + 320);
+        double* record = (double*)__locals;
+        double* state = (double*)(__locals + 272);
+        double* state2 = (double*)(__locals + 320);
         double adnode = 0;
         double ednode = 0;
         double et = 0;
         double sma = 0;
         double dmdt = 0;
         double period = 0;
-        double* elts0 = (double*)(_locals + 368);
-        double* elts1 = (double*)(_locals + 432);
-        double* angmo1 = (double*)(_locals + 496);
-        double* angmo2 = (double*)(_locals + 520);
-        double* pos = (double*)(_locals + 544);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* elts0 = (double*)(__locals + 368);
+        double* elts1 = (double*)(__locals + 432);
+        double* angmo1 = (double*)(__locals + 496);
+        double* angmo2 = (double*)(__locals + 520);
+        double* pos = (double*)(__locals + 544);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Open the family of tests for SPKE15.
         //
-        _TestUtil.TOPEN(_text + 357280 /* "F_SPKE15" */, 8);
+        _TestUtil.TOPEN(__text + 357280 /* "F_SPKE15" */, 8);
 
         item[0] = 1;
         item[1] = 2;
@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
         // The semi-latus rectum is supposed to be positive.  Start
         // out at zero and then set it to something reasonable.
         //
-        _TestUtil.TCASE(_text + 357296 /* "Semi-latus rectum exception" */, 27);
+        _TestUtil.TCASE(__text + 357296 /* "Semi-latus rectum exception" */, 27);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -302,7 +302,7 @@ public unsafe partial class TSpiceMain
         // checking that this is so set the eccentricity to something
         // yielding a periodic orbit.
         //
-        _TestUtil.TCASE(_text + 357352 /* "Eccentricity Exception" */, 22);
+        _TestUtil.TCASE(__text + 357352 /* "Eccentricity Exception" */, 22);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -310,7 +310,7 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -322,7 +322,7 @@ public unsafe partial class TSpiceMain
         // trigger an exception. Try zero and -1.  After that we
         // use the mass of the earth.
         //
-        _TestUtil.TCASE(_text + 357376 /* "Central Mass Exception --- mass 0" */, 33);
+        _TestUtil.TCASE(__text + 357376 /* "Central Mass Exception --- mass 0" */, 33);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -330,9 +330,9 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
 
-        _TestUtil.TCASE(_text + 357416 /* "Central Mass Exception --- mass -1" */, 34);
+        _TestUtil.TCASE(__text + 357416 /* "Central Mass Exception --- mass -1" */, 34);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -340,7 +340,7 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -351,10 +351,10 @@ public unsafe partial class TSpiceMain
         // Only a zero trajectory pole can produce a problem.  By
         // construction we already have one.
         //
-        _TestUtil.TCASE(_text + 357456 /* "Trajectory Pole Exception" */, 25);
+        _TestUtil.TCASE(__text + 357456 /* "Trajectory Pole Exception" */, 25);
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         //
         // Set the trajectory pole to 45 degree inclination
@@ -371,10 +371,10 @@ public unsafe partial class TSpiceMain
         // a periapsis vector that is orthogonal to the trajectory
         // pole vector.
         //
-        _TestUtil.TCASE(_text + 357512 /* "Periapsis Vector Exception" */, 26);
+        _TestUtil.TCASE(__text + 357512 /* "Periapsis Vector Exception" */, 26);
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -387,10 +387,10 @@ public unsafe partial class TSpiceMain
         // We have such a situation by construction.  After checking
         // this, align the pole with the Z axis.
         //
-        _TestUtil.TCASE(_text + 357544 /* "Pole Vector Exception" */, 21);
+        _TestUtil.TCASE(__text + 357544 /* "Pole Vector Exception" */, 21);
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
         // Anything less than zero should trigger an exception.  After
         // checking, set the equatorial radius to that of the earth.
         //
-        _TestUtil.TCASE(_text + 357568 /* "Equatorial Radius Exception" */, 27);
+        _TestUtil.TCASE(__text + 357568 /* "Equatorial Radius Exception" */, 27);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122376 /* "SPICE(BADRADIUS)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122376 /* "SPICE(BADRADIUS)" */, 16, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -422,7 +422,7 @@ public unsafe partial class TSpiceMain
         // a vector that isn't perpendicular to the trajectory pole
         // by messing up the sign on the z-component.
         //
-        _TestUtil.TCASE(_text + 357600 /* "Bad Initial Conditions" */, 22);
+        _TestUtil.TCASE(__text + 357600 /* "Bad Initial Conditions" */, 22);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -431,7 +431,7 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357624 /* "SPICE(BADINITSTATE)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357624 /* "SPICE(BADINITSTATE)" */, 19, ok);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
         // Check to make sure that type 53 and type 15 agree
         // when J2 is zero.
         //
-        _TestUtil.TCASE(_text + 357648 /* "Elliptic Orbit, J2 = 0" */, 22);
+        _TestUtil.TCASE(__text + 357648 /* "Elliptic Orbit, J2 = 0" */, 22);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -456,15 +456,15 @@ public unsafe partial class TSpiceMain
         SPKE53(&et, &record[17], state2);
         _SpiceLib.SPKE15(&et, &record[0], state);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 6), Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 6), Arg(&__d1, 1E-12), ok);
 
         //
         // Check to make sure that type 53 and type 15 agree for
         // J2 non-zero.  More specifically when J2 is that of the
         // earth.
         //
-        _TestUtil.TCASE(_text + 357672 /* "Eliptic Orbit, J2 of Earth" */, 26);
+        _TestUtil.TCASE(__text + 357672 /* "Eliptic Orbit, J2 of Earth" */, 26);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -475,15 +475,15 @@ public unsafe partial class TSpiceMain
         SPKE53(&et, &record[17], state);
         _SpiceLib.SPKE15(&et, &record[0], state2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 6), Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 6), Arg(&__d1, 1E-13), ok);
 
         //
         // Check that the precession is what is predicted from the
         // equations.  We use oscelt to determine how far the node
         // moves in one orbit.
         //
-        _TestUtil.TCASE(_text + 357704 /* "Check Precession" */, 16);
+        _TestUtil.TCASE(__text + 357704 /* "Check Precession" */, 16);
 
         myp = record[item[3] - 1];
         mygm = record[item[8] - 1];
@@ -521,8 +521,8 @@ public unsafe partial class TSpiceMain
         ednode = -(_SpiceLib.TWOPI() * 1.5 * myj2 * Math.Cos(elts0[2]) * Pow((radius / myp), 2));
         adnode = elts1[3] - elts0[3];
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 357728 /* "DNODE" */, 5, &adnode, _text + 3440 /* "~/" */, 2, &ednode, Arg(&_d1, 1E-11), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 357728 /* "DNODE" */, 5, &adnode, __text + 3440 /* "~/" */, 2, &ednode, Arg(&__d1, 1E-11), ok);
 
         //
         // Next Check to see that periapse has moved by the "right"
@@ -531,12 +531,12 @@ public unsafe partial class TSpiceMain
         edperi = _SpiceLib.TWOPI() * 1.5 * myj2 * (2.5 * Pow(Math.Cos(elts0[2]), 2) - 0.5) * Pow((radius / myp), 2);
         adperi = elts1[4] - elts0[4];
 
-        _TestUtil._CHCKSD_core(_text + 357736 /* "DPERI" */, 5, &adperi, _text + 3440 /* "~/" */, 2, &edperi, Arg(&_d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 357736 /* "DPERI" */, 5, &adperi, __text + 3440 /* "~/" */, 2, &edperi, Arg(&__d1, 1E-10), ok);
 
         //
         // See that we get the same results for the hyperbolic case.
         //
-        _TestUtil.TCASE(_text + 357744 /* "Hyperbolic Orbit" */, 16);
+        _TestUtil.TCASE(__text + 357744 /* "Hyperbolic Orbit" */, 16);
 
         for (i = type15; i <= type53; i += 1)
         {
@@ -548,13 +548,13 @@ public unsafe partial class TSpiceMain
         SPKE53(&et, &record[17], state);
         _SpiceLib.SPKE15(&et, &record[0], state2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 6), Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 6), Arg(&__d1, 1E-12), ok);
 
         //
         // Make sure the angular momentum is constant.
         //
-        _TestUtil.TCASE(_text + 357768 /* "Hyperbolic Angular Momentum" */, 27);
+        _TestUtil.TCASE(__text + 357768 /* "Hyperbolic Angular Momentum" */, 27);
 
         record[item[4] - 1] = 2.0;
 
@@ -568,23 +568,23 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKE15(&et, &record[0], state);
         _SpiceLib.VCRSS(state, &state[3], angmo2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 357800 /* "ANGMO" */, 5, angmo1, _text + 3584 /* "~~/" */, 3, angmo2, Arg(&_i1, 3), Arg(&_d1, 1E-12), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 357800 /* "ANGMO" */, 5, angmo1, __text + 3584 /* "~~/" */, 3, angmo2, Arg(&__i1, 3), Arg(&__d1, 1E-12), ok);
 
         //
         // In this case we simply check that adding the velocity times
         // a delta time gives approximately the position.
         //
-        _TestUtil.TCASE(_text + 357808 /* "Discrete Hyperbolic Integration" */, 31);
+        _TestUtil.TCASE(__text + 357808 /* "Discrete Hyperbolic Integration" */, 31);
 
         et = 0.0;
 
         _SpiceLib.SPKE15(&et, &record[0], state);
-        _SpiceLib.SPKE15(Arg(&_d1, et + 1.0), &record[0], state2);
+        _SpiceLib.SPKE15(Arg(&__d1, et + 1.0), &record[0], state2);
 
         _SpiceLib.VADD(&state[0], &state[3], pos);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 5128 /* "Position" */, 8, pos, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, 0.0001), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 5128 /* "Position" */, 8, pos, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, 0.0001), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -594,14 +594,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKE15_scoped(int* ok)
     {
         // F_SPKE15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKE15_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

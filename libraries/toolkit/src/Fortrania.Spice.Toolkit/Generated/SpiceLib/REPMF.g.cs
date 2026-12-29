@@ -392,15 +392,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 149400;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 149400;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* gdfmt = _locals;
-        byte* substr = _locals + 1;
+        byte* gdfmt = __locals;
+        byte* substr = __locals + 1;
         int mrknbf = 0;
         int mrknbl = 0;
         int mrkpsb = 0;
@@ -411,7 +411,7 @@ public unsafe partial class SpiceLib
         //
         // If MARKER is blank, no substitution is possible.
         //
-        if (IsEqual(marker, marker_len, _text + 488 /* " " */, 1))
+        if (IsEqual(marker, marker_len, __text + 488 /* " " */, 1))
         {
             Assign(@out, out_len, @in, in_len);
             return;
@@ -459,14 +459,14 @@ public unsafe partial class SpiceLib
     private void _REPMF_scoped(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* format, int format_len, byte* @out, int out_len)
     {
         // REPMF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPMF_core(@in, in_len, marker, marker_len, value, sigdig, format, format_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

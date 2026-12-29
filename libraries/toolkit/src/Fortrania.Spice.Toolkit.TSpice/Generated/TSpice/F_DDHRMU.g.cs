@@ -152,35 +152,35 @@ public unsafe partial class TSpiceMain
         // The unit table columns
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int lun = 0;
         int nft = 0;
         int nut = 0;
         int uindex = 0;
         int resrvd = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[368];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[368];
+            __locals = __onStack;
         }
-        int* utcst = (int*)_locals;
-        int* uthan = (int*)(_locals + 92);
-        int* utlun = (int*)(_locals + 184);
-        int* utlck = (int*)(_locals + 276);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* utcst = (int*)__locals;
+        int* uthan = (int*)(__locals + 92);
+        int* utlun = (int*)(__locals + 184);
+        int* utlck = (int*)(__locals + 276);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 121760 /* "F_DDHRMU" */, 8);
+        _TestUtil.TOPEN(__text + 121760 /* "F_DDHRMU" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121776 /* "Empty unit table exceptional case." */, 34);
+        _TestUtil.TCASE(__text + 121776 /* "Empty unit table exceptional case." */, 34);
 
         //
         // Prepare the inputs and output default values.
@@ -197,20 +197,20 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121816 /* "UINDEX out of range exception." */, 30);
+        _TestUtil.TCASE(__text + 121816 /* "UINDEX out of range exception." */, 30);
 
         //
         // Prepare the inputs and output default values.
         //
         nut = 10;
 
-        int _last1 = nut;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nut;
+        for (i = 1; i <= __last1; i += 1)
         {
             utcst[i - 1] = 10 * i;
             uthan[i - 1] = i;
@@ -229,20 +229,20 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121848 /* "Test table compression case." */, 28);
+        _TestUtil.TCASE(__text + 121848 /* "Test table compression case." */, 28);
 
         //
         // Prepare the inputs and output default values.
         //
         nut = 4;
 
-        int _last2 = nut;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nut;
+        for (i = 1; i <= __last2; i += 1)
         {
             utcst[i - 1] = 10 * i;
             uthan[i - 1] = i;
@@ -261,40 +261,40 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSI_core(_text + 117568 /* "UTCST(1)" */, 8, &utcst[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117584 /* "UTHAN(1)" */, 8, &uthan[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 117600 /* "UTLCK(1)" */, 8, &utlck[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117616 /* "UTLUN(1)" */, 8, &utlun[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117568 /* "UTCST(1)" */, 8, &utcst[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117584 /* "UTHAN(1)" */, 8, &uthan[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117600 /* "UTLCK(1)" */, 8, &utlck[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117616 /* "UTLUN(1)" */, 8, &utlun[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 121576 /* "UTCST(2)" */, 8, &utcst[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121880 /* "UTHAN(2)" */, 8, &uthan[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 121896 /* "UTLCK(2)" */, 8, &utlck[1], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121912 /* "UTLUN(2)" */, 8, &utlun[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121576 /* "UTCST(2)" */, 8, &utcst[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121880 /* "UTHAN(2)" */, 8, &uthan[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 121896 /* "UTLCK(2)" */, 8, &utlck[1], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121912 /* "UTLUN(2)" */, 8, &utlun[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 121592 /* "UTCST(3)" */, 8, &utcst[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 40), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121928 /* "UTHAN(3)" */, 8, &uthan[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 121944 /* "UTLCK(3)" */, 8, &utlck[2], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121960 /* "UTLUN(3)" */, 8, &utlun[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121592 /* "UTCST(3)" */, 8, &utcst[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 40), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121928 /* "UTHAN(3)" */, 8, &uthan[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 121944 /* "UTLCK(3)" */, 8, &utlck[2], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121960 /* "UTLUN(3)" */, 8, &utlun[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121976 /* "Zero row test case." */, 19);
+        _TestUtil.TCASE(__text + 121976 /* "Zero row test case." */, 19);
 
         //
         // Prepare the inputs and output default values.
         //
         nut = 4;
 
-        int _last3 = nut;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nut;
+        for (i = 1; i <= __last3; i += 1)
         {
             utcst[i - 1] = 10 * i;
             uthan[i - 1] = i;
@@ -319,32 +319,32 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs
         //
-        _TestUtil._CHCKSI_core(_text + 117568 /* "UTCST(1)" */, 8, &utcst[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117584 /* "UTHAN(1)" */, 8, &uthan[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 117600 /* "UTLCK(1)" */, 8, &utlck[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117616 /* "UTLUN(1)" */, 8, &utlun[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117568 /* "UTCST(1)" */, 8, &utcst[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117584 /* "UTHAN(1)" */, 8, &uthan[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117600 /* "UTLCK(1)" */, 8, &utlck[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117616 /* "UTLUN(1)" */, 8, &utlun[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 121576 /* "UTCST(2)" */, 8, &utcst[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121880 /* "UTHAN(2)" */, 8, &uthan[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 121896 /* "UTLCK(2)" */, 8, &utlck[1], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121912 /* "UTLUN(2)" */, 8, &utlun[1], _text + 1192 /* "=" */, 1, &lun, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121576 /* "UTCST(2)" */, 8, &utcst[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121880 /* "UTHAN(2)" */, 8, &uthan[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 121896 /* "UTLCK(2)" */, 8, &utlck[1], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121912 /* "UTLUN(2)" */, 8, &utlun[1], __text + 1192 /* "=" */, 1, &lun, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 121592 /* "UTCST(3)" */, 8, &utcst[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 30), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121928 /* "UTHAN(3)" */, 8, &uthan[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 121944 /* "UTLCK(3)" */, 8, &utlck[2], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 121960 /* "UTLUN(3)" */, 8, &utlun[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121592 /* "UTCST(3)" */, 8, &utcst[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 30), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121928 /* "UTHAN(3)" */, 8, &uthan[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 121944 /* "UTLCK(3)" */, 8, &utlck[2], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121960 /* "UTLUN(3)" */, 8, &utlun[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 121608 /* "UTCST(4)" */, 8, &utcst[3], _text + 1192 /* "=" */, 1, Arg(&_i1, 40), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 122000 /* "UTHAN(4)" */, 8, &uthan[3], _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 122016 /* "UTLCK(4)" */, 8, &utlck[3], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 122032 /* "UTLUN(4)" */, 8, &utlun[3], _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 121608 /* "UTCST(4)" */, 8, &utcst[3], __text + 1192 /* "=" */, 1, Arg(&__i1, 40), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 122000 /* "UTHAN(4)" */, 8, &uthan[3], __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 122016 /* "UTLCK(4)" */, 8, &utlck[3], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 122032 /* "UTLUN(4)" */, 8, &utlun[3], __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         //
         // Check to see if LUN is reserved.
@@ -354,12 +354,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the value of RESRVD.
         //
-        _TestUtil._CHCKSL_core(_text + 117736 /* "RESRVD" */, 6, &resrvd, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 117736 /* "RESRVD" */, 6, &resrvd, Arg(&__i1, 1), ok);
 
         //
         // Free up the logical unit.
@@ -377,14 +377,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHRMU_scoped(int* ok)
     {
         // F_DDHRMU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHRMU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

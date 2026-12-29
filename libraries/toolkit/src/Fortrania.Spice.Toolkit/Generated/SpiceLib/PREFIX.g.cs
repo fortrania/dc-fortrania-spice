@@ -194,7 +194,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int plen = 0;
         int slen = 0;
         int shift = 0;
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         //
         shift = plen + Math.Max(*spaces, 0);
 
-        SHIFTR(@string, string_len, &shift, _text + 488 /* " " */, 1, @string, string_len);
+        SHIFTR(@string, string_len, &shift, __text + 488 /* " " */, 1, @string, string_len);
 
         //
         // Put the non-blank part of the prefix in the vacated part of

@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TRCPKG()
     {
-        byte* _state = _stateMemory.Allocate(6424);
-        _state_TRCPKG = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(6424);
+        _state_TRCPKG = __state;
+        return __state;
     }
 
     // $Procedure TRCPKG ( Trace package )
@@ -463,13 +463,13 @@ public unsafe partial class SpiceLib
         // Initial values:
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Executable Code:
         //
-        WRLINE(_text + 54544 /* "SCREEN" */, 6, _text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        WRLINE(_text + 54544 /* "SCREEN" */, 6, _text + 144768 /* "TRCPKG: You have called an entry that performs no run-time function. " */, 69);
+        WRLINE(__text + 54544 /* "SCREEN" */, 6, __text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        WRLINE(__text + 54544 /* "SCREEN" */, 6, __text + 144768 /* "TRCPKG: You have called an entry that performs no run-time function. " */, 69);
 
         return;
     }
@@ -489,25 +489,25 @@ public unsafe partial class SpiceLib
     // What CHKIN does, reached from its entry and from the cores of the project that call it.
     internal void _CHKIN_core(byte* module, int module_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxmod = 100;
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        byte* stack = _state + 0;
-        int* maxdep = (int*)(_state + 6408);
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
-        int* notrc = (int*)(_state + 6420);
-        byte* _locals = _region.Start + 374784;
+        byte* stack = __state + 0;
+        int* maxdep = (int*)(__state + 6408);
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
+        int* notrc = (int*)(__state + 6420);
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* device = _locals;
+        byte* device = __locals;
         int first = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int maxdep_value = *maxdep;
@@ -839,8 +839,8 @@ public unsafe partial class SpiceLib
 
                 GETDEV(device, 255);
 
-                WRLINE(device, 255, _text + 59280 /* "SPICE(TRACEBACKOVERFLOW)" */, 24);
-                WRLINE(device, 255, _text + 144840 /* "CHKIN:  The trace storage is completely full.  No further module names can be added." */, 84);
+                WRLINE(device, 255, __text + 59280 /* "SPICE(TRACEBACKOVERFLOW)" */, 24);
+                WRLINE(device, 255, __text + 144840 /* "CHKIN:  The trace storage is completely full.  No further module names can be added." */, 84);
             }
 
             //
@@ -855,8 +855,8 @@ public unsafe partial class SpiceLib
         {
             GETDEV(device, 255);
 
-            WRLINE(device, 255, _text + 56880 /* "SPICE(BLANKMODULENAME)" */, 22);
-            WRLINE(device, 255, _text + 144928 /* "CHKIN:  An attempt to check in was made without supplying a module name." */, 72);
+            WRLINE(device, 255, __text + 56880 /* "SPICE(BLANKMODULENAME)" */, 22);
+            WRLINE(device, 255, __text + 144928 /* "CHKIN:  An attempt to check in was made without supplying a module name." */, 72);
         }
 
         //
@@ -872,14 +872,14 @@ public unsafe partial class SpiceLib
     private void _CHKIN_scoped(byte* module, int module_len)
     {
         // CHKIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHKIN_core(module, module_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -898,29 +898,29 @@ public unsafe partial class SpiceLib
     // What CHKOUT does, reached from its entry and from the cores of the project that call it.
     internal void _CHKOUT_core(byte* module, int module_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int namlen = 32;
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        byte* stack = _state + 0;
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
-        int* notrc = (int*)(_state + 6420);
-        byte* _locals = _region.Start + 374784;
+        byte* stack = __state + 0;
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
+        int* notrc = (int*)(__state + 6420);
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[488];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[488];
+            __locals = __onStack;
         }
-        byte* device = _locals;
-        byte* tmpnam = _locals + 255;
+        byte* device = __locals;
+        byte* tmpnam = __locals + 255;
         int first = 0;
         int l = 0;
-        byte* _s1 = _locals + 335;
-        int _i1 = 0;
+        byte* __s1 = __locals + 335;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int modcnt_value = *modcnt;
         int ovrflw_value = *ovrflw;
@@ -1266,8 +1266,8 @@ public unsafe partial class SpiceLib
                 {
                     Assign(tmpnam, 80, module + first - 1, module_len - first + 1);
                     GETDEV(device, 255);
-                    WRLINE(device, 255, _text + 145008 /* "SPICE(NAMESDONOTMATCH)" */, 22);
-                    WRLINE(device, 255, Concat(_s1, 149).Add(_text + 145032 /* "CHKOUT:  Caller is " */, 19).Add(tmpnam, RTRIM(tmpnam, 80)).Add(_text + 145056 /* "; popped name is " */, 17).Add(stack + (modcnt_value - 1) * 32, RTRIM(stack + (modcnt_value - 1) * 32, 32)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+                    WRLINE(device, 255, __text + 145008 /* "SPICE(NAMESDONOTMATCH)" */, 22);
+                    WRLINE(device, 255, Concat(__s1, 149).Add(__text + 145032 /* "CHKOUT:  Caller is " */, 19).Add(tmpnam, RTRIM(tmpnam, 80)).Add(__text + 145056 /* "; popped name is " */, 17).Add(stack + (modcnt_value - 1) * 32, RTRIM(stack + (modcnt_value - 1) * 32, 32)).Add(__text + 2680 /* "." */, 1).End(&__i1), __i1);
                 }
 
                 modcnt_value = modcnt_value - 1;
@@ -1276,8 +1276,8 @@ public unsafe partial class SpiceLib
             {
                 GETDEV(device, 255);
 
-                WRLINE(device, 255, _text + 145080 /* "SPICE(TRACESTACKEMPTY)" */, 22);
-                WRLINE(device, 255, _text + 145104 /* "CHKOUT: An attempt to check out was made when no modules were checked in." */, 73);
+                WRLINE(device, 255, __text + 145080 /* "SPICE(TRACESTACKEMPTY)" */, 22);
+                WRLINE(device, 255, __text + 145104 /* "CHKOUT: An attempt to check out was made when no modules were checked in." */, 73);
             }
         }
         else
@@ -1300,14 +1300,14 @@ public unsafe partial class SpiceLib
     private void _CHKOUT_scoped(byte* module, int module_len)
     {
         // CHKOUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHKOUT_core(module, module_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1315,15 +1315,15 @@ public unsafe partial class SpiceLib
     public void TRCDEP(int* depth)
     {
         const int iretrn = 3;
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        int* frzcnt = (int*)(_state + 6400);
-        int* frzovr = (int*)(_state + 6404);
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
+        int* frzcnt = (int*)(__state + 6400);
+        int* frzovr = (int*)(__state + 6404);
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
         int action = 0;
 
         // $ Abstract
@@ -1594,12 +1594,12 @@ public unsafe partial class SpiceLib
     // $Procedure TRCMXD ( Maximum traceback depth encountered. )
     public void TRCMXD(int* depth)
     {
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        int* maxdep = (int*)(_state + 6408);
+        int* maxdep = (int*)(__state + 6408);
 
         // $ Abstract
         //
@@ -1783,31 +1783,31 @@ public unsafe partial class SpiceLib
     // What TRCNAM does, reached from its entry and from the cores of the project that call it.
     internal void _TRCNAM_core(int* index, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int iretrn = 3;
         const int maxmod = 100;
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        byte* stack = _state + 0;
-        byte* frozen = _state + 3200;
-        int* frzcnt = (int*)(_state + 6400);
-        int* frzovr = (int*)(_state + 6404);
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
-        byte* _locals = _region.Start + 379216;
+        byte* stack = __state + 0;
+        byte* frozen = __state + 3200;
+        int* frzcnt = (int*)(__state + 6400);
+        int* frzovr = (int*)(__state + 6404);
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
+        byte* __locals = _region.Start + 379216;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        byte* device = _locals;
-        byte* @string = _locals + 255;
+        byte* device = __locals;
+        byte* @string = __locals + 255;
         int action = 0;
-        byte* _s1 = _locals + 266;
-        int _i1 = 0;
+        byte* __s1 = __locals + 266;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int index_value = *index;
 
@@ -2127,10 +2127,10 @@ public unsafe partial class SpiceLib
                 // in this case:
                 //
                 GETDEV(device, 255);
-                WRLINE(device, 255, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                WRLINE(device, 255, __text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
                 _INTSTR_core(index, @string, 11);
                 index_value = *index;
-                WRLINE(device, 255, Concat(_s1, 64).Add(_text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+                WRLINE(device, 255, Concat(__s1, 64).Add(__text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(__text + 2680 /* "." */, 1).End(&__i1), __i1);
                 return;
             }
 
@@ -2143,7 +2143,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                Assign(name, name_len, _text + 145240 /* "<Overflow No Name Available>" */, 28);
+                Assign(name, name_len, __text + 145240 /* "<Overflow No Name Available>" */, 28);
             }
         }
         else
@@ -2161,10 +2161,10 @@ public unsafe partial class SpiceLib
                 // in this case:
                 //
                 GETDEV(device, 255);
-                WRLINE(device, 255, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                WRLINE(device, 255, __text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
                 _INTSTR_core(index, @string, 11);
                 index_value = *index;
-                WRLINE(device, 255, Concat(_s1, 64).Add(_text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+                WRLINE(device, 255, Concat(__s1, 64).Add(__text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(__text + 2680 /* "." */, 1).End(&__i1), __i1);
                 return;
             }
 
@@ -2177,7 +2177,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                Assign(name, name_len, _text + 145240 /* "<Overflow No Name Available>" */, 28);
+                Assign(name, name_len, __text + 145240 /* "<Overflow No Name Available>" */, 28);
             }
         }
 
@@ -2188,14 +2188,14 @@ public unsafe partial class SpiceLib
     private void _TRCNAM_scoped(int* index, byte* name, int name_len)
     {
         // TRCNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TRCNAM_core(index, name, name_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2214,29 +2214,29 @@ public unsafe partial class SpiceLib
     // What QCKTRC does, reached from its entry and from the cores of the project that call it.
     internal void _QCKTRC_core(byte* trace, int trace_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int iretrn = 3;
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        byte* stack = _state + 0;
-        byte* frozen = _state + 3200;
-        int* frzcnt = (int*)(_state + 6400);
-        int* frzovr = (int*)(_state + 6404);
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
-        byte* _locals = _region.Start;
+        byte* stack = __state + 0;
+        byte* frozen = __state + 3200;
+        int* frzcnt = (int*)(__state + 6400);
+        int* frzovr = (int*)(__state + 6404);
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* @string = _locals;
+        byte* @string = __locals;
         int action = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -2512,7 +2512,7 @@ public unsafe partial class SpiceLib
         //
         // Be sure that the output string is empty.
         //
-        Assign(trace, trace_len, _text + 488 /* " " */, 1);
+        Assign(trace, trace_len, __text + 488 /* " " */, 1);
 
         //
         // Get the error handling mode.
@@ -2526,65 +2526,65 @@ public unsafe partial class SpiceLib
         //
         if ((action == iretrn) && FAILED())
         {
-            int _last1 = *frzcnt;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *frzcnt;
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (i > 1)
                 {
-                    SUFFIX(_text + 87456 /* "-->" */, 3, Arg(&_i1, 1), trace, trace_len);
-                    SUFFIX(frozen + (i - 1) * 32, 32, Arg(&_i1, 1), trace, trace_len);
+                    SUFFIX(__text + 87456 /* "-->" */, 3, Arg(&__i1, 1), trace, trace_len);
+                    SUFFIX(frozen + (i - 1) * 32, 32, Arg(&__i1, 1), trace, trace_len);
                 }
                 else
                 {
-                    SUFFIX(frozen + (i - 1) * 32, 32, Arg(&_i1, 0), trace, trace_len);
+                    SUFFIX(frozen + (i - 1) * 32, 32, Arg(&__i1, 0), trace, trace_len);
                 }
             }
 
             if (*frzovr > 0)
             {
-                SUFFIX(_text + 87456 /* "-->" */, 3, Arg(&_i1, 1), trace, trace_len);
+                SUFFIX(__text + 87456 /* "-->" */, 3, Arg(&__i1, 1), trace, trace_len);
                 if (*frzovr > 1)
                 {
                     _INTSTR_core(frzovr, @string, 11);
-                    SUFFIX(_text + 1712 /* "<" */, 1, Arg(&_i1, 1), trace, trace_len);
-                    SUFFIX(@string, 11, Arg(&_i1, 0), trace, trace_len);
-                    SUFFIX(_text + 145272 /* "Names Overflowed>" */, 17, Arg(&_i1, 1), trace, trace_len);
+                    SUFFIX(__text + 1712 /* "<" */, 1, Arg(&__i1, 1), trace, trace_len);
+                    SUFFIX(@string, 11, Arg(&__i1, 0), trace, trace_len);
+                    SUFFIX(__text + 145272 /* "Names Overflowed>" */, 17, Arg(&__i1, 1), trace, trace_len);
                 }
                 else
                 {
-                    SUFFIX(_text + 145296 /* "<One Name Overflowed>" */, 21, Arg(&_i1, 1), trace, trace_len);
+                    SUFFIX(__text + 145296 /* "<One Name Overflowed>" */, 21, Arg(&__i1, 1), trace, trace_len);
                 }
             }
         }
         else
         {
-            int _last2 = *modcnt;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = *modcnt;
+            for (i = 1; i <= __last2; i += 1)
             {
                 if (i > 1)
                 {
-                    SUFFIX(_text + 87456 /* "-->" */, 3, Arg(&_i1, 1), trace, trace_len);
-                    SUFFIX(stack + (i - 1) * 32, 32, Arg(&_i1, 1), trace, trace_len);
+                    SUFFIX(__text + 87456 /* "-->" */, 3, Arg(&__i1, 1), trace, trace_len);
+                    SUFFIX(stack + (i - 1) * 32, 32, Arg(&__i1, 1), trace, trace_len);
                 }
                 else
                 {
-                    SUFFIX(stack + (i - 1) * 32, 32, Arg(&_i1, 0), trace, trace_len);
+                    SUFFIX(stack + (i - 1) * 32, 32, Arg(&__i1, 0), trace, trace_len);
                 }
             }
 
             if (*ovrflw > 0)
             {
-                SUFFIX(_text + 87456 /* "-->" */, 3, Arg(&_i1, 1), trace, trace_len);
+                SUFFIX(__text + 87456 /* "-->" */, 3, Arg(&__i1, 1), trace, trace_len);
                 if (*ovrflw > 1)
                 {
                     _INTSTR_core(ovrflw, @string, 11);
-                    SUFFIX(_text + 1712 /* "<" */, 1, Arg(&_i1, 1), trace, trace_len);
-                    SUFFIX(@string, 11, Arg(&_i1, 0), trace, trace_len);
-                    SUFFIX(_text + 145272 /* "Names Overflowed>" */, 17, Arg(&_i1, 1), trace, trace_len);
+                    SUFFIX(__text + 1712 /* "<" */, 1, Arg(&__i1, 1), trace, trace_len);
+                    SUFFIX(@string, 11, Arg(&__i1, 0), trace, trace_len);
+                    SUFFIX(__text + 145272 /* "Names Overflowed>" */, 17, Arg(&__i1, 1), trace, trace_len);
                 }
                 else
                 {
-                    SUFFIX(_text + 145296 /* "<One Name Overflowed>" */, 21, Arg(&_i1, 1), trace, trace_len);
+                    SUFFIX(__text + 145296 /* "<One Name Overflowed>" */, 21, Arg(&__i1, 1), trace, trace_len);
                 }
             }
         }
@@ -2596,31 +2596,31 @@ public unsafe partial class SpiceLib
     private void _QCKTRC_scoped(byte* trace, int trace_len)
     {
         // QCKTRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QCKTRC_core(trace, trace_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure FREEZE ( Get frozen copy of traceback )
     public void FREEZE()
     {
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        byte* stack = _state + 0;
-        byte* frozen = _state + 3200;
-        int* frzcnt = (int*)(_state + 6400);
-        int* frzovr = (int*)(_state + 6404);
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
+        byte* stack = __state + 0;
+        byte* frozen = __state + 3200;
+        int* frzcnt = (int*)(__state + 6400);
+        int* frzovr = (int*)(__state + 6404);
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
         int i = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int modcnt_value = *modcnt;
@@ -2821,8 +2821,8 @@ public unsafe partial class SpiceLib
         *frzcnt = modcnt_value;
         *frzovr = *ovrflw;
 
-        int _last1 = modcnt_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = modcnt_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             Assign(frozen + (i - 1) * 32, 32, stack + (i - 1) * 32, 32);
         }
@@ -2833,14 +2833,14 @@ public unsafe partial class SpiceLib
     // $Procedure TRCOFF ( Turn tracing off )
     public void TRCOFF()
     {
-        byte* _state = _state_TRCPKG;
-        if (_state == null)
+        byte* __state = _state_TRCPKG;
+        if (__state == null)
         {
-            _state = _load_TRCPKG();
+            __state = _load_TRCPKG();
         }
-        int* modcnt = (int*)(_state + 6412);
-        int* ovrflw = (int*)(_state + 6416);
-        int* notrc = (int*)(_state + 6420);
+        int* modcnt = (int*)(__state + 6412);
+        int* ovrflw = (int*)(__state + 6416);
+        int* notrc = (int*)(__state + 6420);
 
         // $ Abstract
         //

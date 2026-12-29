@@ -214,22 +214,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 5;
-        byte* _locals = _region.Start + 40;
+        byte* __locals = _region.Start + 40;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        byte* calfst = _locals + 36;
-        byte* callst = _locals + 76;
-        double* dppart = (double*)_locals;
-        int* ipart = (int*)(_locals + 16);
+        byte* calfst = __locals + 36;
+        byte* callst = __locals + 76;
+        double* dppart = (double*)__locals;
+        int* ipart = (int*)(__locals + 16);
         int refcod = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int body_value = *body;
         int type_value = *type;
@@ -243,7 +243,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 89568 /* "PCKPDS" */, 6);
+            _CHKIN_core(__text + 89568 /* "PCKPDS" */, 6);
         }
 
         //
@@ -251,9 +251,9 @@ public unsafe partial class SpiceLib
         //
         if ((body_value >= 0) && (body_value <= 9))
         {
-            SETMSG(_text + 89576 /* "You have attempted to create a segment  for for a barycenter, and the PCK system does not support this." */, 103);
-            SIGERR(_text + 89680 /* "SPICE(BARYCENTERIDCODE)" */, 23);
-            _CHKOUT_core(_text + 89568 /* "PCKPDS" */, 6);
+            SETMSG(__text + 89576 /* "You have attempted to create a segment  for for a barycenter, and the PCK system does not support this." */, 103);
+            SIGERR(__text + 89680 /* "SPICE(BARYCENTERIDCODE)" */, 23);
+            _CHKOUT_core(__text + 89568 /* "PCKPDS" */, 6);
 
             return;
         }
@@ -265,10 +265,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 89568 /* "PCKPDS" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 89568 /* "PCKPDS" */, 6);
             return;
         }
 
@@ -284,14 +284,14 @@ public unsafe partial class SpiceLib
             ETCAL(first, calfst, 40);
             ETCAL(last, callst, 40);
 
-            SETMSG(_text + 89704 /* "The segment start time: # (#) is at orafter the segment stop time # (#). " */, 73);
+            SETMSG(__text + 89704 /* "The segment start time: # (#) is at orafter the segment stop time # (#). " */, 73);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRCH_core(_text + 992 /* "#" */, 1, calfst, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            _ERRCH_core(_text + 992 /* "#" */, 1, callst, 40);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 89568 /* "PCKPDS" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRCH_core(__text + 992 /* "#" */, 1, calfst, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            _ERRCH_core(__text + 992 /* "#" */, 1, callst, 40);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 89568 /* "PCKPDS" */, 6);
             return;
         }
 
@@ -301,11 +301,11 @@ public unsafe partial class SpiceLib
         //
         if ((type_value <= 1) || (type_value > 1000))
         {
-            SETMSG(_text + 89784 /* "The type specified, #, is not supported within the PCK system. " */, 63);
-            _ERRINT_core(_text + 992 /* "#" */, 1, type);
+            SETMSG(__text + 89784 /* "The type specified, #, is not supported within the PCK system. " */, 63);
+            _ERRINT_core(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 89848 /* "SPICE(UNKNOWNPCKTYPE)" */, 21);
-            _CHKOUT_core(_text + 89568 /* "PCKPDS" */, 6);
+            SIGERR(__text + 89848 /* "SPICE(UNKNOWNPCKTYPE)" */, 21);
+            _CHKOUT_core(__text + 89568 /* "PCKPDS" */, 6);
             return;
         }
 
@@ -322,9 +322,9 @@ public unsafe partial class SpiceLib
         dppart[0] = *first;
         dppart[1] = *last;
 
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dppart, ipart, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dppart, ipart, descr);
 
-        _CHKOUT_core(_text + 89568 /* "PCKPDS" */, 6);
+        _CHKOUT_core(__text + 89568 /* "PCKPDS" */, 6);
         return;
     }
 
@@ -332,14 +332,14 @@ public unsafe partial class SpiceLib
     private void _PCKPDS_scoped(int* body, byte* frame, int frame_len, int* type, double* first, double* last, double* descr)
     {
         // PCKPDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKPDS_core(body, frame, frame_len, type, first, last, descr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

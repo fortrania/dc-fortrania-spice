@@ -33,16 +33,16 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DAS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(56);
-        byte* ftype = _state + 0;
-        int* ncall = (int*)(_state + 4);
-        int* ncomr = (int*)(_state + 8);
-        int* npass = (int*)(_state + 12);
-        int* xlstla = (int*)(_state + 16);
-        int* xlstrc = (int*)(_state + 28);
-        int* xlstwd = (int*)(_state + 40);
-        Assign(ftype, 3, _text + 104536 /* "ANG" */, 3);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(56);
+        byte* ftype = __state + 0;
+        int* ncall = (int*)(__state + 4);
+        int* ncomr = (int*)(__state + 8);
+        int* npass = (int*)(__state + 12);
+        int* xlstla = (int*)(__state + 16);
+        int* xlstrc = (int*)(__state + 28);
+        int* xlstwd = (int*)(__state + 40);
+        Assign(ftype, 3, __text + 104536 /* "ANG" */, 3);
         ncall[0] = 1000;
         ncomr[0] = 10;
         npass[0] = 3;
@@ -55,8 +55,8 @@ public unsafe partial class TSpiceMain
         xlstwd[0] = 10;
         xlstwd[1] = 11;
         xlstwd[2] = 12;
-        _state_F_DAS = _state;
-        return _state;
+        _state_F_DAS = __state;
+        return __state;
     }
 
     // $Procedure F_DAS ( Test subset of DAS routines )
@@ -216,47 +216,47 @@ public unsafe partial class TSpiceMain
         // Expected values for DASHFS test
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxndat = 100;
         const int chrlen = 50;
         const int dbufsz = 30;
         const int ibufsz = 20;
         const int cstrln = 2048;
-        byte* _state = _state_F_DAS;
-        if (_state == null)
+        byte* __state = _state_F_DAS;
+        if (__state == null)
         {
-            _state = _load_F_DAS();
+            __state = _load_F_DAS();
         }
-        byte* ftype = _state + 0;
-        int* ncall = (int*)(_state + 4);
-        int* ncomr = (int*)(_state + 8);
-        int* npass = (int*)(_state + 12);
-        int* xlstla = (int*)(_state + 16);
-        int* xlstrc = (int*)(_state + 28);
-        int* xlstwd = (int*)(_state + 40);
-        byte* _locals = _region.Start + 1024;
+        byte* ftype = __state + 0;
+        int* ncall = (int*)(__state + 4);
+        int* ncomr = (int*)(__state + 8);
+        int* npass = (int*)(__state + 12);
+        int* xlstla = (int*)(__state + 16);
+        int* xlstrc = (int*)(__state + 28);
+        int* xlstwd = (int*)(__state + 40);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3584];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3584];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4608;
+        byte* __large = _region.Start + 4608;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[62240];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[62240];
+            __large = __largeOnStack;
         }
-        byte* access = _locals + 3476;
-        byte* cdata = _large + 800;
-        byte* chrbuf = _locals + 3481;
-        byte* rcdata = _large + 21280;
-        byte* ucdata = _large + 41760;
-        byte* xchrbf = _locals + 3531;
-        double* ddata = (double*)_locals;
-        double* dpbuf = (double*)(_locals + 800);
-        double* rddata = (double*)(_locals + 1040);
-        double* uddata = (double*)_large;
-        double* xdpbuf = (double*)(_locals + 1840);
+        byte* access = __locals + 3476;
+        byte* cdata = __large + 800;
+        byte* chrbuf = __locals + 3481;
+        byte* rcdata = __large + 21280;
+        byte* ucdata = __large + 41760;
+        byte* xchrbf = __locals + 3531;
+        double* ddata = (double*)__locals;
+        double* dpbuf = (double*)(__locals + 800);
+        double* rddata = (double*)(__locals + 1040);
+        double* uddata = (double*)__large;
+        double* xdpbuf = (double*)(__locals + 1840);
         int bpos = 0;
         int epos = 0;
         int first = 0;
@@ -267,45 +267,45 @@ public unsafe partial class TSpiceMain
         int handle = 0;
         int handl1 = 0;
         int i = 0;
-        int* idata = (int*)(_locals + 2080);
-        int* intbuf = (int*)(_locals + 2480);
+        int* idata = (int*)(__locals + 2080);
+        int* intbuf = (int*)(__locals + 2480);
         int j = 0;
         int last = 0;
         int lastc = 0;
         int lastd = 0;
         int lasti = 0;
-        int* lastla = (int*)(_locals + 2560);
-        int* lastrc = (int*)(_locals + 2572);
-        int* lastwd = (int*)(_locals + 2584);
+        int* lastla = (int*)(__locals + 2560);
+        int* lastrc = (int*)(__locals + 2572);
+        int* lastwd = (int*)(__locals + 2584);
         int n = 0;
         int ncomc = 0;
         int nresvc = 0;
         int nresvr = 0;
         int passno = 0;
-        int* ridata = (int*)(_locals + 2596);
-        int* uidata = (int*)(_locals + 2996);
-        int* xintbf = (int*)(_locals + 3396);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int* ridata = (int*)(__locals + 2596);
+        int* uidata = (int*)(__locals + 2996);
+        int* xintbf = (int*)(__locals + 3396);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ncall_value = *ncall;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 104544 /* "F_DAS" */, 5);
+        _TestUtil.TOPEN(__text + 104544 /* "F_DAS" */, 5);
         ncall_value = *ncall;
 
         //
         // Start the test family from a clean state. Remove all
         // existing test das files.
         //
-        _TestUtil.KILFIL(_text + 104552 /* DASD1 = "test_dp.das" */, 11);
-        _TestUtil.KILFIL(_text + 104568 /* DASTE1 = "test_corrupt.das" */, 16);
-        _TestUtil.KILFIL(_text + 104592 /* DASI1 = "test_int.das" */, 12);
-        _TestUtil.KILFIL(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
+        _TestUtil.KILFIL(__text + 104552 /* DASD1 = "test_dp.das" */, 11);
+        _TestUtil.KILFIL(__text + 104568 /* DASTE1 = "test_corrupt.das" */, 16);
+        _TestUtil.KILFIL(__text + 104592 /* DASI1 = "test_int.das" */, 12);
+        _TestUtil.KILFIL(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
 
         //
         // *****************************************************************
@@ -319,11 +319,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104624 /* "DASHAM error case 1: Verify that DASHAM returns an error if we try to get the access type of a non existing (negative) handle." */, 126);
+        _TestUtil.TCASE(__text + 104624 /* "DASHAM error case 1: Verify that DASHAM returns an error if we try to get the access type of a non existing (negative) handle." */, 126);
         ncall_value = *ncall;
 
-        _SpiceLib.DASHAM(Arg(&_i1, -1), access, 5);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        _SpiceLib.DASHAM(Arg(&__i1, -1), access, 5);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         ncall_value = *ncall;
 
         //
@@ -332,11 +332,11 @@ public unsafe partial class TSpiceMain
         // This is a special error case, as the value Zero is used in the
         // initialization of the internal pointers and pools.
         //
-        _TestUtil.TCASE(_text + 104776 /* "DASHAM error case 2: Verify that DASHAM returns an error if we try to get the access type of a non existing (zero) handle." */, 122);
+        _TestUtil.TCASE(__text + 104776 /* "DASHAM error case 2: Verify that DASHAM returns an error if we try to get the access type of a non existing (zero) handle." */, 122);
         ncall_value = *ncall;
 
-        _SpiceLib.DASHAM(Arg(&_i1, 0), access, 5);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        _SpiceLib.DASHAM(Arg(&__i1, 0), access, 5);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         ncall_value = *ncall;
 
         //
@@ -349,13 +349,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104904 /* "DASADC normal case 1: Number of characters to add to DAS file is negative." */, 74);
+        _TestUtil.TCASE(__text + 104904 /* "DASADC normal case 1: Number of characters to add to DAS file is negative." */, 74);
         ncall_value = *ncall;
 
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
 
-        _SpiceLib.DASONW(_text + 104984 /* DASC1 = "test_char.das" */, 13, _text + 6952 /* "TEST" */, 4, _text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104984 /* DASC1 = "test_char.das" */, 13, __text + 6952 /* "TEST" */, 4, __text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         n = -1;
@@ -363,18 +363,18 @@ public unsafe partial class TSpiceMain
         epos = 20;
 
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -389,46 +389,46 @@ public unsafe partial class TSpiceMain
         // result should be the same.
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105000 /* "LASTLA" */, 6, &lastla[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105000 /* "LASTLA" */, 6, &lastla[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105008 /* "LASTRC" */, 6, &lastrc[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105008 /* "LASTRC" */, 6, &lastrc[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105016 /* "LASTWD" */, 6, &lastwd[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105016 /* "LASTWD" */, 6, &lastwd[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 105024 /* "DASONW+DASHAM normal case: Verify that DASHAM returns the right access mode: READ" */, 81);
+        _TestUtil.TCASE(__text + 105024 /* "DASONW+DASHAM normal case: Verify that DASHAM returns the right access mode: READ" */, 81);
         ncall_value = *ncall;
 
         _SpiceLib.DASHAM(&handle, access, 5);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSC_core(_text + 105112 /* "ACCESS" */, 6, access, 5, _text + 1192 /* "=" */, 1, _text + 103688 /* "READ" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 105112 /* "ACCESS" */, 6, access, 5, __text + 1192 /* "=" */, 1, __text + 103688 /* "READ" */, 4, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 105120 /* "DASHAM error case 3: Verify that DASHAM returns an error if we try to get the access type of a file that has been closed." */, 121);
+        _TestUtil.TCASE(__text + 105120 /* "DASHAM error case 3: Verify that DASHAM returns an error if we try to get the access type of a file that has been closed." */, 121);
         ncall_value = *ncall;
 
         _SpiceLib.DASHAM(&handle, access, 5);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
         ncall_value = *ncall;
 
         //
@@ -437,16 +437,16 @@ public unsafe partial class TSpiceMain
         // Create a new DAS file, and write less than 1024 characters
         // from a single string.
         //
-        _TestUtil.TCASE(_text + 105248 /* "DASADC normal case 1: write less than 1024 characters from a single string." */, 75);
+        _TestUtil.TCASE(__text + 105248 /* "DASADC normal case 1: write less than 1024 characters from a single string." */, 75);
         ncall_value = *ncall;
 
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
 
-        _SpiceLib.DASONW(_text + 104984 /* DASC1 = "test_char.das" */, 13, _text + 6952 /* "TEST" */, 4, _text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104984 /* DASC1 = "test_char.das" */, 13, __text + 6952 /* "TEST" */, 4, __text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
         *(cdata + 1022) = (byte)'-';
 
         n = 1023;
@@ -457,18 +457,18 @@ public unsafe partial class TSpiceMain
         // Write the character data to the DAS file.
         //
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -483,19 +483,19 @@ public unsafe partial class TSpiceMain
         //    LASTLA = 1023
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105000 /* "LASTLA" */, 6, &lastla[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1023), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105000 /* "LASTLA" */, 6, &lastla[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1023), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -504,17 +504,17 @@ public unsafe partial class TSpiceMain
         // Create a new DAS file, and write exactly 1024 characters
         // from a single string.
         //
-        _TestUtil.TCASE(_text + 105376 /* "DASADC normal case 2: write 1024 characters from a single string." */, 65);
+        _TestUtil.TCASE(__text + 105376 /* "DASADC normal case 2: write 1024 characters from a single string." */, 65);
         ncall_value = *ncall;
 
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
 
-        _SpiceLib.DASONW(_text + 104984 /* DASC1 = "test_char.das" */, 13, _text + 6952 /* "TEST" */, 4, _text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104984 /* DASC1 = "test_char.das" */, 13, __text + 6952 /* "TEST" */, 4, __text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 1022, 2, _text + 105448 /* "--" */, 2);
+        Assign(cdata, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 1022, 2, __text + 105448 /* "--" */, 2);
 
         n = 1024;
         bpos = 1;
@@ -524,18 +524,18 @@ public unsafe partial class TSpiceMain
         // Write the character data to the DAS file.
         //
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -550,19 +550,19 @@ public unsafe partial class TSpiceMain
         //    LASTLA = 1024
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105000 /* "LASTLA" */, 6, &lastla[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1024), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105000 /* "LASTLA" */, 6, &lastla[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1024), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -571,17 +571,17 @@ public unsafe partial class TSpiceMain
         // Create a new DAS file, and write more than 1024 characters
         // from a single string.
         //
-        _TestUtil.TCASE(_text + 105456 /* "DASADC normal case 2: write more than 1024 characters from a single string." */, 75);
+        _TestUtil.TCASE(__text + 105456 /* "DASADC normal case 2: write more than 1024 characters from a single string." */, 75);
         ncall_value = *ncall;
 
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
 
-        _SpiceLib.DASONW(_text + 104984 /* DASC1 = "test_char.das" */, 13, _text + 6952 /* "TEST" */, 4, _text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104984 /* DASC1 = "test_char.das" */, 13, __text + 6952 /* "TEST" */, 4, __text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 1022, 3, _text + 105536 /* "---" */, 3);
+        Assign(cdata, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 1022, 3, __text + 105536 /* "---" */, 3);
 
         n = 1025;
         bpos = 1;
@@ -591,18 +591,18 @@ public unsafe partial class TSpiceMain
         // Write the character data to the DAS file.
         //
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -617,19 +617,19 @@ public unsafe partial class TSpiceMain
         //    LASTLA = 1025
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105000 /* "LASTLA" */, 6, &lastla[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1025), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105000 /* "LASTLA" */, 6, &lastla[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1025), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -645,22 +645,22 @@ public unsafe partial class TSpiceMain
         // Create a new DAS file, and write 121 characters to it. Read the
         // newly created file and check that everything is as expected.
         //
-        _TestUtil.TCASE(_text + 105544 /* "DASADC and DASRDC normal case 1: write 121 characters from 40-characters substrings and read them." */, 98);
+        _TestUtil.TCASE(__text + 105544 /* "DASADC and DASRDC normal case 1: write 121 characters from 40-characters substrings and read them." */, 98);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
 
-        _SpiceLib.DASONW(_text + 104984 /* DASC1 = "test_char.das" */, 13, _text + 6952 /* "TEST" */, 4, _text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104984 /* DASC1 = "test_char.das" */, 13, __text + 6952 /* "TEST" */, 4, __text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 1 * 2048, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 2 * 2048, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 3 * 2048, 2048, _text + 105648 /* "9999999999999999999999999999999999999999" */, 40);
+        Assign(cdata, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 1 * 2048, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 2 * 2048, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 3 * 2048, 2048, __text + 105648 /* "9999999999999999999999999999999999999999" */, 40);
         n = 121;
         bpos = 1;
         epos = 40;
@@ -671,42 +671,42 @@ public unsafe partial class TSpiceMain
         // Write the character data to the DAS file.
         //
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Read the data from the DAS file. First clear the RCDATA
         // and update the CDATA(4) string to the expected one.
         //
-        _SpiceLib.CLEARC(Arg(&_i1, 4), rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARC(Arg(&__i1, 4), rcdata, 2048);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata + 3 * 2048, 2048, _text + 105696 /* "9" */, 1);
+        Assign(cdata + 3 * 2048, 2048, __text + 105696 /* "9" */, 1);
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAC_core(_text + 105704 /* "RCDATA" */, 6, rcdata, 2048, _text + 1192 /* "=" */, 1, cdata, 2048, Arg(&_i1, 4), ok);
+        _TestUtil._CHCKAC_core(__text + 105704 /* "RCDATA" */, 6, rcdata, 2048, __text + 1192 /* "=" */, 1, cdata, 2048, Arg(&__i1, 4), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -715,21 +715,21 @@ public unsafe partial class TSpiceMain
         // Create a new DAS file, and write 120 characters to it. Read the
         // newly created file and check that everything is as expected.
         //
-        _TestUtil.TCASE(_text + 105712 /* "DASADC and DASRDC normal case 2: write 120 characters and read them." */, 68);
+        _TestUtil.TCASE(__text + 105712 /* "DASADC and DASRDC normal case 2: write 120 characters and read them." */, 68);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
 
-        _SpiceLib.DASONW(_text + 104984 /* DASC1 = "test_char.das" */, 13, _text + 6952 /* "TEST" */, 4, _text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104984 /* DASC1 = "test_char.das" */, 13, __text + 6952 /* "TEST" */, 4, __text + 104984 /* DASC1 = "test_char.das" */, 13, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 1 * 2048, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
-        Assign(cdata + 2 * 2048, 2048, _text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 1 * 2048, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
+        Assign(cdata + 2 * 2048, 2048, __text + 105328 /* "0123456789012345678901234567890123456789" */, 40);
         n = 120;
         bpos = 1;
         epos = 40;
@@ -740,39 +740,39 @@ public unsafe partial class TSpiceMain
         // Write the character data to the DAS file.
         //
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Read the data from the DAS file. First clear the RCDATA
         //
-        _SpiceLib.CLEARC(Arg(&_i1, 3), rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARC(Arg(&__i1, 3), rcdata, 2048);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAC_core(_text + 105704 /* "RCDATA" */, 6, rcdata, 2048, _text + 1192 /* "=" */, 1, cdata, 2048, Arg(&_i1, 3), ok);
+        _TestUtil._CHCKAC_core(__text + 105704 /* "RCDATA" */, 6, rcdata, 2048, __text + 1192 /* "=" */, 1, cdata, 2048, Arg(&__i1, 3), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -786,7 +786,7 @@ public unsafe partial class TSpiceMain
         //
         // Update an existing DAS.
         //
-        _TestUtil.TCASE(_text + 105784 /* "DASUDC normal case 1: update existing DAS character strings." */, 60);
+        _TestUtil.TCASE(__text + 105784 /* "DASUDC normal case 1: update existing DAS character strings." */, 60);
         ncall_value = *ncall;
 
         //
@@ -794,38 +794,38 @@ public unsafe partial class TSpiceMain
         // to update some of the character addresses. Set the expected
         // updated character string in CDATA(1)
         //
-        _SpiceLib.DASOPW(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPW(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(ucdata, 2048, _text + 105848 /* "11111" */, 5);
-        Assign(ucdata + 1 * 2048, 2048, _text + 105856 /* "22222" */, 5);
-        Assign(cdata, 2048, _text + 105864 /* "0123456789111112222201234567890123456789" */, 40);
+        Assign(ucdata, 2048, __text + 105848 /* "11111" */, 5);
+        Assign(ucdata + 1 * 2048, 2048, __text + 105856 /* "22222" */, 5);
+        Assign(cdata, 2048, __text + 105864 /* "0123456789111112222201234567890123456789" */, 40);
         first = 11;
         last = 20;
         bpos = 1;
         epos = 5;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, ucdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Read the data from the DAS file. First clear the RCDATA
         //
-        _SpiceLib.CLEARC(Arg(&_i1, 3), rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARC(Arg(&__i1, 3), rcdata, 2048);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         first = 1;
@@ -834,17 +834,17 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAC_core(_text + 105704 /* "RCDATA" */, 6, rcdata, 2048, _text + 1192 /* "=" */, 1, cdata, 2048, Arg(&_i1, 3), ok);
+        _TestUtil._CHCKAC_core(__text + 105704 /* "RCDATA" */, 6, rcdata, 2048, __text + 1192 /* "=" */, 1, cdata, 2048, Arg(&__i1, 3), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -852,7 +852,7 @@ public unsafe partial class TSpiceMain
         //
         // Update an existing DAS.
         //
-        _TestUtil.TCASE(_text + 105912 /* "DASUDC normal case 2: update existing DAS character strings. Only one character." */, 80);
+        _TestUtil.TCASE(__text + 105912 /* "DASUDC normal case 2: update existing DAS character strings. Only one character." */, 80);
         ncall_value = *ncall;
 
         //
@@ -860,38 +860,38 @@ public unsafe partial class TSpiceMain
         // to update some of the character addresses. Set the expected
         // updated character string in CDATA(1)
         //
-        _SpiceLib.DASOPW(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPW(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(ucdata, 2048, _text + 106000 /* "19" */, 2);
-        Assign(ucdata + 1 * 2048, 2048, _text + 105856 /* "22222" */, 5);
-        Assign(cdata, 2048, _text + 106008 /* "0923456789111112222201234567890123456789" */, 40);
+        Assign(ucdata, 2048, __text + 106000 /* "19" */, 2);
+        Assign(ucdata + 1 * 2048, 2048, __text + 105856 /* "22222" */, 5);
+        Assign(cdata, 2048, __text + 106008 /* "0923456789111112222201234567890123456789" */, 40);
         first = 2;
         last = 2;
         bpos = 2;
         epos = 2;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, ucdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Read the data from the DAS file. First clear the RCDATA
         //
-        _SpiceLib.CLEARC(Arg(&_i1, 3), rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARC(Arg(&__i1, 3), rcdata, 2048);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         first = 1;
@@ -900,17 +900,17 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, rcdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAC_core(_text + 105704 /* "RCDATA" */, 6, rcdata, 2048, _text + 1192 /* "=" */, 1, cdata, 2048, Arg(&_i1, 3), ok);
+        _TestUtil._CHCKAC_core(__text + 105704 /* "RCDATA" */, 6, rcdata, 2048, __text + 1192 /* "=" */, 1, cdata, 2048, Arg(&__i1, 3), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -923,30 +923,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 106056 /* "DASADD normal case 1: Number of double precision numbers to add to DAS file is negative." */, 88);
+        _TestUtil.TCASE(__text + 106056 /* "DASADD normal case 1: Number of double precision numbers to add to DAS file is negative." */, 88);
         ncall_value = *ncall;
 
-        _TestUtil.KILFIL(_text + 104552 /* DASD1 = "test_dp.das" */, 11);
+        _TestUtil.KILFIL(__text + 104552 /* DASD1 = "test_dp.das" */, 11);
 
-        _SpiceLib.DASONW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, _text + 6952 /* "TEST" */, 4, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, __text + 6952 /* "TEST" */, 4, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         n = -1;
 
         _SpiceLib.DASADD(&handle, &n, ddata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -961,23 +961,23 @@ public unsafe partial class TSpiceMain
         // result should be the same.
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105000 /* "LASTLA" */, 6, &lastla[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105000 /* "LASTLA" */, 6, &lastla[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105008 /* "LASTRC" */, 6, &lastrc[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105008 /* "LASTRC" */, 6, &lastrc[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105016 /* "LASTWD" */, 6, &lastwd[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105016 /* "LASTWD" */, 6, &lastwd[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -993,24 +993,24 @@ public unsafe partial class TSpiceMain
         // it. Read the newly created file and check that everything is as
         // expected.
         //
-        _TestUtil.TCASE(_text + 106152 /* "DASADD and DASRDD normal case: write 100 double precision numbers and read them." */, 80);
+        _TestUtil.TCASE(__text + 106152 /* "DASADD and DASRDD normal case: write 100 double precision numbers and read them." */, 80);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104552 /* DASD1 = "test_dp.das" */, 11);
+        _TestUtil.KILFIL(__text + 104552 /* DASD1 = "test_dp.das" */, 11);
 
-        _SpiceLib.DASONW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, _text + 6952 /* "TEST" */, 4, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, __text + 6952 /* "TEST" */, 4, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         n = 100;
         first = 1;
         last = n;
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             ddata[i - 1] = (double)i;
         }
@@ -1019,35 +1019,35 @@ public unsafe partial class TSpiceMain
         // Write the double precision data to the DAS file.
         //
         _SpiceLib.DASADD(&handle, &n, ddata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Read the data from the DAS file.
         //
         _SpiceLib.DASRDD(&handle, &first, &last, rddata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAD_core(_text + 106240 /* "RDDATA" */, 6, rddata, _text + 1192 /* "=" */, 1, ddata, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 106240 /* "RDDATA" */, 6, rddata, __text + 1192 /* "=" */, 1, ddata, &n, Arg(&__d1, 0.0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1061,7 +1061,7 @@ public unsafe partial class TSpiceMain
         //
         // Update an existing DAS.
         //
-        _TestUtil.TCASE(_text + 106248 /* "DASUDD normal case: update existing DAS double precision numbers." */, 65);
+        _TestUtil.TCASE(__text + 106248 /* "DASUDD normal case: update existing DAS double precision numbers." */, 65);
         ncall_value = *ncall;
 
         //
@@ -1069,8 +1069,8 @@ public unsafe partial class TSpiceMain
         // to update some of the double precision addresses. Set the
         // expected updated sequence of double precision data in DDATA.
         //
-        _SpiceLib.DASOPW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         first = 11;
@@ -1083,18 +1083,18 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.DASUDD(&handle, &first, &last, uddata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1104,17 +1104,17 @@ public unsafe partial class TSpiceMain
         last = 100;
 
         _SpiceLib.DASRDD(&handle, &first, &last, rddata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAD_core(_text + 106240 /* "RDDATA" */, 6, rddata, _text + 1192 /* "=" */, 1, ddata, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 106240 /* "RDDATA" */, 6, rddata, __text + 1192 /* "=" */, 1, ddata, &n, Arg(&__d1, 0.0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1126,37 +1126,37 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 106320 /* "DASRDD normal case: read the newly created DAS file with FIRST greater than LAST. DATA shall not be changed." */, 108);
+        _TestUtil.TCASE(__text + 106320 /* "DASRDD normal case: read the newly created DAS file with FIRST greater than LAST. DATA shall not be changed." */, 108);
         ncall_value = *ncall;
 
         //
         // Open the file again for reading.
         //
-        _SpiceLib.DASOPR(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Clear both DDATA and RDDATA.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, mxndat), ddata);
-        _SpiceLib.CLEARD(Arg(&_i1, mxndat), rddata);
+        _SpiceLib.CLEARD(Arg(&__i1, mxndat), ddata);
+        _SpiceLib.CLEARD(Arg(&__i1, mxndat), rddata);
 
         first = 10;
         last = 9;
 
         _SpiceLib.DASRDD(&handle, &first, &last, rddata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAD_core(_text + 106240 /* "RDDATA" */, 6, rddata, _text + 1192 /* "=" */, 1, ddata, Arg(&_i1, mxndat), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 106240 /* "RDDATA" */, 6, rddata, __text + 1192 /* "=" */, 1, ddata, Arg(&__i1, mxndat), Arg(&__d1, 0.0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1169,30 +1169,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 106432 /* "DASADI normal case 1: Number of integer numbers to add to DAS file is negative." */, 79);
+        _TestUtil.TCASE(__text + 106432 /* "DASADI normal case 1: Number of integer numbers to add to DAS file is negative." */, 79);
         ncall_value = *ncall;
 
-        _TestUtil.KILFIL(_text + 104592 /* DASI1 = "test_int.das" */, 12);
+        _TestUtil.KILFIL(__text + 104592 /* DASI1 = "test_int.das" */, 12);
 
-        _SpiceLib.DASONW(_text + 104592 /* DASI1 = "test_int.das" */, 12, _text + 6952 /* "TEST" */, 4, _text + 104592 /* DASI1 = "test_int.das" */, 12, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104592 /* DASI1 = "test_int.das" */, 12, __text + 6952 /* "TEST" */, 4, __text + 104592 /* DASI1 = "test_int.das" */, 12, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         n = -1;
 
         _SpiceLib.DASADI(&handle, &n, idata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1207,23 +1207,23 @@ public unsafe partial class TSpiceMain
         // result should be the same.
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105000 /* "LASTLA" */, 6, &lastla[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105000 /* "LASTLA" */, 6, &lastla[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105008 /* "LASTRC" */, 6, &lastrc[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105008 /* "LASTRC" */, 6, &lastrc[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 105016 /* "LASTWD" */, 6, &lastwd[2], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 105016 /* "LASTWD" */, 6, &lastwd[2], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1239,24 +1239,24 @@ public unsafe partial class TSpiceMain
         // Read the newly created file and check that everything is as
         // expected.
         //
-        _TestUtil.TCASE(_text + 106512 /* "DASADI and DASRDI normal case: write 100 integer numbers and read them." */, 71);
+        _TestUtil.TCASE(__text + 106512 /* "DASADI and DASRDI normal case: write 100 integer numbers and read them." */, 71);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104592 /* DASI1 = "test_int.das" */, 12);
+        _TestUtil.KILFIL(__text + 104592 /* DASI1 = "test_int.das" */, 12);
 
-        _SpiceLib.DASONW(_text + 104592 /* DASI1 = "test_int.das" */, 12, _text + 6952 /* "TEST" */, 4, _text + 104592 /* DASI1 = "test_int.das" */, 12, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104592 /* DASI1 = "test_int.das" */, 12, __text + 6952 /* "TEST" */, 4, __text + 104592 /* DASI1 = "test_int.das" */, 12, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         n = 100;
         first = 1;
         last = n;
 
-        int _last3 = n;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n;
+        for (i = 1; i <= __last3; i += 1)
         {
             idata[i - 1] = i;
         }
@@ -1265,35 +1265,35 @@ public unsafe partial class TSpiceMain
         // Write the integer data to the DAS file.
         //
         _SpiceLib.DASADI(&handle, &n, idata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Read the data from the DAS file.
         //
         _SpiceLib.DASRDI(&handle, &first, &last, ridata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAI_core(_text + 106584 /* "RIDATA" */, 6, ridata, _text + 1192 /* "=" */, 1, idata, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 106584 /* "RIDATA" */, 6, ridata, __text + 1192 /* "=" */, 1, idata, &n, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1307,7 +1307,7 @@ public unsafe partial class TSpiceMain
         //
         // Update an existing DAS.
         //
-        _TestUtil.TCASE(_text + 106592 /* "DASUDI normal case: update existing DAS integer numbers." */, 56);
+        _TestUtil.TCASE(__text + 106592 /* "DASUDI normal case: update existing DAS integer numbers." */, 56);
         ncall_value = *ncall;
 
         //
@@ -1315,8 +1315,8 @@ public unsafe partial class TSpiceMain
         // to update some of the integer addresses. Set the expected
         // updated sequence of integer data in IDATA.
         //
-        _SpiceLib.DASOPW(_text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPW(__text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         first = 11;
@@ -1329,18 +1329,18 @@ public unsafe partial class TSpiceMain
         }
 
         _SpiceLib.DASUDI(&handle, &first, &last, uidata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it again for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1350,17 +1350,17 @@ public unsafe partial class TSpiceMain
         last = 100;
 
         _SpiceLib.DASRDI(&handle, &first, &last, ridata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAI_core(_text + 106584 /* "RIDATA" */, 6, ridata, _text + 1192 /* "=" */, 1, idata, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 106584 /* "RIDATA" */, 6, ridata, __text + 1192 /* "=" */, 1, idata, &n, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1372,37 +1372,37 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 106656 /* "DASRDI normal case: read the newly created DAS file with FIRST greater than LAST. DATA shall not be changed." */, 108);
+        _TestUtil.TCASE(__text + 106656 /* "DASRDI normal case: read the newly created DAS file with FIRST greater than LAST. DATA shall not be changed." */, 108);
         ncall_value = *ncall;
 
         //
         // Open the file again for reading.
         //
-        _SpiceLib.DASOPR(_text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104592 /* DASI1 = "test_int.das" */, 12, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Clear both IDATA and RIDATA.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, mxndat), idata);
-        _SpiceLib.CLEARI(Arg(&_i1, mxndat), ridata);
+        _SpiceLib.CLEARI(Arg(&__i1, mxndat), idata);
+        _SpiceLib.CLEARI(Arg(&__i1, mxndat), ridata);
 
         first = 10;
         last = 9;
 
         _SpiceLib.DASRDI(&handle, &first, &last, ridata);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKAI_core(_text + 106584 /* "RIDATA" */, 6, ridata, _text + 1192 /* "=" */, 1, idata, Arg(&_i1, mxndat), ok);
+        _TestUtil._CHCKAI_core(__text + 106584 /* "RIDATA" */, 6, ridata, __text + 1192 /* "=" */, 1, idata, Arg(&__i1, mxndat), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1414,71 +1414,71 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 106768 /* "DASHFS normal case: add character, integer, and double precision data and check the updated file summary." */, 105);
+        _TestUtil.TCASE(__text + 106768 /* "DASHFS normal case: add character, integer, and double precision data and check the updated file summary." */, 105);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
+        _TestUtil.KILFIL(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
 
-        _SpiceLib.DASONW(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ftype, 3, _text + 104608 /* WBRTST = "test_daswbr.das" */, 15, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ftype, 3, __text + 104608 /* WBRTST = "test_daswbr.das" */, 15, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         for (i = 1; i <= 10; i += 1)
         {
-            _SpiceLib.DASADI(&handle, Arg(&_i1, 1), &i);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DASADI(&handle, Arg(&__i1, 1), &i);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ncall_value = *ncall;
         }
 
         for (i = 1; i <= 5; i += 1)
         {
-            _SpiceLib.DASADD(&handle, Arg(&_i1, 1), Arg(&_d1, (double)i));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DASADD(&handle, Arg(&__i1, 1), Arg(&__d1, (double)i));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ncall_value = *ncall;
         }
 
-        _SpiceLib.DASADC(&handle, Arg(&_i1, 4), Arg(&_i2, 1), Arg(&_i3, 4), _text + 82304 /* "SPUD" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASADC(&handle, Arg(&__i1, 4), Arg(&__i2, 1), Arg(&__i3, 4), __text + 82304 /* "SPUD" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Close the file and open it for reading.
         //
         _SpiceLib.DASCLS(&handle);
-        _SpiceLib.DASOPR(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15, &handle);
+        _SpiceLib.DASOPR(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15, &handle);
 
         //
         // Obtain the file summary.
         //
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 1368 /* "NRESVR" */, 6, &nresvr, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1368 /* "NRESVR" */, 6, &nresvr, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 1376 /* "NRESVC" */, 6, &nresvc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1376 /* "NRESVC" */, 6, &nresvc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 1384 /* "NCOMR" */, 5, ncomr, _text + 1192 /* "=" */, 1, Arg(&_i1, 200), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1384 /* "NCOMR" */, 5, ncomr, __text + 1192 /* "=" */, 1, Arg(&__i1, 200), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 1392 /* "NCOMC" */, 5, &ncomc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1392 /* "NCOMC" */, 5, &ncomc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &free, _text + 1192 /* "=" */, 1, Arg(&_i1, 206), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1400 /* "FREE" */, 4, &free, __text + 1192 /* "=" */, 1, Arg(&__i1, 206), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKAI_core(_text + 105000 /* "LASTLA" */, 6, lastla, _text + 1192 /* "=" */, 1, xlstla, Arg(&_i1, 3), ok);
+        _TestUtil._CHCKAI_core(__text + 105000 /* "LASTLA" */, 6, lastla, __text + 1192 /* "=" */, 1, xlstla, Arg(&__i1, 3), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKAI_core(_text + 105008 /* "LASTRC" */, 6, lastrc, _text + 1192 /* "=" */, 1, xlstrc, Arg(&_i1, 3), ok);
+        _TestUtil._CHCKAI_core(__text + 105008 /* "LASTRC" */, 6, lastrc, __text + 1192 /* "=" */, 1, xlstrc, Arg(&__i1, 3), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKAI_core(_text + 105016 /* "LASTWD" */, 6, lastwd, _text + 1192 /* "=" */, 1, xlstwd, Arg(&_i1, 3), ok);
+        _TestUtil._CHCKAI_core(__text + 105016 /* "LASTWD" */, 6, lastwd, __text + 1192 /* "=" */, 1, xlstwd, Arg(&__i1, 3), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1490,55 +1490,55 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 106880 /* "DASLLA normal case: add character, integer, and double precision data and check last logical addresses for each data type." */, 122);
+        _TestUtil.TCASE(__text + 106880 /* "DASLLA normal case: add character, integer, and double precision data and check last logical addresses for each data type." */, 122);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
+        _TestUtil.KILFIL(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
 
-        _SpiceLib.DASONW(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ftype, 3, _text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ncomr, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ftype, 3, __text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ncomr, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         for (i = 1; i <= 10; i += 1)
         {
-            _SpiceLib.DASADI(&handle, Arg(&_i1, 1), &i);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DASADI(&handle, Arg(&__i1, 1), &i);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ncall_value = *ncall;
         }
 
         for (i = 1; i <= 5; i += 1)
         {
-            _SpiceLib.DASADD(&handle, Arg(&_i1, 1), Arg(&_d1, (double)i));
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DASADD(&handle, Arg(&__i1, 1), Arg(&__d1, (double)i));
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ncall_value = *ncall;
         }
 
-        _SpiceLib.DASADC(&handle, Arg(&_i1, 4), Arg(&_i2, 1), Arg(&_i3, 4), _text + 82304 /* "SPUD" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASADC(&handle, Arg(&__i1, 4), Arg(&__i2, 1), Arg(&__i3, 4), __text + 82304 /* "SPUD" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
         // Now check the logical address ranges.
         //
         _SpiceLib.DASLLA(&handle, &lastc, &lastd, &lasti);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        _TestUtil._CHCKSI_core(_text + 107008 /* "LASTC" */, 5, &lastc, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 107008 /* "LASTC" */, 5, &lastc, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 107016 /* "LASTD" */, 5, &lastd, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 107016 /* "LASTD" */, 5, &lastd, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
-        _TestUtil._CHCKSI_core(_text + 107024 /* "LASTI" */, 5, &lasti, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 107024 /* "LASTI" */, 5, &lasti, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1550,16 +1550,16 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107032 /* "DASLLC and DASWBR normal case: adding character, integer, and double precision data in interleaved fashion." */, 107);
+        _TestUtil.TCASE(__text + 107032 /* "DASLLC and DASWBR normal case: adding character, integer, and double precision data in interleaved fashion." */, 107);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file.
         //
-        _TestUtil.KILFIL(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
+        _TestUtil.KILFIL(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
 
-        _SpiceLib.DASONW(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ftype, 3, _text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ncomr, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ftype, 3, __text + 104608 /* WBRTST = "test_daswbr.das" */, 15, ncomr, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1568,31 +1568,31 @@ public unsafe partial class TSpiceMain
         // the file over NPASS "passes," in each of which we close
         // the file after writing.
         //
-        int _last9 = *npass;
-        for (passno = 1; passno <= _last9; passno += 1)
+        int __last9 = *npass;
+        for (passno = 1; passno <= __last9; passno += 1)
         {
             if (passno > 1)
             {
-                _SpiceLib.DASOPW(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15, &handle);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASOPW(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15, &handle);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
             }
 
-            int _last10 = ncall_value;
-            for (i = 1; i <= _last10; i += 1)
+            int __last10 = ncall_value;
+            for (i = 1; i <= __last10; i += 1)
             {
                 //
                 // Add string data to the file.
                 //
-                Assign(chrbuf, 50, _text + 107144 /* "Character value #" */, 17);
-                _SpiceLib.REPMI(chrbuf, 50, _text + 1000 /* "#" */, 1, &i, chrbuf, 50);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(chrbuf, 50, __text + 107144 /* "Character value #" */, 17);
+                _SpiceLib.REPMI(chrbuf, 50, __text + 1000 /* "#" */, 1, &i, chrbuf, 50);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
-                Assign(chrbuf + 46, 4, _text + 107168 /* "--->" */, 4);
+                Assign(chrbuf + 46, 4, __text + 107168 /* "--->" */, 4);
 
-                _SpiceLib.DASADC(&handle, Arg(&_i1, chrlen), Arg(&_i2, 1), Arg(&_i3, chrlen), chrbuf, 50);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASADC(&handle, Arg(&__i1, chrlen), Arg(&__i2, 1), Arg(&__i3, chrlen), chrbuf, 50);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
                 //
@@ -1603,8 +1603,8 @@ public unsafe partial class TSpiceMain
                     dpbuf[j - 1] = (double)(100000000 * passno + 100 * i + j);
                 }
 
-                _SpiceLib.DASADD(&handle, Arg(&_i1, dbufsz), dpbuf);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASADD(&handle, Arg(&__i1, dbufsz), dpbuf);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
                 //
@@ -1615,8 +1615,8 @@ public unsafe partial class TSpiceMain
                     intbuf[j - 1] = 100000000 * passno + 100 * i + j;
                 }
 
-                _SpiceLib.DASADI(&handle, Arg(&_i1, ibufsz), intbuf);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASADI(&handle, Arg(&__i1, ibufsz), intbuf);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
             }
 
@@ -1624,22 +1624,22 @@ public unsafe partial class TSpiceMain
             // Write buffered data to the file.
             //
             _SpiceLib.DASWBR(&handle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ncall_value = *ncall;
 
             //
             // Close the file without segregating it.
             //
             _SpiceLib.DASLLC(&handle);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ncall_value = *ncall;
         }
 
         //
         // Check file contents.
         //
-        _SpiceLib.DASOPR(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1651,30 +1651,30 @@ public unsafe partial class TSpiceMain
         lastd = 0;
         lasti = 0;
 
-        int _last13 = *npass;
-        for (passno = 1; passno <= _last13; passno += 1)
+        int __last13 = *npass;
+        for (passno = 1; passno <= __last13; passno += 1)
         {
-            int _last14 = ncall_value;
-            for (i = 1; i <= _last14; i += 1)
+            int __last14 = ncall_value;
+            for (i = 1; i <= __last14; i += 1)
             {
                 //
                 // Check string data.
                 //
-                Assign(xchrbf, 50, _text + 107144 /* "Character value #" */, 17);
-                _SpiceLib.REPMI(xchrbf, 50, _text + 1000 /* "#" */, 1, &i, xchrbf, 50);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(xchrbf, 50, __text + 107144 /* "Character value #" */, 17);
+                _SpiceLib.REPMI(xchrbf, 50, __text + 1000 /* "#" */, 1, &i, xchrbf, 50);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
-                Assign(xchrbf + 46, 4, _text + 107168 /* "--->" */, 4);
+                Assign(xchrbf + 46, 4, __text + 107168 /* "--->" */, 4);
 
                 firstc = lastc + 1;
                 lastc = lastc + chrlen;
 
-                _SpiceLib.DASRDC(&handle, &firstc, &lastc, Arg(&_i1, 1), Arg(&_i2, chrlen), chrbuf, 50);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.DASRDC(&handle, &firstc, &lastc, Arg(&__i1, 1), Arg(&__i2, chrlen), chrbuf, 50);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
-                _TestUtil._CHCKSC_core(xchrbf, 50, chrbuf, 50, _text + 1192 /* "=" */, 1, xchrbf, 50, ok);
+                _TestUtil._CHCKSC_core(xchrbf, 50, chrbuf, 50, __text + 1192 /* "=" */, 1, xchrbf, 50, ok);
                 ncall_value = *ncall;
 
                 //
@@ -1689,10 +1689,10 @@ public unsafe partial class TSpiceMain
                 lastd = lastd + dbufsz;
 
                 _SpiceLib.DASRDD(&handle, &firstd, &lastd, dpbuf);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
-                _TestUtil._CHCKAD_core(_text + 107176 /* "XDPBUF" */, 6, dpbuf, _text + 1192 /* "=" */, 1, xdpbuf, Arg(&_i1, dbufsz), Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKAD_core(__text + 107176 /* "XDPBUF" */, 6, dpbuf, __text + 1192 /* "=" */, 1, xdpbuf, Arg(&__i1, dbufsz), Arg(&__d1, 0.0), ok);
                 ncall_value = *ncall;
 
                 //
@@ -1707,10 +1707,10 @@ public unsafe partial class TSpiceMain
                 lasti = lasti + ibufsz;
 
                 _SpiceLib.DASRDI(&handle, &firsti, &lasti, intbuf);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ncall_value = *ncall;
 
-                _TestUtil._CHCKAI_core(_text + 107184 /* "XINTBF" */, 6, intbuf, _text + 1192 /* "=" */, 1, xintbf, Arg(&_i1, ibufsz), ok);
+                _TestUtil._CHCKAI_core(__text + 107184 /* "XINTBF" */, 6, intbuf, __text + 1192 /* "=" */, 1, xintbf, Arg(&__i1, ibufsz), ok);
                 ncall_value = *ncall;
             }
         }
@@ -1719,7 +1719,7 @@ public unsafe partial class TSpiceMain
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1731,104 +1731,104 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107192 /* "DASADC error case #1: begin position of substring less than 1." */, 62);
+        _TestUtil.TCASE(__text + 107192 /* "DASADC error case #1: begin position of substring less than 1." */, 62);
         ncall_value = *ncall;
 
         //
         // Open a new DAS file for testing the error cases.
         //
-        _SpiceLib.DASONW(_text + 104568 /* DASTE1 = "test_corrupt.das" */, 16, _text + 6952 /* "TEST" */, 4, _text + 104568 /* DASTE1 = "test_corrupt.das" */, 16, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASONW(__text + 104568 /* DASTE1 = "test_corrupt.das" */, 16, __text + 6952 /* "TEST" */, 4, __text + 104568 /* DASTE1 = "test_corrupt.das" */, 16, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 107256 /* "012345678901234567890123456789" */, 30);
+        Assign(cdata, 2048, __text + 107256 /* "012345678901234567890123456789" */, 30);
         n = 30;
         bpos = 0;
         epos = 20;
 
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107320 /* "DASADC error case #2: end position of substring less than 1." */, 60);
+        _TestUtil.TCASE(__text + 107320 /* "DASADC error case #2: end position of substring less than 1." */, 60);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 107256 /* "012345678901234567890123456789" */, 30);
+        Assign(cdata, 2048, __text + 107256 /* "012345678901234567890123456789" */, 30);
         n = 30;
         bpos = 1;
         epos = 0;
 
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107384 /* "DASADC error case #3: begin position of substring greater than length of substring." */, 83);
+        _TestUtil.TCASE(__text + 107384 /* "DASADC error case #3: begin position of substring greater than length of substring." */, 83);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 107256 /* "012345678901234567890123456789" */, 30);
+        Assign(cdata, 2048, __text + 107256 /* "012345678901234567890123456789" */, 30);
         n = 30;
         bpos = cstrln + 1;
         epos = 30;
 
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107472 /* "DASADC error case #4: end position of substring greater than length of substring." */, 81);
+        _TestUtil.TCASE(__text + 107472 /* "DASADC error case #4: end position of substring greater than length of substring." */, 81);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 107256 /* "012345678901234567890123456789" */, 30);
+        Assign(cdata, 2048, __text + 107256 /* "012345678901234567890123456789" */, 30);
         n = 30;
         bpos = 1;
         epos = cstrln + 1;
 
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107560 /* "DASADC error case #5: begin position greater than end position of substring." */, 76);
+        _TestUtil.TCASE(__text + 107560 /* "DASADC error case #5: begin position greater than end position of substring." */, 76);
         ncall_value = *ncall;
 
-        Assign(cdata, 2048, _text + 107256 /* "012345678901234567890123456789" */, 30);
+        Assign(cdata, 2048, __text + 107256 /* "012345678901234567890123456789" */, 30);
         n = 30;
         bpos = 25;
         epos = 20;
 
         _SpiceLib.DASADC(&handle, &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107640 /* "DASADC error case #6: Trying to add characters to a DAS file that has not been open." */, 84);
+        _TestUtil.TCASE(__text + 107640 /* "DASADC error case #6: Trying to add characters to a DAS file that has not been open." */, 84);
         ncall_value = *ncall;
 
         n = 1;
         bpos = 10;
         epos = 20;
 
-        _SpiceLib.DASADC(Arg(&_i1, 1000), &n, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
+        _SpiceLib.DASADC(Arg(&__i1, 1000), &n, &bpos, &epos, cdata, 2048);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -1858,11 +1858,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107752 /* "DASHFS error case #1: DAS file is not open." */, 43);
+        _TestUtil.TCASE(__text + 107752 /* "DASHFS error case #1: DAS file is not open." */, 43);
         ncall_value = *ncall;
 
         _SpiceLib.DASHFS(&handle, &nresvr, &nresvc, ncomr, &ncomc, &free, lastla, lastrc, lastwd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
         ncall_value = *ncall;
 
         //
@@ -1874,11 +1874,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107800 /* "DASLLA error case #1: DAS file is not open." */, 43);
+        _TestUtil.TCASE(__text + 107800 /* "DASLLA error case #1: DAS file is not open." */, 43);
         ncall_value = *ncall;
 
         _SpiceLib.DASLLA(&handle, &lastc, &lastd, &lasti);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107728 /* "SPICE(DASNOSUCHHANDLE)" */, 22, ok);
         ncall_value = *ncall;
 
         //
@@ -1890,51 +1890,51 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107848 /* "DASONW error case #1: blank filename." */, 37);
+        _TestUtil.TCASE(__text + 107848 /* "DASONW error case #1: blank filename." */, 37);
         ncall_value = *ncall;
 
-        _SpiceLib.DASONW(_text + 107888 /* "    " */, 4, _text + 6952 /* "TEST" */, 4, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107896 /* "SPICE(BLANKFILENAME)" */, 20, ok);
-        ncall_value = *ncall;
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 107920 /* "DASONW error case #2: blank file type." */, 38);
-        ncall_value = *ncall;
-
-        _SpiceLib.DASONW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, _text + 107888 /* "    " */, 4, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107960 /* "SPICE(BLANKFILETYPE)" */, 20, ok);
+        _SpiceLib.DASONW(__text + 107888 /* "    " */, 4, __text + 6952 /* "TEST" */, 4, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107896 /* "SPICE(BLANKFILENAME)" */, 20, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 107984 /* "DASONW error case #3: nonprinting character case #1." */, 52);
+        _TestUtil.TCASE(__text + 107920 /* "DASONW error case #2: blank file type." */, 38);
         ncall_value = *ncall;
 
-        _SpiceLib.DASONW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, ToCharacter(31), 1, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108040 /* "SPICE(ILLEGALCHARACTER)" */, 23, ok);
-        ncall_value = *ncall;
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 108064 /* "DASONW error case #4: nonprinting character case #2." */, 52);
-        ncall_value = *ncall;
-
-        _SpiceLib.DASONW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, ToCharacter(127), 1, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, 200), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108040 /* "SPICE(ILLEGALCHARACTER)" */, 23, ok);
+        _SpiceLib.DASONW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, __text + 107888 /* "    " */, 4, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107960 /* "SPICE(BLANKFILETYPE)" */, 20, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108120 /* "DASONW error case #5: negative number of comment records allocated." */, 67);
+        _TestUtil.TCASE(__text + 107984 /* "DASONW error case #3: nonprinting character case #1." */, 52);
         ncall_value = *ncall;
 
-        _SpiceLib.DASONW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, _text + 6952 /* "TEST" */, 4, _text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&_i1, -1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.DASONW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, ToCharacter(31), 1, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108040 /* "SPICE(ILLEGALCHARACTER)" */, 23, ok);
+        ncall_value = *ncall;
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 108064 /* "DASONW error case #4: nonprinting character case #2." */, 52);
+        ncall_value = *ncall;
+
+        _SpiceLib.DASONW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, ToCharacter(127), 1, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, 200), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108040 /* "SPICE(ILLEGALCHARACTER)" */, 23, ok);
+        ncall_value = *ncall;
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 108120 /* "DASONW error case #5: negative number of comment records allocated." */, 67);
+        ncall_value = *ncall;
+
+        _SpiceLib.DASONW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, __text + 6952 /* "TEST" */, 4, __text + 104552 /* DASD1 = "test_dp.das" */, 11, Arg(&__i1, -1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         ncall_value = *ncall;
 
         //
@@ -1952,42 +1952,42 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108192 /* "DASOPW error case #1: blank filename." */, 37);
+        _TestUtil.TCASE(__text + 108192 /* "DASOPW error case #1: blank filename." */, 37);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPW(_text + 1072 /* " " */, 1, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107896 /* "SPICE(BLANKFILENAME)" */, 20, ok);
-        ncall_value = *ncall;
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 108232 /* "DASOPW error case #2: specified file does not exist." */, 52);
-        ncall_value = *ncall;
-
-        _SpiceLib.DASOPW(_text + 108288 /* "UNKNOWN.TXT" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
+        _SpiceLib.DASOPW(__text + 1072 /* " " */, 1, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107896 /* "SPICE(BLANKFILENAME)" */, 20, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108304 /* "DASOPW error case #3: specified file already opened." */, 52);
+        _TestUtil.TCASE(__text + 108232 /* "DASOPW error case #2: specified file does not exist." */, 52);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPR(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPW(__text + 108288 /* "UNKNOWN.TXT" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
         ncall_value = *ncall;
 
-        _SpiceLib.DASOPW(_text + 104552 /* DASD1 = "test_dp.das" */, 11, &handl1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108360 /* "SPICE(FILEOPENCONFLICT)" */, 23, ok);
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 108304 /* "DASOPW error case #3: specified file already opened." */, 52);
+        ncall_value = *ncall;
+
+        _SpiceLib.DASOPR(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ncall_value = *ncall;
+
+        _SpiceLib.DASOPW(__text + 104552 /* DASD1 = "test_dp.das" */, 11, &handl1);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108360 /* "SPICE(FILEOPENCONFLICT)" */, 23, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -2004,15 +2004,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108384 /* "DASRDC error case #1: begin position of substring less than 1." */, 62);
+        _TestUtil.TCASE(__text + 108384 /* "DASRDC error case #1: begin position of substring less than 1." */, 62);
         ncall_value = *ncall;
 
         //
         // Open the test DAS file created during the DASADC case
         // for testing the error cases.
         //
-        _SpiceLib.DASOPR(_text + 104568 /* DASTE1 = "test_corrupt.das" */, 16, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104568 /* DASTE1 = "test_corrupt.das" */, 16, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         first = 1;
@@ -2021,13 +2021,13 @@ public unsafe partial class TSpiceMain
         epos = 20;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108448 /* "DASRDC error case #2: end position of substring less than 1." */, 60);
+        _TestUtil.TCASE(__text + 108448 /* "DASRDC error case #2: end position of substring less than 1." */, 60);
         ncall_value = *ncall;
 
         first = 1;
@@ -2036,13 +2036,13 @@ public unsafe partial class TSpiceMain
         epos = 0;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108512 /* "DASRDC error case #3: begin position of substring greater than length of substring." */, 83);
+        _TestUtil.TCASE(__text + 108512 /* "DASRDC error case #3: begin position of substring greater than length of substring." */, 83);
         ncall_value = *ncall;
 
         first = 1;
@@ -2051,13 +2051,13 @@ public unsafe partial class TSpiceMain
         epos = 30;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108600 /* "DASRDC error case #4: end position of substring greater than length of substring." */, 81);
+        _TestUtil.TCASE(__text + 108600 /* "DASRDC error case #4: end position of substring greater than length of substring." */, 81);
         ncall_value = *ncall;
 
         first = 1;
@@ -2066,13 +2066,13 @@ public unsafe partial class TSpiceMain
         epos = cstrln + 1;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108688 /* "DASRDC error case #5: begin position greater than end position of substring." */, 76);
+        _TestUtil.TCASE(__text + 108688 /* "DASRDC error case #5: begin position greater than end position of substring." */, 76);
         ncall_value = *ncall;
 
         first = 1;
@@ -2081,14 +2081,14 @@ public unsafe partial class TSpiceMain
         epos = 20;
 
         _SpiceLib.DASRDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 107288 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -2112,7 +2112,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108768 /* "DASUDC error case #1: first logical address of DAS less than 1." */, 63);
+        _TestUtil.TCASE(__text + 108768 /* "DASUDC error case #1: first logical address of DAS less than 1." */, 63);
         ncall_value = *ncall;
 
         //
@@ -2120,8 +2120,8 @@ public unsafe partial class TSpiceMain
         // case #1. Note that 120 characters are already in the DAS file,
         // therefore addresses 1:120 are in use.
         //
-        _SpiceLib.DASOPR(_text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 104984 /* DASC1 = "test_char.das" */, 13, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         first = 0;
@@ -2130,13 +2130,13 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108856 /* "DASUDC error case #2: last logical address of DAS less than 1." */, 62);
+        _TestUtil.TCASE(__text + 108856 /* "DASUDC error case #2: last logical address of DAS less than 1." */, 62);
         ncall_value = *ncall;
 
         first = 1;
@@ -2145,13 +2145,13 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 108920 /* "DASUDC error case #3: first logical address of DAS greater than last character logical address." */, 95);
+        _TestUtil.TCASE(__text + 108920 /* "DASUDC error case #3: first logical address of DAS greater than last character logical address." */, 95);
         ncall_value = *ncall;
 
         first = 121;
@@ -2160,13 +2160,13 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 109016 /* "DASUDC error case #4: last logical address of DAS greater than last character logical address." */, 94);
+        _TestUtil.TCASE(__text + 109016 /* "DASUDC error case #4: last logical address of DAS greater than last character logical address." */, 94);
         ncall_value = *ncall;
 
         first = 1;
@@ -2175,13 +2175,13 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 108832 /* "SPICE(INVALIDADDRESS)" */, 21, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 109112 /* "DASUDC error case #5: string begin index non-positive." */, 54);
+        _TestUtil.TCASE(__text + 109112 /* "DASUDC error case #5: string begin index non-positive." */, 54);
         ncall_value = *ncall;
 
         first = 1;
@@ -2190,13 +2190,13 @@ public unsafe partial class TSpiceMain
         epos = 40;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 109192 /* "DASUDC error case #6: string begin index greater than string length." */, 68);
+        _TestUtil.TCASE(__text + 109192 /* "DASUDC error case #6: string begin index greater than string length." */, 68);
         ncall_value = *ncall;
 
         first = 1;
@@ -2205,13 +2205,13 @@ public unsafe partial class TSpiceMain
         epos = cstrln + 1;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 109264 /* "DASUDC error case #7: string end index non-positive." */, 52);
+        _TestUtil.TCASE(__text + 109264 /* "DASUDC error case #7: string end index non-positive." */, 52);
         ncall_value = *ncall;
 
         first = 1;
@@ -2220,13 +2220,13 @@ public unsafe partial class TSpiceMain
         epos = 0;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 109320 /* "DASUDC error case #8: string end index greater than string length." */, 66);
+        _TestUtil.TCASE(__text + 109320 /* "DASUDC error case #8: string end index greater than string length." */, 66);
         ncall_value = *ncall;
 
         first = 1;
@@ -2235,13 +2235,13 @@ public unsafe partial class TSpiceMain
         epos = cstrln + 1;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
         ncall_value = *ncall;
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 109392 /* "DASUDC error case #9: string end index less than begin index." */, 61);
+        _TestUtil.TCASE(__text + 109392 /* "DASUDC error case #9: string end index less than begin index." */, 61);
         ncall_value = *ncall;
 
         first = 1;
@@ -2250,14 +2250,14 @@ public unsafe partial class TSpiceMain
         epos = 1;
 
         _SpiceLib.DASUDC(&handle, &first, &last, &bpos, &epos, cdata, 2048);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 109456 /* "SPICE(INDICESOUTOFORDER)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 109456 /* "SPICE(INDICESOUTOFORDER)" */, 24, ok);
         ncall_value = *ncall;
 
         //
         // Close the file.
         //
         _SpiceLib.DASCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ncall_value = *ncall;
 
         //
@@ -2276,11 +2276,11 @@ public unsafe partial class TSpiceMain
         // Remove all the DAF files created during the execution of the
         // tests.
         //
-        _TestUtil.KILFIL(_text + 104984 /* DASC1 = "test_char.das" */, 13);
-        _TestUtil.KILFIL(_text + 104568 /* DASTE1 = "test_corrupt.das" */, 16);
-        _TestUtil.KILFIL(_text + 104552 /* DASD1 = "test_dp.das" */, 11);
-        _TestUtil.KILFIL(_text + 104592 /* DASI1 = "test_int.das" */, 12);
-        _TestUtil.KILFIL(_text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
+        _TestUtil.KILFIL(__text + 104984 /* DASC1 = "test_char.das" */, 13);
+        _TestUtil.KILFIL(__text + 104568 /* DASTE1 = "test_corrupt.das" */, 16);
+        _TestUtil.KILFIL(__text + 104552 /* DASD1 = "test_dp.das" */, 11);
+        _TestUtil.KILFIL(__text + 104592 /* DASI1 = "test_int.das" */, 12);
+        _TestUtil.KILFIL(__text + 104608 /* WBRTST = "test_daswbr.das" */, 15);
 
         //
         // Close out the test family.
@@ -2293,14 +2293,14 @@ public unsafe partial class TSpiceMain
     private void _F_DAS_scoped(int* ok)
     {
         // F_DAS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DAS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

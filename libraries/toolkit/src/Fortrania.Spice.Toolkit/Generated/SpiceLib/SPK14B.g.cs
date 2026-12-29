@@ -434,23 +434,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int type = 14;
         const int nstate = 6;
         const int nconst = 1;
         const int exple = 3;
         double dcoeff = 0;
-        byte* _locals = _region.Start + 1160;
+        byte* __locals = _region.Start + 1160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
+        double* descr = (double*)__locals;
         int ncoeff = 0;
         int pktsiz = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICELIB error handling.
@@ -461,7 +461,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 109968 /* "SPK14B" */, 6);
+            _CHKIN_core(__text + 109968 /* "SPK14B" */, 6);
         }
 
         //
@@ -470,21 +470,21 @@ public unsafe partial class SpiceLib
         //
         if (*chbdeg < 0)
         {
-            SETMSG(_text + 88072 /* "The degree of the Chebyshev Polynomial was negative, #. The degree of the polynomial must be greater than or equal to zero." */, 123);
-            _ERRINT_core(_text + 992 /* "#" */, 1, chbdeg);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 109968 /* "SPK14B" */, 6);
+            SETMSG(__text + 88072 /* "The degree of the Chebyshev Polynomial was negative, #. The degree of the polynomial must be greater than or equal to zero." */, 123);
+            _ERRINT_core(__text + 992 /* "#" */, 1, chbdeg);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 109968 /* "SPK14B" */, 6);
             return;
         }
 
         //
         // Create a descriptor for the segment we are about to write.
         //
-        _SPKPDS_core(body, center, frame, frame_len, Arg(&_i1, type), first, last, descr);
+        _SPKPDS_core(body, center, frame, frame_len, Arg(&__i1, type), first, last, descr);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 109968 /* "SPK14B" */, 6);
+            _CHKOUT_core(__text + 109968 /* "SPK14B" */, 6);
             return;
         }
 
@@ -504,14 +504,14 @@ public unsafe partial class SpiceLib
         // epoch. These characteristics are prescribed by the mnemonic EXPLE.
         // See the include file 'sgparam.inc' for more details.
         //
-        _SGBWFS_core(handle, descr, segid, segid_len, Arg(&_i1, nconst), &dcoeff, &pktsiz, Arg(&_i2, exple));
+        _SGBWFS_core(handle, descr, segid, segid_len, Arg(&__i1, nconst), &dcoeff, &pktsiz, Arg(&__i2, exple));
 
         //
         // No need to check FAILED() here, since all we do is check out.
         // Leave it up to the caller.
         //
 
-        _CHKOUT_core(_text + 109968 /* "SPK14B" */, 6);
+        _CHKOUT_core(__text + 109968 /* "SPK14B" */, 6);
         return;
     }
 
@@ -519,14 +519,14 @@ public unsafe partial class SpiceLib
     private void _SPK14B_scoped(int* handle, byte* segid, int segid_len, int* body, int* center, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
     {
         // SPK14B called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPK14B_core(handle, segid, segid_len, body, center, frame, frame_len, first, last, chbdeg);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

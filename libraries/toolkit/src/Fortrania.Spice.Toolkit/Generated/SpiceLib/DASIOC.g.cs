@@ -250,7 +250,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
 
         //
@@ -261,45 +261,45 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        if (EQSTR(action, action_len, _text + 6952 /* "READ" */, 4))
+        if (EQSTR(action, action_len, __text + 6952 /* "READ" */, 4))
         {
             //
             // We're supposed to read the file.
             //
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DASIOC.Value, *unit, record: *recno);
-            _reader1.Read(record, 1024, 1);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.DASIOC.Value, *unit, record: *recno);
+            __reader1.Read(record, 1024, 1);
+            iostat = __reader1.End();
 
             if (iostat != 0)
             {
-                CHKIN(_text + 30120 /* "DASIOC" */, 6);
-                SETMSG(_text + 30128 /* "Could not read DAS character record.  File = #  Record number = #.  IOSTAT = #." */, 79);
-                ERRFNM(_text + 992 /* "#" */, 1, unit);
-                ERRINT(_text + 992 /* "#" */, 1, recno);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
-                CHKOUT(_text + 30120 /* "DASIOC" */, 6);
+                CHKIN(__text + 30120 /* "DASIOC" */, 6);
+                SETMSG(__text + 30128 /* "Could not read DAS character record.  File = #  Record number = #.  IOSTAT = #." */, 79);
+                ERRFNM(__text + 992 /* "#" */, 1, unit);
+                ERRINT(__text + 992 /* "#" */, 1, recno);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
+                CHKOUT(__text + 30120 /* "DASIOC" */, 6);
                 return;
             }
         }
-        else if (EQSTR(action, action_len, _text + 6944 /* "WRITE" */, 5))
+        else if (EQSTR(action, action_len, __text + 6944 /* "WRITE" */, 5))
         {
             //
             // We're supposed to write to the file.
             //
-            var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DASIOC.Value, *unit, record: *recno);
-            _writer2.Write(record, 1024, 1);
-            iostat = _writer2.End();
+            var __writer2 = _io.BeginUnformattedWrite(ProgramUnits.DASIOC.Value, *unit, record: *recno);
+            __writer2.Write(record, 1024, 1);
+            iostat = __writer2.End();
 
             if (iostat != 0)
             {
-                CHKIN(_text + 30120 /* "DASIOC" */, 6);
-                SETMSG(_text + 30240 /* "Could not write DAS character record.  File = #  Record number = #.  IOSTAT = #." */, 80);
-                ERRFNM(_text + 992 /* "#" */, 1, unit);
-                ERRINT(_text + 992 /* "#" */, 1, recno);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 30328 /* "SPICE(DASFILEWRITEFAILED)" */, 25);
-                CHKOUT(_text + 30120 /* "DASIOC" */, 6);
+                CHKIN(__text + 30120 /* "DASIOC" */, 6);
+                SETMSG(__text + 30240 /* "Could not write DAS character record.  File = #  Record number = #.  IOSTAT = #." */, 80);
+                ERRFNM(__text + 992 /* "#" */, 1, unit);
+                ERRINT(__text + 992 /* "#" */, 1, recno);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 30328 /* "SPICE(DASFILEWRITEFAILED)" */, 25);
+                CHKOUT(__text + 30120 /* "DASIOC" */, 6);
                 return;
             }
         }
@@ -308,11 +308,11 @@ public unsafe partial class SpiceLib
             //
             // The requested action is a little too weird.
             //
-            CHKIN(_text + 30120 /* "DASIOC" */, 6);
-            SETMSG(_text + 30360 /* "Action was #; should be READ or WRITE" */, 37);
-            ERRCH(_text + 992 /* "#" */, 1, action, action_len);
-            SIGERR(_text + 30400 /* "SPICE(UNRECOGNIZEDACTION)" */, 25);
-            CHKOUT(_text + 30120 /* "DASIOC" */, 6);
+            CHKIN(__text + 30120 /* "DASIOC" */, 6);
+            SETMSG(__text + 30360 /* "Action was #; should be READ or WRITE" */, 37);
+            ERRCH(__text + 992 /* "#" */, 1, action, action_len);
+            SIGERR(__text + 30400 /* "SPICE(UNRECOGNIZEDACTION)" */, 25);
+            CHKOUT(__text + 30120 /* "DASIOC" */, 6);
             return;
         }
 
@@ -323,14 +323,14 @@ public unsafe partial class SpiceLib
     private void _DASIOC_scoped(byte* action, int action_len, int* unit, int* recno, byte* record, int record_len)
     {
         // DASIOC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASIOC_core(action, action_len, unit, recno, record, record_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

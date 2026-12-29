@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PLT()
     {
-        byte* _state = _stateMemory.Allocate(168920);
-        _state_F_PLT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(168920);
+        _state_F_PLT = __state;
+        return __state;
     }
 
     // $Procedure F_PLT ( Plate routine tests )
@@ -169,52 +169,52 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 1000;
         const int maxp = 2000;
         const double vtight = 1E-14;
-        byte* _state = _state_F_PLT;
-        if (_state == null)
+        byte* __state = _state_F_PLT;
+        if (__state == null)
         {
-            _state = _load_F_PLT();
+            __state = _load_F_PLT();
         }
-        byte* title = _state + 0;
-        double* a = (double*)(_state + 256);
-        double* area = (double*)(_state + 264);
-        double* b = (double*)(_state + 272);
-        double* c = (double*)(_state + 280);
-        double* center = (double*)(_state + 288);
-        double* delta = (double*)(_state + 312);
-        double* edge1 = (double*)(_state + 320);
-        double* edge2 = (double*)(_state + 344);
-        double* iverts = (double*)(_state + 368);
-        double* normal = (double*)(_state + 440);
-        double* offset = (double*)(_state + 464);
-        double* overts = (double*)(_state + 488);
-        double* s = (double*)(_state + 560);
-        double* v1 = (double*)(_state + 568);
-        double* v2 = (double*)(_state + 592);
-        double* v3 = (double*)(_state + 616);
-        double* vol = (double*)(_state + 640);
-        double* vout = (double*)(_state + 648);
-        double* vout1 = (double*)(_state + 24696);
-        double* vrtces = (double*)(_state + 48744);
-        double* xarea = (double*)(_state + 72744);
-        double* xnorml = (double*)(_state + 72752);
-        double* xverts = (double*)(_state + 72776);
-        double* xvol = (double*)(_state + 72848);
-        int* i = (int*)(_state + 72856);
-        int* j = (int*)(_state + 72860);
-        int* np = (int*)(_state + 72864);
-        int* nv = (int*)(_state + 72868);
-        int* plates = (int*)(_state + 72872);
-        int* plats2 = (int*)(_state + 96872);
-        int* pout = (int*)(_state + 120872);
-        int* pout1 = (int*)(_state + 144896);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* a = (double*)(__state + 256);
+        double* area = (double*)(__state + 264);
+        double* b = (double*)(__state + 272);
+        double* c = (double*)(__state + 280);
+        double* center = (double*)(__state + 288);
+        double* delta = (double*)(__state + 312);
+        double* edge1 = (double*)(__state + 320);
+        double* edge2 = (double*)(__state + 344);
+        double* iverts = (double*)(__state + 368);
+        double* normal = (double*)(__state + 440);
+        double* offset = (double*)(__state + 464);
+        double* overts = (double*)(__state + 488);
+        double* s = (double*)(__state + 560);
+        double* v1 = (double*)(__state + 568);
+        double* v2 = (double*)(__state + 592);
+        double* v3 = (double*)(__state + 616);
+        double* vol = (double*)(__state + 640);
+        double* vout = (double*)(__state + 648);
+        double* vout1 = (double*)(__state + 24696);
+        double* vrtces = (double*)(__state + 48744);
+        double* xarea = (double*)(__state + 72744);
+        double* xnorml = (double*)(__state + 72752);
+        double* xverts = (double*)(__state + 72776);
+        double* xvol = (double*)(__state + 72848);
+        int* i = (int*)(__state + 72856);
+        int* j = (int*)(__state + 72860);
+        int* np = (int*)(__state + 72864);
+        int* nv = (int*)(__state + 72868);
+        int* plates = (int*)(__state + 72872);
+        int* plats2 = (int*)(__state + 96872);
+        int* pout = (int*)(__state + 120872);
+        int* pout1 = (int*)(__state + 144896);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -232,7 +232,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.TOPEN(_text + 271832 /* "F_PLT" */, 5);
+        _TestUtil.TOPEN(__text + 271832 /* "F_PLT" */, 5);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -247,7 +247,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 271840 /* "PLTAR Error: too few plates" */, 27);
+        Assign(title, 255, __text + 271840 /* "PLTAR Error: too few plates" */, 27);
 
         *i = i_value;
         *j = j_value;
@@ -259,18 +259,18 @@ public unsafe partial class TSpiceMain
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxv), vrtces);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxv), vrtces);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.CLEARI(Arg(&_i1, 3 * maxp), plates);
+        _SpiceLib.CLEARI(Arg(&__i1, 3 * maxp), plates);
 
         nv_value = 3;
         np_value = -1;
@@ -284,7 +284,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -293,7 +293,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 271872 /* "PLTAR Error: too few vertices" */, 29);
+        Assign(title, 255, __text + 271872 /* "PLTAR Error: too few vertices" */, 29);
 
         *i = i_value;
         *j = j_value;
@@ -317,7 +317,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 271904 /* "SPICE(TOOFEWVERTICES)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 271904 /* "SPICE(TOOFEWVERTICES)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -326,7 +326,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 271928 /* "PLTAR Error: bad vertex index in plate" */, 38);
+        Assign(title, 255, __text + 271928 /* "PLTAR Error: bad vertex index in plate" */, 38);
 
         *i = i_value;
         *j = j_value;
@@ -341,23 +341,23 @@ public unsafe partial class TSpiceMain
         //
         // Initialize cells.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 3 * maxv), vout);
+        _SpiceLib.SSIZED(Arg(&__i1, 3 * maxv), vout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), pout);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), pout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -375,7 +375,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -387,7 +387,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a bad plate: first vertex index is 0.
         //
-        _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+        _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
 
         plats2[0] = 0;
 
@@ -400,7 +400,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -410,16 +410,16 @@ public unsafe partial class TSpiceMain
         // Restore the original plate. It's simplest to copy the
         // plate set. Set another invalid vertex index.
         //
-        _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+        _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
 
         plats2[1] = 0;
 
-        int _last1 = np_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = np_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+                _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
                 plats2[j_value + i_value * 3 - 4] = 0;
 
                 *np = np_value;
@@ -431,13 +431,13 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *np = np_value;
                 *nv = nv_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
                 i_value = *i;
                 j_value = *j;
                 np_value = *np;
                 nv_value = *nv;
 
-                _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+                _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
                 plats2[j_value + i_value * 3 - 4] = nv_value + 1;
 
                 *np = np_value;
@@ -449,7 +449,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *np = np_value;
                 *nv = nv_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
                 i_value = *i;
                 j_value = *j;
                 np_value = *np;
@@ -460,7 +460,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 271968 /* "PLTAR: Find area of a box centered at the origin." */, 49);
+        Assign(title, 255, __text + 271968 /* "PLTAR: Find area of a box centered at the origin." */, 49);
 
         *i = i_value;
         *j = j_value;
@@ -472,23 +472,23 @@ public unsafe partial class TSpiceMain
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 3 * maxv), vout);
+        _SpiceLib.SSIZED(Arg(&__i1, 3 * maxv), vout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), pout);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), pout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -521,7 +521,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -533,7 +533,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKSD(_text + 272024 /* "AREA" */, 4, area, _text + 3440 /* "~/" */, 2, xarea, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 272024 /* "AREA" */, 4, area, __text + 3440 /* "~/" */, 2, xarea, Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272032 /* "PLTAR: Find area of a box that excludes the origin." */, 51);
+        Assign(title, 255, __text + 272032 /* "PLTAR: Find area of a box that excludes the origin." */, 51);
 
         *i = i_value;
         *j = j_value;
@@ -554,23 +554,23 @@ public unsafe partial class TSpiceMain
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 3 * maxv), vout1);
+        _SpiceLib.SSIZED(Arg(&__i1, 3 * maxv), vout1);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), pout1);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), pout1);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -579,7 +579,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a vector by which to translate the vertices of the box.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, 200.0), Arg(&_d3, -400.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, 200.0), Arg(&__d3, -400.0), offset);
 
         //
         // Create a translated box. The plate set doesn't change.
@@ -589,7 +589,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -607,7 +607,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKSD(_text + 272024 /* "AREA" */, 4, area, _text + 3440 /* "~/" */, 2, xarea, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 272024 /* "AREA" */, 4, area, __text + 3440 /* "~/" */, 2, xarea, Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -632,7 +632,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272088 /* "PLTVOL Error: too few plates" */, 28);
+        Assign(title, 255, __text + 272088 /* "PLTVOL Error: too few plates" */, 28);
 
         *i = i_value;
         *j = j_value;
@@ -644,18 +644,18 @@ public unsafe partial class TSpiceMain
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxv), vrtces);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxv), vrtces);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.CLEARI(Arg(&_i1, 3 * maxp), plates);
+        _SpiceLib.CLEARI(Arg(&__i1, 3 * maxp), plates);
 
         nv_value = 4;
         np_value = 3;
@@ -669,7 +669,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 272120 /* "SPICE(TOOFEWPLATES)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 272120 /* "SPICE(TOOFEWPLATES)" */, 19, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -678,7 +678,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272144 /* "PLTVOL Error: too few vertices" */, 30);
+        Assign(title, 255, __text + 272144 /* "PLTVOL Error: too few vertices" */, 30);
 
         *i = i_value;
         *j = j_value;
@@ -702,7 +702,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 271904 /* "SPICE(TOOFEWVERTICES)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 271904 /* "SPICE(TOOFEWVERTICES)" */, 21, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272176 /* "PLVOL Error: bad vertex index in plate" */, 38);
+        Assign(title, 255, __text + 272176 /* "PLVOL Error: bad vertex index in plate" */, 38);
 
         *i = i_value;
         *j = j_value;
@@ -726,23 +726,23 @@ public unsafe partial class TSpiceMain
         //
         // Initialize cells.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 3 * maxv), vout);
+        _SpiceLib.SSIZED(Arg(&__i1, 3 * maxv), vout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), pout);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), pout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -760,7 +760,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -772,7 +772,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a bad plate: first vertex index is 0.
         //
-        _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+        _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
 
         plats2[0] = 0;
 
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -795,16 +795,16 @@ public unsafe partial class TSpiceMain
         // Restore the original plate. It's simplest to copy the
         // plate set. Set another invalid vertex index.
         //
-        _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+        _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
 
         plats2[1] = 0;
 
-        int _last3 = np_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = np_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+                _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
                 plats2[j_value + i_value * 3 - 4] = 0;
 
                 *np = np_value;
@@ -816,13 +816,13 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *np = np_value;
                 *nv = nv_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
                 i_value = *i;
                 j_value = *j;
                 np_value = *np;
                 nv_value = *nv;
 
-                _SpiceLib.MOVEI(&pout[6], Arg(&_i1, 3 * np_value), plats2);
+                _SpiceLib.MOVEI(&pout[6], Arg(&__i1, 3 * np_value), plats2);
                 plats2[j_value + i_value * 3 - 4] = nv_value + 1;
 
                 *np = np_value;
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *np = np_value;
                 *nv = nv_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2688 /* "SPICE(INDEXOUTOFRANGE)" */, 22, ok);
                 i_value = *i;
                 j_value = *j;
                 np_value = *np;
@@ -845,7 +845,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272216 /* "PLTVOL: Find volume of a box centered at the origin." */, 52);
+        Assign(title, 255, __text + 272216 /* "PLTVOL: Find volume of a box centered at the origin." */, 52);
 
         *i = i_value;
         *j = j_value;
@@ -857,23 +857,23 @@ public unsafe partial class TSpiceMain
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 3 * maxv), vout);
+        _SpiceLib.SSIZED(Arg(&__i1, 3 * maxv), vout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), pout);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), pout);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -888,7 +888,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -906,7 +906,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKSD(_text + 272272 /* "VOL" */, 3, vol, _text + 3440 /* "~/" */, 2, xvol, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 272272 /* "VOL" */, 3, vol, __text + 3440 /* "~/" */, 2, xvol, Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -927,25 +927,25 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272280 /* "PLTVOL: Find volume of a box that excludes the origin." */, 54);
+        Assign(title, 255, __text + 272280 /* "PLTVOL: Find volume of a box that excludes the origin." */, 54);
 
-        _SpiceLib.SSIZED(Arg(&_i1, 3 * maxv), vout1);
+        _SpiceLib.SSIZED(Arg(&__i1, 3 * maxv), vout1);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3 * maxp), pout1);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3 * maxp), pout1);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -954,7 +954,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a vector by which to translate the vertices of the box.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, 200.0), Arg(&_d3, -400.0), offset);
+        _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, 200.0), Arg(&__d3, -400.0), offset);
 
         //
         // Create a translated box. The plate set doesn't change.
@@ -964,7 +964,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -982,7 +982,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -994,7 +994,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKSD(_text + 272272 /* "VOL" */, 3, vol, _text + 3440 /* "~/" */, 2, xvol, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(__text + 272272 /* "VOL" */, 3, vol, __text + 3440 /* "~/" */, 2, xvol, Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -1009,7 +1009,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 272336 /* "PLTNRM: Compute an upward normal of an equilateral triangle lying in the X-Y plane and centered at the origin." */, 110);
+        Assign(title, 255, __text + 272336 /* "PLTNRM: Compute an upward normal of an equilateral triangle lying in the X-Y plane and centered at the origin." */, 110);
 
         *i = i_value;
         *j = j_value;
@@ -1023,16 +1023,16 @@ public unsafe partial class TSpiceMain
 
         *s = Math.Sqrt(3.0) / 2;
 
-        _SpiceLib.VPACK(s, Arg(&_d1, -0.5), Arg(&_d2, 0.0), v1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), v2);
-        _SpiceLib.VPACK(Arg(&_d1, -*s), Arg(&_d2, -0.5), Arg(&_d3, 0.0), v3);
+        _SpiceLib.VPACK(s, Arg(&__d1, -0.5), Arg(&__d2, 0.0), v1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), v2);
+        _SpiceLib.VPACK(Arg(&__d1, -*s), Arg(&__d2, -0.5), Arg(&__d3, 0.0), v3);
 
         _SpiceLib.PLTNRM(v1, v2, v3, normal);
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -1049,7 +1049,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -1059,7 +1059,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKAD(_text + 167232 /* "NORMAL" */, 6, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 167232 /* "NORMAL" */, 6, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -1068,7 +1068,7 @@ public unsafe partial class TSpiceMain
         //
         // Convert normal to unit length and compare to a known vector.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xnorml);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xnorml);
 
         _SpiceLib.VHATIP(normal);
 
@@ -1076,7 +1076,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKAD(_text + 272448 /* "NORMAL (unit)" */, 13, normal, _text + 3584 /* "~~/" */, 3, xnorml, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 272448 /* "NORMAL (unit)" */, 13, normal, __text + 3584 /* "~~/" */, 3, xnorml, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -1088,7 +1088,7 @@ public unsafe partial class TSpiceMain
         //
         // **********************************************************************
 
-        Assign(title, 255, _text + 272464 /* "PLTEXP: expand a plate that is parallel to, but not contained in, the X-Y plane." */, 80);
+        Assign(title, 255, __text + 272464 /* "PLTEXP: expand a plate that is parallel to, but not contained in, the X-Y plane." */, 80);
 
         *i = i_value;
         *j = j_value;
@@ -1100,9 +1100,9 @@ public unsafe partial class TSpiceMain
         np_value = *np;
         nv_value = *nv;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 3.0), &iverts[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, -1.0), Arg(&_d3, 3.0), &iverts[3]);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 4.0), Arg(&_d3, 3.0), &iverts[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 3.0), &iverts[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, -1.0), Arg(&__d3, 3.0), &iverts[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 4.0), Arg(&__d3, 3.0), &iverts[6]);
 
         *delta = 1.0;
 
@@ -1111,7 +1111,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;
@@ -1128,14 +1128,14 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.VSUB(&iverts[i_value * 3 - 3], center, offset);
 
-            _SpiceLib.VLCOM(Arg(&_d1, 1.0), center, Arg(&_d2, 2.0), offset, &xverts[i_value * 3 - 3]);
+            _SpiceLib.VLCOM(Arg(&__d1, 1.0), center, Arg(&__d2, 2.0), offset, &xverts[i_value * 3 - 3]);
         }
 
         *i = i_value;
         *j = j_value;
         *np = np_value;
         *nv = nv_value;
-        _TestUtil.CHCKAD(_text + 272552 /* "OVERTS" */, 6, overts, _text + 3584 /* "~~/" */, 3, xverts, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 272552 /* "OVERTS" */, 6, overts, __text + 3584 /* "~~/" */, 3, xverts, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
         i_value = *i;
         j_value = *j;
         np_value = *np;

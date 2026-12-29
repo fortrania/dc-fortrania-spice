@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TTRANS()
     {
-        byte* _state = _stateMemory.Allocate(4640);
-        int* first = (int*)(_state + 4476);
-        int* extra = (int*)(_state + 4492);
-        int* dpjan0 = (int*)(_state + 4588);
-        int* dpbegl = (int*)(_state + 4540);
-        int* nodata = (int*)(_state + 4484);
+        byte* __state = _stateMemory.Allocate(4640);
+        int* first = (int*)(__state + 4476);
+        int* extra = (int*)(__state + 4492);
+        int* dpjan0 = (int*)(__state + 4588);
+        int* dpbegl = (int*)(__state + 4540);
+        int* nodata = (int*)(__state + 4484);
         first[0] = 1;
         new Span<int>(extra + 2, 10).Fill(1);
         dpjan0[1] = 31;
@@ -64,8 +64,8 @@ public unsafe partial class SpiceLib
         dpbegl[10] = 305;
         dpbegl[11] = 335;
         nodata[0] = 1;
-        _state_TTRANS = _state;
-        return _state;
+        _state_TTRANS = __state;
+        return __state;
     }
 
     // $Procedure TTRANS ( Time transformation )
@@ -665,7 +665,7 @@ public unsafe partial class SpiceLib
         // and SECS seconds.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nrec = 21;
         const int daysec = 1;
         const bool no = false;
@@ -695,81 +695,81 @@ public unsafe partial class SpiceLib
         const int dp100y = 36524;
         const int dp4y = 1461;
         const int dp1y = 365;
-        byte* _state = _state_TTRANS;
-        if (_state == null)
+        byte* __state = _state_TTRANS;
+        if (__state == null)
         {
-            _state = _load_TTRANS();
+            __state = _load_TTRANS();
         }
-        byte* unifrm = _state + 0;
-        byte* recog = _state + 216;
-        int* parsed = (int*)(_state + 384);
-        int* needy = (int*)(_state + 468);
-        int* forml = (int*)(_state + 552);
-        int* ordvec = (int*)(_state + 636);
-        byte* rest = _state + 720;
-        byte* myfrom = _state + 752;
-        byte* myto = _state + 784;
-        byte* vars = _state + 816;
-        double* daydp = (double*)(_state + 848);
-        double* daylen = (double*)(_state + 856);
-        double* dp2000 = (double*)(_state + 864);
-        double* dt = (double*)(_state + 872);
-        double* exsecs = (double*)(_state + 880);
-        double* formal = (double*)(_state + 888);
-        double* frac = (double*)(_state + 896);
-        double* halfd = (double*)(_state + 904);
-        double* hours = (double*)(_state + 912);
-        double* jd1101 = (double*)(_state + 920);
-        double* jdsecs = (double*)(_state + 928);
-        double* lastdt = (double*)(_state + 936);
-        double* mins = (double*)(_state + 944);
-        double* secs = (double*)(_state + 952);
-        double* secspd = (double*)(_state + 960);
-        double* tai = (double*)(_state + 968);
-        double* taitab = (double*)(_state + 976);
-        double* tempd = (double*)(_state + 3216);
-        double* tsecs = (double*)(_state + 3224);
-        int* day = (int*)(_state + 3232);
-        int* daynum = (int*)(_state + 3236);
-        int* dayptr = (int*)(_state + 3240);
-        int* daytab = (int*)(_state + 3244);
-        int* dn2000 = (int*)(_state + 4364);
-        int* doffst = (int*)(_state + 4368);
-        int* dofyr = (int*)(_state + 4372);
-        int* dpsun = (int*)(_state + 4376);
-        int* dyear = (int*)(_state + 4380);
-        int* fmday = (int*)(_state + 4384);
-        int* fyrday = (int*)(_state + 4388);
-        int* i = (int*)(_state + 4392);
-        int* month = (int*)(_state + 4396);
-        int* nref = (int*)(_state + 4400);
-        int* offset = (int*)(_state + 4404);
-        int* pfrom = (int*)(_state + 4408);
-        int* pto = (int*)(_state + 4412);
-        int* qint = (int*)(_state + 4416);
-        int* refptr = (int*)(_state + 4420);
-        int* rem = (int*)(_state + 4424);
-        int* sunday = (int*)(_state + 4428);
-        int* taiptr = (int*)(_state + 4432);
-        int* tempi = (int*)(_state + 4436);
-        int* usrctr = (int*)(_state + 4440);
-        int* week = (int*)(_state + 4448);
-        int* wkday = (int*)(_state + 4452);
-        int* year = (int*)(_state + 4456);
-        int* yr1 = (int*)(_state + 4460);
-        int* yr100 = (int*)(_state + 4464);
-        int* yr4 = (int*)(_state + 4468);
-        int* yr400 = (int*)(_state + 4472);
-        int* first = (int*)(_state + 4476);
-        int* found = (int*)(_state + 4480);
-        int* nodata = (int*)(_state + 4484);
-        int* update = (int*)(_state + 4488);
-        int* extra = (int*)(_state + 4492);
-        int* dpbegl = (int*)(_state + 4540);
-        int* dpjan0 = (int*)(_state + 4588);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* unifrm = __state + 0;
+        byte* recog = __state + 216;
+        int* parsed = (int*)(__state + 384);
+        int* needy = (int*)(__state + 468);
+        int* forml = (int*)(__state + 552);
+        int* ordvec = (int*)(__state + 636);
+        byte* rest = __state + 720;
+        byte* myfrom = __state + 752;
+        byte* myto = __state + 784;
+        byte* vars = __state + 816;
+        double* daydp = (double*)(__state + 848);
+        double* daylen = (double*)(__state + 856);
+        double* dp2000 = (double*)(__state + 864);
+        double* dt = (double*)(__state + 872);
+        double* exsecs = (double*)(__state + 880);
+        double* formal = (double*)(__state + 888);
+        double* frac = (double*)(__state + 896);
+        double* halfd = (double*)(__state + 904);
+        double* hours = (double*)(__state + 912);
+        double* jd1101 = (double*)(__state + 920);
+        double* jdsecs = (double*)(__state + 928);
+        double* lastdt = (double*)(__state + 936);
+        double* mins = (double*)(__state + 944);
+        double* secs = (double*)(__state + 952);
+        double* secspd = (double*)(__state + 960);
+        double* tai = (double*)(__state + 968);
+        double* taitab = (double*)(__state + 976);
+        double* tempd = (double*)(__state + 3216);
+        double* tsecs = (double*)(__state + 3224);
+        int* day = (int*)(__state + 3232);
+        int* daynum = (int*)(__state + 3236);
+        int* dayptr = (int*)(__state + 3240);
+        int* daytab = (int*)(__state + 3244);
+        int* dn2000 = (int*)(__state + 4364);
+        int* doffst = (int*)(__state + 4368);
+        int* dofyr = (int*)(__state + 4372);
+        int* dpsun = (int*)(__state + 4376);
+        int* dyear = (int*)(__state + 4380);
+        int* fmday = (int*)(__state + 4384);
+        int* fyrday = (int*)(__state + 4388);
+        int* i = (int*)(__state + 4392);
+        int* month = (int*)(__state + 4396);
+        int* nref = (int*)(__state + 4400);
+        int* offset = (int*)(__state + 4404);
+        int* pfrom = (int*)(__state + 4408);
+        int* pto = (int*)(__state + 4412);
+        int* qint = (int*)(__state + 4416);
+        int* refptr = (int*)(__state + 4420);
+        int* rem = (int*)(__state + 4424);
+        int* sunday = (int*)(__state + 4428);
+        int* taiptr = (int*)(__state + 4432);
+        int* tempi = (int*)(__state + 4436);
+        int* usrctr = (int*)(__state + 4440);
+        int* week = (int*)(__state + 4448);
+        int* wkday = (int*)(__state + 4452);
+        int* year = (int*)(__state + 4456);
+        int* yr1 = (int*)(__state + 4460);
+        int* yr100 = (int*)(__state + 4464);
+        int* yr4 = (int*)(__state + 4468);
+        int* yr400 = (int*)(__state + 4472);
+        int* first = (int*)(__state + 4476);
+        int* found = (int*)(__state + 4480);
+        int* nodata = (int*)(__state + 4484);
+        int* update = (int*)(__state + 4488);
+        int* extra = (int*)(__state + 4492);
+        int* dpbegl = (int*)(__state + 4540);
+        int* dpjan0 = (int*)(__state + 4588);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         static int ydays(int year) => 365 * (year - 1) + ((year - 1) / 4) - ((year - 1) / 100) + ((year - 1) / 400);
         static int divble(int year, int i) => Math.Max(0, 1 + ((Math.Abs(year) / i) * i) - Math.Abs(year));
         static int ldays(int year) => divble(year, 4) - divble(year, 100) + divble(year, 400);
@@ -845,7 +845,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 145328 /* "TTRANS" */, 6);
+            CHKIN(__text + 145328 /* "TTRANS" */, 6);
         }
 
         //
@@ -868,7 +868,7 @@ public unsafe partial class SpiceLib
             //
             // Initialize the list of Uniform time systems.
             //
-            SSIZEC(Arg(&_i1, nrec), unifrm, 8);
+            SSIZEC(Arg(&__i1, nrec), unifrm, 8);
 
             //
             // Set up the set of recognized time vectors.
@@ -901,130 +901,130 @@ public unsafe partial class SpiceLib
             //         the time system has a year.  NEEDY(I) = NO means
             //         it doesn't
             //
-            Assign(recog, 8, _text + 145336 /* "DAYSEC " */, 7);
+            Assign(recog, 8, __text + 145336 /* "DAYSEC " */, 7);
             parsed[0] = daysec;
             forml[0] = no ? 1 : 0;
             needy[0] = no ? 1 : 0;
 
-            Assign(recog + 1 * 8, 8, _text + 145344 /* "DP2000 " */, 7);
+            Assign(recog + 1 * 8, 8, __text + 145344 /* "DP2000 " */, 7);
             parsed[1] = dayp2;
             forml[1] = no ? 1 : 0;
             needy[1] = no ? 1 : 0;
 
-            Assign(recog + 2 * 8, 8, _text + 145352 /* "ET " */, 3);
+            Assign(recog + 2 * 8, 8, __text + 145352 /* "ET " */, 3);
             parsed[2] = et;
             forml[2] = no ? 1 : 0;
             needy[2] = no ? 1 : 0;
 
-            INSRTC(_text + 37104 /* "ET" */, 2, unifrm, 8);
+            INSRTC(__text + 37104 /* "ET" */, 2, unifrm, 8);
 
-            Assign(recog + 3 * 8, 8, _text + 145360 /* "FORMAL " */, 7);
+            Assign(recog + 3 * 8, 8, __text + 145360 /* "FORMAL " */, 7);
             parsed[3] = frml;
             forml[3] = yes ? 1 : 0;
             needy[3] = no ? 1 : 0;
 
-            Assign(recog + 4 * 8, 8, _text + 145368 /* "JDTDB " */, 6);
+            Assign(recog + 4 * 8, 8, __text + 145368 /* "JDTDB " */, 6);
             parsed[4] = jdtdb;
             forml[4] = no ? 1 : 0;
             needy[4] = no ? 1 : 0;
 
-            INSRTC(_text + 128336 /* "JDTDB" */, 5, unifrm, 8);
+            INSRTC(__text + 128336 /* "JDTDB" */, 5, unifrm, 8);
 
-            Assign(recog + 5 * 8, 8, _text + 145376 /* "JDTDT " */, 6);
+            Assign(recog + 5 * 8, 8, __text + 145376 /* "JDTDT " */, 6);
             parsed[5] = jdtdt;
             forml[5] = no ? 1 : 0;
             needy[5] = no ? 1 : 0;
 
-            INSRTC(_text + 128344 /* "JDTDT" */, 5, unifrm, 8);
+            INSRTC(__text + 128344 /* "JDTDT" */, 5, unifrm, 8);
 
-            Assign(recog + 6 * 8, 8, _text + 145384 /* "JDUTC " */, 6);
+            Assign(recog + 6 * 8, 8, __text + 145384 /* "JDUTC " */, 6);
             parsed[6] = jdutc;
             forml[6] = yes ? 1 : 0;
             needy[6] = no ? 1 : 0;
 
-            Assign(recog + 7 * 8, 8, _text + 145392 /* "JED " */, 4);
+            Assign(recog + 7 * 8, 8, __text + 145392 /* "JED " */, 4);
             parsed[7] = jed;
             forml[7] = no ? 1 : 0;
             needy[7] = no ? 1 : 0;
 
-            INSRTC(_text + 145400 /* "JED" */, 3, unifrm, 8);
+            INSRTC(__text + 145400 /* "JED" */, 3, unifrm, 8);
 
-            Assign(recog + 8 * 8, 8, _text + 145408 /* "TAI " */, 4);
+            Assign(recog + 8 * 8, 8, __text + 145408 /* "TAI " */, 4);
             parsed[8] = ttai;
             forml[8] = no ? 1 : 0;
             needy[8] = no ? 1 : 0;
 
-            INSRTC(_text + 56104 /* "TAI" */, 3, unifrm, 8);
+            INSRTC(__text + 56104 /* "TAI" */, 3, unifrm, 8);
 
-            Assign(recog + 9 * 8, 8, _text + 145416 /* "TDB " */, 4);
+            Assign(recog + 9 * 8, 8, __text + 145416 /* "TDB " */, 4);
             parsed[9] = tdb;
             forml[9] = no ? 1 : 0;
             needy[9] = no ? 1 : 0;
 
-            INSRTC(_text + 8264 /* "TDB" */, 3, unifrm, 8);
+            INSRTC(__text + 8264 /* "TDB" */, 3, unifrm, 8);
 
-            Assign(recog + 10 * 8, 8, _text + 145424 /* "TDT " */, 4);
+            Assign(recog + 10 * 8, 8, __text + 145424 /* "TDT " */, 4);
             parsed[10] = tdt;
             forml[10] = no ? 1 : 0;
             needy[10] = no ? 1 : 0;
 
-            INSRTC(_text + 98432 /* "TDT" */, 3, unifrm, 8);
+            INSRTC(__text + 98432 /* "TDT" */, 3, unifrm, 8);
 
-            Assign(recog + 11 * 8, 8, _text + 145432 /* "YD " */, 3);
+            Assign(recog + 11 * 8, 8, __text + 145432 /* "YD " */, 3);
             parsed[11] = yd;
             forml[11] = no ? 1 : 0;
             needy[11] = yes ? 1 : 0;
 
-            Assign(recog + 12 * 8, 8, _text + 145440 /* "YD.D " */, 5);
+            Assign(recog + 12 * 8, 8, __text + 145440 /* "YD.D " */, 5);
             parsed[12] = ydd;
             forml[12] = no ? 1 : 0;
             needy[12] = yes ? 1 : 0;
 
-            Assign(recog + 13 * 8, 8, _text + 145448 /* "YD.DF " */, 6);
+            Assign(recog + 13 * 8, 8, __text + 145448 /* "YD.DF " */, 6);
             parsed[13] = yddf;
             forml[13] = yes ? 1 : 0;
             needy[13] = yes ? 1 : 0;
 
-            Assign(recog + 14 * 8, 8, _text + 145456 /* "YDF " */, 4);
+            Assign(recog + 14 * 8, 8, __text + 145456 /* "YDF " */, 4);
             parsed[14] = ydf;
             forml[14] = yes ? 1 : 0;
             needy[14] = yes ? 1 : 0;
 
-            Assign(recog + 15 * 8, 8, _text + 145464 /* "YMD " */, 4);
+            Assign(recog + 15 * 8, 8, __text + 145464 /* "YMD " */, 4);
             parsed[15] = ymd;
             forml[15] = no ? 1 : 0;
             needy[15] = yes ? 1 : 0;
 
-            Assign(recog + 16 * 8, 8, _text + 145472 /* "YMDF " */, 5);
+            Assign(recog + 16 * 8, 8, __text + 145472 /* "YMDF " */, 5);
             parsed[16] = ymdf;
             forml[16] = yes ? 1 : 0;
             needy[16] = yes ? 1 : 0;
 
-            Assign(recog + 17 * 8, 8, _text + 145480 /* "YMWD " */, 5);
+            Assign(recog + 17 * 8, 8, __text + 145480 /* "YMWD " */, 5);
             parsed[17] = ymwd;
             forml[17] = no ? 1 : 0;
             needy[17] = yes ? 1 : 0;
 
-            Assign(recog + 18 * 8, 8, _text + 145488 /* "YMWDF " */, 6);
+            Assign(recog + 18 * 8, 8, __text + 145488 /* "YMWDF " */, 6);
             parsed[18] = ymwdf;
             forml[18] = yes ? 1 : 0;
             needy[18] = yes ? 1 : 0;
 
-            Assign(recog + 19 * 8, 8, _text + 145496 /* "YWD " */, 4);
+            Assign(recog + 19 * 8, 8, __text + 145496 /* "YWD " */, 4);
             parsed[19] = ywd;
             forml[19] = no ? 1 : 0;
             needy[19] = yes ? 1 : 0;
 
-            Assign(recog + 20 * 8, 8, _text + 145504 /* "YWDF " */, 5);
+            Assign(recog + 20 * 8, 8, __text + 145504 /* "YWDF " */, 5);
             parsed[20] = ywdf;
             forml[20] = yes ? 1 : 0;
             needy[20] = yes ? 1 : 0;
 
-            ORDERC(recog, 8, Arg(&_i1, nrec), ordvec);
-            REORDC(ordvec, Arg(&_i1, nrec), recog, 8);
-            REORDI(ordvec, Arg(&_i1, nrec), parsed);
-            REORDL(ordvec, Arg(&_i1, nrec), forml);
-            REORDL(ordvec, Arg(&_i1, nrec), needy);
+            ORDERC(recog, 8, Arg(&__i1, nrec), ordvec);
+            REORDC(ordvec, Arg(&__i1, nrec), recog, 8);
+            REORDI(ordvec, Arg(&__i1, nrec), parsed);
+            REORDL(ordvec, Arg(&__i1, nrec), forml);
+            REORDL(ordvec, Arg(&__i1, nrec), needy);
 
             //
             // Initialize the local POOL counter to user value.
@@ -1034,9 +1034,9 @@ public unsafe partial class SpiceLib
             //
             // Set up the kernel pool watchers
             //
-            Assign(vars, 32, _text + 36872 /* "DELTET/DELTA_AT" */, 15);
+            Assign(vars, 32, __text + 36872 /* "DELTET/DELTA_AT" */, 15);
 
-            SWPOOL(_text + 145328 /* "TTRANS" */, 6, Arg(&_i1, 1), vars, 32);
+            SWPOOL(__text + 145328 /* "TTRANS" */, 6, Arg(&__i1, 1), vars, 32);
         }
 
         //
@@ -1044,7 +1044,7 @@ public unsafe partial class SpiceLib
         // routine have been updated since the last call to this
         // entry point.
         //
-        ZZCVPOOL(_text + 145328 /* "TTRANS" */, 6, usrctr, update);
+        ZZCVPOOL(__text + 145328 /* "TTRANS" */, 6, usrctr, update);
 
         if (*update != 0 || nodata_value != 0)
         {
@@ -1052,7 +1052,7 @@ public unsafe partial class SpiceLib
             // We load the TAI-UTC offsets and formal leapsecond epochs
             // into the TAITAB.  (We will modify this array in a minute).
             //
-            GDPOOL(_text + 36872 /* "DELTET/DELTA_AT" */, 15, Arg(&_i1, 1), Arg(&_i2, 2 * maxlp), nref, taitab, found);
+            GDPOOL(__text + 36872 /* "DELTET/DELTA_AT" */, 15, Arg(&__i1, 1), Arg(&__i2, 2 * maxlp), nref, taitab, found);
 
             //
             // Make sure all of the requested data was there.
@@ -1061,9 +1061,9 @@ public unsafe partial class SpiceLib
             {
                 nodata_value = 1;
 
-                SETMSG(_text + 145512 /* "The variable that points to the leapseconds (DELTET/DELTA_AT) could not be located in the kernel pool.  It is likely that the leapseconds kernel has not been loaded." */, 165);
-                SIGERR(_text + 145680 /* "SPICE(NOLEAPSECONDS)" */, 20);
-                CHKOUT(_text + 145328 /* "TTRANS" */, 6);
+                SETMSG(__text + 145512 /* "The variable that points to the leapseconds (DELTET/DELTA_AT) could not be located in the kernel pool.  It is likely that the leapseconds kernel has not been loaded." */, 165);
+                SIGERR(__text + 145680 /* "SPICE(NOLEAPSECONDS)" */, 20);
+                CHKOUT(__text + 145328 /* "TTRANS" */, 6);
                 *daylen = daylen_value;
                 *dt = dt_value;
                 *exsecs = exsecs_value;
@@ -1132,8 +1132,8 @@ public unsafe partial class SpiceLib
             //
             lastdt_value = taitab[0] - 1.0;
 
-            int _last1 = *nref;
-            for (*i = 1; *i <= _last1; *i += 2)
+            int __last1 = *nref;
+            for (*i = 1; *i <= __last1; *i += 2)
             {
                 offset_value = *i;
                 refptr_value = *i + 1;
@@ -1155,16 +1155,16 @@ public unsafe partial class SpiceLib
             // Since we don't have to do it very often, make sure the
             // times in the TAI table are in increasing order.
             //
-            int _last2 = *nref;
-            for (*i = 2; *i <= _last2; *i += 1)
+            int __last2 = *nref;
+            for (*i = 2; *i <= __last2; *i += 1)
             {
                 nodata_value = 1;
 
                 if (taitab[*i - 1 - 1] >= taitab[*i - 1])
                 {
-                    SETMSG(_text + 145704 /* "Either the leapsecond epochs taken from the kernel pool are not properly ordered or the UTC - TAI offsets are completely out of range. " */, 135);
-                    SIGERR(_text + 145840 /* "SPICE(BADLEAPSECONDS)" */, 21);
-                    CHKOUT(_text + 145328 /* "TTRANS" */, 6);
+                    SETMSG(__text + 145704 /* "Either the leapsecond epochs taken from the kernel pool are not properly ordered or the UTC - TAI offsets are completely out of range. " */, 135);
+                    SIGERR(__text + 145840 /* "SPICE(BADLEAPSECONDS)" */, 21);
+                    CHKOUT(__text + 145328 /* "TTRANS" */, 6);
                     *daylen = daylen_value;
                     *dt = dt_value;
                     *exsecs = exsecs_value;
@@ -1217,8 +1217,8 @@ public unsafe partial class SpiceLib
         //
         // Make sure that the FROM and TO are recognized time types.
         //
-        pto_value = BSRCHC(myto, 32, Arg(&_i1, nrec), recog, 8);
-        pfrom_value = BSRCHC(myfrom, 32, Arg(&_i1, nrec), recog, 8);
+        pto_value = BSRCHC(myto, 32, Arg(&__i1, nrec), recog, 8);
+        pfrom_value = BSRCHC(myfrom, 32, Arg(&__i1, nrec), recog, 8);
 
         //
         // Eventually, we need to handle SCLKs.  When that happens
@@ -1273,10 +1273,10 @@ public unsafe partial class SpiceLib
         //
         if (pfrom_value == 0)
         {
-            SETMSG(_text + 145864 /* "The FROM time representation '#' is not recognized. " */, 52);
-            ERRCH(_text + 992 /* "#" */, 1, from, from_len);
-            SIGERR(_text + 145920 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25);
-            CHKOUT(_text + 145328 /* "TTRANS" */, 6);
+            SETMSG(__text + 145864 /* "The FROM time representation '#' is not recognized. " */, 52);
+            ERRCH(__text + 992 /* "#" */, 1, from, from_len);
+            SIGERR(__text + 145920 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25);
+            CHKOUT(__text + 145328 /* "TTRANS" */, 6);
             *daylen = daylen_value;
             *dt = dt_value;
             *exsecs = exsecs_value;
@@ -1312,10 +1312,10 @@ public unsafe partial class SpiceLib
         }
         else if (pto_value == 0)
         {
-            SETMSG(_text + 145952 /* "The TO time representation '#' is not recognized. " */, 50);
-            ERRCH(_text + 992 /* "#" */, 1, from, from_len);
-            SIGERR(_text + 145920 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25);
-            CHKOUT(_text + 145328 /* "TTRANS" */, 6);
+            SETMSG(__text + 145952 /* "The TO time representation '#' is not recognized. " */, 50);
+            ERRCH(__text + 992 /* "#" */, 1, from, from_len);
+            SIGERR(__text + 145920 /* "SPICE(UNKNONWNTIMESYSTEM)" */, 25);
+            CHKOUT(__text + 145328 /* "TTRANS" */, 6);
             *daylen = daylen_value;
             *dt = dt_value;
             *exsecs = exsecs_value;
@@ -1365,7 +1365,7 @@ public unsafe partial class SpiceLib
             *month = (int)tvec[1];
             *day = (int)tvec[2];
 
-            RMAINI(Arg(&_i1, *month - 1), Arg(&_i2, 12), dyear, month);
+            RMAINI(Arg(&__i1, *month - 1), Arg(&__i2, 12), dyear, month);
 
             *year = *year + *dyear;
             *month = *month + 1;
@@ -1374,7 +1374,7 @@ public unsafe partial class SpiceLib
             if (*year <= 0)
             {
                 *yr400 = yr400_value;
-                RMAINI(year, Arg(&_i1, 400), yr400, tempi);
+                RMAINI(year, Arg(&__i1, 400), yr400, tempi);
                 yr400_value = *yr400;
                 *year = *tempi;
 
@@ -1405,7 +1405,7 @@ public unsafe partial class SpiceLib
             if (*year <= 0)
             {
                 *yr400 = yr400_value;
-                RMAINI(year, Arg(&_i1, 400), yr400, tempi);
+                RMAINI(year, Arg(&__i1, 400), yr400, tempi);
                 yr400_value = *yr400;
                 *year = *tempi;
 
@@ -1436,7 +1436,7 @@ public unsafe partial class SpiceLib
             if (*year <= 0)
             {
                 *yr400 = yr400_value;
-                RMAINI(year, Arg(&_i1, 400), yr400, tempi);
+                RMAINI(year, Arg(&__i1, 400), yr400, tempi);
                 yr400_value = *yr400;
                 *year = *tempi;
 
@@ -1482,7 +1482,7 @@ public unsafe partial class SpiceLib
             // First lets get the number of days since 1-Jan-2000 00:00:00
             //
             *secspd = secspd_value;
-            RMAIND(Arg(&_d1, tvec[0] + halfd_value), secspd, dp2000, secs);
+            RMAIND(Arg(&__d1, tvec[0] + halfd_value), secspd, dp2000, secs);
             secspd_value = *secspd;
 
             daynum_value = (int)*dp2000 + dn2000_value;
@@ -1527,7 +1527,7 @@ public unsafe partial class SpiceLib
             if (*year <= 0)
             {
                 *yr400 = yr400_value;
-                RMAINI(year, Arg(&_i1, 400), yr400, tempi);
+                RMAINI(year, Arg(&__i1, 400), yr400, tempi);
                 yr400_value = *yr400;
                 *year = *tempi;
 
@@ -1542,12 +1542,12 @@ public unsafe partial class SpiceLib
 
             daynum_value = dp0001(*year, *month, 1, dpjan0, extra) + doffst_value;
 
-            RMAINI(Arg(&_i1, daynum_value - sunday_value), Arg(&_i2, 7), qint, dpsun);
+            RMAINI(Arg(&__i1, daynum_value - sunday_value), Arg(&__i2, 7), qint, dpsun);
 
             fyrday_value = *dpsun + 1;
 
             *offset = offset_value;
-            RMAINI(Arg(&_i1, wkday_value - fyrday_value), Arg(&_i2, 7), qint, offset);
+            RMAINI(Arg(&__i1, wkday_value - fyrday_value), Arg(&__i2, 7), qint, offset);
             offset_value = *offset;
 
             daynum_value = daynum_value + week_value * 7 + offset_value;
@@ -1569,7 +1569,7 @@ public unsafe partial class SpiceLib
             if (*year <= 0)
             {
                 *yr400 = yr400_value;
-                RMAINI(year, Arg(&_i1, 400), yr400, tempi);
+                RMAINI(year, Arg(&__i1, 400), yr400, tempi);
                 yr400_value = *yr400;
                 *year = *tempi;
 
@@ -1584,11 +1584,11 @@ public unsafe partial class SpiceLib
 
             daynum_value = dp0001(*year, *month, 1, dpjan0, extra) + doffst_value;
 
-            RMAINI(Arg(&_i1, daynum_value - sunday_value), Arg(&_i2, 7), qint, dpsun);
+            RMAINI(Arg(&__i1, daynum_value - sunday_value), Arg(&__i2, 7), qint, dpsun);
             fmday_value = *dpsun + 1;
 
             *offset = offset_value;
-            RMAINI(Arg(&_i1, *day - fmday_value), Arg(&_i2, 7), qint, offset);
+            RMAINI(Arg(&__i1, *day - fmday_value), Arg(&__i2, 7), qint, offset);
             offset_value = *offset;
 
             daynum_value = daynum_value + week_value * 7 + offset_value;
@@ -1612,7 +1612,7 @@ public unsafe partial class SpiceLib
             if (ELEMC(myto, 32, unifrm, 8))
             {
                 tvec[0] = UNITIM(&tvec[0], myfrom, 32, myto, 32);
-                CHKOUT(_text + 145328 /* "TTRANS" */, 6);
+                CHKOUT(__text + 145328 /* "TTRANS" */, 6);
                 *daylen = daylen_value;
                 *dt = dt_value;
                 *exsecs = exsecs_value;
@@ -1652,7 +1652,7 @@ public unsafe partial class SpiceLib
             // Convert what we have to TAI and then to the DAYNUM, SECOND
             // representation.
             //
-            tai_value = UNITIM(&tvec[0], myfrom, 32, _text + 56104 /* "TAI" */, 3);
+            tai_value = UNITIM(&tvec[0], myfrom, 32, __text + 56104 /* "TAI" */, 3);
             *tai = tai_value;
             *taiptr = LSTLED(tai, nref, taitab);
             tai_value = *tai;
@@ -1686,7 +1686,7 @@ public unsafe partial class SpiceLib
                 *taiptr = Math.Max(*taiptr, 1);
 
                 *secspd = secspd_value;
-                RMAIND(Arg(&_d1, tai_value - taitab[*taiptr - 1]), secspd, daydp, secs);
+                RMAIND(Arg(&__d1, tai_value - taitab[*taiptr - 1]), secspd, daydp, secs);
                 secspd_value = *secspd;
 
                 daynum_value = (int)*daydp + daytab[*taiptr - 1];
@@ -1748,7 +1748,7 @@ public unsafe partial class SpiceLib
                     daynum_value = daytab[*taiptr - 1];
 
                     *secspd = secspd_value;
-                    RMAIND(Arg(&_d1, tai_value - taitab[*taiptr - 1]), secspd, daydp, secs);
+                    RMAIND(Arg(&__d1, tai_value - taitab[*taiptr - 1]), secspd, daydp, secs);
                     secspd_value = *secspd;
 
                     daynum_value = daynum_value + (int)*daydp;
@@ -1816,14 +1816,14 @@ public unsafe partial class SpiceLib
             if (ldays(*year) == 0)
             {
                 *dofyr = dofyr_value;
-                *month = LSTLTI(dofyr, Arg(&_i1, 12), dpjan0);
+                *month = LSTLTI(dofyr, Arg(&__i1, 12), dpjan0);
                 dofyr_value = *dofyr;
                 *day = dofyr_value - dpjan0[*month - 1];
             }
             else
             {
                 *dofyr = dofyr_value;
-                *month = LSTLTI(dofyr, Arg(&_i1, 12), dpbegl);
+                *month = LSTLTI(dofyr, Arg(&__i1, 12), dpbegl);
                 dofyr_value = *dofyr;
                 *day = dofyr_value - dpbegl[*month - 1];
             }
@@ -1837,10 +1837,10 @@ public unsafe partial class SpiceLib
             tsecs_value = *secs - exsecs_value;
 
             *tsecs = tsecs_value;
-            RMAIND(tsecs, Arg(&_d1, 3600.0), hours, tempd);
+            RMAIND(tsecs, Arg(&__d1, 3600.0), hours, tempd);
             tsecs_value = *tsecs;
             *tsecs = tsecs_value;
-            RMAIND(tempd, Arg(&_d1, 60.0), mins, tsecs);
+            RMAIND(tempd, Arg(&__d1, 60.0), mins, tsecs);
             tsecs_value = *tsecs;
 
             tsecs_value = tsecs_value + exsecs_value;
@@ -1913,7 +1913,7 @@ public unsafe partial class SpiceLib
             //
             // First compute the day of the week, and the week number
             //
-            RMAINI(Arg(&_i1, daynum_value - sunday_value), Arg(&_i2, 7), qint, day);
+            RMAINI(Arg(&__i1, daynum_value - sunday_value), Arg(&__i2, 7), qint, day);
             week_value = 1 + ((dofyr_value - 1) / 7);
 
             //
@@ -1938,7 +1938,7 @@ public unsafe partial class SpiceLib
             if (*year <= 0)
             {
                 *yr400 = yr400_value;
-                RMAINI(year, Arg(&_i1, 400), yr400, tempi);
+                RMAINI(year, Arg(&__i1, 400), yr400, tempi);
                 yr400_value = *yr400;
                 *year = *tempi;
 
@@ -1952,7 +1952,7 @@ public unsafe partial class SpiceLib
             }
 
             week_value = 1 + (daynum_value - dp0001(*year, *month, 1, dpjan0, extra) - doffst_value) / 7;
-            RMAINI(Arg(&_i1, daynum_value - sunday_value), Arg(&_i2, 7), qint, day);
+            RMAINI(Arg(&__i1, daynum_value - sunday_value), Arg(&__i2, 7), qint, day);
 
             //
             // Now just move the remaining stuff into TVEC.
@@ -1980,7 +1980,7 @@ public unsafe partial class SpiceLib
             tai_value = taitab[*dayptr - 1] + *secs;
 
             *tai = tai_value;
-            tvec[0] = UNITIM(tai, _text + 56104 /* "TAI" */, 3, myto, 32);
+            tvec[0] = UNITIM(tai, __text + 56104 /* "TAI" */, 3, myto, 32);
             tai_value = *tai;
         }
 
@@ -1996,7 +1996,7 @@ public unsafe partial class SpiceLib
         // END IF
         //
 
-        CHKOUT(_text + 145328 /* "TTRANS" */, 6);
+        CHKOUT(__text + 145328 /* "TTRANS" */, 6);
         *daylen = daylen_value;
         *dt = dt_value;
         *exsecs = exsecs_value;

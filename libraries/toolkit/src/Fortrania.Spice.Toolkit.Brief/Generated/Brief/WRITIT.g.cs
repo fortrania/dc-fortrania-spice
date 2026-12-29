@@ -58,8 +58,8 @@ public unsafe partial class BriefMain
     public void WRITIT(byte* line, int line_len)
     {
         const int stdout = 6;
-        int _i1 = 0;
-        _SpiceLib.WRITLN(line, line_len, Arg(&_i1, stdout));
+        int __i1 = 0;
+        _SpiceLib.WRITLN(line, line_len, Arg(&__i1, stdout));
         return;
     }
 }

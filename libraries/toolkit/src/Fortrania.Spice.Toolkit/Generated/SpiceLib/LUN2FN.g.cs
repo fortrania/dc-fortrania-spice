@@ -165,7 +165,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
         int opened = 0;
 
@@ -178,7 +178,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 83944 /* "LUN2FN" */, 6);
+            CHKIN(__text + 83944 /* "LUN2FN" */, 6);
         }
 
         //
@@ -186,10 +186,10 @@ public unsafe partial class SpiceLib
         //
         if (*lunit <= 0)
         {
-            SETMSG(_text + 83952 /* "The Fortran logical unit was not positive: #." */, 45);
-            ERRINT(_text + 992 /* "#" */, 1, lunit);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            CHKOUT(_text + 83944 /* "LUN2FN" */, 6);
+            SETMSG(__text + 83952 /* "The Fortran logical unit was not positive: #." */, 45);
+            ERRINT(__text + 992 /* "#" */, 1, lunit);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            CHKOUT(__text + 83944 /* "LUN2FN" */, 6);
             return;
         }
 
@@ -200,11 +200,11 @@ public unsafe partial class SpiceLib
 
         if (iostat != 0)
         {
-            SETMSG(_text + 84000 /* "An error occurred while INQUIRing on unit #. The IOSTAT value is #." */, 67);
-            ERRINT(_text + 992 /* "#" */, 1, lunit);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 83944 /* "LUN2FN" */, 6);
+            SETMSG(__text + 84000 /* "An error occurred while INQUIRing on unit #. The IOSTAT value is #." */, 67);
+            ERRINT(__text + 992 /* "#" */, 1, lunit);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 83944 /* "LUN2FN" */, 6);
             return;
         }
 
@@ -214,17 +214,17 @@ public unsafe partial class SpiceLib
         //
         if (!(opened != 0))
         {
-            SETMSG(_text + 84072 /* "There was no open file associated with the logical unit #." */, 58);
-            ERRINT(_text + 992 /* "#" */, 1, lunit);
-            SIGERR(_text + 60288 /* "SPICE(FILENOTOPEN)" */, 18);
-            CHKOUT(_text + 83944 /* "LUN2FN" */, 6);
+            SETMSG(__text + 84072 /* "There was no open file associated with the logical unit #." */, 58);
+            ERRINT(__text + 992 /* "#" */, 1, lunit);
+            SIGERR(__text + 60288 /* "SPICE(FILENOTOPEN)" */, 18);
+            CHKOUT(__text + 83944 /* "LUN2FN" */, 6);
             return;
         }
 
         //
         // If we made it to here, we are done. Just check out and return.
         //
-        CHKOUT(_text + 83944 /* "LUN2FN" */, 6);
+        CHKOUT(__text + 83944 /* "LUN2FN" */, 6);
         return;
     }
 }

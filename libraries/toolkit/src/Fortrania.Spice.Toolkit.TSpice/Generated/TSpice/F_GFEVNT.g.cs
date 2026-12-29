@@ -33,37 +33,37 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFEVNT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2724888);
-        byte* cnames = _state + 560;
-        byte* corr = _state + 1120;
-        byte* enames = _state + 0;
-        byte* xnames = _state + 240;
-        Assign(cnames, 80, _text + 7344 /* ">" */, 1);
-        Assign(cnames + 80, 80, _text + 1192 /* "=" */, 1);
-        Assign(cnames + 160, 80, _text + 7688 /* "<" */, 1);
-        Assign(cnames + 240, 80, _text + 215048 /* "LOCMAX" */, 6);
-        Assign(cnames + 320, 80, _text + 214872 /* "LOCMIN" */, 6);
-        Assign(cnames + 400, 80, _text + 215104 /* "ABSMAX" */, 6);
-        Assign(cnames + 480, 80, _text + 214992 /* "ABSMIN" */, 6);
-        Assign(corr, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(corr + 80, 80, _text + 215408 /* "lt" */, 2);
-        Assign(corr + 160, 80, _text + 215416 /* " lt+s" */, 5);
-        Assign(corr + 240, 80, _text + 215424 /* " cn" */, 3);
-        Assign(corr + 320, 80, _text + 217464 /* " cn+s" */, 5);
-        Assign(corr + 400, 80, _text + 141640 /* "XLT" */, 3);
-        Assign(corr + 480, 80, _text + 141648 /* "XLT+S" */, 5);
-        Assign(corr + 560, 80, _text + 141672 /* "XCN" */, 3);
-        Assign(corr + 640, 80, _text + 141680 /* "XCN+S" */, 5);
-        Assign(enames, 80, _text + 214856 /* "DISTANCE" */, 8);
-        Assign(enames + 80, 80, _text + 217472 /* "ANGULAR SEPARATION" */, 18);
-        Assign(enames + 160, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(xnames, 80, _text + 217512 /* "ANGSPD" */, 6);
-        Assign(xnames + 80, 80, _text + 217520 /* "APPDIAM" */, 7);
-        Assign(xnames + 160, 80, _text + 217528 /* "PHASE" */, 5);
-        Assign(xnames + 240, 80, _text + 217536 /* "RNGRAT" */, 6);
-        _state_F_GFEVNT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2724888);
+        byte* cnames = __state + 560;
+        byte* corr = __state + 1120;
+        byte* enames = __state + 0;
+        byte* xnames = __state + 240;
+        Assign(cnames, 80, __text + 7344 /* ">" */, 1);
+        Assign(cnames + 80, 80, __text + 1192 /* "=" */, 1);
+        Assign(cnames + 160, 80, __text + 7688 /* "<" */, 1);
+        Assign(cnames + 240, 80, __text + 215048 /* "LOCMAX" */, 6);
+        Assign(cnames + 320, 80, __text + 214872 /* "LOCMIN" */, 6);
+        Assign(cnames + 400, 80, __text + 215104 /* "ABSMAX" */, 6);
+        Assign(cnames + 480, 80, __text + 214992 /* "ABSMIN" */, 6);
+        Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);
+        Assign(corr + 160, 80, __text + 215416 /* " lt+s" */, 5);
+        Assign(corr + 240, 80, __text + 215424 /* " cn" */, 3);
+        Assign(corr + 320, 80, __text + 217464 /* " cn+s" */, 5);
+        Assign(corr + 400, 80, __text + 141640 /* "XLT" */, 3);
+        Assign(corr + 480, 80, __text + 141648 /* "XLT+S" */, 5);
+        Assign(corr + 560, 80, __text + 141672 /* "XCN" */, 3);
+        Assign(corr + 640, 80, __text + 141680 /* "XCN+S" */, 5);
+        Assign(enames, 80, __text + 214856 /* "DISTANCE" */, 8);
+        Assign(enames + 80, 80, __text + 217472 /* "ANGULAR SEPARATION" */, 18);
+        Assign(enames + 160, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(xnames, 80, __text + 217512 /* "ANGSPD" */, 6);
+        Assign(xnames + 80, 80, __text + 217520 /* "APPDIAM" */, 7);
+        Assign(xnames + 160, 80, __text + 217528 /* "PHASE" */, 5);
+        Assign(xnames + 240, 80, __text + 217536 /* "RNGRAT" */, 6);
+        _state_F_GFEVNT = __state;
+        return __state;
     }
 
     private static void _F_GFEVNT_passes_GFSTEP(object target, double* a1, double* a2)
@@ -260,7 +260,7 @@ public unsafe partial class TSpiceMain
         // ENAMES list.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxval = 20000;
         const int maxpar = 10;
         const int nenames = 3;
@@ -269,99 +269,99 @@ public unsafe partial class TSpiceMain
         const int nxnames = 4;
         const int nc = 7;
         const int ncorr = 9;
-        byte* _state = _state_F_GFEVNT;
-        if (_state == null)
+        byte* __state = _state_F_GFEVNT;
+        if (__state == null)
         {
-            _state = _load_F_GFEVNT();
+            __state = _load_F_GFEVNT();
         }
-        byte* enames = _state + 0;
-        byte* xnames = _state + 240;
-        byte* cnames = _state + 560;
-        byte* corr = _state + 1120;
-        byte* title = _state + 1840;
-        byte* time0 = _state + 1920;
-        byte* time1 = _state + 2000;
-        double* step = (double*)(_state + 2080);
-        double* refval = (double*)(_state + 2088);
-        double* et0 = (double*)(_state + 2096);
-        double* et1 = (double*)(_state + 2104);
-        double* adjust = (double*)(_state + 2112);
-        double* cnfine = (double*)(_state + 2120);
-        double* result = (double*)(_state + 162168);
-        double* work = (double*)(_state + 322216);
-        int* handle = (int*)(_state + 2722936);
-        int* i = (int*)(_state + 2722940);
-        int* j = (int*)(_state + 2722944);
-        int* bail = (int*)(_state + 2722948);
-        int* rpt = (int*)(_state + 2722952);
-        byte* @event = _state + 2722960;
-        byte* relate = _state + 2723040;
-        int* qnpars = (int*)(_state + 2723120);
-        byte* qpnams = _state + 2723128;
-        byte* qcpars = _state + 2723928;
-        double* qdpars = (double*)(_state + 2724728);
-        int* qipars = (int*)(_state + 2724808);
-        int* qlpars = (int*)(_state + 2724848);
-        byte* _locals = _region.Start + 1024;
+        byte* enames = __state + 0;
+        byte* xnames = __state + 240;
+        byte* cnames = __state + 560;
+        byte* corr = __state + 1120;
+        byte* title = __state + 1840;
+        byte* time0 = __state + 1920;
+        byte* time1 = __state + 2000;
+        double* step = (double*)(__state + 2080);
+        double* refval = (double*)(__state + 2088);
+        double* et0 = (double*)(__state + 2096);
+        double* et1 = (double*)(__state + 2104);
+        double* adjust = (double*)(__state + 2112);
+        double* cnfine = (double*)(__state + 2120);
+        double* result = (double*)(__state + 162168);
+        double* work = (double*)(__state + 322216);
+        int* handle = (int*)(__state + 2722936);
+        int* i = (int*)(__state + 2722940);
+        int* j = (int*)(__state + 2722944);
+        int* bail = (int*)(__state + 2722948);
+        int* rpt = (int*)(__state + 2722952);
+        byte* @event = __state + 2722960;
+        byte* relate = __state + 2723040;
+        int* qnpars = (int*)(__state + 2723120);
+        byte* qpnams = __state + 2723128;
+        byte* qcpars = __state + 2723928;
+        double* qdpars = (double*)(__state + 2724728);
+        int* qipars = (int*)(__state + 2724808);
+        int* qlpars = (int*)(__state + 2724848);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 217544 /* "F_GFEVNT" */, 8);
+        _TestUtil.TOPEN(__text + 217544 /* "F_GFEVNT" */, 8);
 
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
         // Leapseconds:  Note that the LSK is deleted after loading, so we
         // don't have to clean it up later.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil._T_PCK08_core(_text + 217560 /* PCK = "gfevnt.pck" */, 10, Arg(&_i1, 0), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_PCK08_core(__text + 217560 /* PCK = "gfevnt.pck" */, 10, Arg(&__i1, 0), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 217560 /* PCK = "gfevnt.pck" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 217560 /* PCK = "gfevnt.pck" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create an SPK, load using FURNSH.
         //
-        _TestUtil._TSTSPK_core(_text + 217576 /* SPK = "gfevnt.bsp" */, 10, Arg(&_i1, 1), handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 217576 /* SPK = "gfevnt.bsp" */, 10, Arg(&__i1, 1), handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 217576 /* SPK = "gfevnt.bsp" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 217576 /* SPK = "gfevnt.bsp" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create a confinement window from ET0 and ET1.
         //
-        Assign(time0, 80, _text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
-        Assign(time1, 80, _text + 216032 /* "2000 APR 1  00:00:00 TDB" */, 24);
+        Assign(time0, 80, __text + 216000 /* "2000 JAN 1  00:00:00 TDB" */, 24);
+        Assign(time1, 80, __text + 216032 /* "2000 APR 1  00:00:00 TDB" */, 24);
 
         _SpiceLib.STR2ET(time0, 80, et0);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.STR2ET(time1, 80, et1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxval), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxval), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, maxval), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxval), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Case 1
@@ -369,14 +369,14 @@ public unsafe partial class TSpiceMain
         //   Test the implemented geometric quantities will cause an
         //   error signal for a QNPARS beyond the GFEVNT MAXPAR value.
         //
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
         *qnpars = maxpar + 1;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qcpars + 2 * 80, 80, _text + 141632 /* "LT+S" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qcpars + 2 * 80, 80, __text + 141632 /* "LT+S" */, 4);
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
@@ -384,23 +384,23 @@ public unsafe partial class TSpiceMain
         *bail = 0;
 
         _SpiceLib.GFSSTP(step);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Add 2 points to the confinement interval window.
         //
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (*i = 1; *i <= nenames; *i += 1)
         {
             Assign(@event, 80, enames + (*i - 1) * 80, 80);
 
-            Concat(title, 80).Add(_text + 217592 /* "QNPARS > MAXPARS: " */, 18).Add(@event, 80).Pad();
+            Concat(title, 80).Add(__text + 217592 /* "QNPARS > MAXPARS: " */, 18).Add(@event, 80).Pad();
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         }
 
         //
@@ -409,14 +409,14 @@ public unsafe partial class TSpiceMain
         //   Test the unimplemented geometric quantities will cause an
         //   error signal.
         //
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
         *qnpars = 3;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qcpars + 2 * 80, 80, _text + 141632 /* "LT+S" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qcpars + 2 * 80, 80, __text + 141632 /* "LT+S" */, 4);
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
@@ -425,9 +425,9 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= nxnames; *i += 1)
         {
-            _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-            _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Add 2 points to the confinement interval window.
@@ -436,11 +436,11 @@ public unsafe partial class TSpiceMain
 
             Assign(@event, 80, xnames + (*i - 1) * 80, 80);
 
-            Concat(title, 80).Add(_text + 217616 /* "Unimplemented quantity: " */, 24).Add(@event, 80).Pad();
+            Concat(title, 80).Add(__text + 217616 /* "Unimplemented quantity: " */, 24).Add(@event, 80).Pad();
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         }
 
         //
@@ -448,33 +448,33 @@ public unsafe partial class TSpiceMain
         //
         //   Cause an error signal due to an invalid relation operator.
         //
-        Assign(@event, 80, _text + 214856 /* "DISTANCE" */, 8);
+        Assign(@event, 80, __text + 214856 /* "DISTANCE" */, 8);
         *qnpars = 3;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qcpars + 2 * 80, 80, _text + 141632 /* "LT+S" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qcpars + 2 * 80, 80, __text + 141632 /* "LT+S" */, 4);
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(relate, 80, _text + 217648 /* "===" */, 3);
+        Assign(relate, 80, __text + 217648 /* "===" */, 3);
 
-        _TestUtil.TCASE(Concat(_s1, 89).Add(_text + 217656 /* "Invalid: " */, 9).Add(relate, 80).End(&_i1), _i1);
+        _TestUtil.TCASE(Concat(__s1, 89).Add(__text + 217656 /* "Invalid: " */, 9).Add(relate, 80).End(&__i1), __i1);
 
-        _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
 
         //
         // Case 4
@@ -482,13 +482,13 @@ public unsafe partial class TSpiceMain
         // Run a valid, simple search using each relation operator
         // and each aberration correction.
         //
-        Assign(@event, 80, _text + 214856 /* "DISTANCE" */, 8);
+        Assign(@event, 80, __text + 214856 /* "DISTANCE" */, 8);
         *qnpars = 3;
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
@@ -499,20 +499,20 @@ public unsafe partial class TSpiceMain
         {
             for (*j = 1; *j <= ncorr; *j += 1)
             {
-                _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-                _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+                _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.WNINSD(et0, et1, cnfine);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 Assign(relate, 80, cnames + (*i - 1) * 80, 80);
                 Assign(qcpars + 2 * 80, 80, corr + (*j - 1) * 80, 80);
 
-                _TestUtil.TCASE(Concat(_s1, 13).Add(relate, 7).Add(corr + (*j - 1) * 80, 6).End(&_i1), _i1);
+                _TestUtil.TCASE(Concat(__s1, 13).Add(relate, 7).Add(corr + (*j - 1) * 80, 6).End(&__i1), __i1);
 
-                _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
@@ -522,37 +522,37 @@ public unsafe partial class TSpiceMain
         //   Event DISTANCE - Test for an error when QPNAMS has
         //   an empty element.
         //
-        Assign(@event, 80, _text + 214856 /* "DISTANCE" */, 8);
+        Assign(@event, 80, __text + 214856 /* "DISTANCE" */, 8);
         *qnpars = 3;
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        int _last5 = *qnpars;
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = *qnpars;
+        for (*i = 1; *i <= __last5; *i += 1)
         {
-            Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-            Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-            Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-            Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-            Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-            Assign(qcpars + 2 * 80, 80, _text + 141632 /* "LT+S" */, 4);
+            Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+            Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+            Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+            Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+            Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+            Assign(qcpars + 2 * 80, 80, __text + 141632 /* "LT+S" */, 4);
 
-            _TestUtil.TCASE(Concat(_s1, 93).Add(_text + 217672 /* "Empty value: " */, 13).Add(qpnams + (*i - 1) * 80, 80).End(&_i1), _i1);
-            Assign(qpnams + (*i - 1) * 80, 80, _text + 1072 /* " " */, 1);
+            _TestUtil.TCASE(Concat(__s1, 93).Add(__text + 217672 /* "Empty value: " */, 13).Add(qpnams + (*i - 1) * 80, 80).End(&__i1), __i1);
+            Assign(qpnams + (*i - 1) * 80, 80, __text + 1072 /* " " */, 1);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 217688 /* "SPICE(MISSINGVALUE)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 217688 /* "SPICE(MISSINGVALUE)" */, 19, ok);
         }
 
         //
@@ -561,47 +561,47 @@ public unsafe partial class TSpiceMain
         //   Event ANGULAR SEPARATION - Test for an error when QPNAMS has
         //   an empty element.
         //
-        Assign(@event, 80, _text + 217472 /* "ANGULAR SEPARATION" */, 18);
+        Assign(@event, 80, __text + 217472 /* "ANGULAR SEPARATION" */, 18);
         *qnpars = 8;
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        int _last6 = *qnpars;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = *qnpars;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
-            Assign(qpnams, 80, _text + 217712 /* "TARGET1" */, 7);
-            Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-            Assign(qpnams + 1 * 80, 80, _text + 217720 /* "FRAME1" */, 6);
-            Assign(qcpars + 1 * 80, 80, _text + 217728 /* "NULL" */, 4);
-            Assign(qpnams + 2 * 80, 80, _text + 217736 /* "SHAPE1" */, 6);
-            Assign(qcpars + 2 * 80, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(qpnams + 3 * 80, 80, _text + 217752 /* "TARGET2" */, 7);
-            Assign(qcpars + 3 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-            Assign(qpnams + 4 * 80, 80, _text + 217760 /* "FRAME2" */, 6);
-            Assign(qcpars + 4 * 80, 80, _text + 217728 /* "NULL" */, 4);
-            Assign(qpnams + 5 * 80, 80, _text + 217768 /* "SHAPE2" */, 6);
-            Assign(qcpars + 5 * 80, 80, _text + 217744 /* "SPHERE" */, 6);
-            Assign(qpnams + 6 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-            Assign(qcpars + 6 * 80, 80, _text + 138264 /* "SUN" */, 3);
-            Assign(qpnams + 7 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-            Assign(qcpars + 7 * 80, 80, _text + 5248 /* "NONE" */, 4);
+            Assign(qpnams, 80, __text + 217712 /* "TARGET1" */, 7);
+            Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+            Assign(qpnams + 1 * 80, 80, __text + 217720 /* "FRAME1" */, 6);
+            Assign(qcpars + 1 * 80, 80, __text + 217728 /* "NULL" */, 4);
+            Assign(qpnams + 2 * 80, 80, __text + 217736 /* "SHAPE1" */, 6);
+            Assign(qcpars + 2 * 80, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(qpnams + 3 * 80, 80, __text + 217752 /* "TARGET2" */, 7);
+            Assign(qcpars + 3 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+            Assign(qpnams + 4 * 80, 80, __text + 217760 /* "FRAME2" */, 6);
+            Assign(qcpars + 4 * 80, 80, __text + 217728 /* "NULL" */, 4);
+            Assign(qpnams + 5 * 80, 80, __text + 217768 /* "SHAPE2" */, 6);
+            Assign(qcpars + 5 * 80, 80, __text + 217744 /* "SPHERE" */, 6);
+            Assign(qpnams + 6 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+            Assign(qcpars + 6 * 80, 80, __text + 138264 /* "SUN" */, 3);
+            Assign(qpnams + 7 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+            Assign(qcpars + 7 * 80, 80, __text + 5248 /* "NONE" */, 4);
 
-            _TestUtil.TCASE(Concat(_s1, 93).Add(_text + 217672 /* "Empty value: " */, 13).Add(qpnams + (*i - 1) * 80, 80).End(&_i1), _i1);
-            Assign(qpnams + (*i - 1) * 80, 80, _text + 1072 /* " " */, 1);
+            _TestUtil.TCASE(Concat(__s1, 93).Add(__text + 217672 /* "Empty value: " */, 13).Add(qpnams + (*i - 1) * 80, 80).End(&__i1), __i1);
+            Assign(qpnams + (*i - 1) * 80, 80, __text + 1072 /* " " */, 1);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 217688 /* "SPICE(MISSINGVALUE)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 217688 /* "SPICE(MISSINGVALUE)" */, 19, ok);
         }
 
         //
@@ -610,62 +610,62 @@ public unsafe partial class TSpiceMain
         //   Event COORDINATE - Test for an error when QPNAMS has
         //   an empty element.
         //
-        Assign(@event, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(@event, 80, __text + 217496 /* "COORDINATE" */, 10);
         *qnpars = 10;
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *adjust = 0.0;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        int _last7 = *qnpars;
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = *qnpars;
+        for (*i = 1; *i <= __last7; *i += 1)
         {
-            Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-            Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
+            Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+            Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
 
-            Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-            Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
+            Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+            Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
 
-            Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-            Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
+            Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+            Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
 
-            Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-            Assign(qcpars + 3 * 80, 80, _text + 217800 /* "RECTANGULAR" */, 11);
+            Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+            Assign(qcpars + 3 * 80, 80, __text + 217800 /* "RECTANGULAR" */, 11);
 
-            Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-            Assign(qcpars + 4 * 80, 80, _text + 102184 /* "X" */, 1);
+            Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+            Assign(qcpars + 4 * 80, 80, __text + 102184 /* "X" */, 1);
 
-            Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-            Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
+            Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+            Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
 
-            Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-            Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
+            Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+            Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
 
-            Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-            Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
+            Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+            Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
 
-            Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-            Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
+            Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+            Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
 
-            Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+            Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
             qdpars[0] = 0.0;
             qdpars[1] = 0.0;
             qdpars[2] = 0.0;
 
-            _TestUtil.TCASE(Concat(_s1, 93).Add(_text + 217672 /* "Empty value: " */, 13).Add(qpnams + (*i - 1) * 80, 80).End(&_i1), _i1);
-            Assign(qpnams + (*i - 1) * 80, 80, _text + 1072 /* " " */, 1);
+            _TestUtil.TCASE(Concat(__s1, 93).Add(__text + 217672 /* "Empty value: " */, 13).Add(qpnams + (*i - 1) * 80, 80).End(&__i1), __i1);
+            Assign(qpnams + (*i - 1) * 80, 80, __text + 1072 /* " " */, 1);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 217688 /* "SPICE(MISSINGVALUE)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 217688 /* "SPICE(MISSINGVALUE)" */, 19, ok);
         }
 
         //
@@ -674,45 +674,45 @@ public unsafe partial class TSpiceMain
         //   Event DISTANCE - Test for an error when ADJUST !=0 for
         //   RELATE != 'ABSMAX' or 'ABSMIN
         //
-        Assign(@event, 80, _text + 214856 /* "DISTANCE" */, 8);
+        Assign(@event, 80, __text + 214856 /* "DISTANCE" */, 8);
         *qnpars = 3;
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qcpars + 2 * 80, 80, _text + 141632 /* "LT+S" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qcpars + 2 * 80, 80, __text + 141632 /* "LT+S" */, 4);
 
         *adjust = 1.0;
 
         for (*i = 1; *i <= nc - 2; *i += 1)
         {
-            _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-            _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.WNINSD(et0, et1, cnfine);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(relate, 80, cnames + (*i - 1) * 80, 80);
 
-            Concat(title, 80).Add(_text + 217872 /* "DISTANCE: Non-zero ADJUST " */, 26).Add(relate, 80).Pad();
+            Concat(title, 80).Add(__text + 217872 /* "DISTANCE: Non-zero ADJUST " */, 26).Add(relate, 80).Pad();
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         }
 
         //
@@ -721,55 +721,55 @@ public unsafe partial class TSpiceMain
         //   Event ANGULAR SEPARATION - Test for an error when ADJUST !=0 for
         //   RELATE != 'ABSMAX'
         //
-        Assign(@event, 80, _text + 217472 /* "ANGULAR SEPARATION" */, 18);
+        Assign(@event, 80, __text + 217472 /* "ANGULAR SEPARATION" */, 18);
         *qnpars = 8;
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(qpnams, 80, _text + 217712 /* "TARGET1" */, 7);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 217720 /* "FRAME1" */, 6);
-        Assign(qcpars + 1 * 80, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(qpnams + 2 * 80, 80, _text + 217736 /* "SHAPE1" */, 6);
-        Assign(qcpars + 2 * 80, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(qpnams + 3 * 80, 80, _text + 217752 /* "TARGET2" */, 7);
-        Assign(qcpars + 3 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 4 * 80, 80, _text + 217760 /* "FRAME2" */, 6);
-        Assign(qcpars + 4 * 80, 80, _text + 217728 /* "NULL" */, 4);
-        Assign(qpnams + 5 * 80, 80, _text + 217768 /* "SHAPE2" */, 6);
-        Assign(qcpars + 5 * 80, 80, _text + 217744 /* "SPHERE" */, 6);
-        Assign(qpnams + 6 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 6 * 80, 80, _text + 138264 /* "SUN" */, 3);
-        Assign(qpnams + 7 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qcpars + 7 * 80, 80, _text + 5248 /* "NONE" */, 4);
+        Assign(qpnams, 80, __text + 217712 /* "TARGET1" */, 7);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 217720 /* "FRAME1" */, 6);
+        Assign(qcpars + 1 * 80, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(qpnams + 2 * 80, 80, __text + 217736 /* "SHAPE1" */, 6);
+        Assign(qcpars + 2 * 80, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(qpnams + 3 * 80, 80, __text + 217752 /* "TARGET2" */, 7);
+        Assign(qcpars + 3 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 4 * 80, 80, __text + 217760 /* "FRAME2" */, 6);
+        Assign(qcpars + 4 * 80, 80, __text + 217728 /* "NULL" */, 4);
+        Assign(qpnams + 5 * 80, 80, __text + 217768 /* "SHAPE2" */, 6);
+        Assign(qcpars + 5 * 80, 80, __text + 217744 /* "SPHERE" */, 6);
+        Assign(qpnams + 6 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 6 * 80, 80, __text + 138264 /* "SUN" */, 3);
+        Assign(qpnams + 7 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qcpars + 7 * 80, 80, __text + 5248 /* "NONE" */, 4);
 
         *adjust = 1.0;
 
         for (*i = 1; *i <= nc - 2; *i += 1)
         {
-            _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-            _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.WNINSD(et0, et1, cnfine);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(relate, 80, cnames + (*i - 1) * 80, 80);
 
-            Concat(title, 80).Add(_text + 217904 /* "ANGULAR SEPARATION: Non zero ADJUST " */, 36).Add(relate, 80).Pad();
+            Concat(title, 80).Add(__text + 217904 /* "ANGULAR SEPARATION: Non zero ADJUST " */, 36).Add(relate, 80).Pad();
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         }
 
         //
@@ -778,39 +778,39 @@ public unsafe partial class TSpiceMain
         //   Event COORDINATE - Test for an error when ADJUST !=0 for
         //   RELATE != 'ABSMAX'
         //
-        Assign(@event, 80, _text + 217496 /* "COORDINATE" */, 10);
+        Assign(@event, 80, __text + 217496 /* "COORDINATE" */, 10);
         *qnpars = 10;
         *step = 1.0 * _SpiceLib.SPD();
         *refval = 0.0;
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(qpnams, 80, _text + 158376 /* "TARGET" */, 6);
-        Assign(qcpars, 80, _text + 5056 /* "MOON" */, 4);
-        Assign(qpnams + 1 * 80, 80, _text + 158384 /* "OBSERVER" */, 8);
-        Assign(qcpars + 1 * 80, 80, _text + 5064 /* "EARTH" */, 5);
-        Assign(qpnams + 2 * 80, 80, _text + 158400 /* "ABCORR" */, 6);
-        Assign(qcpars + 2 * 80, 80, _text + 5248 /* "NONE" */, 4);
-        Assign(qpnams + 3 * 80, 80, _text + 217776 /* "COORDINATE SYSTEM" */, 17);
-        Assign(qcpars + 3 * 80, 80, _text + 217800 /* "RECTANGULAR" */, 11);
-        Assign(qpnams + 4 * 80, 80, _text + 217496 /* "COORDINATE" */, 10);
-        Assign(qcpars + 4 * 80, 80, _text + 102184 /* "X" */, 1);
-        Assign(qpnams + 5 * 80, 80, _text + 217816 /* "REFERENCE FRAME" */, 15);
-        Assign(qcpars + 5 * 80, 80, _text /* "J2000" */, 5);
-        Assign(qpnams + 6 * 80, 80, _text + 217832 /* "VECTOR DEFINITION" */, 17);
-        Assign(qcpars + 6 * 80, 80, _text + 173832 /* "POSITION" */, 8);
-        Assign(qpnams + 7 * 80, 80, _text + 117176 /* "METHOD" */, 6);
-        Assign(qcpars + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qpnams + 8 * 80, 80, _text + 217856 /* "DREF" */, 4);
-        Assign(qcpars + 8 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(qpnams + 9 * 80, 80, _text + 217864 /* "DVEC" */, 4);
+        Assign(qpnams, 80, __text + 158376 /* "TARGET" */, 6);
+        Assign(qcpars, 80, __text + 5056 /* "MOON" */, 4);
+        Assign(qpnams + 1 * 80, 80, __text + 158384 /* "OBSERVER" */, 8);
+        Assign(qcpars + 1 * 80, 80, __text + 5064 /* "EARTH" */, 5);
+        Assign(qpnams + 2 * 80, 80, __text + 158400 /* "ABCORR" */, 6);
+        Assign(qcpars + 2 * 80, 80, __text + 5248 /* "NONE" */, 4);
+        Assign(qpnams + 3 * 80, 80, __text + 217776 /* "COORDINATE SYSTEM" */, 17);
+        Assign(qcpars + 3 * 80, 80, __text + 217800 /* "RECTANGULAR" */, 11);
+        Assign(qpnams + 4 * 80, 80, __text + 217496 /* "COORDINATE" */, 10);
+        Assign(qcpars + 4 * 80, 80, __text + 102184 /* "X" */, 1);
+        Assign(qpnams + 5 * 80, 80, __text + 217816 /* "REFERENCE FRAME" */, 15);
+        Assign(qcpars + 5 * 80, 80, __text /* "J2000" */, 5);
+        Assign(qpnams + 6 * 80, 80, __text + 217832 /* "VECTOR DEFINITION" */, 17);
+        Assign(qcpars + 6 * 80, 80, __text + 173832 /* "POSITION" */, 8);
+        Assign(qpnams + 7 * 80, 80, __text + 117176 /* "METHOD" */, 6);
+        Assign(qcpars + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qpnams + 8 * 80, 80, __text + 217856 /* "DREF" */, 4);
+        Assign(qcpars + 8 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(qpnams + 9 * 80, 80, __text + 217864 /* "DVEC" */, 4);
         qdpars[0] = 0.0;
         qdpars[1] = 0.0;
         qdpars[2] = 0.0;
@@ -819,34 +819,34 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= nc - 2; *i += 1)
         {
-            _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-            _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+            _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.WNINSD(et0, et1, cnfine);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(relate, 80, cnames + (*i - 1) * 80, 80);
 
-            Concat(title, 80).Add(_text + 217944 /* "COORDINATE: Non zero ADJUST " */, 28).Add(relate, 80).Pad();
+            Concat(title, 80).Add(__text + 217944 /* "COORDINATE: Non zero ADJUST " */, 28).Add(relate, 80).Pad();
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&_d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&_i1, maxval), Arg(&_i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+            _SpiceLib.GFEVNT((void*)(delegate*<object, double*, double*, void>)&_F_GFEVNT_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFEVNT_passes_GFREFN, _SpiceLib, @event, 80, qnpars, qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, 80, refval, Arg(&__d1, cnvtol), adjust, cnfine, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_GFEVNT_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFEVNT_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_GFEVNT_passes_GFREPF, _SpiceLib, Arg(&__i1, maxval), Arg(&__i2, nwmax), work, bail, (void*)(delegate*<object, bool>)&_F_GFEVNT_passes_GFBAIL, _SpiceLib, result);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
         }
 
         //
         // Case n
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 217576 /* SPK = "gfevnt.bsp" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 217576 /* SPK = "gfevnt.bsp" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 217560 /* PCK = "gfevnt.pck" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 217560 /* PCK = "gfevnt.pck" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -857,14 +857,14 @@ public unsafe partial class TSpiceMain
     private void _F_GFEVNT_scoped(int* ok)
     {
         // F_GFEVNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_GFEVNT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 

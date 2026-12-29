@@ -75,9 +75,9 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* __text = _textBlock;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double delta_value = *delta;
 
@@ -247,10 +247,10 @@ public unsafe partial class SpiceLib
         //
         if (delta_value == 0.0)
         {
-            CHKIN(_text + 95936 /* "QDERIV" */, 6);
-            SETMSG(_text + 95944 /* "Delta abscissa value is zero; a non-zero value is required." */, 59);
-            SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-            CHKOUT(_text + 95936 /* "QDERIV" */, 6);
+            CHKIN(__text + 95936 /* "QDERIV" */, 6);
+            SETMSG(__text + 95944 /* "Delta abscissa value is zero; a non-zero value is required." */, 59);
+            SIGERR(__text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
+            CHKOUT(__text + 95936 /* "QDERIV" */, 6);
             return;
         }
 
@@ -268,7 +268,7 @@ public unsafe partial class SpiceLib
         //    =    (0.5/DELTA) * F(X2)  +  (-0.5/DELTA) * F(X0)
         //
         //
-        VLCOMG(ndim, Arg(&_d1, 0.5 / delta_value), f2, Arg(&_d2, -(0.5 / delta_value)), f0, dfdt);
+        VLCOMG(ndim, Arg(&__d1, 0.5 / delta_value), f2, Arg(&__d2, -(0.5 / delta_value)), f0, dfdt);
 
         return;
     }

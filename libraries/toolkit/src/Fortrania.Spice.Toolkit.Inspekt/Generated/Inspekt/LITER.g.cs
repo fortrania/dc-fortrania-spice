@@ -160,27 +160,27 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int width = 0;
         int lskip = 0;
         int indent = 0;
         int more = 0;
         int allowd = 0;
         int need = 0;
-        byte* _locals = _region.Start + 40;
+        byte* __locals = _region.Start + 40;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[232];
+            __locals = __onStack;
         }
-        byte* cseq = _locals;
-        byte* ltype = _locals + 32;
-        byte* ignore = _locals + 64;
-        byte* line = _locals + 96;
+        byte* cseq = __locals;
+        byte* ltype = __locals + 32;
+        byte* ignore = __locals + 64;
+        byte* line = __locals + 96;
         int begin = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling
@@ -191,88 +191,88 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 6200 /* "LITER" */, 5);
+            _SpiceLib.CHKIN(__text + 6200 /* "LITER" */, 5);
         }
 
         //
         // What kind of literal section is this? (Normal, item, parameter,
         // or variable.)
         //
-        _SpiceLib.NTHWD(source, source_len, Arg(&_i1, 1), cseq, 32, &i);
+        _SpiceLib.NTHWD(source, source_len, Arg(&__i1, 1), cseq, 32, &i);
 
-        if (IsEqual(cseq, 32, _text + 472 /* "@literal" */, 8) || IsEqual(cseq, 32, _text + 488 /* "@exliteral" */, 10))
+        if (IsEqual(cseq, 32, __text + 472 /* "@literal" */, 8) || IsEqual(cseq, 32, __text + 488 /* "@exliteral" */, 10))
         {
-            Assign(ltype, 32, _text + 6208 /* "NORMAL" */, 6);
+            Assign(ltype, 32, __text + 6208 /* "NORMAL" */, 6);
         }
-        else if (IsEqual(cseq, 32, _text + 6216 /* "@literalitem" */, 12) || IsEqual(cseq, 32, _text + 6232 /* "@exliteralitem" */, 14))
+        else if (IsEqual(cseq, 32, __text + 6216 /* "@literalitem" */, 12) || IsEqual(cseq, 32, __text + 6232 /* "@exliteralitem" */, 14))
         {
-            Assign(ltype, 32, _text + 6248 /* "ITEM" */, 4);
+            Assign(ltype, 32, __text + 6248 /* "ITEM" */, 4);
         }
-        else if (IsEqual(cseq, 32, _text + 6256 /* "@literalparam" */, 13) || IsEqual(cseq, 32, _text + 272 /* "@exliteralparam" */, 15))
+        else if (IsEqual(cseq, 32, __text + 6256 /* "@literalparam" */, 13) || IsEqual(cseq, 32, __text + 272 /* "@exliteralparam" */, 15))
         {
-            Assign(ltype, 32, _text + 6272 /* "PARAMETER" */, 9);
+            Assign(ltype, 32, __text + 6272 /* "PARAMETER" */, 9);
         }
-        else if (IsEqual(cseq, 32, _text + 6288 /* "@literalvar" */, 11) || IsEqual(cseq, 32, _text + 6304 /* "@exliteralvar" */, 13))
+        else if (IsEqual(cseq, 32, __text + 6288 /* "@literalvar" */, 11) || IsEqual(cseq, 32, __text + 6304 /* "@exliteralvar" */, 13))
         {
-            Assign(ltype, 32, _text + 984 /* "VARIABLE" */, 8);
+            Assign(ltype, 32, __text + 984 /* "VARIABLE" */, 8);
         }
 
         //
         // Determine what kind of |newpage or !newpage to ignore.
         //
-        if (IsEqual(cseq, 3, _text + 6320 /* "@li" */, 3))
+        if (IsEqual(cseq, 3, __text + 6320 /* "@li" */, 3))
         {
-            Assign(ignore, 32, _text + 6328 /* "|newpage" */, 8);
+            Assign(ignore, 32, __text + 6328 /* "|newpage" */, 8);
         }
         else
         {
-            Assign(ignore, 32, _text + 6344 /* "!newpage" */, 8);
+            Assign(ignore, 32, __text + 6344 /* "!newpage" */, 8);
         }
 
         //
         // Retrieve the required parameters, and compute the total
         // indentation required (as explained below).
         //
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3752 /* "PAGEWIDTH" */, 9, &width);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3808 /* "LEFTSKIP" */, 8, &lskip);
-        _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3824 /* "LITERALINDENT" */, 13, &indent);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3752 /* "PAGEWIDTH" */, 9, &width);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3808 /* "LEFTSKIP" */, 8, &lskip);
+        _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3824 /* "LITERALINDENT" */, 13, &indent);
 
         begin = lskip + indent + 1;
 
-        if (IsEqual(ltype, 32, _text + 6248 /* "ITEM" */, 4))
+        if (IsEqual(ltype, 32, __text + 6248 /* "ITEM" */, 4))
         {
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3856 /* "ITEMSKIP" */, 8, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3856 /* "ITEMSKIP" */, 8, &more);
             begin = begin + more;
         }
-        else if (IsEqual(ltype, 32, _text + 6272 /* "PARAMETER" */, 9))
+        else if (IsEqual(ltype, 32, __text + 6272 /* "PARAMETER" */, 9))
         {
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6360 /* "PARAMNAMESIZE" */, 13, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6360 /* "PARAMNAMESIZE" */, 13, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6376 /* "PARAMNAMESKIP" */, 13, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6376 /* "PARAMNAMESKIP" */, 13, &more);
             begin = begin + more;
         }
-        else if (IsEqual(ltype, 32, _text + 984 /* "VARIABLE" */, 8))
+        else if (IsEqual(ltype, 32, __text + 984 /* "VARIABLE" */, 8))
         {
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 3840 /* "ITEMINDENT" */, 10, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 3840 /* "ITEMINDENT" */, 10, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6392 /* "VARNAMESIZE" */, 11, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6392 /* "VARNAMESIZE" */, 11, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6408 /* "VARNAMESKIP" */, 11, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6408 /* "VARNAMESKIP" */, 11, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6424 /* "VARTYPESIZE" */, 11, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6424 /* "VARTYPESIZE" */, 11, &more);
             begin = begin + more;
 
-            _PARAMS_core(_text + 3800 /* "GET" */, 3, _text + 6440 /* "VARTYPESKIP" */, 11, &more);
+            _PARAMS_core(__text + 3800 /* "GET" */, 3, __text + 6440 /* "VARTYPESKIP" */, 11, &more);
             begin = begin + more;
         }
 
@@ -304,10 +304,10 @@ public unsafe partial class InspektMain
         // truncation is going to occur. If it is, print out a warning
         // message.
         //
-        Assign(line, 132, _text + 16 /* " " */, 1);
+        Assign(line, 132, __text + 16 /* " " */, 1);
 
-        int _last1 = *n - 1;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = *n - 1;
+        for (i = 2; i <= __last1; i += 1)
         {
             j = _SpiceLib.LTRIM(source + (i - 1) * source_len, source_len);
 
@@ -316,26 +316,26 @@ public unsafe partial class InspektMain
 
             if (IsEqual(source + (i - 1) * source_len + j - 1, source_len - j + 1, ignore, 32))
             {
-                Assign(line, 132, _text + 16 /* " " */, 1);
+                Assign(line, 132, __text + 16 /* " " */, 1);
             }
             else
             {
                 Assign(line + begin - 1, width - begin + 1, source + (i - 1) * source_len, source_len);
                 if (need > allowd)
                 {
-                    Assign(line + width - 1 - 1, width - (width - 1) + 1, _text + 6456 /* ">!" */, 2);
+                    Assign(line + width - 1 - 1, width - (width - 1) + 1, __text + 6456 /* ">!" */, 2);
                 }
             }
 
-            _TEMPB_core(_text + 6192 /* "ADD" */, 3, line, 132);
+            _TEMPB_core(__text + 6192 /* "ADD" */, 3, line, 132);
         }
 
         //
         // Every literal block is followed by a blank line.
         //
-        _TEMPB_core(_text + 6192 /* "ADD" */, 3, _text + 16 /* " " */, 1);
+        _TEMPB_core(__text + 6192 /* "ADD" */, 3, __text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 6200 /* "LITER" */, 5);
+        _SpiceLib.CHKOUT(__text + 6200 /* "LITER" */, 5);
         return;
     }
 
@@ -343,14 +343,14 @@ public unsafe partial class InspektMain
     private void _LITER_scoped(byte* source, int source_len, int* n)
     {
         // LITER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LITER_core(source, source_len, n);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

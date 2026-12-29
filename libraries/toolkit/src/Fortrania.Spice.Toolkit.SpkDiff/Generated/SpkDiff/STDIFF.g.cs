@@ -33,9 +33,9 @@ public unsafe partial class SpkDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STDIFF()
     {
-        byte* _state = _stateMemory.Allocate(4344);
-        _state_STDIFF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(4344);
+        _state_STDIFF = __state;
+        return __state;
     }
 
     // $Procedure      STDIFF ( State differences )
@@ -244,87 +244,87 @@ public unsafe partial class SpkDiffMain
         // version.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int defsdg = 14;
-        byte* _state = _state_STDIFF;
-        if (_state == null)
+        byte* __state = _state_STDIFF;
+        if (__state == null)
         {
-            _state = _load_STDIFF();
+            __state = _load_STDIFF();
         }
-        int* j = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        byte* swdstr = _state + 8;
-        byte* outch = _state + 24;
-        byte* posstr = _state + 152;
-        byte* velstr = _state + 232;
-        byte* hlpstr = _state + 312;
-        byte* dmpstr = _state + 392;
-        byte* datstr = _state + 1416;
-        byte* hdrstr = _state + 2440;
-        double* diff = (double*)(_state + 3464);
-        double* posdif = (double*)(_state + 3512);
-        double* veldif = (double*)(_state + 3536);
-        double* poscmp = (double*)(_state + 3560);
-        double* velcmp = (double*)(_state + 3584);
-        double* sump = (double*)(_state + 3608);
-        double* sumv = (double*)(_state + 3632);
-        double* sumpa = (double*)(_state + 3656);
-        double* sumva = (double*)(_state + 3680);
-        double* sumps = (double*)(_state + 3704);
-        double* sumvs = (double*)(_state + 3728);
-        double* mxapos = (double*)(_state + 3752);
-        double* mxavel = (double*)(_state + 3776);
-        double* mxrpos = (double*)(_state + 3800);
-        double* mxrvel = (double*)(_state + 3824);
-        double* avpo = (double*)(_state + 3848);
-        double* avve = (double*)(_state + 3872);
-        double* avpoa = (double*)(_state + 3896);
-        double* avvea = (double*)(_state + 3920);
-        double* avposq = (double*)(_state + 3944);
-        double* avvesq = (double*)(_state + 3968);
-        double* axis = (double*)(_state + 3992);
-        double* vcross = (double*)(_state + 4064);
-        double* tmpvec = (double*)(_state + 4088);
-        double* delta = (double*)(_state + 4112);
-        double* posmag = (double*)(_state + 4120);
-        double* velmag = (double*)(_state + 4128);
-        double* possum = (double*)(_state + 4136);
-        double* velsum = (double*)(_state + 4144);
-        double* sumdt = (double*)(_state + 4152);
-        double* sumadt = (double*)(_state + 4160);
-        double* sumsdt = (double*)(_state + 4168);
-        double* avpos = (double*)(_state + 4176);
-        double* avvel = (double*)(_state + 4184);
-        double* avadt = (double*)(_state + 4192);
-        double* avsdt = (double*)(_state + 4200);
-        double* avdt = (double*)(_state + 4208);
-        double* posrel = (double*)(_state + 4216);
-        double* velrel = (double*)(_state + 4224);
-        double* relpsm = (double*)(_state + 4232);
-        double* relvsm = (double*)(_state + 4240);
-        double* maxpmg = (double*)(_state + 4248);
-        double* maxvmg = (double*)(_state + 4256);
-        double* maxprl = (double*)(_state + 4264);
-        double* maxvrl = (double*)(_state + 4272);
-        double* mxaadt = (double*)(_state + 4280);
-        double* mxradt = (double*)(_state + 4288);
-        double* avrelp = (double*)(_state + 4296);
-        double* avrelv = (double*)(_state + 4304);
-        double* mxatim = (double*)(_state + 4312);
-        double* mxrtim = (double*)(_state + 4320);
-        int* mxatru = (int*)(_state + 4328);
-        int* mxrtru = (int*)(_state + 4332);
-        int* nonzer = (int*)(_state + 4336);
-        byte* _locals = _region.Start;
+        int* j = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        byte* swdstr = __state + 8;
+        byte* outch = __state + 24;
+        byte* posstr = __state + 152;
+        byte* velstr = __state + 232;
+        byte* hlpstr = __state + 312;
+        byte* dmpstr = __state + 392;
+        byte* datstr = __state + 1416;
+        byte* hdrstr = __state + 2440;
+        double* diff = (double*)(__state + 3464);
+        double* posdif = (double*)(__state + 3512);
+        double* veldif = (double*)(__state + 3536);
+        double* poscmp = (double*)(__state + 3560);
+        double* velcmp = (double*)(__state + 3584);
+        double* sump = (double*)(__state + 3608);
+        double* sumv = (double*)(__state + 3632);
+        double* sumpa = (double*)(__state + 3656);
+        double* sumva = (double*)(__state + 3680);
+        double* sumps = (double*)(__state + 3704);
+        double* sumvs = (double*)(__state + 3728);
+        double* mxapos = (double*)(__state + 3752);
+        double* mxavel = (double*)(__state + 3776);
+        double* mxrpos = (double*)(__state + 3800);
+        double* mxrvel = (double*)(__state + 3824);
+        double* avpo = (double*)(__state + 3848);
+        double* avve = (double*)(__state + 3872);
+        double* avpoa = (double*)(__state + 3896);
+        double* avvea = (double*)(__state + 3920);
+        double* avposq = (double*)(__state + 3944);
+        double* avvesq = (double*)(__state + 3968);
+        double* axis = (double*)(__state + 3992);
+        double* vcross = (double*)(__state + 4064);
+        double* tmpvec = (double*)(__state + 4088);
+        double* delta = (double*)(__state + 4112);
+        double* posmag = (double*)(__state + 4120);
+        double* velmag = (double*)(__state + 4128);
+        double* possum = (double*)(__state + 4136);
+        double* velsum = (double*)(__state + 4144);
+        double* sumdt = (double*)(__state + 4152);
+        double* sumadt = (double*)(__state + 4160);
+        double* sumsdt = (double*)(__state + 4168);
+        double* avpos = (double*)(__state + 4176);
+        double* avvel = (double*)(__state + 4184);
+        double* avadt = (double*)(__state + 4192);
+        double* avsdt = (double*)(__state + 4200);
+        double* avdt = (double*)(__state + 4208);
+        double* posrel = (double*)(__state + 4216);
+        double* velrel = (double*)(__state + 4224);
+        double* relpsm = (double*)(__state + 4232);
+        double* relvsm = (double*)(__state + 4240);
+        double* maxpmg = (double*)(__state + 4248);
+        double* maxvmg = (double*)(__state + 4256);
+        double* maxprl = (double*)(__state + 4264);
+        double* maxvrl = (double*)(__state + 4272);
+        double* mxaadt = (double*)(__state + 4280);
+        double* mxradt = (double*)(__state + 4288);
+        double* avrelp = (double*)(__state + 4296);
+        double* avrelv = (double*)(__state + 4304);
+        double* mxatim = (double*)(__state + 4312);
+        double* mxrtim = (double*)(__state + 4320);
+        int* mxatru = (int*)(__state + 4328);
+        int* mxrtru = (int*)(__state + 4332);
+        int* nonzer = (int*)(__state + 4336);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nitr_value = *nitr;
         int sample_value = *sample;
@@ -381,30 +381,30 @@ public unsafe partial class SpkDiffMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12784 /* "STDIFF" */, 6);
+            _SpiceLib.CHKIN(__text + 12784 /* "STDIFF" */, 6);
         }
 
         //
         // If requested, dump sampled states or differences and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2824 /* DMPVAL = "dump" */, 4))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2824 /* DMPVAL = "dump" */, 4))
         {
             if (sample_value != 0)
             {
-                Assign(dmpstr, 1024, _text + 12792 /* "# time, x, y, z, vx, vy, vz" */, 27);
+                Assign(dmpstr, 1024, __text + 12792 /* "# time, x, y, z, vx, vy, vz" */, 27);
             }
             else
             {
-                Assign(dmpstr, 1024, _text + 12824 /* "# time, (x1-x2), (y1-y2), (z1-z2), (vx1-vx2), (vy1-vy2), (vz1-vz2)" */, 66);
+                Assign(dmpstr, 1024, __text + 12824 /* "# time, (x1-x2), (y1-y2), (z1-z2), (vx1-vx2), (vy1-vy2), (vz1-vz2)" */, 66);
             }
             _SpiceLib.TOSTDO(dmpstr, 1024);
 
-            int _last1 = nitr_value;
-            for (j_value = 1; j_value <= _last1; j_value += 1)
+            int __last1 = nitr_value;
+            for (j_value = 1; j_value <= __last1; j_value += 1)
             {
-                Assign(dmpstr, 1024, _text + 12896 /* "# # # # # # #" */, 13);
+                Assign(dmpstr, 1024, __text + 12896 /* "# # # # # # #" */, 13);
 
-                if (IsEqual(timfmt, timfmt_len, _text + 184 /* " " */, 1))
+                if (IsEqual(timfmt, timfmt_len, __text + 184 /* " " */, 1))
                 {
                     _Support.DPSTRE(&times[j_value - 1], sigdig, hlpstr, 80);
                 }
@@ -413,7 +413,7 @@ public unsafe partial class SpkDiffMain
                     _SpiceLib.TIMOUT(&times[j_value - 1], timfmt, timfmt_len, hlpstr, 80);
                 }
 
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 for (i_value = 1; i_value <= 6; i_value += 1)
                 {
@@ -423,7 +423,7 @@ public unsafe partial class SpkDiffMain
                     }
                     else
                     {
-                        _Support.DPSTRE(Arg(&_d1, sta[i_value + j_value * 6 - 7] - stb[i_value + j_value * 6 - 7]), sigdig, hlpstr, 80);
+                        _Support.DPSTRE(Arg(&__d1, sta[i_value + j_value * 6 - 7] - stb[i_value + j_value * 6 - 7]), sigdig, hlpstr, 80);
                     }
 
                     if (*hlpstr == ' ')
@@ -431,13 +431,13 @@ public unsafe partial class SpkDiffMain
                         *hlpstr = (byte)'+';
                     }
 
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                 }
 
                 _SpiceLib.TOSTDO(dmpstr, 1024);
             }
 
-            _SpiceLib.CHKOUT(_text + 12784 /* "STDIFF" */, 6);
+            _SpiceLib.CHKOUT(__text + 12784 /* "STDIFF" */, 6);
             *j = j_value;
             *i = i_value;
             *delta = delta_value;
@@ -465,18 +465,18 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, dump interval table and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2840 /* DCVAL = "dumpc" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2840 /* DCVAL = "dumpc" */, 5))
         {
             //
             // Do coverage interval dump.
             //
-            Assign(hdrstr, 1024, _text + 12912 /* "# interval_start, interval_stop, interval_duration_sec, interval_duration_string" */, 80);
-            Assign(datstr, 1024, _text + 13000 /* "# #" */, 3);
+            Assign(hdrstr, 1024, __text + 12912 /* "# interval_start, interval_stop, interval_duration_sec, interval_duration_string" */, 80);
+            Assign(datstr, 1024, __text + 13000 /* "# #" */, 3);
 
             _SpiceLib.TOSTDO(hdrstr, 1024);
 
-            int _last3 = _SpiceLib.WNCARD(cmpwin) * 2;
-            for (i_value = 1; i_value <= _last3; i_value += 2)
+            int __last3 = _SpiceLib.WNCARD(cmpwin) * 2;
+            for (i_value = 1; i_value <= __last3; i_value += 2)
             {
                 //
                 // Reset output line template.
@@ -486,29 +486,29 @@ public unsafe partial class SpkDiffMain
                 //
                 // Insert interval start and end.
                 //
-                if (IsEqual(timfmt, timfmt_len, _text + 184 /* " " */, 1))
+                if (IsEqual(timfmt, timfmt_len, __text + 184 /* " " */, 1))
                 {
                     _Support.DPSTRE(&cmpwin[i_value + 5], sigdig, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                     _Support.DPSTRE(&cmpwin[i_value + 1 + 5], sigdig, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                 }
                 else
                 {
                     _SpiceLib.TIMOUT(&cmpwin[i_value + 5], timfmt, timfmt_len, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                     _SpiceLib.TIMOUT(&cmpwin[i_value + 1 + 5], timfmt, timfmt_len, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                 }
 
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 13008 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), __text + 13008 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
-                DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                DR2STR(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 //
                 // Print output string.
@@ -519,7 +519,7 @@ public unsafe partial class SpkDiffMain
             //
             // End of coverage interval dump.
             //
-            _SpiceLib.CHKOUT(_text + 12784 /* "STDIFF" */, 6);
+            _SpiceLib.CHKOUT(__text + 12784 /* "STDIFF" */, 6);
             *j = j_value;
             *i = i_value;
             *delta = delta_value;
@@ -547,13 +547,13 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, dump gap table and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2848 /* DGVAL = "dumpg" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2848 /* DGVAL = "dumpg" */, 5))
         {
             //
             // Do coverage gap dump.
             //
-            Assign(hdrstr, 1024, _text + 13032 /* "# gap_start, gap_stop, gap_duration_sec, gap_duration_string" */, 60);
-            Assign(datstr, 1024, _text + 13000 /* "# #" */, 3);
+            Assign(hdrstr, 1024, __text + 13032 /* "# gap_start, gap_stop, gap_duration_sec, gap_duration_string" */, 60);
+            Assign(datstr, 1024, __text + 13000 /* "# #" */, 3);
 
             //
             // Display table header is there is at least one gap.
@@ -563,8 +563,8 @@ public unsafe partial class SpkDiffMain
                 _SpiceLib.TOSTDO(hdrstr, 1024);
             }
 
-            int _last4 = (_SpiceLib.WNCARD(cmpwin) - 1) * 2;
-            for (i_value = 2; i_value <= _last4; i_value += 2)
+            int __last4 = (_SpiceLib.WNCARD(cmpwin) - 1) * 2;
+            for (i_value = 2; i_value <= __last4; i_value += 2)
             {
                 //
                 // Reset output line template.
@@ -574,29 +574,29 @@ public unsafe partial class SpkDiffMain
                 //
                 // Insert gap start and end.
                 //
-                if (IsEqual(timfmt, timfmt_len, _text + 184 /* " " */, 1))
+                if (IsEqual(timfmt, timfmt_len, __text + 184 /* " " */, 1))
                 {
                     _Support.DPSTRE(&cmpwin[i_value + 5], sigdig, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                     _Support.DPSTRE(&cmpwin[i_value + 1 + 5], sigdig, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                 }
                 else
                 {
                     _SpiceLib.TIMOUT(&cmpwin[i_value + 5], timfmt, timfmt_len, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                     _SpiceLib.TIMOUT(&cmpwin[i_value + 1 + 5], timfmt, timfmt_len, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                 }
 
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 13008 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), __text + 13008 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
-                DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                DR2STR(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 //
                 // Print output string.
@@ -609,15 +609,15 @@ public unsafe partial class SpkDiffMain
             //
             if (_SpiceLib.WNCARD(cmpwin) == 1)
             {
-                _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-                _SpiceLib.TOSTDO(_text + 13096 /* "There are no gaps in coverage." */, 30);
-                _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 13096 /* "There are no gaps in coverage." */, 30);
+                _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
             }
 
             //
             // End of coverage gap dump.
             //
-            _SpiceLib.CHKOUT(_text + 12784 /* "STDIFF" */, 6);
+            _SpiceLib.CHKOUT(__text + 12784 /* "STDIFF" */, 6);
             *j = j_value;
             *i = i_value;
             *delta = delta_value;
@@ -649,22 +649,22 @@ public unsafe partial class SpkDiffMain
         //
         if (sample_value != 0)
         {
-            _SpiceLib.SETMSG(_text + 3632 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-            _SpiceLib.SIGERR(_text + 13128 /* "SPICE(SPKDIFFBUG2)" */, 18);
+            _SpiceLib.SETMSG(__text + 3632 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+            _SpiceLib.SIGERR(__text + 13128 /* "SPICE(SPKDIFFBUG2)" */, 18);
         }
 
         //
         // If requested, dump differences in view frame and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2832 /* DVFVAL = "dumpvf" */, 6))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2832 /* DVFVAL = "dumpvf" */, 6))
         {
             //
             // Before doing this dump we need to verify that we can construct
             // view frame for every state is STA.
             //
             nonzer_value = 1;
-            int _last5 = nitr_value;
-            for (j_value = 1; j_value <= _last5; j_value += 1)
+            int __last5 = nitr_value;
+            for (j_value = 1; j_value <= __last5; j_value += 1)
             {
                 _SpiceLib.UCRSS(&sta[j_value * 6 - 3], &sta[j_value * 6 - 6], vcross);
                 if (_SpiceLib.VNORM(vcross) == 0.0)
@@ -675,12 +675,12 @@ public unsafe partial class SpkDiffMain
 
             if (!(nonzer_value != 0))
             {
-                _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-                _SpiceLib.TOSTDO(_text + 13152 /* "No view frame difference table can be generated because in one or more cases  " */, 78);
-                _SpiceLib.TOSTDO(_text + 13232 /* "the state computed from the first SPK has linearly dependent position and" */, 73);
-                _SpiceLib.TOSTDO(_text + 13312 /* "velocity, which makes constructing the view frame impossible." */, 61);
-                _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-                _SpiceLib.CHKOUT(_text + 12784 /* "STDIFF" */, 6);
+                _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 13152 /* "No view frame difference table can be generated because in one or more cases  " */, 78);
+                _SpiceLib.TOSTDO(__text + 13232 /* "the state computed from the first SPK has linearly dependent position and" */, 73);
+                _SpiceLib.TOSTDO(__text + 13312 /* "velocity, which makes constructing the view frame impossible." */, 61);
+                _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+                _SpiceLib.CHKOUT(__text + 12784 /* "STDIFF" */, 6);
                 *j = j_value;
                 *i = i_value;
                 *delta = delta_value;
@@ -710,16 +710,16 @@ public unsafe partial class SpkDiffMain
             // velocity in STA. We can proceed with dumping differences in
             // the view frame.
             //
-            Assign(dmpstr, 1024, _text + 13376 /* "# time, down_track_p_diff, normal_to_plane_p_diff, in_plane_p_diff, down_track_v_diff, normal_to_plane_v_diff, in_plane_v_diff" */, 126);
+            Assign(dmpstr, 1024, __text + 13376 /* "# time, down_track_p_diff, normal_to_plane_p_diff, in_plane_p_diff, down_track_v_diff, normal_to_plane_v_diff, in_plane_v_diff" */, 126);
             _SpiceLib.TOSTDO(dmpstr, 1024);
 
-            int _last6 = nitr_value;
-            for (j_value = 1; j_value <= _last6; j_value += 1)
+            int __last6 = nitr_value;
+            for (j_value = 1; j_value <= __last6; j_value += 1)
             {
                 //
                 // Find the difference vector between the two states (STA-STB).
                 //
-                _SpiceLib.VSUBG(&sta[j_value * 6 - 6], &stb[j_value * 6 - 6], Arg(&_i1, 6), diff);
+                _SpiceLib.VSUBG(&sta[j_value * 6 - 6], &stb[j_value * 6 - 6], Arg(&__i1, 6), diff);
 
                 //
                 // Construct view frame based on the current STA:
@@ -731,7 +731,7 @@ public unsafe partial class SpkDiffMain
                 //
                 //   AXIS(3): is AXIS(1) X AXIS(2)
                 //
-                _SpiceLib.TWOVEC(&sta[j_value * 6 - 3], Arg(&_i1, 1), &sta[j_value * 6 - 6], Arg(&_i2, 3), axis);
+                _SpiceLib.TWOVEC(&sta[j_value * 6 - 3], Arg(&__i1, 1), &sta[j_value * 6 - 6], Arg(&__i2, 3), axis);
 
                 //
                 // Rotate difference in position and velocity into view frame.
@@ -744,9 +744,9 @@ public unsafe partial class SpkDiffMain
                 //
                 // Format everything for output.
                 //
-                Assign(dmpstr, 1024, _text + 12896 /* "# # # # # # #" */, 13);
+                Assign(dmpstr, 1024, __text + 12896 /* "# # # # # # #" */, 13);
 
-                if (IsEqual(timfmt, timfmt_len, _text + 184 /* " " */, 1))
+                if (IsEqual(timfmt, timfmt_len, __text + 184 /* " " */, 1))
                 {
                     _Support.DPSTRE(&times[j_value - 1], sigdig, hlpstr, 80);
                 }
@@ -755,7 +755,7 @@ public unsafe partial class SpkDiffMain
                     _SpiceLib.TIMOUT(&times[j_value - 1], timfmt, timfmt_len, hlpstr, 80);
                 }
 
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 for (i_value = 1; i_value <= 6; i_value += 1)
                 {
@@ -766,13 +766,13 @@ public unsafe partial class SpkDiffMain
                         *hlpstr = (byte)'+';
                     }
 
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 1592 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                 }
 
                 _SpiceLib.TOSTDO(dmpstr, 1024);
             }
 
-            _SpiceLib.CHKOUT(_text + 12784 /* "STDIFF" */, 6);
+            _SpiceLib.CHKOUT(__text + 12784 /* "STDIFF" */, 6);
             *j = j_value;
             *i = i_value;
             *delta = delta_value;
@@ -839,13 +839,13 @@ public unsafe partial class SpkDiffMain
         // compare the individual components of the difference vector and
         // then perform the tests on the vector itself.
         //
-        int _last9 = nitr_value;
-        for (j_value = 1; j_value <= _last9; j_value += 1)
+        int __last9 = nitr_value;
+        for (j_value = 1; j_value <= __last9; j_value += 1)
         {
             //
             // Find the difference vector between the two states (STA-STB).
             //
-            _SpiceLib.VSUBG(&sta[j_value * 6 - 6], &stb[j_value * 6 - 6], Arg(&_i1, 6), diff);
+            _SpiceLib.VSUBG(&sta[j_value * 6 - 6], &stb[j_value * 6 - 6], Arg(&__i1, 6), diff);
 
             //
             // Now perform tests on the actual difference vectors.
@@ -1046,218 +1046,218 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, write basic report.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2808 /* BSCVAL = "basic" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2808 /* BSCVAL = "basic" */, 5))
         {
             //
             // Construct and print maximum and average relative differences
             // block.
             //
-            Assign(posstr, 80, _text + 13504 /* "  Position:             #      # " */, 33);
-            Assign(velstr, 80, _text + 13544 /* "  Velocity:             #      # " */, 33);
+            Assign(posstr, 80, __text + 13504 /* "  Position:             #      # " */, 33);
+            Assign(velstr, 80, __text + 13544 /* "  Velocity:             #      # " */, 33);
 
             *maxprl = maxprl_value;
-            _SpiceLib.DPSTR(maxprl, Arg(&_i1, defsdg), outch, 32);
+            _SpiceLib.DPSTR(maxprl, Arg(&__i1, defsdg), outch, 32);
             maxprl_value = *maxprl;
-            _SpiceLib.DPSTR(avrelp, Arg(&_i1, defsdg), outch + 1 * 32, 32);
+            _SpiceLib.DPSTR(avrelp, Arg(&__i1, defsdg), outch + 1 * 32, 32);
             *maxvrl = maxvrl_value;
-            _SpiceLib.DPSTR(maxvrl, Arg(&_i1, defsdg), outch + 2 * 32, 32);
+            _SpiceLib.DPSTR(maxvrl, Arg(&__i1, defsdg), outch + 2 * 32, 32);
             maxvrl_value = *maxvrl;
-            _SpiceLib.DPSTR(avrelv, Arg(&_i1, defsdg), outch + 3 * 32, 32);
+            _SpiceLib.DPSTR(avrelv, Arg(&__i1, defsdg), outch + 3 * 32, 32);
 
-            _SpiceLib.REPMC(posstr, 80, _text + 1592 /* "#" */, 1, outch, 32, posstr, 80);
-            _SpiceLib.REPMC(posstr, 80, _text + 1592 /* "#" */, 1, outch + 1 * 32, 32, posstr, 80);
-            _SpiceLib.REPMC(velstr, 80, _text + 1592 /* "#" */, 1, outch + 2 * 32, 32, velstr, 80);
-            _SpiceLib.REPMC(velstr, 80, _text + 1592 /* "#" */, 1, outch + 3 * 32, 32, velstr, 80);
+            _SpiceLib.REPMC(posstr, 80, __text + 1592 /* "#" */, 1, outch, 32, posstr, 80);
+            _SpiceLib.REPMC(posstr, 80, __text + 1592 /* "#" */, 1, outch + 1 * 32, 32, posstr, 80);
+            _SpiceLib.REPMC(velstr, 80, __text + 1592 /* "#" */, 1, outch + 2 * 32, 32, velstr, 80);
+            _SpiceLib.REPMC(velstr, 80, __text + 1592 /* "#" */, 1, outch + 3 * 32, 32, velstr, 80);
 
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 13584 /* "Relative differences in state vectors: " */, 39);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 13624 /* "                              maximum                 average" */, 61);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 13584 /* "Relative differences in state vectors: " */, 39);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 13624 /* "                              maximum                 average" */, 61);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
             _SpiceLib.TOSTDO(posstr, 80);
             _SpiceLib.TOSTDO(velstr, 80);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
             //
             // Construct and print maximum and average relative differences
             // block.
             //
-            Assign(posstr, 80, _text + 13688 /* "  Position (km):        #      # " */, 33);
-            Assign(velstr, 80, _text + 13728 /* "  Velocity (km/s):      #      # " */, 33);
+            Assign(posstr, 80, __text + 13688 /* "  Position (km):        #      # " */, 33);
+            Assign(velstr, 80, __text + 13728 /* "  Velocity (km/s):      #      # " */, 33);
 
             *maxpmg = maxpmg_value;
-            _SpiceLib.DPSTR(maxpmg, Arg(&_i1, defsdg), outch, 32);
+            _SpiceLib.DPSTR(maxpmg, Arg(&__i1, defsdg), outch, 32);
             maxpmg_value = *maxpmg;
-            _SpiceLib.DPSTR(avpos, Arg(&_i1, defsdg), outch + 1 * 32, 32);
+            _SpiceLib.DPSTR(avpos, Arg(&__i1, defsdg), outch + 1 * 32, 32);
             *maxvmg = maxvmg_value;
-            _SpiceLib.DPSTR(maxvmg, Arg(&_i1, defsdg), outch + 2 * 32, 32);
+            _SpiceLib.DPSTR(maxvmg, Arg(&__i1, defsdg), outch + 2 * 32, 32);
             maxvmg_value = *maxvmg;
-            _SpiceLib.DPSTR(avvel, Arg(&_i1, defsdg), outch + 3 * 32, 32);
+            _SpiceLib.DPSTR(avvel, Arg(&__i1, defsdg), outch + 3 * 32, 32);
 
-            _SpiceLib.REPMC(posstr, 80, _text + 1592 /* "#" */, 1, outch, 32, posstr, 80);
-            _SpiceLib.REPMC(posstr, 80, _text + 1592 /* "#" */, 1, outch + 1 * 32, 32, posstr, 80);
-            _SpiceLib.REPMC(velstr, 80, _text + 1592 /* "#" */, 1, outch + 2 * 32, 32, velstr, 80);
-            _SpiceLib.REPMC(velstr, 80, _text + 1592 /* "#" */, 1, outch + 3 * 32, 32, velstr, 80);
+            _SpiceLib.REPMC(posstr, 80, __text + 1592 /* "#" */, 1, outch, 32, posstr, 80);
+            _SpiceLib.REPMC(posstr, 80, __text + 1592 /* "#" */, 1, outch + 1 * 32, 32, posstr, 80);
+            _SpiceLib.REPMC(velstr, 80, __text + 1592 /* "#" */, 1, outch + 2 * 32, 32, velstr, 80);
+            _SpiceLib.REPMC(velstr, 80, __text + 1592 /* "#" */, 1, outch + 3 * 32, 32, velstr, 80);
 
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 13768 /* "Absolute differences in state vectors:" */, 38);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 13624 /* "                              maximum                 average" */, 61);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 13768 /* "Absolute differences in state vectors:" */, 38);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 13624 /* "                              maximum                 average" */, 61);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
             _SpiceLib.TOSTDO(posstr, 80);
             _SpiceLib.TOSTDO(velstr, 80);
 
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
         }
 
         //
         // If requested and if states are different, write stats report.
         //
-        if (nonzer_value != 0 && _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2816 /* STSVAL = "stats" */, 5))
+        if (nonzer_value != 0 && _SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2816 /* STSVAL = "stats" */, 5))
         {
             //
             // Print the average of difference values stats block.
             //
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 13808 /* "1) Average components of position difference vectors in view " */, 61);
-            _SpiceLib.TOSTDO(_text + 13872 /* "   frame coordinates:" */, 21);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avpo[0], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 13896 /* "   1a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avpo[2], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 13944 /* "   1b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avpo[1], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 13992 /* "   1c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(avdt, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14040 /* "   1d) Average delta time down track (sec):   " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 13808 /* "1) Average components of position difference vectors in view " */, 61);
+            _SpiceLib.TOSTDO(__text + 13872 /* "   frame coordinates:" */, 21);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avpo[0], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 13896 /* "   1a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avpo[2], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 13944 /* "   1b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avpo[1], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 13992 /* "   1c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(avdt, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14040 /* "   1d) Average delta time down track (sec):   " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
             //
             // Print the average of absolute difference values stats block.
             //
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 14088 /* "2) Average |components| of position difference vectors in " */, 58);
-            _SpiceLib.TOSTDO(_text + 14152 /* "   view frame coordinates:" */, 26);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avpoa[0], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14184 /* "   2a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avpoa[2], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14232 /* "   2b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avpoa[1], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14280 /* "   2c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(avadt, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14328 /* "   2d) Average |delta time| down track (sec): " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 14088 /* "2) Average |components| of position difference vectors in " */, 58);
+            _SpiceLib.TOSTDO(__text + 14152 /* "   view frame coordinates:" */, 26);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avpoa[0], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14184 /* "   2a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avpoa[2], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14232 /* "   2b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avpoa[1], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14280 /* "   2c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(avadt, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14328 /* "   2d) Average |delta time| down track (sec): " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
             //
             // Print the RMS stats block.
             //
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 14376 /* "3) RMS of position difference vectors in view frame coordinates:" */, 64);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avposq[0], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14448 /* "   3a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avposq[2], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14496 /* "   3b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&avposq[1], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14544 /* "   3c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(avsdt, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14592 /* "   3d) RMS delta time down track (sec):       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 14376 /* "3) RMS of position difference vectors in view frame coordinates:" */, 64);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avposq[0], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14448 /* "   3a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avposq[2], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14496 /* "   3b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&avposq[1], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14544 /* "   3c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(avsdt, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14592 /* "   3d) RMS delta time down track (sec):       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
             //
             // Print the maximum relative difference block.
             //
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 14640 /* "4) Components of the position difference vector in view frame" */, 61);
-            _SpiceLib.TOSTDO(_text + 14704 /* "   coordinates for the states with the MAXIMUM RELATIVE " */, 56);
-            _SpiceLib.TOSTDO(_text + 14768 /* "   difference in position: " */, 27);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&mxrpos[0], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14800 /* "   4a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&mxrpos[2], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14848 /* "   4b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&mxrpos[1], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14896 /* "   4c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(mxradt, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14944 /* "   4d) Delta time down track (sec):           " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(mxrtim, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 14992 /* "   4e) Epoch (TDB, seconds past J2000):       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 14640 /* "4) Components of the position difference vector in view frame" */, 61);
+            _SpiceLib.TOSTDO(__text + 14704 /* "   coordinates for the states with the MAXIMUM RELATIVE " */, 56);
+            _SpiceLib.TOSTDO(__text + 14768 /* "   difference in position: " */, 27);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&mxrpos[0], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14800 /* "   4a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&mxrpos[2], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14848 /* "   4b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&mxrpos[1], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14896 /* "   4c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(mxradt, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14944 /* "   4d) Delta time down track (sec):           " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(mxrtim, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 14992 /* "   4e) Epoch (TDB, seconds past J2000):       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
             _SpiceLib.ETCAL(mxrtim, hlpstr, 80);
-            int _last15 = _SpiceLib.RTRIM(hlpstr, 80);
-            for (i_value = 1; i_value <= _last15; i_value += 1)
+            int __last15 = _SpiceLib.RTRIM(hlpstr, 80);
+            for (i_value = 1; i_value <= __last15; i_value += 1)
             {
                 if (*(hlpstr + i_value - 1) == ' ')
                 {
                     *(hlpstr + i_value - 1) = (byte)'-';
                 }
             }
-            _SpiceLib.TOSTDO(Concat(_s1, 127).Add(_text + 15040 /* "   4f) Epoch (TDB, calendar format):           " */, 47).Add(hlpstr, 80).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(Concat(__s1, 127).Add(__text + 15040 /* "   4f) Epoch (TDB, calendar format):           " */, 47).Add(hlpstr, 80).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
             //
             // Print the maximum absolute difference block.
             //
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 15088 /* "5) Components of the position difference vector in view frame" */, 61);
-            _SpiceLib.TOSTDO(_text + 15152 /* "   coordinates for the states with the MAXIMUM ABSOLUTE " */, 56);
-            _SpiceLib.TOSTDO(_text + 14768 /* "   difference in position: " */, 27);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&mxapos[0], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 15216 /* "   5a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&mxapos[2], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 15264 /* "   5b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(&mxapos[1], Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 15312 /* "   5c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(mxaadt, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 15360 /* "   5d) Delta time down track (sec):           " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.DPSTRF(mxatim, Arg(&_i1, defsdg), _text + 10088 /* "F" */, 1, swdstr, 16);
-            _SpiceLib.TOSTDO(Concat(_s1, 62).Add(_text + 15408 /* "   5e) Epoch (TDB, seconds past J2000):       " */, 46).Add(swdstr, 16).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 15088 /* "5) Components of the position difference vector in view frame" */, 61);
+            _SpiceLib.TOSTDO(__text + 15152 /* "   coordinates for the states with the MAXIMUM ABSOLUTE " */, 56);
+            _SpiceLib.TOSTDO(__text + 14768 /* "   difference in position: " */, 27);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&mxapos[0], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 15216 /* "   5a) Down track (km):                       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&mxapos[2], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 15264 /* "   5b) In orbit plane (km):                   " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(&mxapos[1], Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 15312 /* "   5c) Normal to orbit plane (km):            " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(mxaadt, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 15360 /* "   5d) Delta time down track (sec):           " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.DPSTRF(mxatim, Arg(&__i1, defsdg), __text + 10088 /* "F" */, 1, swdstr, 16);
+            _SpiceLib.TOSTDO(Concat(__s1, 62).Add(__text + 15408 /* "   5e) Epoch (TDB, seconds past J2000):       " */, 46).Add(swdstr, 16).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
             _SpiceLib.ETCAL(mxatim, hlpstr, 80);
-            int _last16 = _SpiceLib.RTRIM(hlpstr, 80);
-            for (i_value = 1; i_value <= _last16; i_value += 1)
+            int __last16 = _SpiceLib.RTRIM(hlpstr, 80);
+            for (i_value = 1; i_value <= __last16; i_value += 1)
             {
                 if (*(hlpstr + i_value - 1) == ' ')
                 {
                     *(hlpstr + i_value - 1) = (byte)'-';
                 }
             }
-            _SpiceLib.TOSTDO(Concat(_s1, 127).Add(_text + 15456 /* "   5f) Epoch (TDB, calendar format):           " */, 47).Add(hlpstr, 80).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(Concat(__s1, 127).Add(__text + 15456 /* "   5f) Epoch (TDB, calendar format):           " */, 47).Add(hlpstr, 80).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2816 /* STSVAL = "stats" */, 5))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 2816 /* STSVAL = "stats" */, 5))
         {
             //
             // View frame could not be constructed for one or more states
             // from STA. Report this instead of printing stats.
             //
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 15504 /* "No view frame statistical data can be generated because in one or more cases  " */, 78);
-            _SpiceLib.TOSTDO(_text + 13232 /* "the state computed from the first SPK has linearly dependent position and" */, 73);
-            _SpiceLib.TOSTDO(_text + 13312 /* "velocity, which makes constructing the view frame impossible." */, 61);
-            _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 15504 /* "No view frame statistical data can be generated because in one or more cases  " */, 78);
+            _SpiceLib.TOSTDO(__text + 13232 /* "the state computed from the first SPK has linearly dependent position and" */, 73);
+            _SpiceLib.TOSTDO(__text + 13312 /* "velocity, which makes constructing the view frame impossible." */, 61);
+            _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
         }
 
-        _SpiceLib.CHKOUT(_text + 12784 /* "STDIFF" */, 6);
+        _SpiceLib.CHKOUT(__text + 12784 /* "STDIFF" */, 6);
         *j = j_value;
         *i = i_value;
         *delta = delta_value;
@@ -1286,14 +1286,14 @@ public unsafe partial class SpkDiffMain
     private void _STDIFF_scoped(double* sta, double* stb, double* cmpwin, int* nitr, double* times, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, int* sample, int* sigdig)
     {
         // STDIFF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STDIFF_core(sta, stb, cmpwin, nitr, times, diftyp, diftyp_len, timfmt, timfmt_len, sample, sigdig);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

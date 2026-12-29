@@ -33,9 +33,9 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_WRDNLN()
     {
-        byte* _state = _stateMemory.Allocate(392);
-        _state_WRDNLN = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(392);
+        _state_WRDNLN = __state;
+        return __state;
     }
 
     // $Procedure      WRDNLN (Write a definition line)
@@ -186,25 +186,25 @@ public unsafe partial class SpkMergeMain
         // C just returns the minimum of X and VLMAX.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eqpos = 22;
         const int ll = 79;
-        byte* _state = _state_WRDNLN;
-        if (_state == null)
+        byte* __state = _state_WRDNLN;
+        if (__state == null)
         {
-            _state = _load_WRDNLN();
+            __state = _load_WRDNLN();
         }
-        byte* l = _state + 0;
-        int* kl = (int*)(_state + 352);
-        int* vlmax = (int*)(_state + 356);
-        int* kp = (int*)(_state + 360);
-        int* vp = (int*)(_state + 364);
-        int* vp1 = (int*)(_state + 368);
-        int* vpmax = (int*)(_state + 372);
-        int* b = (int*)(_state + 376);
-        int* e = (int*)(_state + 380);
-        int* ep = (int*)(_state + 384);
-        int _i1 = 0;
+        byte* l = __state + 0;
+        int* kl = (int*)(__state + 352);
+        int* vlmax = (int*)(__state + 356);
+        int* kp = (int*)(__state + 360);
+        int* vp = (int*)(__state + 364);
+        int* vp1 = (int*)(__state + 368);
+        int* vpmax = (int*)(__state + 372);
+        int* b = (int*)(__state + 376);
+        int* e = (int*)(__state + 380);
+        int* ep = (int*)(__state + 384);
+        int __i1 = 0;
         static int c(int x, int* vlmax) => Math.Min(x, *vlmax);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int i_value = *i;
@@ -267,11 +267,11 @@ public unsafe partial class SpkMergeMain
 
         if (e_value != *vlmax)
         {
-            e_value = _SpiceLib.POSR(v, v_len, _text + 160 /* " " */, 1, Arg(&_i1, c(b_value + ll - vpmax_value + 1, vlmax))) - 1;
+            e_value = _SpiceLib.POSR(v, v_len, __text + 160 /* " " */, 1, Arg(&__i1, c(b_value + ll - vpmax_value + 1, vlmax))) - 1;
 
             if (e_value < b_value)
             {
-                e_value = _SpiceLib.POS(v, v_len, _text + 160 /* " " */, 1, Arg(&_i1, c(b_value + ll - vpmax_value + 1, vlmax))) - 1;
+                e_value = _SpiceLib.POS(v, v_len, __text + 160 /* " " */, 1, Arg(&__i1, c(b_value + ll - vpmax_value + 1, vlmax))) - 1;
 
                 if (e_value < b_value)
                 {
@@ -290,14 +290,14 @@ public unsafe partial class SpkMergeMain
         vp1_value = vp_value;
         ep_value = vp_value - 2;
 
-        Assign(l, 350, _text + 160 /* " " */, 1);
+        Assign(l, 350, __text + 160 /* " " */, 1);
         Assign(l + kp_value - 1, 350 - kp_value + 1, k, k_len);
-        Assign(l + ep_value - 1, 350 - ep_value + 1, _text + 232 /* "=" */, 1);
+        Assign(l + ep_value - 1, 350 - ep_value + 1, __text + 232 /* "=" */, 1);
 
         //
         // Same thing over again, except we have no keyword, or equal sign.
         //
-        while (b_value <= *vlmax && !IsEqual(v + b_value - 1, v_len - b_value + 1, _text + 160 /* " " */, 1))
+        while (b_value <= *vlmax && !IsEqual(v + b_value - 1, v_len - b_value + 1, __text + 160 /* " " */, 1))
         {
             //
             // If E extends past VLMAX, we'd better do something about it.
@@ -316,11 +316,11 @@ public unsafe partial class SpkMergeMain
 
             if (e_value != *vlmax)
             {
-                e_value = _SpiceLib.POSR(v, v_len, _text + 160 /* " " */, 1, Arg(&_i1, c(b_value + ll - vp1_value + 1, vlmax))) - 1;
+                e_value = _SpiceLib.POSR(v, v_len, __text + 160 /* " " */, 1, Arg(&__i1, c(b_value + ll - vp1_value + 1, vlmax))) - 1;
 
                 if (e_value < b_value)
                 {
-                    e_value = _SpiceLib.POS(v, v_len, _text + 160 /* " " */, 1, Arg(&_i1, c(b_value + ll - vp1_value + 1, vlmax))) - 1;
+                    e_value = _SpiceLib.POS(v, v_len, __text + 160 /* " " */, 1, Arg(&__i1, c(b_value + ll - vp1_value + 1, vlmax))) - 1;
 
                     if (e_value < b_value)
                     {
@@ -334,7 +334,7 @@ public unsafe partial class SpkMergeMain
             // the left if we have to to get it visible.
             //
             vp_value = Math.Min(vp1_value, Math.Max(ll - e_value + b_value, 1));
-            Assign(l, 350, _text + 160 /* " " */, 1);
+            Assign(l, 350, __text + 160 /* " " */, 1);
         }
 
         //

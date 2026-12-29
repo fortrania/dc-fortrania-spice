@@ -266,8 +266,8 @@ public unsafe partial class SpiceLib
 
         //
         vdotg = 0.0;
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             vdotg = vdotg + v1[i - 1] * v2[i - 1];
         }

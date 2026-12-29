@@ -162,24 +162,24 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[88];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[88];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* tkv = _locals + 80;
-        int _i1 = 0;
-        _SpiceLib.TKVRSN(_text + 33904 /* "toolkit" */, 7, tkv, 8);
+        byte* line = __locals;
+        byte* tkv = __locals + 80;
+        int __i1 = 0;
+        _SpiceLib.TKVRSN(__text + 33904 /* "toolkit" */, 7, tkv, 8);
 
         Assign(line, 80, pname, pname_len);
 
-        _SpiceLib.SUFFIX(_text + 33912 /* "Version" */, 7, Arg(&_i1, 1), line, 80);
-        _SpiceLib.SUFFIX(vrsn, vrsn_len, Arg(&_i1, 1), line, 80);
-        _SpiceLib.SUFFIX(_text + 33920 /* ", SPICE Toolkit" */, 15, Arg(&_i1, 0), line, 80);
-        _SpiceLib.SUFFIX(tkv, 8, Arg(&_i1, 1), line, 80);
+        _SpiceLib.SUFFIX(__text + 33912 /* "Version" */, 7, Arg(&__i1, 1), line, 80);
+        _SpiceLib.SUFFIX(vrsn, vrsn_len, Arg(&__i1, 1), line, 80);
+        _SpiceLib.SUFFIX(__text + 33920 /* ", SPICE Toolkit" */, 15, Arg(&__i1, 0), line, 80);
+        _SpiceLib.SUFFIX(tkv, 8, Arg(&__i1, 1), line, 80);
 
         _SpiceLib.TOSTDO(line, 80);
 
@@ -190,14 +190,14 @@ public unsafe partial class Support
     private void _DSPVRS_scoped(byte* pname, int pname_len, byte* vrsn, int vrsn_len)
     {
         // DSPVRS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPVRS_core(pname, pname_len, vrsn, vrsn_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

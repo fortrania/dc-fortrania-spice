@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SGSEQW()
     {
-        byte* _state = _stateMemory.Allocate(1312);
-        _state_SGSEQW = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1312);
+        _state_SGSEQW = __state;
+        return __state;
     }
 
     // $Procedure SGSEQW ( Generic segments: Sequential writer. )
@@ -1291,7 +1291,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -1304,10 +1304,10 @@ public unsafe partial class SpiceLib
         //
         // Signal an error if this routine is called directly.
         //
-        CHKIN(_text + 103072 /* "SGSEQW" */, 6);
-        SETMSG(_text + 103080 /* "This routine should never be called directly. It exists as an umbrella routine to maintain all of the variables for the generic segment sequential writing entry points." */, 168);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 103072 /* "SGSEQW" */, 6);
+        CHKIN(__text + 103072 /* "SGSEQW" */, 6);
+        SETMSG(__text + 103080 /* "This routine should never be called directly. It exists as an umbrella routine to maintain all of the variables for the generic segment sequential writing entry points." */, 168);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 103072 /* "SGSEQW" */, 6);
         return;
     }
 
@@ -1326,7 +1326,7 @@ public unsafe partial class SpiceLib
     // What SGBWFS does, reached from its entry and from the cores of the project that call it.
     internal void _SGBWFS_core(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int fprint = 32;
         const int lprint = 126;
         const int mnidxt = 0;
@@ -1335,37 +1335,37 @@ public unsafe partial class SpiceLib
         const int explt = 2;
         const int exple = 3;
         const int expcls = 4;
-        byte* _state = _state_SGSEQW;
-        if (_state == null)
+        byte* __state = _state_SGSEQW;
+        if (__state == null)
         {
-            _state = _load_SGSEQW();
+            __state = _load_SGSEQW();
         }
-        int* index = (int*)(_state + 0);
-        int* lsthan = (int*)(_state + 4);
-        int* numfxd = (int*)(_state + 8);
-        int* explct = (int*)(_state + 16);
-        int* fxdseg = (int*)(_state + 20);
-        double* ftrefs = (double*)(_state + 24);
-        int* ftbadr = (int*)(_state + 344);
-        int* fthan = (int*)(_state + 424);
-        int* ftityp = (int*)(_state + 504);
-        int* ftmxsz = (int*)(_state + 584);
-        int* ftncon = (int*)(_state + 664);
-        int* ftnpkt = (int*)(_state + 744);
-        int* ftnref = (int*)(_state + 824);
-        int* ftnres = (int*)(_state + 904);
-        int* ftoff = (int*)(_state + 984);
-        int* ftpksz = (int*)(_state + 1064);
-        int* nft = (int*)(_state + 1144);
-        int* ftfixd = (int*)(_state + 1148);
-        int* ftexpl = (int*)(_state + 1228);
-        byte* _locals = _region.Start + 1200;
+        int* index = (int*)(__state + 0);
+        int* lsthan = (int*)(__state + 4);
+        int* numfxd = (int*)(__state + 8);
+        int* explct = (int*)(__state + 16);
+        int* fxdseg = (int*)(__state + 20);
+        double* ftrefs = (double*)(__state + 24);
+        int* ftbadr = (int*)(__state + 344);
+        int* fthan = (int*)(__state + 424);
+        int* ftityp = (int*)(__state + 504);
+        int* ftmxsz = (int*)(__state + 584);
+        int* ftncon = (int*)(__state + 664);
+        int* ftnpkt = (int*)(__state + 744);
+        int* ftnref = (int*)(__state + 824);
+        int* ftnres = (int*)(__state + 904);
+        int* ftoff = (int*)(__state + 984);
+        int* ftpksz = (int*)(__state + 1064);
+        int* nft = (int*)(__state + 1144);
+        int* ftfixd = (int*)(__state + 1148);
+        int* ftexpl = (int*)(__state + 1228);
+        byte* __locals = _region.Start + 1200;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* dummy1 = _locals;
+        byte* dummy1 = __locals;
         int begadr = 0;
         int dummy2 = 0;
         int dummy3 = 0;
@@ -1375,7 +1375,7 @@ public unsafe partial class SpiceLib
         int nd = 0;
         int ni = 0;
         int sidlen = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int idxtyp_value = *idxtyp;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1600,7 +1600,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 103256 /* "SGBWFS" */, 6);
+        _CHKIN_core(__text + 103256 /* "SGBWFS" */, 6);
 
         //
         // We need to do some sanity checks on our input arguments before we
@@ -1610,11 +1610,11 @@ public unsafe partial class SpiceLib
         // Check to see if the file attached to the handle is open for
         // writing. If not, an error is signaled.
         //
-        DAFSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DAFSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1639,10 +1639,10 @@ public unsafe partial class SpiceLib
 
             if (index_value != 0)
             {
-                SETMSG(_text + 103264 /* "A segment is already being written to the file '#'. A new segment cannot be started for this file until the current segment is finished. " */, 137);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+                SETMSG(__text + 103264 /* "A segment is already being written to the file '#'. A new segment cannot be started for this file until the current segment is finished. " */, 137);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
                 *index = index_value;
                 *numfxd = numfxd_value;
                 *explct = explct_value;
@@ -1666,7 +1666,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1689,10 +1689,10 @@ public unsafe partial class SpiceLib
         //
         if (sidlen > nc)
         {
-            SETMSG(_text + 103432 /* "Segment identifier contains more than # characters." */, 51);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nc);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            SETMSG(__text + 103432 /* "Segment identifier contains more than # characters." */, 51);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nc);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1701,17 +1701,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        int _last1 = sidlen;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = sidlen;
+        for (i = 1; i <= __last1; i += 1)
         {
             ich = (int)(segid + i - 1)[0];
 
             if ((ich < fprint) || (ich > lprint))
             {
-                SETMSG(_text + 103488 /* "The segment identifier contains  a nonprinting character at location #." */, 71);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
-                _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+                SETMSG(__text + 103488 /* "The segment identifier contains  a nonprinting character at location #." */, 71);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
+                _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
                 *index = index_value;
                 *numfxd = numfxd_value;
                 *explct = explct_value;
@@ -1727,10 +1727,10 @@ public unsafe partial class SpiceLib
         //
         if (*nconst < 0)
         {
-            SETMSG(_text + 103560 /* "The number of constants specified was #. This number must be non-negative. Perhaps the variable was not properlyinitialized. " */, 125);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nconst);
-            SIGERR(_text + 103688 /* "SPICE(NUMCONSTANTSNEG) " */, 23);
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            SETMSG(__text + 103560 /* "The number of constants specified was #. This number must be non-negative. Perhaps the variable was not properlyinitialized. " */, 125);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nconst);
+            SIGERR(__text + 103688 /* "SPICE(NUMCONSTANTSNEG) " */, 23);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1744,10 +1744,10 @@ public unsafe partial class SpiceLib
         //
         if (pktsiz[0] <= 0)
         {
-            SETMSG(_text + 103712 /* "The size of the data packets must be positive. It was specified as #. Perhaps the input variable was not properly initialized. " */, 127);
-            _ERRINT_core(_text + 992 /* "#" */, 1, pktsiz);
-            SIGERR(_text + 103840 /* "SPICE(NONPOSPACKETSIZE)" */, 23);
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            SETMSG(__text + 103712 /* "The size of the data packets must be positive. It was specified as #. Perhaps the input variable was not properly initialized. " */, 127);
+            _ERRINT_core(__text + 992 /* "#" */, 1, pktsiz);
+            SIGERR(__text + 103840 /* "SPICE(NONPOSPACKETSIZE)" */, 23);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1761,13 +1761,13 @@ public unsafe partial class SpiceLib
         //
         if ((idxtyp_value < mnidxt) || (idxtyp_value > mxidxt))
         {
-            SETMSG(_text + 103864 /* "The index type specified was #.  This is not a valid index type. Valid types are in the range from # to #." */, 106);
-            _ERRINT_core(_text + 992 /* "#" */, 1, idxtyp);
+            SETMSG(__text + 103864 /* "The index type specified was #.  This is not a valid index type. Valid types are in the range from # to #." */, 106);
+            _ERRINT_core(__text + 992 /* "#" */, 1, idxtyp);
             idxtyp_value = *idxtyp;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mnidxt));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxidxt));
-            SIGERR(_text + 103976 /* "SPICE(UNKNOWNINDEXTYPE)" */, 23);
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mnidxt));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxidxt));
+            SIGERR(__text + 103976 /* "SPICE(UNKNOWNINDEXTYPE)" */, 23);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1781,12 +1781,12 @@ public unsafe partial class SpiceLib
         //
         if (nft_value == ftsize)
         {
-            SETMSG(_text + 104000 /* "There are already # files being written by generic segment writing routines. No more files may be written by the generic segment writers until one of those currently being written is closed via a call to SGWES." */, 210);
+            SETMSG(__text + 104000 /* "There are already # files being written by generic segment writing routines. No more files may be written by the generic segment writers until one of those currently being written is closed via a call to SGWES." */, 210);
             *nft = nft_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, nft);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nft);
             nft_value = *nft;
-            SIGERR(_text + 22936 /* "SPICE(FILETABLEFULL)" */, 20);
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            SIGERR(__text + 22936 /* "SPICE(FILETABLEFULL)" */, 20);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1824,7 +1824,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+            _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
             *index = index_value;
             *numfxd = numfxd_value;
             *explct = explct_value;
@@ -1843,7 +1843,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+                _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
                 *index = index_value;
                 *numfxd = numfxd_value;
                 *explct = explct_value;
@@ -1890,7 +1890,7 @@ public unsafe partial class SpiceLib
         index_value = nft_value;
         numfxd_value = numfxd_value + 1;
 
-        _CHKOUT_core(_text + 103256 /* "SGBWFS" */, 6);
+        _CHKOUT_core(__text + 103256 /* "SGBWFS" */, 6);
         *index = index_value;
         *numfxd = numfxd_value;
         *explct = explct_value;
@@ -1903,14 +1903,14 @@ public unsafe partial class SpiceLib
     private void _SGBWFS_scoped(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
         // SGBWFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGBWFS_core(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1929,7 +1929,7 @@ public unsafe partial class SpiceLib
     // What SGBWVS does, reached from its entry and from the cores of the project that call it.
     internal void _SGBWVS_core(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int fprint = 32;
         const int lprint = 126;
         const int mnidxt = 0;
@@ -1938,37 +1938,37 @@ public unsafe partial class SpiceLib
         const int explt = 2;
         const int exple = 3;
         const int expcls = 4;
-        byte* _state = _state_SGSEQW;
-        if (_state == null)
+        byte* __state = _state_SGSEQW;
+        if (__state == null)
         {
-            _state = _load_SGSEQW();
+            __state = _load_SGSEQW();
         }
-        int* index = (int*)(_state + 0);
-        int* lsthan = (int*)(_state + 4);
-        int* numvar = (int*)(_state + 12);
-        int* explct = (int*)(_state + 16);
-        int* fxdseg = (int*)(_state + 20);
-        double* ftrefs = (double*)(_state + 24);
-        int* ftbadr = (int*)(_state + 344);
-        int* fthan = (int*)(_state + 424);
-        int* ftityp = (int*)(_state + 504);
-        int* ftmxsz = (int*)(_state + 584);
-        int* ftncon = (int*)(_state + 664);
-        int* ftnpkt = (int*)(_state + 744);
-        int* ftnref = (int*)(_state + 824);
-        int* ftnres = (int*)(_state + 904);
-        int* ftoff = (int*)(_state + 984);
-        int* ftpksz = (int*)(_state + 1064);
-        int* nft = (int*)(_state + 1144);
-        int* ftfixd = (int*)(_state + 1148);
-        int* ftexpl = (int*)(_state + 1228);
-        byte* _locals = _region.Start + 80;
+        int* index = (int*)(__state + 0);
+        int* lsthan = (int*)(__state + 4);
+        int* numvar = (int*)(__state + 12);
+        int* explct = (int*)(__state + 16);
+        int* fxdseg = (int*)(__state + 20);
+        double* ftrefs = (double*)(__state + 24);
+        int* ftbadr = (int*)(__state + 344);
+        int* fthan = (int*)(__state + 424);
+        int* ftityp = (int*)(__state + 504);
+        int* ftmxsz = (int*)(__state + 584);
+        int* ftncon = (int*)(__state + 664);
+        int* ftnpkt = (int*)(__state + 744);
+        int* ftnref = (int*)(__state + 824);
+        int* ftnres = (int*)(__state + 904);
+        int* ftoff = (int*)(__state + 984);
+        int* ftpksz = (int*)(__state + 1064);
+        int* nft = (int*)(__state + 1144);
+        int* ftfixd = (int*)(__state + 1148);
+        int* ftexpl = (int*)(__state + 1228);
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* dummy1 = _locals;
+        byte* dummy1 = __locals;
         int begadr = 0;
         int dummy2 = 0;
         int dummy3 = 0;
@@ -1978,7 +1978,7 @@ public unsafe partial class SpiceLib
         int nd = 0;
         int ni = 0;
         int sidlen = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int idxtyp_value = *idxtyp;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2195,7 +2195,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 104216 /* "SGBWVS" */, 6);
+        _CHKIN_core(__text + 104216 /* "SGBWVS" */, 6);
 
         //
         // We need to do some sanity checks on our input arguments before we
@@ -2205,11 +2205,11 @@ public unsafe partial class SpiceLib
         // Check to see if the file attached to the handle is open for
         // writing. If not, an error is signaled.
         //
-        DAFSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DAFSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2235,10 +2235,10 @@ public unsafe partial class SpiceLib
 
             if (index_value != 0)
             {
-                SETMSG(_text + 103264 /* "A segment is already being written to the file '#'. A new segment cannot be started for this file until the current segment is finished. " */, 137);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+                SETMSG(__text + 103264 /* "A segment is already being written to the file '#'. A new segment cannot be started for this file until the current segment is finished. " */, 137);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
                 *index = index_value;
                 *numvar = numvar_value;
                 *explct = explct_value;
@@ -2262,7 +2262,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2285,10 +2285,10 @@ public unsafe partial class SpiceLib
         //
         if (sidlen > nc)
         {
-            SETMSG(_text + 103432 /* "Segment identifier contains more than # characters." */, 51);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nc);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            SETMSG(__text + 103432 /* "Segment identifier contains more than # characters." */, 51);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nc);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2297,17 +2297,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        int _last1 = sidlen;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = sidlen;
+        for (i = 1; i <= __last1; i += 1)
         {
             ich = (int)(segid + i - 1)[0];
 
             if ((ich < fprint) || (ich > lprint))
             {
-                SETMSG(_text + 103488 /* "The segment identifier contains  a nonprinting character at location #." */, 71);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
-                _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+                SETMSG(__text + 103488 /* "The segment identifier contains  a nonprinting character at location #." */, 71);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
+                _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
                 *index = index_value;
                 *numvar = numvar_value;
                 *explct = explct_value;
@@ -2323,10 +2323,10 @@ public unsafe partial class SpiceLib
         //
         if (*nconst < 0)
         {
-            SETMSG(_text + 104224 /* "The number of constants specified was #. This number must be non-negative. Perhaps the variable was not initialized. " */, 117);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nconst);
-            SIGERR(_text + 103688 /* "SPICE(NUMCONSTANTSNEG) " */, 23);
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            SETMSG(__text + 104224 /* "The number of constants specified was #. This number must be non-negative. Perhaps the variable was not initialized. " */, 117);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nconst);
+            SIGERR(__text + 103688 /* "SPICE(NUMCONSTANTSNEG) " */, 23);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2340,13 +2340,13 @@ public unsafe partial class SpiceLib
         //
         if ((idxtyp_value < mnidxt) || (idxtyp_value > mxidxt))
         {
-            SETMSG(_text + 103864 /* "The index type specified was #.  This is not a valid index type. Valid types are in the range from # to #." */, 106);
-            _ERRINT_core(_text + 992 /* "#" */, 1, idxtyp);
+            SETMSG(__text + 103864 /* "The index type specified was #.  This is not a valid index type. Valid types are in the range from # to #." */, 106);
+            _ERRINT_core(__text + 992 /* "#" */, 1, idxtyp);
             idxtyp_value = *idxtyp;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mnidxt));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxidxt));
-            SIGERR(_text + 103976 /* "SPICE(UNKNOWNINDEXTYPE)" */, 23);
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mnidxt));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxidxt));
+            SIGERR(__text + 103976 /* "SPICE(UNKNOWNINDEXTYPE)" */, 23);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2360,12 +2360,12 @@ public unsafe partial class SpiceLib
         //
         if (nft_value == ftsize)
         {
-            SETMSG(_text + 104344 /* "There are already # files being written by generic segment writing routines. No more files may be written by the generic segment writers until one of those currently being written is closed via a call to SGWES. " */, 211);
+            SETMSG(__text + 104344 /* "There are already # files being written by generic segment writing routines. No more files may be written by the generic segment writers until one of those currently being written is closed via a call to SGWES. " */, 211);
             *nft = nft_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, nft);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nft);
             nft_value = *nft;
-            SIGERR(_text + 22936 /* "SPICE(FILETABLEFULL)" */, 20);
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            SIGERR(__text + 22936 /* "SPICE(FILETABLEFULL)" */, 20);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2403,7 +2403,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+            _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
             *index = index_value;
             *numvar = numvar_value;
             *explct = explct_value;
@@ -2422,7 +2422,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+                _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
                 *index = index_value;
                 *numvar = numvar_value;
                 *explct = explct_value;
@@ -2469,7 +2469,7 @@ public unsafe partial class SpiceLib
         index_value = nft_value;
         numvar_value = numvar_value + 1;
 
-        _CHKOUT_core(_text + 104216 /* "SGBWVS" */, 6);
+        _CHKOUT_core(__text + 104216 /* "SGBWVS" */, 6);
         *index = index_value;
         *numvar = numvar_value;
         *explct = explct_value;
@@ -2482,41 +2482,41 @@ public unsafe partial class SpiceLib
     private void _SGBWVS_scoped(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
         // SGBWVS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGBWVS_core(handle, descr, segid, segid_len, nconst, @const, idxtyp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure SGWFPK ( Generic segments: Write fixed size packets. )
     public void SGWFPK(int* handle, int* npkts, double* pktdat, int* nrefs, double* refdat)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SGSEQW;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SGSEQW;
+        if (__state == null)
         {
-            _state = _load_SGSEQW();
+            __state = _load_SGSEQW();
         }
-        int* index = (int*)(_state + 0);
-        int* lsthan = (int*)(_state + 4);
-        int* numfxd = (int*)(_state + 8);
-        int* explct = (int*)(_state + 16);
-        int* fxdseg = (int*)(_state + 20);
-        double* ftrefs = (double*)(_state + 24);
-        int* fthan = (int*)(_state + 424);
-        int* ftnpkt = (int*)(_state + 744);
-        int* ftnref = (int*)(_state + 824);
-        int* ftpksz = (int*)(_state + 1064);
-        int* nft = (int*)(_state + 1144);
-        int* ftfixd = (int*)(_state + 1148);
-        int* ftexpl = (int*)(_state + 1228);
+        int* index = (int*)(__state + 0);
+        int* lsthan = (int*)(__state + 4);
+        int* numfxd = (int*)(__state + 8);
+        int* explct = (int*)(__state + 16);
+        int* fxdseg = (int*)(__state + 20);
+        double* ftrefs = (double*)(__state + 24);
+        int* fthan = (int*)(__state + 424);
+        int* ftnpkt = (int*)(__state + 744);
+        int* ftnref = (int*)(__state + 824);
+        int* ftpksz = (int*)(__state + 1064);
+        int* nft = (int*)(__state + 1144);
+        int* ftfixd = (int*)(__state + 1148);
+        int* ftexpl = (int*)(__state + 1228);
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int npkts_value = *npkts;
         int nrefs_value = *nrefs;
@@ -2790,7 +2790,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 104560 /* "SGWFPK" */, 6);
+        CHKIN(__text + 104560 /* "SGWFPK" */, 6);
 
         //
         // Check to see if this is the first time here. If it is, we have
@@ -2798,9 +2798,9 @@ public unsafe partial class SpiceLib
         //
         if (*numfxd == 0)
         {
-            SETMSG(_text + 104568 /* "No segment with fixed size packets is currently being written. This routine has been called out of order. The routine SGBWFS must be called before his routine may be called." */, 173);
-            SIGERR(_text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
-            CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+            SETMSG(__text + 104568 /* "No segment with fixed size packets is currently being written. This routine has been called out of order. The routine SGBWFS must be called before his routine may be called." */, 173);
+            SIGERR(__text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
+            CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
             *index = index_value;
             *lsthan = lsthan_value;
             *explct = explct_value;
@@ -2819,10 +2819,10 @@ public unsafe partial class SpiceLib
 
             if (index_value == 0)
             {
-                SETMSG(_text + 104744 /* "No segment with fixed size packets is associated with the file '#'. In order to write fixed size packets to a file the routine SGBWFS must be called to begin the segment." */, 170);
-                ERRHAN(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 104920 /* "SPICE(SEGMENTNOTFOUND)" */, 22);
-                CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                SETMSG(__text + 104744 /* "No segment with fixed size packets is associated with the file '#'. In order to write fixed size packets to a file the routine SGBWFS must be called to begin the segment." */, 170);
+                ERRHAN(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 104920 /* "SPICE(SEGMENTNOTFOUND)" */, 22);
+                CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -2838,7 +2838,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -2854,10 +2854,10 @@ public unsafe partial class SpiceLib
         //
         if (!(fxdseg_value != 0))
         {
-            SETMSG(_text + 104944 /* "The segment being written to the file  '#' is a variable packet size segment, not a fixed packet size segment.  The routine SGWVPK may be used to write variable size packets." */, 174);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 105120 /* "SPICE(SEGTYPECONFLICT)" */, 22);
-            CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+            SETMSG(__text + 104944 /* "The segment being written to the file  '#' is a variable packet size segment, not a fixed packet size segment.  The routine SGWVPK may be used to write variable size packets." */, 174);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 105120 /* "SPICE(SEGTYPECONFLICT)" */, 22);
+            CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
             *index = index_value;
             *lsthan = lsthan_value;
             *explct = explct_value;
@@ -2874,11 +2874,11 @@ public unsafe partial class SpiceLib
         //
         if (npkts_value <= 0)
         {
-            SETMSG(_text + 105144 /* "The number of packets to store is not positive.  The value supplied was #. Perhaps this packet count was uninitialized." */, 119);
-            ERRINT(_text + 992 /* "#" */, 1, npkts);
+            SETMSG(__text + 105144 /* "The number of packets to store is not positive.  The value supplied was #. Perhaps this packet count was uninitialized." */, 119);
+            ERRINT(__text + 992 /* "#" */, 1, npkts);
             npkts_value = *npkts;
-            SIGERR(_text + 105264 /* "SPICE(NUMPACKETSNOTPOS)" */, 23);
-            CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+            SIGERR(__text + 105264 /* "SPICE(NUMPACKETSNOTPOS)" */, 23);
+            CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
             *index = index_value;
             *lsthan = lsthan_value;
             *explct = explct_value;
@@ -2901,13 +2901,13 @@ public unsafe partial class SpiceLib
             //
             if (nrefs_value != npkts_value)
             {
-                SETMSG(_text + 105288 /* "The number of reference values supplied, #, is not compatible with explicitly indexed packets. Explicitly indexed packets require the number of reference values to equal the number of packets, in this case, #." */, 209);
-                ERRINT(_text + 992 /* "#" */, 1, nrefs);
+                SETMSG(__text + 105288 /* "The number of reference values supplied, #, is not compatible with explicitly indexed packets. Explicitly indexed packets require the number of reference values to equal the number of packets, in this case, #." */, 209);
+                ERRINT(__text + 992 /* "#" */, 1, nrefs);
                 nrefs_value = *nrefs;
-                ERRINT(_text + 992 /* "#" */, 1, npkts);
+                ERRINT(__text + 992 /* "#" */, 1, npkts);
                 npkts_value = *npkts;
-                SIGERR(_text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
-                CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                SIGERR(__text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
+                CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -2925,11 +2925,11 @@ public unsafe partial class SpiceLib
             {
                 if (ftrefs[index_value * 2 - 2] >= refdat[0])
                 {
-                    SETMSG(_text + 105536 /* "Reference values are out of order. The offending value, #, was found to be out of order. The reference values for explicitly indexed packets must be in increasing order, and the first reference value is less than or equal to the last reference value, #, from the previous addition of packets." */, 292);
-                    ERRDP(_text + 992 /* "#" */, 1, &refdat[0]);
-                    ERRDP(_text + 992 /* "#" */, 1, &ftrefs[index_value * 2 - 2]);
-                    SIGERR(_text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
-                    CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                    SETMSG(__text + 105536 /* "Reference values are out of order. The offending value, #, was found to be out of order. The reference values for explicitly indexed packets must be in increasing order, and the first reference value is less than or equal to the last reference value, #, from the previous addition of packets." */, 292);
+                    ERRDP(__text + 992 /* "#" */, 1, &refdat[0]);
+                    ERRDP(__text + 992 /* "#" */, 1, &ftrefs[index_value * 2 - 2]);
+                    SIGERR(__text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
+                    CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -2938,16 +2938,16 @@ public unsafe partial class SpiceLib
                 }
             }
 
-            int _last1 = nrefs_value;
-            for (i = 2; i <= _last1; i += 1)
+            int __last1 = nrefs_value;
+            for (i = 2; i <= __last1; i += 1)
             {
                 if (refdat[i - 1 - 1] >= refdat[i - 1])
                 {
-                    SETMSG(_text + 105856 /* "Reference values are out of order. The offending value, #, was found to be out of order for index #. The reference values for explicitly indexed packets must be in increasing order." */, 181);
-                    ERRDP(_text + 992 /* "#" */, 1, &refdat[i - 1 - 1]);
-                    ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, i - 1));
-                    SIGERR(_text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
-                    CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                    SETMSG(__text + 105856 /* "Reference values are out of order. The offending value, #, was found to be out of order for index #. The reference values for explicitly indexed packets must be in increasing order." */, 181);
+                    ERRDP(__text + 992 /* "#" */, 1, &refdat[i - 1 - 1]);
+                    ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, i - 1));
+                    SIGERR(__text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
+                    CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -2963,15 +2963,15 @@ public unsafe partial class SpiceLib
             // construct a reference directory after all of the packets have
             // been added to the segment.
             //
-            int _last2 = npkts_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = npkts_value;
+            for (i = 1; i <= __last2; i += 1)
             {
-                DAFADA(&refdat[i - 1], Arg(&_i1, 1));
+                DAFADA(&refdat[i - 1], Arg(&__i1, 1));
                 DAFADA(&pktdat[(i - 1) * ftpksz[index_value - 1] + 1 - 1], &ftpksz[index_value - 1]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                    CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3010,11 +3010,11 @@ public unsafe partial class SpiceLib
             {
                 if (nrefs_value != 2)
                 {
-                    SETMSG(_text + 106040 /* "The number of reference values supplied, #, is not compatible with implicitly indexed packets. Implicitly indexed packets require the number of reference values to be two (2)." */, 175);
-                    ERRINT(_text + 992 /* "#" */, 1, nrefs);
+                    SETMSG(__text + 106040 /* "The number of reference values supplied, #, is not compatible with implicitly indexed packets. Implicitly indexed packets require the number of reference values to be two (2)." */, 175);
+                    ERRINT(__text + 992 /* "#" */, 1, nrefs);
                     nrefs_value = *nrefs;
-                    SIGERR(_text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
-                    CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                    SIGERR(__text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
+                    CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3024,9 +3024,9 @@ public unsafe partial class SpiceLib
 
                 if (Math.Truncate(refdat[1]) != refdat[1])
                 {
-                    SETMSG(_text + 106216 /* "For implicitly indexed packets the step size must be an integer." */, 64);
-                    SIGERR(_text + 106288 /* "SPICE(REFVALNOTINTEGER)" */, 23);
-                    CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                    SETMSG(__text + 106216 /* "For implicitly indexed packets the step size must be an integer." */, 64);
+                    SIGERR(__text + 106288 /* "SPICE(REFVALNOTINTEGER)" */, 23);
+                    CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3038,11 +3038,11 @@ public unsafe partial class SpiceLib
             //
             // Add the packets to the segment.
             //
-            DAFADA(pktdat, Arg(&_i1, ftpksz[index_value - 1] * npkts_value));
+            DAFADA(pktdat, Arg(&__i1, ftpksz[index_value - 1] * npkts_value));
 
             if (FAILED())
             {
-                CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+                CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -3068,7 +3068,7 @@ public unsafe partial class SpiceLib
             ftnpkt[index_value - 1] = ftnpkt[index_value - 1] + npkts_value;
         }
 
-        CHKOUT(_text + 104560 /* "SGWFPK" */, 6);
+        CHKOUT(__text + 104560 /* "SGWFPK" */, 6);
         *index = index_value;
         *lsthan = lsthan_value;
         *explct = explct_value;
@@ -3079,30 +3079,30 @@ public unsafe partial class SpiceLib
     // $Procedure SGWVPK ( Generic segment: Write variable size packets. )
     public void SGWVPK(int* handle, int* npkts, int* pktsiz, double* pktdat, int* nrefs, double* refdat)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_SGSEQW;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SGSEQW;
+        if (__state == null)
         {
-            _state = _load_SGSEQW();
+            __state = _load_SGSEQW();
         }
-        int* index = (int*)(_state + 0);
-        int* lsthan = (int*)(_state + 4);
-        int* numvar = (int*)(_state + 12);
-        int* explct = (int*)(_state + 16);
-        int* fxdseg = (int*)(_state + 20);
-        double* ftrefs = (double*)(_state + 24);
-        int* fthan = (int*)(_state + 424);
-        int* ftmxsz = (int*)(_state + 584);
-        int* ftnpkt = (int*)(_state + 744);
-        int* ftnref = (int*)(_state + 824);
-        int* ftpksz = (int*)(_state + 1064);
-        int* nft = (int*)(_state + 1144);
-        int* ftfixd = (int*)(_state + 1148);
-        int* ftexpl = (int*)(_state + 1228);
+        int* index = (int*)(__state + 0);
+        int* lsthan = (int*)(__state + 4);
+        int* numvar = (int*)(__state + 12);
+        int* explct = (int*)(__state + 16);
+        int* fxdseg = (int*)(__state + 20);
+        double* ftrefs = (double*)(__state + 24);
+        int* fthan = (int*)(__state + 424);
+        int* ftmxsz = (int*)(__state + 584);
+        int* ftnpkt = (int*)(__state + 744);
+        int* ftnref = (int*)(__state + 824);
+        int* ftpksz = (int*)(__state + 1064);
+        int* nft = (int*)(__state + 1144);
+        int* ftfixd = (int*)(__state + 1148);
+        int* ftexpl = (int*)(__state + 1228);
         double dpksiz = 0;
         int i = 0;
         int pktpos = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int npkts_value = *npkts;
         int nrefs_value = *nrefs;
@@ -3398,7 +3398,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 106312 /* "SGWVPK" */, 6);
+        CHKIN(__text + 106312 /* "SGWVPK" */, 6);
 
         //
         // Check to see if this is the first time here. If it is, we have
@@ -3406,9 +3406,9 @@ public unsafe partial class SpiceLib
         //
         if (*numvar == 0)
         {
-            SETMSG(_text + 106320 /* "No segment with variable size packets is currently being written. This routine has been called out of order. The routine SGBWVS must be called before his routine may be called." */, 176);
-            SIGERR(_text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
-            CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+            SETMSG(__text + 106320 /* "No segment with variable size packets is currently being written. This routine has been called out of order. The routine SGBWVS must be called before his routine may be called." */, 176);
+            SIGERR(__text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
+            CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
             *index = index_value;
             *lsthan = lsthan_value;
             *explct = explct_value;
@@ -3427,10 +3427,10 @@ public unsafe partial class SpiceLib
 
             if (index_value == 0)
             {
-                SETMSG(_text + 106504 /* "No segment with variable size packets is associated with the file '#'. In order to write variable size packets to a file the routine SGBWVS must be called to begin the segment." */, 176);
-                ERRHAN(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 104920 /* "SPICE(SEGMENTNOTFOUND)" */, 22);
-                CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                SETMSG(__text + 106504 /* "No segment with variable size packets is associated with the file '#'. In order to write variable size packets to a file the routine SGBWVS must be called to begin the segment." */, 176);
+                ERRHAN(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 104920 /* "SPICE(SEGMENTNOTFOUND)" */, 22);
+                CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -3446,7 +3446,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -3462,10 +3462,10 @@ public unsafe partial class SpiceLib
         //
         if (fxdseg_value != 0)
         {
-            SETMSG(_text + 106688 /* "The segment being written to the file  '#' is a fixed packet size segment, not a variable packet size segment.  The routine SGWFPK may be used to write fixed size packets." */, 171);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 105120 /* "SPICE(SEGTYPECONFLICT)" */, 22);
-            CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+            SETMSG(__text + 106688 /* "The segment being written to the file  '#' is a fixed packet size segment, not a variable packet size segment.  The routine SGWFPK may be used to write fixed size packets." */, 171);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 105120 /* "SPICE(SEGTYPECONFLICT)" */, 22);
+            CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
             *index = index_value;
             *lsthan = lsthan_value;
             *explct = explct_value;
@@ -3483,11 +3483,11 @@ public unsafe partial class SpiceLib
         //
         if (npkts_value <= 0)
         {
-            SETMSG(_text + 105144 /* "The number of packets to store is not positive.  The value supplied was #. Perhaps this packet count was uninitialized." */, 119);
-            ERRINT(_text + 992 /* "#" */, 1, npkts);
+            SETMSG(__text + 105144 /* "The number of packets to store is not positive.  The value supplied was #. Perhaps this packet count was uninitialized." */, 119);
+            ERRINT(__text + 992 /* "#" */, 1, npkts);
             npkts_value = *npkts;
-            SIGERR(_text + 105264 /* "SPICE(NUMPACKETSNOTPOS)" */, 23);
-            CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+            SIGERR(__text + 105264 /* "SPICE(NUMPACKETSNOTPOS)" */, 23);
+            CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
             *index = index_value;
             *lsthan = lsthan_value;
             *explct = explct_value;
@@ -3510,13 +3510,13 @@ public unsafe partial class SpiceLib
             //
             if (nrefs_value != npkts_value)
             {
-                SETMSG(_text + 105288 /* "The number of reference values supplied, #, is not compatible with explicitly indexed packets. Explicitly indexed packets require the number of reference values to equal the number of packets, in this case, #." */, 209);
-                ERRINT(_text + 992 /* "#" */, 1, nrefs);
+                SETMSG(__text + 105288 /* "The number of reference values supplied, #, is not compatible with explicitly indexed packets. Explicitly indexed packets require the number of reference values to equal the number of packets, in this case, #." */, 209);
+                ERRINT(__text + 992 /* "#" */, 1, nrefs);
                 nrefs_value = *nrefs;
-                ERRINT(_text + 992 /* "#" */, 1, npkts);
+                ERRINT(__text + 992 /* "#" */, 1, npkts);
                 npkts_value = *npkts;
-                SIGERR(_text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
-                CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                SIGERR(__text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
+                CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *explct = explct_value;
@@ -3534,11 +3534,11 @@ public unsafe partial class SpiceLib
             {
                 if (ftrefs[index_value * 2 - 2] >= refdat[0])
                 {
-                    SETMSG(_text + 106864 /* "Reference values are out of order. The offending value, #, was found The reference values for explicitly to be out of order. indexed packets must be in increasing order, and the first reference value is less than or equal to the last reference value, #, from the previous addition of packets." */, 292);
-                    ERRDP(_text + 992 /* "#" */, 1, &refdat[0]);
-                    ERRDP(_text + 992 /* "#" */, 1, &ftrefs[index_value * 2 - 2]);
-                    SIGERR(_text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    SETMSG(__text + 106864 /* "Reference values are out of order. The offending value, #, was found The reference values for explicitly to be out of order. indexed packets must be in increasing order, and the first reference value is less than or equal to the last reference value, #, from the previous addition of packets." */, 292);
+                    ERRDP(__text + 992 /* "#" */, 1, &refdat[0]);
+                    ERRDP(__text + 992 /* "#" */, 1, &ftrefs[index_value * 2 - 2]);
+                    SIGERR(__text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3547,16 +3547,16 @@ public unsafe partial class SpiceLib
                 }
             }
 
-            int _last1 = nrefs_value;
-            for (i = 2; i <= _last1; i += 1)
+            int __last1 = nrefs_value;
+            for (i = 2; i <= __last1; i += 1)
             {
                 if (refdat[i - 1 - 1] >= refdat[i - 1])
                 {
-                    SETMSG(_text + 105856 /* "Reference values are out of order. The offending value, #, was found to be out of order for index #. The reference values for explicitly indexed packets must be in increasing order." */, 181);
-                    ERRDP(_text + 992 /* "#" */, 1, &refdat[i - 1 - 1]);
-                    ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, i - 1));
-                    SIGERR(_text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    SETMSG(__text + 105856 /* "Reference values are out of order. The offending value, #, was found to be out of order for index #. The reference values for explicitly indexed packets must be in increasing order." */, 181);
+                    ERRDP(__text + 992 /* "#" */, 1, &refdat[i - 1 - 1]);
+                    ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, i - 1));
+                    SIGERR(__text + 105832 /* "SPICE(UNORDEREDREFS)" */, 20);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3568,16 +3568,16 @@ public unsafe partial class SpiceLib
             //
             // Check the packet size to be sure that it is positive.
             //
-            int _last2 = npkts_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = npkts_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 if (pktsiz[i - 1] <= 0)
                 {
-                    SETMSG(_text + 107160 /* "The packet size for packet # was not positive. It had a value of #. All packet sizes must be greater then zero." */, 111);
-                    ERRINT(_text + 992 /* "#" */, 1, &i);
-                    ERRINT(_text + 992 /* "#" */, 1, &pktsiz[i - 1]);
-                    SIGERR(_text + 103840 /* "SPICE(NONPOSPACKETSIZE)" */, 23);
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    SETMSG(__text + 107160 /* "The packet size for packet # was not positive. It had a value of #. All packet sizes must be greater then zero." */, 111);
+                    ERRINT(__text + 992 /* "#" */, 1, &i);
+                    ERRINT(__text + 992 /* "#" */, 1, &pktsiz[i - 1]);
+                    SIGERR(__text + 103840 /* "SPICE(NONPOSPACKETSIZE)" */, 23);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3595,18 +3595,18 @@ public unsafe partial class SpiceLib
             //
             pktpos = 1;
 
-            int _last3 = npkts_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = npkts_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 dpksiz = (double)pktsiz[i - 1];
 
-                DAFADA(&refdat[i - 1], Arg(&_i1, 1));
-                DAFADA(&dpksiz, Arg(&_i1, 1));
+                DAFADA(&refdat[i - 1], Arg(&__i1, 1));
+                DAFADA(&dpksiz, Arg(&__i1, 1));
                 DAFADA(&pktdat[pktpos - 1], &pktsiz[i - 1]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3655,11 +3655,11 @@ public unsafe partial class SpiceLib
             {
                 if (nrefs_value != 2)
                 {
-                    SETMSG(_text + 106040 /* "The number of reference values supplied, #, is not compatible with implicitly indexed packets. Implicitly indexed packets require the number of reference values to be two (2)." */, 175);
-                    ERRINT(_text + 992 /* "#" */, 1, nrefs);
+                    SETMSG(__text + 106040 /* "The number of reference values supplied, #, is not compatible with implicitly indexed packets. Implicitly indexed packets require the number of reference values to be two (2)." */, 175);
+                    ERRINT(__text + 992 /* "#" */, 1, nrefs);
                     nrefs_value = *nrefs;
-                    SIGERR(_text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    SIGERR(__text + 105504 /* "SPICE(INCOMPATIBLENUMREF)" */, 25);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3669,9 +3669,9 @@ public unsafe partial class SpiceLib
 
                 if (Math.Truncate(refdat[1]) != refdat[1])
                 {
-                    SETMSG(_text + 106216 /* "For implicitly indexed packets the step size must be an integer." */, 64);
-                    SIGERR(_text + 106288 /* "SPICE(REFVALNOTINTEGER)" */, 23);
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    SETMSG(__text + 106216 /* "For implicitly indexed packets the step size must be an integer." */, 64);
+                    SIGERR(__text + 106288 /* "SPICE(REFVALNOTINTEGER)" */, 23);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3686,17 +3686,17 @@ public unsafe partial class SpiceLib
             //
             pktpos = 1;
 
-            int _last4 = npkts_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = npkts_value;
+            for (i = 1; i <= __last4; i += 1)
             {
                 dpksiz = (double)pktsiz[i - 1];
 
-                DAFADA(&dpksiz, Arg(&_i1, 1));
+                DAFADA(&dpksiz, Arg(&__i1, 1));
                 DAFADA(&pktdat[pktpos - 1], &pktsiz[i - 1]);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+                    CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *explct = explct_value;
@@ -3726,7 +3726,7 @@ public unsafe partial class SpiceLib
             ftnpkt[index_value - 1] = ftnpkt[index_value - 1] + npkts_value;
         }
 
-        CHKOUT(_text + 106312 /* "SGWVPK" */, 6);
+        CHKOUT(__text + 106312 /* "SGWVPK" */, 6);
         *index = index_value;
         *lsthan = lsthan_value;
         *explct = explct_value;
@@ -3749,51 +3749,51 @@ public unsafe partial class SpiceLib
     // What SGWES does, reached from its entry and from the cores of the project that call it.
     internal void _SGWES_core(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dirsiz = 100;
         const int mxmeta = 17;
-        byte* _state = _state_SGSEQW;
-        if (_state == null)
+        byte* __state = _state_SGSEQW;
+        if (__state == null)
         {
-            _state = _load_SGSEQW();
+            __state = _load_SGSEQW();
         }
-        int* index = (int*)(_state + 0);
-        int* lsthan = (int*)(_state + 4);
-        int* numfxd = (int*)(_state + 8);
-        int* numvar = (int*)(_state + 12);
-        int* explct = (int*)(_state + 16);
-        int* fxdseg = (int*)(_state + 20);
-        double* ftrefs = (double*)(_state + 24);
-        int* ftbadr = (int*)(_state + 344);
-        int* fthan = (int*)(_state + 424);
-        int* ftityp = (int*)(_state + 504);
-        int* ftmxsz = (int*)(_state + 584);
-        int* ftncon = (int*)(_state + 664);
-        int* ftnpkt = (int*)(_state + 744);
-        int* ftnref = (int*)(_state + 824);
-        int* ftnres = (int*)(_state + 904);
-        int* ftoff = (int*)(_state + 984);
-        int* ftpksz = (int*)(_state + 1064);
-        int* nft = (int*)(_state + 1144);
-        int* ftfixd = (int*)(_state + 1148);
-        int* ftexpl = (int*)(_state + 1228);
-        byte* _locals = _region.Start + 1160;
+        int* index = (int*)(__state + 0);
+        int* lsthan = (int*)(__state + 4);
+        int* numfxd = (int*)(__state + 8);
+        int* numvar = (int*)(__state + 12);
+        int* explct = (int*)(__state + 16);
+        int* fxdseg = (int*)(__state + 20);
+        double* ftrefs = (double*)(__state + 24);
+        int* ftbadr = (int*)(__state + 344);
+        int* fthan = (int*)(__state + 424);
+        int* ftityp = (int*)(__state + 504);
+        int* ftmxsz = (int*)(__state + 584);
+        int* ftncon = (int*)(__state + 664);
+        int* ftnpkt = (int*)(__state + 744);
+        int* ftnref = (int*)(__state + 824);
+        int* ftnres = (int*)(__state + 904);
+        int* ftoff = (int*)(__state + 984);
+        int* ftpksz = (int*)(__state + 1064);
+        int* nft = (int*)(__state + 1144);
+        int* ftfixd = (int*)(__state + 1148);
+        int* ftexpl = (int*)(__state + 1228);
+        byte* __locals = _region.Start + 1160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[208];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[208];
+            __locals = __onStack;
         }
-        double* xmeta = (double*)_locals;
+        double* xmeta = (double*)__locals;
         double myref = 0;
         double myaddr = 0;
         double mysize = 0;
         int i = 0;
-        int* meta = (int*)(_locals + 136);
+        int* meta = (int*)(__locals + 136);
         int pktadr = 0;
         int refadr = 0;
         int size = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int index_value = *index;
         int lsthan_value = *lsthan;
@@ -3968,7 +3968,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 107272 /* "SGWES" */, 5);
+        _CHKIN_core(__text + 107272 /* "SGWES" */, 5);
 
         //
         // Check to see if we have any fixed or variable segments being
@@ -3976,9 +3976,9 @@ public unsafe partial class SpiceLib
         //
         if (nft_value == 0)
         {
-            SETMSG(_text + 107280 /* "No segment is currently being written. This routine has been called out of order. One of the routines SGBWFS or SGBWVS must be called before his routine may be called." */, 167);
-            SIGERR(_text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
-            _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+            SETMSG(__text + 107280 /* "No segment is currently being written. This routine has been called out of order. One of the routines SGBWFS or SGBWVS must be called before his routine may be called." */, 167);
+            SIGERR(__text + 103408 /* "SPICE(CALLEDOUTOFORDER)" */, 23);
+            _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
             *index = index_value;
             *lsthan = lsthan_value;
             *numfxd = numfxd_value;
@@ -4002,10 +4002,10 @@ public unsafe partial class SpiceLib
 
             if (index_value == 0)
             {
-                SETMSG(_text + 107448 /* "No segment is associated with the file '#'. In order to write packets to a segment one of the routines SGBWFS or SGBWVS must be called to begin a segment." */, 154);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 104920 /* "SPICE(SEGMENTNOTFOUND)" */, 22);
-                _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                SETMSG(__text + 107448 /* "No segment is associated with the file '#'. In order to write packets to a segment one of the routines SGBWFS or SGBWVS must be called to begin a segment." */, 154);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 104920 /* "SPICE(SEGMENTNOTFOUND)" */, 22);
+                _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *numfxd = numfxd_value;
@@ -4024,7 +4024,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                 *index = index_value;
                 *lsthan = lsthan_value;
                 *numfxd = numfxd_value;
@@ -4071,15 +4071,15 @@ public unsafe partial class SpiceLib
                 //    when they were written, and copy them into the
                 //    reference area.
                 //
-                int _last1 = ftnpkt[index_value - 1];
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = ftnpkt[index_value - 1];
+                for (i = 1; i <= __last1; i += 1)
                 {
                     DAFGDA(handle, &refadr, &refadr, &myref);
-                    DAFADA(&myref, Arg(&_i1, 1));
+                    DAFADA(&myref, Arg(&__i1, 1));
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                        _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                         *index = index_value;
                         *lsthan = lsthan_value;
                         *numfxd = numfxd_value;
@@ -4102,15 +4102,15 @@ public unsafe partial class SpiceLib
                     refadr = ftbadr[index_value - 1] + ftncon[index_value - 1];
                     refadr = refadr + ftnpkt[index_value - 1] * size + dirsiz - 1;
 
-                    int _last2 = (ftnref[index_value - 1] - 1) / dirsiz;
-                    for (i = 1; i <= _last2; i += 1)
+                    int __last2 = (ftnref[index_value - 1] - 1) / dirsiz;
+                    for (i = 1; i <= __last2; i += 1)
                     {
                         DAFGDA(handle, &refadr, &refadr, &myref);
-                        DAFADA(&myref, Arg(&_i1, 1));
+                        DAFADA(&myref, Arg(&__i1, 1));
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                            _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                             *index = index_value;
                             *lsthan = lsthan_value;
                             *numfxd = numfxd_value;
@@ -4172,15 +4172,15 @@ public unsafe partial class SpiceLib
                 //    fake beginning for an extra packet so that we can easily
                 //    compute the size of the last packet.
                 //
-                int _last3 = ftnpkt[index_value - 1];
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = ftnpkt[index_value - 1];
+                for (i = 1; i <= __last3; i += 1)
                 {
-                    DAFGDA(handle, Arg(&_i1, pktadr - 1), Arg(&_i2, pktadr - 1), &mysize);
-                    DAFADA(&myaddr, Arg(&_i1, 1));
+                    DAFGDA(handle, Arg(&__i1, pktadr - 1), Arg(&__i2, pktadr - 1), &mysize);
+                    DAFADA(&myaddr, Arg(&__i1, 1));
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                        _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                         *index = index_value;
                         *lsthan = lsthan_value;
                         *numfxd = numfxd_value;
@@ -4202,11 +4202,11 @@ public unsafe partial class SpiceLib
                 //
                 myaddr = myaddr;
 
-                DAFADA(&myaddr, Arg(&_i1, 1));
+                DAFADA(&myaddr, Arg(&__i1, 1));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                    _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *numfxd = numfxd_value;
@@ -4224,16 +4224,16 @@ public unsafe partial class SpiceLib
                 //
                 refadr = ftbadr[index_value - 1] + ftncon[index_value - 1];
 
-                int _last4 = ftnpkt[index_value - 1];
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = ftnpkt[index_value - 1];
+                for (i = 1; i <= __last4; i += 1)
                 {
                     DAFGDA(handle, &refadr, &refadr, &myref);
-                    DAFGDA(handle, Arg(&_i1, refadr + 1), Arg(&_i2, refadr + 1), &mysize);
-                    DAFADA(&myref, Arg(&_i1, 1));
+                    DAFGDA(handle, Arg(&__i1, refadr + 1), Arg(&__i2, refadr + 1), &mysize);
+                    DAFADA(&myref, Arg(&__i1, 1));
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                        _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                         *index = index_value;
                         *lsthan = lsthan_value;
                         *numfxd = numfxd_value;
@@ -4263,15 +4263,15 @@ public unsafe partial class SpiceLib
                     refadr = refadr + ftnpkt[index_value - 1] + 1;
                     refadr = refadr + dirsiz - 1;
 
-                    int _last5 = (ftnref[index_value - 1] - 1) / dirsiz;
-                    for (i = 1; i <= _last5; i += 1)
+                    int __last5 = (ftnref[index_value - 1] - 1) / dirsiz;
+                    for (i = 1; i <= __last5; i += 1)
                     {
                         DAFGDA(handle, &refadr, &refadr, &myref);
-                        DAFADA(&myref, Arg(&_i1, 1));
+                        DAFADA(&myref, Arg(&__i1, 1));
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                            _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                             *index = index_value;
                             *lsthan = lsthan_value;
                             *numfxd = numfxd_value;
@@ -4325,7 +4325,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                    _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *numfxd = numfxd_value;
@@ -4382,15 +4382,15 @@ public unsafe partial class SpiceLib
                 //    fake beginning for an extra packet so that we can easily
                 //    compute the size of the last packet.
                 //
-                int _last6 = ftnpkt[index_value - 1];
-                for (i = 1; i <= _last6; i += 1)
+                int __last6 = ftnpkt[index_value - 1];
+                for (i = 1; i <= __last6; i += 1)
                 {
-                    DAFGDA(handle, Arg(&_i1, pktadr - 1), Arg(&_i2, pktadr - 1), &mysize);
-                    DAFADA(&myaddr, Arg(&_i1, 1));
+                    DAFGDA(handle, Arg(&__i1, pktadr - 1), Arg(&__i2, pktadr - 1), &mysize);
+                    DAFADA(&myaddr, Arg(&__i1, 1));
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                        _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                         *index = index_value;
                         *lsthan = lsthan_value;
                         *numfxd = numfxd_value;
@@ -4412,11 +4412,11 @@ public unsafe partial class SpiceLib
                 //
                 myaddr = (double)(pktadr - ftbadr[index_value - 1]);
 
-                DAFADA(&myaddr, Arg(&_i1, 1));
+                DAFADA(&myaddr, Arg(&__i1, 1));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+                    _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
                     *index = index_value;
                     *lsthan = lsthan_value;
                     *numfxd = numfxd_value;
@@ -4458,7 +4458,7 @@ public unsafe partial class SpiceLib
             xmeta[i - 1] = (double)meta[i - 1];
         }
 
-        DAFADA(xmeta, Arg(&_i1, mxmeta));
+        DAFADA(xmeta, Arg(&__i1, mxmeta));
 
         //
         // End the segment.
@@ -4467,7 +4467,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+            _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
             *index = index_value;
             *lsthan = lsthan_value;
             *numfxd = numfxd_value;
@@ -4484,8 +4484,8 @@ public unsafe partial class SpiceLib
         //
         nft_value = nft_value - 1;
 
-        int _last8 = nft_value;
-        for (i = index_value; i <= _last8; i += 1)
+        int __last8 = nft_value;
+        for (i = index_value; i <= __last8; i += 1)
         {
             ftbadr[i - 1] = ftbadr[i + 1 - 1];
             fthan[i - 1] = fthan[i + 1 - 1];
@@ -4509,7 +4509,7 @@ public unsafe partial class SpiceLib
             numvar_value = numvar_value - 1;
         }
 
-        _CHKOUT_core(_text + 107272 /* "SGWES" */, 5);
+        _CHKOUT_core(__text + 107272 /* "SGWES" */, 5);
         *index = index_value;
         *lsthan = lsthan_value;
         *numfxd = numfxd_value;
@@ -4524,14 +4524,14 @@ public unsafe partial class SpiceLib
     private void _SGWES_scoped(int* handle)
     {
         // SGWES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGWES_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -79,33 +79,33 @@ public unsafe partial class TSpiceMain
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         int body = 0;
         int center = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* frame = _locals + 80;
+        byte* frame = __locals + 80;
         int refcod = 0;
         int type = 0;
         double first = 0;
         double last = 0;
-        double* descr = (double*)_locals;
-        double* dps = (double*)(_locals + 40);
-        int* nums = (int*)(_locals + 56);
-        byte* chtmp = _locals + 88;
+        double* descr = (double*)__locals;
+        double* dps = (double*)(__locals + 40);
+        int* nums = (int*)(__locals + 56);
+        byte* chtmp = __locals + 88;
         double dptmp1 = 0;
         double dptmp2 = 0;
         int intmp = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        _TestUtil.TOPEN(_text + 362800 /* "F_SPKPDS" */, 8);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        _TestUtil.TOPEN(__text + 362800 /* "F_SPKPDS" */, 8);
 
         //
         // Set up a legitimate set of inputs and then corrupt them
@@ -113,7 +113,7 @@ public unsafe partial class TSpiceMain
         //
         body = 399;
         center = 3;
-        Assign(frame, 8, _text /* "J2000" */, 5);
+        Assign(frame, 8, __text /* "J2000" */, 5);
         refcod = 1;
         type = 3;
         first = -1000000.0;
@@ -125,37 +125,37 @@ public unsafe partial class TSpiceMain
         // done with a test case so that we only have to modify a single
         // term in the next test case.
         //
-        _TestUtil.TCASE(_text + 362816 /* "Exception: Ephemeris for Solar System Barycenter" */, 48);
+        _TestUtil.TCASE(__text + 362816 /* "Exception: Ephemeris for Solar System Barycenter" */, 48);
 
         intmp = body;
         body = 0;
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 362872 /* "SPICE(BARYCENTEREPHEM)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 362872 /* "SPICE(BARYCENTEREPHEM)" */, 22, ok);
 
         body = intmp;
 
-        _TestUtil.TCASE(_text + 362896 /* "Exception: Body and Center the same." */, 36);
+        _TestUtil.TCASE(__text + 362896 /* "Exception: Body and Center the same." */, 36);
 
         intmp = center;
         center = body;
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 362936 /* "SPICE(BODYANDCENTERSAME)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 362936 /* "SPICE(BODYANDCENTERSAME)" */, 24, ok);
 
         center = intmp;
 
-        _TestUtil.TCASE(_text + 362968 /* "Exception: Invalid Reference Frame" */, 34);
+        _TestUtil.TCASE(__text + 362968 /* "Exception: Invalid Reference Frame" */, 34);
 
         Assign(chtmp, 8, frame, 8);
-        Assign(frame, 8, _text + 363008 /* "J3000" */, 5);
+        Assign(frame, 8, __text + 363008 /* "J3000" */, 5);
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
 
         Assign(frame, 8, chtmp, 8);
 
-        _TestUtil.TCASE(_text + 363016 /* "Exception: Start and Stop times out of order" */, 44);
+        _TestUtil.TCASE(__text + 363016 /* "Exception: Start and Stop times out of order" */, 44);
 
         dptmp1 = first;
         dptmp2 = last;
@@ -164,44 +164,44 @@ public unsafe partial class TSpiceMain
         last = -1000000.0;
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
 
         first = dptmp1;
         last = dptmp2;
 
-        _TestUtil.TCASE(_text + 363064 /* "Exception: Unknown SPK data type 1001." */, 38);
+        _TestUtil.TCASE(__text + 363064 /* "Exception: Unknown SPK data type 1001." */, 38);
 
         intmp = type;
         type = 1001;
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 363104 /* "SPICE(UNKNOWNSPKTYPE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 363104 /* "SPICE(UNKNOWNSPKTYPE)" */, 21, ok);
 
         type = intmp;
 
-        _TestUtil.TCASE(_text + 363128 /* "Exception: Unknown SPK data type 0." */, 35);
+        _TestUtil.TCASE(__text + 363128 /* "Exception: Unknown SPK data type 0." */, 35);
 
         intmp = type;
         type = 0;
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 363104 /* "SPICE(UNKNOWNSPKTYPE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 363104 /* "SPICE(UNKNOWNSPKTYPE)" */, 21, ok);
 
         type = intmp;
 
-        _TestUtil.TCASE(_text + 363168 /* "Check Contents of descriptor" */, 28);
+        _TestUtil.TCASE(__text + 363168 /* "Check Contents of descriptor" */, 28);
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dps, nums);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dps, nums);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 127952 /* "FIRST" */, 5, &first, _text + 1192 /* "=" */, 1, &dps[0], Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &dps[1], Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 127952 /* "FIRST" */, 5, &first, __text + 1192 /* "=" */, 1, &dps[0], Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 127960 /* "LAST" */, 4, &last, __text + 1192 /* "=" */, 1, &dps[1], Arg(&__d1, 0.0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 343008 /* "BODY" */, 4, &body, _text + 1192 /* "=" */, 1, &nums[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 180464 /* "CENTER" */, 6, &center, _text + 1192 /* "=" */, 1, &nums[1], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 363200 /* "REFCOD" */, 6, &refcod, _text + 1192 /* "=" */, 1, &nums[2], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 277576 /* "TYPE" */, 4, &type, _text + 1192 /* "=" */, 1, &nums[3], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 343008 /* "BODY" */, 4, &body, __text + 1192 /* "=" */, 1, &nums[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 180464 /* "CENTER" */, 6, &center, __text + 1192 /* "=" */, 1, &nums[1], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 363200 /* "REFCOD" */, 6, &refcod, __text + 1192 /* "=" */, 1, &nums[2], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 277576 /* "TYPE" */, 4, &type, __text + 1192 /* "=" */, 1, &nums[3], Arg(&__i1, 0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -211,14 +211,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKPDS_scoped(int* ok)
     {
         // F_SPKPDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKPDS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

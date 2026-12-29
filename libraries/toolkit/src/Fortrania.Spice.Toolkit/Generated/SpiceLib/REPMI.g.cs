@@ -306,14 +306,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 374784;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* substr = _locals;
+        byte* substr = __locals;
         int mrknbf = 0;
         int mrknbl = 0;
         int mrkpsb = 0;
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
         //
         // If MARKER is blank, no substitution is possible.
         //
-        if (IsEqual(marker, marker_len, _text + 488 /* " " */, 1))
+        if (IsEqual(marker, marker_len, __text + 488 /* " " */, 1))
         {
             Assign(@out, out_len, @in, in_len);
             return;
@@ -361,14 +361,14 @@ public unsafe partial class SpiceLib
     private void _REPMI_scoped(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* @out, int out_len)
     {
         // REPMI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPMI_core(@in, in_len, marker, marker_len, value, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

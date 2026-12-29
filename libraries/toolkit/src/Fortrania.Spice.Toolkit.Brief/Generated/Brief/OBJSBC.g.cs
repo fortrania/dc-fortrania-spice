@@ -78,8 +78,8 @@ public unsafe partial class BriefMain
         OBJCMP(objlis);
         n = OBJACT(objlis);
 
-        int _last1 = n + 1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n + 1;
+        for (i = 1; i <= __last1; i += 1)
         {
             OBJNTH(objlis, &i, obj, found);
             found_value = *found;

@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -371,7 +371,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 9072 /* "CKE06" */, 5);
+        CHKIN(__text + 9072 /* "CKE06" */, 5);
 
         //
         // Given that our nominally type 6 input record is actually a
@@ -380,7 +380,7 @@ public unsafe partial class SpiceLib
         //
         CKE05(needav, record, cmat, av, clkout);
 
-        CHKOUT(_text + 9072 /* "CKE06" */, 5);
+        CHKOUT(__text + 9072 /* "CKE06" */, 5);
         return;
     }
 }

@@ -309,7 +309,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int i = 0;
         int j = 0;
@@ -324,7 +324,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 148672 /* "WNFLTD" */, 6);
+        CHKIN(__text + 148672 /* "WNFLTD" */, 6);
 
         //
         // Get the cardinality of the window. (The size is not important;
@@ -354,7 +354,7 @@ public unsafe partial class SpiceLib
 
         SCARDD(&i, window);
 
-        CHKOUT(_text + 148672 /* "WNFLTD" */, 6);
+        CHKOUT(__text + 148672 /* "WNFLTD" */, 6);
         return;
     }
 }

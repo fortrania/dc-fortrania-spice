@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2PARS()
     {
-        byte* _state = _stateMemory.Allocate(12552);
-        int* first = (int*)(_state + 12540);
+        byte* __state = _stateMemory.Allocate(12552);
+        int* first = (int*)(__state + 12540);
         first[0] = 1;
-        _state_M2PARS = _state;
-        return _state;
+        _state_M2PARS = __state;
+        return __state;
     }
 
     // $Procedure M2PARS ( META/2 --- Parsing utility. )
@@ -296,19 +296,19 @@ public unsafe partial class Support
     {
         const int mxname = 100;
         const int mxvals = 400;
-        byte* _state = _state_M2PARS;
-        if (_state == null)
+        byte* __state = _state_M2PARS;
+        if (__state == null)
         {
-            _state = _load_M2PARS();
+            __state = _load_M2PARS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 3392);
-        int* vals = (int*)(_state + 3816);
-        byte* anames = _state + 5440;
-        int* aptrs = (int*)(_state + 8832);
-        int* avals = (int*)(_state + 9256);
-        int* first = (int*)(_state + 12540);
-        int _i1 = 0;
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 3392);
+        int* vals = (int*)(__state + 3816);
+        byte* anames = __state + 5440;
+        int* aptrs = (int*)(__state + 8832);
+        int* avals = (int*)(__state + 9256);
+        int* first = (int*)(__state + 12540);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -462,16 +462,16 @@ public unsafe partial class Support
             //
             // Initialize the keepers table.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, mxname), names, 32);
-            _SpiceLib.SSIZEI(Arg(&_i1, mxname), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, mxvals), vals);
+            _SpiceLib.SSIZEC(Arg(&__i1, mxname), names, 32);
+            _SpiceLib.SSIZEI(Arg(&__i1, mxname), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, mxvals), vals);
 
             //
             // Initialize the accumulation table
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, mxname), anames, 32);
-            _SpiceLib.SSIZEI(Arg(&_i1, mxname), aptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, mxvals), avals);
+            _SpiceLib.SSIZEC(Arg(&__i1, mxname), anames, 32);
+            _SpiceLib.SSIZEI(Arg(&__i1, mxname), aptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, mxvals), avals);
         }
 
         //
@@ -489,19 +489,19 @@ public unsafe partial class Support
     {
         const int mxname = 100;
         const int mxvals = 400;
-        byte* _state = _state_M2PARS;
-        if (_state == null)
+        byte* __state = _state_M2PARS;
+        if (__state == null)
         {
-            _state = _load_M2PARS();
+            __state = _load_M2PARS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 3392);
-        int* vals = (int*)(_state + 3816);
-        byte* anames = _state + 5440;
-        int* aptrs = (int*)(_state + 8832);
-        int* avals = (int*)(_state + 9256);
-        int* first = (int*)(_state + 12540);
-        int _i1 = 0;
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 3392);
+        int* vals = (int*)(__state + 3816);
+        byte* anames = __state + 5440;
+        int* aptrs = (int*)(__state + 8832);
+        int* avals = (int*)(__state + 9256);
+        int* first = (int*)(__state + 12540);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -622,16 +622,16 @@ public unsafe partial class Support
         //
         // Initialize the keepers table.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, mxname), names, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, mxname), ptrs);
-        _SpiceLib.SSIZEI(Arg(&_i1, mxvals), vals);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxname), names, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, mxname), ptrs);
+        _SpiceLib.SSIZEI(Arg(&__i1, mxvals), vals);
 
         //
         // Initialize the accumulation table
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, mxname), anames, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, mxname), aptrs);
-        _SpiceLib.SSIZEI(Arg(&_i1, mxvals), avals);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxname), anames, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, mxname), aptrs);
+        _SpiceLib.SSIZEI(Arg(&__i1, mxvals), avals);
 
         return;
     }
@@ -641,19 +641,19 @@ public unsafe partial class Support
     {
         const int mxname = 100;
         const int mxvals = 400;
-        byte* _state = _state_M2PARS;
-        if (_state == null)
+        byte* __state = _state_M2PARS;
+        if (__state == null)
         {
-            _state = _load_M2PARS();
+            __state = _load_M2PARS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 3392);
-        int* vals = (int*)(_state + 3816);
-        byte* anames = _state + 5440;
-        int* aptrs = (int*)(_state + 8832);
-        int* avals = (int*)(_state + 9256);
-        int* first = (int*)(_state + 12540);
-        int _i1 = 0;
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 3392);
+        int* vals = (int*)(__state + 3816);
+        byte* anames = __state + 5440;
+        int* aptrs = (int*)(__state + 8832);
+        int* avals = (int*)(__state + 9256);
+        int* first = (int*)(__state + 12540);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -783,17 +783,17 @@ public unsafe partial class Support
             //
             // Initialize the keepers table.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, mxname), names, 32);
-            _SpiceLib.SSIZEI(Arg(&_i1, mxname), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, mxvals), vals);
+            _SpiceLib.SSIZEC(Arg(&__i1, mxname), names, 32);
+            _SpiceLib.SSIZEI(Arg(&__i1, mxname), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, mxvals), vals);
         }
 
         //
         // Initialize the accumulation table
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, mxname), anames, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, mxname), aptrs);
-        _SpiceLib.SSIZEI(Arg(&_i1, mxvals), avals);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxname), anames, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, mxname), aptrs);
+        _SpiceLib.SSIZEI(Arg(&__i1, mxvals), avals);
 
         *first = first_value;
         return;
@@ -802,22 +802,22 @@ public unsafe partial class Support
     // $Procedure M2KEEP ( META/2 --- Keep temporary parse table values )
     public void M2KEEP()
     {
-        byte* _state = _state_M2PARS;
-        if (_state == null)
+        byte* __state = _state_M2PARS;
+        if (__state == null)
         {
-            _state = _load_M2PARS();
+            __state = _load_M2PARS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 3392);
-        int* vals = (int*)(_state + 3816);
-        byte* anames = _state + 5440;
-        int* aptrs = (int*)(_state + 8832);
-        int* avals = (int*)(_state + 9256);
-        int* i = (int*)(_state + 10888);
-        byte* myname = _state + 10904;
-        int* temp = (int*)(_state + 10936);
-        int* total = (int*)(_state + 12536);
-        int* gotit = (int*)(_state + 12544);
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 3392);
+        int* vals = (int*)(__state + 3816);
+        byte* anames = __state + 5440;
+        int* aptrs = (int*)(__state + 8832);
+        int* avals = (int*)(__state + 9256);
+        int* i = (int*)(__state + 10888);
+        byte* myname = __state + 10904;
+        int* temp = (int*)(__state + 10936);
+        int* total = (int*)(__state + 12536);
+        int* gotit = (int*)(__state + 12544);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int gotit_value = *gotit;
@@ -940,8 +940,8 @@ public unsafe partial class Support
         //
         // For each entry in the accumulation table...
         //
-        int _last1 = _SpiceLib.CARDC(anames, 32);
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = _SpiceLib.CARDC(anames, 32);
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // Find out its name,
@@ -974,17 +974,17 @@ public unsafe partial class Support
     // $Procedure M2VGET ( META/2 --- Get variable )
     public void M2VGET(byte* name, int name_len, int* nth, int* found, int* b, int* e)
     {
-        byte* _state = _state_M2PARS;
-        if (_state == null)
+        byte* __state = _state_M2PARS;
+        if (__state == null)
         {
-            _state = _load_M2PARS();
+            __state = _load_M2PARS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 3392);
-        int* vals = (int*)(_state + 3816);
-        int* begend = (int*)(_state + 10880);
-        int* j = (int*)(_state + 10892);
-        int* k = (int*)(_state + 10896);
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 3392);
+        int* vals = (int*)(__state + 3816);
+        int* begend = (int*)(__state + 10880);
+        int* j = (int*)(__state + 10892);
+        int* k = (int*)(__state + 10896);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nth_value = *nth;
 
@@ -1200,15 +1200,15 @@ public unsafe partial class Support
     // $Procedure M2VSIZ ( META/2 --- matched variable template size )
     public void M2VSIZ(byte* name, int name_len, int* size)
     {
-        byte* _state = _state_M2PARS;
-        if (_state == null)
+        byte* __state = _state_M2PARS;
+        if (__state == null)
         {
-            _state = _load_M2PARS();
+            __state = _load_M2PARS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 3392);
-        int* vals = (int*)(_state + 3816);
-        int* total = (int*)(_state + 12536);
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 3392);
+        int* vals = (int*)(__state + 3816);
+        int* total = (int*)(__state + 12536);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int total_value = *total;
 

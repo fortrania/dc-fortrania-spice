@@ -408,14 +408,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 18704;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 18704;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
+        byte* errmsg = __locals;
         int ptr = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
@@ -425,7 +425,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 126152 /* "SRFSCC" */, 6);
+        _CHKIN_core(__text + 126152 /* "SRFSCC" */, 6);
 
         //
         // No result has been found yet.
@@ -442,7 +442,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 126152 /* "SRFSCC" */, 6);
+            _CHKOUT_core(__text + 126152 /* "SRFSCC" */, 6);
             *found = found_value;
             return;
         }
@@ -468,7 +468,7 @@ public unsafe partial class SpiceLib
         //
         // CODE and FOUND are set.
         //
-        _CHKOUT_core(_text + 126152 /* "SRFSCC" */, 6);
+        _CHKOUT_core(__text + 126152 /* "SRFSCC" */, 6);
         *found = found_value;
         return;
     }
@@ -477,14 +477,14 @@ public unsafe partial class SpiceLib
     private void _SRFSCC_scoped(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
         // SRFSCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFSCC_core(srfstr, srfstr_len, bodyid, code, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

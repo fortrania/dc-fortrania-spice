@@ -79,9 +79,9 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxfrm = 1013;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Brief_I/O
         //
@@ -167,7 +167,7 @@ public unsafe partial class SpiceLib
         // signaled, so it does not return upon entry after a SPICE error
         // occurs.
         //
-        CHKIN(_text + 246200 /* "ZZSWFCLN" */, 8);
+        CHKIN(__text + 246200 /* "ZZSWFCLN" */, 8);
 
         *framat = 0;
 
@@ -175,10 +175,10 @@ public unsafe partial class SpiceLib
         // Both of the following routines will execute even when a SPICE
         // error condition exists.
         //
-        CLEARI(Arg(&_i1, maxfrm), basbeg);
-        ZZHSIINI(Arg(&_i1, maxfrm), hdfram, frpool);
+        CLEARI(Arg(&__i1, maxfrm), basbeg);
+        ZZHSIINI(Arg(&__i1, maxfrm), hdfram, frpool);
 
-        CHKOUT(_text + 246200 /* "ZZSWFCLN" */, 8);
+        CHKOUT(__text + 246200 /* "ZZSWFCLN" */, 8);
         return;
     }
 }

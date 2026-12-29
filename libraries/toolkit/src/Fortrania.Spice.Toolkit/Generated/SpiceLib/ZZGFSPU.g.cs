@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFSPU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(240);
-        byte* svshap = _state + 176;
-        byte* @ref = _state + 170;
-        Assign(svshap, 32, _text + 70240 /* "POINT" */, 5);
-        Assign(svshap + 32, 32, _text + 212448 /* "SPHERE" */, 6);
-        Assign(@ref, 5, _text + 2944 /* "J2000" */, 5);
-        _state_ZZGFSPU = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(240);
+        byte* svshap = __state + 176;
+        byte* @ref = __state + 170;
+        Assign(svshap, 32, __text + 70240 /* "POINT" */, 5);
+        Assign(svshap + 32, 32, __text + 212448 /* "SPHERE" */, 6);
+        Assign(@ref, 5, __text + 2944 /* "J2000" */, 5);
+        _state_ZZGFSPU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFSPU ( Private - GF, angular separation routines )
@@ -325,14 +325,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Never directly call this routine.
         //
-        CHKIN(_text + 212456 /* "ZZGFSPU" */, 7);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 212456 /* "ZZGFSPU" */, 7);
+        CHKIN(__text + 212456 /* "ZZGFSPU" */, 7);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 212456 /* "ZZGFSPU" */, 7);
 
         return;
     }
@@ -352,37 +352,37 @@ public unsafe partial class SpiceLib
     // What ZZGFSPIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFSPIN_core(byte* of, int of_len, byte* from, int from_len, byte* shape, int shape_len, byte* frame, int frame_len, byte* abcorr, int abcorr_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int spshpn = 2;
         const int point = 1;
         const int sphere = 2;
-        byte* _state = _state_ZZGFSPU;
-        if (_state == null)
+        byte* __state = _state_ZZGFSPU;
+        if (__state == null)
         {
-            _state = _load_ZZGFSPU();
+            __state = _load_ZZGFSPU();
         }
-        byte* svabcr = _state + 0;
-        int* svbod1 = (int*)(_state + 32);
-        int* svbod2 = (int*)(_state + 36);
-        byte* svref = _state + 40;
-        byte* svref1 = _state + 72;
-        byte* svref2 = _state + 104;
-        int* svobs = (int*)(_state + 136);
-        double* svrad1 = (double*)(_state + 144);
-        double* svrad2 = (double*)(_state + 152);
-        int* svshp1 = (int*)(_state + 160);
-        int* svshp2 = (int*)(_state + 164);
-        byte* @ref = _state + 170;
-        byte* svshap = _state + 176;
-        byte* _locals = _region.Start + 4888;
+        byte* svabcr = __state + 0;
+        int* svbod1 = (int*)(__state + 32);
+        int* svbod2 = (int*)(__state + 36);
+        byte* svref = __state + 40;
+        byte* svref1 = __state + 72;
+        byte* svref2 = __state + 104;
+        int* svobs = (int*)(__state + 136);
+        double* svrad1 = (double*)(__state + 144);
+        double* svrad2 = (double*)(__state + 152);
+        int* svshp1 = (int*)(__state + 160);
+        int* svshp2 = (int*)(__state + 164);
+        byte* @ref = __state + 170;
+        byte* svshap = __state + 176;
+        byte* __locals = _region.Start + 4888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[112];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[112];
+            __locals = __onStack;
         }
-        double* axes1 = (double*)_locals;
-        double* axes2 = (double*)(_locals + 24);
-        int* attblk = (int*)(_locals + 48);
+        double* axes1 = (double*)__locals;
+        double* axes2 = (double*)(__locals + 24);
+        int* attblk = (int*)(__locals + 48);
         int found = 0;
         int fcode1 = 0;
         int fcode2 = 0;
@@ -390,7 +390,7 @@ public unsafe partial class SpiceLib
         int clssid = 0;
         int ctr1 = 0;
         int ctr2 = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int svshp1_value = *svshp1;
         int svshp2_value = *svshp2;
@@ -646,17 +646,17 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            _CHKIN_core(__text + 212464 /* "ZZGFSPIN" */, 8);
         }
 
         _BODS2C_core(of, of_len, svbod1, &found);
 
         if (!(found != 0))
         {
-            SETMSG(_text + 212480 /* "The object name for target 1, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 172);
-            _ERRCH_core(_text + 992 /* "#" */, 1, of, of_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 212480 /* "The object name for target 1, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 172);
+            _ERRCH_core(__text + 992 /* "#" */, 1, of, of_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -666,10 +666,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 212656 /* "The object name for target 2, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 172);
-            _ERRCH_core(_text + 992 /* "#" */, 1, of + 1 * of_len, of_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 212656 /* "The object name for target 2, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 172);
+            _ERRCH_core(__text + 992 /* "#" */, 1, of + 1 * of_len, of_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -679,10 +679,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 212832 /* "The object name for the observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 176);
-            _ERRCH_core(_text + 992 /* "#" */, 1, from, from_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 212832 /* "The object name for the observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 176);
+            _ERRCH_core(__text + 992 /* "#" */, 1, from, from_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -693,12 +693,12 @@ public unsafe partial class SpiceLib
         //
         if ((*svobs == *svbod1) || (*svobs == *svbod2) || (*svbod1 == *svbod2))
         {
-            SETMSG(_text + 213016 /* "All three objects associated with an ANGULAR SEPARATION search must be distinct. The objects whose angular separation is of interest were # and #. The observer was #." */, 166);
-            _ERRINT_core(_text + 992 /* "#" */, 1, svbod1);
-            _ERRINT_core(_text + 992 /* "#" */, 1, svbod2);
-            _ERRINT_core(_text + 992 /* "#" */, 1, svobs);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 213016 /* "All three objects associated with an ANGULAR SEPARATION search must be distinct. The objects whose angular separation is of interest were # and #. The observer was #." */, 166);
+            _ERRINT_core(__text + 992 /* "#" */, 1, svbod1);
+            _ERRINT_core(__text + 992 /* "#" */, 1, svbod2);
+            _ERRINT_core(__text + 992 /* "#" */, 1, svobs);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -708,7 +708,7 @@ public unsafe partial class SpiceLib
         // Squeeze all blanks out of the aberration correction
         // string; ensure the string is in upper case.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, svabcr, 32);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, svabcr, 32);
         UCASE(svabcr, 32, svabcr, 32);
 
         //
@@ -719,7 +719,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -738,14 +738,14 @@ public unsafe partial class SpiceLib
         //
         // If we pass the error check, then SHAPE(1) exists in SVSHAP.
         //
-        svshp1_value = ISRCHC(shape, shape_len, Arg(&_i1, spshpn), svshap, 32);
+        svshp1_value = ISRCHC(shape, shape_len, Arg(&__i1, spshpn), svshap, 32);
 
         if (svshp1_value == 0)
         {
-            SETMSG(_text + 213184 /* "The body shape, # is not recognized.  Supported quantities are: POINT, SPHERE." */, 78);
-            _ERRCH_core(_text + 992 /* "#" */, 1, shape, shape_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 213184 /* "The body shape, # is not recognized.  Supported quantities are: POINT, SPHERE." */, 78);
+            _ERRCH_core(__text + 992 /* "#" */, 1, shape, shape_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -760,7 +760,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+                _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
                 *svshp1 = svshp1_value;
                 *svshp2 = svshp2_value;
                 return;
@@ -775,10 +775,10 @@ public unsafe partial class SpiceLib
             // name to SVSHAP then fails to update the SVSHP1 condition
             // block to respond to the name. Fortran needs SWITCH...CASE.
             //
-            SETMSG(_text + 213264 /* "Encountered uncoded shape ID for #. This indicates a bug. Please contact NAIF." */, 78);
-            _ERRCH_core(_text + 992 /* "#" */, 1, shape, shape_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 213264 /* "Encountered uncoded shape ID for #. This indicates a bug. Please contact NAIF." */, 78);
+            _ERRCH_core(__text + 992 /* "#" */, 1, shape, shape_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -790,14 +790,14 @@ public unsafe partial class SpiceLib
         //
         // If we pass the error check, then SHAPE(2) exists in SVSHAP.
         //
-        svshp2_value = ISRCHC(shape + 1 * shape_len, shape_len, Arg(&_i1, spshpn), svshap, 32);
+        svshp2_value = ISRCHC(shape + 1 * shape_len, shape_len, Arg(&__i1, spshpn), svshap, 32);
 
         if (svshp2_value == 0)
         {
-            SETMSG(_text + 213184 /* "The body shape, # is not recognized.  Supported quantities are: POINT, SPHERE." */, 78);
-            _ERRCH_core(_text + 992 /* "#" */, 1, shape + 1 * shape_len, shape_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 213184 /* "The body shape, # is not recognized.  Supported quantities are: POINT, SPHERE." */, 78);
+            _ERRCH_core(__text + 992 /* "#" */, 1, shape + 1 * shape_len, shape_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -812,7 +812,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+                _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
                 *svshp1 = svshp1_value;
                 *svshp2 = svshp2_value;
                 return;
@@ -827,10 +827,10 @@ public unsafe partial class SpiceLib
             // name to SVSHAP then fails to update the SVSHP2 condition
             // block to respond to the name. Fortran needs SWITCH...CASE.
             //
-            SETMSG(_text + 213264 /* "Encountered uncoded shape ID for #. This indicates a bug. Please contact NAIF." */, 78);
-            _ERRCH_core(_text + 992 /* "#" */, 1, shape + 1 * shape_len, shape_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+            SETMSG(__text + 213264 /* "Encountered uncoded shape ID for #. This indicates a bug. Please contact NAIF." */, 78);
+            _ERRCH_core(__text + 992 /* "#" */, 1, shape + 1 * shape_len, shape_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
             *svshp1 = svshp1_value;
             *svshp2 = svshp2_value;
             return;
@@ -854,10 +854,10 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 204440 /* "Frame system did not recognize frame #." */, 39);
-                _ERRCH_core(_text + 992 /* "#" */, 1, svref1, 32);
-                SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-                _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+                SETMSG(__text + 204440 /* "Frame system did not recognize frame #." */, 39);
+                _ERRCH_core(__text + 992 /* "#" */, 1, svref1, 32);
+                SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+                _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
                 *svshp1 = svshp1_value;
                 *svshp2 = svshp2_value;
                 return;
@@ -865,12 +865,12 @@ public unsafe partial class SpiceLib
 
             if (*svbod1 != ctr1)
             {
-                SETMSG(_text + 213344 /* "The reference frame #1 associated with target body #2 is not centered on #2. The frame must be centered on the target body." */, 123);
+                SETMSG(__text + 213344 /* "The reference frame #1 associated with target body #2 is not centered on #2. The frame must be centered on the target body." */, 123);
 
-                _ERRCH_core(_text + 24184 /* "#1" */, 2, svref1, 32);
-                _ERRCH_core(_text + 24192 /* "#2" */, 2, of, of_len);
-                SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+                _ERRCH_core(__text + 24184 /* "#1" */, 2, svref1, 32);
+                _ERRCH_core(__text + 24192 /* "#2" */, 2, of, of_len);
+                SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
                 *svshp1 = svshp1_value;
                 *svshp2 = svshp2_value;
                 return;
@@ -885,10 +885,10 @@ public unsafe partial class SpiceLib
 
             if (!(found != 0))
             {
-                SETMSG(_text + 204440 /* "Frame system did not recognize frame #." */, 39);
-                _ERRCH_core(_text + 992 /* "#" */, 1, svref2, 32);
-                SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-                _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+                SETMSG(__text + 204440 /* "Frame system did not recognize frame #." */, 39);
+                _ERRCH_core(__text + 992 /* "#" */, 1, svref2, 32);
+                SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+                _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
                 *svshp1 = svshp1_value;
                 *svshp2 = svshp2_value;
                 return;
@@ -896,19 +896,19 @@ public unsafe partial class SpiceLib
 
             if (*svbod2 != ctr2)
             {
-                SETMSG(_text + 213344 /* "The reference frame #1 associated with target body #2 is not centered on #2. The frame must be centered on the target body." */, 123);
+                SETMSG(__text + 213344 /* "The reference frame #1 associated with target body #2 is not centered on #2. The frame must be centered on the target body." */, 123);
 
-                _ERRCH_core(_text + 24184 /* "#1" */, 2, svref2, 32);
-                _ERRCH_core(_text + 24192 /* "#2" */, 2, of + 1 * of_len, of_len);
-                SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+                _ERRCH_core(__text + 24184 /* "#1" */, 2, svref2, 32);
+                _ERRCH_core(__text + 24192 /* "#2" */, 2, of + 1 * of_len, of_len);
+                SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
                 *svshp1 = svshp1_value;
                 *svshp2 = svshp2_value;
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 212464 /* "ZZGFSPIN" */, 8);
+        _CHKOUT_core(__text + 212464 /* "ZZGFSPIN" */, 8);
         *svshp1 = svshp1_value;
         *svshp2 = svshp2_value;
         return;
@@ -918,14 +918,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSPIN_scoped(byte* of, int of_len, byte* from, int from_len, byte* shape, int shape_len, byte* frame, int frame_len, byte* abcorr, int abcorr_len)
     {
         // ZZGFSPIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSPIN_core(of, of_len, from, from_len, shape, shape_len, frame, frame_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -944,27 +944,27 @@ public unsafe partial class SpiceLib
     // What ZZGFSPDC does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFSPDC_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFSPU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFSPU;
+        if (__state == null)
         {
-            _state = _load_ZZGFSPU();
+            __state = _load_ZZGFSPU();
         }
-        byte* svabcr = _state + 0;
-        int* svbod1 = (int*)(_state + 32);
-        int* svbod2 = (int*)(_state + 36);
-        byte* svref = _state + 40;
-        int* svobs = (int*)(_state + 136);
-        double* svrad1 = (double*)(_state + 144);
-        double* svrad2 = (double*)(_state + 152);
-        byte* _locals = _region.Start;
+        byte* svabcr = __state + 0;
+        int* svbod1 = (int*)(__state + 32);
+        int* svbod2 = (int*)(__state + 36);
+        byte* svref = __state + 40;
+        int* svobs = (int*)(__state + 136);
+        double* svrad1 = (double*)(__state + 144);
+        double* svrad2 = (double*)(__state + 152);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* pv1 = (double*)_locals;
-        double* pv2 = (double*)(_locals + 48);
+        double* pv1 = (double*)__locals;
+        double* pv2 = (double*)(__locals + 48);
         double dtheta = 0;
         double lt = 0;
 
@@ -1116,14 +1116,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 213472 /* "ZZGFSPDC" */, 8);
+            _CHKIN_core(__text + 213472 /* "ZZGFSPDC" */, 8);
         }
 
         SPKEZ(svbod1, et, svref, 32, svabcr, 32, svobs, pv1, &lt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 213472 /* "ZZGFSPDC" */, 8);
+            _CHKOUT_core(__text + 213472 /* "ZZGFSPDC" */, 8);
             return;
         }
 
@@ -1131,7 +1131,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 213472 /* "ZZGFSPDC" */, 8);
+            _CHKOUT_core(__text + 213472 /* "ZZGFSPDC" */, 8);
             return;
         }
 
@@ -1164,7 +1164,7 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             *decres = 1;
-            _CHKOUT_core(_text + 213472 /* "ZZGFSPDC" */, 8);
+            _CHKOUT_core(__text + 213472 /* "ZZGFSPDC" */, 8);
             return;
         }
 
@@ -1179,7 +1179,7 @@ public unsafe partial class SpiceLib
             *decres = 0;
         }
 
-        _CHKOUT_core(_text + 213472 /* "ZZGFSPDC" */, 8);
+        _CHKOUT_core(__text + 213472 /* "ZZGFSPDC" */, 8);
         return;
     }
 
@@ -1187,32 +1187,32 @@ public unsafe partial class SpiceLib
     private void _ZZGFSPDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFSPDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSPDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZGFSPGQ ( Private - GF, calculate angular separation )
     public void ZZGFSPGQ(double* et, double* sep)
     {
-        byte* _state = _state_ZZGFSPU;
-        if (_state == null)
+        byte* __state = _state_ZZGFSPU;
+        if (__state == null)
         {
-            _state = _load_ZZGFSPU();
+            __state = _load_ZZGFSPU();
         }
-        byte* svabcr = _state + 0;
-        int* svbod1 = (int*)(_state + 32);
-        int* svbod2 = (int*)(_state + 36);
-        byte* svref = _state + 40;
-        int* svobs = (int*)(_state + 136);
-        double* svrad1 = (double*)(_state + 144);
-        double* svrad2 = (double*)(_state + 152);
+        byte* svabcr = __state + 0;
+        int* svbod1 = (int*)(__state + 32);
+        int* svbod2 = (int*)(__state + 36);
+        byte* svref = __state + 40;
+        int* svobs = (int*)(__state + 136);
+        double* svrad1 = (double*)(__state + 144);
+        double* svrad2 = (double*)(__state + 152);
 
         // $ Abstract
         //
@@ -1345,22 +1345,22 @@ public unsafe partial class SpiceLib
     // $Procedure ZZGFSPX ( Private -- GF, retrieve ZZGFSPIN values )
     public void ZZGFSPX(byte* xabcr, int xabcr_len, int* xbod, byte* yref, int yref_len, byte* xref, int xref_len, int* xobs, double* xrad, int* xshp)
     {
-        byte* _state = _state_ZZGFSPU;
-        if (_state == null)
+        byte* __state = _state_ZZGFSPU;
+        if (__state == null)
         {
-            _state = _load_ZZGFSPU();
+            __state = _load_ZZGFSPU();
         }
-        byte* svabcr = _state + 0;
-        int* svbod1 = (int*)(_state + 32);
-        int* svbod2 = (int*)(_state + 36);
-        byte* svref = _state + 40;
-        byte* svref1 = _state + 72;
-        byte* svref2 = _state + 104;
-        int* svobs = (int*)(_state + 136);
-        double* svrad1 = (double*)(_state + 144);
-        double* svrad2 = (double*)(_state + 152);
-        int* svshp1 = (int*)(_state + 160);
-        int* svshp2 = (int*)(_state + 164);
+        byte* svabcr = __state + 0;
+        int* svbod1 = (int*)(__state + 32);
+        int* svbod2 = (int*)(__state + 36);
+        byte* svref = __state + 40;
+        byte* svref1 = __state + 72;
+        byte* svref2 = __state + 104;
+        int* svobs = (int*)(__state + 136);
+        double* svrad1 = (double*)(__state + 144);
+        double* svrad2 = (double*)(__state + 152);
+        int* svshp1 = (int*)(__state + 160);
+        int* svshp2 = (int*)(__state + 164);
 
         // $ Abstract
         //

@@ -170,37 +170,37 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxval = 5;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[952];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[952];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1976;
+        byte* __large = _region.Start + 1976;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4000];
+            __large = __largeOnStack;
         }
-        byte* chvals = _locals + 120;
-        byte* deftxt = _large;
-        byte* expchv = _locals + 520;
-        byte* framnm = _locals + 920;
-        double* expdpv = (double*)_locals;
-        double* dpvals = (double*)(_locals + 40);
-        int* expinv = (int*)(_locals + 80);
+        byte* chvals = __locals + 120;
+        byte* deftxt = __large;
+        byte* expchv = __locals + 520;
+        byte* framnm = __locals + 920;
+        double* expdpv = (double*)__locals;
+        double* dpvals = (double*)(__locals + 40);
+        int* expinv = (int*)(__locals + 80);
         int frcode = 0;
         int i = 0;
-        int* invals = (int*)(_locals + 100);
+        int* invals = (int*)(__locals + 100);
         int n = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved variables
@@ -213,7 +213,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 162176 /* "F_DYN08" */, 7);
+        _TestUtil.TOPEN(__text + 162176 /* "F_DYN08" */, 7);
 
         // ****************************************************************
         // ****************************************************************
@@ -230,40 +230,40 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 162184 /* "ZZDYNVAD, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 162184 /* "ZZDYNVAD, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 162248 /* "FRAME_DP_1" */, 10);
+        Assign(framnm, 32, __text + 162248 /* "FRAME_DP_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
-        Assign(deftxt + 1 * 80, 80, _text + 162312 /* "FRAME_-1000000000_DP_ARRAY_2 = 4" */, 32);
+        Assign(deftxt, 80, __text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt + 1 * 80, 80, __text + 162312 /* "FRAME_-1000000000_DP_ARRAY_2 = 4" */, 32);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), expdpv);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), expdpv);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162368 /* "DPVALS (1)" */, 10, dpvals, _text + 1192 /* "=" */, 1, expdpv, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162368 /* "DPVALS (1)" */, 10, dpvals, __text + 1192 /* "=" */, 1, expdpv, &n, Arg(&__d1, 0.0), ok);
 
         //
         // Repeat with a second variable.
@@ -271,45 +271,45 @@ public unsafe partial class TSpiceMain
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162400 /* "DPVALS (2)" */, 10, dpvals, _text + 1192 /* "=" */, 1, Arg(&_d1, 4.0), Arg(&_i1, 1), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162400 /* "DPVALS (2)" */, 10, dpvals, __text + 1192 /* "=" */, 1, Arg(&__d1, 4.0), Arg(&__i1, 1), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 162416 /* "ZZDYNVAD, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 162416 /* "ZZDYNVAD, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 162488 /* "FRAME_FRAME_DP_1_DP_ARRAY_1  = ( 5, 6, 7, 8 )" */, 45);
-        Assign(deftxt + 3 * 80, 80, _text + 162536 /* "FRAME_FRAME_DP_1_DP_ARRAY_2  = 9" */, 32);
+        Assign(deftxt + 2 * 80, 80, __text + 162488 /* "FRAME_FRAME_DP_1_DP_ARRAY_1  = ( 5, 6, 7, 8 )" */, 45);
+        Assign(deftxt + 3 * 80, 80, __text + 162536 /* "FRAME_FRAME_DP_1_DP_ARRAY_2  = 9" */, 32);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         for (i = 1; i <= 4; i += 1)
         {
@@ -319,7 +319,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162368 /* "DPVALS (1)" */, 10, dpvals, _text + 1192 /* "=" */, 1, expdpv, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162368 /* "DPVALS (1)" */, 10, dpvals, __text + 1192 /* "=" */, 1, expdpv, &n, Arg(&__d1, 0.0), ok);
 
         //
         // Repeat with a second variable.
@@ -327,49 +327,49 @@ public unsafe partial class TSpiceMain
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162400 /* "DPVALS (2)" */, 10, dpvals, _text + 1192 /* "=" */, 1, Arg(&_d1, 9.0), Arg(&_i1, 1), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162400 /* "DPVALS (2)" */, 10, dpvals, __text + 1192 /* "=" */, 1, Arg(&__d1, 9.0), Arg(&__i1, 1), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 162576 /* "ZZDYNVAD, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 162576 /* "ZZDYNVAD, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), expdpv);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), expdpv);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162368 /* "DPVALS (1)" */, 10, dpvals, _text + 1192 /* "=" */, 1, expdpv, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162368 /* "DPVALS (1)" */, 10, dpvals, __text + 1192 /* "=" */, 1, expdpv, &n, Arg(&__d1, 0.0), ok);
 
         //
         // Repeat with a second variable.
@@ -377,63 +377,63 @@ public unsafe partial class TSpiceMain
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162400 /* "DPVALS (2)" */, 10, dpvals, _text + 1192 /* "=" */, 1, Arg(&_d1, 4.0), Arg(&_i1, 1), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162400 /* "DPVALS (2)" */, 10, dpvals, __text + 1192 /* "=" */, 1, Arg(&__d1, 4.0), Arg(&__i1, 1), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 162672 /* "ZZDYNVAD, exception case:  try to fetch array having excessive size." */, 68);
+        _TestUtil.TCASE(__text + 162672 /* "ZZDYNVAD, exception case:  try to fetch array having excessive size." */, 68);
 
-        Assign(framnm, 32, _text + 162248 /* "FRAME_DP_1" */, 10);
+        Assign(framnm, 32, __text + 162248 /* "FRAME_DP_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, 1), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, 1), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 162744 /* "ZZDYNVAD, exception case:  try to fetch array having wrong data type." */, 69);
+        _TestUtil.TCASE(__text + 162744 /* "ZZDYNVAD, exception case:  try to fetch array having wrong data type." */, 69);
 
-        Assign(framnm, 32, _text + 162248 /* "FRAME_DP_1" */, 10);
+        Assign(framnm, 32, __text + 162248 /* "FRAME_DP_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162816 /* "FRAME_-1000000000_DP_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt, 80, __text + 162816 /* "FRAME_-1000000000_DP_ARRAY_1 = ( '1', '2', '3' )" */, 48);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, 3), &n, dpvals);
+        _SpiceLib.ZZDYNVAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, 3), &n, dpvals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
 
         // ****************************************************************
         // ****************************************************************
@@ -450,33 +450,33 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 162872 /* "ZZDYNVAI, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 162872 /* "ZZDYNVAI, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
-        Assign(deftxt + 1 * 80, 80, _text + 163000 /* "FRAME_-1000000000_IN_ARRAY_2 = 4" */, 32);
+        Assign(deftxt, 80, __text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt + 1 * 80, 80, __text + 163000 /* "FRAME_-1000000000_IN_ARRAY_2 = 4" */, 32);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, expinv, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, expinv, &n, ok);
 
         //
         // Repeat with a second variable.
@@ -494,45 +494,45 @@ public unsafe partial class TSpiceMain
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 1), ok);
+        _TestUtil._CHCKAI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163104 /* "ZZDYNVAI, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 163104 /* "ZZDYNVAI, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 163176 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = ( 5, 6, 7, 8 )" */, 45);
-        Assign(deftxt + 3 * 80, 80, _text + 163224 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 9" */, 32);
+        Assign(deftxt + 2 * 80, 80, __text + 163176 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = ( 5, 6, 7, 8 )" */, 45);
+        Assign(deftxt + 3 * 80, 80, __text + 163224 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 9" */, 32);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         for (i = 1; i <= 4; i += 1)
         {
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, expinv, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, expinv, &n, ok);
 
         //
         // Repeat with a second variable.
@@ -550,42 +550,42 @@ public unsafe partial class TSpiceMain
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 1), ok);
+        _TestUtil._CHCKAI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163264 /* "ZZDYNVAI, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 163264 /* "ZZDYNVAI, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, expinv, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, expinv, &n, ok);
 
         //
         // Repeat with a second variable.
@@ -603,127 +603,127 @@ public unsafe partial class TSpiceMain
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 1), ok);
+        _TestUtil._CHCKAI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163360 /* "ZZDYNVAI, exception case:  try to fetch array that is not present." */, 66);
+        _TestUtil.TCASE(__text + 163360 /* "ZZDYNVAI, exception case:  try to fetch array that is not present." */, 66);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163432 /* "IN_ARRAY_3" */, 10, Arg(&_i1, maxval), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163432 /* "IN_ARRAY_3" */, 10, Arg(&__i1, maxval), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163448 /* "ZZDYNVAI, exception case:  try to fetch array having excessive size." */, 68);
+        _TestUtil.TCASE(__text + 163448 /* "ZZDYNVAI, exception case:  try to fetch array having excessive size." */, 68);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, 1), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, 1), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163520 /* "ZZDYNVAI, exception case:  try to fetch array having wrong data type." */, 69);
+        _TestUtil.TCASE(__text + 163520 /* "ZZDYNVAI, exception case:  try to fetch array having wrong data type." */, 69);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 163592 /* "FRAME_-1000000000_IN_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt, 80, __text + 163592 /* "FRAME_-1000000000_IN_ARRAY_1 = ( '1', '2', '3' )" */, 48);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, 3), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, 3), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163648 /* "ZZDYNVAI, exception case:  try to fetch array having a value that causes integer overflow." */, 90);
+        _TestUtil.TCASE(__text + 163648 /* "ZZDYNVAI, exception case:  try to fetch array having a value that causes integer overflow." */, 90);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 163744 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 1.D30 )" */, 43);
+        Assign(deftxt, 80, __text + 163744 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 1.D30 )" */, 43);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, 3), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, 3), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 163792 /* "SPICE(INTOUTOFRANGE)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 163792 /* "SPICE(INTOUTOFRANGE)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163816 /* "ZZDYNVAI, *non-error* exception case:  fetch array having a value that must be rounded." */, 87);
+        _TestUtil.TCASE(__text + 163816 /* "ZZDYNVAI, *non-error* exception case:  fetch array having a value that must be rounded." */, 87);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 163904 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2.4 )" */, 41);
+        Assign(deftxt, 80, __text + 163904 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2.4 )" */, 41);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the integer fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&_i1, 3), &n, invals);
+        _SpiceLib.ZZDYNVAI(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, Arg(&__i1, 3), &n, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
-        int _last5 = n;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = n;
+        for (i = 1; i <= __last5; i += 1)
         {
             expinv[i - 1] = i;
         }
@@ -731,7 +731,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, expinv, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, expinv, &n, ok);
 
         // ****************************************************************
         // ****************************************************************
@@ -748,36 +748,36 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 163952 /* "ZZDYNVAC, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 163952 /* "ZZDYNVAC, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 164016 /* "FRAME_CH_1" */, 10);
+        Assign(framnm, 32, __text + 164016 /* "FRAME_CH_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
-        Assign(deftxt + 1 * 80, 80, _text + 164088 /* "FRAME_-1000000000_CH_ARRAY_2 = '4'" */, 34);
+        Assign(deftxt, 80, __text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt + 1 * 80, 80, __text + 164088 /* "FRAME_-1000000000_CH_ARRAY_2 = '4'" */, 34);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        int _last6 = n;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = n;
+        for (i = 1; i <= __last6; i += 1)
         {
             _SpiceLib.INTSTR(&i, expchv + (i - 1) * 80, 80);
         }
@@ -785,10 +785,10 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        int _last7 = n;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = n;
+        for (i = 1; i <= __last7; i += 1)
         {
-            _TestUtil._CHCKSC_core(_text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
         }
 
         //
@@ -797,59 +797,59 @@ public unsafe partial class TSpiceMain
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKSC_core(_text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, _text + 1192 /* "=" */, 1, _text + 164192 /* "4" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, __text + 1192 /* "=" */, 1, __text + 164192 /* "4" */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164200 /* "ZZDYNVAC, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 164200 /* "ZZDYNVAC, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 164272 /* "FRAME_FRAME_CH_1_CH_ARRAY_1  = ( '5', '6', '7', '8' )" */, 53);
-        Assign(deftxt + 3 * 80, 80, _text + 164328 /* "FRAME_FRAME_CH_1_CH_ARRAY_2  = '9'" */, 34);
+        Assign(deftxt + 2 * 80, 80, __text + 164272 /* "FRAME_FRAME_CH_1_CH_ARRAY_1  = ( '5', '6', '7', '8' )" */, 53);
+        Assign(deftxt + 3 * 80, 80, __text + 164328 /* "FRAME_FRAME_CH_1_CH_ARRAY_2  = '9'" */, 34);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
-        int _last8 = n;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = n;
+        for (i = 1; i <= __last8; i += 1)
         {
-            _SpiceLib.INTSTR(Arg(&_i1, i + 4), expchv + (i - 1) * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, i + 4), expchv + (i - 1) * 80, 80);
         }
 
         //
         // Check the contents of the returned array.
         //
-        int _last9 = n;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = n;
+        for (i = 1; i <= __last9; i += 1)
         {
-            _TestUtil._CHCKSC_core(_text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
         }
 
         //
@@ -858,45 +858,45 @@ public unsafe partial class TSpiceMain
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKSC_core(_text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, _text + 1192 /* "=" */, 1, _text + 105696 /* "9" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, __text + 1192 /* "=" */, 1, __text + 105696 /* "9" */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164368 /* "ZZDYNVAC, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 164368 /* "ZZDYNVAC, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        int _last10 = n;
-        for (i = 1; i <= _last10; i += 1)
+        int __last10 = n;
+        for (i = 1; i <= __last10; i += 1)
         {
             _SpiceLib.INTSTR(&i, expchv + (i - 1) * 80, 80);
         }
@@ -904,10 +904,10 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        int _last11 = n;
-        for (i = 1; i <= _last11; i += 1)
+        int __last11 = n;
+        for (i = 1; i <= __last11; i += 1)
         {
-            _TestUtil._CHCKSC_core(_text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
         }
 
         //
@@ -916,74 +916,74 @@ public unsafe partial class TSpiceMain
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKSC_core(_text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, _text + 1192 /* "=" */, 1, _text + 164192 /* "4" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, __text + 1192 /* "=" */, 1, __text + 164192 /* "4" */, 1, ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164464 /* "ZZDYNVAC, exception case:  try to fetch array that is not present." */, 66);
+        _TestUtil.TCASE(__text + 164464 /* "ZZDYNVAC, exception case:  try to fetch array that is not present." */, 66);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164536 /* "CH_ARRAY_3" */, 10, Arg(&_i1, maxval), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164536 /* "CH_ARRAY_3" */, 10, Arg(&__i1, maxval), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164552 /* "ZZDYNVAC, exception case:  try to fetch array having excessive size." */, 68);
+        _TestUtil.TCASE(__text + 164552 /* "ZZDYNVAC, exception case:  try to fetch array having excessive size." */, 68);
 
-        Assign(framnm, 32, _text + 164016 /* "FRAME_CH_1" */, 10);
+        Assign(framnm, 32, __text + 164016 /* "FRAME_CH_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt, 80, __text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, 1), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, 1), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164624 /* "ZZDYNVAC, exception case:  try to fetch array having wrong data type." */, 69);
+        _TestUtil.TCASE(__text + 164624 /* "ZZDYNVAC, exception case:  try to fetch array having wrong data type." */, 69);
 
-        Assign(framnm, 32, _text + 164016 /* "FRAME_CH_1" */, 10);
+        Assign(framnm, 32, __text + 164016 /* "FRAME_CH_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 164696 /* "FRAME_-1000000000_CH_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 164696 /* "FRAME_-1000000000_CH_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, 3), &n, chvals, 80);
+        _SpiceLib.ZZDYNVAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, 3), &n, chvals, 80);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
 
         // ****************************************************************
         // ****************************************************************
@@ -1000,45 +1000,45 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164744 /* "ZZDYNOAD, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 164744 /* "ZZDYNOAD, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 162248 /* "FRAME_DP_1" */, 10);
+        Assign(framnm, 32, __text + 162248 /* "FRAME_DP_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
-        Assign(deftxt + 1 * 80, 80, _text + 162312 /* "FRAME_-1000000000_DP_ARRAY_2 = 4" */, 32);
+        Assign(deftxt, 80, __text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt + 1 * 80, 80, __text + 162312 /* "FRAME_-1000000000_DP_ARRAY_2 = 4" */, 32);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), expdpv);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), expdpv);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162368 /* "DPVALS (1)" */, 10, dpvals, _text + 1192 /* "=" */, 1, expdpv, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162368 /* "DPVALS (1)" */, 10, dpvals, __text + 1192 /* "=" */, 1, expdpv, &n, Arg(&__d1, 0.0), ok);
 
         //
         // Repeat with a second variable.
@@ -1046,55 +1046,55 @@ public unsafe partial class TSpiceMain
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162400 /* "DPVALS (2)" */, 10, dpvals, _text + 1192 /* "=" */, 1, Arg(&_d1, 4.0), Arg(&_i1, 1), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162400 /* "DPVALS (2)" */, 10, dpvals, __text + 1192 /* "=" */, 1, Arg(&__d1, 4.0), Arg(&__i1, 1), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164808 /* "ZZDYNOAD, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 164808 /* "ZZDYNOAD, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 162488 /* "FRAME_FRAME_DP_1_DP_ARRAY_1  = ( 5, 6, 7, 8 )" */, 45);
-        Assign(deftxt + 3 * 80, 80, _text + 162536 /* "FRAME_FRAME_DP_1_DP_ARRAY_2  = 9" */, 32);
+        Assign(deftxt + 2 * 80, 80, __text + 162488 /* "FRAME_FRAME_DP_1_DP_ARRAY_1  = ( 5, 6, 7, 8 )" */, 45);
+        Assign(deftxt + 3 * 80, 80, __text + 162536 /* "FRAME_FRAME_DP_1_DP_ARRAY_2  = 9" */, 32);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         for (i = 1; i <= 4; i += 1)
         {
@@ -1104,7 +1104,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162368 /* "DPVALS (1)" */, 10, dpvals, _text + 1192 /* "=" */, 1, expdpv, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162368 /* "DPVALS (1)" */, 10, dpvals, __text + 1192 /* "=" */, 1, expdpv, &n, Arg(&__d1, 0.0), ok);
 
         //
         // Repeat with a second variable.
@@ -1112,59 +1112,59 @@ public unsafe partial class TSpiceMain
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162400 /* "DPVALS (2)" */, 10, dpvals, _text + 1192 /* "=" */, 1, Arg(&_d1, 9.0), Arg(&_i1, 1), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162400 /* "DPVALS (2)" */, 10, dpvals, __text + 1192 /* "=" */, 1, Arg(&__d1, 9.0), Arg(&__i1, 1), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164880 /* "ZZDYNOAD, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 164880 /* "ZZDYNOAD, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), expdpv);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), expdpv);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162368 /* "DPVALS (1)" */, 10, dpvals, _text + 1192 /* "=" */, 1, expdpv, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162368 /* "DPVALS (1)" */, 10, dpvals, __text + 1192 /* "=" */, 1, expdpv, &n, Arg(&__d1, 0.0), ok);
 
         //
         // Repeat with a second variable.
@@ -1172,85 +1172,85 @@ public unsafe partial class TSpiceMain
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162384 /* "DP_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKAD_core(_text + 162400 /* "DPVALS (2)" */, 10, dpvals, _text + 1192 /* "=" */, 1, Arg(&_d1, 4.0), Arg(&_i1, 1), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 162400 /* "DPVALS (2)" */, 10, dpvals, __text + 1192 /* "=" */, 1, Arg(&__d1, 4.0), Arg(&__i1, 1), Arg(&__d2, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 164976 /* "ZZDYNOAD, exception case:  try to fetch array that is not present." */, 66);
+        _TestUtil.TCASE(__text + 164976 /* "ZZDYNOAD, exception case:  try to fetch array that is not present." */, 66);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 165048 /* "DP_ARRAY_3" */, 10, Arg(&_i1, maxval), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 165048 /* "DP_ARRAY_3" */, 10, Arg(&__i1, maxval), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165064 /* "ZZDYNOAD, exception case:  try to fetch array having excessive size." */, 68);
+        _TestUtil.TCASE(__text + 165064 /* "ZZDYNOAD, exception case:  try to fetch array having excessive size." */, 68);
 
-        Assign(framnm, 32, _text + 162248 /* "FRAME_DP_1" */, 10);
+        Assign(framnm, 32, __text + 162248 /* "FRAME_DP_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 162264 /* "FRAME_-1000000000_DP_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, 1), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, 1), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165136 /* "ZZDYNOAD, exception case:  try to fetch array having wrong data type." */, 69);
+        _TestUtil.TCASE(__text + 165136 /* "ZZDYNOAD, exception case:  try to fetch array having wrong data type." */, 69);
 
-        Assign(framnm, 32, _text + 162248 /* "FRAME_DP_1" */, 10);
+        Assign(framnm, 32, __text + 162248 /* "FRAME_DP_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162816 /* "FRAME_-1000000000_DP_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt, 80, __text + 162816 /* "FRAME_-1000000000_DP_ARRAY_1 = ( '1', '2', '3' )" */, 48);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the d.p. fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, _text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&_i1, 3), &n, dpvals, &found);
+        _SpiceLib.ZZDYNOAD(framnm, 32, &frcode, __text + 162352 /* "DP_ARRAY_1" */, 10, Arg(&__i1, 3), &n, dpvals, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
 
         // ****************************************************************
         // ****************************************************************
@@ -1267,41 +1267,41 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165208 /* "ZZDYNOAC, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 165208 /* "ZZDYNOAC, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 164016 /* "FRAME_CH_1" */, 10);
+        Assign(framnm, 32, __text + 164016 /* "FRAME_CH_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
-        Assign(deftxt + 1 * 80, 80, _text + 164088 /* "FRAME_-1000000000_CH_ARRAY_2 = '4'" */, 34);
+        Assign(deftxt, 80, __text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt + 1 * 80, 80, __text + 164088 /* "FRAME_-1000000000_CH_ARRAY_2 = '4'" */, 34);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        int _last13 = n;
-        for (i = 1; i <= _last13; i += 1)
+        int __last13 = n;
+        for (i = 1; i <= __last13; i += 1)
         {
             _SpiceLib.INTSTR(&i, expchv + (i - 1) * 80, 80);
         }
@@ -1309,10 +1309,10 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        int _last14 = n;
-        for (i = 1; i <= _last14; i += 1)
+        int __last14 = n;
+        for (i = 1; i <= __last14; i += 1)
         {
-            _TestUtil._CHCKSC_core(_text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
         }
 
         //
@@ -1321,69 +1321,69 @@ public unsafe partial class TSpiceMain
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKSC_core(_text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, _text + 1192 /* "=" */, 1, _text + 164192 /* "4" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, __text + 1192 /* "=" */, 1, __text + 164192 /* "4" */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165272 /* "ZZDYNOAC, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 165272 /* "ZZDYNOAC, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 164272 /* "FRAME_FRAME_CH_1_CH_ARRAY_1  = ( '5', '6', '7', '8' )" */, 53);
-        Assign(deftxt + 3 * 80, 80, _text + 164328 /* "FRAME_FRAME_CH_1_CH_ARRAY_2  = '9'" */, 34);
+        Assign(deftxt + 2 * 80, 80, __text + 164272 /* "FRAME_FRAME_CH_1_CH_ARRAY_1  = ( '5', '6', '7', '8' )" */, 53);
+        Assign(deftxt + 3 * 80, 80, __text + 164328 /* "FRAME_FRAME_CH_1_CH_ARRAY_2  = '9'" */, 34);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
-        int _last15 = n;
-        for (i = 1; i <= _last15; i += 1)
+        int __last15 = n;
+        for (i = 1; i <= __last15; i += 1)
         {
-            _SpiceLib.INTSTR(Arg(&_i1, i + 4), expchv + (i - 1) * 80, 80);
+            _SpiceLib.INTSTR(Arg(&__i1, i + 4), expchv + (i - 1) * 80, 80);
         }
 
         //
         // Check the contents of the returned array.
         //
-        int _last16 = n;
-        for (i = 1; i <= _last16; i += 1)
+        int __last16 = n;
+        for (i = 1; i <= __last16; i += 1)
         {
-            _TestUtil._CHCKSC_core(_text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
         }
 
         //
@@ -1392,55 +1392,55 @@ public unsafe partial class TSpiceMain
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKSC_core(_text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, _text + 1192 /* "=" */, 1, _text + 105696 /* "9" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, __text + 1192 /* "=" */, 1, __text + 105696 /* "9" */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165344 /* "ZZDYNOAC, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 165344 /* "ZZDYNOAC, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        int _last17 = n;
-        for (i = 1; i <= _last17; i += 1)
+        int __last17 = n;
+        for (i = 1; i <= __last17; i += 1)
         {
             _SpiceLib.INTSTR(&i, expchv + (i - 1) * 80, 80);
         }
@@ -1448,10 +1448,10 @@ public unsafe partial class TSpiceMain
         //
         // Check the contents of the returned array.
         //
-        int _last18 = n;
-        for (i = 1; i <= _last18; i += 1)
+        int __last18 = n;
+        for (i = 1; i <= __last18; i += 1)
         {
-            _TestUtil._CHCKSC_core(_text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, _text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
+            _TestUtil._CHCKSC_core(__text + 164144 /* "CHVALS (1)" */, 10, chvals + (i - 1) * 80, 80, __text + 1192 /* "=" */, 1, expchv + (i - 1) * 80, 80, ok);
         }
 
         //
@@ -1460,84 +1460,84 @@ public unsafe partial class TSpiceMain
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164160 /* "CH_ARRAY_2" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         //
         // Check the cardinality of the returned array.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the contents of the returned array.
         //
-        _TestUtil._CHCKSC_core(_text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, _text + 1192 /* "=" */, 1, _text + 164192 /* "4" */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 164176 /* "CHVALS (2)" */, 10, chvals, 80, __text + 1192 /* "=" */, 1, __text + 164192 /* "4" */, 1, ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165440 /* "ZZDYNOAC, exception case:  try to fetch array that is not present." */, 66);
+        _TestUtil.TCASE(__text + 165440 /* "ZZDYNOAC, exception case:  try to fetch array that is not present." */, 66);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164536 /* "CH_ARRAY_3" */, 10, Arg(&_i1, maxval), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164536 /* "CH_ARRAY_3" */, 10, Arg(&__i1, maxval), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the found flag.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165512 /* "ZZDYNOAC, exception case:  try to fetch array having excessive size." */, 68);
+        _TestUtil.TCASE(__text + 165512 /* "ZZDYNOAC, exception case:  try to fetch array having excessive size." */, 68);
 
-        Assign(framnm, 32, _text + 164016 /* "FRAME_CH_1" */, 10);
+        Assign(framnm, 32, __text + 164016 /* "FRAME_CH_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
+        Assign(deftxt, 80, __text + 164032 /* "FRAME_-1000000000_CH_ARRAY_1 = ( '1', '2', '3' )" */, 48);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, 1), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, 1), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165584 /* "ZZDYNOAC, exception case:  try to fetch array having wrong data type." */, 69);
+        _TestUtil.TCASE(__text + 165584 /* "ZZDYNOAC, exception case:  try to fetch array having wrong data type." */, 69);
 
-        Assign(framnm, 32, _text + 164016 /* "FRAME_CH_1" */, 10);
+        Assign(framnm, 32, __text + 164016 /* "FRAME_CH_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 164696 /* "FRAME_-1000000000_CH_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 164696 /* "FRAME_-1000000000_CH_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the character fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, _text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&_i1, 3), &n, chvals, 80, &found);
+        _SpiceLib.ZZDYNOAC(framnm, 32, &frcode, __text + 164128 /* "CH_ARRAY_1" */, 10, Arg(&__i1, 3), &n, chvals, 80, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
 
         // ****************************************************************
         // ****************************************************************
@@ -1554,33 +1554,33 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165656 /* "ZZDYNBID, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 165656 /* "ZZDYNBID, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 165720 /* "FRAME_-1000000000_IN_ARRAY_1 = 199" */, 34);
-        Assign(deftxt + 1 * 80, 80, _text + 165760 /* "FRAME_-1000000000_IN_ARRAY_2 = 'MARS BARYCENTER'" */, 48);
+        Assign(deftxt, 80, __text + 165720 /* "FRAME_-1000000000_IN_ARRAY_1 = 199" */, 34);
+        Assign(deftxt + 1 * 80, 80, __text + 165760 /* "FRAME_-1000000000_IN_ARRAY_2 = 'MARS BARYCENTER'" */, 48);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 199), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 199), Arg(&__i2, 0), ok);
 
         //
         // Repeat with a second variable.
@@ -1588,40 +1588,40 @@ public unsafe partial class TSpiceMain
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165816 /* "ZZDYNBID, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 165816 /* "ZZDYNBID, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 165888 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = '5'" */, 34);
-        Assign(deftxt + 3 * 80, 80, _text + 165928 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'Pluto'" */, 38);
+        Assign(deftxt + 2 * 80, 80, __text + 165888 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = '5'" */, 34);
+        Assign(deftxt + 3 * 80, 80, __text + 165928 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'Pluto'" */, 38);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
 
         //
         // Repeat with a second variable.
@@ -1629,42 +1629,42 @@ public unsafe partial class TSpiceMain
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 999), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 999), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 165968 /* "ZZDYNBID, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 165968 /* "ZZDYNBID, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(deftxt, 80, _text + 165720 /* "FRAME_-1000000000_IN_ARRAY_1 = 199" */, 34);
-        Assign(deftxt + 1 * 80, 80, _text + 165760 /* "FRAME_-1000000000_IN_ARRAY_2 = 'MARS BARYCENTER'" */, 48);
-        Assign(deftxt + 2 * 80, 80, _text + 165888 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = '5'" */, 34);
-        Assign(deftxt + 3 * 80, 80, _text + 165928 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'Pluto'" */, 38);
+        Assign(deftxt, 80, __text + 165720 /* "FRAME_-1000000000_IN_ARRAY_1 = 199" */, 34);
+        Assign(deftxt + 1 * 80, 80, __text + 165760 /* "FRAME_-1000000000_IN_ARRAY_2 = 'MARS BARYCENTER'" */, 48);
+        Assign(deftxt + 2 * 80, 80, __text + 165888 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = '5'" */, 34);
+        Assign(deftxt + 3 * 80, 80, __text + 165928 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'Pluto'" */, 38);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 199), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 199), Arg(&__i2, 0), ok);
 
         //
         // Repeat with a second variable.
@@ -1672,92 +1672,92 @@ public unsafe partial class TSpiceMain
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166064 /* "ZZDYNBID, exception case:  try to fetch array that is not present." */, 66);
+        _TestUtil.TCASE(__text + 166064 /* "ZZDYNBID, exception case:  try to fetch array that is not present." */, 66);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163432 /* "IN_ARRAY_3" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163432 /* "IN_ARRAY_3" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166136 /* "ZZDYNBID, exception case:  try to fetch integer array having size > 1." */, 70);
+        _TestUtil.TCASE(__text + 166136 /* "ZZDYNBID, exception case:  try to fetch integer array having size > 1." */, 70);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166208 /* "ZZDYNBID, exception case:  try to fetch character array having size > 1." */, 72);
+        _TestUtil.TCASE(__text + 166208 /* "ZZDYNBID, exception case:  try to fetch character array having size > 1." */, 72);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 166288 /* "FRAME_-1000000000_IN_ARRAY_1 = ( '1', '2' )" */, 43);
+        Assign(deftxt, 80, __text + 166288 /* "FRAME_-1000000000_IN_ARRAY_1 = ( '1', '2' )" */, 43);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166336 /* "ZZDYNBID, exception case:  try to fetch body name with no matching ID code." */, 75);
+        _TestUtil.TCASE(__text + 166336 /* "ZZDYNBID, exception case:  try to fetch body name with no matching ID code." */, 75);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 166416 /* "FRAME_-1000000000_IN_ARRAY_1 =  'PLANET X'" */, 42);
+        Assign(deftxt, 80, __text + 166416 /* "FRAME_-1000000000_IN_ARRAY_1 =  'PLANET X'" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNBID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
 
         // ****************************************************************
         // ****************************************************************
@@ -1774,33 +1774,33 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166464 /* "ZZDYNFID, normal case:  fetch array using ID form of name." */, 58);
+        _TestUtil.TCASE(__text + 166464 /* "ZZDYNFID, normal case:  fetch array using ID form of name." */, 58);
 
         //
         // First load some variables into the kernel pool.
         //
         _SpiceLib.CLPOOL();
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 166528 /* "FRAME_-1000000000_IN_ARRAY_1 = 1" */, 32);
-        Assign(deftxt + 1 * 80, 80, _text + 166568 /* "FRAME_-1000000000_IN_ARRAY_2 = 'IAU_MARS'" */, 41);
+        Assign(deftxt, 80, __text + 166528 /* "FRAME_-1000000000_IN_ARRAY_1 = 1" */, 32);
+        Assign(deftxt + 1 * 80, 80, __text + 166568 /* "FRAME_-1000000000_IN_ARRAY_2 = 'IAU_MARS'" */, 41);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Repeat with a second variable.
@@ -1808,41 +1808,41 @@ public unsafe partial class TSpiceMain
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _SpiceLib.NAMFRM(_text + 126888 /* "IAU_MARS" */, 8, &i);
-        _TestUtil._CHCKSI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+        _SpiceLib.NAMFRM(__text + 126888 /* "IAU_MARS" */, 8, &i);
+        _TestUtil._CHCKSI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166616 /* "ZZDYNFID, normal case:  fetch array using character form of name." */, 65);
+        _TestUtil.TCASE(__text + 166616 /* "ZZDYNFID, normal case:  fetch array using character form of name." */, 65);
 
-        Assign(deftxt + 2 * 80, 80, _text + 166688 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = 'J2000'" */, 38);
-        Assign(deftxt + 3 * 80, 80, _text + 166728 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'B1950'" */, 38);
+        Assign(deftxt + 2 * 80, 80, __text + 166688 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = 'J2000'" */, 38);
+        Assign(deftxt + 3 * 80, 80, __text + 166728 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'B1950'" */, 38);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&_i1, 2));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt + 2 * 80, 80, Arg(&__i1, 2));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Repeat with a second variable.
@@ -1850,43 +1850,43 @@ public unsafe partial class TSpiceMain
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _SpiceLib.NAMFRM(_text + 16 /* "B1950" */, 5, &i);
-        _TestUtil._CHCKSI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+        _SpiceLib.NAMFRM(__text + 16 /* "B1950" */, 5, &i);
+        _TestUtil._CHCKSI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166768 /* "ZZDYNFID, normal case:  fetch array when ID and character form of name are both present." */, 88);
+        _TestUtil.TCASE(__text + 166768 /* "ZZDYNFID, normal case:  fetch array when ID and character form of name are both present." */, 88);
 
         _SpiceLib.CLPOOL();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(deftxt, 80, _text + 166528 /* "FRAME_-1000000000_IN_ARRAY_1 = 1" */, 32);
-        Assign(deftxt + 1 * 80, 80, _text + 166568 /* "FRAME_-1000000000_IN_ARRAY_2 = 'IAU_MARS'" */, 41);
-        Assign(deftxt + 2 * 80, 80, _text + 166688 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = 'J2000'" */, 38);
-        Assign(deftxt + 3 * 80, 80, _text + 166728 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'B1950'" */, 38);
+        Assign(deftxt, 80, __text + 166528 /* "FRAME_-1000000000_IN_ARRAY_1 = 1" */, 32);
+        Assign(deftxt + 1 * 80, 80, __text + 166568 /* "FRAME_-1000000000_IN_ARRAY_2 = 'IAU_MARS'" */, 41);
+        Assign(deftxt + 2 * 80, 80, __text + 166688 /* "FRAME_FRAME_IN_1_IN_ARRAY_1  = 'J2000'" */, 38);
+        Assign(deftxt + 3 * 80, 80, __text + 166728 /* "FRAME_FRAME_IN_1_IN_ARRAY_2  = 'B1950'" */, 38);
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 4));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 4));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _TestUtil._CHCKSI_core(_text + 163056 /* "INVALS (1)" */, 10, invals, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 163056 /* "INVALS (1)" */, 10, invals, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Repeat with a second variable.
@@ -1894,93 +1894,93 @@ public unsafe partial class TSpiceMain
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163072 /* "IN_ARRAY_2" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163072 /* "IN_ARRAY_2" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the contents of the returned ID.
         //
-        _SpiceLib.NAMFRM(_text + 126888 /* "IAU_MARS" */, 8, &i);
-        _TestUtil._CHCKSI_core(_text + 163088 /* "INVALS (2)" */, 10, invals, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+        _SpiceLib.NAMFRM(__text + 126888 /* "IAU_MARS" */, 8, &i);
+        _TestUtil._CHCKSI_core(__text + 163088 /* "INVALS (2)" */, 10, invals, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166864 /* "ZZDYNFID, exception case:  try to fetch array that is not present." */, 66);
+        _TestUtil.TCASE(__text + 166864 /* "ZZDYNFID, exception case:  try to fetch array that is not present." */, 66);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163432 /* "IN_ARRAY_3" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163432 /* "IN_ARRAY_3" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 166936 /* "ZZDYNFID, exception case:  try to fetch integer array having size > 1." */, 70);
+        _TestUtil.TCASE(__text + 166936 /* "ZZDYNFID, exception case:  try to fetch integer array having size > 1." */, 70);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
+        Assign(deftxt, 80, __text + 162952 /* "FRAME_-1000000000_IN_ARRAY_1 = ( 1, 2, 3 )" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 167008 /* "ZZDYNFID, exception case:  try to fetch character array having size > 1." */, 72);
+        _TestUtil.TCASE(__text + 167008 /* "ZZDYNFID, exception case:  try to fetch character array having size > 1." */, 72);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 166288 /* "FRAME_-1000000000_IN_ARRAY_1 = ( '1', '2' )" */, 43);
+        Assign(deftxt, 80, __text + 166288 /* "FRAME_-1000000000_IN_ARRAY_1 = ( '1', '2' )" */, 43);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 7208 /* "SPICE(BADVARIABLESIZE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 167088 /* "ZZDYNFID, exception case:  try to fetch frame name with no matching ID code." */, 76);
+        _TestUtil.TCASE(__text + 167088 /* "ZZDYNFID, exception case:  try to fetch frame name with no matching ID code." */, 76);
 
-        Assign(framnm, 32, _text + 162936 /* "FRAME_IN_1" */, 10);
+        Assign(framnm, 32, __text + 162936 /* "FRAME_IN_1" */, 10);
         frcode = -1000000000;
 
-        Assign(deftxt, 80, _text + 166416 /* "FRAME_-1000000000_IN_ARRAY_1 =  'PLANET X'" */, 42);
+        Assign(deftxt, 80, __text + 166416 /* "FRAME_-1000000000_IN_ARRAY_1 =  'PLANET X'" */, 42);
 
         _SpiceLib.CLPOOL();
 
-        _SpiceLib.LMPOOL(deftxt, 80, Arg(&_i1, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(deftxt, 80, Arg(&__i1, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Call the body ID fetch routine for required arguments.
         //
-        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, _text + 163040 /* "IN_ARRAY_1" */, 10, invals);
+        _SpiceLib.ZZDYNFID(framnm, 32, &frcode, __text + 163040 /* "IN_ARRAY_1" */, 10, invals);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
 
         //
         // Close out the test family.
@@ -1993,14 +1993,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN08_scoped(int* ok)
     {
         // F_DYN08 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DYN08_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

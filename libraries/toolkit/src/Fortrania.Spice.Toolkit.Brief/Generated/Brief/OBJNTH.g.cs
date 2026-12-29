@@ -113,8 +113,8 @@ public unsafe partial class BriefMain
         //
         ptr = 1 - mtasiz;
 
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             ptr = ptr + mtasiz;
 

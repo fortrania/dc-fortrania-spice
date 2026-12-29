@@ -295,11 +295,11 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double left = 0;
         double right = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Setting up error processing.
@@ -308,7 +308,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 148880 /* "WNVALD" */, 6);
+        CHKIN(__text + 148880 /* "WNVALD" */, 6);
 
         //
         // First, some error checks. The number of endpoints must be even,
@@ -316,16 +316,16 @@ public unsafe partial class SpiceLib
         //
         if (ODD(n))
         {
-            SETMSG(_text + 148888 /* "WNVALD: Unmatched endpoints" */, 27);
-            SIGERR(_text + 59424 /* "SPICE(UNMATCHENDPTS)" */, 20);
-            CHKOUT(_text + 148880 /* "WNVALD" */, 6);
+            SETMSG(__text + 148888 /* "WNVALD: Unmatched endpoints" */, 27);
+            SIGERR(__text + 59424 /* "SPICE(UNMATCHENDPTS)" */, 20);
+            CHKOUT(__text + 148880 /* "WNVALD" */, 6);
             return;
         }
         else if (*n > *size)
         {
-            SETMSG(_text + 148920 /* "WNVALD: Inconsistent value for SIZE." */, 36);
-            SIGERR(_text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
-            CHKOUT(_text + 148880 /* "WNVALD" */, 6);
+            SETMSG(__text + 148920 /* "WNVALD: Inconsistent value for SIZE." */, 36);
+            SIGERR(__text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
+            CHKOUT(__text + 148880 /* "WNVALD" */, 6);
             return;
         }
 
@@ -339,7 +339,7 @@ public unsafe partial class SpiceLib
         // reported.
         //
         SSIZED(size, window);
-        SCARDD(Arg(&_i1, 0), window);
+        SCARDD(Arg(&__i1, 0), window);
 
         i = 1;
 
@@ -350,9 +350,9 @@ public unsafe partial class SpiceLib
 
             if (left > right)
             {
-                SETMSG(_text + 148960 /* "WNVALD: Left endpoint may not exceed right endpoint." */, 52);
-                SIGERR(_text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
-                CHKOUT(_text + 148880 /* "WNVALD" */, 6);
+                SETMSG(__text + 148960 /* "WNVALD: Left endpoint may not exceed right endpoint." */, 52);
+                SIGERR(__text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
+                CHKOUT(__text + 148880 /* "WNVALD" */, 6);
                 return;
             }
 
@@ -360,7 +360,7 @@ public unsafe partial class SpiceLib
             i = i + 2;
         }
 
-        CHKOUT(_text + 148880 /* "WNVALD" */, 6);
+        CHKOUT(__text + 148880 /* "WNVALD" */, 6);
 
         return;
     }

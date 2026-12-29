@@ -329,7 +329,7 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int length = 0;
         int lglen = 0;
         int rglen = 0;
@@ -352,7 +352,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 2936 /* "FGROUP_1" */, 8);
+            _SpiceLib.CHKIN(__text + 2936 /* "FGROUP_1" */, 8);
         }
 
         //
@@ -374,8 +374,8 @@ public unsafe partial class InspektMain
         //
         if ((IsEqual(rgr, rgr_len, lgr, minlen)) || (IsEqual(lgr, lgr_len, rgr, minlen)))
         {
-            _SpiceLib.SIGERR(_text + 24 /* "SPICE(NONDISTINCTPAIR)" */, 22);
-            _SpiceLib.CHKOUT(_text + 2936 /* "FGROUP_1" */, 8);
+            _SpiceLib.SIGERR(__text + 24 /* "SPICE(NONDISTINCTPAIR)" */, 22);
+            _SpiceLib.CHKOUT(__text + 2936 /* "FGROUP_1" */, 8);
             return;
         }
 
@@ -416,10 +416,10 @@ public unsafe partial class InspektMain
                     *end = 0;
                     *depth = 0;
 
-                    _SpiceLib.SIGERR(_text + 2952 /* "SPICE(UNBALANCEDGROUP)" */, 22);
+                    _SpiceLib.SIGERR(__text + 2952 /* "SPICE(UNBALANCEDGROUP)" */, 22);
                 }
 
-                _SpiceLib.CHKOUT(_text + 2936 /* "FGROUP_1" */, 8);
+                _SpiceLib.CHKOUT(__text + 2936 /* "FGROUP_1" */, 8);
                 return;
             }
             else if (IsEqual(@string + i - 1, l - i + 1, lgr, lgr_len))
@@ -445,7 +445,7 @@ public unsafe partial class InspektMain
             *end = 0;
             *depth = 0;
 
-            _SpiceLib.SIGERR(_text + 2952 /* "SPICE(UNBALANCEDGROUP)" */, 22);
+            _SpiceLib.SIGERR(__text + 2952 /* "SPICE(UNBALANCEDGROUP)" */, 22);
         }
         else
         {
@@ -454,7 +454,7 @@ public unsafe partial class InspektMain
             *end = length;
         }
 
-        _SpiceLib.CHKOUT(_text + 2936 /* "FGROUP_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 2936 /* "FGROUP_1" */, 8);
         return;
     }
 }

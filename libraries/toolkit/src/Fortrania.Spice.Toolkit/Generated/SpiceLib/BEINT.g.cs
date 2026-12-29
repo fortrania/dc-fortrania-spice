@@ -211,13 +211,13 @@ public unsafe partial class SpiceLib
         int beint = 0;
         int i = 0;
         int l = 0;
-        byte* _locals = _region.Start + 150136;
+        byte* __locals = _region.Start + 150136;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* letter = _locals;
+        byte* letter = __locals;
 
         //
         // Find the first non-blank character and the length of the
@@ -287,14 +287,14 @@ public unsafe partial class SpiceLib
     private bool _BEINT_scoped(byte* @string, int string_len)
     {
         // BEINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _BEINT_core(@string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

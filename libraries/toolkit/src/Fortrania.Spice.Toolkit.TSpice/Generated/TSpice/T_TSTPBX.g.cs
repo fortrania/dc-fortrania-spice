@@ -60,18 +60,18 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        double* ctr = (double*)_locals;
-        double* diag = (double*)(_locals + 48);
-        double* extent = (double*)(_locals + 72);
+        double* ctr = (double*)__locals;
+        double* diag = (double*)(__locals + 48);
+        double* extent = (double*)(__locals + 72);
         double h = 0;
-        double* locbds = (double*)(_locals + 120);
+        double* locbds = (double*)(__locals + 120);
         double lon = 0;
         double maxlat = 0;
         double maxrc = 0;
@@ -83,10 +83,10 @@ public unsafe partial class TSpiceMain
         double r1 = 0;
         double r2 = 0;
         int i = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lr_value = *lr;
         double lz_value = *lz;
@@ -97,7 +97,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 635496 /* RNAME = "T_TSTPBX" */, 8);
+        _SpiceLib.CHKIN(__text + 635496 /* RNAME = "T_TSTPBX" */, 8);
 
         minlat = bounds[2];
         maxlat = bounds[3];
@@ -114,7 +114,7 @@ public unsafe partial class TSpiceMain
             lr_value = *lr;
             lz_value = *lz;
 
-            _SpiceLib.CHKOUT(_text + 635496 /* RNAME = "T_TSTPBX" */, 8);
+            _SpiceLib.CHKOUT(__text + 635496 /* RNAME = "T_TSTPBX" */, 8);
             *lr = lr_value;
             *lz = lz_value;
             return;
@@ -127,7 +127,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 2; i += 1)
         {
-            _SpiceLib.MOVED(bounds, Arg(&_i1, 6), locbds);
+            _SpiceLib.MOVED(bounds, Arg(&__i1, 6), locbds);
             locbds[i + 1] = 0.0;
 
             _T_MKPBOX_core(locbds, corpar, &ctr[i * 3 - 3], &extent[i * 3 - 3], &extent[i * 3 - 2], &extent[i * 3 - 1], &r);
@@ -173,13 +173,13 @@ public unsafe partial class TSpiceMain
 
         h = center[2];
 
-        _SpiceLib.CYLREC(Arg(&_d1, maxrc - lr_value / 2), &lon, &h, center);
+        _SpiceLib.CYLREC(Arg(&__d1, maxrc - lr_value / 2), &lon, &h, center);
 
-        _SpiceLib.VPACK(Arg(&_d1, *lt / 2), Arg(&_d2, lr_value / 2), Arg(&_d3, lz_value / 2), diag);
+        _SpiceLib.VPACK(Arg(&__d1, *lt / 2), Arg(&__d2, lr_value / 2), Arg(&__d3, lz_value / 2), diag);
 
         *radius = _SpiceLib.VNORM(diag);
 
-        _SpiceLib.CHKOUT(_text + 635496 /* RNAME = "T_TSTPBX" */, 8);
+        _SpiceLib.CHKOUT(__text + 635496 /* RNAME = "T_TSTPBX" */, 8);
         *lr = lr_value;
         *lz = lz_value;
         return;
@@ -189,14 +189,14 @@ public unsafe partial class TSpiceMain
     private void _T_TSTPBX_scoped(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // T_TSTPBX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TSTPBX_core(bounds, corpar, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

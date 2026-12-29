@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKCVO()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(264);
-        byte* evlflg = _state + 8;
-        int* first = (int*)(_state + 88);
-        byte* prvcor = _state + 0;
-        Assign(evlflg, 25, _text + 1408 /* "OBSERVER" */, 8);
-        Assign(evlflg + 25, 25, _text + 68680 /* "TARGET" */, 6);
-        Assign(evlflg + 50, 25, _text + 60800 /* "CENTER" */, 6);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(264);
+        byte* evlflg = __state + 8;
+        int* first = (int*)(__state + 88);
+        byte* prvcor = __state + 0;
+        Assign(evlflg, 25, __text + 1408 /* "OBSERVER" */, 8);
+        Assign(evlflg + 25, 25, __text + 68680 /* "TARGET" */, 6);
+        Assign(evlflg + 50, 25, __text + 60800 /* "CENTER" */, 6);
         first[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_SPKCVO = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_SPKCVO = __state;
+        return __state;
     }
 
     private static void _SPKCVO_passes_ZZCVXSTA(object target, double* a1, byte* a2, int a2_len, int* a3, double* a4)
@@ -1505,53 +1505,53 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nevflg = 3;
         const int evlctr = 3;
         const int evlobs = 1;
         const int evltrg = 2;
-        byte* _state = _state_SPKCVO;
-        if (_state == null)
+        byte* __state = _state_SPKCVO;
+        if (__state == null)
         {
-            _state = _load_SPKCVO();
+            __state = _load_SPKCVO();
         }
-        byte* prvcor = _state + 0;
-        byte* evlflg = _state + 8;
-        int* j2code = (int*)(_state + 84);
-        int* first = (int*)(_state + 88);
-        int* uselt = (int*)(_state + 92);
-        int* xmit = (int*)(_state + 96);
-        int* svctr1 = (int*)(_state + 100);
-        byte* svoctr = _state + 112;
-        int* svccde = (int*)(_state + 148);
-        int* svfnd1 = (int*)(_state + 152);
-        int* svctr2 = (int*)(_state + 156);
-        byte* svtarg = _state + 168;
-        int* svtcde = (int*)(_state + 204);
-        int* svfnd2 = (int*)(_state + 208);
-        int* svctr3 = (int*)(_state + 212);
-        byte* svoref = _state + 224;
-        int* svorfc = (int*)(_state + 256);
+        byte* prvcor = __state + 0;
+        byte* evlflg = __state + 8;
+        int* j2code = (int*)(__state + 84);
+        int* first = (int*)(__state + 88);
+        int* uselt = (int*)(__state + 92);
+        int* xmit = (int*)(__state + 96);
+        int* svctr1 = (int*)(__state + 100);
+        byte* svoctr = __state + 112;
+        int* svccde = (int*)(__state + 148);
+        int* svfnd1 = (int*)(__state + 152);
+        int* svctr2 = (int*)(__state + 156);
+        byte* svtarg = __state + 168;
+        int* svtcde = (int*)(__state + 204);
+        int* svfnd2 = (int*)(__state + 208);
+        int* svctr3 = (int*)(__state + 212);
+        byte* svoref = __state + 224;
+        int* svorfc = (int*)(__state + 256);
         double dlt = 0;
-        byte* _locals = _region.Start + 960;
+        byte* __locals = _region.Start + 960;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[648];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[648];
+            __locals = __onStack;
         }
-        double* j2stat = (double*)_locals;
+        double* j2stat = (double*)__locals;
         double s = 0;
-        double* tmpxfm = (double*)(_locals + 48);
-        double* xtrans = (double*)(_locals + 336);
+        double* tmpxfm = (double*)(__locals + 48);
+        double* xtrans = (double*)(__locals + 336);
         int ctrcde = 0;
         int evltyp = 0;
         int orfcde = 0;
         int trgcde = 0;
-        int* attblk = (int*)(_locals + 624);
+        int* attblk = (int*)(__locals + 624);
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1561,7 +1561,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 111424 /* "SPKCVO" */, 6);
+        _CHKIN_core(__text + 111424 /* "SPKCVO" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -1583,7 +1583,7 @@ public unsafe partial class SpiceLib
         {
             if (*first != 0)
             {
-                IRFNUM(_text + 2944 /* "J2000" */, 5, j2code);
+                IRFNUM(__text + 2944 /* "J2000" */, 5, j2code);
             }
 
             //
@@ -1594,7 +1594,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+                _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
                 return;
             }
 
@@ -1613,10 +1613,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 111432 /* "Could not map body name # to an ID code." */, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsctr, obsctr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+            SETMSG(__text + 111432 /* "Could not map body name # to an ID code." */, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsctr, obsctr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
             return;
         }
 
@@ -1627,10 +1627,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 111432 /* "Could not map body name # to an ID code." */, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+            SETMSG(__text + 111432 /* "Could not map body name # to an ID code." */, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
             return;
         }
 
@@ -1645,27 +1645,27 @@ public unsafe partial class SpiceLib
             // Only non-zero ID codes are legitimate.  Zero
             // indicates that the frame wasn't recognized.
             //
-            SETMSG(_text + 111480 /* "The frame # was not recognized. Possible causes are that the frame name was misspelled or that a required frame kernel has not been loaded." */, 139);
-            _ERRCH_core(_text + 992 /* "#" */, 1, outref, outref_len);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+            SETMSG(__text + 111480 /* "The frame # was not recognized. Possible causes are that the frame name was misspelled or that a required frame kernel has not been loaded." */, 139);
+            _ERRCH_core(__text + 992 /* "#" */, 1, outref, outref_len);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
             return;
         }
 
         //
         // Identify the frame evaluation locus.
         //
-        evltyp = ESRCHC(refloc, refloc_len, Arg(&_i1, nevflg), evlflg, 25);
+        evltyp = ESRCHC(refloc, refloc_len, Arg(&__i1, nevflg), evlflg, 25);
 
         if (evltyp == 0)
         {
             //
             // REFLOC is not a valid evaluation choice.
             //
-            SETMSG(_text + 111624 /* "Output frame evaluation locus # was not recognized. Allowed values are 'OBSERVER', 'TARGET', and 'CENTER'." */, 106);
-            _ERRCH_core(_text + 992 /* "#" */, 1, refloc, refloc_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+            SETMSG(__text + 111624 /* "Output frame evaluation locus # was not recognized. Allowed values are 'OBSERVER', 'TARGET', and 'CENTER'." */, 106);
+            _ERRCH_core(__text + 992 /* "#" */, 1, refloc, refloc_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
             return;
         }
 
@@ -1692,7 +1692,7 @@ public unsafe partial class SpiceLib
             //
             _ZZSPKFZO_core(&trgcde, et, outref, outref_len, abcorr, abcorr_len, &_SPKCVO_passes_ZZCVXSTA, this, state, lt);
 
-            _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+            _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
             return;
         }
 
@@ -1719,11 +1719,11 @@ public unsafe partial class SpiceLib
             // observer, we will first look up the state in an inertial
             // frame, then transform the state as necessary.
             //
-            _ZZSPKFZO_core(&trgcde, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, &_SPKCVO_passes_ZZCVXSTA, this, j2stat, lt);
+            _ZZSPKFZO_core(&trgcde, et, __text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, &_SPKCVO_passes_ZZCVXSTA, this, j2stat, lt);
 
             if (orfcde == *j2code)
             {
-                MOVED(j2stat, Arg(&_i1, 6), state);
+                MOVED(j2stat, Arg(&__i1, 6), state);
             }
             else
             {
@@ -1731,11 +1731,11 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+                    _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
                     return;
                 }
 
-                MXVG(xtrans, j2stat, Arg(&_i1, 6), Arg(&_i2, 6), state);
+                MXVG(xtrans, j2stat, Arg(&__i1, 6), Arg(&__i2, 6), state);
             }
         }
         else if (evltyp == evltrg)
@@ -1771,11 +1771,11 @@ public unsafe partial class SpiceLib
             // Get the observer-target state in the J2000 frame, along
             // with the light time and light time rate.
             //
-            _ZZSPKFAO_core(&trgcde, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, &_SPKCVO_passes_ZZCVXSTA, this, j2stat, lt, &dlt);
+            _ZZSPKFAO_core(&trgcde, et, __text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, &_SPKCVO_passes_ZZCVXSTA, this, j2stat, lt, &dlt);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+                _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
                 return;
             }
 
@@ -1785,7 +1785,7 @@ public unsafe partial class SpiceLib
                 // The output frame is J2000. No frame transformation is
                 // required.
                 //
-                MOVED(j2stat, Arg(&_i1, 6), state);
+                MOVED(j2stat, Arg(&__i1, 6), state);
             }
             else
             {
@@ -1793,11 +1793,11 @@ public unsafe partial class SpiceLib
                 // Look up the state transformation from the J2000 frame to
                 // OUTREF at the light time corrected epoch.
                 //
-                _FRMCHG_core(j2code, &orfcde, Arg(&_d1, *et + s * *lt), xtrans);
+                _FRMCHG_core(j2code, &orfcde, Arg(&__d1, *et + s * *lt), xtrans);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+                    _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
                     return;
                 }
 
@@ -1812,7 +1812,7 @@ public unsafe partial class SpiceLib
                 //
                 // Map the output state to the frame OUTREF.
                 //
-                MXVG(tmpxfm, j2stat, Arg(&_i1, 6), Arg(&_i2, 6), state);
+                MXVG(tmpxfm, j2stat, Arg(&__i1, 6), Arg(&__i2, 6), state);
             }
         }
         else
@@ -1822,14 +1822,14 @@ public unsafe partial class SpiceLib
             // supposed to have caught this problem earlier, so this
             // is the result of a coding error.
             //
-            SETMSG(_text + 111736 /* "Output frame evaluation locus # was not recognized. [Coding error]." */, 67);
-            _ERRCH_core(_text + 992 /* "#" */, 1, refloc, refloc_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+            SETMSG(__text + 111736 /* "Output frame evaluation locus # was not recognized. [Coding error]." */, 67);
+            _ERRCH_core(__text + 992 /* "#" */, 1, refloc, refloc_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 111424 /* "SPKCVO" */, 6);
+        _CHKOUT_core(__text + 111424 /* "SPKCVO" */, 6);
         return;
     }
 
@@ -1837,14 +1837,14 @@ public unsafe partial class SpiceLib
     private void _SPKCVO_scoped(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obssta, double* obsepc, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
         // SPKCVO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKCVO_core(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obssta, obsepc, obsctr, obsctr_len, obsref, obsref_len, state, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

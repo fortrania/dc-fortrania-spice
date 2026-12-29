@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2GMCH()
     {
-        byte* _state = _stateMemory.Allocate(8240);
-        int* pass1 = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8240);
+        int* pass1 = (int*)(__state + 0);
         pass1[0] = 1;
-        _state_M2GMCH = _state;
-        return _state;
+        _state_M2GMCH = __state;
+        return __state;
     }
 
     // $Procedure      M2GMCH ( Match a META/2 template including groups )
@@ -268,69 +268,69 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2GMCH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2GMCH;
+        if (__state == null)
         {
-            _state = _load_M2GMCH();
+            __state = _load_M2GMCH();
         }
-        int* pass1 = (int*)(_state + 0);
-        byte* terms = _state + 8;
-        int* indxes = (int*)(_state + 2248);
-        int* tlen = (int*)(_state + 2528);
-        int* size = (int*)(_state + 2532);
-        int* i = (int*)(_state + 2536);
-        int* j = (int*)(_state + 2540);
-        int* k = (int*)(_state + 2544);
-        int* tmpj = (int*)(_state + 2548);
-        int* tbeg = (int*)(_state + 2552);
-        int* tend = (int*)(_state + 2556);
-        int* more = (int*)(_state + 2560);
-        int* group = (int*)(_state + 2564);
-        int* simple = (int*)(_state + 2568);
-        byte* last = _state + 2576;
-        int* positn = (int*)(_state + 2584);
-        byte* label = _state + 2592;
-        int* eo = (int*)(_state + 2624);
-        int* bo = (int*)(_state + 2628);
-        int* optdir = (int*)(_state + 2632);
-        int* bw = (int*)(_state + 2636);
-        int* ew = (int*)(_state + 2640);
-        int* fewest = (int*)(_state + 2644);
-        int* most = (int*)(_state + 2648);
-        int* gmatch = (int*)(_state + 2652);
-        int* bscore = (int*)(_state + 2656);
-        int* begofg = (int*)(_state + 2660);
-        int* endofg = (int*)(_state + 2664);
-        int* afterg = (int*)(_state + 2668);
-        int* bs = (int*)(_state + 2672);
-        int* es = (int*)(_state + 2676);
-        int* a = (int*)(_state + 2680);
-        int* b = (int*)(_state + 2684);
-        int* e = (int*)(_state + 2688);
-        int* blstwd = (int*)(_state + 2692);
-        int* clstwd = (int*)(_state + 2696);
-        int* elstwd = (int*)(_state + 2700);
-        byte* keywds = _state + 2704;
-        byte* swords = _state + 4944;
-        int* t1code = (int*)(_state + 7184);
-        int* tscore = (int*)(_state + 7188);
-        int* loc = (int*)(_state + 7192);
-        int* bdiags = (int*)(_state + 7196);
-        int* ediags = (int*)(_state + 7200);
-        int* bcode = (int*)(_state + 7204);
-        byte* subtmp = _state + 7208;
-        int* rediag = (int*)(_state + 8232);
-        int* vtempl = (int*)(_state + 8236);
-        byte* _locals = _region.Start + 320;
+        int* pass1 = (int*)(__state + 0);
+        byte* terms = __state + 8;
+        int* indxes = (int*)(__state + 2248);
+        int* tlen = (int*)(__state + 2528);
+        int* size = (int*)(__state + 2532);
+        int* i = (int*)(__state + 2536);
+        int* j = (int*)(__state + 2540);
+        int* k = (int*)(__state + 2544);
+        int* tmpj = (int*)(__state + 2548);
+        int* tbeg = (int*)(__state + 2552);
+        int* tend = (int*)(__state + 2556);
+        int* more = (int*)(__state + 2560);
+        int* group = (int*)(__state + 2564);
+        int* simple = (int*)(__state + 2568);
+        byte* last = __state + 2576;
+        int* positn = (int*)(__state + 2584);
+        byte* label = __state + 2592;
+        int* eo = (int*)(__state + 2624);
+        int* bo = (int*)(__state + 2628);
+        int* optdir = (int*)(__state + 2632);
+        int* bw = (int*)(__state + 2636);
+        int* ew = (int*)(__state + 2640);
+        int* fewest = (int*)(__state + 2644);
+        int* most = (int*)(__state + 2648);
+        int* gmatch = (int*)(__state + 2652);
+        int* bscore = (int*)(__state + 2656);
+        int* begofg = (int*)(__state + 2660);
+        int* endofg = (int*)(__state + 2664);
+        int* afterg = (int*)(__state + 2668);
+        int* bs = (int*)(__state + 2672);
+        int* es = (int*)(__state + 2676);
+        int* a = (int*)(__state + 2680);
+        int* b = (int*)(__state + 2684);
+        int* e = (int*)(__state + 2688);
+        int* blstwd = (int*)(__state + 2692);
+        int* clstwd = (int*)(__state + 2696);
+        int* elstwd = (int*)(__state + 2700);
+        byte* keywds = __state + 2704;
+        byte* swords = __state + 4944;
+        int* t1code = (int*)(__state + 7184);
+        int* tscore = (int*)(__state + 7188);
+        int* loc = (int*)(__state + 7192);
+        int* bdiags = (int*)(__state + 7196);
+        int* ediags = (int*)(__state + 7200);
+        int* bcode = (int*)(__state + 7204);
+        byte* subtmp = __state + 7208;
+        int* rediag = (int*)(__state + 8232);
+        int* vtempl = (int*)(__state + 8236);
+        byte* __locals = _region.Start + 320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1272];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int reason_value = *reason;
         int m2code_value = *m2code;
@@ -385,10 +385,10 @@ public unsafe partial class Support
         {
             pass1_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, 64), terms, 32);
-            _SpiceLib.SSIZEI(Arg(&_i1, 64), indxes);
-            _SpiceLib.SSIZEC(Arg(&_i1, 64), keywds, 32);
-            _SpiceLib.SSIZEC(Arg(&_i1, 64), swords, 32);
+            _SpiceLib.SSIZEC(Arg(&__i1, 64), terms, 32);
+            _SpiceLib.SSIZEI(Arg(&__i1, 64), indxes);
+            _SpiceLib.SSIZEC(Arg(&__i1, 64), keywds, 32);
+            _SpiceLib.SSIZEC(Arg(&__i1, 64), swords, 32);
         }
 
         //
@@ -406,9 +406,9 @@ public unsafe partial class Support
         //
         if (_SpiceLib.CARDC(terms, 32) + _SpiceLib.CARDC(thnwds, thnwds_len) >= _SpiceLib.SIZEC(terms, 32) - 2)
         {
-            _SpiceLib._CHKIN_core(_text + 46472 /* "M2GMCH" */, 6);
-            _SpiceLib.SIGERR(_text + 46480 /* "SPICE(TOOMANYKEYWORDS)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 46472 /* "M2GMCH" */, 6);
+            _SpiceLib._CHKIN_core(__text + 46472 /* "M2GMCH" */, 6);
+            _SpiceLib.SIGERR(__text + 46480 /* "SPICE(TOOMANYKEYWORDS)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 46472 /* "M2GMCH" */, 6);
             *m2code = m2code_value;
             *score = score_value;
             *pass1 = pass1_value;
@@ -449,8 +449,8 @@ public unsafe partial class Support
         tlen_value = temp_len + 1;
         j_value = _SpiceLib.CARDC(terms, 32) + 1;
 
-        int _last1 = _SpiceLib.CARDC(thnwds, thnwds_len);
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = _SpiceLib.CARDC(thnwds, thnwds_len);
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             Assign(terms + (j_value + 5) * 32, 32, thnwds + (i_value + 5) * thnwds_len, thnwds_len);
             indxes[j_value + 5] = tlen_value;
@@ -461,11 +461,11 @@ public unsafe partial class Support
         // Append a '@end' and a '}' to the end of the terminators, and
         // adjust the cardinality of the TERMS cell
         //
-        Assign(terms + (j_value + 5) * 32, 32, _text + 44368 /* "@end" */, 4);
+        Assign(terms + (j_value + 5) * 32, 32, __text + 44368 /* "@end" */, 4);
         indxes[j_value + 5] = tlen_value;
         j_value = j_value + 1;
 
-        Assign(terms + (j_value + 5) * 32, 32, _text + 46504 /* "}" */, 1);
+        Assign(terms + (j_value + 5) * 32, 32, __text + 46504 /* "}" */, 1);
         indxes[j_value + 5] = tlen_value;
         *size = _SpiceLib.CARDC(terms, 32) + _SpiceLib.CARDC(thnwds, thnwds_len) + 2;
 
@@ -481,7 +481,7 @@ public unsafe partial class Support
 
         if (positn_value <= temp_len)
         {
-            Assign(temp + positn_value - 1, temp_len - positn_value + 1, _text + 48 /* " " */, 1);
+            Assign(temp + positn_value - 1, temp_len - positn_value + 1, __text + 48 /* " " */, 1);
         }
 
         //
@@ -516,7 +516,7 @@ public unsafe partial class Support
                 group_value = 0;
                 simple_value = 0;
             }
-            else if (IsEqual(temp + bw_value - 1, ew_value - bw_value + 1, _text + 46512 /* "@then" */, 5))
+            else if (IsEqual(temp + bw_value - 1, ew_value - bw_value + 1, __text + 46512 /* "@then" */, 5))
             {
                 //
                 // We have an unqualified @then directive.  This means that
@@ -531,7 +531,7 @@ public unsafe partial class Support
                 tbeg_value = ew_value + 1;
                 tend_value = tbeg_value;
             }
-            else if (MATCH(temp + bw_value - 1, ew_value - bw_value + 1, _text + 46520 /* "(%*:%*){" */, 8))
+            else if (MATCH(temp + bw_value - 1, ew_value - bw_value + 1, __text + 46520 /* "(%*:%*){" */, 8))
             {
                 //
                 // We are about to enter a group template.  Determine
@@ -546,7 +546,7 @@ public unsafe partial class Support
 
                 group_value = 1;
                 simple_value = 0;
-                Assign(last, 8, _text + 46536 /* "GROUP" */, 5);
+                Assign(last, 8, __text + 46536 /* "GROUP" */, 5);
 
                 //
                 // Set up the pointers for looking for the simple
@@ -563,7 +563,7 @@ public unsafe partial class Support
                 group_value = 0;
                 simple_value = 1;
                 tbeg_value = bw_value;
-                Assign(last, 8, _text + 46544 /* "SIMPLE" */, 6);
+                Assign(last, 8, __text + 46544 /* "SIMPLE" */, 6);
             }
 
             if (group_value != 0)
@@ -594,7 +594,7 @@ public unsafe partial class Support
                 //
                 begofg_value = tbeg_value;
                 *tbeg = tbeg_value;
-                endofg_value = UPTO(temp, temp_len, _text + 46552 /* " }" */, 2, tbeg);
+                endofg_value = UPTO(temp, temp_len, __text + 46552 /* " }" */, 2, tbeg);
                 tbeg_value = *tbeg;
                 afterg_value = endofg_value + 3;
 
@@ -603,10 +603,10 @@ public unsafe partial class Support
                 // group.
                 //
                 *begofg = begofg_value;
-                bs_value = _SpiceLib.NCPOS(temp, temp_len, _text + 48 /* " " */, 1, begofg);
+                bs_value = _SpiceLib.NCPOS(temp, temp_len, __text + 48 /* " " */, 1, begofg);
                 begofg_value = *begofg;
                 *begofg = begofg_value;
-                es_value = Math.Min(UPTO(temp, temp_len, _text + 46560 /* " | " */, 3, begofg), UPTO(temp, temp_len, _text + 46568 /* " } " */, 3, begofg));
+                es_value = Math.Min(UPTO(temp, temp_len, __text + 46560 /* " | " */, 3, begofg), UPTO(temp, temp_len, __text + 46568 /* " } " */, 3, begofg));
                 begofg_value = *begofg;
 
                 if ((bs_value == 0) || (bs_value >= es_value) || (*(temp + bs_value - 1) == '}') || (es_value > endofg_value))
@@ -621,19 +621,19 @@ public unsafe partial class Support
                 //
                 if (fewest_value <= 1)
                 {
-                    loc_value = _SpiceLib.BSRCHI(Arg(&_i1, endofg_value + 2), Arg(&_i2, _SpiceLib.CARDI(indxes)), &indxes[6]);
+                    loc_value = _SpiceLib.BSRCHI(Arg(&__i1, endofg_value + 2), Arg(&__i2, _SpiceLib.CARDI(indxes)), &indxes[6]);
 
                     if (loc_value != 0)
                     {
                         *loc = loc_value;
-                        _SpiceLib.REMLAI(Arg(&_i1, 1), loc, &indxes[6], Arg(&_i2, _SpiceLib.CARDI(indxes)));
+                        _SpiceLib.REMLAI(Arg(&__i1, 1), loc, &indxes[6], Arg(&__i2, _SpiceLib.CARDI(indxes)));
                         loc_value = *loc;
                         *loc = loc_value;
-                        _SpiceLib.REMLAC(Arg(&_i1, 1), loc, terms + 6 * 32, 32, Arg(&_i2, _SpiceLib.CARDC(terms, 32)));
+                        _SpiceLib.REMLAC(Arg(&__i1, 1), loc, terms + 6 * 32, 32, Arg(&__i2, _SpiceLib.CARDC(terms, 32)));
                         loc_value = *loc;
 
-                        _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDC(terms, 32) - 1), terms, 32);
-                        _SpiceLib.SCARDI(Arg(&_i1, _SpiceLib.CARDI(indxes) - 1), indxes);
+                        _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDC(terms, 32) - 1), terms, 32);
+                        _SpiceLib.SCARDI(Arg(&__i1, _SpiceLib.CARDI(indxes) - 1), indxes);
                     }
                 }
 
@@ -648,7 +648,7 @@ public unsafe partial class Support
                     a_value = 0;
                     b_value = 0;
 
-                    FNDPTK(temp, temp_len, _text + 48 /* " " */, 1, Arg(&_i1, es_value + 1), blstwd, elstwd);
+                    FNDPTK(temp, temp_len, __text + 48 /* " " */, 1, Arg(&__i1, es_value + 1), blstwd, elstwd);
                     blstwd_value = *blstwd;
                     elstwd_value = *elstwd;
                     *a = a_value;
@@ -660,7 +660,7 @@ public unsafe partial class Support
                     elstwd_value = *elstwd;
 
                     clstwd_value = Math.Min(elstwd_value, blstwd_value + 8);
-                    vtempl_value = a_value != b_value || (!M2KEYW(temp + blstwd_value - 1, elstwd_value - blstwd_value + 1) && IsEqual(temp + blstwd_value - 1, clstwd_value - blstwd_value + 1, _text + 44184 /* "@calendar" */, 9)) ? 1 : 0;
+                    vtempl_value = a_value != b_value || (!M2KEYW(temp + blstwd_value - 1, elstwd_value - blstwd_value + 1) && IsEqual(temp + blstwd_value - 1, clstwd_value - blstwd_value + 1, __text + 44184 /* "@calendar" */, 9)) ? 1 : 0;
 
                     if (vtempl_value != 0)
                     {
@@ -672,19 +672,19 @@ public unsafe partial class Support
                         if (gmatch_value < most_value - 1)
                         {
                             *begofg = begofg_value;
-                            i_value = _SpiceLib.LSTLTI(begofg, Arg(&_i1, _SpiceLib.CARDI(indxes)), &indxes[6]) + 1;
+                            i_value = _SpiceLib.LSTLTI(begofg, Arg(&__i1, _SpiceLib.CARDI(indxes)), &indxes[6]) + 1;
                             begofg_value = *begofg;
                         }
                         else
                         {
                             *afterg = afterg_value;
-                            i_value = _SpiceLib.LSTLTI(afterg, Arg(&_i1, _SpiceLib.CARDI(indxes)), &indxes[6]) + 1;
+                            i_value = _SpiceLib.LSTLTI(afterg, Arg(&__i1, _SpiceLib.CARDI(indxes)), &indxes[6]) + 1;
                             afterg_value = *afterg;
                         }
 
                         j_value = 0;
 
-                        while (!IsEqual(terms + (i_value + 5) * 32, 32, _text + 46504 /* "}" */, 1))
+                        while (!IsEqual(terms + (i_value + 5) * 32, 32, __text + 46504 /* "}" */, 1))
                         {
                             //
                             // Keep only those keywords that are not the initial
@@ -706,14 +706,14 @@ public unsafe partial class Support
                     }
                     else
                     {
-                        _SpiceLib.SCARDC(Arg(&_i1, 0), keywds, 32);
+                        _SpiceLib.SCARDC(Arg(&__i1, 0), keywds, 32);
                     }
 
                     //
                     // Check the current template with M2MTCH.
                     //
 
-                    if (IsEqual(temp + bs_value - 1, es_value - bs_value + 1, _text + 46576 /* "@options" */, 8))
+                    if (IsEqual(temp + bs_value - 1, es_value - bs_value + 1, __text + 46576 /* "@options" */, 8))
                     {
                         t1code_value = -1;
                         tscore_value = -1;
@@ -726,7 +726,7 @@ public unsafe partial class Support
                         M2TCLR();
                         *t1code = t1code_value;
                         *tscore = tscore_value;
-                        _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&_i1, 1), keywds, 32, @string, string_len, sbeg, Arg(&_i2, 0), cutoff, t1code, tscore, cause, cause_len);
+                        _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&__i1, 1), keywds, 32, @string, string_len, sbeg, Arg(&__i2, 0), cutoff, t1code, tscore, cause, cause_len);
                         t1code_value = *t1code;
                         tscore_value = *tscore;
                     }
@@ -759,25 +759,25 @@ public unsafe partial class Support
                         //
                         if (es_value < endofg_value)
                         {
-                            Assign(temp + bs_value - 1, es_value + 2 - bs_value + 1, _text + 48 /* " " */, 1);
+                            Assign(temp + bs_value - 1, es_value + 2 - bs_value + 1, __text + 48 /* " " */, 1);
                         }
                         else
                         {
                             *bs = bs_value;
                             *a = a_value;
                             *b = b_value;
-                            FNDPTK(temp, temp_len, _text + 48 /* " " */, 1, bs, a, b);
+                            FNDPTK(temp, temp_len, __text + 48 /* " " */, 1, bs, a, b);
                             bs_value = *bs;
                             a_value = *a;
                             b_value = *b;
 
-                            if (IsEqual(temp + a_value - 1, b_value - a_value + 1, _text + 46592 /* "|" */, 1))
+                            if (IsEqual(temp + a_value - 1, b_value - a_value + 1, __text + 46592 /* "|" */, 1))
                             {
-                                Assign(temp + a_value - 1, es_value - a_value + 1, _text + 48 /* " " */, 1);
+                                Assign(temp + a_value - 1, es_value - a_value + 1, __text + 48 /* " " */, 1);
                             }
                             else
                             {
-                                Assign(temp + bs_value - 1, es_value - bs_value + 1, _text + 48 /* " " */, 1);
+                                Assign(temp + bs_value - 1, es_value - bs_value + 1, __text + 48 /* " " */, 1);
                             }
                         }
 
@@ -794,18 +794,18 @@ public unsafe partial class Support
                         // just matched from the collection).
                         //
                         *bs = bs_value;
-                        loc_value = _SpiceLib.BSRCHI(bs, Arg(&_i1, _SpiceLib.CARDI(indxes)), &indxes[6]);
+                        loc_value = _SpiceLib.BSRCHI(bs, Arg(&__i1, _SpiceLib.CARDI(indxes)), &indxes[6]);
                         bs_value = *bs;
 
                         *loc = loc_value;
-                        _SpiceLib.REMLAI(Arg(&_i1, 1), loc, &indxes[6], Arg(&_i2, _SpiceLib.CARDI(indxes)));
+                        _SpiceLib.REMLAI(Arg(&__i1, 1), loc, &indxes[6], Arg(&__i2, _SpiceLib.CARDI(indxes)));
                         loc_value = *loc;
                         *loc = loc_value;
-                        _SpiceLib.REMLAC(Arg(&_i1, 1), loc, terms + 6 * 32, 32, Arg(&_i2, _SpiceLib.CARDC(terms, 32)));
+                        _SpiceLib.REMLAC(Arg(&__i1, 1), loc, terms + 6 * 32, 32, Arg(&__i2, _SpiceLib.CARDC(terms, 32)));
                         loc_value = *loc;
 
-                        _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDC(terms, 32) - 1), terms, 32);
-                        _SpiceLib.SCARDI(Arg(&_i1, _SpiceLib.CARDI(indxes) - 1), indxes);
+                        _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDC(terms, 32) - 1), terms, 32);
+                        _SpiceLib.SCARDI(Arg(&__i1, _SpiceLib.CARDI(indxes) - 1), indxes);
 
                         //
                         // Finally, if we have now exactly matched FEWEST-1,
@@ -814,19 +814,19 @@ public unsafe partial class Support
                         //
                         if (gmatch_value == fewest_value - 1)
                         {
-                            loc_value = _SpiceLib.BSRCHI(Arg(&_i1, endofg_value + 2), Arg(&_i2, _SpiceLib.CARDI(indxes)), &indxes[6]);
+                            loc_value = _SpiceLib.BSRCHI(Arg(&__i1, endofg_value + 2), Arg(&__i2, _SpiceLib.CARDI(indxes)), &indxes[6]);
 
                             if (loc_value != 0)
                             {
                                 *loc = loc_value;
-                                _SpiceLib.REMLAI(Arg(&_i1, 1), loc, &indxes[6], Arg(&_i2, _SpiceLib.CARDI(indxes)));
+                                _SpiceLib.REMLAI(Arg(&__i1, 1), loc, &indxes[6], Arg(&__i2, _SpiceLib.CARDI(indxes)));
                                 loc_value = *loc;
                                 *loc = loc_value;
-                                _SpiceLib.REMLAC(Arg(&_i1, 1), loc, terms + 6 * 32, 32, Arg(&_i2, _SpiceLib.CARDC(terms, 32)));
+                                _SpiceLib.REMLAC(Arg(&__i1, 1), loc, terms + 6 * 32, 32, Arg(&__i2, _SpiceLib.CARDC(terms, 32)));
                                 loc_value = *loc;
 
-                                _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDC(terms, 32) - 1), terms, 32);
-                                _SpiceLib.SCARDI(Arg(&_i1, _SpiceLib.CARDI(indxes) - 1), indxes);
+                                _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDC(terms, 32) - 1), terms, 32);
+                                _SpiceLib.SCARDI(Arg(&__i1, _SpiceLib.CARDI(indxes) - 1), indxes);
                             }
                         }
                     }
@@ -855,19 +855,19 @@ public unsafe partial class Support
                     while (optdir_value != 0)
                     {
                         *begofg = begofg_value;
-                        bo_value = _SpiceLib.NCPOS(temp, temp_len, _text + 48 /* " " */, 1, begofg);
+                        bo_value = _SpiceLib.NCPOS(temp, temp_len, __text + 48 /* " " */, 1, begofg);
                         begofg_value = *begofg;
                         *begofg = begofg_value;
-                        eo_value = Math.Min(UPTO(temp, temp_len, _text + 46560 /* " | " */, 3, begofg), UPTO(temp, temp_len, _text + 46568 /* " } " */, 3, begofg));
+                        eo_value = Math.Min(UPTO(temp, temp_len, __text + 46560 /* " | " */, 3, begofg), UPTO(temp, temp_len, __text + 46568 /* " } " */, 3, begofg));
                         begofg_value = *begofg;
 
                         if (bo_value < eo_value)
                         {
-                            optdir_value = IsEqual(temp + bo_value - 1, eo_value - bo_value + 1, _text + 46576 /* "@options" */, 8) ? 1 : 0;
+                            optdir_value = IsEqual(temp + bo_value - 1, eo_value - bo_value + 1, __text + 46576 /* "@options" */, 8) ? 1 : 0;
 
                             if (optdir_value != 0)
                             {
-                                Assign(temp + bo_value - 1, eo_value - bo_value + 1, _text + 48 /* " " */, 1);
+                                Assign(temp + bo_value - 1, eo_value - bo_value + 1, __text + 48 /* " " */, 1);
                                 eo_value = eo_value + 2;
 
                                 if (*(temp + eo_value - 1) == '|')
@@ -902,9 +902,9 @@ public unsafe partial class Support
                         // this group.
                         //
 
-                        bs_value = _SpiceLib.NCPOS(temp, temp_len, _text + 46600 /* " |" */, 2, Arg(&_i1, es_value + 1));
+                        bs_value = _SpiceLib.NCPOS(temp, temp_len, __text + 46600 /* " |" */, 2, Arg(&__i1, es_value + 1));
                         *bs = bs_value;
-                        es_value = Math.Min(UPTO(temp, temp_len, _text + 46560 /* " | " */, 3, bs), UPTO(temp, temp_len, _text + 46568 /* " } " */, 3, bs));
+                        es_value = Math.Min(UPTO(temp, temp_len, __text + 46560 /* " | " */, 3, bs), UPTO(temp, temp_len, __text + 46568 /* " } " */, 3, bs));
                         bs_value = *bs;
 
                         if ((bs_value == 0) || (bs_value >= es_value) || (*(temp + bs_value - 1) == '}') || (es_value > endofg_value))
@@ -919,7 +919,7 @@ public unsafe partial class Support
                 // of matches.  If we did, jump past the end of the group.
                 // If we didn't, this is an error---head for home.
                 //
-                optdir_value = Index(temp + begofg_value - 1, endofg_value - begofg_value + 1, _text + 46608 /* " @options " */, 10) != 0 ? 1 : 0;
+                optdir_value = Index(temp + begofg_value - 1, endofg_value - begofg_value + 1, __text + 46608 /* " @options " */, 10) != 0 ? 1 : 0;
 
                 if (!(optdir_value != 0) && gmatch_value >= fewest_value)
                 {
@@ -929,14 +929,14 @@ public unsafe partial class Support
                 {
                     if (reason_value != 0)
                     {
-                        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), temp + begofg_value - 1, endofg_value - begofg_value + 1, temp + begofg_value - 1, endofg_value - begofg_value + 1);
+                        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), temp + begofg_value - 1, endofg_value - begofg_value + 1, temp + begofg_value - 1, endofg_value - begofg_value + 1);
 
                         b_value = begofg_value - 1;
-                        e_value = Index(temp + begofg_value - 1, endofg_value - begofg_value + 1, _text + 46608 /* " @options " */, 10) + 1;
+                        e_value = Index(temp + begofg_value - 1, endofg_value - begofg_value + 1, __text + 46608 /* " @options " */, 10) + 1;
 
-                        Assign(cause, cause_len, _text + 46624 /* "I had already matched the maximum number of allowed simple templates in a group without matching the  following REQUIRED templates./cr/cr(3:3)" */, 142);
-                        _SpiceLib.SUFFIX(temp + b_value - 1, e_value - b_value + 1, Arg(&_i1, 1), cause, cause_len);
-                        _SpiceLib.SUFFIX(_text + 46768 /* "} /cr/cr(-3:-3)" */, 15, Arg(&_i1, 1), cause, cause_len);
+                        Assign(cause, cause_len, __text + 46624 /* "I had already matched the maximum number of allowed simple templates in a group without matching the  following REQUIRED templates./cr/cr(3:3)" */, 142);
+                        _SpiceLib.SUFFIX(temp + b_value - 1, e_value - b_value + 1, Arg(&__i1, 1), cause, cause_len);
+                        _SpiceLib.SUFFIX(__text + 46768 /* "} /cr/cr(-3:-3)" */, 15, Arg(&__i1, 1), cause, cause_len);
 
                         m2code_value = 11000;
                         more_value = 0;
@@ -957,7 +957,7 @@ public unsafe partial class Support
 
                         *t1code = t1code_value;
                         *tscore = tscore_value;
-                        _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&_i1, 1), swords, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
+                        _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&__i1, 1), swords, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
                         reason_value = *reason;
                         t1code_value = *t1code;
                         tscore_value = *tscore;
@@ -967,34 +967,34 @@ public unsafe partial class Support
                         b_value = begofg_value - 1;
                         e_value = endofg_value + 2;
 
-                        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), temp + b_value - 1, e_value - b_value + 1, subtmp, 1024);
+                        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), temp + b_value - 1, e_value - b_value + 1, subtmp, 1024);
 
-                        if (Index(subtmp, 1024, _text + 46560 /* " | " */, 3) == Index(subtmp, 1024, _text + 46608 /* " @options " */, 10) - 2)
+                        if (Index(subtmp, 1024, __text + 46560 /* " | " */, 3) == Index(subtmp, 1024, __text + 46608 /* " @options " */, 10) - 2)
                         {
-                            _SpiceLib.PREFIX(_text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(subtmp, 1024, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(_text + 46800 /* "Although I had matched a required number of expressions in the group below, I had not yet matched the explicitely required expression that appears prior to the META/2 \"@options\" directive in the group shown here./cr(3:) " */, 220, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(subtmp, 1024, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 46800 /* "Although I had matched a required number of expressions in the group below, I had not yet matched the explicitely required expression that appears prior to the META/2 \"@options\" directive in the group shown here./cr(3:) " */, 220, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
 
-                            k_value = _SpiceLib.POS(subtmp, 1024, _text + 46560 /* " | " */, 3, Arg(&_i1, Index(subtmp, 1024, _text + 46608 /* " @options " */, 10)));
+                            k_value = _SpiceLib.POS(subtmp, 1024, __text + 46560 /* " | " */, 3, Arg(&__i1, Index(subtmp, 1024, __text + 46608 /* " @options " */, 10)));
 
-                            if ((k_value > 0) && (_SpiceLib.NCPOS(@string, string_len, _text + 48 /* " " */, 1, sbeg) != 0))
+                            if ((k_value > 0) && (_SpiceLib.NCPOS(@string, string_len, __text + 48 /* " " */, 1, sbeg) != 0))
                             {
-                                _SpiceLib.SUFFIX(_text + 47024 /* "/cr/cr Of the remaining simple templates (including the optional ones) the one that comes closest to matching is: /cr/cr(3:) " */, 125, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                                _SpiceLib.SUFFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                                _SpiceLib.SUFFIX(_text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(__text + 47024 /* "/cr/cr Of the remaining simple templates (including the optional ones) the one that comes closest to matching is: /cr/cr(3:) " */, 125, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(__text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
                             }
                         }
                         else
                         {
-                            _SpiceLib.PREFIX(_text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(subtmp, 1024, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(_text + 47152 /* "Although I had matched a required number of expressions in the group below, I had not yet matched the explicitely required expressions that appear prior to the META/2 \"@options\" directive in the group shown here. ./cr/cr(3:) " */, 225, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(subtmp, 1024, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 47152 /* "Although I had matched a required number of expressions in the group below, I had not yet matched the explicitely required expressions that appear prior to the META/2 \"@options\" directive in the group shown here. ./cr/cr(3:) " */, 225, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
 
-                            if (_SpiceLib.NCPOS(@string, string_len, _text + 48 /* " " */, 1, sbeg) != 0)
+                            if (_SpiceLib.NCPOS(@string, string_len, __text + 48 /* " " */, 1, sbeg) != 0)
                             {
-                                _SpiceLib.SUFFIX(_text + 47384 /* "/cr/crOf the remaining simple templates, the one that comes closest to matching is: /cr/cr(3:) " */, 95, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                                _SpiceLib.SUFFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                                _SpiceLib.SUFFIX(_text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(__text + 47384 /* "/cr/crOf the remaining simple templates, the one that comes closest to matching is: /cr/cr(3:) " */, 95, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                                _SpiceLib.SUFFIX(__text + 46784 /* "/cr/cr(-3:)" */, 11, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
                             }
                         }
                     }
@@ -1017,7 +1017,7 @@ public unsafe partial class Support
 
                         *t1code = t1code_value;
                         *tscore = tscore_value;
-                        _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&_i1, 1), swords, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
+                        _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&__i1, 1), swords, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
                         reason_value = *reason;
                         t1code_value = *t1code;
                         tscore_value = *tscore;
@@ -1027,19 +1027,19 @@ public unsafe partial class Support
                         b_value = begofg_value - 1;
                         e_value = endofg_value + 2;
 
-                        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), temp + b_value - 1, e_value - b_value + 1, subtmp, 1024);
+                        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), temp + b_value - 1, e_value - b_value + 1, subtmp, 1024);
 
-                        if (Index(subtmp, 1024, _text + 46560 /* " | " */, 3) != 0)
+                        if (Index(subtmp, 1024, __text + 46560 /* " | " */, 3) != 0)
                         {
-                            _SpiceLib.PREFIX(_text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(Concat(_s1, 1184).Add(_text + 47496 /* "I was trying to match part of the input string with one of the expressions listed here:/cr/cr(3:) " */, 98).Add(subtmp, _SpiceLib.RTRIM(subtmp, 1024)).Add(_text + 47600 /* "./cr/cr(-3:) The expression that came closest was: /cr/cr(3:)'" */, 62).End(&_i1), _i1, Arg(&_i2, 0), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(Concat(__s1, 1184).Add(__text + 47496 /* "I was trying to match part of the input string with one of the expressions listed here:/cr/cr(3:) " */, 98).Add(subtmp, _SpiceLib.RTRIM(subtmp, 1024)).Add(__text + 47600 /* "./cr/cr(-3:) The expression that came closest was: /cr/cr(3:)'" */, 62).End(&__i1), __i1, Arg(&__i2, 0), cause + 1 * cause_len, cause_len);
                         }
                         else
                         {
-                            _SpiceLib.PREFIX(_text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
-                            _SpiceLib.PREFIX(_text + 47664 /* "I was trying to match part of the input string with the expression: /cr/cr(3:) '" */, 80, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
+                            _SpiceLib.PREFIX(__text + 47664 /* "I was trying to match part of the input string with the expression: /cr/cr(3:) '" */, 80, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
                         }
                     }
 
@@ -1052,11 +1052,11 @@ public unsafe partial class Support
                 //
 
                 *tbeg = tbeg_value;
-                tend_value = Math.Min(UPTO(temp, temp_len, _text + 47752 /* " @then" */, 6, tbeg), UPTO(temp, temp_len, _text + 47760 /* "){ " */, 3, tbeg)) + 1;
+                tend_value = Math.Min(UPTO(temp, temp_len, __text + 47752 /* " @then" */, 6, tbeg), UPTO(temp, temp_len, __text + 47760 /* "){ " */, 3, tbeg)) + 1;
                 tbeg_value = *tbeg;
 
                 *tend = tend_value;
-                FNDPTK(temp, temp_len, _text + 48 /* " " */, 1, tend, blstwd, elstwd);
+                FNDPTK(temp, temp_len, __text + 48 /* " " */, 1, tend, blstwd, elstwd);
                 tend_value = *tend;
                 blstwd_value = *blstwd;
                 elstwd_value = *elstwd;
@@ -1080,7 +1080,7 @@ public unsafe partial class Support
                 elstwd_value = *elstwd;
 
                 clstwd_value = Math.Min(elstwd_value, blstwd_value + 8);
-                vtempl_value = a_value != b_value || (!M2KEYW(temp + blstwd_value - 1, elstwd_value - blstwd_value + 1) && IsEqual(temp + blstwd_value - 1, clstwd_value - blstwd_value + 1, _text + 44184 /* "@calendar" */, 9)) ? 1 : 0;
+                vtempl_value = a_value != b_value || (!M2KEYW(temp + blstwd_value - 1, elstwd_value - blstwd_value + 1) && IsEqual(temp + blstwd_value - 1, clstwd_value - blstwd_value + 1, __text + 44184 /* "@calendar" */, 9)) ? 1 : 0;
 
                 if (vtempl_value != 0)
                 {
@@ -1089,7 +1089,7 @@ public unsafe partial class Support
                     // that might terminate this template are given
                     // in TERMS up to the first occurance of a '}'.
                     //
-                    i_value = _SpiceLib.LSTLTI(elstwd, Arg(&_i1, _SpiceLib.CARDI(indxes)), &indxes[6]) + 1;
+                    i_value = _SpiceLib.LSTLTI(elstwd, Arg(&__i1, _SpiceLib.CARDI(indxes)), &indxes[6]) + 1;
                     elstwd_value = *elstwd;
                     j_value = 0;
 
@@ -1099,7 +1099,7 @@ public unsafe partial class Support
                     // we put a '}' on the end of the list at the beginning
                     // of this routine.)
                     //
-                    while (!IsEqual(terms + (i_value + 5) * 32, 32, _text + 46504 /* "}" */, 1))
+                    while (!IsEqual(terms + (i_value + 5) * 32, 32, __text + 46504 /* "}" */, 1))
                     {
                         j_value = j_value + 1;
                         M2TRIM(terms + (i_value + 5) * 32, 32, keywds + (j_value + 5) * 32, 32);
@@ -1112,7 +1112,7 @@ public unsafe partial class Support
                 }
                 else
                 {
-                    _SpiceLib.SCARDC(Arg(&_i1, 0), keywds, 32);
+                    _SpiceLib.SCARDC(Arg(&__i1, 0), keywds, 32);
                 }
 
                 //
@@ -1121,7 +1121,7 @@ public unsafe partial class Support
                 M2TCLR();
                 *t1code = t1code_value;
                 *tscore = tscore_value;
-                _M2MTCH_core(temp + tbeg_value - 1, tend_value - tbeg_value + 1, Arg(&_i1, 1), keywds, 32, @string, string_len, sbeg, Arg(&_i2, 0), cutoff, t1code, tscore, cause, cause_len);
+                _M2MTCH_core(temp + tbeg_value - 1, tend_value - tbeg_value + 1, Arg(&__i1, 1), keywds, 32, @string, string_len, sbeg, Arg(&__i2, 0), cutoff, t1code, tscore, cause, cause_len);
                 t1code_value = *t1code;
                 tscore_value = *tscore;
 
@@ -1138,7 +1138,7 @@ public unsafe partial class Support
                 {
                     *t1code = t1code_value;
                     *tscore = tscore_value;
-                    _M2MTCH_core(temp + tbeg_value - 1, tend_value - tbeg_value + 1, Arg(&_i1, 1), keywds, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
+                    _M2MTCH_core(temp + tbeg_value - 1, tend_value - tbeg_value + 1, Arg(&__i1, 1), keywds, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
                     reason_value = *reason;
                     t1code_value = *t1code;
                     tscore_value = *tscore;
@@ -1170,7 +1170,7 @@ public unsafe partial class Support
             // Was the last thing we attempted to match part of a group
             // template?
             //
-            if ((IsEqual(last, 8, _text + 46536 /* "GROUP" */, 5)) && (gmatch_value < most_value))
+            if ((IsEqual(last, 8, __text + 46536 /* "GROUP" */, 5)) && (gmatch_value < most_value))
             {
                 //
                 // We are going to see if one of the options of an ending group
@@ -1257,7 +1257,7 @@ public unsafe partial class Support
 
                     *t1code = t1code_value;
                     *tscore = tscore_value;
-                    _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&_i1, 1), keywds, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
+                    _M2MTCH_core(temp + bs_value - 1, es_value - bs_value + 1, Arg(&__i1, 1), keywds, 32, @string, string_len, sbeg, reason, cutoff, t1code, tscore, cause, cause_len);
                     reason_value = *reason;
                     t1code_value = *t1code;
                     tscore_value = *tscore;
@@ -1267,19 +1267,19 @@ public unsafe partial class Support
                     b_value = begofg_value - 1;
                     e_value = endofg_value + 2;
 
-                    _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), temp + b_value - 1, e_value - b_value + 1, subtmp, 1024);
+                    _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), temp + b_value - 1, e_value - b_value + 1, subtmp, 1024);
 
-                    if (Index(subtmp, 1024, _text + 46560 /* " | " */, 3) != 0)
+                    if (Index(subtmp, 1024, __text + 46560 /* " | " */, 3) != 0)
                     {
-                        _SpiceLib.PREFIX(_text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                        _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
-                        _SpiceLib.PREFIX(Concat(_s1, 1265).Add(_text + 47768 /* "Extra words appear in the input string that are not part of a valid expression. I think you may have been trying to supply one of the optional expressions listed here:/cr/cr(3:) " */, 178).Add(subtmp, _SpiceLib.RTRIM(subtmp, 1024)).Add(_text + 47952 /* "/cr/cr(-3:). The expression that came closest was: /cr/cr(3:) '" */, 63).End(&_i1), _i1, Arg(&_i2, 0), cause + 1 * cause_len, cause_len);
+                        _SpiceLib.PREFIX(__text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                        _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
+                        _SpiceLib.PREFIX(Concat(__s1, 1265).Add(__text + 47768 /* "Extra words appear in the input string that are not part of a valid expression. I think you may have been trying to supply one of the optional expressions listed here:/cr/cr(3:) " */, 178).Add(subtmp, _SpiceLib.RTRIM(subtmp, 1024)).Add(__text + 47952 /* "/cr/cr(-3:). The expression that came closest was: /cr/cr(3:) '" */, 63).End(&__i1), __i1, Arg(&__i2, 0), cause + 1 * cause_len, cause_len);
                     }
                     else
                     {
-                        _SpiceLib.PREFIX(_text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&_i1, 1), cause + 1 * cause_len, cause_len);
-                        _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
-                        _SpiceLib.PREFIX(_text + 48016 /* "Extra words appear in the input string that are not part of a valid expression. I think you may have been trying to supply the optional expression:/cr/cr(3:)'" */, 158, Arg(&_i1, 0), cause + 1 * cause_len, cause_len);
+                        _SpiceLib.PREFIX(__text + 47480 /* "'./cr/cr(-3:)" */, 13, Arg(&__i1, 1), cause + 1 * cause_len, cause_len);
+                        _SpiceLib.PREFIX(temp + bdiags_value - 1, ediags_value - bdiags_value + 1, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
+                        _SpiceLib.PREFIX(__text + 48016 /* "Extra words appear in the input string that are not part of a valid expression. I think you may have been trying to supply the optional expression:/cr/cr(3:)'" */, 158, Arg(&__i1, 0), cause + 1 * cause_len, cause_len);
                     }
                 }
 
@@ -1299,9 +1299,9 @@ public unsafe partial class Support
                 //
                 if (reason_value != 0)
                 {
-                    Assign(cause, cause_len, _text + 48176 /* "The input string contains extra words that are not recognized as part of a valid command." */, 89);
+                    Assign(cause, cause_len, __text + 48176 /* "The input string contains extra words that are not recognized as part of a valid command." */, 89);
 
-                    M2MARK(@string, string_len, sbeg, Arg(&_i1, QLSTNB(@string, string_len)), cause, cause_len);
+                    M2MARK(@string, string_len, sbeg, Arg(&__i1, QLSTNB(@string, string_len)), cause, cause_len);
                 }
 
                 m2code_value = 10200;
@@ -1349,14 +1349,14 @@ public unsafe partial class Support
     private void _M2GMCH_scoped(byte* temp, int temp_len, byte* thnwds, int thnwds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* pssthn, int* m2code, int* score, byte* cause, int cause_len)
     {
         // M2GMCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2GMCH_core(temp, temp_len, thnwds, thnwds_len, @string, string_len, sbeg, reason, cutoff, pssthn, m2code, score, cause, cause_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

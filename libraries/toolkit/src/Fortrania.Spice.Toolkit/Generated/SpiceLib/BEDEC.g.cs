@@ -209,18 +209,18 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bedec = 0;
         int c = 0;
         int d = 0;
         int e = 0;
         int l = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // First determine whether or not a decimal point is present.
         //
-        d = POS(@string, string_len, _text + 2680 /* "." */, 1, Arg(&_i1, 1));
+        d = POS(@string, string_len, __text + 2680 /* "." */, 1, Arg(&__i1, 1));
         c = d - 1;
         e = d + 1;
 
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
                 // The decimal point occurs somewhere in the middle of the
                 // string and the character preceding it is blank.
                 //
-                bedec = *(@string + e - 1) != ' ' && IsEqual(@string, c, _text + 488 /* " " */, 1) && BEUNS(@string + e - 1, string_len - e + 1) ? 1 : 0;
+                bedec = *(@string + e - 1) != ' ' && IsEqual(@string, c, __text + 488 /* " " */, 1) && BEUNS(@string + e - 1, string_len - e + 1) ? 1 : 0;
             }
             else if (*(@string + e - 1) == ' ')
             {
@@ -280,7 +280,7 @@ public unsafe partial class SpiceLib
                 // Again the decimal point occurs somewhere in the middle of
                 // the string and the character following it is blank.
                 //
-                bedec = IsEqual(@string + e - 1, l - e + 1, _text + 488 /* " " */, 1) && *(@string + c - 1) != ' ' && BEINT(@string, c) ? 1 : 0;
+                bedec = IsEqual(@string + e - 1, l - e + 1, __text + 488 /* " " */, 1) && *(@string + c - 1) != ' ' && BEINT(@string, c) ? 1 : 0;
             }
             else if (*(@string + c - 1) == '-' || *(@string + c - 1) == '+')
             {
@@ -297,7 +297,7 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    bedec = BEUNS(@string + e - 1, l - e + 1) && IsEqual(@string, c - 1, _text + 488 /* " " */, 1) ? 1 : 0;
+                    bedec = BEUNS(@string + e - 1, l - e + 1) && IsEqual(@string, c - 1, __text + 488 /* " " */, 1) ? 1 : 0;
                 }
             }
             else

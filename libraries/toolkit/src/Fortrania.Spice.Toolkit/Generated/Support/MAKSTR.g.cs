@@ -300,7 +300,7 @@ public unsafe partial class Support
     // $Procedure      FSTSTR ( First string matching a pattern )
     public void FSTSTR(byte* pattrn, int pattrn_len, byte* next, int next_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int j = 0;
         int keep = 0;
@@ -490,12 +490,12 @@ public unsafe partial class Support
         //
         // We do this in one pass.
         //
-        Assign(next, next_len, _text + 48 /* " " */, 1);
+        Assign(next, next_len, __text + 48 /* " " */, 1);
         keep = 1;
         j = 1;
 
-        int _last1 = _SpiceLib.RTRIM(pattrn, pattrn_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = _SpiceLib.RTRIM(pattrn, pattrn_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             if (*(pattrn + i - 1) == '>')
             {
@@ -527,10 +527,10 @@ public unsafe partial class Support
 
             if (j > next_len)
             {
-                _SpiceLib.CHKIN(_text + 49176 /* "FSTSTR" */, 6);
-                _SpiceLib.SETMSG(_text + 49184 /* "The string provided for the first name is too short for the input pattern. " */, 75);
-                _SpiceLib.SIGERR(_text + 49264 /* "SPICE(OUTPUTTOOLONG)" */, 20);
-                _SpiceLib.CHKOUT(_text + 49176 /* "FSTSTR" */, 6);
+                _SpiceLib.CHKIN(__text + 49176 /* "FSTSTR" */, 6);
+                _SpiceLib.SETMSG(__text + 49184 /* "The string provided for the first name is too short for the input pattern. " */, 75);
+                _SpiceLib.SIGERR(__text + 49264 /* "SPICE(OUTPUTTOOLONG)" */, 20);
+                _SpiceLib.CHKOUT(__text + 49176 /* "FSTSTR" */, 6);
             }
         }
 
@@ -540,7 +540,7 @@ public unsafe partial class Support
     // $Procedure      NXTSTR (Next String)
     public void NXTSTR(byte* pattrn, int pattrn_len, byte* @this, int this_len, byte* next, int next_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int j = 0;
         int k = 0;
@@ -834,7 +834,7 @@ public unsafe partial class Support
                     //
                     *(next + i - 1) = *ToCharacter(min);
                 }
-                else if ((k > (int)(_text + 37296 /* "9" */)[0]) && (k < (int)(_text + 38136 /* "a" */)[0]))
+                else if ((k > (int)(__text + 37296 /* "9" */)[0]) && (k < (int)(__text + 38136 /* "a" */)[0]))
                 {
                     //
                     // By convention, the first character following '9' is 'a'.

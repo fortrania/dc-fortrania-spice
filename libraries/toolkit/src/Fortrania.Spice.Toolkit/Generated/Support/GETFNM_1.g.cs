@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETFNM_1()
     {
-        byte* _state = _stateMemory.Allocate(168);
-        int* first = (int*)(_state + 164);
+        byte* __state = _stateMemory.Allocate(168);
+        int* first = (int*)(__state + 164);
         first[0] = 1;
-        _state_GETFNM_1 = _state;
-        return _state;
+        _state_GETFNM_1 = __state;
+        return __state;
     }
 
     // $Procedure GETFNM_1 ( Get a filename from standard input )
@@ -379,31 +379,31 @@ public unsafe partial class Support
         // Initial Values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_GETFNM_1;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GETFNM_1;
+        if (__state == null)
         {
-            _state = _load_GETFNM_1();
+            __state = _load_GETFNM_1();
         }
-        byte* badchr = _state + 0;
-        int* first = (int*)(_state + 164);
-        byte* _locals = _region.Start;
+        byte* badchr = __state + 0;
+        int* first = (int*)(__state + 164);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2176];
+            __locals = __onStack;
         }
-        byte* myfnam = _locals;
-        byte* myprmt = _locals + 1000;
-        byte* nambuf = _locals + 1080;
-        byte* oldact = _locals + 2080;
-        byte* status = _locals + 2090;
+        byte* myfnam = __locals;
+        byte* myprmt = __locals + 1000;
+        byte* nambuf = __locals + 1080;
+        byte* oldact = __locals + 2080;
+        byte* status = __locals + 2090;
         int i = 0;
         int length = 0;
         int tryagn = 0;
         int myvlid = 0;
-        byte* _s1 = _locals + 2093;
-        int _i1 = 0;
+        byte* __s1 = __locals + 2093;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int valid_value = *valid;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -420,7 +420,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 36800 /* "GETFNM_1" */, 8);
+            _SpiceLib._CHKIN_core(__text + 36800 /* "GETFNM_1" */, 8);
         }
 
         //
@@ -430,8 +430,8 @@ public unsafe partial class Support
         // leaving the subroutine, we will restore the error handling mode
         // that was in effect when we entered.
         //
-        _SpiceLib._ERRACT_core(_text + 36816 /* "GET" */, 3, oldact, 10);
-        _SpiceLib._ERRACT_core(_text + 2816 /* "SET" */, 3, _text + 2824 /* "RETURN" */, 6);
+        _SpiceLib._ERRACT_core(__text + 36816 /* "GET" */, 3, oldact, 10);
+        _SpiceLib._ERRACT_core(__text + 2816 /* "SET" */, 3, __text + 2824 /* "RETURN" */, 6);
 
         //
         // If this is the first time this routine has been called,
@@ -462,12 +462,12 @@ public unsafe partial class Support
         //
         // Check to see if we have a valid status for the filename.
         //
-        if ((!IsEqual(status, 3, _text + 36560 /* OSTAT = "OLD" */, 3)) && (!IsEqual(status, 3, _text + 36568 /* NSTAT = "NEW" */, 3)))
+        if ((!IsEqual(status, 3, __text + 36560 /* OSTAT = "OLD" */, 3)) && (!IsEqual(status, 3, __text + 36568 /* NSTAT = "NEW" */, 3)))
         {
-            _SpiceLib.SETMSG(_text + 36824 /* "The file status '#' was not valid. The file status must have a value of 'NEW' or 'OLD'." */, 87);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, status, 3);
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 36800 /* "GETFNM_1" */, 8);
+            _SpiceLib.SETMSG(__text + 36824 /* "The file status '#' was not valid. The file status must have a value of 'NEW' or 'OLD'." */, 87);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, status, 3);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 36800 /* "GETFNM_1" */, 8);
             *valid = valid_value;
             *first = first_value;
             return;
@@ -496,13 +496,13 @@ public unsafe partial class Support
             //
             // Get the filename.
             //
-            if (IsEqual(myprmt, 80, _text + 48 /* " " */, 1))
+            if (IsEqual(myprmt, 80, __text + 48 /* " " */, 1))
             {
-                _SpiceLib.PROMPT(_text + 36616 /* DPRMPT = "Filename? " */, 10, myfnam, 1000);
+                _SpiceLib.PROMPT(__text + 36616 /* DPRMPT = "Filename? " */, 10, myfnam, 1000);
             }
             else
             {
-                _SpiceLib.PROMPT(Concat(_s1, 81).Add(myprmt, _SpiceLib.LASTNB(myprmt, 80)).Add(_text + 48 /* " " */, 1).End(&_i1), _i1, myfnam, 1000);
+                _SpiceLib.PROMPT(Concat(__s1, 81).Add(myprmt, _SpiceLib.LASTNB(myprmt, 80)).Add(__text + 48 /* " " */, 1).End(&__i1), __i1, myfnam, 1000);
             }
 
             if (_SpiceLib.FAILED())
@@ -524,12 +524,12 @@ public unsafe partial class Support
 
             if (myvlid != 0)
             {
-                if (IsEqual(myfnam, 1000, _text + 48 /* " " */, 1))
+                if (IsEqual(myfnam, 1000, __text + 48 /* " " */, 1))
                 {
                     myvlid = 0;
 
-                    _SpiceLib.SETMSG(_text + 36912 /* "The filename entered was blank." */, 31);
-                    _SpiceLib.SIGERR(_text + 36944 /* "SPICE(BLANKFILENAME)" */, 20);
+                    _SpiceLib.SETMSG(__text + 36912 /* "The filename entered was blank." */, 31);
+                    _SpiceLib.SIGERR(__text + 36944 /* "SPICE(BLANKFILENAME)" */, 20);
                 }
             }
 
@@ -544,14 +544,14 @@ public unsafe partial class Support
                 // Check for bad characters in the filename.
                 //
                 length = _SpiceLib.LASTNB(myfnam, 1000);
-                i = _SpiceLib.CPOS(myfnam, length, badchr, 162, Arg(&_i1, 1));
+                i = _SpiceLib.CPOS(myfnam, length, badchr, 162, Arg(&__i1, 1));
 
                 if (i > 0)
                 {
                     myvlid = 0;
 
-                    _SpiceLib.SETMSG(_text + 36968 /* "The filename entered contains non printing characters or embedded blanks." */, 73);
-                    _SpiceLib.SIGERR(_text + 5680 /* "SPICE(ILLEGALCHARACTER)" */, 23);
+                    _SpiceLib.SETMSG(__text + 36968 /* "The filename entered contains non printing characters or embedded blanks." */, 73);
+                    _SpiceLib.SIGERR(__text + 5680 /* "SPICE(ILLEGALCHARACTER)" */, 23);
                 }
             }
 
@@ -562,26 +562,26 @@ public unsafe partial class Support
                 // had no bad characters. So, now we take care of the status
                 // question.
                 //
-                if (IsEqual(status, 3, _text + 36560 /* OSTAT = "OLD" */, 3))
+                if (IsEqual(status, 3, __text + 36560 /* OSTAT = "OLD" */, 3))
                 {
                     if (!_SpiceLib.EXISTS(myfnam, _SpiceLib.RTRIM(myfnam, 1000)))
                     {
                         myvlid = 0;
 
-                        _SpiceLib.SETMSG(_text + 37048 /* "A file with the name '#' does not exist." */, 40);
-                        _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myfnam, 1000);
-                        _SpiceLib.SIGERR(_text + 37096 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
+                        _SpiceLib.SETMSG(__text + 37048 /* "A file with the name '#' does not exist." */, 40);
+                        _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myfnam, 1000);
+                        _SpiceLib.SIGERR(__text + 37096 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
                     }
                 }
-                else if (IsEqual(status, 3, _text + 36568 /* NSTAT = "NEW" */, 3))
+                else if (IsEqual(status, 3, __text + 36568 /* NSTAT = "NEW" */, 3))
                 {
                     if (_SpiceLib.EXISTS(myfnam, _SpiceLib.RTRIM(myfnam, 1000)))
                     {
                         myvlid = 0;
 
-                        _SpiceLib.SETMSG(_text + 37120 /* "A file with the name '#' already exists." */, 40);
-                        _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myfnam, 1000);
-                        _SpiceLib.SIGERR(_text + 37168 /* "SPICE(FILEALREADYEXISTS)" */, 24);
+                        _SpiceLib.SETMSG(__text + 37120 /* "A file with the name '#' already exists." */, 40);
+                        _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myfnam, 1000);
+                        _SpiceLib.SIGERR(__text + 37168 /* "SPICE(FILEALREADYEXISTS)" */, 24);
                     }
                 }
             }
@@ -592,9 +592,9 @@ public unsafe partial class Support
             }
             else
             {
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, 6));
-                _CNFIRM_core(_text + 37200 /* "Try again? (Yes/No) " */, 20, &tryagn);
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, 6));
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, 6));
+                _CNFIRM_core(__text + 37200 /* "Try again? (Yes/No) " */, 20, &tryagn);
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, 6));
 
                 if (tryagn != 0)
                 {
@@ -620,9 +620,9 @@ public unsafe partial class Support
         //
         // Restore the error action.
         //
-        _SpiceLib._ERRACT_core(_text + 2816 /* "SET" */, 3, oldact, 10);
+        _SpiceLib._ERRACT_core(__text + 2816 /* "SET" */, 3, oldact, 10);
 
-        _SpiceLib._CHKOUT_core(_text + 36800 /* "GETFNM_1" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 36800 /* "GETFNM_1" */, 8);
         *valid = valid_value;
         *first = first_value;
         return;
@@ -632,14 +632,14 @@ public unsafe partial class Support
     private void _GETFNM_1_scoped(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid)
     {
         // GETFNM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETFNM_1_core(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

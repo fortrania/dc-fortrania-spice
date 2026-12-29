@@ -274,7 +274,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int found = 0;
 
         //
@@ -285,7 +285,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 2920 /* "BODC2S" */, 6);
+        CHKIN(__text + 2920 /* "BODC2S" */, 6);
 
         //
         // Fortran. No type check available for CODE. Bother.
@@ -302,7 +302,7 @@ public unsafe partial class SpiceLib
             //
             // Success. CODE maps to NAME. Return.
             //
-            CHKOUT(_text + 2920 /* "BODC2S" */, 6);
+            CHKOUT(__text + 2920 /* "BODC2S" */, 6);
             return;
         }
 
@@ -313,7 +313,7 @@ public unsafe partial class SpiceLib
         //
         INTSTR(code, name, name_len);
 
-        CHKOUT(_text + 2920 /* "BODC2S" */, 6);
+        CHKOUT(__text + 2920 /* "BODC2S" */, 6);
         return;
     }
 }

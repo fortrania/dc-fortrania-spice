@@ -193,8 +193,8 @@ public unsafe partial class SpiceLib
         Assign(minval, minval_len, array, array_len);
         *loc = 1;
 
-        int _last1 = ndim_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = ndim_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (Compare(array + (i - 1) * array_len, array_len, minval, minval_len) < 0)
             {

@@ -33,16 +33,16 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PRJP()
     {
-        byte* _state = _stateMemory.Allocate(1048);
-        double* c1 = (double*)(_state + 256);
-        double* c2 = (double*)(_state + 264);
-        double* c3 = (double*)(_state + 272);
-        double* expinv = (double*)(_state + 304);
-        double* smpc2 = (double*)(_state + 648);
-        double* smpnm1 = (double*)(_state + 680);
-        double* smpnm2 = (double*)(_state + 776);
-        double* smpprj = (double*)(_state + 872);
-        int* expfnd = (int*)(_state + 1028);
+        byte* __state = _stateMemory.Allocate(1048);
+        double* c1 = (double*)(__state + 256);
+        double* c2 = (double*)(__state + 264);
+        double* c3 = (double*)(__state + 272);
+        double* expinv = (double*)(__state + 304);
+        double* smpc2 = (double*)(__state + 648);
+        double* smpnm1 = (double*)(__state + 680);
+        double* smpnm2 = (double*)(__state + 776);
+        double* smpprj = (double*)(__state + 872);
+        int* expfnd = (int*)(__state + 1028);
         c1[0] = 10.0;
         c2[0] = 20.0;
         c3[0] = 1.0;
@@ -73,8 +73,8 @@ public unsafe partial class TSpiceMain
         smpprj[10] = 1E+305;
         expfnd[0] = 1;
         expfnd[1] = 1;
-        _state_F_PRJP = _state;
-        return _state;
+        _state_F_PRJP = __state;
+        return __state;
     }
 
     // $Procedure F_PRJP ( Test wrappers for plane projection routines )
@@ -211,51 +211,51 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsimpl = 4;
         const double vtight = 1E-14;
         const int numcas = 200;
         const double tight = 1E-12;
         const int ubpl = 4;
         const double magtol = 1E-14;
-        byte* _state = _state_F_PRJP;
-        if (_state == null)
+        byte* __state = _state_F_PRJP;
+        if (__state == null)
         {
-            _state = _load_F_PRJP();
+            __state = _load_F_PRJP();
         }
-        byte* title = _state + 0;
-        double* c1 = (double*)(_state + 256);
-        double* c2 = (double*)(_state + 264);
-        double* c3 = (double*)(_state + 272);
-        double* const1 = (double*)(_state + 280);
-        double* const2 = (double*)(_state + 288);
-        double* crit = (double*)(_state + 296);
-        double* expinv = (double*)(_state + 304);
-        double* invprj = (double*)(_state + 400);
-        double* norm1 = (double*)(_state + 424);
-        double* norm2 = (double*)(_state + 448);
-        double* plane1 = (double*)(_state + 472);
-        double* plane2 = (double*)(_state + 504);
-        double* point = (double*)(_state + 536);
-        double* prj = (double*)(_state + 560);
-        double* prj2 = (double*)(_state + 584);
-        double* scale = (double*)(_state + 608);
-        double* smpc1 = (double*)(_state + 616);
-        double* smpc2 = (double*)(_state + 648);
-        double* smpnm1 = (double*)(_state + 680);
-        double* smpnm2 = (double*)(_state + 776);
-        double* smpprj = (double*)(_state + 872);
-        double* v1 = (double*)(_state + 968);
-        double* v2 = (double*)(_state + 992);
-        int* i = (int*)(_state + 1016);
-        int* j = (int*)(_state + 1020);
-        int* seed = (int*)(_state + 1024);
-        int* expfnd = (int*)(_state + 1028);
-        int* found = (int*)(_state + 1044);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* c1 = (double*)(__state + 256);
+        double* c2 = (double*)(__state + 264);
+        double* c3 = (double*)(__state + 272);
+        double* const1 = (double*)(__state + 280);
+        double* const2 = (double*)(__state + 288);
+        double* crit = (double*)(__state + 296);
+        double* expinv = (double*)(__state + 304);
+        double* invprj = (double*)(__state + 400);
+        double* norm1 = (double*)(__state + 424);
+        double* norm2 = (double*)(__state + 448);
+        double* plane1 = (double*)(__state + 472);
+        double* plane2 = (double*)(__state + 504);
+        double* point = (double*)(__state + 536);
+        double* prj = (double*)(__state + 560);
+        double* prj2 = (double*)(__state + 584);
+        double* scale = (double*)(__state + 608);
+        double* smpc1 = (double*)(__state + 616);
+        double* smpc2 = (double*)(__state + 648);
+        double* smpnm1 = (double*)(__state + 680);
+        double* smpnm2 = (double*)(__state + 776);
+        double* smpprj = (double*)(__state + 872);
+        double* v1 = (double*)(__state + 968);
+        double* v2 = (double*)(__state + 992);
+        int* i = (int*)(__state + 1016);
+        int* j = (int*)(__state + 1020);
+        int* seed = (int*)(__state + 1024);
+        int* expfnd = (int*)(__state + 1028);
+        int* found = (int*)(__state + 1044);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double c1_value = *c1;
         double c2_value = *c2;
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 294728 /* "F_PRJP" */, 6);
+        _TestUtil.TOPEN(__text + 294728 /* "F_PRJP" */, 6);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;
@@ -289,11 +289,11 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 255, _text + 294736 /* "Simple case #" */, 13);
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, i, title, 255);
+            Assign(title, 255, __text + 294736 /* "Simple case #" */, 13);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, i, title, 255);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -315,7 +315,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.NVC2PL(&smpnm1[*i * 3 - 3], &smpc1[*i - 1], plane1);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -324,7 +324,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.NVC2PL(&smpnm2[*i * 3 - 3], &smpc2[*i - 1], plane2);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -346,7 +346,7 @@ public unsafe partial class TSpiceMain
             found_value = *found;
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -355,7 +355,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, &expfnd[*i - 1], ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, &expfnd[*i - 1], ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -364,7 +364,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKAD(_text + 294752 /* "INVPRJ" */, 6, invprj, _text + 3440 /* "~/" */, 2, &expinv[*i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 294752 /* "INVPRJ" */, 6, invprj, __text + 3440 /* "~/" */, 2, &expinv[*i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -386,8 +386,8 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 255, _text + 294760 /* "Test VPRJP and VPRJPI using random planes, case #" */, 49);
-            _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, i, title, 255);
+            Assign(title, 255, __text + 294760 /* "Test VPRJP and VPRJPI using random planes, case #" */, 49);
+            _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, i, title, 255);
 
             *scale = scale_value;
             *j = j_value;
@@ -402,22 +402,22 @@ public unsafe partial class TSpiceMain
             // Create a pair of random planes using random scale, normal,
             // and constant.
             //
-            scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, 30.0), Arg(&_d2, 30.0), seed));
+            scale_value = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, 30.0), Arg(&__d2, 30.0), seed));
 
-            *const1 = scale_value * _TestUtil.T_RANDD(Arg(&_d1, -100.0), Arg(&_d2, 100.0), seed);
+            *const1 = scale_value * _TestUtil.T_RANDD(Arg(&__d1, -100.0), Arg(&__d2, 100.0), seed);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
             j_value = *j;
             found_value = *found;
 
-            *const2 = scale_value * _TestUtil.T_RANDD(Arg(&_d1, -100.0), Arg(&_d2, 100.0), seed);
+            *const2 = scale_value * _TestUtil.T_RANDD(Arg(&__d1, -100.0), Arg(&__d2, 100.0), seed);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -426,20 +426,20 @@ public unsafe partial class TSpiceMain
 
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
-                norm1[j_value - 1] = _TestUtil.T_RANDD(Arg(&_d1, -100.0), Arg(&_d2, 100.0), seed);
+                norm1[j_value - 1] = _TestUtil.T_RANDD(Arg(&__d1, -100.0), Arg(&__d2, 100.0), seed);
                 *scale = scale_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 c1_value = *c1;
                 c2_value = *c2;
                 scale_value = *scale;
                 j_value = *j;
                 found_value = *found;
 
-                norm2[j_value - 1] = _TestUtil.T_RANDD(Arg(&_d1, -100.0), Arg(&_d2, 100.0), seed);
+                norm2[j_value - 1] = _TestUtil.T_RANDD(Arg(&__d1, -100.0), Arg(&__d2, 100.0), seed);
                 *scale = scale_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 c1_value = *c1;
                 c2_value = *c2;
                 scale_value = *scale;
@@ -461,17 +461,17 @@ public unsafe partial class TSpiceMain
             _SpiceLib.PL2PSV(plane1, point, v1, v2);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
             j_value = *j;
             found_value = *found;
 
-            _SpiceLib.VLCOM3(Arg(&_d1, c1_value * scale_value), v1, Arg(&_d2, c2_value * scale_value), v2, c3, point, prj);
+            _SpiceLib.VLCOM3(Arg(&__d1, c1_value * scale_value), v1, Arg(&__d2, c2_value * scale_value), v2, c3, point, prj);
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
             found_value = *found;
             *scale = scale_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             c1_value = *c1;
             c2_value = *c2;
             scale_value = *scale;
@@ -495,7 +495,7 @@ public unsafe partial class TSpiceMain
 
             if (!(found_value != 0))
             {
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 294816 /* "Inverse projection not found. Normal of first plane is (#, #, #). Constant of first plane is #. Normal of second plane is (#, #, #). Constant of second plane is #. Inner product of the normal vectors is #." */, 205);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 294816 /* "Inverse projection not found. Normal of first plane is (#, #, #). Constant of first plane is #. Normal of second plane is (#, #, #). Constant of second plane is #. Inner product of the normal vectors is #." */, 205);
 
                 _TestUtil.TSTMSD(&norm1[0]);
                 _TestUtil.TSTMSD(&norm1[1]);
@@ -505,11 +505,11 @@ public unsafe partial class TSpiceMain
                 _TestUtil.TSTMSD(&norm2[1]);
                 _TestUtil.TSTMSD(&norm2[2]);
                 _TestUtil.TSTMSD(const2);
-                _TestUtil.TSTMSD(Arg(&_d1, _SpiceLib.VDOT(norm1, norm2)));
+                _TestUtil.TSTMSD(Arg(&__d1, _SpiceLib.VDOT(norm1, norm2)));
 
                 *scale = scale_value;
                 *j = j_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 c1_value = *c1;
                 c2_value = *c2;
                 scale_value = *scale;
@@ -521,7 +521,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VPRJP(invprj, plane1, prj2);
                 *scale = scale_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 c1_value = *c1;
                 c2_value = *c2;
                 scale_value = *scale;
@@ -532,7 +532,7 @@ public unsafe partial class TSpiceMain
 
                 if (Math.Abs(*crit) > tight)
                 {
-                    _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 295024 /* "Projection comparison failed. Normal of first plane is (#, #, #). Constant of first plane is #. Normal of second plane is (#, #, #). Constant of second plane is #. Inner product of the normal vectors is #. Scaled distance between original point and final point is #." */, 266);
+                    _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 295024 /* "Projection comparison failed. Normal of first plane is (#, #, #). Constant of first plane is #. Normal of second plane is (#, #, #). Constant of second plane is #. Inner product of the normal vectors is #. Scaled distance between original point and final point is #." */, 266);
 
                     _TestUtil.TSTMSD(&norm1[0]);
                     _TestUtil.TSTMSD(&norm1[1]);
@@ -542,12 +542,12 @@ public unsafe partial class TSpiceMain
                     _TestUtil.TSTMSD(&norm2[1]);
                     _TestUtil.TSTMSD(&norm2[2]);
                     _TestUtil.TSTMSD(const2);
-                    _TestUtil.TSTMSD(Arg(&_d1, _SpiceLib.VDOT(norm1, norm2)));
+                    _TestUtil.TSTMSD(Arg(&__d1, _SpiceLib.VDOT(norm1, norm2)));
                     _TestUtil.TSTMSD(crit);
 
                     *scale = scale_value;
                     *j = j_value;
-                    _TestUtil.CHCKSD(_text + 295296 /* "scaled distance between prj and prj2" */, 36, Arg(&_d1, Math.Abs(*crit)), _text + 7568 /* "<=" */, 2, Arg(&_d2, tight), Arg(&_d3, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 295296 /* "scaled distance between prj and prj2" */, 36, Arg(&__d1, Math.Abs(*crit)), __text + 7568 /* "<=" */, 2, Arg(&__d2, tight), Arg(&__d3, 0.0), ok);
                     c1_value = *c1;
                     c2_value = *c2;
                     scale_value = *scale;
@@ -568,23 +568,23 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 295336 /* "Pass an invalid plane to VPRJP: this plane has normal vector length different from 1 by more than 1.e-14." */, 105);
+        _TestUtil.TCASE(__text + 295336 /* "Pass an invalid plane to VPRJP: this plane has normal vector length different from 1 by more than 1.e-14." */, 105);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;
         j_value = *j;
         found_value = *found;
 
-        _SpiceLib.CLEARD(Arg(&_i1, ubpl), plane1);
+        _SpiceLib.CLEARD(Arg(&__i1, ubpl), plane1);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0 + 1.1 * magtol), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plane1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0 + 1.1 * magtol), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plane1[0]);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), v1);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), v1);
 
         _SpiceLib.VPRJP(v1, plane1, prj);
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 295448 /* "SPICE(NONUNITNORMAL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 295448 /* "SPICE(NONUNITNORMAL)" */, 20, ok);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;
@@ -596,28 +596,28 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 295472 /* "Pass an invalid projection plane to VPRJPI: this plane has normal vector length different from 1 by more than 1.e-14." */, 117);
+        _TestUtil.TCASE(__text + 295472 /* "Pass an invalid projection plane to VPRJPI: this plane has normal vector length different from 1 by more than 1.e-14." */, 117);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;
         j_value = *j;
         found_value = *found;
 
-        _SpiceLib.CLEARD(Arg(&_i1, ubpl), plane1);
+        _SpiceLib.CLEARD(Arg(&__i1, ubpl), plane1);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0 + 1.1 * magtol), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plane1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0 + 1.1 * magtol), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plane1[0]);
 
-        _SpiceLib.CLEARD(Arg(&_i1, ubpl), plane2);
+        _SpiceLib.CLEARD(Arg(&__i1, ubpl), plane2);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &plane2[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &plane2[0]);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), v1);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), v1);
 
         _SpiceLib.VPRJPI(v1, plane1, plane2, invprj, found);
         found_value = *found;
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 295448 /* "SPICE(NONUNITNORMAL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 295448 /* "SPICE(NONUNITNORMAL)" */, 20, ok);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;
@@ -629,26 +629,26 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 295592 /* "Pass an invalid inverse projection plane to VPRJPI: this plane has normal vector length different from 1 by more than 1.e-14." */, 125);
+        _TestUtil.TCASE(__text + 295592 /* "Pass an invalid inverse projection plane to VPRJPI: this plane has normal vector length different from 1 by more than 1.e-14." */, 125);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;
         j_value = *j;
         found_value = *found;
 
-        _SpiceLib.CLEARD(Arg(&_i1, ubpl), plane1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &plane1[0]);
+        _SpiceLib.CLEARD(Arg(&__i1, ubpl), plane1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &plane1[0]);
 
-        _SpiceLib.CLEARD(Arg(&_i1, ubpl), plane2);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0 + 1.1 * magtol), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plane2[0]);
+        _SpiceLib.CLEARD(Arg(&__i1, ubpl), plane2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0 + 1.1 * magtol), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plane2[0]);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), v1);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), v1);
 
         _SpiceLib.VPRJPI(v1, plane1, plane2, invprj, found);
         found_value = *found;
         *scale = scale_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 295448 /* "SPICE(NONUNITNORMAL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 295448 /* "SPICE(NONUNITNORMAL)" */, 20, ok);
         c1_value = *c1;
         c2_value = *c2;
         scale_value = *scale;

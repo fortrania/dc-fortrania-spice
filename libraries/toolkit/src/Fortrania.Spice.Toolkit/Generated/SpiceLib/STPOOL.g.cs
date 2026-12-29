@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1104;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1104;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* part = _locals;
+        byte* part = __locals;
         int cfirst = 0;
         int clast = 0;
         int comp = 0;
@@ -396,7 +396,7 @@ public unsafe partial class SpiceLib
         int strno = 0;
         int gotit = 0;
         int more = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nth_value = *nth;
 
@@ -411,12 +411,12 @@ public unsafe partial class SpiceLib
         if (nth_value < 1)
         {
             *found = 0;
-            Assign(nthstr, nthstr_len, _text + 488 /* " " */, 1);
+            Assign(nthstr, nthstr_len, __text + 488 /* " " */, 1);
             *size = 0;
             return;
         }
 
-        _CHKIN_core(_text + 127848 /* "STPOOL" */, 6);
+        _CHKIN_core(__text + 127848 /* "STPOOL" */, 6);
 
         room = nthstr_len;
         csize = RTRIM(contin, contin_len);
@@ -432,16 +432,16 @@ public unsafe partial class SpiceLib
 
         while (strno < nth_value)
         {
-            GCPOOL(item, item_len, &comp, Arg(&_i1, 1), &n, part, 80, &gotit);
+            GCPOOL(item, item_len, &comp, Arg(&__i1, 1), &n, part, 80, &gotit);
 
             gotit = n > 0 ? 1 : 0;
 
             if (!(gotit != 0))
             {
-                Assign(nthstr, nthstr_len, _text + 488 /* " " */, 1);
+                Assign(nthstr, nthstr_len, __text + 488 /* " " */, 1);
                 *size = 0;
                 *found = 0;
-                _CHKOUT_core(_text + 127848 /* "STPOOL" */, 6);
+                _CHKOUT_core(__text + 127848 /* "STPOOL" */, 6);
                 return;
             }
 
@@ -467,12 +467,12 @@ public unsafe partial class SpiceLib
         // one is not continued.
         //
         more = 1;
-        Assign(nthstr, nthstr_len, _text + 488 /* " " */, 1);
+        Assign(nthstr, nthstr_len, __text + 488 /* " " */, 1);
         n = 0;
 
         while (more != 0)
         {
-            GCPOOL(item, item_len, &comp, Arg(&_i1, 1), &n, part, 80, &more);
+            GCPOOL(item, item_len, &comp, Arg(&__i1, 1), &n, part, 80, &more);
 
             more = more != 0 && n > 0 ? 1 : 0;
 
@@ -520,7 +520,7 @@ public unsafe partial class SpiceLib
         //
         *size = putat - 1;
 
-        _CHKOUT_core(_text + 127848 /* "STPOOL" */, 6);
+        _CHKOUT_core(__text + 127848 /* "STPOOL" */, 6);
 
         return;
     }
@@ -529,14 +529,14 @@ public unsafe partial class SpiceLib
     private void _STPOOL_scoped(byte* item, int item_len, int* nth, byte* contin, int contin_len, byte* nthstr, int nthstr_len, int* size, int* found)
     {
         // STPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STPOOL_core(item, item_len, nth, contin, contin_len, nthstr, nthstr_len, size, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

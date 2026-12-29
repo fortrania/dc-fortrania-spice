@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZRYTPDT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* z = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* z = (double*)(__state + 0);
         z[2] = 1.0;
-        _state_ZZRYTPDT = _state;
-        return _state;
+        _state_ZZRYTPDT = __state;
+        return __state;
     }
 
     // $Procedure ZZRYTPDT ( DSK, ray touches planetodetic element )
@@ -286,35 +286,35 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int none = 0;
         const double angmrg = 1E-12;
         const int altidx = 3;
         const double radfac = 1.1;
         const int latidx = 2;
         const int lonidx = 1;
-        byte* _state = _state_ZZRYTPDT;
-        if (_state == null)
+        byte* __state = _state_ZZRYTPDT;
+        if (__state == null)
         {
-            _state = _load_ZZRYTPDT();
+            __state = _load_ZZRYTPDT();
         }
-        double* z = (double*)(_state + 0);
+        double* z = (double*)(__state + 0);
         double amnalt = 0;
         double amxalt = 0;
         double angle = 0;
-        byte* _locals = _region.Start + 105112;
+        byte* __locals = _region.Start + 105112;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        double* apex = (double*)_locals;
+        double* apex = (double*)__locals;
         double dist = 0;
-        double* eastb = (double*)(_locals + 24);
-        double* eback = (double*)(_locals + 48);
+        double* eastb = (double*)(__locals + 24);
+        double* eback = (double*)(__locals + 48);
         double emax = 0;
         double emin = 0;
-        double* endpt2 = (double*)(_locals + 72);
+        double* endpt2 = (double*)(__locals + 72);
         double f = 0;
         double loncov = 0;
         double maxalt = 0;
@@ -325,20 +325,20 @@ public unsafe partial class SpiceLib
         double minlat = 0;
         double minlon = 0;
         double mndist = 0;
-        double* negdir = (double*)(_locals + 96);
+        double* negdir = (double*)(__locals + 96);
         double pmax = 0;
         double pmin = 0;
         double re = 0;
         double rp = 0;
         double s = 0;
-        double* srfx = (double*)(_locals + 120);
-        double* udir = (double*)(_locals + 144);
+        double* srfx = (double*)(__locals + 120);
+        double* udir = (double*)(__locals + 144);
         double vtxang = 0;
         double vtxlvl = 0;
-        double* vtxoff = (double*)(_locals + 168);
-        double* wback = (double*)(_locals + 192);
-        double* westb = (double*)(_locals + 216);
-        double* xpt2 = (double*)(_locals + 240);
+        double* vtxoff = (double*)(__locals + 168);
+        double* wback = (double*)(__locals + 192);
+        double* westb = (double*)(__locals + 216);
+        double* xpt2 = (double*)(__locals + 240);
         double xincpt = 0;
         double yincpt = 0;
         int nx = 0;
@@ -347,42 +347,42 @@ public unsafe partial class SpiceLib
         int xin = 0;
         int xval1 = 0;
         int xval2 = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+        _CHKIN_core(__text + 240760 /* "ZZRYTPDT" */, 8);
 
         if (*margin < 0.0)
         {
-            SETMSG(_text + 226560 /* "Margin must be non-negative but was #." */, 38);
-            _ERRDP_core(_text + 992 /* "#" */, 1, margin);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            SETMSG(__text + 226560 /* "Margin must be non-negative but was #." */, 38);
+            _ERRDP_core(__text + 992 /* "#" */, 1, margin);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
         if (VZERO(raydir))
         {
-            SETMSG(_text + 240776 /* "The ray's direction was the zero vector." */, 40);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            SETMSG(__text + 240776 /* "The ray's direction was the zero vector." */, 40);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
         //
         // Determine whether the vertex is inside the element.
         //
-        ZZINPDT(vertex, bounds, corpar, margin, Arg(&_i1, none), &inside);
+        ZZINPDT(vertex, bounds, corpar, margin, Arg(&__i1, none), &inside);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -395,7 +395,7 @@ public unsafe partial class SpiceLib
 
             VEQU(vertex, xpt);
 
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -417,11 +417,11 @@ public unsafe partial class SpiceLib
         // Normalize the longitude bounds. After this step, the bounds will
         // be in order and differ by no more than 2*pi.
         //
-        ZZNRMLON(&bounds[0], &bounds[1], Arg(&_d1, angmrg), &minlon, &maxlon);
+        ZZNRMLON(&bounds[0], &bounds[1], Arg(&__d1, angmrg), &minlon, &maxlon);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -456,7 +456,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -488,7 +488,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -498,7 +498,7 @@ public unsafe partial class SpiceLib
             // There are no intersections. The ray cannot hit the volume
             // element.
             //
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -508,11 +508,11 @@ public unsafe partial class SpiceLib
         // the margin into account. Exclude the altitude coordinate
         // from testing.
         //
-        ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, altidx), &xin);
+        ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, altidx), &xin);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -539,7 +539,7 @@ public unsafe partial class SpiceLib
                 // No other intersection can be closer to the vertex;
                 // we don't need to check the other surfaces.
                 //
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
             else
@@ -563,7 +563,7 @@ public unsafe partial class SpiceLib
 
         s = VNORM(vertex) + radfac * maxr;
 
-        VLCOM(Arg(&_d1, 1.0), vertex, &s, udir, endpt2);
+        VLCOM(Arg(&__d1, 1.0), vertex, &s, udir, endpt2);
 
         //
         // Now try the upper latitude bound. We can skip this test
@@ -585,7 +585,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
 
@@ -613,7 +613,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
 
@@ -685,11 +685,11 @@ public unsafe partial class SpiceLib
                 // See whether SRFX meets the longitude and proxy altitude
                 // constraints.
                 //
-                ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, latidx), &xin);
+                ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, latidx), &xin);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                    _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                     return;
                 }
 
@@ -729,7 +729,7 @@ public unsafe partial class SpiceLib
                                 // the volume element is on the other side of the
                                 // maximum latitude boundary.
                                 //
-                                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                                 return;
                             }
                         }
@@ -747,11 +747,11 @@ public unsafe partial class SpiceLib
                     //
                     // Check the second solution as well.
                     //
-                    ZZINPDT(xpt2, bounds, corpar, margin, Arg(&_i1, latidx), &xin);
+                    ZZINPDT(xpt2, bounds, corpar, margin, Arg(&__i1, latidx), &xin);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                        _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                         return;
                     }
 
@@ -807,7 +807,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
 
@@ -819,7 +819,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
 
@@ -887,11 +887,11 @@ public unsafe partial class SpiceLib
                 // See whether SRFX meets the longitude and proxy altitude
                 // constraints.
                 //
-                ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, latidx), &xin);
+                ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, latidx), &xin);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                    _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                     return;
                 }
 
@@ -931,7 +931,7 @@ public unsafe partial class SpiceLib
                                 // the volume element is on the other side of the
                                 // minimum latitude boundary.
                                 //
-                                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                                 return;
                             }
                         }
@@ -949,11 +949,11 @@ public unsafe partial class SpiceLib
                     //
                     // Check the second solution as well.
                     //
-                    ZZINPDT(xpt2, bounds, corpar, margin, Arg(&_i1, latidx), &xin);
+                    ZZINPDT(xpt2, bounds, corpar, margin, Arg(&__i1, latidx), &xin);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                        _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                         return;
                     }
 
@@ -976,7 +976,7 @@ public unsafe partial class SpiceLib
                             // However, it's not necessarily the best
                             // solution. So we continue.
                             //
-                            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                             return;
                         }
                     }
@@ -1003,11 +1003,11 @@ public unsafe partial class SpiceLib
             // Check the longitude boundaries. Try the plane of western
             // longitude first.
             //
-            VPACK(Arg(&_d1, Math.Sin(minlon)), Arg(&_d2, -Math.Cos(minlon)), Arg(&_d3, 0.0), westb);
+            VPACK(Arg(&__d1, Math.Sin(minlon)), Arg(&__d2, -Math.Cos(minlon)), Arg(&__d3, 0.0), westb);
 
             s = radfac * (VNORM(vertex) + maxr);
 
-            ZZINRYPL(vertex, udir, westb, Arg(&_d1, 0.0), &s, &nx, srfx);
+            ZZINRYPL(vertex, udir, westb, Arg(&__d1, 0.0), &s, &nx, srfx);
 
             if (nx == 1)
             {
@@ -1017,11 +1017,11 @@ public unsafe partial class SpiceLib
                 // inclusion test. Note that we'll perform a separate check
                 // later in place of the longitude check.
                 //
-                ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, lonidx), &xin);
+                ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, lonidx), &xin);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                    _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                     return;
                 }
 
@@ -1062,9 +1062,9 @@ public unsafe partial class SpiceLib
             //
             // Try the plane of eastern longitude next.
             //
-            VPACK(Arg(&_d1, -Math.Sin(maxlon)), Arg(&_d2, Math.Cos(maxlon)), Arg(&_d3, 0.0), eastb);
+            VPACK(Arg(&__d1, -Math.Sin(maxlon)), Arg(&__d2, Math.Cos(maxlon)), Arg(&__d3, 0.0), eastb);
 
-            ZZINRYPL(vertex, udir, eastb, Arg(&_d1, 0.0), &s, &nx, srfx);
+            ZZINRYPL(vertex, udir, eastb, Arg(&__d1, 0.0), &s, &nx, srfx);
 
             if (nx == 1)
             {
@@ -1072,11 +1072,11 @@ public unsafe partial class SpiceLib
                 // We have one point of intersection. Determine whether it's a
                 // candidate solution.
                 //
-                ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, lonidx), &xin);
+                ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, lonidx), &xin);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                    _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                     return;
                 }
 
@@ -1124,7 +1124,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
@@ -1133,11 +1133,11 @@ public unsafe partial class SpiceLib
             //
             // See whether this solution is in the element.
             //
-            ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, altidx), &xin);
+            ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, altidx), &xin);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
 
@@ -1170,17 +1170,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+            _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
             return;
         }
 
         if (found != 0)
         {
-            ZZINPDT(srfx, bounds, corpar, margin, Arg(&_i1, altidx), &xin);
+            ZZINPDT(srfx, bounds, corpar, margin, Arg(&__i1, altidx), &xin);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+                _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
                 return;
             }
 
@@ -1207,7 +1207,7 @@ public unsafe partial class SpiceLib
         //
         // NXPTS and XPT are set.
         //
-        _CHKOUT_core(_text + 240760 /* "ZZRYTPDT" */, 8);
+        _CHKOUT_core(__text + 240760 /* "ZZRYTPDT" */, 8);
         return;
     }
 
@@ -1215,14 +1215,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYTPDT_scoped(double* vertex, double* raydir, double* bounds, double* corpar, double* margin, int* nxpts, double* xpt)
     {
         // ZZRYTPDT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRYTPDT_core(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

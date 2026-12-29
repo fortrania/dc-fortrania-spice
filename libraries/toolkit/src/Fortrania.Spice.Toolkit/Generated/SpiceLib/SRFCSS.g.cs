@@ -396,14 +396,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bodyid = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 125760 /* "SRFCSS" */, 6);
+        CHKIN(__text + 125760 /* "SRFCSS" */, 6);
 
         //
         // No name has been found yet.
@@ -417,7 +417,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 125760 /* "SRFCSS" */, 6);
+            CHKOUT(__text + 125760 /* "SRFCSS" */, 6);
             return;
         }
 
@@ -431,7 +431,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 125760 /* "SRFCSS" */, 6);
+                CHKOUT(__text + 125760 /* "SRFCSS" */, 6);
                 return;
             }
         }
@@ -446,7 +446,7 @@ public unsafe partial class SpiceLib
             INTSTR(code, srfstr, srfstr_len);
         }
 
-        CHKOUT(_text + 125760 /* "SRFCSS" */, 6);
+        CHKOUT(__text + 125760 /* "SRFCSS" */, 6);
         return;
     }
 }

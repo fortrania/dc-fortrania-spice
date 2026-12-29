@@ -260,25 +260,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int templn = 7;
         const int kvnmln = 32;
-        byte* _locals = _region.Start + 139464;
+        byte* __locals = _region.Start + 139464;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* cdestr = _locals;
-        byte* dtype = _locals + 32;
-        byte* kvname = _locals + 33;
+        byte* cdestr = __locals;
+        byte* dtype = __locals + 32;
+        byte* kvname = __locals + 33;
         int codeln = 0;
         int itemln = 0;
         int nameln = 0;
         int reqnam = 0;
         int reqnum = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling
@@ -288,7 +288,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+        _CHKIN_core(__text + 176408 /* "ZZDYNVAC" */, 8);
 
         //
         // Prepare to check the name of the kernel variable we're about
@@ -300,7 +300,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+            _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
             return;
         }
 
@@ -327,8 +327,8 @@ public unsafe partial class SpiceLib
             //
             //     'FRAME_#_#'
             //
-            _REPMI_core(_text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frcode, kvname, 32);
-            REPMC(kvname, 32, _text + 992 /* "#" */, 1, item, item_len, kvname, 32);
+            _REPMI_core(__text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, __text + 992 /* "#" */, 1, frcode, kvname, 32);
+            REPMC(kvname, 32, __text + 992 /* "#" */, 1, item, item_len, kvname, 32);
             DTPOOL(kvname, 32, &found, n, dtype, 1);
         }
         else
@@ -354,16 +354,16 @@ public unsafe partial class SpiceLib
                 //
                 // Both forms of the name are too long.
                 //
-                SETMSG(_text + 166536 /* "Kernel variable FRAME_#_# has length #; kernel variable FRAME_#_# has length #; maximum allowed length is #.  Neither variable could be searched for in the kernel pool due to these name length errors." */, 200);
-                _ERRINT_core(_text + 992 /* "#" */, 1, frcode);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &reqnum);
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &reqnam);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, kvnmln));
-                SIGERR(_text + 166744 /* "SPICE(VARNAMETOOLONG)" */, 21);
-                _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+                SETMSG(__text + 166536 /* "Kernel variable FRAME_#_# has length #; kernel variable FRAME_#_# has length #; maximum allowed length is #.  Neither variable could be searched for in the kernel pool due to these name length errors." */, 200);
+                _ERRINT_core(__text + 992 /* "#" */, 1, frcode);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &reqnum);
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &reqnam);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, kvnmln));
+                SIGERR(__text + 166744 /* "SPICE(VARNAMETOOLONG)" */, 21);
+                _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
                 return;
             }
             else if (reqnam > kvnmln)
@@ -376,15 +376,15 @@ public unsafe partial class SpiceLib
                 // Note that at this point KVNAME contains the ID-based
                 // kernel variable name.
                 //
-                SETMSG(_text + 176424 /* "Kernel variable # was expected to be present in the kernel pool but was not found.  The alternative form of kernel variable name FRAME_#_# was not searched for because this name has excessive length (# characters vs allowed maximum of #).  One of these variables is needed to define the parameterized dynamic frame #.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 416);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &reqnam);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, kvnmln));
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+                SETMSG(__text + 176424 /* "Kernel variable # was expected to be present in the kernel pool but was not found.  The alternative form of kernel variable name FRAME_#_# was not searched for because this name has excessive length (# characters vs allowed maximum of #).  One of these variables is needed to define the parameterized dynamic frame #.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 416);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &reqnam);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, kvnmln));
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
                 return;
             }
 
@@ -392,8 +392,8 @@ public unsafe partial class SpiceLib
             // Now try looking for a kernel variable including the frame
             // name.
             //
-            REPMC(_text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frname, frname_len, kvname, 32);
-            REPMC(kvname, 32, _text + 992 /* "#" */, 1, item, item_len, kvname, 32);
+            REPMC(__text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, __text + 992 /* "#" */, 1, frname, frname_len, kvname, 32);
+            REPMC(kvname, 32, __text + 992 /* "#" */, 1, item, item_len, kvname, 32);
             DTPOOL(kvname, 32, &found, n, dtype, 1);
 
             if ((!(found != 0)) && (reqnum > kvnmln))
@@ -408,15 +408,15 @@ public unsafe partial class SpiceLib
                 // Note that at this point KVNAME contains the name-based
                 // kernel variable name.
                 //
-                SETMSG(_text + 176424 /* "Kernel variable # was expected to be present in the kernel pool but was not found.  The alternative form of kernel variable name FRAME_#_# was not searched for because this name has excessive length (# characters vs allowed maximum of #).  One of these variables is needed to define the parameterized dynamic frame #.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 416);
-                _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, frcode);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &reqnum);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, kvnmln));
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+                SETMSG(__text + 176424 /* "Kernel variable # was expected to be present in the kernel pool but was not found.  The alternative form of kernel variable name FRAME_#_# was not searched for because this name has excessive length (# characters vs allowed maximum of #).  One of these variables is needed to define the parameterized dynamic frame #.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 416);
+                _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, frcode);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &reqnum);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, kvnmln));
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
                 return;
             }
             else if (!(found != 0))
@@ -424,14 +424,14 @@ public unsafe partial class SpiceLib
                 //
                 // We tried to look up both names and failed.
                 //
-                SETMSG(_text + 168696 /* "At least one of the kernel variables FRAME_#_# or FRAME_#_# was expected to be present in the kernel pool but neither was found. One of these variables is needed to define the parameterized dynamic frame #.  Usually this type of problem is due to a missing keyword assignment in a frame kernel.  Another, less likely, possibility is that other errors in a frame kernel have confused the frame subsystem into wrongly deciding these variables are needed." */, 452);
-                _ERRINT_core(_text + 992 /* "#" */, 1, frcode);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, item, item_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-                SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-                _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+                SETMSG(__text + 168696 /* "At least one of the kernel variables FRAME_#_# or FRAME_#_# was expected to be present in the kernel pool but neither was found. One of these variables is needed to define the parameterized dynamic frame #.  Usually this type of problem is due to a missing keyword assignment in a frame kernel.  Another, less likely, possibility is that other errors in a frame kernel have confused the frame subsystem into wrongly deciding these variables are needed." */, 452);
+                _ERRINT_core(__text + 992 /* "#" */, 1, frcode);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, item, item_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+                SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+                _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
                 return;
             }
         }
@@ -447,41 +447,41 @@ public unsafe partial class SpiceLib
         //
         if (*dtype == 'N')
         {
-            SETMSG(_text + 175688 /* "The kernel variable # has used to define frame # was expected to have character data type but in fact has numeric data type.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 223);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-            SIGERR(_text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
-            _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+            SETMSG(__text + 175688 /* "The kernel variable # has used to define frame # was expected to have character data type but in fact has numeric data type.  Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 223);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+            SIGERR(__text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
+            _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
             return;
         }
 
         if (*n > *maxn)
         {
-            SETMSG(_text + 175912 /* "The kernel variable # has used to define frame # was expected to have size not exceeding # but in fact has size #. Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 212);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frname, frname_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
-            _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+            SETMSG(__text + 175912 /* "The kernel variable # has used to define frame # was expected to have size not exceeding # but in fact has size #. Usually this type of problem is due to an error in a frame definition provided in a frame kernel." */, 212);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frname, frname_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxn);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
+            _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
             return;
         }
 
         //
         // Look up the kernel variable.
         //
-        GCPOOL(kvname, 32, Arg(&_i1, 1), maxn, n, values, values_len, &found);
+        GCPOOL(kvname, 32, Arg(&__i1, 1), maxn, n, values, values_len, &found);
 
         if (!(found != 0))
         {
-            SETMSG(_text + 167984 /* "Variable # not found after DTPOOL indicated it was present in pool." */, 67);
-            _ERRCH_core(_text + 992 /* "#" */, 1, kvname, 32);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+            SETMSG(__text + 167984 /* "Variable # not found after DTPOOL indicated it was present in pool." */, 67);
+            _ERRCH_core(__text + 992 /* "#" */, 1, kvname, 32);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 176408 /* "ZZDYNVAC" */, 8);
+        _CHKOUT_core(__text + 176408 /* "ZZDYNVAC" */, 8);
         return;
     }
 
@@ -489,14 +489,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNVAC_scoped(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
     {
         // ZZDYNVAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNVAC_core(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

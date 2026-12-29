@@ -190,36 +190,36 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int nconst = 8;
         const int pktsiz = 14;
         const int expcls = 4;
         const int nref = 7;
-        byte* _locals = _region.Start + 80;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* time = _locals + 216;
+        byte* time = __locals + 216;
         double begtim = 0;
-        double* consts = (double*)_locals;
-        double* dtemp = (double*)(_locals + 64);
+        double* consts = (double*)__locals;
+        double* dtemp = (double*)(__locals + 64);
         double endtim = 0;
         double myref = 0;
-        double* packet = (double*)(_locals + 80);
+        double* packet = (double*)(__locals + 80);
         int begidx = 0;
         int dummy = 0;
         int endidx = 0;
         int i = 0;
-        int* itemp = (int*)(_locals + 192);
+        int* itemp = (int*)(__locals + 192);
         int nepoch = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -230,14 +230,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 119640 /* "SPKS10" */, 6);
+            _CHKIN_core(__text + 119640 /* "SPKS10" */, 6);
         }
 
         //
         // First, unpack the destination segment descriptor and set some
         // local variables.
         //
-        _DAFUS_core(dstdsc, Arg(&_i1, nd), Arg(&_i2, ni), dtemp, itemp);
+        _DAFUS_core(dstdsc, Arg(&__i1, nd), Arg(&__i2, ni), dtemp, itemp);
 
         begtim = dtemp[0];
         endtim = dtemp[1];
@@ -246,12 +246,12 @@ public unsafe partial class SpiceLib
         // Get the constants for the input segment and send them to the
         // output segment by beginning a fixed packet size segment.
         //
-        SGFCON(srchan, srcdsc, Arg(&_i1, 1), Arg(&_i2, nconst), consts);
-        _SGBWFS_core(dsthan, dstdsc, dstsid, dstsid_len, Arg(&_i1, nconst), consts, Arg(&_i2, pktsiz), Arg(&_i3, expcls));
+        SGFCON(srchan, srcdsc, Arg(&__i1, 1), Arg(&__i2, nconst), consts);
+        _SGBWFS_core(dsthan, dstdsc, dstsid, dstsid_len, Arg(&__i1, nconst), consts, Arg(&__i2, pktsiz), Arg(&__i3, expcls));
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 119640 /* "SPKS10" */, 6);
+            _CHKOUT_core(__text + 119640 /* "SPKS10" */, 6);
             return;
         }
 
@@ -266,10 +266,10 @@ public unsafe partial class SpiceLib
         if (!(found != 0))
         {
             ETCAL(&begtim, time, 40);
-            SETMSG(_text + 119648 /* "An error has occurred while attempting to subset the a type 10 SPK segment. The error occurred while attempting to locate a packet for the epoch #.  There does not appear to be such a packet. " */, 192);
-            _ERRCH_core(_text + 992 /* "#" */, 1, time, 40);
-            SIGERR(_text + 119848 /* "SPICE(CANNOTGETPACKET)" */, 22);
-            _CHKOUT_core(_text + 119640 /* "SPKS10" */, 6);
+            SETMSG(__text + 119648 /* "An error has occurred while attempting to subset the a type 10 SPK segment. The error occurred while attempting to locate a packet for the epoch #.  There does not appear to be such a packet. " */, 192);
+            _ERRCH_core(__text + 992 /* "#" */, 1, time, 40);
+            SIGERR(__text + 119848 /* "SPICE(CANNOTGETPACKET)" */, 22);
+            _CHKOUT_core(__text + 119640 /* "SPKS10" */, 6);
             return;
         }
 
@@ -283,17 +283,17 @@ public unsafe partial class SpiceLib
         if (!(found != 0))
         {
             ETCAL(&endtim, time, 40);
-            SETMSG(_text + 119648 /* "An error has occurred while attempting to subset the a type 10 SPK segment. The error occurred while attempting to locate a packet for the epoch #.  There does not appear to be such a packet. " */, 192);
-            _ERRCH_core(_text + 992 /* "#" */, 1, time, 40);
-            SIGERR(_text + 119848 /* "SPICE(CANNOTGETPACKET)" */, 22);
-            _CHKOUT_core(_text + 119640 /* "SPKS10" */, 6);
+            SETMSG(__text + 119648 /* "An error has occurred while attempting to subset the a type 10 SPK segment. The error occurred while attempting to locate a packet for the epoch #.  There does not appear to be such a packet. " */, 192);
+            _ERRCH_core(__text + 992 /* "#" */, 1, time, 40);
+            SIGERR(__text + 119848 /* "SPICE(CANNOTGETPACKET)" */, 22);
+            _CHKOUT_core(__text + 119640 /* "SPKS10" */, 6);
             return;
         }
 
         //
         // Get the total number of epochs.
         //
-        _SGMETA_core(srchan, srcdsc, Arg(&_i1, nref), &nepoch);
+        _SGMETA_core(srchan, srcdsc, Arg(&__i1, nref), &nepoch);
 
         if (myref < endtim)
         {
@@ -304,12 +304,12 @@ public unsafe partial class SpiceLib
         // Now we get the data one record at a time from the source segment
         // and write it out to the destination segment.
         //
-        int _last1 = endidx;
-        for (i = begidx; i <= _last1; i += 1)
+        int __last1 = endidx;
+        for (i = begidx; i <= __last1; i += 1)
         {
             _SGFPKT_core(srchan, srcdsc, &i, &i, packet, &dummy);
             _SGFREF_core(srchan, srcdsc, &i, &i, &myref);
-            SGWFPK(dsthan, Arg(&_i1, 1), packet, Arg(&_i2, 1), &myref);
+            SGWFPK(dsthan, Arg(&__i1, 1), packet, Arg(&__i2, 1), &myref);
         }
 
         //
@@ -317,7 +317,7 @@ public unsafe partial class SpiceLib
         //
         _SGWES_core(dsthan);
 
-        _CHKOUT_core(_text + 119640 /* "SPKS10" */, 6);
+        _CHKOUT_core(__text + 119640 /* "SPKS10" */, 6);
         return;
     }
 
@@ -325,14 +325,14 @@ public unsafe partial class SpiceLib
     private void _SPKS10_scoped(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
     {
         // SPKS10 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS10_core(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -245,47 +245,47 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double dlt = 0;
         double etsurf = 0;
-        byte* _locals = _region.Start + 48;
+        byte* __locals = _region.Start + 48;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[864];
+            __locals = __onStack;
         }
-        double* fxnsta = (double*)_locals;
+        double* fxnsta = (double*)__locals;
         double lt = 0;
         double ltsrc = 0;
-        double* nrmsta = (double*)(_locals + 48);
-        double* obssta = (double*)(_locals + 96);
-        double* srcsta = (double*)(_locals + 144);
-        double* starg = (double*)(_locals + 192);
-        double* tmpxfm = (double*)(_locals + 240);
-        double* uvec = (double*)(_locals + 528);
-        double* xform = (double*)(_locals + 552);
-        int* attblk = (int*)(_locals + 840);
+        double* nrmsta = (double*)(__locals + 48);
+        double* obssta = (double*)(__locals + 96);
+        double* srcsta = (double*)(__locals + 144);
+        double* starg = (double*)(__locals + 192);
+        double* tmpxfm = (double*)(__locals + 240);
+        double* uvec = (double*)(__locals + 528);
+        double* xform = (double*)(__locals + 552);
+        int* attblk = (int*)(__locals + 840);
         int uselt = 0;
         int xmit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 226112 /* "ZZILUSTA" */, 8);
+        _CHKIN_core(__text + 226112 /* "ZZILUSTA" */, 8);
 
         //
         // For now, only ellipsoids are supported as target shapes.
         //
-        if (!EQSTR(method, method_len, _text + 1320 /* "ELLIPSOID" */, 9))
+        if (!EQSTR(method, method_len, __text + 1320 /* "ELLIPSOID" */, 9))
         {
-            SETMSG(_text + 1336 /* "The computation method # was not recognized. " */, 45);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 226112 /* "ZZILUSTA" */, 8);
+            SETMSG(__text + 1336 /* "The computation method # was not recognized. " */, 45);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 226112 /* "ZZILUSTA" */, 8);
             return;
         }
 
@@ -294,9 +294,9 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(normal))
         {
-            SETMSG(_text + 226128 /* "The input normal vector must not be zero, but sadly, it was." */, 60);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 226112 /* "ZZILUSTA" */, 8);
+            SETMSG(__text + 226128 /* "The input normal vector must not be zero, but sadly, it was." */, 60);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 226112 /* "ZZILUSTA" */, 8);
             return;
         }
 
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
         // observer. We'll represent the state in an inertial
         // reference frame.
         //
-        _SPKCPT_core(spoint, target, target_len, fixref, fixref_len, et, _text + 2944 /* IREF = "J2000" */, 5, _text + 68680 /* "TARGET" */, 6, abcorr, abcorr_len, obsrvr, obsrvr_len, starg, &lt);
+        _SPKCPT_core(spoint, target, target_len, fixref, fixref_len, et, __text + 2944 /* IREF = "J2000" */, 5, __text + 68680 /* "TARGET" */, 6, abcorr, abcorr_len, obsrvr, obsrvr_len, starg, &lt);
 
         //
         // Compute the epoch associated with the surface point.
@@ -317,11 +317,11 @@ public unsafe partial class SpiceLib
         // epoch be ETSURF, and find the apparent state of the illumination
         // source as seen from the surface point.
         //
-        _SPKCPO_core(illum, illum_len, &etsurf, _text + 2944 /* IREF = "J2000" */, 5, _text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, spoint, target, target_len, fixref, fixref_len, srcsta, &ltsrc);
+        _SPKCPO_core(illum, illum_len, &etsurf, __text + 2944 /* IREF = "J2000" */, 5, __text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, spoint, target, target_len, fixref, fixref_len, srcsta, &ltsrc);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 226112 /* "ZZILUSTA" */, 8);
+            _CHKOUT_core(__text + 226112 /* "ZZILUSTA" */, 8);
             return;
         }
 
@@ -330,7 +330,7 @@ public unsafe partial class SpiceLib
         // the inertial frame. The epoch at which the transformation must be
         // evaluated is that associated with the surface point.
 
-        SXFORM(fixref, fixref_len, _text + 2944 /* IREF = "J2000" */, 5, &etsurf, xform);
+        SXFORM(fixref, fixref_len, __text + 2944 /* IREF = "J2000" */, 5, &etsurf, xform);
 
         //
         // Correct the body-fixed to inertial frame transformation for the
@@ -343,7 +343,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 226112 /* "ZZILUSTA" */, 8);
+            _CHKOUT_core(__text + 226112 /* "ZZILUSTA" */, 8);
             return;
         }
 
@@ -352,10 +352,10 @@ public unsafe partial class SpiceLib
 
         if (xmit != 0)
         {
-            SETMSG(_text + 226192 /* "Aberration correction # is for transmission; only reception corrections are supported by this routine." */, 102);
-            _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            _CHKOUT_core(_text + 226112 /* "ZZILUSTA" */, 8);
+            SETMSG(__text + 226192 /* "Aberration correction # is for transmission; only reception corrections are supported by this routine." */, 102);
+            _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            _CHKOUT_core(__text + 226112 /* "ZZILUSTA" */, 8);
             return;
         }
 
@@ -373,9 +373,9 @@ public unsafe partial class SpiceLib
             //
             // Correct the state transformation.
             //
-            ZZCORSXF(Arg(&_i1, 0), &dlt, xform, tmpxfm);
+            ZZCORSXF(Arg(&__i1, 0), &dlt, xform, tmpxfm);
 
-            MOVED(tmpxfm, Arg(&_i1, 36), xform);
+            MOVED(tmpxfm, Arg(&__i1, 36), xform);
         }
 
         //
@@ -383,13 +383,13 @@ public unsafe partial class SpiceLib
         // Convert the normal vector to unit length for safety.
         //
         VHAT(normal, fxnsta);
-        CLEARD(Arg(&_i1, 3), &fxnsta[3]);
+        CLEARD(Arg(&__i1, 3), &fxnsta[3]);
 
         //
         // Transform the state of the normal vector to the inertial
         // frame.
         //
-        MXVG(xform, fxnsta, Arg(&_i1, 6), Arg(&_i2, 6), nrmsta);
+        MXVG(xform, fxnsta, Arg(&__i1, 6), Arg(&__i2, 6), nrmsta);
 
         //
         // We also must adjust the state of the illumination source for the
@@ -408,14 +408,14 @@ public unsafe partial class SpiceLib
             //
             // d(ETSURF) / d(ET) = ( 1 - DLT )
             //
-            VSCLIP(Arg(&_d1, 1.0 - dlt), &srcsta[3]);
+            VSCLIP(Arg(&__d1, 1.0 - dlt), &srcsta[3]);
         }
 
         //
         // The surface-point observer state we wish to use is the negative
         // of the observer-surface point state.
         //
-        VMINUG(starg, Arg(&_i1, 6), obssta);
+        VMINUG(starg, Arg(&__i1, 6), obssta);
 
         //
         // Compute the state (value and rate of change )
@@ -437,7 +437,7 @@ public unsafe partial class SpiceLib
         emista[0] = _VSEP_core(nrmsta, obssta);
         emista[1] = _DVSEP_core(nrmsta, obssta);
 
-        _CHKOUT_core(_text + 226112 /* "ZZILUSTA" */, 8);
+        _CHKOUT_core(__text + 226112 /* "ZZILUSTA" */, 8);
         return;
     }
 
@@ -445,14 +445,14 @@ public unsafe partial class SpiceLib
     private void _ZZILUSTA_scoped(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
         // ZZILUSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZILUSTA_core(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

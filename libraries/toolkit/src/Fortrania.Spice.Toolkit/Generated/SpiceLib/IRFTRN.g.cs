@@ -215,7 +215,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int codea = 0;
         int codeb = 0;
 
@@ -228,7 +228,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 75480 /* "IRFTRN" */, 6);
+            CHKIN(__text + 75480 /* "IRFTRN" */, 6);
         }
 
         //
@@ -239,7 +239,7 @@ public unsafe partial class SpiceLib
         IRFNUM(refb, refb_len, &codeb);
         IRFROT(&codea, &codeb, rotab);
 
-        CHKOUT(_text + 75480 /* "IRFTRN" */, 6);
+        CHKOUT(__text + 75480 /* "IRFTRN" */, 6);
         return;
     }
 }

@@ -62,39 +62,39 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double lvltol = 1E-12;
         const double plntol = 1E-11;
         int t_ispxel = 0;
-        byte* _locals = _region.Start + 2192;
+        byte* __locals = _region.Start + 2192;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[552];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[552];
+            __locals = __onStack;
         }
-        byte* title = _locals + 312;
+        byte* title = __locals + 312;
         double a = 0;
         double b = 0;
         double c = 0;
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double @const = 0;
         double level = 0;
-        double* normal = (double*)(_locals + 24);
-        double* offset = (double*)(_locals + 48);
+        double* normal = (double*)(__locals + 24);
+        double* offset = (double*)(__locals + 48);
         double pc = 0;
-        double* rmat = (double*)(_locals + 96);
+        double* rmat = (double*)(__locals + 96);
         double scale = 0;
         double scla = 0;
         double sclb = 0;
-        double* sclx = (double*)(_locals + 168);
-        double* smajor = (double*)(_locals + 216);
-        double* sminor = (double*)(_locals + 240);
-        double* xax = (double*)(_locals + 264);
+        double* sclx = (double*)(__locals + 168);
+        double* smajor = (double*)(__locals + 216);
+        double* sminor = (double*)(__locals + 240);
+        double* xax = (double*)(__locals + 264);
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int ok_value = *ok;
@@ -108,7 +108,7 @@ public unsafe partial class TSpiceMain
         // Scale ellipse and plane.
         //
         _SpiceLib.EL2CGV(ellips, center, smajor, sminor);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         a = _SpiceLib.VNORM(smajor);
@@ -116,7 +116,7 @@ public unsafe partial class TSpiceMain
         c = _SpiceLib.VNORM(center);
 
         _SpiceLib.PL2NVC(plane, normal, &@const);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         if (!(ok_value != 0))
@@ -129,9 +129,9 @@ public unsafe partial class TSpiceMain
         //
         scale = Math.Max(Math.Max(Math.Max(Math.Abs(a), Math.Abs(b)), Math.Abs(c)), Math.Abs(@const));
 
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), center);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), smajor);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), sminor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), center);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), smajor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), sminor);
 
         scla = a / scale;
         sclb = b / scale;
@@ -141,18 +141,18 @@ public unsafe partial class TSpiceMain
         //
         // Scale the input points.
         //
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            _SpiceLib.VSCL(Arg(&_d1, 1.0 / scale), &xpts[i * 3 - 3], &sclx[i * 3 - 3]);
+            _SpiceLib.VSCL(Arg(&__d1, 1.0 / scale), &xpts[i * 3 - 3], &sclx[i * 3 - 3]);
         }
 
         //
         // Subtract the scaled ellipse center from the intersection
         // points.
         //
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             _SpiceLib.VSUB(&sclx[i * 3 - 3], center, &offset[i * 3 - 3]);
         }
@@ -160,12 +160,12 @@ public unsafe partial class TSpiceMain
         //
         // Transform the input points into the semi-axis frame.
         //
-        _SpiceLib.TWOVEC(smajor, Arg(&_i1, 1), sminor, Arg(&_i2, 2), rmat);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TWOVEC(smajor, Arg(&__i1, 1), sminor, Arg(&__i2, 2), rmat);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        int _last3 = n_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             _SpiceLib.MXV(rmat, &offset[i * 3 - 3], &xax[i * 3 - 3]);
         }
@@ -173,14 +173,14 @@ public unsafe partial class TSpiceMain
         //
         // Check the `level' of each point.
         //
-        int _last4 = n_value;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = n_value;
+        for (i = 1; i <= __last4; i += 1)
         {
             level = (Pow(xax[i * 3 - 3], 2) / (scla * scla)) + (Pow(xax[i * 3 - 2], 2) / (sclb * sclb));
 
-            Assign(title, 240, _text + 633328 /* "Level of point #" */, 16);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
-            _TestUtil._CHCKSD_core(title, 240, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+            Assign(title, 240, __text + 633328 /* "Level of point #" */, 16);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
+            _TestUtil._CHCKSD_core(title, 240, &level, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, lvltol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))
@@ -194,20 +194,20 @@ public unsafe partial class TSpiceMain
         // Check each point to see if it's in the plane.
         //
         _SpiceLib.PL2NVC(plane, normal, &@const);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         @const = @const / scale;
 
-        int _last5 = n_value;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = n_value;
+        for (i = 1; i <= __last5; i += 1)
         {
             pc = _SpiceLib.VDOT(&sclx[i * 3 - 3], normal);
 
-            Assign(title, 240, _text + 633352 /* "Plane constant of point #" */, 25);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 633352 /* "Plane constant of point #" */, 25);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
 
-            _TestUtil._CHCKSD_core(title, 240, &pc, _text + 3440 /* "~/" */, 2, &@const, Arg(&_d1, plntol), ok);
+            _TestUtil._CHCKSD_core(title, 240, &pc, __text + 3440 /* "~/" */, 2, &@const, Arg(&__d1, plntol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))
@@ -226,14 +226,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISPXEL_scoped(double* ellips, double* plane, int* n, double* xpts, int* ok)
     {
         // T_ISPXEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISPXEL_core(ellips, plane, n, xpts, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

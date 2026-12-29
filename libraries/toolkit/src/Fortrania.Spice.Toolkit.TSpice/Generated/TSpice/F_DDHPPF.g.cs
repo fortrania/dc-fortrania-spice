@@ -158,7 +158,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numbff = 4;
         const int numarc = 2;
         const int daf = 1;
@@ -168,19 +168,19 @@ public unsafe partial class TSpiceMain
         const int ltli3e = 2;
         const int vaxgfl = 3;
         const int vaxdfl = 4;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* cfdrec = _locals;
-        byte* cni = _locals + 4;
-        byte* cnsum = _locals + 8;
-        byte* native = _locals + 16;
-        byte* nulbff = _locals + 24;
-        byte* @null = _locals + 32;
-        byte* strbff = _locals + 33;
+        byte* cfdrec = __locals;
+        byte* cni = __locals + 4;
+        byte* cnsum = __locals + 8;
+        byte* native = __locals + 16;
+        byte* nulbff = __locals + 24;
+        byte* @null = __locals + 32;
+        byte* strbff = __locals + 33;
         int arc = 0;
         int bff = 0;
         int fdrec = 0;
@@ -188,26 +188,26 @@ public unsafe partial class TSpiceMain
         int iostat = 0;
         int natbff = 0;
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 120184 /* "F_DDHPPF" */, 8);
+        _TestUtil.TOPEN(__text + 120184 /* "F_DDHPPF" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120200 /* "F_DDHPPF Initialization" */, 23);
+        _TestUtil.TCASE(__text + 120200 /* "F_DDHPPF Initialization" */, 23);
 
         //
         // Now retrieve the list of supported binary file formats.
         //
         for (i = 1; i <= numbff; i += 1)
         {
-            _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
+            _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
         }
 
         //
@@ -226,12 +226,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of a rogue exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120224 /* "Invalid architecture code exception." */, 36);
+        _TestUtil.TCASE(__text + 120224 /* "Invalid architecture code exception." */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -249,12 +249,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120264 /* "SPICE(UNKNOWNFILARC)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120264 /* "SPICE(UNKNOWNFILARC)" */, 20, ok);
 
         //
         // Check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Setup the inputs and outputs for the other bound.
@@ -270,12 +270,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120264 /* "SPICE(UNKNOWNFILARC)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120264 /* "SPICE(UNKNOWNFILARC)" */, 20, ok);
 
         //
         // Check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         //
@@ -314,7 +314,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120288 /* "Unknown File Architecture." */, 26);
+        _TestUtil.TCASE(__text + 120288 /* "Unknown File Architecture." */, 26);
 
         //
         // Setup the inputs and outputs.
@@ -324,16 +324,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = bigi3e;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 120336 /* "TEST/FIL" */, 8);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 120336 /* "TEST/FIL" */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -343,24 +343,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120264 /* "SPICE(UNKNOWNFILARC)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120264 /* "SPICE(UNKNOWNFILARC)" */, 20, ok);
 
         //
         // Now check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120352 /* "DAS File Architecture, should be DAF." */, 37);
+        _TestUtil.TCASE(__text + 120352 /* "DAS File Architecture, should be DAF." */, 37);
 
         //
         // Setup the inputs and outputs.
@@ -370,16 +370,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = bigi3e;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 119496 /* "DAS/EK  " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -389,24 +389,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120040 /* "SPICE(FILARCHMISMATCH)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120040 /* "SPICE(FILARCHMISMATCH)" */, 22, ok);
 
         //
         // Now check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120392 /* "DAF File Architecture, should be DAS." */, 37);
+        _TestUtil.TCASE(__text + 120392 /* "DAF File Architecture, should be DAS." */, 37);
 
         //
         // Setup the inputs and outputs.
@@ -416,16 +416,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = bigi3e;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 118368 /* "DAF/SPK " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -435,24 +435,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120040 /* "SPICE(FILARCHMISMATCH)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120040 /* "SPICE(FILARCHMISMATCH)" */, 22, ok);
 
         //
         // Now check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120448 /* "FTP String. Error in FTP check, DAF." */, 36);
+        _TestUtil.TCASE(__text + 120448 /* "FTP String. Error in FTP check, DAF." */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -462,16 +462,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = bigi3e;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 1), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 1), __text + 118368 /* "DAF/SPK " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -481,24 +481,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 119968 /* "SPICE(FTPXFERERROR)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 119968 /* "SPICE(FTPXFERERROR)" */, 19, ok);
 
         //
         // Now check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120488 /* "FTP String. Error in FTP check, DAS." */, 36);
+        _TestUtil.TCASE(__text + 120488 /* "FTP String. Error in FTP check, DAS." */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -508,16 +508,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = bigi3e;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 1), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 1), __text + 119496 /* "DAS/EK  " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -527,24 +527,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 119968 /* "SPICE(FTPXFERERROR)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 119968 /* "SPICE(FTPXFERERROR)" */, 19, ok);
 
         //
         // Now check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120528 /* "FTP String. Unknown Binary File Format." */, 39);
+        _TestUtil.TCASE(__text + 120528 /* "FTP String. Unknown Binary File Format." */, 39);
 
         //
         // Setup the inputs and outputs.
@@ -554,16 +554,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = bigi3e;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 120568 /* "UNKNOWN-" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 120568 /* "UNKNOWN-" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -573,24 +573,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120584 /* "SPICE(UNKNOWNBFF)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120584 /* "SPICE(UNKNOWNBFF)" */, 17, ok);
 
         //
         // Now check BFF.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120608 /* "FTP String. BFFID: BIG-IEEE DAF" */, 31);
+        _TestUtil.TCASE(__text + 120608 /* "FTP String. BFFID: BIG-IEEE DAF" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -600,16 +600,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -619,24 +619,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, bigi3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, bigi3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120640 /* "FTP String. BFFID: LTL-IEEE DAF" */, 31);
+        _TestUtil.TCASE(__text + 120640 /* "FTP String. BFFID: LTL-IEEE DAF" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -646,16 +646,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117440 /* "LTL-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117440 /* "LTL-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -665,24 +665,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, ltli3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, ltli3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120672 /* "FTP String. BFFID: VAX-GFLT DAF" */, 31);
+        _TestUtil.TCASE(__text + 120672 /* "FTP String. BFFID: VAX-GFLT DAF" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -692,16 +692,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117472 /* "VAX-GFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117472 /* "VAX-GFLT" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -711,24 +711,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxgfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxgfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120704 /* "FTP String. BFFID: VAX-DFLT DAF" */, 31);
+        _TestUtil.TCASE(__text + 120704 /* "FTP String. BFFID: VAX-DFLT DAF" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -738,16 +738,16 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117504 /* "VAX-DFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 117504 /* "VAX-DFLT" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -757,24 +757,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120736 /* "FTP String. BFFID: BIG-IEEE DAS" */, 31);
+        _TestUtil.TCASE(__text + 120736 /* "FTP String. BFFID: BIG-IEEE DAS" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -784,16 +784,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 117408 /* "BIG-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -803,24 +803,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, bigi3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, bigi3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120768 /* "FTP String. BFFID: LTL-IEEE DAS" */, 31);
+        _TestUtil.TCASE(__text + 120768 /* "FTP String. BFFID: LTL-IEEE DAS" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -830,16 +830,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117440 /* "LTL-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 117440 /* "LTL-IEEE" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -849,24 +849,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, ltli3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, ltli3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120800 /* "FTP String. BFFID: VAX-GFLT DAS" */, 31);
+        _TestUtil.TCASE(__text + 120800 /* "FTP String. BFFID: VAX-GFLT DAS" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -876,16 +876,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117472 /* "VAX-GFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 117472 /* "VAX-GFLT" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -895,24 +895,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxgfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxgfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120832 /* "FTP String. BFFID: VAX-DFLT DAS" */, 31);
+        _TestUtil.TCASE(__text + 120832 /* "FTP String. BFFID: VAX-DFLT DAS" */, 31);
 
         //
         // Setup the inputs and outputs.
@@ -922,16 +922,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117504 /* "VAX-DFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 117504 /* "VAX-DFLT" */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -941,24 +941,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120864 /* "No FTP String. No BFFID. DAS" */, 28);
+        _TestUtil.TCASE(__text + 120864 /* "No FTP String. No BFFID. DAS" */, 28);
 
         //
         // Setup the inputs and outputs.
@@ -968,16 +968,16 @@ public unsafe partial class TSpiceMain
         arc = das;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
-        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 103568 /* "        " */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120432 /* "testdas.das" */, 11, &arc, Arg(&__i1, 2), __text + 103568 /* "        " */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 0), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -987,35 +987,35 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Fetch the native environment from ZZPLATFM.
         //
-        _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, native, 8);
+        _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, native, 8);
         _SpiceLib.UCASE(native, 8, native, 8);
 
         //
         // Convert it to the appropriate integer code.
         //
-        natbff = _SpiceLib.ISRCHC(native, 8, Arg(&_i1, numbff), strbff, 8);
+        natbff = _SpiceLib.ISRCHC(native, 8, Arg(&__i1, numbff), strbff, 8);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, &natbff, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, &natbff, Arg(&__i1, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
+        _TestUtil.KILFIL(__text + 120432 /* "testdas.das" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120896 /* "No FTP String. No BFFID. BIG-IEEE DAF" */, 37);
+        _TestUtil.TCASE(__text + 120896 /* "No FTP String. No BFFID. BIG-IEEE DAF" */, 37);
 
         //
         // Setup the inputs and outputs.
@@ -1025,21 +1025,21 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *@null;
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *ToCharacter(128);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 116088 /* "       " */, 7, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), __text + 116088 /* "       " */, 7, cni, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 0), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1049,24 +1049,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, bigi3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, bigi3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120936 /* "FTP String. Null BFFID. BIG-IEEE DAF" */, 36);
+        _TestUtil.TCASE(__text + 120936 /* "FTP String. Null BFFID. BIG-IEEE DAF" */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -1076,21 +1076,21 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *@null;
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *ToCharacter(128);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), nulbff, 8, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&__i1, 2), nulbff, 8, cni, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i2, 1), Arg(&__i3, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1100,24 +1100,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, bigi3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, bigi3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 120976 /* "No FTP String. No BFFID. LTL-IEEE DAF" */, 37);
+        _TestUtil.TCASE(__text + 120976 /* "No FTP String. No BFFID. LTL-IEEE DAF" */, 37);
 
         //
         // Setup the inputs and outputs.
@@ -1127,7 +1127,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1156,14 +1156,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *ToCharacter(64);
         *(cnsum + 7) = *ToCharacter(80);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, __text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 0), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1173,24 +1173,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, ltli3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, ltli3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121016 /* "FTP String. Null BFFID. LTL-IEEE DAF" */, 36);
+        _TestUtil.TCASE(__text + 121016 /* "FTP String. Null BFFID. LTL-IEEE DAF" */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -1200,7 +1200,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1229,14 +1229,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *ToCharacter(64);
         *(cnsum + 7) = *ToCharacter(80);
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 1), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1246,24 +1246,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, ltli3e), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, ltli3e), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121056 /* "No FTP String. No BFFID. VAX-GFLT DAF" */, 37);
+        _TestUtil.TCASE(__text + 121056 /* "No FTP String. No BFFID. VAX-GFLT DAF" */, 37);
 
         //
         // Setup the inputs and outputs.
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1302,14 +1302,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, __text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 0), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1319,24 +1319,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxgfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxgfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121096 /* "FTP String. Null BFFID. VAX-GFLT DAF" */, 36);
+        _TestUtil.TCASE(__text + 121096 /* "FTP String. Null BFFID. VAX-GFLT DAF" */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -1346,7 +1346,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1375,14 +1375,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 1), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1392,24 +1392,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxgfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxgfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121136 /* "No FTP String. No BFFID. VAX-DFLT DAF" */, 37);
+        _TestUtil.TCASE(__text + 121136 /* "No FTP String. No BFFID. VAX-DFLT DAF" */, 37);
 
         //
         // Setup the inputs and outputs.
@@ -1419,7 +1419,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1448,14 +1448,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, __text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 0), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1465,24 +1465,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121176 /* "FTP String. Null BFFID. VAX-DFLT DAF" */, 36);
+        _TestUtil.TCASE(__text + 121176 /* "FTP String. Null BFFID. VAX-DFLT DAF" */, 36);
 
         //
         // Setup the inputs and outputs.
@@ -1492,7 +1492,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1521,14 +1521,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 1), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1538,24 +1538,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121216 /* "No FTP String. No BFFID. VAX-DFLT (Exception) DAF" */, 49);
+        _TestUtil.TCASE(__text + 121216 /* "No FTP String. No BFFID. VAX-DFLT (Exception) DAF" */, 49);
 
         //
         // Setup the inputs and outputs.
@@ -1565,7 +1565,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1594,14 +1594,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, __text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 0), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1611,24 +1611,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121272 /* "FTP String. Null BFFID. VAX-DFLT (Exception) DAF" */, 48);
+        _TestUtil.TCASE(__text + 121272 /* "FTP String. Null BFFID. VAX-DFLT (Exception) DAF" */, 48);
 
         //
         // Setup the inputs and outputs.
@@ -1638,7 +1638,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = 0;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1667,14 +1667,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 1), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1684,24 +1684,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, vaxdfl), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, vaxdfl), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121328 /* "No FTP String. No BFFID. Zero-Sized DAF" */, 39);
+        _TestUtil.TCASE(__text + 121328 /* "No FTP String. No BFFID. Zero-Sized DAF" */, 39);
 
         //
         // Setup the inputs and outputs.
@@ -1711,7 +1711,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = -1;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1740,14 +1740,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, __text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 0), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1757,24 +1757,24 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120584 /* "SPICE(UNKNOWNBFF)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120584 /* "SPICE(UNKNOWNBFF)" */, 17, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 121368 /* "No FTP String. No BFFID. Fall-through ARCH DAF" */, 46);
+        _TestUtil.TCASE(__text + 121368 /* "No FTP String. No BFFID. Fall-through ARCH DAF" */, 46);
 
         //
         // Setup the inputs and outputs.
@@ -1784,7 +1784,7 @@ public unsafe partial class TSpiceMain
         arc = daf;
         bff = -1;
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
@@ -1813,14 +1813,14 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(__text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, __text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&__i1, 0), Arg(&__i2, 0), __text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
         //
         // Check IOSTAT.
         //
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now invoke the module.
@@ -1830,19 +1830,19 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 120584 /* "SPICE(UNKNOWNBFF)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 120584 /* "SPICE(UNKNOWNBFF)" */, 17, ok);
 
         //
         // Check BFF for the appropriate value.
         //
-        _TestUtil._CHCKSI_core(_text + 117384 /* "BFF" */, 3, &bff, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117384 /* "BFF" */, 3, &bff, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close and remove the file.
         //
         _io.Require(_io.Close(ProgramUnits.F_DDHPPF.Value, unit));
 
-        _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
+        _TestUtil.KILFIL(__text + 120320 /* "testdaf.daf" */, 11);
 
         //
         // Close out the test family.
@@ -1855,14 +1855,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHPPF_scoped(int* ok)
     {
         // F_DDHPPF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHPPF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

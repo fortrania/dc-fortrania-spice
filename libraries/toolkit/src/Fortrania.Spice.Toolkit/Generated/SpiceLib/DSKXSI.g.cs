@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKXSI()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(112);
-        int* first = (int*)(_state + 100);
-        byte* prvfrm = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(112);
+        int* first = (int*)(__state + 100);
+        byte* prvfrm = __state + 0;
         first[0] = 1;
-        Assign(prvfrm, 32, _text + 488 /* " " */, 1);
-        _state_DSKXSI = _state;
-        return _state;
+        Assign(prvfrm, 32, __text + 488 /* " " */, 1);
+        _state_DSKXSI = __state;
+        return __state;
     }
 
     // $Procedure DSKXSI (DSK, ray-surface intercept with source information)
@@ -877,24 +877,24 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dcsize = 1;
         const int icsize = 1;
-        byte* _state = _state_DSKXSI;
-        if (_state == null)
+        byte* __state = _state_DSKXSI;
+        if (__state == null)
         {
-            _state = _load_DSKXSI();
+            __state = _load_DSKXSI();
         }
-        byte* prvfrm = _state + 0;
-        byte* svtnam = _state + 32;
-        int* fixfid = (int*)(_state + 68);
-        int* frmctr = (int*)(_state + 72);
-        int* prvtcd = (int*)(_state + 80);
-        int* svtcde = (int*)(_state + 84);
-        int* trgcde = (int*)(_state + 88);
-        int* trgctr = (int*)(_state + 92);
-        int* first = (int*)(_state + 100);
-        int* svtfnd = (int*)(_state + 104);
+        byte* prvfrm = __state + 0;
+        byte* svtnam = __state + 32;
+        int* fixfid = (int*)(__state + 68);
+        int* frmctr = (int*)(__state + 72);
+        int* prvtcd = (int*)(__state + 80);
+        int* svtcde = (int*)(__state + 84);
+        int* trgcde = (int*)(__state + 88);
+        int* trgctr = (int*)(__state + 92);
+        int* first = (int*)(__state + 100);
+        int* svtfnd = (int*)(__state + 104);
         int fxcent = 0;
         int fxclss = 0;
         int fxtpid = 0;
@@ -903,7 +903,7 @@ public unsafe partial class SpiceLib
         int newtrg = 0;
         int trgfnd = 0;
         int update = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (RETURN())
@@ -912,7 +912,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 45800 /* "DSKXSI" */, 6);
+        CHKIN(__text + 45800 /* "DSKXSI" */, 6);
 
         if (first_value != 0)
         {
@@ -924,7 +924,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+                CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -935,9 +935,9 @@ public unsafe partial class SpiceLib
         //
         if (*pri != 0)
         {
-            SETMSG(_text + 45808 /* "In the N0066 SPICE Toolkit, PRI must be set to .FALSE., indicating that an unprioritized search is to be performed." */, 115);
-            SIGERR(_text + 45928 /* "SPICE(BADPRIORITYSPEC)" */, 22);
-            CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+            SETMSG(__text + 45808 /* "In the N0066 SPICE Toolkit, PRI must be set to .FALSE., indicating that an unprioritized search is to be performed." */, 115);
+            SIGERR(__text + 45928 /* "SPICE(BADPRIORITYSPEC)" */, 22);
+            CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
             *first = first_value;
             return;
         }
@@ -947,10 +947,10 @@ public unsafe partial class SpiceLib
         //
         if (*nsurf < 0)
         {
-            SETMSG(_text + 45952 /* "The surface count NSURF must be non-negative but was #." */, 55);
-            ERRINT(_text + 992 /* "#" */, 1, nsurf);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+            SETMSG(__text + 45952 /* "The surface count NSURF must be non-negative but was #." */, 55);
+            ERRINT(__text + 992 /* "#" */, 1, nsurf);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
             *first = first_value;
             return;
         }
@@ -960,13 +960,13 @@ public unsafe partial class SpiceLib
         //
         if ((*maxd < dcsize) || (*maxi < icsize))
         {
-            SETMSG(_text + 46008 /* "Output array size MAXD must be at least #; output array size MAXI must be at least #. Actual sizes were # and # respectively." */, 125);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, dcsize));
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, icsize));
-            ERRINT(_text + 992 /* "#" */, 1, maxd);
-            ERRINT(_text + 992 /* "#" */, 1, maxi);
-            SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+            SETMSG(__text + 46008 /* "Output array size MAXD must be at least #; output array size MAXI must be at least #. Actual sizes were # and # respectively." */, 125);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, dcsize));
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, icsize));
+            ERRINT(__text + 992 /* "#" */, 1, maxd);
+            ERRINT(__text + 992 /* "#" */, 1, maxi);
+            SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
             *first = first_value;
             return;
         }
@@ -978,17 +978,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+            CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
             *first = first_value;
             return;
         }
 
         if (!(trgfnd != 0))
         {
-            SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
-            ERRCH(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+            SETMSG(__text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
+            ERRCH(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
             *first = first_value;
             return;
         }
@@ -1008,17 +1008,17 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+                CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
                 *first = first_value;
                 return;
             }
 
             if (*fixfid == 0)
             {
-                SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-                ERRCH(_text + 992 /* "#" */, 1, fixref, fixref_len);
-                SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-                CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+                SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+                ERRCH(__text + 992 /* "#" */, 1, fixref, fixref_len);
+                SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+                CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1030,17 +1030,17 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+                CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
                 *first = first_value;
                 return;
             }
 
             if (!(frmfnd != 0))
             {
-                SETMSG(_text + 46376 /* "Attributes for reference frame # could not be obtained from the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 151);
-                ERRCH(_text + 992 /* "#" */, 1, fixref, fixref_len);
-                SIGERR(_text + 46528 /* "SPICE(NOFRAMEINFO)" */, 18);
-                CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+                SETMSG(__text + 46376 /* "Attributes for reference frame # could not be obtained from the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 151);
+                ERRCH(__text + 992 /* "#" */, 1, fixref, fixref_len);
+                SIGERR(__text + 46528 /* "SPICE(NOFRAMEINFO)" */, 18);
+                CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1050,12 +1050,12 @@ public unsafe partial class SpiceLib
             //
             if (fxcent != *trgcde)
             {
-                SETMSG(_text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-                ERRCH(_text + 992 /* "#" */, 1, fixref, fixref_len);
-                ERRCH(_text + 992 /* "#" */, 1, target, target_len);
-                ERRINT(_text + 992 /* "#" */, 1, &fxcent);
-                SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+                SETMSG(__text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+                ERRCH(__text + 992 /* "#" */, 1, fixref, fixref_len);
+                ERRCH(__text + 992 /* "#" */, 1, target, target_len);
+                ERRINT(__text + 992 /* "#" */, 1, &fxcent);
+                SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1082,7 +1082,7 @@ public unsafe partial class SpiceLib
         ZZSBFXRI(trgcde, nsurf, srflst, et, fixfid, vertex, raydir, xpt, handle, dladsc, dskdsc, dc, ic, found);
         first_value = *first;
 
-        CHKOUT(_text + 45800 /* "DSKXSI" */, 6);
+        CHKOUT(__text + 45800 /* "DSKXSI" */, 6);
         *first = first_value;
         return;
     }

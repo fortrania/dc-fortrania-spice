@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_OSCLTX()
     {
-        byte* _state = _stateMemory.Allocate(1560);
-        double* z = (double*)(_state + 1504);
+        byte* __state = _stateMemory.Allocate(1560);
+        double* z = (double*)(__state + 1504);
         z[2] = 1.0;
-        _state_F_OSCLTX = _state;
-        return _state;
+        _state_F_OSCLTX = __state;
+        return __state;
     }
 
     // $Procedure      F_OSCLTX ( OSCLTX routine tests )
@@ -173,7 +173,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nargp = 8;
         const double close = 1E-10;
         const int nlnode = 4;
@@ -186,62 +186,62 @@ public unsafe partial class TSpiceMain
         const double easy = 1E-10;
         const double tight = 1E-13;
         const double vloose = 1E-06;
-        byte* _state = _state_F_OSCLTX;
-        if (_state == null)
+        byte* __state = _state_F_OSCLTX;
+        if (__state == null)
         {
-            _state = _load_F_OSCLTX();
+            __state = _load_F_OSCLTX();
         }
-        byte* tstdsc = _state + 0;
-        double* a = (double*)(_state + 400);
-        double* cosea = (double*)(_state + 408);
-        double* coshf = (double*)(_state + 416);
-        double* d = (double*)(_state + 424);
-        double* e = (double*)(_state + 432);
-        double* ea = (double*)(_state + 440);
-        double* ecc = (double*)(_state + 448);
-        double* elts = (double*)(_state + 456);
-        double* et = (double*)(_state + 616);
-        double* f = (double*)(_state + 624);
-        double* h = (double*)(_state + 632);
-        double* inelts = (double*)(_state + 656);
-        double* lat = (double*)(_state + 720);
-        double* mu = (double*)(_state + 728);
-        double* node = (double*)(_state + 736);
-        double* nu = (double*)(_state + 760);
-        double* perim = (double*)(_state + 768);
-        double* perip = (double*)(_state + 840);
-        double* perix = (double*)(_state + 864);
-        double* periy = (double*)(_state + 888);
-        double* r = (double*)(_state + 912);
-        double* sinea = (double*)(_state + 920);
-        double* state = (double*)(_state + 928);
-        double* state2 = (double*)(_state + 976);
-        double* tau = (double*)(_state + 1024);
-        double* tol = (double*)(_state + 1032);
-        double* xa = (double*)(_state + 1040);
-        double* xargp = (double*)(_state + 1048);
-        double* xecc = (double*)(_state + 1112);
-        double* xelts = (double*)(_state + 1160);
-        double* xinc = (double*)(_state + 1320);
-        double* xlnode = (double*)(_state + 1376);
-        double* xm = (double*)(_state + 1408);
-        double* xm0 = (double*)(_state + 1416);
-        double* xnu = (double*)(_state + 1480);
-        double* xrp = (double*)(_state + 1488);
-        double* xtau = (double*)(_state + 1496);
-        double* z = (double*)(_state + 1504);
-        int* i = (int*)(_state + 1528);
-        int* iecc = (int*)(_state + 1532);
-        int* iargp = (int*)(_state + 1536);
-        int* ilnode = (int*)(_state + 1540);
-        int* iinc = (int*)(_state + 1544);
-        int* im0 = (int*)(_state + 1548);
-        int* succes = (int*)(_state + 1552);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* tstdsc = __state + 0;
+        double* a = (double*)(__state + 400);
+        double* cosea = (double*)(__state + 408);
+        double* coshf = (double*)(__state + 416);
+        double* d = (double*)(__state + 424);
+        double* e = (double*)(__state + 432);
+        double* ea = (double*)(__state + 440);
+        double* ecc = (double*)(__state + 448);
+        double* elts = (double*)(__state + 456);
+        double* et = (double*)(__state + 616);
+        double* f = (double*)(__state + 624);
+        double* h = (double*)(__state + 632);
+        double* inelts = (double*)(__state + 656);
+        double* lat = (double*)(__state + 720);
+        double* mu = (double*)(__state + 728);
+        double* node = (double*)(__state + 736);
+        double* nu = (double*)(__state + 760);
+        double* perim = (double*)(__state + 768);
+        double* perip = (double*)(__state + 840);
+        double* perix = (double*)(__state + 864);
+        double* periy = (double*)(__state + 888);
+        double* r = (double*)(__state + 912);
+        double* sinea = (double*)(__state + 920);
+        double* state = (double*)(__state + 928);
+        double* state2 = (double*)(__state + 976);
+        double* tau = (double*)(__state + 1024);
+        double* tol = (double*)(__state + 1032);
+        double* xa = (double*)(__state + 1040);
+        double* xargp = (double*)(__state + 1048);
+        double* xecc = (double*)(__state + 1112);
+        double* xelts = (double*)(__state + 1160);
+        double* xinc = (double*)(__state + 1320);
+        double* xlnode = (double*)(__state + 1376);
+        double* xm = (double*)(__state + 1408);
+        double* xm0 = (double*)(__state + 1416);
+        double* xnu = (double*)(__state + 1480);
+        double* xrp = (double*)(__state + 1488);
+        double* xtau = (double*)(__state + 1496);
+        double* z = (double*)(__state + 1504);
+        int* i = (int*)(__state + 1528);
+        int* iecc = (int*)(__state + 1532);
+        int* iargp = (int*)(__state + 1536);
+        int* ilnode = (int*)(__state + 1540);
+        int* iinc = (int*)(__state + 1544);
+        int* im0 = (int*)(__state + 1548);
+        int* succes = (int*)(__state + 1552);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -291,7 +291,7 @@ public unsafe partial class TSpiceMain
         *iinc = iinc_value;
         *im0 = im0_value;
         *succes = succes_value;
-        _TestUtil.TOPEN(_text + 263528 /* "F_OSCLTX" */, 8);
+        _TestUtil.TOPEN(__text + 263528 /* "F_OSCLTX" */, 8);
         cosea_value = *cosea;
         coshf_value = *coshf;
         d_value = *d;
@@ -348,7 +348,7 @@ public unsafe partial class TSpiceMain
         *iinc = iinc_value;
         *im0 = im0_value;
         *succes = succes_value;
-        _TestUtil.TCASE(_text + 263328 /* "Invalid GM." */, 11);
+        _TestUtil.TCASE(__text + 263328 /* "Invalid GM." */, 11);
         cosea_value = *cosea;
         coshf_value = *coshf;
         d_value = *d;
@@ -371,7 +371,7 @@ public unsafe partial class TSpiceMain
         im0_value = *im0;
         succes_value = *succes;
 
-        _SpiceLib.OSCLTX(state, Arg(&_d1, 100.0), Arg(&_d2, 0.0), elts);
+        _SpiceLib.OSCLTX(state, Arg(&__d1, 100.0), Arg(&__d2, 0.0), elts);
 
         *cosea = cosea_value;
         *coshf = coshf_value;
@@ -394,7 +394,7 @@ public unsafe partial class TSpiceMain
         *iinc = iinc_value;
         *im0 = im0_value;
         *succes = succes_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
         ok_value = *ok;
         cosea_value = *cosea;
         coshf_value = *coshf;
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
         *iinc = iinc_value;
         *im0 = im0_value;
         *succes = succes_value;
-        _TestUtil.TCASE(_text + 263368 /* "Specific angular momentum == 0" */, 30);
+        _TestUtil.TCASE(__text + 263368 /* "Specific angular momentum == 0" */, 30);
         cosea_value = *cosea;
         coshf_value = *coshf;
         d_value = *d;
@@ -467,7 +467,7 @@ public unsafe partial class TSpiceMain
             state[i_value - 1] = 0.0;
         }
 
-        _SpiceLib.OSCLTX(state, Arg(&_d1, 100.0), Arg(&_d2, 10000000000.0), elts);
+        _SpiceLib.OSCLTX(state, Arg(&__d1, 100.0), Arg(&__d2, 10000000000.0), elts);
 
         *cosea = cosea_value;
         *coshf = coshf_value;
@@ -490,7 +490,7 @@ public unsafe partial class TSpiceMain
         *iinc = iinc_value;
         *im0 = im0_value;
         *succes = succes_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
         cosea_value = *cosea;
         coshf_value = *coshf;
@@ -638,15 +638,15 @@ public unsafe partial class TSpiceMain
                             //
                             // If the eccentricity is "close" to 1, make it 1.
                             //
-                            xelts[1] = _SpiceLib.EXACT(&xelts[1], Arg(&_d1, 1.0), Arg(&_d2, close));
+                            xelts[1] = _SpiceLib.EXACT(&xelts[1], Arg(&__d1, 1.0), Arg(&__d2, close));
 
                             //
                             // Set up the test description for the TCASE call.
                             //
-                            Assign(tstdsc, 400, _text + 263400 /* "RP = #; ECC = #; INC = #; LNODE = #; ARGP = #; M0 = #; ET = #;, MU = #" */, 70);
+                            Assign(tstdsc, 400, __text + 263400 /* "RP = #; ECC = #; INC = #; LNODE = #; ARGP = #; M0 = #; ET = #;, MU = #" */, 70);
                             for (i_value = 1; i_value <= 8; i_value += 1)
                             {
-                                _SpiceLib.REPMD(tstdsc, 400, _text + 1000 /* "#" */, 1, &inelts[i_value - 1], Arg(&_i1, 14), tstdsc, 400);
+                                _SpiceLib.REPMD(tstdsc, 400, __text + 1000 /* "#" */, 1, &inelts[i_value - 1], Arg(&__i1, 14), tstdsc, 400);
                             }
 
                             *cosea = cosea_value;
@@ -722,7 +722,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -773,7 +773,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -848,7 +848,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKSD(_text + 263472 /* "RP" */, 2, &elts[0], _text + 3440 /* "~/" */, 2, &xelts[0], tol, ok);
+                            _TestUtil.CHCKSD(__text + 263472 /* "RP" */, 2, &elts[0], __text + 3440 /* "~/" */, 2, &xelts[0], tol, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -899,7 +899,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKSD(_text + 263480 /* "ECC" */, 3, &elts[1], _text + 3432 /* "~" */, 1, &xelts[1], tol, ok);
+                            _TestUtil.CHCKSD(__text + 263480 /* "ECC" */, 3, &elts[1], __text + 3432 /* "~" */, 1, &xelts[1], tol, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -952,7 +952,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKSD(_text + 263488 /* "INC" */, 3, &elts[2], _text + 3432 /* "~" */, 1, &xelts[2], tol, ok);
+                            _TestUtil.CHCKSD(__text + 263488 /* "INC" */, 3, &elts[2], __text + 3432 /* "~" */, 1, &xelts[2], tol, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -1015,7 +1015,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263496 /* "LNODE" */, 5, &elts[3], _text + 3432 /* "~" */, 1, &xelts[3], tol, ok);
+                                _TestUtil.CHCKSD(__text + 263496 /* "LNODE" */, 5, &elts[3], __text + 3432 /* "~" */, 1, &xelts[3], tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1071,7 +1071,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263496 /* "LNODE" */, 5, &elts[3], _text + 3432 /* "~" */, 1, &xelts[3], tol, ok);
+                                _TestUtil.CHCKSD(__text + 263496 /* "LNODE" */, 5, &elts[3], __text + 3432 /* "~" */, 1, &xelts[3], tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1243,7 +1243,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263504 /* "ARGP" */, 4, &elts[4], _text + 3432 /* "~" */, 1, &xelts[4], tol, ok);
+                                _TestUtil.CHCKSD(__text + 263504 /* "ARGP" */, 4, &elts[4], __text + 3432 /* "~" */, 1, &xelts[4], tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1299,7 +1299,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263504 /* "ARGP" */, 4, &elts[4], _text + 3432 /* "~" */, 1, &xelts[4], tol, ok);
+                                _TestUtil.CHCKSD(__text + 263504 /* "ARGP" */, 4, &elts[4], __text + 3432 /* "~" */, 1, &xelts[4], tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1402,7 +1402,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263512 /* "M0" */, 2, &elts[5], _text + 3432 /* "~" */, 1, &xelts[5], tol, ok);
+                                _TestUtil.CHCKSD(__text + 263512 /* "M0" */, 2, &elts[5], __text + 3432 /* "~" */, 1, &xelts[5], tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1458,7 +1458,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263512 /* "M0" */, 2, &elts[5], _text + 3432 /* "~" */, 1, &xelts[5], tol, ok);
+                                _TestUtil.CHCKSD(__text + 263512 /* "M0" */, 2, &elts[5], __text + 3432 /* "~" */, 1, &xelts[5], tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1506,7 +1506,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKSD(_text + 263520 /* "MU" */, 2, &elts[7], _text + 1192 /* "=" */, 1, &xelts[7], Arg(&_d1, tight), ok);
+                            _TestUtil.CHCKSD(__text + 263520 /* "MU" */, 2, &elts[7], __text + 1192 /* "=" */, 1, &xelts[7], Arg(&__d1, tight), ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -1577,7 +1577,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKAD(_text + 5128 /* "Position" */, 8, state2, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 5128 /* "Position" */, 8, state2, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 3), tol, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -1622,7 +1622,7 @@ public unsafe partial class TSpiceMain
                             *iinc = iinc_value;
                             *im0 = im0_value;
                             *succes = succes_value;
-                            _TestUtil.CHCKAD(_text + 5144 /* "Velocity" */, 8, &state2[3], _text + 3584 /* "~~/" */, 3, &state[3], Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 5144 /* "Velocity" */, 8, &state2[3], __text + 3584 /* "~~/" */, 3, &state[3], Arg(&__i1, 3), tol, ok);
                             ok_value = *ok;
                             cosea_value = *cosea;
                             coshf_value = *coshf;
@@ -1682,7 +1682,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 263544 /* "NU" */, 2, nu, _text + 3440 /* "~/" */, 2, xnu, Arg(&_d1, medium), ok);
+                                    _TestUtil.CHCKSD(__text + 263544 /* "NU" */, 2, nu, __text + 3440 /* "~/" */, 2, xnu, Arg(&__d1, medium), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -1729,7 +1729,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 263544 /* "NU" */, 2, nu, _text + 3432 /* "~" */, 1, xnu, Arg(&_d1, medium), ok);
+                                    _TestUtil.CHCKSD(__text + 263544 /* "NU" */, 2, nu, __text + 3432 /* "~" */, 1, xnu, Arg(&__d1, medium), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -1777,7 +1777,7 @@ public unsafe partial class TSpiceMain
                                     // Handle the case of inclination equal to zero
                                     // or pi.
                                     //
-                                    _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), node);
+                                    _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), node);
                                 }
                                 else
                                 {
@@ -1796,7 +1796,7 @@ public unsafe partial class TSpiceMain
                                 // Create a matrix to transform vectors from the
                                 // base frame to the perifocal frame:
                                 //
-                                _SpiceLib.TWOVEC(perix, Arg(&_i1, 1), periy, Arg(&_i2, 2), perim);
+                                _SpiceLib.TWOVEC(perix, Arg(&__i1, 1), periy, Arg(&__i2, 2), perim);
                                 *cosea = cosea_value;
                                 *coshf = coshf_value;
                                 *d = d_value;
@@ -1818,7 +1818,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -1887,7 +1887,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 263544 /* "NU" */, 2, nu, _text + 3440 /* "~/" */, 2, xnu, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 263544 /* "NU" */, 2, nu, __text + 3440 /* "~/" */, 2, xnu, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -1934,7 +1934,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 263544 /* "NU" */, 2, nu, _text + 3432 /* "~" */, 1, xnu, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 263544 /* "NU" */, 2, nu, __text + 3432 /* "~" */, 1, xnu, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2069,7 +2069,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 102104 /* "M" */, 1, &elts[5], _text + 3440 /* "~/" */, 2, xm, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 102104 /* "M" */, 1, &elts[5], __text + 3440 /* "~/" */, 2, xm, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2116,7 +2116,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 102104 /* "M" */, 1, &elts[5], _text + 3432 /* "~" */, 1, xm, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 102104 /* "M" */, 1, &elts[5], __text + 3432 /* "~" */, 1, xm, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2182,7 +2182,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 102104 /* "M" */, 1, &elts[5], _text + 3440 /* "~/" */, 2, xm, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 102104 /* "M" */, 1, &elts[5], __text + 3440 /* "~/" */, 2, xm, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2229,7 +2229,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 102104 /* "M" */, 1, &elts[5], _text + 3432 /* "~" */, 1, xm, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 102104 /* "M" */, 1, &elts[5], __text + 3432 /* "~" */, 1, xm, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2309,7 +2309,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -2363,7 +2363,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 102104 /* "M" */, 1, &elts[5], _text + 3440 /* "~/" */, 2, xm, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 102104 /* "M" */, 1, &elts[5], __text + 3440 /* "~/" */, 2, xm, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2410,7 +2410,7 @@ public unsafe partial class TSpiceMain
                                     *iinc = iinc_value;
                                     *im0 = im0_value;
                                     *succes = succes_value;
-                                    _TestUtil.CHCKSD(_text + 102104 /* "M" */, 1, &elts[5], _text + 3432 /* "~" */, 1, xm, Arg(&_d1, easy), ok);
+                                    _TestUtil.CHCKSD(__text + 102104 /* "M" */, 1, &elts[5], __text + 3432 /* "~" */, 1, xm, Arg(&__d1, easy), ok);
                                     ok_value = *ok;
                                     cosea_value = *cosea;
                                     coshf_value = *coshf;
@@ -2471,7 +2471,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263552 /* "A (ecc<1)" */, 9, a, _text + 3440 /* "~/" */, 2, xa, tol, ok);
+                                _TestUtil.CHCKSD(__text + 263552 /* "A (ecc<1)" */, 9, a, __text + 3440 /* "~/" */, 2, xa, tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -2523,7 +2523,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263568 /* "A (ecc==1)" */, 10, a, _text + 1192 /* "=" */, 1, xa, tol, ok);
+                                _TestUtil.CHCKSD(__text + 263568 /* "A (ecc==1)" */, 10, a, __text + 1192 /* "=" */, 1, xa, tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -2620,7 +2620,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263584 /* "A (ecc!=1)" */, 10, a, _text + 3440 /* "~/" */, 2, xa, tol, ok);
+                                _TestUtil.CHCKSD(__text + 263584 /* "A (ecc!=1)" */, 10, a, __text + 3440 /* "~/" */, 2, xa, tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -2688,7 +2688,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263600 /* "TAU" */, 3, tau, _text + 3440 /* "~/" */, 2, xtau, tol, ok);
+                                _TestUtil.CHCKSD(__text + 263600 /* "TAU" */, 3, tau, __text + 3440 /* "~/" */, 2, xtau, tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;
@@ -2739,7 +2739,7 @@ public unsafe partial class TSpiceMain
                                 *iinc = iinc_value;
                                 *im0 = im0_value;
                                 *succes = succes_value;
-                                _TestUtil.CHCKSD(_text + 263600 /* "TAU" */, 3, tau, _text + 1192 /* "=" */, 1, xtau, tol, ok);
+                                _TestUtil.CHCKSD(__text + 263600 /* "TAU" */, 3, tau, __text + 1192 /* "=" */, 1, xtau, tol, ok);
                                 ok_value = *ok;
                                 cosea_value = *cosea;
                                 coshf_value = *coshf;

@@ -166,18 +166,18 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1128;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1000];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1000];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
+        double* descr = (double*)__locals;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -188,7 +188,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 625456 /* "SGCTDF" */, 6);
+            _SpiceLib.CHKIN(__text + 625456 /* "SGCTDF" */, 6);
         }
 
         //
@@ -202,42 +202,42 @@ public unsafe partial class TSpiceMain
         // FILE exists. If it does remove it.
         //
         _TestUtil.KILFIL(file, file_len);
-        _SpiceLib.DAFONW(file, file_len, _text + 625464 /* "DAF/TST" */, 7, nd, ni, _text + 625472 /* "Test DAF F_SGMETA" */, 17, Arg(&_i1, 0), handle);
+        _SpiceLib.DAFONW(file, file_len, __text + 625464 /* "DAF/TST" */, 7, nd, ni, __text + 625472 /* "Test DAF F_SGMETA" */, 17, Arg(&__i1, 0), handle);
 
         //
         // Create each of the segments.  Note this is terribly inefficient,
         // but will work just fine for test cases.
         //
-        int _last2 = *ncase;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = *ncase;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Start a new segment.  Note the contents of the descriptor are
             // irrelevant, since we are only trying to test the functionality
             // of SGMETA.
             //
-            _SpiceLib.DAFBNA(handle, descr, _text + 625496 /* "Test Segment" */, 12);
+            _SpiceLib.DAFBNA(handle, descr, __text + 625496 /* "Test Segment" */, 12);
 
             //
             // Now load up the array.  This is where the serious inefficieny
             // comes in.
             //
-            int _last3 = (cases[i - 1] - 1);
-            for (j = 1; j <= _last3; j += 1)
+            int __last3 = (cases[i - 1] - 1);
+            for (j = 1; j <= __last3; j += 1)
             {
-                _SpiceLib.DAFADA(value, Arg(&_i1, 1));
+                _SpiceLib.DAFADA(value, Arg(&__i1, 1));
             }
 
             //
             // Place the number of elements into the last entry in the array
             // before ending it's creation.
             //
-            _SpiceLib.DAFADA(Arg(&_d1, (double)cases[i - 1]), Arg(&_i1, 1));
+            _SpiceLib.DAFADA(Arg(&__d1, (double)cases[i - 1]), Arg(&__i1, 1));
 
             _SpiceLib.DAFENA();
         }
 
-        _SpiceLib.CHKOUT(_text + 625456 /* "SGCTDF" */, 6);
+        _SpiceLib.CHKOUT(__text + 625456 /* "SGCTDF" */, 6);
         return;
     }
 
@@ -245,14 +245,14 @@ public unsafe partial class TSpiceMain
     private void _SGCTDF_scoped(byte* file, int file_len, int* nd, int* ni, double* value, int* cases, int* ncase, int* handle)
     {
         // SGCTDF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGCTDF_core(file, file_len, nd, ni, value, cases, ncase, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -222,13 +222,13 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int resv = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -239,7 +239,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 108840 /* "SPCOPN" */, 6);
+            CHKIN(__text + 108840 /* "SPCOPN" */, 6);
         }
 
         //
@@ -247,9 +247,9 @@ public unsafe partial class SpiceLib
         // ND and NI which are specific to SPK and CK.  We'll not
         // reserve any records.
         //
-        DAFOPN(fname, fname_len, Arg(&_i1, nd), Arg(&_i2, ni), ifname, ifname_len, Arg(&_i3, resv), handle);
+        DAFOPN(fname, fname_len, Arg(&__i1, nd), Arg(&__i2, ni), ifname, ifname_len, Arg(&__i3, resv), handle);
 
-        CHKOUT(_text + 108840 /* "SPCOPN" */, 6);
+        CHKOUT(__text + 108840 /* "SPCOPN" */, 6);
         return;
     }
 }

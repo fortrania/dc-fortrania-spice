@@ -357,15 +357,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* arch = _locals;
-        byte* type = _locals + 8;
+        byte* arch = __locals;
+        byte* type = __locals + 8;
 
         //
         // Standard SPICE error handling.
@@ -375,7 +375,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 115800 /* "SPKOPA" */, 6);
+        _CHKIN_core(__text + 115800 /* "SPKOPA" */, 6);
 
         //
         // Until we get a legitimate handle we set HANDLE to zero.
@@ -387,10 +387,10 @@ public unsafe partial class SpiceLib
         //
         if (!EXISTS(file, file_len))
         {
-            SETMSG(_text + 115808 /* "The file '#' is not recognized as an existing file. " */, 52);
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            SIGERR(_text + 62048 /* "SPICE(FILENOTFOUND)" */, 19);
-            _CHKOUT_core(_text + 115800 /* "SPKOPA" */, 6);
+            SETMSG(__text + 115808 /* "The file '#' is not recognized as an existing file. " */, 52);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            SIGERR(__text + 62048 /* "SPICE(FILENOTFOUND)" */, 19);
+            _CHKOUT_core(__text + 115800 /* "SPKOPA" */, 6);
 
             return;
         }
@@ -402,19 +402,19 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 115800 /* "SPKOPA" */, 6);
+            _CHKOUT_core(__text + 115800 /* "SPKOPA" */, 6);
             return;
         }
 
-        if (!IsEqual(arch, 8, _text + 7552 /* "DAF" */, 3) || !IsEqual(type, 8, _text + 184 /* "SPK" */, 3))
+        if (!IsEqual(arch, 8, __text + 7552 /* "DAF" */, 3) || !IsEqual(type, 8, __text + 184 /* "SPK" */, 3))
         {
-            SETMSG(_text + 115864 /* "The file '#' was not an SPK file.  The architecture and type of the file were found to be '#' and '#' respectively. " */, 116);
+            SETMSG(__text + 115864 /* "The file '#' was not an SPK file.  The architecture and type of the file were found to be '#' and '#' respectively. " */, 116);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, 8);
-            _ERRCH_core(_text + 992 /* "#" */, 1, type, 8);
-            SIGERR(_text + 115984 /* "SPICE(FILEISNOTSPK)" */, 19);
-            _CHKOUT_core(_text + 115800 /* "SPKOPA" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, 8);
+            _ERRCH_core(__text + 992 /* "#" */, 1, type, 8);
+            SIGERR(__text + 115984 /* "SPICE(FILEISNOTSPK)" */, 19);
+            _CHKOUT_core(__text + 115800 /* "SPKOPA" */, 6);
             return;
         }
 
@@ -429,7 +429,7 @@ public unsafe partial class SpiceLib
             *handle = 0;
         }
 
-        _CHKOUT_core(_text + 115800 /* "SPKOPA" */, 6);
+        _CHKOUT_core(__text + 115800 /* "SPKOPA" */, 6);
         return;
     }
 
@@ -437,14 +437,14 @@ public unsafe partial class SpiceLib
     private void _SPKOPA_scoped(byte* file, int file_len, int* handle)
     {
         // SPKOPA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKOPA_core(file, file_len, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

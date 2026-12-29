@@ -161,31 +161,31 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxrow = 20;
         const int chr = 1;
         const int itrue = 1;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2520];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2520];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3544;
+        byte* __large = _region.Start + 3544;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[25040];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[25040];
+            __large = __largeOnStack;
         }
-        byte* cnames = _large;
-        byte* colnam = _locals + 2424;
-        byte* decls = _large + 3200;
-        byte* msg = _large + 23200;
-        byte* tabnam = _locals + 2456;
-        int* attdsc = (int*)_locals;
-        int* dims = (int*)(_locals + 24);
-        int* dtypes = (int*)(_locals + 424);
-        int* cclass = (int*)(_locals + 824);
+        byte* cnames = __large;
+        byte* colnam = __locals + 2424;
+        byte* decls = __large + 3200;
+        byte* msg = __large + 23200;
+        byte* tabnam = __locals + 2456;
+        int* attdsc = (int*)__locals;
+        int* dims = (int*)(__locals + 24);
+        int* dtypes = (int*)(__locals + 424);
+        int* cclass = (int*)(__locals + 824);
         int fileno = 0;
         int handle = 0;
         int i = 0;
@@ -194,83 +194,83 @@ public unsafe partial class TSpiceMain
         int nseg = 0;
         int ntab = 0;
         int segtyp = 0;
-        int* stlens = (int*)(_locals + 1224);
+        int* stlens = (int*)(__locals + 1224);
         int tab = 0;
         int xncols = 0;
         int @bool = 0;
-        int* indexd = (int*)(_locals + 1624);
-        int* nullok = (int*)(_locals + 2024);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* indexd = (int*)(__locals + 1624);
+        int* nullok = (int*)(__locals + 2024);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 172344 /* "F_EK03" */, 6);
+        _TestUtil.TOPEN(__text + 172344 /* "F_EK03" */, 6);
 
-        _TestUtil.TCASE(_text + 172352 /* "Setup:  create an EK." */, 21);
+        _TestUtil.TCASE(__text + 172352 /* "Setup:  create an EK." */, 21);
 
         //
         // Create an EK.
         //
         fileno = 1;
 
-        _TestUtil.TSTEK(_text + 167960 /* EK1 = "test1.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
+        _TestUtil.TSTEK(__text + 167960 /* EK1 = "test1.ek" */, 8, &fileno, Arg(&__i1, maxrow), Arg(&__i2, 0), &handle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 172376 /* "Test EKNTAB: make sure the number of tables matches the number of segments in EK1." */, 82);
+        _TestUtil.TCASE(__text + 172376 /* "Test EKNTAB: make sure the number of tables matches the number of segments in EK1." */, 82);
 
         //
         // Find out how many segments are in the EK.  By the specification
         // of TSTEK, there's one segment per table.
         //
-        _SpiceLib.EKOPR(_text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EKOPR(__text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         nseg = _SpiceLib.EKNSEG(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close the EK.
         //
         _SpiceLib.EKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Load the EK into the query system.
         //
-        _SpiceLib.FURNSH(_text + 167960 /* EK1 = "test1.ek" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 167960 /* EK1 = "test1.ek" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make a copy of EK1 and load it as well.
         //
-        _TestUtil.TSTEK(_text + 169624 /* EK2 = "test2.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTEK(__text + 169624 /* EK2 = "test2.ek" */, 8, &fileno, Arg(&__i1, maxrow), Arg(&__i2, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 169624 /* EK2 = "test2.ek" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 169624 /* EK2 = "test2.ek" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the number of loaded tables.
         //
         _SpiceLib.EKNTAB(&ntab);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 172464 /* "Number of loaded tables NTAB" */, 28, &ntab, _text + 1192 /* "=" */, 1, &nseg, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 172464 /* "Number of loaded tables NTAB" */, 28, &ntab, __text + 1192 /* "=" */, 1, &nseg, Arg(&__i1, 0), ok);
 
         //
         // Here ntab is the number of tables looked up via EKNTAB.
         //
-        int _last1 = ntab;
-        for (tab = 1; tab <= _last1; tab += 1)
+        int __last1 = ntab;
+        for (tab = 1; tab <= __last1; tab += 1)
         {
             //
             // Start a new test case.
             //
-            Assign(msg, 1840, _text + 172496 /* "Testing EKTNAM, EKCCNT, EKCII for table #" */, 41);
-            _SpiceLib.REPMI(msg, 1840, _text + 1000 /* "#" */, 1, &tab, msg, 1840);
+            Assign(msg, 1840, __text + 172496 /* "Testing EKTNAM, EKCCNT, EKCII for table #" */, 41);
+            _SpiceLib.REPMI(msg, 1840, __text + 1000 /* "#" */, 1, &tab, msg, 1840);
 
             _TestUtil.TCASE(msg, 1840);
 
@@ -278,78 +278,78 @@ public unsafe partial class TSpiceMain
             // Get the table name.
             //
             _SpiceLib.EKTNAM(&tab, tabnam, 64);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Look up the schema for this table.
             //
-            _TestUtil.TSTSCH(tabnam, 64, Arg(&_i1, maxrow), &segtyp, &nrows, &xncols, cnames, 32, cclass, dtypes, stlens, dims, indexd, nullok, decls, 200);
+            _TestUtil.TSTSCH(tabnam, 64, Arg(&__i1, maxrow), &segtyp, &nrows, &xncols, cnames, 32, cclass, dtypes, stlens, dims, indexd, nullok, decls, 200);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Get the column count.
             //
             _SpiceLib.EKCCNT(tabnam, 64, &ncols);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSI_core(_text + 172544 /* "NCOLS from EKCCNT" */, 17, &ncols, _text + 1192 /* "=" */, 1, &xncols, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 172544 /* "NCOLS from EKCCNT" */, 17, &ncols, __text + 1192 /* "=" */, 1, &xncols, Arg(&__i1, 0), ok);
 
             //
             // For each column in the current table, look up the column's
             // attributes.  The attribute block index parameters are defined
             // in the include file ekattdsc.inc.
             //
-            int _last2 = ncols;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = ncols;
+            for (i = 1; i <= __last2; i += 1)
             {
                 //
                 // Look up the attribute information for the ith column.
                 //
                 _SpiceLib.EKCII(tabnam, 64, &i, colnam, 32, attdsc);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Check the column name.
                 //
-                _TestUtil._CHCKSC_core(_text + 172568 /* "COLNAM" */, 6, colnam, 32, _text + 1192 /* "=" */, 1, cnames + (i - 1) * 32, 32, ok);
+                _TestUtil._CHCKSC_core(__text + 172568 /* "COLNAM" */, 6, colnam, 32, __text + 1192 /* "=" */, 1, cnames + (i - 1) * 32, 32, ok);
 
                 //
                 // Check the current column's class.
                 //
-                _TestUtil._CHCKSI_core(_text + 172576 /* "COLNAM class" */, 12, &attdsc[0], _text + 1192 /* "=" */, 1, &cclass[i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172576 /* "COLNAM class" */, 12, &attdsc[0], __text + 1192 /* "=" */, 1, &cclass[i - 1], Arg(&__i1, 0), ok);
 
                 //
                 // Check the current column's data type.
                 //
-                _TestUtil._CHCKSI_core(_text + 172592 /* "COLNAM data type" */, 16, &attdsc[1], _text + 1192 /* "=" */, 1, &dtypes[i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172592 /* "COLNAM data type" */, 16, &attdsc[1], __text + 1192 /* "=" */, 1, &dtypes[i - 1], Arg(&__i1, 0), ok);
 
                 //
                 // If the data type is character, check the string length.
                 //
                 if (attdsc[1] == chr)
                 {
-                    _TestUtil._CHCKSI_core(_text + 172616 /* "COLNAM string length" */, 20, &attdsc[2], _text + 1192 /* "=" */, 1, &stlens[i - 1], Arg(&_i1, 0), ok);
+                    _TestUtil._CHCKSI_core(__text + 172616 /* "COLNAM string length" */, 20, &attdsc[2], __text + 1192 /* "=" */, 1, &stlens[i - 1], Arg(&__i1, 0), ok);
                 }
 
                 //
                 // Check the current column's entry size.
                 //
-                _TestUtil._CHCKSI_core(_text + 172640 /* "COLNAM entry size" */, 17, &attdsc[3], _text + 1192 /* "=" */, 1, &dims[i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 172640 /* "COLNAM entry size" */, 17, &attdsc[3], __text + 1192 /* "=" */, 1, &dims[i - 1], Arg(&__i1, 0), ok);
 
                 //
                 // Check the current column's index flag.
                 //
                 @bool = attdsc[4] == itrue ? 1 : 0;
 
-                _TestUtil._CHCKSL_core(_text + 172664 /* "COLNAM index flag" */, 17, &@bool, &indexd[i - 1], ok);
+                _TestUtil._CHCKSL_core(__text + 172664 /* "COLNAM index flag" */, 17, &@bool, &indexd[i - 1], ok);
 
                 //
                 // Check the current column's null ok flag.
                 //
                 @bool = attdsc[5] == itrue ? 1 : 0;
 
-                _TestUtil._CHCKSL_core(_text + 172688 /* "COLNAM null ok flag" */, 19, &@bool, &nullok[i - 1], ok);
+                _TestUtil._CHCKSL_core(__text + 172688 /* "COLNAM null ok flag" */, 19, &@bool, &nullok[i - 1], ok);
             }
 
             //
@@ -364,13 +364,13 @@ public unsafe partial class TSpiceMain
         //
         // Unload the EKs.  The TSPICE system will delete the files.
         //
-        _TestUtil.TCASE(_text + 171328 /* "Unload EKs from query system." */, 29);
+        _TestUtil.TCASE(__text + 171328 /* "Unload EKs from query system." */, 29);
 
-        _SpiceLib.UNLOAD(_text + 167960 /* EK1 = "test1.ek" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 167960 /* EK1 = "test1.ek" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 169624 /* EK2 = "test2.ek" */, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 169624 /* EK2 = "test2.ek" */, 8);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -383,14 +383,14 @@ public unsafe partial class TSpiceMain
     private void _F_EK03_scoped(int* ok)
     {
         // F_EK03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_EK03_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

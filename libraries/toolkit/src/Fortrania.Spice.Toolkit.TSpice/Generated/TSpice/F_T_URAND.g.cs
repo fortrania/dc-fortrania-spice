@@ -157,22 +157,22 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[880];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[880];
+            __locals = __onStack;
         }
-        byte* name = _locals;
-        byte* title = _locals + 80;
+        byte* name = __locals;
+        byte* title = __locals + 80;
         double u = 0;
         double u2 = 0;
         int i = 0;
         int n = 0;
         int seed = 0;
         int seed2 = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Saved values
@@ -185,13 +185,13 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 459600 /* "F_T_URAND" */, 9);
+        _TestUtil.TOPEN(__text + 459600 /* "F_T_URAND" */, 9);
 
         //
         // --- Case: ------------------------------------------------------
         //
         //
-        Assign(title, 800, _text + 459616 /* "Generate a series of random numbers, starting with an initializing seed." */, 72);
+        Assign(title, 800, __text + 459616 /* "Generate a series of random numbers, starting with an initializing seed." */, 72);
         _TestUtil.TCASE(title, 800);
 
         n = 100000;
@@ -199,19 +199,19 @@ public unsafe partial class TSpiceMain
         seed = -1;
         seed2 = -1;
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             u = _TestUtil.T_URAND(&seed);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             u2 = T_URAND2(&seed2);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 459696 /* "Case 1 iteration #." */, 19);
-            _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, &i, name, 80);
+            Assign(name, 80, __text + 459696 /* "Case 1 iteration #." */, 19);
+            _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, &i, name, 80);
 
-            _TestUtil._CHCKSI_core(name, 80, (int*)&u, _text + 1192 /* "=" */, 1, (int*)&u2, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(name, 80, (int*)&u, __text + 1192 /* "=" */, 1, (int*)&u2, Arg(&__i1, 0), ok);
 
             // IF ( U .LT. 1.D-3 ) THEN
             //    WRITE (*,*) 'U  = ', U
@@ -227,14 +227,14 @@ public unsafe partial class TSpiceMain
     private void _F_T_URAND_scoped(int* ok)
     {
         // F_T_URAND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_T_URAND_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

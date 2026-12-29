@@ -167,25 +167,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         double chcktm = 0;
-        byte* _locals = _region.Start + 1656;
+        byte* __locals = _region.Start + 1656;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
+        double* dc = (double*)__locals;
         double lastdp = 0;
         double frsttm = 0;
-        double* sum = (double*)(_locals + 16);
-        double* times = (double*)(_locals + 56);
+        double* sum = (double*)(__locals + 16);
+        double* times = (double*)(__locals + 56);
         int angvel = 0;
         int first = 0;
         int from = 0;
-        int* ic = (int*)(_locals + 72);
+        int* ic = (int*)(__locals + 72);
         int last = 0;
         int nck2 = 0;
         int nspk = 0;
@@ -197,10 +197,10 @@ public unsafe partial class SpiceLib
         int ck2ok = 0;
         int found = 0;
         int spkok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Standard SPICE error handling.
@@ -210,7 +210,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 156392 /* "ZZCKSPK" */, 7);
+        _CHKIN_core(__text + 156392 /* "ZZCKSPK" */, 7);
 
         //
         // Make sure the values of ND and NI associated with this file
@@ -220,8 +220,8 @@ public unsafe partial class SpiceLib
 
         if (thisnd != nd || thisni != ni)
         {
-            Assign(ckspk, ckspk_len, _text + 6624 /* "?" */, 1);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 6624 /* "?" */, 1);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -234,8 +234,8 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            Assign(ckspk, ckspk_len, _text + 6624 /* "?" */, 1);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 6624 /* "?" */, 1);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -245,8 +245,8 @@ public unsafe partial class SpiceLib
         //
         if (!(found != 0))
         {
-            Assign(ckspk, ckspk_len, _text + 6624 /* "?" */, 1);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 6624 /* "?" */, 1);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -254,7 +254,7 @@ public unsafe partial class SpiceLib
         // Unpack the summary record.
         //
         DAFGS(sum);
-        _DAFUS_core(sum, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _DAFUS_core(sum, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         //
         // Look at the slot where the angular velocity flag would
@@ -269,15 +269,15 @@ public unsafe partial class SpiceLib
         //
         if (angvel == 0)
         {
-            Assign(ckspk, ckspk_len, _text + 7928 /* "CK" */, 2);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 7928 /* "CK" */, 2);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
         if (angvel > 1)
         {
-            Assign(ckspk, ckspk_len, _text + 184 /* "SPK" */, 3);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 184 /* "SPK" */, 3);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -288,8 +288,8 @@ public unsafe partial class SpiceLib
         //
         if (ic[1] == 0)
         {
-            Assign(ckspk, ckspk_len, _text + 184 /* "SPK" */, 3);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 184 /* "SPK" */, 3);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -306,12 +306,12 @@ public unsafe partial class SpiceLib
         // Check the size of the array to see if it has any chance
         // of being an SPK and if it does get the number of MDA records.
         //
-        ZZSIZEOK(Arg(&_i1, size - 1), Arg(&_i2, 72), Arg(&_i3, 100), Arg(&_i4, 0), &spkok, &nspk);
+        ZZSIZEOK(Arg(&__i1, size - 1), Arg(&__i2, 72), Arg(&__i3, 100), Arg(&__i4, 0), &spkok, &nspk);
 
         if (!(spkok != 0))
         {
-            Assign(ckspk, ckspk_len, _text + 7928 /* "CK" */, 2);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 7928 /* "CK" */, 2);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -323,8 +323,8 @@ public unsafe partial class SpiceLib
         //
         if (lastdp != (double)nspk)
         {
-            Assign(ckspk, ckspk_len, _text + 7928 /* "CK" */, 2);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 7928 /* "CK" */, 2);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -335,8 +335,8 @@ public unsafe partial class SpiceLib
         //
         if (type != 2)
         {
-            Assign(ckspk, ckspk_len, _text + 184 /* "SPK" */, 3);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 184 /* "SPK" */, 3);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -344,12 +344,12 @@ public unsafe partial class SpiceLib
         // We are getting down to the nitty gritty here. See if the
         // size is compatible with a type 02 C-kernel.
         //
-        ZZSIZEOK(&size, Arg(&_i1, 10), Arg(&_i2, 100), Arg(&_i3, 1), &ck2ok, &nck2);
+        ZZSIZEOK(&size, Arg(&__i1, 10), Arg(&__i2, 100), Arg(&__i3, 1), &ck2ok, &nck2);
 
         if (!(ck2ok != 0))
         {
-            Assign(ckspk, ckspk_len, _text + 184 /* "SPK" */, 3);
-            _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+            Assign(ckspk, ckspk_len, __text + 184 /* "SPK" */, 3);
+            _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
             return;
         }
 
@@ -379,7 +379,7 @@ public unsafe partial class SpiceLib
             // the last stop tick shows up in this slot.  We need to look
             // at this value to see what's up.
             //
-            DAFGDA(handle, Arg(&_i1, last - nspk), Arg(&_i2, last - nspk), &frsttm);
+            DAFGDA(handle, Arg(&__i1, last - nspk), Arg(&__i2, last - nspk), &frsttm);
 
             //
             // Now (under the assumption that we have an SPK segment) look
@@ -397,11 +397,11 @@ public unsafe partial class SpiceLib
             //
             if (chcktm > frsttm)
             {
-                Assign(ckspk, ckspk_len, _text + 184 /* "SPK" */, 3);
+                Assign(ckspk, ckspk_len, __text + 184 /* "SPK" */, 3);
             }
             else
             {
-                Assign(ckspk, ckspk_len, _text + 7928 /* "CK" */, 2);
+                Assign(ckspk, ckspk_len, __text + 7928 /* "CK" */, 2);
             }
         }
         else
@@ -442,15 +442,15 @@ public unsafe partial class SpiceLib
             //
             if (times[0] > times[1])
             {
-                Assign(ckspk, ckspk_len, _text + 7928 /* "CK" */, 2);
+                Assign(ckspk, ckspk_len, __text + 7928 /* "CK" */, 2);
             }
             else
             {
-                Assign(ckspk, ckspk_len, _text + 184 /* "SPK" */, 3);
+                Assign(ckspk, ckspk_len, __text + 184 /* "SPK" */, 3);
             }
         }
 
-        _CHKOUT_core(_text + 156392 /* "ZZCKSPK" */, 7);
+        _CHKOUT_core(__text + 156392 /* "ZZCKSPK" */, 7);
         return;
     }
 
@@ -458,14 +458,14 @@ public unsafe partial class SpiceLib
     private void _ZZCKSPK_scoped(int* handle, byte* ckspk, int ckspk_len)
     {
         // ZZCKSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKSPK_core(handle, ckspk, ckspk_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

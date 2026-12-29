@@ -370,16 +370,16 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* radii = (double*)_locals;
-        double* uvec = (double*)(_locals + 24);
-        double _d1 = 0;
+        double* radii = (double*)__locals;
+        double* uvec = (double*)(__locals + 24);
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -389,7 +389,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 126136 /* "SRFREC" */, 6);
+        _CHKIN_core(__text + 126136 /* "SRFREC" */, 6);
 
         //
         // Look up the body's radii.
@@ -398,7 +398,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 126136 /* "SRFREC" */, 6);
+            _CHKOUT_core(__text + 126136 /* "SRFREC" */, 6);
             return;
         }
 
@@ -406,7 +406,7 @@ public unsafe partial class SpiceLib
         // Find the unit vector pointing from the body center to the
         // input surface point.
         //
-        LATREC(Arg(&_d1, 1.0), lon, lat, uvec);
+        LATREC(Arg(&__d1, 1.0), lon, lat, uvec);
 
         //
         // Find out where the ray defined by this vector intersects the
@@ -414,7 +414,7 @@ public unsafe partial class SpiceLib
         //
         EDPNT(uvec, &radii[0], &radii[1], &radii[2], rectan);
 
-        _CHKOUT_core(_text + 126136 /* "SRFREC" */, 6);
+        _CHKOUT_core(__text + 126136 /* "SRFREC" */, 6);
         return;
     }
 
@@ -422,14 +422,14 @@ public unsafe partial class SpiceLib
     private void _SRFREC_scoped(int* body, double* lon, double* lat, double* rectan)
     {
         // SRFREC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFREC_core(body, lon, lat, rectan);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

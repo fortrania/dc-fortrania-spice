@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DPR()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_DPR = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_DPR = __state;
+        return __state;
     }
 
     // $Procedure DPR ( Degrees per radian )
@@ -178,12 +178,12 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _state = _state_DPR;
-        if (_state == null)
+        byte* __state = _state_DPR;
+        if (__state == null)
         {
-            _state = _load_DPR();
+            __state = _load_DPR();
         }
-        double* value = (double*)(_state + 0);
+        double* value = (double*)(__state + 0);
         double dpr = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double value_value = *value;

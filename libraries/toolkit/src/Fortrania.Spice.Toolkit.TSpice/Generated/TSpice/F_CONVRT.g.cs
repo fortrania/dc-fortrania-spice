@@ -33,44 +33,44 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CONVRT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1368);
-        byte* anames = _state + 0;
-        byte* dnames = _state + 224;
-        byte* tnames = _state + 856;
-        Assign(anames, 32, _text + 100408 /* "radians" */, 7);
-        Assign(anames + 32, 32, _text + 100416 /* "degrees" */, 7);
-        Assign(anames + 64, 32, _text + 100424 /* "arcminutes" */, 10);
-        Assign(anames + 96, 32, _text + 100440 /* "arcseconds" */, 10);
-        Assign(anames + 128, 32, _text + 100456 /* "hourangle" */, 9);
-        Assign(anames + 160, 32, _text + 100472 /* "minuteangle" */, 11);
-        Assign(anames + 192, 32, _text + 100488 /* "secondangle" */, 11);
-        Assign(dnames, 32, _text + 100504 /* "meters" */, 6);
-        Assign(dnames + 32, 32, _text + 100512 /* "km" */, 2);
-        Assign(dnames + 64, 32, _text + 100520 /* "cm" */, 2);
-        Assign(dnames + 96, 32, _text + 100528 /* "mm" */, 2);
-        Assign(dnames + 128, 32, _text + 100536 /* "lightsecs" */, 9);
-        Assign(dnames + 160, 32, _text + 100552 /* "au" */, 2);
-        Assign(dnames + 192, 32, _text + 100560 /* "m" */, 1);
-        Assign(dnames + 224, 32, _text + 100568 /* "kilometers" */, 10);
-        Assign(dnames + 256, 32, _text + 100584 /* "centimeters" */, 11);
-        Assign(dnames + 288, 32, _text + 100600 /* "millimeters" */, 11);
-        Assign(dnames + 320, 32, _text + 100616 /* "feet" */, 4);
-        Assign(dnames + 352, 32, _text + 100624 /* "inches" */, 6);
-        Assign(dnames + 384, 32, _text + 100632 /* "statute_miles" */, 13);
-        Assign(dnames + 416, 32, _text + 100648 /* "nautical_miles" */, 14);
-        Assign(dnames + 448, 32, _text + 100664 /* "yards" */, 5);
-        Assign(dnames + 480, 32, _text + 100672 /* "lightyears" */, 10);
-        Assign(dnames + 512, 32, _text + 100688 /* "parsecs" */, 7);
-        Assign(tnames, 32, _text + 100696 /* "seconds" */, 7);
-        Assign(tnames + 32, 32, _text + 100704 /* "minutes" */, 7);
-        Assign(tnames + 64, 32, _text + 100712 /* "hours" */, 5);
-        Assign(tnames + 96, 32, _text + 100720 /* "days" */, 4);
-        Assign(tnames + 128, 32, _text + 100728 /* "julian_years" */, 12);
-        Assign(tnames + 160, 32, _text + 100744 /* "tropical_years" */, 14);
-        Assign(tnames + 192, 32, _text + 100760 /* "years" */, 5);
-        _state_F_CONVRT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1368);
+        byte* anames = __state + 0;
+        byte* dnames = __state + 224;
+        byte* tnames = __state + 856;
+        Assign(anames, 32, __text + 100408 /* "radians" */, 7);
+        Assign(anames + 32, 32, __text + 100416 /* "degrees" */, 7);
+        Assign(anames + 64, 32, __text + 100424 /* "arcminutes" */, 10);
+        Assign(anames + 96, 32, __text + 100440 /* "arcseconds" */, 10);
+        Assign(anames + 128, 32, __text + 100456 /* "hourangle" */, 9);
+        Assign(anames + 160, 32, __text + 100472 /* "minuteangle" */, 11);
+        Assign(anames + 192, 32, __text + 100488 /* "secondangle" */, 11);
+        Assign(dnames, 32, __text + 100504 /* "meters" */, 6);
+        Assign(dnames + 32, 32, __text + 100512 /* "km" */, 2);
+        Assign(dnames + 64, 32, __text + 100520 /* "cm" */, 2);
+        Assign(dnames + 96, 32, __text + 100528 /* "mm" */, 2);
+        Assign(dnames + 128, 32, __text + 100536 /* "lightsecs" */, 9);
+        Assign(dnames + 160, 32, __text + 100552 /* "au" */, 2);
+        Assign(dnames + 192, 32, __text + 100560 /* "m" */, 1);
+        Assign(dnames + 224, 32, __text + 100568 /* "kilometers" */, 10);
+        Assign(dnames + 256, 32, __text + 100584 /* "centimeters" */, 11);
+        Assign(dnames + 288, 32, __text + 100600 /* "millimeters" */, 11);
+        Assign(dnames + 320, 32, __text + 100616 /* "feet" */, 4);
+        Assign(dnames + 352, 32, __text + 100624 /* "inches" */, 6);
+        Assign(dnames + 384, 32, __text + 100632 /* "statute_miles" */, 13);
+        Assign(dnames + 416, 32, __text + 100648 /* "nautical_miles" */, 14);
+        Assign(dnames + 448, 32, __text + 100664 /* "yards" */, 5);
+        Assign(dnames + 480, 32, __text + 100672 /* "lightyears" */, 10);
+        Assign(dnames + 512, 32, __text + 100688 /* "parsecs" */, 7);
+        Assign(tnames, 32, __text + 100696 /* "seconds" */, 7);
+        Assign(tnames + 32, 32, __text + 100704 /* "minutes" */, 7);
+        Assign(tnames + 64, 32, __text + 100712 /* "hours" */, 5);
+        Assign(tnames + 96, 32, __text + 100720 /* "days" */, 4);
+        Assign(tnames + 128, 32, __text + 100728 /* "julian_years" */, 12);
+        Assign(tnames + 160, 32, __text + 100744 /* "tropical_years" */, 14);
+        Assign(tnames + 192, 32, __text + 100760 /* "years" */, 5);
+        _state_F_CONVRT = __state;
+        return __state;
     }
 
     // $Procedure F_CONVRT ( CONVRT tests )
@@ -202,7 +202,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double au = 149597870.6136889;
         const double feet = 0.3048;
         const double inches = 0.0254;
@@ -213,27 +213,27 @@ public unsafe partial class TSpiceMain
         const double vtight = 1E-14;
         const int ndist = 17;
         const int nang = 7;
-        byte* _state = _state_F_CONVRT;
-        if (_state == null)
+        byte* __state = _state_F_CONVRT;
+        if (__state == null)
         {
-            _state = _load_F_CONVRT();
+            __state = _load_F_CONVRT();
         }
-        byte* anames = _state + 0;
-        byte* dnames = _state + 224;
-        byte* label = _state + 768;
-        byte* name = _state + 824;
-        byte* tnames = _state + 856;
-        double* angval = (double*)(_state + 1080);
-        double* dstval = (double*)(_state + 1136);
-        double* outval = (double*)(_state + 1272);
-        double* scale = (double*)(_state + 1280);
-        double* timval = (double*)(_state + 1288);
-        double* tol = (double*)(_state + 1344);
-        double* xval = (double*)(_state + 1352);
-        int* i = (int*)(_state + 1360);
-        int* nunit = (int*)(_state + 1364);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* anames = __state + 0;
+        byte* dnames = __state + 224;
+        byte* label = __state + 768;
+        byte* name = __state + 824;
+        byte* tnames = __state + 856;
+        double* angval = (double*)(__state + 1080);
+        double* dstval = (double*)(__state + 1136);
+        double* outval = (double*)(__state + 1272);
+        double* scale = (double*)(__state + 1280);
+        double* timval = (double*)(__state + 1288);
+        double* tol = (double*)(__state + 1344);
+        double* xval = (double*)(__state + 1352);
+        int* i = (int*)(__state + 1360);
+        int* nunit = (int*)(__state + 1364);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double scale_value = *scale;
         int i_value = *i;
@@ -243,7 +243,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TOPEN(_text + 100768 /* "F_CONVRT" */, 8);
+        _TestUtil.TOPEN(__text + 100768 /* "F_CONVRT" */, 8);
         scale_value = *scale;
         i_value = *i;
 
@@ -258,7 +258,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 100784 /* "Setup" */, 5);
+        _TestUtil.TCASE(__text + 100784 /* "Setup" */, 5);
         scale_value = *scale;
         i_value = *i;
 
@@ -317,7 +317,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 100792 /* "Convert each time unit to seconds; use a non-identity input value." */, 66);
+        _TestUtil.TCASE(__text + 100792 /* "Convert each time unit to seconds; use a non-identity input value." */, 66);
         scale_value = *scale;
         i_value = *i;
 
@@ -325,24 +325,24 @@ public unsafe partial class TSpiceMain
 
         scale_value = 7.0;
 
-        int _last1 = *nunit;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nunit;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, tnames + (i_value - 1) * 32, 32, _text + 100864 /* "SECONDS" */, 7, outval);
+            _SpiceLib.CONVRT(scale, tnames + (i_value - 1) * 32, 32, __text + 100864 /* "SECONDS" */, 7, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 100872 /* "Time units <#> in seconds." */, 26);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 100872 /* "Time units <#> in seconds." */, 26);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = timval[i_value - 1] * scale_value;
 
-            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, _text + 100904 /* "TROPICAL_YEARS" */, 14))
+            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, __text + 100904 /* "TROPICAL_YEARS" */, 14))
             {
                 *tol = 1E-10;
             }
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 100920 /* "Convert each time unit to seconds; use a non-identity input value. Change case of input string." */, 95);
+        _TestUtil.TCASE(__text + 100920 /* "Convert each time unit to seconds; use a non-identity input value. Change case of input string." */, 95);
         scale_value = *scale;
         i_value = *i;
 
@@ -371,26 +371,26 @@ public unsafe partial class TSpiceMain
 
         scale_value = 7.0;
 
-        int _last2 = *nunit;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *nunit;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             _SpiceLib.UCASE(tnames + (i_value - 1) * 32, 32, name, 32);
 
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, name, 32, _text + 100864 /* "SECONDS" */, 7, outval);
+            _SpiceLib.CONVRT(scale, name, 32, __text + 100864 /* "SECONDS" */, 7, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 100872 /* "Time units <#> in seconds." */, 26);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 100872 /* "Time units <#> in seconds." */, 26);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = timval[i_value - 1] * scale_value;
 
-            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, _text + 100904 /* "TROPICAL_YEARS" */, 14))
+            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, __text + 100904 /* "TROPICAL_YEARS" */, 14))
             {
                 *tol = 1E-10;
             }
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -411,7 +411,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101016 /* "Convert seconds to each time unit; use a non-identity input value." */, 66);
+        _TestUtil.TCASE(__text + 101016 /* "Convert seconds to each time unit; use a non-identity input value." */, 66);
         scale_value = *scale;
         i_value = *i;
 
@@ -419,24 +419,24 @@ public unsafe partial class TSpiceMain
 
         scale_value = 1.0 / 3.0;
 
-        int _last3 = *nunit;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *nunit;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, _text + 100864 /* "SECONDS" */, 7, tnames + (i_value - 1) * 32, 32, outval);
+            _SpiceLib.CONVRT(scale, __text + 100864 /* "SECONDS" */, 7, tnames + (i_value - 1) * 32, 32, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101088 /* "Seconds in time units <#>." */, 26);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101088 /* "Seconds in time units <#>." */, 26);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = scale_value / timval[i_value - 1];
 
-            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, _text + 100904 /* "TROPICAL_YEARS" */, 14))
+            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, __text + 100904 /* "TROPICAL_YEARS" */, 14))
             {
                 *tol = 1E-10;
             }
@@ -447,7 +447,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -457,7 +457,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101120 /* "Convert seconds to each time unit; use a non-identity input value. Change case of output string." */, 96);
+        _TestUtil.TCASE(__text + 101120 /* "Convert seconds to each time unit; use a non-identity input value. Change case of output string." */, 96);
         scale_value = *scale;
         i_value = *i;
 
@@ -465,26 +465,26 @@ public unsafe partial class TSpiceMain
 
         scale_value = 1.0 / 3.0;
 
-        int _last4 = *nunit;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = *nunit;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             _SpiceLib.UCASE(tnames + (i_value - 1) * 32, 32, name, 32);
 
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, _text + 100864 /* "SECONDS" */, 7, name, 32, outval);
+            _SpiceLib.CONVRT(scale, __text + 100864 /* "SECONDS" */, 7, name, 32, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101088 /* "Seconds in time units <#>." */, 26);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101088 /* "Seconds in time units <#>." */, 26);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, tnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = scale_value / timval[i_value - 1];
 
-            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, _text + 100904 /* "TROPICAL_YEARS" */, 14))
+            if (_SpiceLib.EQSTR(tnames + (i_value - 1) * 32, 32, __text + 100904 /* "TROPICAL_YEARS" */, 14))
             {
                 *tol = 1E-10;
             }
@@ -495,7 +495,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -505,7 +505,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101224 /* "Convert each distance unit to km; use a non-identity input value." */, 65);
+        _TestUtil.TCASE(__text + 101224 /* "Convert each distance unit to km; use a non-identity input value." */, 65);
         scale_value = *scale;
         i_value = *i;
 
@@ -513,20 +513,20 @@ public unsafe partial class TSpiceMain
 
         scale_value = 7.0;
 
-        int _last5 = *nunit;
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = *nunit;
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, dnames + (i_value - 1) * 32, 32, _text + 101296 /* "KM" */, 2, outval);
+            _SpiceLib.CONVRT(scale, dnames + (i_value - 1) * 32, 32, __text + 101296 /* "KM" */, 2, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101304 /* "Distance units <#> in km." */, 25);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101304 /* "Distance units <#> in km." */, 25);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = dstval[i_value - 1] * scale_value;
 
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -544,7 +544,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101336 /* "Convert each distance unit to km; use a non-identity input value. Change case of input string." */, 94);
+        _TestUtil.TCASE(__text + 101336 /* "Convert each distance unit to km; use a non-identity input value. Change case of input string." */, 94);
         scale_value = *scale;
         i_value = *i;
 
@@ -552,22 +552,22 @@ public unsafe partial class TSpiceMain
 
         scale_value = 7.0;
 
-        int _last6 = *nunit;
-        for (i_value = 1; i_value <= _last6; i_value += 1)
+        int __last6 = *nunit;
+        for (i_value = 1; i_value <= __last6; i_value += 1)
         {
             _SpiceLib.UCASE(dnames + (i_value - 1) * 32, 32, name, 32);
 
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, name, 32, _text + 101296 /* "KM" */, 2, outval);
+            _SpiceLib.CONVRT(scale, name, 32, __text + 101296 /* "KM" */, 2, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101304 /* "Distance units <#> in km." */, 25);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101304 /* "Distance units <#> in km." */, 25);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = dstval[i_value - 1] * scale_value;
 
@@ -575,7 +575,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -585,7 +585,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101432 /* "Convert km to each distance unit; use a non-identity input value." */, 65);
+        _TestUtil.TCASE(__text + 101432 /* "Convert km to each distance unit; use a non-identity input value." */, 65);
         scale_value = *scale;
         i_value = *i;
 
@@ -593,20 +593,20 @@ public unsafe partial class TSpiceMain
 
         scale_value = 1.0 / 3.0;
 
-        int _last7 = *nunit;
-        for (i_value = 1; i_value <= _last7; i_value += 1)
+        int __last7 = *nunit;
+        for (i_value = 1; i_value <= __last7; i_value += 1)
         {
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, _text + 101296 /* "KM" */, 2, dnames + (i_value - 1) * 32, 32, outval);
+            _SpiceLib.CONVRT(scale, __text + 101296 /* "KM" */, 2, dnames + (i_value - 1) * 32, 32, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101504 /* "KM in distance units <#>." */, 25);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101504 /* "KM in distance units <#>." */, 25);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = scale_value / dstval[i_value - 1];
 
@@ -614,7 +614,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -624,7 +624,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101536 /* "Convert km to each distance unit; use a non-identity input value. Change case of input string." */, 94);
+        _TestUtil.TCASE(__text + 101536 /* "Convert km to each distance unit; use a non-identity input value. Change case of input string." */, 94);
         scale_value = *scale;
         i_value = *i;
 
@@ -632,22 +632,22 @@ public unsafe partial class TSpiceMain
 
         scale_value = 1.0 / 3.0;
 
-        int _last8 = *nunit;
-        for (i_value = 1; i_value <= _last8; i_value += 1)
+        int __last8 = *nunit;
+        for (i_value = 1; i_value <= __last8; i_value += 1)
         {
             _SpiceLib.UCASE(dnames + (i_value - 1) * 32, 32, name, 32);
 
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, _text + 101296 /* "KM" */, 2, name, 32, outval);
+            _SpiceLib.CONVRT(scale, __text + 101296 /* "KM" */, 2, name, 32, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101504 /* "KM in distance units <#>." */, 25);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101504 /* "KM in distance units <#>." */, 25);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, dnames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = scale_value / dstval[i_value - 1];
 
@@ -655,7 +655,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -665,7 +665,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101632 /* "Convert each angular unit to radians; use a non-identity input value." */, 69);
+        _TestUtil.TCASE(__text + 101632 /* "Convert each angular unit to radians; use a non-identity input value." */, 69);
         scale_value = *scale;
         i_value = *i;
 
@@ -673,20 +673,20 @@ public unsafe partial class TSpiceMain
 
         scale_value = 11.0;
 
-        int _last9 = *nunit;
-        for (i_value = 1; i_value <= _last9; i_value += 1)
+        int __last9 = *nunit;
+        for (i_value = 1; i_value <= __last9; i_value += 1)
         {
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, anames + (i_value - 1) * 32, 32, _text + 808 /* "RADIANS" */, 7, outval);
+            _SpiceLib.CONVRT(scale, anames + (i_value - 1) * 32, 32, __text + 808 /* "RADIANS" */, 7, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101704 /* "Angular units <#> in radians." */, 29);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101704 /* "Angular units <#> in radians." */, 29);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = angval[i_value - 1] * scale_value;
 
@@ -694,7 +694,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -704,7 +704,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101736 /* "Convert each angular unit to radians; use a non-identity input value. Change case of input string." */, 98);
+        _TestUtil.TCASE(__text + 101736 /* "Convert each angular unit to radians; use a non-identity input value. Change case of input string." */, 98);
         scale_value = *scale;
         i_value = *i;
 
@@ -712,22 +712,22 @@ public unsafe partial class TSpiceMain
 
         scale_value = 7.0;
 
-        int _last10 = *nunit;
-        for (i_value = 1; i_value <= _last10; i_value += 1)
+        int __last10 = *nunit;
+        for (i_value = 1; i_value <= __last10; i_value += 1)
         {
             _SpiceLib.UCASE(anames + (i_value - 1) * 32, 32, name, 32);
 
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, name, 32, _text + 808 /* "RADIANS" */, 7, outval);
+            _SpiceLib.CONVRT(scale, name, 32, __text + 808 /* "RADIANS" */, 7, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101704 /* "Angular units <#> in radians." */, 29);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101704 /* "Angular units <#> in radians." */, 29);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = angval[i_value - 1] * scale_value;
 
@@ -735,7 +735,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -745,7 +745,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101840 /* "Convert radians to each angular unit; use a non-identity input value." */, 69);
+        _TestUtil.TCASE(__text + 101840 /* "Convert radians to each angular unit; use a non-identity input value." */, 69);
         scale_value = *scale;
         i_value = *i;
 
@@ -753,20 +753,20 @@ public unsafe partial class TSpiceMain
 
         scale_value = 1.0 / 3.0;
 
-        int _last11 = *nunit;
-        for (i_value = 1; i_value <= _last11; i_value += 1)
+        int __last11 = *nunit;
+        for (i_value = 1; i_value <= __last11; i_value += 1)
         {
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, _text + 808 /* "RADIANS" */, 7, anames + (i_value - 1) * 32, 32, outval);
+            _SpiceLib.CONVRT(scale, __text + 808 /* "RADIANS" */, 7, anames + (i_value - 1) * 32, 32, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101912 /* "RADIANS in angular units <#>." */, 29);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101912 /* "RADIANS in angular units <#>." */, 29);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = scale_value / angval[i_value - 1];
 
@@ -774,7 +774,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -784,7 +784,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 101944 /* "Convert radians to each angular unit; use a non-identity input value. Change case of input string." */, 98);
+        _TestUtil.TCASE(__text + 101944 /* "Convert radians to each angular unit; use a non-identity input value. Change case of input string." */, 98);
         scale_value = *scale;
         i_value = *i;
 
@@ -792,22 +792,22 @@ public unsafe partial class TSpiceMain
 
         scale_value = 1.0 / 3.0;
 
-        int _last12 = *nunit;
-        for (i_value = 1; i_value <= _last12; i_value += 1)
+        int __last12 = *nunit;
+        for (i_value = 1; i_value <= __last12; i_value += 1)
         {
             _SpiceLib.UCASE(anames + (i_value - 1) * 32, 32, name, 32);
 
             *scale = scale_value;
-            _SpiceLib.CONVRT(scale, _text + 808 /* "RADIANS" */, 7, name, 32, outval);
+            _SpiceLib.CONVRT(scale, __text + 808 /* "RADIANS" */, 7, name, 32, outval);
             scale_value = *scale;
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             scale_value = *scale;
             i_value = *i;
 
-            Assign(label, 50, _text + 101912 /* "RADIANS in angular units <#>." */, 29);
-            _SpiceLib.REPMC(label, 50, _text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
+            Assign(label, 50, __text + 101912 /* "RADIANS in angular units <#>." */, 29);
+            _SpiceLib.REPMC(label, 50, __text + 1000 /* "#" */, 1, anames + (i_value - 1) * 32, 32, label, 50);
 
             *xval = scale_value / angval[i_value - 1];
 
@@ -815,7 +815,7 @@ public unsafe partial class TSpiceMain
 
             *scale = scale_value;
             *i = i_value;
-            _TestUtil.CHCKSD(label, 50, outval, _text + 3440 /* "~/" */, 2, xval, tol, ok);
+            _TestUtil.CHCKSD(label, 50, outval, __text + 3440 /* "~/" */, 2, xval, tol, ok);
             scale_value = *scale;
             i_value = *i;
         }
@@ -831,49 +831,49 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 102048 /* "Incompatible units." */, 19);
+        _TestUtil.TCASE(__text + 102048 /* "Incompatible units." */, 19);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 808 /* "RADIANS" */, 7, _text + 101296 /* "KM" */, 2, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 808 /* "RADIANS" */, 7, __text + 101296 /* "KM" */, 2, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 808 /* "RADIANS" */, 7, _text + 100864 /* "SECONDS" */, 7, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 808 /* "RADIANS" */, 7, __text + 100864 /* "SECONDS" */, 7, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 100864 /* "SECONDS" */, 7, _text + 102104 /* "M" */, 1, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 100864 /* "SECONDS" */, 7, __text + 102104 /* "M" */, 1, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 100864 /* "SECONDS" */, 7, _text + 808 /* "RADIANS" */, 7, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 100864 /* "SECONDS" */, 7, __text + 808 /* "RADIANS" */, 7, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 102112 /* "DEGREES" */, 7, _text + 102104 /* "M" */, 1, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 102112 /* "DEGREES" */, 7, __text + 102104 /* "M" */, 1, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 102112 /* "DEGREES" */, 7, _text + 102120 /* "HOURS" */, 5, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 102112 /* "DEGREES" */, 7, __text + 102120 /* "HOURS" */, 5, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102072 /* "SPICE(INCOMPATIBLEUNITS)" */, 24, ok);
         scale_value = *scale;
         i_value = *i;
 
@@ -882,21 +882,21 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 102128 /* "Unrecognized units." */, 19);
+        _TestUtil.TCASE(__text + 102128 /* "Unrecognized units." */, 19);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 100864 /* "SECONDS" */, 7, _text + 102152 /* "Z" */, 1, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 100864 /* "SECONDS" */, 7, __text + 102152 /* "Z" */, 1, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102160 /* "SPICE(UNITSNOTREC)" */, 18, ok);
         scale_value = *scale;
         i_value = *i;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 102184 /* "X" */, 1, _text + 808 /* "RADIANS" */, 7, outval);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 102184 /* "X" */, 1, __text + 808 /* "RADIANS" */, 7, outval);
         *scale = scale_value;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 102160 /* "SPICE(UNITSNOTREC)" */, 18, ok);
         scale_value = *scale;
         i_value = *i;
 

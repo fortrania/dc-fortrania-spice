@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SCPS01()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1064);
-        byte* namlst = _state + 544;
-        Assign(namlst, 60, _text + 99776 /* "SCLK01_N_FIELDS" */, 15);
-        Assign(namlst + 60, 60, _text + 99792 /* "SCLK01_OFFSETS" */, 14);
-        Assign(namlst + 120, 60, _text + 99808 /* "SCLK01_MODULI" */, 13);
-        _state_SCPS01 = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1064);
+        byte* namlst = __state + 544;
+        Assign(namlst, 60, __text + 99776 /* "SCLK01_N_FIELDS" */, 15);
+        Assign(namlst + 60, 60, __text + 99792 /* "SCLK01_OFFSETS" */, 14);
+        Assign(namlst + 120, 60, __text + 99808 /* "SCLK01_MODULI" */, 13);
+        _state_SCPS01 = __state;
+        return __state;
     }
 
     // $Procedure SCPS01 ( Convert type 1 SCLK string to ticks )
@@ -395,25 +395,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnfld = 10;
-        byte* _state = _state_SCPS01;
-        if (_state == null)
+        byte* __state = _state_SCPS01;
+        if (__state == null)
         {
-            _state = _load_SCPS01();
+            __state = _load_SCPS01();
         }
-        byte* cmp = _state + 0;
-        byte* strerr = _state + 304;
-        byte* namlst = _state + 544;
-        double* cmptks = (double*)(_state + 728);
-        double* cmpval = (double*)(_state + 808);
-        double* moduli = (double*)(_state + 888);
-        double* offset = (double*)(_state + 968);
-        int* i = (int*)(_state + 1048);
-        int* n = (int*)(_state + 1052);
-        int* nfield = (int*)(_state + 1056);
-        int* pntr = (int*)(_state + 1060);
-        int _i1 = 0;
+        byte* cmp = __state + 0;
+        byte* strerr = __state + 304;
+        byte* namlst = __state + 544;
+        double* cmptks = (double*)(__state + 728);
+        double* cmpval = (double*)(__state + 808);
+        double* moduli = (double*)(__state + 888);
+        double* offset = (double*)(__state + 968);
+        int* i = (int*)(__state + 1048);
+        int* n = (int*)(__state + 1052);
+        int* nfield = (int*)(__state + 1056);
+        int* pntr = (int*)(__state + 1060);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double ticks_value = *ticks;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -430,7 +430,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 100712 /* "SCPS01" */, 6);
+            CHKIN(__text + 100712 /* "SCPS01" */, 6);
         }
 
         //
@@ -438,7 +438,7 @@ public unsafe partial class SpiceLib
         // SPICE error.
         //
         *error = 1;
-        Assign(msg, msg_len, _text + 100520 /* "SPICELIB error detected." */, 24);
+        Assign(msg, msg_len, __text + 100520 /* "SPICELIB error detected." */, 24);
 
         //
         // Our first piece of business is to look up all of the data
@@ -451,16 +451,16 @@ public unsafe partial class SpiceLib
         //    -  The offsets for each clock field.
         //
 
-        SCLI01(namlst, 60, sc, Arg(&_i1, mxnfld), n, nfield);
-        SCLD01(namlst + 2 * 60, 60, sc, Arg(&_i1, mxnfld), n, moduli);
-        SCLD01(namlst + 1 * 60, 60, sc, Arg(&_i1, mxnfld), n, offset);
+        SCLI01(namlst, 60, sc, Arg(&__i1, mxnfld), n, nfield);
+        SCLD01(namlst + 2 * 60, 60, sc, Arg(&__i1, mxnfld), n, moduli);
+        SCLD01(namlst + 1 * 60, 60, sc, Arg(&__i1, mxnfld), n, offset);
 
         //
         // Don't try to continue if we had a lookup error.
         //
         if (FAILED())
         {
-            CHKOUT(_text + 100712 /* "SCPS01" */, 6);
+            CHKOUT(__text + 100712 /* "SCPS01" */, 6);
             *ticks = ticks_value;
             *i = i_value;
             return;
@@ -469,13 +469,13 @@ public unsafe partial class SpiceLib
         //
         // If our clock string is blank, we can stop now.
         //
-        if (IsEqual(clkstr, clkstr_len, _text + 488 /* " " */, 1))
+        if (IsEqual(clkstr, clkstr_len, __text + 488 /* " " */, 1))
         {
-            Assign(msg, msg_len, _text + 100720 /* "Non partition part of the input clock string is blank." */, 54);
+            Assign(msg, msg_len, __text + 100720 /* "Non partition part of the input clock string is blank." */, 54);
 
             *error = 1;
 
-            CHKOUT(_text + 100712 /* "SCPS01" */, 6);
+            CHKOUT(__text + 100712 /* "SCPS01" */, 6);
             *ticks = ticks_value;
             *i = i_value;
             return;
@@ -497,7 +497,7 @@ public unsafe partial class SpiceLib
         // a clock string, we'll let LPARSM take up to MXNFLD components and
         // then test for an error.
         //
-        LPARSM(clkstr, clkstr_len, _text + 98008 /* DELIMS = ".:-, " */, 5, Arg(&_i1, mxnfld), n, cmp, 30);
+        LPARSM(clkstr, clkstr_len, __text + 98008 /* DELIMS = ".:-, " */, 5, Arg(&__i1, mxnfld), n, cmp, 30);
 
         //
         // If the string has too many fields for the specified spacecraft
@@ -507,13 +507,13 @@ public unsafe partial class SpiceLib
         {
             *error = 1;
 
-            Assign(msg, msg_len, _text + 100776 /* "Input clock string # has # fields; maximum for this spacecraft clock is #." */, 74);
+            Assign(msg, msg_len, __text + 100776 /* "Input clock string # has # fields; maximum for this spacecraft clock is #." */, 74);
 
-            REPMC(msg, msg_len, _text + 992 /* "#" */, 1, clkstr, clkstr_len, msg, msg_len);
-            REPMI(msg, msg_len, _text + 992 /* "#" */, 1, n, msg, msg_len);
-            REPMI(msg, msg_len, _text + 992 /* "#" */, 1, nfield, msg, msg_len);
+            REPMC(msg, msg_len, __text + 992 /* "#" */, 1, clkstr, clkstr_len, msg, msg_len);
+            REPMI(msg, msg_len, __text + 992 /* "#" */, 1, n, msg, msg_len);
+            REPMI(msg, msg_len, __text + 992 /* "#" */, 1, nfield, msg, msg_len);
 
-            CHKOUT(_text + 100712 /* "SCPS01" */, 6);
+            CHKOUT(__text + 100712 /* "SCPS01" */, 6);
             *ticks = ticks_value;
             *i = i_value;
             return;
@@ -523,10 +523,10 @@ public unsafe partial class SpiceLib
         // Convert each of the components into numbers.  Error if any
         // of the conversions screw up.
         //
-        int _last2 = *n;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *n;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
-            if (IsEqual(cmp + (i_value - 1) * 30, 30, _text + 488 /* " " */, 1))
+            if (IsEqual(cmp + (i_value - 1) * 30, 30, __text + 488 /* " " */, 1))
             {
                 cmpval[i_value - 1] = offset[i_value - 1];
             }
@@ -535,16 +535,16 @@ public unsafe partial class SpiceLib
                 NPARSD(cmp + (i_value - 1) * 30, 30, &cmpval[i_value - 1], strerr, 240, pntr);
             }
 
-            if (!IsEqual(strerr, 240, _text + 488 /* " " */, 1))
+            if (!IsEqual(strerr, 240, __text + 488 /* " " */, 1))
             {
                 *error = 1;
 
-                Assign(msg, msg_len, _text + 98056 /* "Could not parse SCLK component # from # as a number." */, 52);
+                Assign(msg, msg_len, __text + 98056 /* "Could not parse SCLK component # from # as a number." */, 52);
 
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, cmp + (i_value - 1) * 30, 30, msg, msg_len);
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, clkstr, clkstr_len, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, cmp + (i_value - 1) * 30, 30, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, clkstr, clkstr_len, msg, msg_len);
 
-                CHKOUT(_text + 100712 /* "SCPS01" */, 6);
+                CHKOUT(__text + 100712 /* "SCPS01" */, 6);
                 *ticks = ticks_value;
                 *i = i_value;
                 return;
@@ -562,15 +562,15 @@ public unsafe partial class SpiceLib
             {
                 *error = 1;
 
-                Assign(msg, msg_len, _text + 100856 /* "Component number #, # in the SCLK string  # is invalid." */, 55);
+                Assign(msg, msg_len, __text + 100856 /* "Component number #, # in the SCLK string  # is invalid." */, 55);
 
                 *i = i_value;
-                REPMI(msg, msg_len, _text + 992 /* "#" */, 1, i, msg, msg_len);
+                REPMI(msg, msg_len, __text + 992 /* "#" */, 1, i, msg, msg_len);
                 i_value = *i;
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, cmp + (i_value - 1) * 30, 30, msg, msg_len);
-                REPMC(msg, msg_len, _text + 992 /* "#" */, 1, clkstr, clkstr_len, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, cmp + (i_value - 1) * 30, 30, msg, msg_len);
+                REPMC(msg, msg_len, __text + 992 /* "#" */, 1, clkstr, clkstr_len, msg, msg_len);
 
-                CHKOUT(_text + 100712 /* "SCPS01" */, 6);
+                CHKOUT(__text + 100712 /* "SCPS01" */, 6);
                 *ticks = ticks_value;
                 *i = i_value;
                 return;
@@ -584,17 +584,17 @@ public unsafe partial class SpiceLib
         //
         ticks_value = 0.0;
 
-        int _last3 = *n;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *n;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             ticks_value = ticks_value + cmpval[i_value - 1] * cmptks[i_value - 1];
         }
 
         *error = 0;
 
-        Assign(msg, msg_len, _text + 488 /* " " */, 1);
+        Assign(msg, msg_len, __text + 488 /* " " */, 1);
 
-        CHKOUT(_text + 100712 /* "SCPS01" */, 6);
+        CHKOUT(__text + 100712 /* "SCPS01" */, 6);
         *ticks = ticks_value;
         *i = i_value;
         return;

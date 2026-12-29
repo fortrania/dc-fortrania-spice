@@ -33,9 +33,9 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKBRIEF()
     {
-        byte* _state = _stateMemory.Allocate(132170144);
-        _state_CKBRIEF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(132170144);
+        _state_CKBRIEF = __state;
+        return __state;
     }
 
     // $Program    CKBRIEF ( BRIEF CK summary )
@@ -332,7 +332,7 @@ public unsafe partial class CKBriefMain
         // Save all variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int usgsiz = 21;
         const int maxuse = 100;
         const int hlpsiz = 47;
@@ -341,98 +341,98 @@ public unsafe partial class CKBriefMain
         const int ni = 6;
         const int maxbod = 1000000;
         const int lrgwin = 2000000;
-        byte* _state = _state_CKBRIEF;
-        if (_state == null)
+        byte* __state = _state_CKBRIEF;
+        if (__state == null)
         {
-            _state = _load_CKBRIEF();
+            __state = _load_CKBRIEF();
         }
-        byte* text = _state + 0;
-        byte* utext = _state + 12032;
-        byte* line = _state + 17408;
-        byte* srcfil = _state + 17664;
-        byte* pass1 = _state + 17920;
-        byte* pass2 = _state + 67920;
-        byte* pass3 = _state + 117920;
-        int* beg = (int*)(_state + 167920);
-        int* end = (int*)(_state + 167924);
-        int* start = (int*)(_state + 167928);
-        int* havfil = (int*)(_state + 167932);
-        int* fdsp = (int*)(_state + 167936);
-        int* ndsp = (int*)(_state + 167940);
-        int* help = (int*)(_state + 167944);
-        int* obnam = (int*)(_state + 167948);
-        int* tdsp = (int*)(_state + 167952);
-        int* gdsp = (int*)(_state + 167956);
-        int* vrsn = (int*)(_state + 167960);
-        int* sfile = (int*)(_state + 167964);
-        int* nomerg = (int*)(_state + 167968);
-        int* idump = (int*)(_state + 167972);
-        int* doall = (int*)(_state + 167976);
-        int* fndsum = (int*)(_state + 167980);
-        int* handle = (int*)(_state + 167984);
-        int* ic = (int*)(_state + 167988);
-        double* dc = (double*)(_state + 168016);
-        double* segsum = (double*)(_state + 168032);
-        int* ids = (int*)(_state + 168072);
-        int* avfs = (int*)(_state + 4168072);
-        int* frames = (int*)(_state + 8168072);
-        double* tstrts = (double*)(_state + 12168072);
-        double* tends = (double*)(_state + 20168072);
-        int* ida = (int*)(_state + 28168072);
-        int* avfa = (int*)(_state + 32168072);
-        int* framea = (int*)(_state + 36168072);
-        int* baddra = (int*)(_state + 40168072);
-        int* eaddra = (int*)(_state + 44168072);
-        int* typea = (int*)(_state + 48168072);
-        double* tstrta = (double*)(_state + 52168072);
-        double* tenda = (double*)(_state + 60168072);
-        int* ido = (int*)(_state + 68168072);
-        int* avfo = (int*)(_state + 72168072);
-        int* frameo = (int*)(_state + 76168072);
-        double* tstrto = (double*)(_state + 80168072);
-        double* tendo = (double*)(_state + 88168072);
-        double* wind = (double*)(_state + 96168072);
-        double* temps = (double*)(_state + 112168120);
-        double* tempe = (double*)(_state + 120168120);
-        int* iorder = (int*)(_state + 128168120);
-        byte* hword = _state + 132168120;
-        byte* error = _state + 132168376;
-        byte* type = _state + 132168633;
-        byte* arch = _state + 132168636;
-        byte* tout = _state + 132168640;
-        byte* strn = _state + 132168896;
-        int* i = (int*)(_state + 132169152);
-        int* k = (int*)(_state + 132169156);
-        int* l = (int*)(_state + 132169160);
-        int* nobgs = (int*)(_state + 132169164);
-        int* nobgo = (int*)(_state + 132169168);
-        int* cnt = (int*)(_state + 132169172);
-        int* nobj = (int*)(_state + 132169176);
-        int* ptr = (int*)(_state + 132169180);
-        int* value = (int*)(_state + 132169184);
-        int* numobj = (int*)(_state + 132169188);
-        int* objlis = (int*)(_state + 132169192);
-        int* loc = (int*)(_state + 132169592);
-        int* fnd = (int*)(_state + 132169596);
-        int* eof = (int*)(_state + 132169600);
-        int* mixdav = (int*)(_state + 132169604);
-        int* mixdfr = (int*)(_state + 132169608);
-        int* fulbuf = (int*)(_state + 132169612);
-        int* fcount = (int*)(_state + 132169616);
-        int* findex = (int*)(_state + 132169620);
-        byte* filtyp = _state + 132169624;
-        byte* source = _state + 132169880;
-        int* found = (int*)(_state + 132170136);
-        byte* _large = _region.Start;
+        byte* text = __state + 0;
+        byte* utext = __state + 12032;
+        byte* line = __state + 17408;
+        byte* srcfil = __state + 17664;
+        byte* pass1 = __state + 17920;
+        byte* pass2 = __state + 67920;
+        byte* pass3 = __state + 117920;
+        int* beg = (int*)(__state + 167920);
+        int* end = (int*)(__state + 167924);
+        int* start = (int*)(__state + 167928);
+        int* havfil = (int*)(__state + 167932);
+        int* fdsp = (int*)(__state + 167936);
+        int* ndsp = (int*)(__state + 167940);
+        int* help = (int*)(__state + 167944);
+        int* obnam = (int*)(__state + 167948);
+        int* tdsp = (int*)(__state + 167952);
+        int* gdsp = (int*)(__state + 167956);
+        int* vrsn = (int*)(__state + 167960);
+        int* sfile = (int*)(__state + 167964);
+        int* nomerg = (int*)(__state + 167968);
+        int* idump = (int*)(__state + 167972);
+        int* doall = (int*)(__state + 167976);
+        int* fndsum = (int*)(__state + 167980);
+        int* handle = (int*)(__state + 167984);
+        int* ic = (int*)(__state + 167988);
+        double* dc = (double*)(__state + 168016);
+        double* segsum = (double*)(__state + 168032);
+        int* ids = (int*)(__state + 168072);
+        int* avfs = (int*)(__state + 4168072);
+        int* frames = (int*)(__state + 8168072);
+        double* tstrts = (double*)(__state + 12168072);
+        double* tends = (double*)(__state + 20168072);
+        int* ida = (int*)(__state + 28168072);
+        int* avfa = (int*)(__state + 32168072);
+        int* framea = (int*)(__state + 36168072);
+        int* baddra = (int*)(__state + 40168072);
+        int* eaddra = (int*)(__state + 44168072);
+        int* typea = (int*)(__state + 48168072);
+        double* tstrta = (double*)(__state + 52168072);
+        double* tenda = (double*)(__state + 60168072);
+        int* ido = (int*)(__state + 68168072);
+        int* avfo = (int*)(__state + 72168072);
+        int* frameo = (int*)(__state + 76168072);
+        double* tstrto = (double*)(__state + 80168072);
+        double* tendo = (double*)(__state + 88168072);
+        double* wind = (double*)(__state + 96168072);
+        double* temps = (double*)(__state + 112168120);
+        double* tempe = (double*)(__state + 120168120);
+        int* iorder = (int*)(__state + 128168120);
+        byte* hword = __state + 132168120;
+        byte* error = __state + 132168376;
+        byte* type = __state + 132168633;
+        byte* arch = __state + 132168636;
+        byte* tout = __state + 132168640;
+        byte* strn = __state + 132168896;
+        int* i = (int*)(__state + 132169152);
+        int* k = (int*)(__state + 132169156);
+        int* l = (int*)(__state + 132169160);
+        int* nobgs = (int*)(__state + 132169164);
+        int* nobgo = (int*)(__state + 132169168);
+        int* cnt = (int*)(__state + 132169172);
+        int* nobj = (int*)(__state + 132169176);
+        int* ptr = (int*)(__state + 132169180);
+        int* value = (int*)(__state + 132169184);
+        int* numobj = (int*)(__state + 132169188);
+        int* objlis = (int*)(__state + 132169192);
+        int* loc = (int*)(__state + 132169592);
+        int* fnd = (int*)(__state + 132169596);
+        int* eof = (int*)(__state + 132169600);
+        int* mixdav = (int*)(__state + 132169604);
+        int* mixdfr = (int*)(__state + 132169608);
+        int* fulbuf = (int*)(__state + 132169612);
+        int* fcount = (int*)(__state + 132169616);
+        int* findex = (int*)(__state + 132169620);
+        byte* filtyp = __state + 132169624;
+        byte* source = __state + 132169880;
+        int* found = (int*)(__state + 132170136);
+        byte* __large = _region.Start;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[50040];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[50040];
+            __large = __largeOnStack;
         }
-        byte* _s1 = _large;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* __s1 = __large;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int beg_value = *beg;
         int end_value = *end;
@@ -464,94 +464,94 @@ public unsafe partial class CKBriefMain
         //
         // SPICELIB error handling.
         //
-        _SpiceLib.CHKIN(_text /* "CKBRIEF" */, 7);
-        _SpiceLib.ERRACT(_text + 8 /* "SET" */, 3, _text + 16 /* "ABORT" */, 5);
+        _SpiceLib.CHKIN(__text /* "CKBRIEF" */, 7);
+        _SpiceLib.ERRACT(__text + 8 /* "SET" */, 3, __text + 16 /* "ABORT" */, 5);
 
         //
         // The first thing we do is to display version.
         //
-        Assign(line, 256, _text + 24 /* "CKBRIEF -- Version # -- Toolkit Version #" */, 41);
-        _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
-        _SpiceLib.REPMC(line, 256, _text + 80 /* "#" */, 1, _text + 88 /* VERSN = "6.1.0, June 27, 2014" */, 20, line, 256);
-        _SpiceLib.TKVRSN(_text + 112 /* "TOOLKIT" */, 7, hword, 256);
-        _SpiceLib.REPMC(line, 256, _text + 80 /* "#" */, 1, hword, 256, line, 256);
+        Assign(line, 256, __text + 24 /* "CKBRIEF -- Version # -- Toolkit Version #" */, 41);
+        _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
+        _SpiceLib.REPMC(line, 256, __text + 80 /* "#" */, 1, __text + 88 /* VERSN = "6.1.0, June 27, 2014" */, 20, line, 256);
+        _SpiceLib.TKVRSN(__text + 112 /* "TOOLKIT" */, 7, hword, 256);
+        _SpiceLib.REPMC(line, 256, __text + 80 /* "#" */, 1, hword, 256, line, 256);
         _SpiceLib.TOSTDO(line, 256);
 
         //
         // Set up the usage text.
         //
-        Assign(utext, 256, _text + 120 /* "   CKBRIEF is a command-line utility program that displays a summary for" */, 72);
-        Assign(utext + 1 * 256, 256, _text + 200 /* "   one or more binary CK files. The program usage is:" */, 53);
-        Assign(utext + 2 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(utext + 3 * 256, 256, _text + 256 /* "      % ckbrief [-options] file [file ...]" */, 42);
-        Assign(utext + 4 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(utext + 5 * 256, 256, _text + 304 /* "   The most useful options are shown below. For the complete set of" */, 67);
-        Assign(utext + 6 * 256, 256, _text + 376 /* "   options, run CKBRIEF with the -h option. The order of options is not" */, 71);
-        Assign(utext + 7 * 256, 256, _text + 448 /* "   significant. The option keys must be lowercase as shown below." */, 65);
-        Assign(utext + 8 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(utext + 9 * 256, 256, _text + 520 /* "      -dump        display interpolation intervals" */, 50);
-        Assign(utext + 10 * 256, 256, _text + 576 /* "      -rel         display relative-to frames (may need FK)" */, 59);
-        Assign(utext + 11 * 256, 256, _text + 640 /* "      -n           display frames associated with CK IDs (may need FK)" */, 70);
-        Assign(utext + 12 * 256, 256, _text + 712 /* "      -t           display summary in a tabular format" */, 54);
-        Assign(utext + 13 * 256, 256, _text + 768 /* "      -a           treat all files as a single file" */, 51);
-        Assign(utext + 14 * 256, 256, _text + 824 /* "      -utc         display times in UTC calendar date format (needs LSK&SCLK)" */, 77);
-        Assign(utext + 15 * 256, 256, _text + 904 /* "      -utcdoy      display times in UTC day-of-year format (needs LSK&SCLK)" */, 75);
-        Assign(utext + 16 * 256, 256, _text + 984 /* "      -sclk        display times as SCLK strings (needs SCLK)" */, 61);
-        Assign(utext + 17 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(utext + 18 * 256, 256, _text + 1048 /* "   LSK and SCLK files must be provided on the command line to display times" */, 75);
-        Assign(utext + 19 * 256, 256, _text + 1128 /* "   in UTC, ET, or SCLK formats. FK file(s) must be provided on the command" */, 74);
-        Assign(utext + 20 * 256, 256, _text + 1208 /* "   line to display names of any frames that are not built into the Toolkit." */, 75);
+        Assign(utext, 256, __text + 120 /* "   CKBRIEF is a command-line utility program that displays a summary for" */, 72);
+        Assign(utext + 1 * 256, 256, __text + 200 /* "   one or more binary CK files. The program usage is:" */, 53);
+        Assign(utext + 2 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(utext + 3 * 256, 256, __text + 256 /* "      % ckbrief [-options] file [file ...]" */, 42);
+        Assign(utext + 4 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(utext + 5 * 256, 256, __text + 304 /* "   The most useful options are shown below. For the complete set of" */, 67);
+        Assign(utext + 6 * 256, 256, __text + 376 /* "   options, run CKBRIEF with the -h option. The order of options is not" */, 71);
+        Assign(utext + 7 * 256, 256, __text + 448 /* "   significant. The option keys must be lowercase as shown below." */, 65);
+        Assign(utext + 8 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(utext + 9 * 256, 256, __text + 520 /* "      -dump        display interpolation intervals" */, 50);
+        Assign(utext + 10 * 256, 256, __text + 576 /* "      -rel         display relative-to frames (may need FK)" */, 59);
+        Assign(utext + 11 * 256, 256, __text + 640 /* "      -n           display frames associated with CK IDs (may need FK)" */, 70);
+        Assign(utext + 12 * 256, 256, __text + 712 /* "      -t           display summary in a tabular format" */, 54);
+        Assign(utext + 13 * 256, 256, __text + 768 /* "      -a           treat all files as a single file" */, 51);
+        Assign(utext + 14 * 256, 256, __text + 824 /* "      -utc         display times in UTC calendar date format (needs LSK&SCLK)" */, 77);
+        Assign(utext + 15 * 256, 256, __text + 904 /* "      -utcdoy      display times in UTC day-of-year format (needs LSK&SCLK)" */, 75);
+        Assign(utext + 16 * 256, 256, __text + 984 /* "      -sclk        display times as SCLK strings (needs SCLK)" */, 61);
+        Assign(utext + 17 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(utext + 18 * 256, 256, __text + 1048 /* "   LSK and SCLK files must be provided on the command line to display times" */, 75);
+        Assign(utext + 19 * 256, 256, __text + 1128 /* "   in UTC, ET, or SCLK formats. FK file(s) must be provided on the command" */, 74);
+        Assign(utext + 20 * 256, 256, __text + 1208 /* "   line to display names of any frames that are not built into the Toolkit." */, 75);
 
         //
         // Set up the help text.
         //
-        Assign(text, 256, _text + 1288 /* "   CKBRIEF is a command line program that displays a summary of the" */, 67);
-        Assign(text + 1 * 256, 256, _text + 1360 /* "   contents and time coverage for one or more binary CK files. The program" */, 74);
-        Assign(text + 2 * 256, 256, _text + 1440 /* "   displays a summary for each CK file listed on the command line, in a" */, 71);
-        Assign(text + 3 * 256, 256, _text + 1512 /* "   list file, and/or a meta-kernel. It can display coverage boundaries as" */, 73);
-        Assign(text + 4 * 256, 256, _text + 1592 /* "   ephemeris time (ET) in calendar format, as UTC time in" */, 57);
-        Assign(text + 5 * 256, 256, _text + 1656 /* "   ``year-month-day'' or ``day-of-year'' format, or as on-board clock" */, 69);
-        Assign(text + 6 * 256, 256, _text + 1728 /* "   (SCLK) time in string or encoded format. It can display the summary in a" */, 75);
-        Assign(text + 7 * 256, 256, _text + 1808 /* "   variety of formats, with or without showing the names of the frames" */, 70);
-        Assign(text + 8 * 256, 256, _text + 1880 /* "   associated with spacecraft or structure IDs or the names/IDs of the" */, 70);
-        Assign(text + 9 * 256, 256, _text + 1952 /* "   frames with respect to which orientation is provided." */, 56);
-        Assign(text + 10 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 11 * 256, 256, _text + 2016 /* "   The program usage is:" */, 24);
-        Assign(text + 12 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 13 * 256, 256, _text + 2048 /* "      ckbrief [-options] file [file ...]" */, 40);
-        Assign(text + 14 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 15 * 256, 256, _text + 2096 /* "   where [file]s are binary CK files and text kernels needed to support" */, 71);
-        Assign(text + 16 * 256, 256, _text + 2168 /* "   time conversion (LSK and SCLKs), or containing frame definitions (FKs)," */, 74);
-        Assign(text + 17 * 256, 256, _text + 2248 /* "   provided in any order. The options are:" */, 42);
-        Assign(text + 18 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 19 * 256, 256, _text + 2296 /* "      -dump        display interpolation intervals boundaries" */, 61);
-        Assign(text + 20 * 256, 256, _text + 2360 /* "      -nm          display segment boundaries" */, 45);
-        Assign(text + 21 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 22 * 256, 256, _text + 2408 /* "      -rel         display relative-to frames" */, 45);
-        Assign(text + 23 * 256, 256, _text + 2456 /* "      -n           display frames associated with structure IDs" */, 63);
-        Assign(text + 24 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 25 * 256, 256, _text + 712 /* "      -t           display summary in a tabular format" */, 54);
-        Assign(text + 26 * 256, 256, _text + 768 /* "      -a           treat all files as a single file" */, 51);
-        Assign(text + 27 * 256, 256, _text + 2520 /* "      -g           display summary grouped by coverage" */, 54);
-        Assign(text + 28 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 29 * 256, 256, _text + 2576 /* "      -utc         display times in UTC calendar date format" */, 60);
-        Assign(text + 30 * 256, 256, _text + 2640 /* "      -utcdoy      display times in UTC day-of-year format" */, 58);
-        Assign(text + 31 * 256, 256, _text + 2704 /* "      -sclk        display times as SCLK strings" */, 48);
-        Assign(text + 32 * 256, 256, _text + 2760 /* "      -dpsclk      display times as SCLK ticks" */, 46);
-        Assign(text + 33 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 34 * 256, 256, _text + 2808 /* "      [ID]         display summary for structure with [ID]" */, 58);
-        Assign(text + 35 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 36 * 256, 256, _text + 2872 /* "      -f [list]    summarize kernels listed in the [list] file" */, 62);
-        Assign(text + 37 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 38 * 256, 256, _text + 2936 /* "      -h           display help" */, 31);
-        Assign(text + 39 * 256, 256, _text + 2968 /* "      -v           display version" */, 34);
-        Assign(text + 40 * 256, 256, _text + 72 /* " " */, 1);
-        Assign(text + 41 * 256, 256, _text + 3008 /* "   The options can be provided in any order and can appear before, after," */, 73);
-        Assign(text + 42 * 256, 256, _text + 3088 /* "   or intermixed with file names. The case of option keys is significant:" */, 73);
-        Assign(text + 43 * 256, 256, _text + 3168 /* "   they must be lowercase as shown above. While any option can be provided" */, 74);
-        Assign(text + 44 * 256, 256, _text + 3248 /* "   together with any other option or a combination of options, some options" */, 75);
-        Assign(text + 45 * 256, 256, _text + 3328 /* "   will override others." */, 24);
-        Assign(text + 46 * 256, 256, _text + 72 /* " " */, 1);
+        Assign(text, 256, __text + 1288 /* "   CKBRIEF is a command line program that displays a summary of the" */, 67);
+        Assign(text + 1 * 256, 256, __text + 1360 /* "   contents and time coverage for one or more binary CK files. The program" */, 74);
+        Assign(text + 2 * 256, 256, __text + 1440 /* "   displays a summary for each CK file listed on the command line, in a" */, 71);
+        Assign(text + 3 * 256, 256, __text + 1512 /* "   list file, and/or a meta-kernel. It can display coverage boundaries as" */, 73);
+        Assign(text + 4 * 256, 256, __text + 1592 /* "   ephemeris time (ET) in calendar format, as UTC time in" */, 57);
+        Assign(text + 5 * 256, 256, __text + 1656 /* "   ``year-month-day'' or ``day-of-year'' format, or as on-board clock" */, 69);
+        Assign(text + 6 * 256, 256, __text + 1728 /* "   (SCLK) time in string or encoded format. It can display the summary in a" */, 75);
+        Assign(text + 7 * 256, 256, __text + 1808 /* "   variety of formats, with or without showing the names of the frames" */, 70);
+        Assign(text + 8 * 256, 256, __text + 1880 /* "   associated with spacecraft or structure IDs or the names/IDs of the" */, 70);
+        Assign(text + 9 * 256, 256, __text + 1952 /* "   frames with respect to which orientation is provided." */, 56);
+        Assign(text + 10 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 11 * 256, 256, __text + 2016 /* "   The program usage is:" */, 24);
+        Assign(text + 12 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 13 * 256, 256, __text + 2048 /* "      ckbrief [-options] file [file ...]" */, 40);
+        Assign(text + 14 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 15 * 256, 256, __text + 2096 /* "   where [file]s are binary CK files and text kernels needed to support" */, 71);
+        Assign(text + 16 * 256, 256, __text + 2168 /* "   time conversion (LSK and SCLKs), or containing frame definitions (FKs)," */, 74);
+        Assign(text + 17 * 256, 256, __text + 2248 /* "   provided in any order. The options are:" */, 42);
+        Assign(text + 18 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 19 * 256, 256, __text + 2296 /* "      -dump        display interpolation intervals boundaries" */, 61);
+        Assign(text + 20 * 256, 256, __text + 2360 /* "      -nm          display segment boundaries" */, 45);
+        Assign(text + 21 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 22 * 256, 256, __text + 2408 /* "      -rel         display relative-to frames" */, 45);
+        Assign(text + 23 * 256, 256, __text + 2456 /* "      -n           display frames associated with structure IDs" */, 63);
+        Assign(text + 24 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 25 * 256, 256, __text + 712 /* "      -t           display summary in a tabular format" */, 54);
+        Assign(text + 26 * 256, 256, __text + 768 /* "      -a           treat all files as a single file" */, 51);
+        Assign(text + 27 * 256, 256, __text + 2520 /* "      -g           display summary grouped by coverage" */, 54);
+        Assign(text + 28 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 29 * 256, 256, __text + 2576 /* "      -utc         display times in UTC calendar date format" */, 60);
+        Assign(text + 30 * 256, 256, __text + 2640 /* "      -utcdoy      display times in UTC day-of-year format" */, 58);
+        Assign(text + 31 * 256, 256, __text + 2704 /* "      -sclk        display times as SCLK strings" */, 48);
+        Assign(text + 32 * 256, 256, __text + 2760 /* "      -dpsclk      display times as SCLK ticks" */, 46);
+        Assign(text + 33 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 34 * 256, 256, __text + 2808 /* "      [ID]         display summary for structure with [ID]" */, 58);
+        Assign(text + 35 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 36 * 256, 256, __text + 2872 /* "      -f [list]    summarize kernels listed in the [list] file" */, 62);
+        Assign(text + 37 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 38 * 256, 256, __text + 2936 /* "      -h           display help" */, 31);
+        Assign(text + 39 * 256, 256, __text + 2968 /* "      -v           display version" */, 34);
+        Assign(text + 40 * 256, 256, __text + 72 /* " " */, 1);
+        Assign(text + 41 * 256, 256, __text + 3008 /* "   The options can be provided in any order and can appear before, after," */, 73);
+        Assign(text + 42 * 256, 256, __text + 3088 /* "   or intermixed with file names. The case of option keys is significant:" */, 73);
+        Assign(text + 43 * 256, 256, __text + 3168 /* "   they must be lowercase as shown above. While any option can be provided" */, 74);
+        Assign(text + 44 * 256, 256, __text + 3248 /* "   together with any other option or a combination of options, some options" */, 75);
+        Assign(text + 45 * 256, 256, __text + 3328 /* "   will override others." */, 24);
+        Assign(text + 46 * 256, 256, __text + 72 /* " " */, 1);
 
         //
         // Next step is to parse the command line. This is done in two
@@ -572,15 +572,15 @@ public unsafe partial class CKBriefMain
         nomerg_value = 0;
         idump_value = 0;
         doall_value = 0;
-        Assign(tout, 256, _text + 3360 /* ET = "ET" */, 2);
+        Assign(tout, 256, __text + 3360 /* ET = "ET" */, 2);
 
         //
         // Reset ancillary strings that will be used in parsing of the
         // command line.
         //
-        Assign(pass1, 50000, _text + 72 /* " " */, 1);
-        Assign(pass2, 50000, _text + 72 /* " " */, 1);
-        Assign(pass3, 50000, _text + 72 /* " " */, 1);
+        Assign(pass1, 50000, __text + 72 /* " " */, 1);
+        Assign(pass2, 50000, __text + 72 /* " " */, 1);
+        Assign(pass3, 50000, __text + 72 /* " " */, 1);
 
         //
         // Get command line.
@@ -590,14 +590,14 @@ public unsafe partial class CKBriefMain
         //
         // If command line is blank display brief usage.
         //
-        if (IsEqual(pass1, 50000, _text + 72 /* " " */, 1))
+        if (IsEqual(pass1, 50000, __text + 72 /* " " */, 1))
         {
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             for (i_value = 1; i_value <= usgsiz; i_value += 1)
             {
                 _SpiceLib.TOSTDO(utext + (i_value - 1) * 256, 256);
             }
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             *beg = beg_value;
             *end = end_value;
             *start = start_value;
@@ -650,52 +650,52 @@ public unsafe partial class CKBriefMain
                 // it is presumed to be a file name which we will append
                 // to the string containing only file names.
                 //
-                _SpiceLib.SUFFIX(pass1 + beg_value - 1, end_value - beg_value + 1, Arg(&_i1, 1), pass2, 50000);
+                _SpiceLib.SUFFIX(pass1 + beg_value - 1, end_value - beg_value + 1, Arg(&__i1, 1), pass2, 50000);
                 havfil_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3368 /* FTDSP = "-t" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3368 /* FTDSP = "-t" */, 2))
             {
                 //
                 // Display summary in tabular format.
                 //
                 *tdsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3376 /* FGROUP = "-g" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3376 /* FGROUP = "-g" */, 2))
             {
                 //
                 // Group summaries for objects with the same coverage
                 //
                 *gdsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3384 /* FREL = "-rel" */, 4))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3384 /* FREL = "-rel" */, 4))
             {
                 //
                 // Display names of base frames
                 //
                 *fdsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3392 /* FFNAME = "-n" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3392 /* FFNAME = "-n" */, 2))
             {
                 //
                 // Display names of reference frames associated with CK IDs.
                 //
                 *ndsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3400 /* FHELP = "-h" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3400 /* FHELP = "-h" */, 2))
             {
                 //
                 // Print the help.
                 //
                 help_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3408 /* FVRSN = "-v" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3408 /* FVRSN = "-v" */, 2))
             {
                 //
                 // Print the version.
                 //
                 vrsn_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3416 /* FSFILE = "-f" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3416 /* FSFILE = "-f" */, 2))
             {
                 //
                 // We have got a file containing names of the CK, LSK
@@ -720,49 +720,49 @@ public unsafe partial class CKBriefMain
                     end_value = start_value - 1;
                 }
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3424 /* FUTC = "-utc" */, 4))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3424 /* FUTC = "-utc" */, 4))
             {
                 //
                 // Display times as UTC times.
                 //
-                Assign(tout, 256, _text + 3432 /* UTC = "UTC" */, 3);
+                Assign(tout, 256, __text + 3432 /* UTC = "UTC" */, 3);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3440 /* FSCLK = "-sclk" */, 5))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3440 /* FSCLK = "-sclk" */, 5))
             {
                 //
                 // Display times as string SCLK times.
                 //
-                Assign(tout, 256, _text + 3448 /* SCLK = "SCLK" */, 4);
+                Assign(tout, 256, __text + 3448 /* SCLK = "SCLK" */, 4);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3456 /* FDPCLK = "-dpsclk" */, 7))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3456 /* FDPCLK = "-dpsclk" */, 7))
             {
                 //
                 // Display times as DP SCLK or SCLK ticks.
                 //
-                Assign(tout, 256, _text + 3464 /* DPSCLK = "TICKS" */, 5);
+                Assign(tout, 256, __text + 3464 /* DPSCLK = "TICKS" */, 5);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3472 /* FDOY = "-utcdoy" */, 7))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3472 /* FDOY = "-utcdoy" */, 7))
             {
                 //
                 // Display times as UTC/DOY times.
                 //
-                Assign(tout, 256, _text + 3480 /* DOY = "UTC/DOY" */, 7);
+                Assign(tout, 256, __text + 3480 /* DOY = "UTC/DOY" */, 7);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3488 /* FNOMRG = "-nm" */, 3))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3488 /* FNOMRG = "-nm" */, 3))
             {
                 //
                 // Set "no-merge" flag.
                 //
                 nomerg_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3496 /* FDUMP = "-dump" */, 5))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3496 /* FDUMP = "-dump" */, 5))
             {
                 //
                 // Set "dump-intervals" flag.
                 //
                 idump_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3504 /* FALL = "-a" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, __text + 3504 /* FALL = "-a" */, 2))
             {
                 //
                 // Set "treat-all-as-one" flag.
@@ -792,7 +792,7 @@ public unsafe partial class CKBriefMain
                         // This ID will fit into our OBJLIS array, lets
                         // insert it there.
                         //
-                        _SpiceLib.INSLAI(value, Arg(&_i1, 1), Arg(&_i2, *numobj + 1), objlis, numobj);
+                        _SpiceLib.INSLAI(value, Arg(&__i1, 1), Arg(&__i2, *numobj + 1), objlis, numobj);
                     }
                     else
                     {
@@ -800,11 +800,11 @@ public unsafe partial class CKBriefMain
                         // There is no space for this ID in our array. Lets
                         // report about it.
                         //
-                        _SpiceLib.TOSTDO(_text + 3512 /* " Object number " */, 15);
+                        _SpiceLib.TOSTDO(__text + 3512 /* " Object number " */, 15);
                         _SpiceLib.TOSTDO(pass1 + beg_value - 1, end_value - beg_value + 1);
-                        _SpiceLib.TOSTDO(_text + 3528 /* " doesn't fit into the buffer" */, 28);
-                        _SpiceLib.TOSTDO(_text + 3560 /* " which can hold no more than" */, 28);
-                        _SpiceLib.TOSTDO(_text + 3592 /* " MAXUSE elements." */, 17);
+                        _SpiceLib.TOSTDO(__text + 3528 /* " doesn't fit into the buffer" */, 28);
+                        _SpiceLib.TOSTDO(__text + 3560 /* " which can hold no more than" */, 28);
+                        _SpiceLib.TOSTDO(__text + 3592 /* " MAXUSE elements." */, 17);
                     }
                 }
                 else
@@ -812,11 +812,11 @@ public unsafe partial class CKBriefMain
                     //
                     // Unrecognized option specified.
                     //
-                    _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
-                    Assign(hword, 256, _text + 3616 /* "'#' is not a recognized option." */, 31);
-                    _SpiceLib.REPMC(hword, 256, _text + 80 /* "#" */, 1, pass1 + beg_value - 1, end_value - beg_value + 1, hword, 256);
+                    _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
+                    Assign(hword, 256, __text + 3616 /* "'#' is not a recognized option." */, 31);
+                    _SpiceLib.REPMC(hword, 256, __text + 80 /* "#" */, 1, pass1 + beg_value - 1, end_value - beg_value + 1, hword, 256);
                     _SpiceLib.TOSTDO(hword, 256);
-                    _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
 
                     help_value = 1;
                 }
@@ -842,7 +842,7 @@ public unsafe partial class CKBriefMain
         //
         if (vrsn_value != 0 && (!(havfil_value != 0)) && (!(sfile_value != 0)) && (!(help_value != 0)))
         {
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             *beg = beg_value;
             *end = end_value;
             *start = start_value;
@@ -879,12 +879,12 @@ public unsafe partial class CKBriefMain
 
         if (help_value != 0)
         {
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             for (i_value = 1; i_value <= hlpsiz; i_value += 1)
             {
                 _SpiceLib.TOSTDO(text + (i_value - 1) * 256, 256);
             }
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             *beg = beg_value;
             *end = end_value;
             *start = start_value;
@@ -960,14 +960,14 @@ public unsafe partial class CKBriefMain
                     //
                     if (_SpiceLib.RTRIM(strn, 256) + _SpiceLib.RTRIM(pass2, 50000) < cmdsiz)
                     {
-                        _SpiceLib.SUFFIX(strn, 256, Arg(&_i1, 1), pass2, 50000);
+                        _SpiceLib.SUFFIX(strn, 256, Arg(&__i1, 1), pass2, 50000);
                         havfil_value = 1;
                     }
                     else
                     {
-                        Assign(hword, 256, _text + 3648 /* "No space in the file name buffer for the name '#' obtained from the input file '#'" */, 82);
-                        _SpiceLib.REPMC(hword, 256, _text + 80 /* "#" */, 1, strn, 256, hword, 256);
-                        _SpiceLib.REPMC(hword, 256, _text + 80 /* "#" */, 1, srcfil, 256, hword, 256);
+                        Assign(hword, 256, __text + 3648 /* "No space in the file name buffer for the name '#' obtained from the input file '#'" */, 82);
+                        _SpiceLib.REPMC(hword, 256, __text + 80 /* "#" */, 1, strn, 256, hword, 256);
+                        _SpiceLib.REPMC(hword, 256, __text + 80 /* "#" */, 1, srcfil, 256, hword, 256);
                         _SpiceLib.TOSTDO(hword, 256);
                     }
                 }
@@ -992,63 +992,63 @@ public unsafe partial class CKBriefMain
             {
                 _SpiceLib.GETFAT(pass2 + beg_value - 1, end_value - beg_value + 1, arch, 3, type, 3);
 
-                if (IsEqual(type, 3, _text + 3736 /* CK = "CK" */, 2) && IsEqual(arch, 3, _text + 3744 /* DAF = "DAF" */, 3))
+                if (IsEqual(type, 3, __text + 3736 /* CK = "CK" */, 2) && IsEqual(arch, 3, __text + 3744 /* DAF = "DAF" */, 3))
                 {
                     //
                     // We don't need to check whether we have enough space
                     // in the PASS3 because PASS2 and PASS3 are of the same
                     // size.
                     //
-                    _SpiceLib.SUFFIX(pass2 + beg_value - 1, end_value - beg_value + 1, Arg(&_i1, 1), pass3, 50000);
+                    _SpiceLib.SUFFIX(pass2 + beg_value - 1, end_value - beg_value + 1, Arg(&__i1, 1), pass3, 50000);
                 }
-                else if (IsEqual(arch, 3, _text + 3744 /* "DAF" */, 3) && IsEqual(type, 3, _text + 3752 /* "SPK" */, 3))
+                else if (IsEqual(arch, 3, __text + 3744 /* "DAF" */, 3) && IsEqual(type, 3, __text + 3752 /* "SPK" */, 3))
                 {
                     //
                     // Signal an error, reporting that this is a SPK file.
                     //
-                    _SpiceLib.SETMSG(_text + 3760 /* "Kernel '#' is a binary SPK and, therefore, cannot be summarized using CKBRIEF. Use BRIEF or SPACIT to summarize this file." */, 122);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
-                    _SpiceLib.SIGERR(_text + 3888 /* "SPICE(SPKFILE)" */, 14);
+                    _SpiceLib.SETMSG(__text + 3760 /* "Kernel '#' is a binary SPK and, therefore, cannot be summarized using CKBRIEF. Use BRIEF or SPACIT to summarize this file." */, 122);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
+                    _SpiceLib.SIGERR(__text + 3888 /* "SPICE(SPKFILE)" */, 14);
                 }
-                else if (IsEqual(arch, 3, _text + 3744 /* "DAF" */, 3) && IsEqual(type, 3, _text + 3904 /* "PCK" */, 3))
+                else if (IsEqual(arch, 3, __text + 3744 /* "DAF" */, 3) && IsEqual(type, 3, __text + 3904 /* "PCK" */, 3))
                 {
                     //
                     // Signal an error, reporting that this is a PCK file.
                     //
-                    _SpiceLib.SETMSG(_text + 3912 /* "Kernel '#' is a binary PCK and, therefore, cannot be summarized using CKBRIEF. Use BRIEF or SPACIT to summarize this file." */, 122);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
-                    _SpiceLib.SIGERR(_text + 4040 /* "SPICE(PCKFILE)" */, 14);
+                    _SpiceLib.SETMSG(__text + 3912 /* "Kernel '#' is a binary PCK and, therefore, cannot be summarized using CKBRIEF. Use BRIEF or SPACIT to summarize this file." */, 122);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
+                    _SpiceLib.SIGERR(__text + 4040 /* "SPICE(PCKFILE)" */, 14);
                 }
-                else if (IsEqual(arch, 3, _text + 4056 /* "DAS" */, 3) && IsEqual(type, 3, _text + 4064 /* "EK" */, 2))
+                else if (IsEqual(arch, 3, __text + 4056 /* "DAS" */, 3) && IsEqual(type, 3, __text + 4064 /* "EK" */, 2))
                 {
                     //
                     // Signal an error, reporting that this is an EK file.
                     //
-                    _SpiceLib.SETMSG(_text + 4072 /* "Kernel '#' is a binary EK and, therefore, cannot be summarized using BRIEF. Use SPACIT or INSPEKT to summarize this file." */, 121);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
-                    _SpiceLib.SIGERR(_text + 4200 /* "SPICE(EKFILE)" */, 13);
+                    _SpiceLib.SETMSG(__text + 4072 /* "Kernel '#' is a binary EK and, therefore, cannot be summarized using BRIEF. Use SPACIT or INSPEKT to summarize this file." */, 121);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
+                    _SpiceLib.SIGERR(__text + 4200 /* "SPICE(EKFILE)" */, 13);
                 }
-                else if (IsEqual(arch, 3, _text + 4216 /* "XFR" */, 3) || IsEqual(arch, 3, _text + 4224 /* "DEC" */, 3))
+                else if (IsEqual(arch, 3, __text + 4216 /* "XFR" */, 3) || IsEqual(arch, 3, __text + 4224 /* "DEC" */, 3))
                 {
                     //
                     // Signal an error, reporting that this is a transfer file.
                     //
-                    _SpiceLib.SETMSG(_text + 4232 /* "Kernel '#' is in transfer format. It must be converted to binary format to be summarized using CKBRIEF." */, 103);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
-                    _SpiceLib.SIGERR(_text + 4336 /* "SPICE(TRANSFERFORMAT)" */, 21);
+                    _SpiceLib.SETMSG(__text + 4232 /* "Kernel '#' is in transfer format. It must be converted to binary format to be summarized using CKBRIEF." */, 103);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
+                    _SpiceLib.SIGERR(__text + 4336 /* "SPICE(TRANSFERFORMAT)" */, 21);
                 }
-                else if (IsEqual(arch, 3, _text + 4056 /* "DAS" */, 3) || IsEqual(arch, 3, _text + 3744 /* "DAF" */, 3) || IsEqual(arch, 3, _text + 4360 /* "TE1" */, 3))
+                else if (IsEqual(arch, 3, __text + 4056 /* "DAS" */, 3) || IsEqual(arch, 3, __text + 3744 /* "DAF" */, 3) || IsEqual(arch, 3, __text + 4360 /* "TE1" */, 3))
                 {
                     //
                     // This is a ``catch all'' branch for all other kernels
                     // that are not binary CKs. Signal an error, reporting that
                     // this is a file with a wrong architecture and type.
                     //
-                    _SpiceLib.SETMSG(_text + 4368 /* "Kernel '#' is not a binary CK and, therefore, cannot be summarized using CKBRIEF. It is a '#/#' file." */, 101);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, arch, 3);
-                    _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, type, 3);
-                    _SpiceLib.SIGERR(_text + 4472 /* "SPICE(BADARCHITECTURE)" */, 22);
+                    _SpiceLib.SETMSG(__text + 4368 /* "Kernel '#' is not a binary CK and, therefore, cannot be summarized using CKBRIEF. It is a '#/#' file." */, 101);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass2 + beg_value - 1, end_value - beg_value + 1);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, arch, 3);
+                    _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, type, 3);
+                    _SpiceLib.SIGERR(__text + 4472 /* "SPICE(BADARCHITECTURE)" */, 22);
                 }
                 else
                 {
@@ -1079,15 +1079,15 @@ public unsafe partial class CKBriefMain
         // See if any CKs were loaded via meta-kernels. If so, add them
         // to the list of CK files to be summarized.
         //
-        _SpiceLib.KTOTAL(_text + 3736 /* "CK" */, 2, fcount);
+        _SpiceLib.KTOTAL(__text + 3736 /* "CK" */, 2, fcount);
 
         if (*fcount != 0)
         {
-            int _last3 = *fcount;
-            for (findex_value = 1; findex_value <= _last3; findex_value += 1)
+            int __last3 = *fcount;
+            for (findex_value = 1; findex_value <= __last3; findex_value += 1)
             {
                 *findex = findex_value;
-                _SpiceLib.KDATA(findex, _text + 3736 /* "CK" */, 2, strn, 256, filtyp, 256, source, 256, handle, found);
+                _SpiceLib.KDATA(findex, __text + 3736 /* "CK" */, 2, strn, 256, filtyp, 256, source, 256, handle, found);
                 findex_value = *findex;
                 found_value = *found;
 
@@ -1100,12 +1100,12 @@ public unsafe partial class CKBriefMain
                     //
                     if (_SpiceLib.RTRIM(strn, 256) + _SpiceLib.RTRIM(pass3, 50000) < cmdsiz)
                     {
-                        _SpiceLib.SUFFIX(strn, 256, Arg(&_i1, 1), pass3, 50000);
+                        _SpiceLib.SUFFIX(strn, 256, Arg(&__i1, 1), pass3, 50000);
                     }
                     else
                     {
-                        Assign(hword, 256, _text + 4496 /* "No space in the file name buffer for the name '#' obtained from the meta-kernel(s)." */, 83);
-                        _SpiceLib.REPMC(hword, 256, _text + 80 /* "#" */, 1, strn, 256, hword, 256);
+                        Assign(hword, 256, __text + 4496 /* "No space in the file name buffer for the name '#' obtained from the meta-kernel(s)." */, 83);
+                        _SpiceLib.REPMC(hword, 256, __text + 80 /* "#" */, 1, strn, 256, hword, 256);
                         _SpiceLib.TOSTDO(hword, 256);
                     }
                 }
@@ -1116,12 +1116,12 @@ public unsafe partial class CKBriefMain
         // Check whether at least one CK file was provided. If not,
         // complain about it.
         //
-        if (IsEqual(pass3, 50000, _text + 72 /* " " */, 1))
+        if (IsEqual(pass3, 50000, __text + 72 /* " " */, 1))
         {
-            _SpiceLib.TOSTDO(_text + 4584 /* "No CK files were provided -- no summary will be displayed." */, 58);
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 4648 /* "Run CKBRIEF without command line options to see program usage." */, 62);
-            _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 4584 /* "No CK files were provided -- no summary will be displayed." */, 58);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 4648 /* "Run CKBRIEF without command line options to see program usage." */, 62);
+            _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
             *beg = beg_value;
             *end = end_value;
             *start = start_value;
@@ -1203,7 +1203,7 @@ public unsafe partial class CKBriefMain
                 while (fnd_value != 0)
                 {
                     _SpiceLib.DAFGS(segsum);
-                    _SpiceLib.DAFUS(segsum, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+                    _SpiceLib.DAFUS(segsum, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
                     //
                     // If we are summarizing from a list of input object,
@@ -1316,7 +1316,7 @@ public unsafe partial class CKBriefMain
                     while (fnd_value != 0)
                     {
                         _SpiceLib.DAFGS(segsum);
-                        _SpiceLib.DAFUS(segsum, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+                        _SpiceLib.DAFUS(segsum, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
                         //
                         // If we are summarizing from a list of input object,
@@ -1416,12 +1416,12 @@ public unsafe partial class CKBriefMain
                 //
                 *beg = beg_value;
                 *end = end_value;
-                _SpiceLib.FNDNWD(pass3, 50000, Arg(&_i1, 1), beg, end);
+                _SpiceLib.FNDNWD(pass3, 50000, Arg(&__i1, 1), beg, end);
                 beg_value = *beg;
                 end_value = *end;
                 _SpiceLib.DAFOPR(pass3 + beg_value - 1, end_value - beg_value + 1, handle);
 
-                Assign(pass3, 50000, _text + 4712 /* "all CK files" */, 12);
+                Assign(pass3, 50000, __text + 4712 /* "all CK files" */, 12);
 
                 beg_value = 1;
                 end_value = _SpiceLib.RTRIM(pass3, 50000);
@@ -1450,17 +1450,17 @@ public unsafe partial class CKBriefMain
                     {
                         if (*numobj > 0)
                         {
-                            _SpiceLib.SETMSG(_text + 4728 /* "The number of segments containing data for the specified IDs in the CK file '#' was greater than the program can buffer (#). CKBRIEF cannot summarize this file." */, 160);
-                            _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass3 + beg_value - 1, end_value - beg_value + 1);
-                            _SpiceLib.ERRINT(_text + 80 /* "#" */, 1, Arg(&_i1, maxbod - 1));
-                            _SpiceLib.SIGERR(_text + 4896 /* "SPICE(BUFFEROVERRUN1)" */, 21);
+                            _SpiceLib.SETMSG(__text + 4728 /* "The number of segments containing data for the specified IDs in the CK file '#' was greater than the program can buffer (#). CKBRIEF cannot summarize this file." */, 160);
+                            _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass3 + beg_value - 1, end_value - beg_value + 1);
+                            _SpiceLib.ERRINT(__text + 80 /* "#" */, 1, Arg(&__i1, maxbod - 1));
+                            _SpiceLib.SIGERR(__text + 4896 /* "SPICE(BUFFEROVERRUN1)" */, 21);
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 4920 /* "The number of segments in the CK file '#' was greater than the program can buffer (#). CKBRIEF cannot summarize this file." */, 122);
-                            _SpiceLib.ERRCH(_text + 80 /* "#" */, 1, pass3 + beg_value - 1, end_value - beg_value + 1);
-                            _SpiceLib.ERRINT(_text + 80 /* "#" */, 1, Arg(&_i1, maxbod - 1));
-                            _SpiceLib.SIGERR(_text + 5048 /* "SPICE(BUFFEROVERRUN2)" */, 21);
+                            _SpiceLib.SETMSG(__text + 4920 /* "The number of segments in the CK file '#' was greater than the program can buffer (#). CKBRIEF cannot summarize this file." */, 122);
+                            _SpiceLib.ERRCH(__text + 80 /* "#" */, 1, pass3 + beg_value - 1, end_value - beg_value + 1);
+                            _SpiceLib.ERRINT(__text + 80 /* "#" */, 1, Arg(&__i1, maxbod - 1));
+                            _SpiceLib.SIGERR(__text + 5048 /* "SPICE(BUFFEROVERRUN2)" */, 21);
                         }
                     }
                 }
@@ -1470,15 +1470,15 @@ public unsafe partial class CKBriefMain
                     {
                         if (*numobj > 0)
                         {
-                            _SpiceLib.SETMSG(_text + 5072 /* "The number of segments containing data for the specified IDs in all CK files was greater than the program can buffer (#)." */, 121);
-                            _SpiceLib.ERRINT(_text + 80 /* "#" */, 1, Arg(&_i1, maxbod - 1));
-                            _SpiceLib.SIGERR(_text + 5200 /* "SPICE(BUFFEROVERRUN3)" */, 21);
+                            _SpiceLib.SETMSG(__text + 5072 /* "The number of segments containing data for the specified IDs in all CK files was greater than the program can buffer (#)." */, 121);
+                            _SpiceLib.ERRINT(__text + 80 /* "#" */, 1, Arg(&__i1, maxbod - 1));
+                            _SpiceLib.SIGERR(__text + 5200 /* "SPICE(BUFFEROVERRUN3)" */, 21);
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 5224 /* "The number of segments in all CK files was greater than the program can buffer (#)." */, 83);
-                            _SpiceLib.ERRINT(_text + 80 /* "#" */, 1, Arg(&_i1, maxbod - 1));
-                            _SpiceLib.SIGERR(_text + 5312 /* "SPICE(BUFFEROVERRUN4)" */, 21);
+                            _SpiceLib.SETMSG(__text + 5224 /* "The number of segments in all CK files was greater than the program can buffer (#)." */, 83);
+                            _SpiceLib.ERRINT(__text + 80 /* "#" */, 1, Arg(&__i1, maxbod - 1));
+                            _SpiceLib.SIGERR(__text + 5312 /* "SPICE(BUFFEROVERRUN4)" */, 21);
                         }
                     }
                 }
@@ -1486,25 +1486,25 @@ public unsafe partial class CKBriefMain
                 //
                 // No buffer overrun. Display the name of the file.
                 //
-                _SpiceLib.TOSTDO(_text + 5336 /* "  " */, 2);
-                _SpiceLib.TOSTDO(_text + 5336 /* "  " */, 2);
-                _SpiceLib.TOSTDO(Concat(_s1, 50013).Add(_text + 5344 /* "Summary for: " */, 13).Add(pass3 + beg_value - 1, end_value - beg_value + 1).End(&_i1), _i1);
+                _SpiceLib.TOSTDO(__text + 5336 /* "  " */, 2);
+                _SpiceLib.TOSTDO(__text + 5336 /* "  " */, 2);
+                _SpiceLib.TOSTDO(Concat(__s1, 50013).Add(__text + 5344 /* "Summary for: " */, 13).Add(pass3 + beg_value - 1, end_value - beg_value + 1).End(&__i1), __i1);
             }
             else
             {
                 //
                 // No segment data was collected. Report this fact.
                 //
-                _SpiceLib.TOSTDO(_text + 5336 /* "  " */, 2);
-                _SpiceLib.TOSTDO(_text + 5336 /* "  " */, 2);
+                _SpiceLib.TOSTDO(__text + 5336 /* "  " */, 2);
+                _SpiceLib.TOSTDO(__text + 5336 /* "  " */, 2);
 
                 if (*numobj > 0)
                 {
-                    _SpiceLib.TOSTDO(Concat(_s1, 50033).Add(_text + 5360 /* "No data for specified objects in " */, 33).Add(pass3 + beg_value - 1, end_value - beg_value + 1).End(&_i1), _i1);
+                    _SpiceLib.TOSTDO(Concat(__s1, 50033).Add(__text + 5360 /* "No data for specified objects in " */, 33).Add(pass3 + beg_value - 1, end_value - beg_value + 1).End(&__i1), __i1);
                 }
                 else
                 {
-                    _SpiceLib.TOSTDO(Concat(_s1, 50020).Add(_text + 5400 /* "No data segments in " */, 20).Add(pass3 + beg_value - 1, end_value - beg_value + 1).End(&_i1), _i1);
+                    _SpiceLib.TOSTDO(Concat(__s1, 50020).Add(__text + 5400 /* "No data segments in " */, 20).Add(pass3 + beg_value - 1, end_value - beg_value + 1).End(&__i1), __i1);
                 }
             }
 
@@ -1521,17 +1521,17 @@ public unsafe partial class CKBriefMain
                 // DISPSM expects. (BTW, if NOBJ is 0 this DO will never
                 // DO :-)
                 //
-                int _last4 = nobj_value;
-                for (i_value = 1; i_value <= _last4; i_value += 1)
+                int __last4 = nobj_value;
+                for (i_value = 1; i_value <= __last4; i_value += 1)
                 {
                     //
                     // Display segment order number.
                     //
-                    Assign(hword, 256, _text + 5424 /* "Segment No.: #" */, 14);
+                    Assign(hword, 256, __text + 5424 /* "Segment No.: #" */, 14);
                     *i = i_value;
-                    _SpiceLib.REPMI(hword, 256, _text + 80 /* "#" */, 1, i, hword, 256);
+                    _SpiceLib.REPMI(hword, 256, __text + 80 /* "#" */, 1, i, hword, 256);
                     i_value = *i;
-                    _SpiceLib.TOSTDO(_text + 5336 /* "  " */, 2);
+                    _SpiceLib.TOSTDO(__text + 5336 /* "  " */, 2);
                     _SpiceLib.TOSTDO(hword, 256);
 
                     //
@@ -1544,7 +1544,7 @@ public unsafe partial class CKBriefMain
                         // Sure does! Initialize window and call corresponding
                         // ZZCKCRVx depending on what type the segment is.
                         //
-                        _SpiceLib.SSIZED(Arg(&_i1, lrgwin), wind);
+                        _SpiceLib.SSIZED(Arg(&__i1, lrgwin), wind);
 
                         if (typea[i_value - 1] == 2)
                         {
@@ -1572,7 +1572,7 @@ public unsafe partial class CKBriefMain
                             dc[0] = tstrta[i_value - 1];
                             dc[1] = tenda[i_value - 1];
 
-                            _SpiceLib.ZZCKCV06(handle, &baddra[i_value - 1], &eaddra[i_value - 1], Arg(&_i1, 0), dc, Arg(&_d1, 0.0), _text + 3448 /* "SCLK" */, 4, wind);
+                            _SpiceLib.ZZCKCV06(handle, &baddra[i_value - 1], &eaddra[i_value - 1], Arg(&__i1, 0), dc, Arg(&__d1, 0.0), __text + 3448 /* "SCLK" */, 4, wind);
                         }
 
                         //
@@ -1583,8 +1583,8 @@ public unsafe partial class CKBriefMain
                         {
                             nobgs_value = _SpiceLib.CARDD(wind) / 2;
 
-                            int _last5 = nobgs_value - 1;
-                            for (l_value = 0; l_value <= _last5; l_value += 1)
+                            int __last5 = nobgs_value - 1;
+                            for (l_value = 0; l_value <= __last5; l_value += 1)
                             {
                                 ids[l_value + 1 - 1] = ida[i_value - 1];
                                 tstrts[l_value + 1 - 1] = wind[l_value * 2 + 1 + 5];
@@ -1604,9 +1604,9 @@ public unsafe partial class CKBriefMain
                         // Well, this segment is not eligible for having
                         // intervals. Tell user about it.
                         //
-                        Assign(hword, 256, _text + 5440 /* "This segment is a type # segment for which interpolation is not supported." */, 74);
-                        _SpiceLib.REPMI(hword, 256, _text + 80 /* "#" */, 1, &typea[i_value - 1], hword, 256);
-                        _SpiceLib.TOSTDO(_text + 5336 /* "  " */, 2);
+                        Assign(hword, 256, __text + 5440 /* "This segment is a type # segment for which interpolation is not supported." */, 74);
+                        _SpiceLib.REPMI(hword, 256, __text + 80 /* "#" */, 1, &typea[i_value - 1], hword, 256);
+                        _SpiceLib.TOSTDO(__text + 5336 /* "  " */, 2);
                         _SpiceLib.TOSTDO(hword, 256);
                     }
                 }
@@ -1688,7 +1688,7 @@ public unsafe partial class CKBriefMain
                         // Loop to find all segments with the same ID in the IDA
                         // buffer.
                         //
-                        loc_value = _SpiceLib.ISRCHI(&ido[nobgo_value - 1 - 1], Arg(&_i1, nobj_value - i_value), &ida[i_value + 1 - 1]);
+                        loc_value = _SpiceLib.ISRCHI(&ido[nobgo_value - 1 - 1], Arg(&__i1, nobj_value - i_value), &ida[i_value + 1 - 1]);
                         k_value = loc_value + i_value;
 
                         while (loc_value != 0)
@@ -1708,7 +1708,7 @@ public unsafe partial class CKBriefMain
                             nobgo_value = nobgo_value + 1;
                             ida[k_value - 1] = 0;
 
-                            loc_value = _SpiceLib.ISRCHI(&ido[nobgo_value - 1 - 1], Arg(&_i1, nobj_value - k_value), &ida[k_value + 1 - 1]);
+                            loc_value = _SpiceLib.ISRCHI(&ido[nobgo_value - 1 - 1], Arg(&__i1, nobj_value - k_value), &ida[k_value + 1 - 1]);
                             k_value = k_value + loc_value;
                         }
 
@@ -1763,11 +1763,11 @@ public unsafe partial class CKBriefMain
                         // After we know it, we copy start and stop times to
                         // a WINDOW array.
                         //
-                        _SpiceLib.SSIZED(Arg(&_i1, lrgwin), wind);
-                        _SpiceLib.SCARDD(Arg(&_i1, (k_value - i_value) * 2), wind);
+                        _SpiceLib.SSIZED(Arg(&__i1, lrgwin), wind);
+                        _SpiceLib.SCARDD(Arg(&__i1, (k_value - i_value) * 2), wind);
 
-                        int _last6 = k_value - i_value - 1;
-                        for (l_value = 0; l_value <= _last6; l_value += 1)
+                        int __last6 = k_value - i_value - 1;
+                        for (l_value = 0; l_value <= __last6; l_value += 1)
                         {
                             wind[l_value * 2 + 1 + 5] = tstrto[l_value + i_value - 1];
                             wind[l_value * 2 + 2 + 5] = tendo[l_value + i_value - 1];
@@ -1780,7 +1780,7 @@ public unsafe partial class CKBriefMain
                         //
                         if (!(nomerg_value != 0))
                         {
-                            _SpiceLib.WNVALD(Arg(&_i1, lrgwin), Arg(&_i2, (k_value - i_value) * 2), wind);
+                            _SpiceLib.WNVALD(Arg(&__i1, lrgwin), Arg(&__i2, (k_value - i_value) * 2), wind);
                         }
 
                         //
@@ -1794,21 +1794,21 @@ public unsafe partial class CKBriefMain
                             // we can do then is to order coverages for this ID
                             // by start time (and this order in xxxO all arrays.)
                             //
-                            _SpiceLib.ORDERD(&tstrto[i_value - 1], Arg(&_i1, k_value - i_value), iorder);
+                            _SpiceLib.ORDERD(&tstrto[i_value - 1], Arg(&__i1, k_value - i_value), iorder);
 
-                            _SpiceLib.REORDD(iorder, Arg(&_i1, k_value - i_value), &tstrto[i_value - 1]);
-                            _SpiceLib.REORDD(iorder, Arg(&_i1, k_value - i_value), &tendo[i_value - 1]);
-                            _SpiceLib.REORDI(iorder, Arg(&_i1, k_value - i_value), &avfo[i_value - 1]);
-                            _SpiceLib.REORDI(iorder, Arg(&_i1, k_value - i_value), &frameo[i_value - 1]);
+                            _SpiceLib.REORDD(iorder, Arg(&__i1, k_value - i_value), &tstrto[i_value - 1]);
+                            _SpiceLib.REORDD(iorder, Arg(&__i1, k_value - i_value), &tendo[i_value - 1]);
+                            _SpiceLib.REORDI(iorder, Arg(&__i1, k_value - i_value), &avfo[i_value - 1]);
+                            _SpiceLib.REORDI(iorder, Arg(&__i1, k_value - i_value), &frameo[i_value - 1]);
 
                             //
                             // Now we can copy sorted data back to xxxS buffer.
                             //
-                            _SpiceLib.MOVEI(&ido[i_value - 1], Arg(&_i1, k_value - i_value), &ids[nobgs_value - 1]);
-                            _SpiceLib.MOVED(&tstrto[i_value - 1], Arg(&_i1, k_value - i_value), &tstrts[nobgs_value - 1]);
-                            _SpiceLib.MOVED(&tendo[i_value - 1], Arg(&_i1, k_value - i_value), &tends[nobgs_value - 1]);
-                            _SpiceLib.MOVEI(&avfo[i_value - 1], Arg(&_i1, k_value - i_value), &avfs[nobgs_value - 1]);
-                            _SpiceLib.MOVEI(&frameo[i_value - 1], Arg(&_i1, k_value - i_value), &frames[nobgs_value - 1]);
+                            _SpiceLib.MOVEI(&ido[i_value - 1], Arg(&__i1, k_value - i_value), &ids[nobgs_value - 1]);
+                            _SpiceLib.MOVED(&tstrto[i_value - 1], Arg(&__i1, k_value - i_value), &tstrts[nobgs_value - 1]);
+                            _SpiceLib.MOVED(&tendo[i_value - 1], Arg(&__i1, k_value - i_value), &tends[nobgs_value - 1]);
+                            _SpiceLib.MOVEI(&avfo[i_value - 1], Arg(&__i1, k_value - i_value), &avfs[nobgs_value - 1]);
+                            _SpiceLib.MOVEI(&frameo[i_value - 1], Arg(&__i1, k_value - i_value), &frames[nobgs_value - 1]);
                             nobgs_value = nobgs_value + k_value - i_value;
                         }
                         else
@@ -1847,8 +1847,8 @@ public unsafe partial class CKBriefMain
                             //
                             if (mixdav_value != 0)
                             {
-                                int _last7 = k_value - 1;
-                                for (l_value = i_value; l_value <= _last7; l_value += 1)
+                                int __last7 = k_value - 1;
+                                for (l_value = i_value; l_value <= __last7; l_value += 1)
                                 {
                                     avfo[l_value - 1] = 2;
                                 }
@@ -1860,8 +1860,8 @@ public unsafe partial class CKBriefMain
                             //
                             if (mixdfr_value != 0)
                             {
-                                int _last8 = k_value - 1;
-                                for (l_value = i_value; l_value <= _last8; l_value += 1)
+                                int __last8 = k_value - 1;
+                                for (l_value = i_value; l_value <= __last8; l_value += 1)
                                 {
                                     frameo[l_value - 1] = 0;
                                 }
@@ -1895,8 +1895,8 @@ public unsafe partial class CKBriefMain
                                 //
                                 // It looks like we have more than one interval.
                                 //
-                                int _last9 = _SpiceLib.CARDD(wind) / 2 - 1;
-                                for (l_value = 0; l_value <= _last9; l_value += 1)
+                                int __last9 = _SpiceLib.CARDD(wind) / 2 - 1;
+                                for (l_value = 0; l_value <= __last9; l_value += 1)
                                 {
                                     temps[l_value + 1 - 1] = wind[l_value * 2 + 1 + 5];
                                     tempe[l_value + 1 - 1] = wind[l_value * 2 + 2 + 5];
@@ -1969,17 +1969,17 @@ public unsafe partial class CKBriefMain
         //
         // Add one more blank line at the end of the summary report.
         //
-        _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
 
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text /* "CKBRIEF" */, 7);
+        _SpiceLib.CHKOUT(__text /* "CKBRIEF" */, 7);
 
         //
         // Return with success status.
         //
-        _SpiceLib.BYEBYE(_text + 5520 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 5520 /* "SUCCESS" */, 7);
 
         *beg = beg_value;
         *end = end_value;
@@ -2012,14 +2012,14 @@ public unsafe partial class CKBriefMain
     private void _CKBRIEF_scoped()
     {
         // CKBRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKBRIEF_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

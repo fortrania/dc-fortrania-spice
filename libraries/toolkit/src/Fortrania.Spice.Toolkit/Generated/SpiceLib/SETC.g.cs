@@ -255,7 +255,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int setc = 0;
         int carda = 0;
         int cardb = 0;
@@ -279,7 +279,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 100984 /* "SETC" */, 4);
+            CHKIN(__text + 100984 /* "SETC" */, 4);
             setc = 0;
         }
 
@@ -416,12 +416,12 @@ public unsafe partial class SpiceLib
         // A cannot be a proper subset of B if the cardinality of A is
         // greater than or equal to the cardinality of B.
         //
-        if (IsEqual(op, op_len, _text + 1712 /* "<" */, 1))
+        if (IsEqual(op, op_len, __text + 1712 /* "<" */, 1))
         {
             if (carda >= cardb)
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -434,7 +434,7 @@ public unsafe partial class SpiceLib
                 condab = 1;
             }
         }
-        else if (IsEqual(op, op_len, _text + 1728 /* "<=" */, 2))
+        else if (IsEqual(op, op_len, __text + 1728 /* "<=" */, 2))
         {
             //
             // A cannot be a subset of B if A contains more elements than B.
@@ -443,7 +443,7 @@ public unsafe partial class SpiceLib
             if (carda > cardb)
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -456,7 +456,7 @@ public unsafe partial class SpiceLib
                 condab = 1;
             }
         }
-        else if (IsEqual(op, op_len, _text + 1704 /* "=" */, 1))
+        else if (IsEqual(op, op_len, __text + 1704 /* "=" */, 1))
         {
             //
             // If the cardinality of the two sets is not equal, there's no way
@@ -466,7 +466,7 @@ public unsafe partial class SpiceLib
             if (carda != cardb)
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -479,7 +479,7 @@ public unsafe partial class SpiceLib
                 condab = 1;
             }
         }
-        else if (IsEqual(op, op_len, _text + 100992 /* "<>" */, 2))
+        else if (IsEqual(op, op_len, __text + 100992 /* "<>" */, 2))
         {
             //
             // If the cardinality of the two sets is not equal, the sets
@@ -489,7 +489,7 @@ public unsafe partial class SpiceLib
             if (carda != cardb)
             {
                 setc = 1;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -502,7 +502,7 @@ public unsafe partial class SpiceLib
                 condab = 0;
             }
         }
-        else if (IsEqual(op, op_len, _text + 1720 /* ">" */, 1))
+        else if (IsEqual(op, op_len, __text + 1720 /* ">" */, 1))
         {
             //
             // B cannot be a proper subset of A if the cardinality of A is less
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
             if (carda <= cardb)
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -525,7 +525,7 @@ public unsafe partial class SpiceLib
                 condab = 1;
             }
         }
-        else if (IsEqual(op, op_len, _text + 101000 /* ">=" */, 2))
+        else if (IsEqual(op, op_len, __text + 101000 /* ">=" */, 2))
         {
             //
             // B cannot be a subset of A if B contains more elements than A.
@@ -534,7 +534,7 @@ public unsafe partial class SpiceLib
             if (carda < cardb)
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -547,7 +547,7 @@ public unsafe partial class SpiceLib
                 condab = 1;
             }
         }
-        else if (IsEqual(op, op_len, _text + 101008 /* "&" */, 1))
+        else if (IsEqual(op, op_len, __text + 101008 /* "&" */, 1))
         {
             //
             // If the cardinality of one of the sets is zero, they can't
@@ -557,7 +557,7 @@ public unsafe partial class SpiceLib
             if ((carda == 0) || (cardb == 0))
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -569,7 +569,7 @@ public unsafe partial class SpiceLib
                 condob = 0;
             }
         }
-        else if (IsEqual(op, op_len, _text + 101016 /* "~" */, 1))
+        else if (IsEqual(op, op_len, __text + 101016 /* "~" */, 1))
         {
             //
             // If either A or B is the null set, the two sets are disjoint.
@@ -578,7 +578,7 @@ public unsafe partial class SpiceLib
             if ((carda == 0) || (cardb == 0))
             {
                 setc = 1;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else
@@ -597,10 +597,10 @@ public unsafe partial class SpiceLib
             // error.
             //
 
-            SETMSG(_text + 101024 /* "Relational operator, *, is not recognized." */, 42);
-            ERRCH(_text + 600 /* "*" */, 1, op, op_len);
-            SIGERR(_text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
-            CHKOUT(_text + 100984 /* "SETC" */, 4);
+            SETMSG(__text + 101024 /* "Relational operator, *, is not recognized." */, 42);
+            ERRCH(__text + 600 /* "*" */, 1, op, op_len);
+            SIGERR(__text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
+            CHKOUT(__text + 100984 /* "SETC" */, 4);
             return setc != 0;
         }
 
@@ -660,13 +660,13 @@ public unsafe partial class SpiceLib
             if (cond == 0)
             {
                 setc = 0;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
             else if (cond == 2)
             {
                 setc = 1;
-                CHKOUT(_text + 100984 /* "SETC" */, 4);
+                CHKOUT(__text + 100984 /* "SETC" */, 4);
                 return setc != 0;
             }
         }
@@ -705,7 +705,7 @@ public unsafe partial class SpiceLib
         //
         setc = (cond == 1) ? 1 : 0;
 
-        CHKOUT(_text + 100984 /* "SETC" */, 4);
+        CHKOUT(__text + 100984 /* "SETC" */, 4);
         return setc != 0;
     }
 }

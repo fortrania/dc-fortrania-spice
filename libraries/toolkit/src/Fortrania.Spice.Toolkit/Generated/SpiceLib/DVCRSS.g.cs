@@ -430,15 +430,15 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _locals = _region.Start + 144944;
+        byte* __locals = _region.Start + 144944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* vtemp = (double*)_locals;
-        double* dvtmp1 = (double*)(_locals + 24);
-        double* dvtmp2 = (double*)(_locals + 48);
+        double* vtemp = (double*)__locals;
+        double* dvtmp1 = (double*)(__locals + 24);
+        double* dvtmp2 = (double*)(__locals + 48);
 
         //
         // Calculate the cross product of S1 and S2, store it in VTEMP.
@@ -464,14 +464,14 @@ public unsafe partial class SpiceLib
     private void _DVCRSS_scoped(double* s1, double* s2, double* sout)
     {
         // DVCRSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DVCRSS_core(s1, s2, sout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

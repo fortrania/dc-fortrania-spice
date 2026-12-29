@@ -33,25 +33,25 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDCMD()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2656);
-        byte* kwds1 = _state + 0;
-        byte* kwds2 = _state + 64;
-        byte* kwds3 = _state + 224;
-        byte* kwds4 = _state + 320;
-        Assign(kwds1, 32, _text + 1056 /* "LEAPSECONDS_KERNEL  1  1" */, 24);
-        Assign(kwds1 + 32, 32, _text + 1088 /* "SPK_KERNEL          1  1000" */, 27);
-        Assign(kwds2, 32, _text + 1120 /* "SOURCE_SPK_KERNEL   1  1000" */, 27);
-        Assign(kwds2 + 32, 32, _text + 1152 /* "LOG_FILE            0  1" */, 24);
-        Assign(kwds2 + 64, 32, _text + 1184 /* "BODIES              0  1" */, 24);
-        Assign(kwds2 + 96, 32, _text + 1216 /* "BEGIN_TIME          0  1000" */, 27);
-        Assign(kwds2 + 128, 32, _text + 1248 /* "INCLUDE_TEXT_FILE   0  1000" */, 27);
-        Assign(kwds3, 32, _text + 1184 /* "BODIES              0  1" */, 24);
-        Assign(kwds3 + 32, 32, _text + 1216 /* "BEGIN_TIME          0  1000" */, 27);
-        Assign(kwds3 + 64, 32, _text + 1280 /* "INCLUDE_COMMENTS    0  1" */, 24);
-        Assign(kwds4, 32, _text + 1312 /* "END_TIME            1  1" */, 24);
-        _state_RDCMD = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2656);
+        byte* kwds1 = __state + 0;
+        byte* kwds2 = __state + 64;
+        byte* kwds3 = __state + 224;
+        byte* kwds4 = __state + 320;
+        Assign(kwds1, 32, __text + 1056 /* "LEAPSECONDS_KERNEL  1  1" */, 24);
+        Assign(kwds1 + 32, 32, __text + 1088 /* "SPK_KERNEL          1  1000" */, 27);
+        Assign(kwds2, 32, __text + 1120 /* "SOURCE_SPK_KERNEL   1  1000" */, 27);
+        Assign(kwds2 + 32, 32, __text + 1152 /* "LOG_FILE            0  1" */, 24);
+        Assign(kwds2 + 64, 32, __text + 1184 /* "BODIES              0  1" */, 24);
+        Assign(kwds2 + 96, 32, __text + 1216 /* "BEGIN_TIME          0  1000" */, 27);
+        Assign(kwds2 + 128, 32, __text + 1248 /* "INCLUDE_TEXT_FILE   0  1000" */, 27);
+        Assign(kwds3, 32, __text + 1184 /* "BODIES              0  1" */, 24);
+        Assign(kwds3 + 32, 32, __text + 1216 /* "BEGIN_TIME          0  1000" */, 27);
+        Assign(kwds3 + 64, 32, __text + 1280 /* "INCLUDE_COMMENTS    0  1" */, 24);
+        Assign(kwds4, 32, __text + 1312 /* "END_TIME            1  1" */, 24);
+        _state_RDCMD = __state;
+        return __state;
     }
 
     // $Procedure      RDCMD (Read command file)
@@ -202,29 +202,29 @@ public unsafe partial class SpkMergeMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsym = 20;
         const int maxval = 20;
-        byte* _state = _state_RDCMD;
-        if (_state == null)
+        byte* __state = _state_RDCMD;
+        if (__state == null)
         {
-            _state = _load_RDCMD();
+            __state = _load_RDCMD();
         }
-        byte* kwds1 = _state + 0;
-        byte* kwds2 = _state + 64;
-        byte* kwds3 = _state + 224;
-        byte* kwds4 = _state + 320;
-        byte* line = _state + 352;
-        byte* reason = _state + 704;
-        byte* tabsym = _state + 864;
-        int* tabptr = (int*)(_state + 1696);
-        byte* tabval = _state + 1800;
-        int* iostat = (int*)(_state + 2632);
-        int* unit = (int*)(_state + 2636);
-        int* linnum = (int*)(_state + 2640);
-        int* eof = (int*)(_state + 2644);
-        int* err = (int*)(_state + 2648);
-        int _i1 = 0;
+        byte* kwds1 = __state + 0;
+        byte* kwds2 = __state + 64;
+        byte* kwds3 = __state + 224;
+        byte* kwds4 = __state + 320;
+        byte* line = __state + 352;
+        byte* reason = __state + 704;
+        byte* tabsym = __state + 864;
+        int* tabptr = (int*)(__state + 1696);
+        byte* tabval = __state + 1800;
+        int* iostat = (int*)(__state + 2632);
+        int* unit = (int*)(__state + 2636);
+        int* linnum = (int*)(__state + 2640);
+        int* eof = (int*)(__state + 2644);
+        int* err = (int*)(__state + 2648);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int iostat_value = *iostat;
         int unit_value = *unit;
@@ -243,22 +243,22 @@ public unsafe partial class SpkMergeMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1344 /* "RDCMD" */, 5);
+            _SpiceLib.CHKIN(__text + 1344 /* "RDCMD" */, 5);
         }
 
         //
         // Initialize the parser.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, maxsym), tabsym, 32);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsym), tabptr);
-        _SpiceLib.SSIZEC(Arg(&_i1, maxval), tabval, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxsym), tabsym, 32);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsym), tabptr);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxval), tabval, 32);
 
-        _SpiceLib.SYPUTC(_text + 1352 /* "HEAD" */, 4, kwds1, 32, Arg(&_i1, 2), tabsym, 32, tabptr, tabval, 32);
-        _SpiceLib.SYPUTC(_text + 1360 /* "SPK_KERNEL" */, 10, kwds2, 32, Arg(&_i1, 5), tabsym, 32, tabptr, tabval, 32);
-        _SpiceLib.SYPUTC(_text + 1376 /* "SOURCE_SPK_KERNEL" */, 17, kwds3, 32, Arg(&_i1, 3), tabsym, 32, tabptr, tabval, 32);
-        _SpiceLib.SYPUTC(_text + 1400 /* "BEGIN_TIME" */, 10, kwds4, 32, Arg(&_i1, 1), tabsym, 32, tabptr, tabval, 32);
+        _SpiceLib.SYPUTC(__text + 1352 /* "HEAD" */, 4, kwds1, 32, Arg(&__i1, 2), tabsym, 32, tabptr, tabval, 32);
+        _SpiceLib.SYPUTC(__text + 1360 /* "SPK_KERNEL" */, 10, kwds2, 32, Arg(&__i1, 5), tabsym, 32, tabptr, tabval, 32);
+        _SpiceLib.SYPUTC(__text + 1376 /* "SOURCE_SPK_KERNEL" */, 17, kwds3, 32, Arg(&__i1, 3), tabsym, 32, tabptr, tabval, 32);
+        _SpiceLib.SYPUTC(__text + 1400 /* "BEGIN_TIME" */, 10, kwds4, 32, Arg(&__i1, 1), tabsym, 32, tabptr, tabval, 32);
 
-        INITCP(tabsym, 32, tabptr, tabval, 32, _text + 1352 /* "HEAD" */, 4);
+        INITCP(tabsym, 32, tabptr, tabval, 32, __text + 1352 /* "HEAD" */, 4);
 
         //
         // Open the command file, and parse its contents
@@ -271,9 +271,9 @@ public unsafe partial class SpkMergeMain
 
         while (!(eof_value != 0) && !(err_value != 0))
         {
-            var _reader1 = _io.BeginFormattedRead(ProgramUnits.RDCMD.Value, unit_value, "(A)"u8);
-            _reader1.Read(line, 350);
-            iostat_value = _reader1.End();
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.RDCMD.Value, unit_value, "(A)"u8);
+            __reader1.Read(line, 350);
+            iostat_value = __reader1.End();
             eof_value = iostat_value != 0 ? 1 : 0;
             *eof = eof_value;
             *err = err_value;
@@ -285,20 +285,20 @@ public unsafe partial class SpkMergeMain
         if (err_value != 0)
         {
             CPERR(reason, 160, linnum);
-            _SpiceLib.REPMI(reason, 160, _text + 1416 /* "#" */, 1, linnum, reason, 160);
-            _SpiceLib.PREFIX(_text + 1424 /* ":" */, 1, Arg(&_i1, 1), reason, 160);
-            _SpiceLib.PREFIX(cmdfil, cmdfil_len, Arg(&_i1, 0), reason, 160);
+            _SpiceLib.REPMI(reason, 160, __text + 1416 /* "#" */, 1, linnum, reason, 160);
+            _SpiceLib.PREFIX(__text + 1424 /* ":" */, 1, Arg(&__i1, 1), reason, 160);
+            _SpiceLib.PREFIX(cmdfil, cmdfil_len, Arg(&__i1, 0), reason, 160);
 
             _SpiceLib.SETMSG(reason, 160);
-            _SpiceLib.SIGERR(_text + 1432 /* "SPICE(CMDPARSEERROR)" */, 20);
-            _SpiceLib.CHKOUT(_text + 1344 /* "RDCMD" */, 5);
+            _SpiceLib.SIGERR(__text + 1432 /* "SPICE(CMDPARSEERROR)" */, 20);
+            _SpiceLib.CHKOUT(__text + 1344 /* "RDCMD" */, 5);
             *iostat = iostat_value;
             *eof = eof_value;
             *err = err_value;
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 1344 /* "RDCMD" */, 5);
+        _SpiceLib.CHKOUT(__text + 1344 /* "RDCMD" */, 5);
         *iostat = iostat_value;
         *eof = eof_value;
         *err = err_value;
@@ -309,14 +309,14 @@ public unsafe partial class SpkMergeMain
     private void _RDCMD_scoped(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
     {
         // RDCMD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDCMD_core(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

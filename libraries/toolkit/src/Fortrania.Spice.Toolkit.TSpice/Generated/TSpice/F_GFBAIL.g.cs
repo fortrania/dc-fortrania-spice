@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFBAIL()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_F_GFBAIL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_F_GFBAIL = __state;
+        return __state;
     }
 
     // $Procedure      F_GFBAIL ( Test GFBAIL )
@@ -158,14 +158,14 @@ public unsafe partial class TSpiceMain
         // Saved everything.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_GFBAIL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_GFBAIL;
+        if (__state == null)
         {
-            _state = _load_F_GFBAIL();
+            __state = _load_F_GFBAIL();
         }
-        int* status = (int*)(_state + 0);
-        int _i1 = 0;
+        int* status = (int*)(__state + 0);
+        int __i1 = 0;
 
         //
         // Initial values
@@ -174,7 +174,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 214120 /* "F_GFBAIL" */, 8);
+        _TestUtil.TOPEN(__text + 214120 /* "F_GFBAIL" */, 8);
 
         // *********************************************************************
         // *
@@ -185,26 +185,26 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 214136 /* "Make sure function returns FALSE on initial call." */, 49);
+        _TestUtil.TCASE(__text + 214136 /* "Make sure function returns FALSE on initial call." */, 49);
 
         *status = 1;
         *status = _SpiceLib.GFBAIL() ? 1 : 0;
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 214192 /* "STATUS" */, 6, status, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 214192 /* "STATUS" */, 6, status, Arg(&__i1, 0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 214200 /* "Make sure function returns FALSE on 2nd call." */, 45);
+        _TestUtil.TCASE(__text + 214200 /* "Make sure function returns FALSE on 2nd call." */, 45);
 
         *status = 1;
         *status = _SpiceLib.GFBAIL() ? 1 : 0;
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 214192 /* "STATUS" */, 6, status, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 214192 /* "STATUS" */, 6, status, Arg(&__i1, 0), ok);
 
         // *********************************************************************
         // *
@@ -215,16 +215,16 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 214248 /* "Test routine's action when a SPICE error condition exists." */, 58);
+        _TestUtil.TCASE(__text + 214248 /* "Test routine's action when a SPICE error condition exists." */, 58);
 
-        _SpiceLib.SIGERR(_text + 214312 /* "SPICE(TESTERROR)" */, 16);
+        _SpiceLib.SIGERR(__text + 214312 /* "SPICE(TESTERROR)" */, 16);
 
         *status = 1;
         *status = _SpiceLib.GFBAIL() ? 1 : 0;
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 214312 /* "SPICE(TESTERROR)" */, 16, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 214312 /* "SPICE(TESTERROR)" */, 16, ok);
 
-        _TestUtil.CHCKSL(_text + 214192 /* "STATUS" */, 6, status, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 214192 /* "STATUS" */, 6, status, Arg(&__i1, 0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

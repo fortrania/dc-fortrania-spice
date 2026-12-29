@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFOCU()
     {
-        byte* _state = _stateMemory.Allocate(72);
-        _state_F_ZZGFOCU = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(72);
+        _state_F_ZZGFOCU = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZGFOCU ( ZZGFOCU family tests )
@@ -190,20 +190,20 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZGFOCU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZGFOCU;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFOCU();
+            __state = _load_F_ZZGFOCU();
         }
-        double* et = (double*)(_state + 0);
-        double* newrad = (double*)(_state + 8);
-        double* radii = (double*)(_state + 32);
-        int* handle = (int*)(_state + 56);
-        int* n = (int*)(_state + 60);
-        int* ocstat = (int*)(_state + 64);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* et = (double*)(__state + 0);
+        double* newrad = (double*)(__state + 8);
+        double* radii = (double*)(__state + 32);
+        int* handle = (int*)(__state + 56);
+        int* n = (int*)(__state + 60);
+        int* ocstat = (int*)(__state + 64);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Initial values
@@ -212,21 +212,21 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 523272 /* "F_ZZGFOCU" */, 9);
+        _TestUtil.TOPEN(__text + 523272 /* "F_ZZGFOCU" */, 9);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
-        _TestUtil.NATSPK(_text + 178720 /* SPK = "nat.bsp" */, 7, Arg(&_i1, 1), handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.NATSPK(__text + 178720 /* SPK = "nat.bsp" */, 7, Arg(&__i1, 1), handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.NATPCK(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.NATPCK(__text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.TSTLSK();
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
         // *
@@ -237,204 +237,204 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523288 /* "ZZGFOCU: bogus entry" */, 20);
+        _TestUtil.TCASE(__text + 523288 /* "ZZGFOCU: bogus entry" */, 20);
 
         *et = 0.0;
 
-        _SpiceLib.ZZGFOCU(_text + 223624 /* "Any" */, 3, _text + 523312 /* "ALPHAx" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2, et, ocstat);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
+        _SpiceLib.ZZGFOCU(__text + 223624 /* "Any" */, 3, __text + 523312 /* "ALPHAx" */, 6, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2, et, ocstat);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523320 /* "ZZGFOCIN: Unrecognized targets or observer" */, 42);
+        _TestUtil.TCASE(__text + 523320 /* "ZZGFOCIN: Unrecognized targets or observer" */, 42);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 523312 /* "ALPHAx" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 523312 /* "ALPHAx" */, 6, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 523368 /* "BETAx" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 523368 /* "BETAx" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 523376 /* "SUNx" */, 4, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 523376 /* "SUNx" */, 4, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523384 /* "ZZGFOCIN: non-positive radii for back target" */, 44);
+        _TestUtil.TCASE(__text + 523384 /* "ZZGFOCIN: non-positive radii for back target" */, 44);
 
-        _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 219176 /* "ALPHA" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[0] = 0.0;
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[1] = -1.0;
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[2] = -1.0;
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Restore original radii.
         //
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523432 /* "ZZGFOCIN: non-positive radii for front target" */, 45);
+        _TestUtil.TCASE(__text + 523432 /* "ZZGFOCIN: non-positive radii for front target" */, 45);
 
-        _SpiceLib.BODVRD(_text + 179448 /* "BETA" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 179448 /* "BETA" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[0] = 0.0;
 
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[1] = -1.0;
 
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[2] = -1.0;
 
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), newrad);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Restore original radii.
         //
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523480 /* "ZZGFOCIN: bad radius count for back target" */, 42);
+        _TestUtil.TCASE(__text + 523480 /* "ZZGFOCIN: bad radius count for back target" */, 42);
 
-        _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 219176 /* "ALPHA" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[0] = 0.0;
 
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 2), newrad);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 2), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Restore original radii.
         //
-        _SpiceLib.PDPOOL(_text + 224904 /* "BODY1000_RADII" */, 14, Arg(&_i1, 3), radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 224904 /* "BODY1000_RADII" */, 14, Arg(&__i1, 3), radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523528 /* "ZZGFOCIN: bad radius count for front target" */, 43);
+        _TestUtil.TCASE(__text + 523528 /* "ZZGFOCIN: bad radius count for front target" */, 43);
 
-        _SpiceLib.BODVRD(_text + 179448 /* "BETA" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(__text + 179448 /* "BETA" */, 4, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.MOVED(radii, Arg(&_i1, 3), newrad);
+        _SpiceLib.MOVED(radii, Arg(&__i1, 3), newrad);
         newrad[0] = 0.0;
 
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 2), newrad);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 2), newrad);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Restore original radii.
         //
-        _SpiceLib.PDPOOL(_text + 225320 /* "BODY2000_RADII" */, 14, Arg(&_i1, 3), radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 225320 /* "BODY2000_RADII" */, 14, Arg(&__i1, 3), radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523576 /* "ZZGFOCIN: blank frames for ellipsoidal targets" */, 46);
+        _TestUtil.TCASE(__text + 523576 /* "ZZGFOCIN: blank frames for ellipsoidal targets" */, 46);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 1072 /* " " */, 1, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 1072 /* " " */, 1, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 1072 /* " " */, 1, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 523624 /* "ZZGFOCIN: bad frame centers for ellipsoidal targets" */, 51);
-
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
-
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 1072 /* " " */, 1, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
+        _TestUtil.TCASE(__text + 523624 /* "ZZGFOCIN: bad frame centers for ellipsoidal targets" */, 51);
 
-        _TestUtil.TCASE(_text + 523680 /* "ZZGFOCIN: bad shape combination" */, 31);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
-
-        // ---- Case -------------------------------------------------------------
-        //
-
-        _TestUtil.TCASE(_text + 523712 /* "ZZGFOCIN: bad target shape" */, 26);
-
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 523744 /* "sphere" */, 6, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
-
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 523744 /* "sphere" */, 6, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523752 /* "ZZGFIIOC: ellipsoid case: participants coincide" */, 47);
+        _TestUtil.TCASE(__text + 523680 /* "ZZGFOCIN: bad shape combination" */, 31);
+
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
+
+        // ---- Case -------------------------------------------------------------
+        //
+
+        _TestUtil.TCASE(__text + 523712 /* "ZZGFOCIN: bad target shape" */, 26);
+
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 523744 /* "sphere" */, 6, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 523744 /* "sphere" */, 6, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+
+        _TestUtil.TCASE(__text + 523752 /* "ZZGFIIOC: ellipsoid case: participants coincide" */, 47);
 
         //
         // Front ellipsoid target is observer.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         // ET = 0.D0
 
@@ -444,8 +444,8 @@ public unsafe partial class TSpiceMain
         //
         // Back ellipsoid target is observer.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 219176 /* "ALPHA" */, 5, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 219176 /* "ALPHA" */, 5, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         // ET = 0.D0
 
@@ -455,8 +455,8 @@ public unsafe partial class TSpiceMain
         //
         // Front ellipsoid target is back target.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         // CALL CHCKXC ( .FALSE., ' ',   OK )
         // CALL CHCKXC ( .FALSE., ' ',   OK )
@@ -470,67 +470,67 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523800 /* "ZZGFIIOC: point target case: participants coincide" */, 50);
+        _TestUtil.TCASE(__text + 523800 /* "ZZGFIIOC: point target case: participants coincide" */, 50);
 
         //
         // Front point target is observer.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // Back point target is observer.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 219176 /* "ALPHA" */, 5, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 219176 /* "ALPHA" */, 5, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // Front point target is back target.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // Back point target is front target.
         //
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 179448 /* "BETA" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141624 /* "LT" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523856 /* "Bad aberration correction values." */, 33);
+        _TestUtil.TCASE(__text + 523856 /* "Bad aberration correction values." */, 33);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 217728 /* "NULL" */, 4, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141688 /* "S" */, 1);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 217728 /* "NULL" */, 4, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141688 /* "S" */, 1);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 217728 /* "NULL" */, 4, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141696 /* "XS" */, 2);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 217728 /* "NULL" */, 4, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 141696 /* "XS" */, 2);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 217728 /* "NULL" */, 4, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 215920 /* "RLT" */, 3);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 217728 /* "NULL" */, 4, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 215920 /* "RLT" */, 3);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 217728 /* "NULL" */, 4, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 215928 /* "XRLT" */, 4);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 217728 /* "NULL" */, 4, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 215928 /* "XRLT" */, 4);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 217728 /* "NULL" */, 4, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 215936 /* "z" */, 1);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _SpiceLib.ZZGFOCIN(__text + 223624 /* "Any" */, 3, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 217728 /* "NULL" */, 4, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 138264 /* "SUN" */, 3, __text + 215936 /* "z" */, 1);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
+        _TestUtil.TCASE(__text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
 
         //
         // Clean up the SPK file.
         //
         _SpiceLib.SPKUEF(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 178720 /* SPK = "nat.bsp" */, 7);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK = "nat.bsp" */, 7);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 

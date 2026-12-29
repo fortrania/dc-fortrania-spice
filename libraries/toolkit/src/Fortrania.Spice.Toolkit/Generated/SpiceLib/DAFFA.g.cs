@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFFA()
     {
-        byte* _state = _stateMemory.Allocate(10305384);
-        int* first = (int*)(_state + 10305372);
-        int* stfptr = (int*)(_state + 10280004);
-        int* sthead = (int*)(_state + 10280000);
+        byte* __state = _stateMemory.Allocate(10305384);
+        int* first = (int*)(__state + 10305372);
+        int* stfptr = (int*)(__state + 10280004);
+        int* sthead = (int*)(__state + 10280000);
         first[0] = 1;
         stfptr[0] = -1;
         sthead[0] = -1;
-        _state_DAFFA = _state;
-        return _state;
+        _state_DAFFA = __state;
+        return __state;
     }
 
     // $Procedure DAFFA ( DAF, find array )
@@ -1236,7 +1236,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -1247,9 +1247,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 22960 /* "DAFFA" */, 5);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 22960 /* "DAFFA" */, 5);
+            CHKIN(__text + 22960 /* "DAFFA" */, 5);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 22960 /* "DAFFA" */, 5);
         }
 
         return;
@@ -1258,42 +1258,42 @@ public unsafe partial class SpiceLib
     // $Procedure DAFBFS ( DAF, begin forward search )
     public void DAFBFS(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int tbsize = 5000;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stprev = (int*)(_state + 20000);
-        int* stthis = (int*)(_state + 40000);
-        int* stnext = (int*)(_state + 60000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        int* sthvnr = (int*)(_state + 5120000);
-        double* stsr = (double*)(_state + 5140000);
-        int* stpool = (int*)(_state + 10260000);
-        int* sthead = (int*)(_state + 10280000);
-        int* stfptr = (int*)(_state + 10280004);
-        byte* dafnam = _state + 10280008;
-        byte* ifname = _state + 10280264;
-        int* bward = (int*)(_state + 10283304);
-        int* free = (int*)(_state + 10284308);
-        int* fward = (int*)(_state + 10284312);
-        int* i = (int*)(_state + 10284316);
-        int* nd = (int*)(_state + 10284324);
-        int* nextp = (int*)(_state + 10285328);
-        int* ni = (int*)(_state + 10285332);
-        int* opnset = (int*)(_state + 10285336);
-        int* p = (int*)(_state + 10305360);
-        int* prev = (int*)(_state + 10305364);
-        int* first = (int*)(_state + 10305372);
-        int* fnd = (int*)(_state + 10305376);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stprev = (int*)(__state + 20000);
+        int* stthis = (int*)(__state + 40000);
+        int* stnext = (int*)(__state + 60000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        int* sthvnr = (int*)(__state + 5120000);
+        double* stsr = (double*)(__state + 5140000);
+        int* stpool = (int*)(__state + 10260000);
+        int* sthead = (int*)(__state + 10280000);
+        int* stfptr = (int*)(__state + 10280004);
+        byte* dafnam = __state + 10280008;
+        byte* ifname = __state + 10280264;
+        int* bward = (int*)(__state + 10283304);
+        int* free = (int*)(__state + 10284308);
+        int* fward = (int*)(__state + 10284312);
+        int* i = (int*)(__state + 10284316);
+        int* nd = (int*)(__state + 10284324);
+        int* nextp = (int*)(__state + 10285328);
+        int* ni = (int*)(__state + 10285332);
+        int* opnset = (int*)(__state + 10285336);
+        int* p = (int*)(__state + 10305360);
+        int* prev = (int*)(__state + 10305364);
+        int* first = (int*)(__state + 10305372);
+        int* fnd = (int*)(__state + 10305376);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1617,18 +1617,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 22968 /* "DAFBFS" */, 6);
+            CHKIN(__text + 22968 /* "DAFBFS" */, 6);
         }
 
         //
         // Check out the file handle before going any further.
         //
-        DAFSIH(handle, _text + 6952 /* "READ" */, 4);
+        DAFSIH(handle, __text + 6952 /* "READ" */, 4);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 22968 /* "DAFBFS" */, 6);
+            CHKOUT(__text + 22968 /* "DAFBFS" */, 6);
             *sthead = sthead_value;
             *stfptr = stfptr_value;
             *i = i_value;
@@ -1647,7 +1647,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), opnset);
+            SSIZEI(Arg(&__i1, ftsize), opnset);
 
             for (i_value = 1; i_value <= tbsize - 1; i_value += 1)
             {
@@ -1848,7 +1848,7 @@ public unsafe partial class SpiceLib
         DAFRFR(handle, nd, ni, ifname, 60, fward, bward, free);
         handle_value = *handle;
         *fnd = fnd_value;
-        DAFGSR(handle, fward, Arg(&_i1, 1), Arg(&_i2, 128), &stsr[p_value * 128 - 128], fnd);
+        DAFGSR(handle, fward, Arg(&__i1, 1), Arg(&__i2, 128), &stsr[p_value * 128 - 128], fnd);
         handle_value = *handle;
         fnd_value = *fnd;
 
@@ -1856,11 +1856,11 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
-            ERRINT(_text + 992 /* "#" */, 1, &stnext[p_value - 1]);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
-            CHKOUT(_text + 22968 /* "DAFBFS" */, 6);
+            SETMSG(__text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
+            ERRINT(__text + 992 /* "#" */, 1, &stnext[p_value - 1]);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
+            CHKOUT(__text + 22968 /* "DAFBFS" */, 6);
             *sthead = sthead_value;
             *stfptr = stfptr_value;
             *i = i_value;
@@ -1890,7 +1890,7 @@ public unsafe partial class SpiceLib
         //
         stcurr[p_value - 1] = 0;
 
-        CHKOUT(_text + 22968 /* "DAFBFS" */, 6);
+        CHKOUT(__text + 22968 /* "DAFBFS" */, 6);
         *sthead = sthead_value;
         *stfptr = stfptr_value;
         *i = i_value;
@@ -1905,27 +1905,27 @@ public unsafe partial class SpiceLib
     // $Procedure DAFFNA ( DAF, find next array )
     public void DAFFNA(int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stprev = (int*)(_state + 20000);
-        int* stthis = (int*)(_state + 40000);
-        int* stnext = (int*)(_state + 60000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        int* sthvnr = (int*)(_state + 5120000);
-        double* stsr = (double*)(_state + 5140000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        int* p = (int*)(_state + 10305360);
-        int* fnd = (int*)(_state + 10305376);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stprev = (int*)(__state + 20000);
+        int* stthis = (int*)(__state + 40000);
+        int* stnext = (int*)(__state + 60000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        int* sthvnr = (int*)(__state + 5120000);
+        double* stsr = (double*)(__state + 5140000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        int* p = (int*)(__state + 10305360);
+        int* fnd = (int*)(__state + 10305376);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int p_value = *p;
 
@@ -2241,7 +2241,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23128 /* "DAFFNA" */, 6);
+            CHKIN(__text + 23128 /* "DAFFNA" */, 6);
         }
 
         //
@@ -2259,9 +2259,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23128 /* "DAFFNA" */, 6);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23128 /* "DAFFNA" */, 6);
             *p = p_value;
             return;
         }
@@ -2271,11 +2271,11 @@ public unsafe partial class SpiceLib
             // Make sure that the `current' DAF is still open.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6952 /* "READ" */, 4);
+            DAFSIH(&stfh[p_value - 1], __text + 6952 /* "READ" */, 4);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23128 /* "DAFFNA" */, 6);
+                CHKOUT(__text + 23128 /* "DAFFNA" */, 6);
                 *p = p_value;
                 return;
             }
@@ -2330,17 +2330,17 @@ public unsafe partial class SpiceLib
                 // DAFFPA, the values we have right now will be correct.
                 //
 
-                DAFGSR(&stfh[p_value - 1], &stnext[p_value - 1], Arg(&_i1, 1), Arg(&_i2, 128), &stsr[p_value * 128 - 128], fnd);
+                DAFGSR(&stfh[p_value - 1], &stnext[p_value - 1], Arg(&__i1, 1), Arg(&__i2, 128), &stsr[p_value * 128 - 128], fnd);
 
                 if (!(*fnd != 0))
                 {
                     DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-                    SETMSG(_text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
-                    ERRINT(_text + 992 /* "#" */, 1, &stnext[p_value - 1]);
-                    ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-                    SIGERR(_text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
-                    CHKOUT(_text + 23128 /* "DAFFNA" */, 6);
+                    SETMSG(__text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
+                    ERRINT(__text + 992 /* "#" */, 1, &stnext[p_value - 1]);
+                    ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+                    SIGERR(__text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
+                    CHKOUT(__text + 23128 /* "DAFFNA" */, 6);
                     *p = p_value;
                     return;
                 }
@@ -2362,7 +2362,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 23128 /* "DAFFNA" */, 6);
+        CHKOUT(__text + 23128 /* "DAFFNA" */, 6);
         *p = p_value;
         return;
     }
@@ -2370,42 +2370,42 @@ public unsafe partial class SpiceLib
     // $Procedure DAFBBS ( DAF, begin backward search )
     public void DAFBBS(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int tbsize = 5000;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stprev = (int*)(_state + 20000);
-        int* stthis = (int*)(_state + 40000);
-        int* stnext = (int*)(_state + 60000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        int* sthvnr = (int*)(_state + 5120000);
-        double* stsr = (double*)(_state + 5140000);
-        int* stpool = (int*)(_state + 10260000);
-        int* sthead = (int*)(_state + 10280000);
-        int* stfptr = (int*)(_state + 10280004);
-        byte* dafnam = _state + 10280008;
-        byte* ifname = _state + 10280264;
-        int* bward = (int*)(_state + 10283304);
-        int* free = (int*)(_state + 10284308);
-        int* fward = (int*)(_state + 10284312);
-        int* i = (int*)(_state + 10284316);
-        int* nd = (int*)(_state + 10284324);
-        int* nextp = (int*)(_state + 10285328);
-        int* ni = (int*)(_state + 10285332);
-        int* opnset = (int*)(_state + 10285336);
-        int* p = (int*)(_state + 10305360);
-        int* prev = (int*)(_state + 10305364);
-        int* first = (int*)(_state + 10305372);
-        int* fnd = (int*)(_state + 10305376);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stprev = (int*)(__state + 20000);
+        int* stthis = (int*)(__state + 40000);
+        int* stnext = (int*)(__state + 60000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        int* sthvnr = (int*)(__state + 5120000);
+        double* stsr = (double*)(__state + 5140000);
+        int* stpool = (int*)(__state + 10260000);
+        int* sthead = (int*)(__state + 10280000);
+        int* stfptr = (int*)(__state + 10280004);
+        byte* dafnam = __state + 10280008;
+        byte* ifname = __state + 10280264;
+        int* bward = (int*)(__state + 10283304);
+        int* free = (int*)(__state + 10284308);
+        int* fward = (int*)(__state + 10284312);
+        int* i = (int*)(__state + 10284316);
+        int* nd = (int*)(__state + 10284324);
+        int* nextp = (int*)(__state + 10285328);
+        int* ni = (int*)(__state + 10285332);
+        int* opnset = (int*)(__state + 10285336);
+        int* p = (int*)(__state + 10305360);
+        int* prev = (int*)(__state + 10305364);
+        int* first = (int*)(__state + 10305372);
+        int* fnd = (int*)(__state + 10305376);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2729,18 +2729,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23200 /* "DAFBBS" */, 6);
+            CHKIN(__text + 23200 /* "DAFBBS" */, 6);
         }
 
         //
         // Check out the file handle before going any further.
         //
-        DAFSIH(handle, _text + 6952 /* "READ" */, 4);
+        DAFSIH(handle, __text + 6952 /* "READ" */, 4);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 23200 /* "DAFBBS" */, 6);
+            CHKOUT(__text + 23200 /* "DAFBBS" */, 6);
             *sthead = sthead_value;
             *stfptr = stfptr_value;
             *i = i_value;
@@ -2759,7 +2759,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            SSIZEI(Arg(&_i1, ftsize), opnset);
+            SSIZEI(Arg(&__i1, ftsize), opnset);
 
             for (i_value = 1; i_value <= tbsize - 1; i_value += 1)
             {
@@ -2960,7 +2960,7 @@ public unsafe partial class SpiceLib
         DAFRFR(handle, nd, ni, ifname, 60, fward, bward, free);
         handle_value = *handle;
         *fnd = fnd_value;
-        DAFGSR(handle, bward, Arg(&_i1, 1), Arg(&_i2, 128), &stsr[p_value * 128 - 128], fnd);
+        DAFGSR(handle, bward, Arg(&__i1, 1), Arg(&__i2, 128), &stsr[p_value * 128 - 128], fnd);
         handle_value = *handle;
         fnd_value = *fnd;
 
@@ -2968,11 +2968,11 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
-            ERRINT(_text + 992 /* "#" */, 1, &stnext[p_value - 1]);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
-            CHKOUT(_text + 23200 /* "DAFBBS" */, 6);
+            SETMSG(__text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
+            ERRINT(__text + 992 /* "#" */, 1, &stnext[p_value - 1]);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
+            CHKOUT(__text + 23200 /* "DAFBBS" */, 6);
             *sthead = sthead_value;
             *stfptr = stfptr_value;
             *i = i_value;
@@ -2997,7 +2997,7 @@ public unsafe partial class SpiceLib
         //
         stcurr[p_value - 1] = stnseg[p_value - 1] + 1;
 
-        CHKOUT(_text + 23200 /* "DAFBBS" */, 6);
+        CHKOUT(__text + 23200 /* "DAFBBS" */, 6);
         *sthead = sthead_value;
         *stfptr = stfptr_value;
         *i = i_value;
@@ -3012,27 +3012,27 @@ public unsafe partial class SpiceLib
     // $Procedure DAFFPA ( DAF, find previous array )
     public void DAFFPA(int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stprev = (int*)(_state + 20000);
-        int* stthis = (int*)(_state + 40000);
-        int* stnext = (int*)(_state + 60000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        int* sthvnr = (int*)(_state + 5120000);
-        double* stsr = (double*)(_state + 5140000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        int* p = (int*)(_state + 10305360);
-        int* fnd = (int*)(_state + 10305376);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stprev = (int*)(__state + 20000);
+        int* stthis = (int*)(__state + 40000);
+        int* stnext = (int*)(__state + 60000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        int* sthvnr = (int*)(__state + 5120000);
+        double* stsr = (double*)(__state + 5140000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        int* p = (int*)(__state + 10305360);
+        int* fnd = (int*)(__state + 10305376);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int p_value = *p;
 
@@ -3363,7 +3363,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23208 /* "DAFFPA" */, 6);
+            CHKIN(__text + 23208 /* "DAFFPA" */, 6);
         }
 
         //
@@ -3381,9 +3381,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23208 /* "DAFFPA" */, 6);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23208 /* "DAFFPA" */, 6);
             *p = p_value;
             return;
         }
@@ -3393,11 +3393,11 @@ public unsafe partial class SpiceLib
             // Make sure that the `current' DAF is still open.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6952 /* "READ" */, 4);
+            DAFSIH(&stfh[p_value - 1], __text + 6952 /* "READ" */, 4);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23208 /* "DAFFPA" */, 6);
+                CHKOUT(__text + 23208 /* "DAFFPA" */, 6);
                 *p = p_value;
                 return;
             }
@@ -3451,17 +3451,17 @@ public unsafe partial class SpiceLib
                 // DAFFNA, the values we have right now will be correct.
                 //
 
-                DAFGSR(&stfh[p_value - 1], &stprev[p_value - 1], Arg(&_i1, 1), Arg(&_i2, 128), &stsr[p_value * 128 - 128], fnd);
+                DAFGSR(&stfh[p_value - 1], &stprev[p_value - 1], Arg(&__i1, 1), Arg(&__i2, 128), &stsr[p_value * 128 - 128], fnd);
 
                 if (!(*fnd != 0))
                 {
                     DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-                    SETMSG(_text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
-                    ERRINT(_text + 992 /* "#" */, 1, &stnext[p_value - 1]);
-                    ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-                    SIGERR(_text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
-                    CHKOUT(_text + 23208 /* "DAFFPA" */, 6);
+                    SETMSG(__text + 22976 /* "Attempt to read descriptor record # of DAF '#' failed; record was not found. This condition may indicate a corrupted DAF." */, 121);
+                    ERRINT(__text + 992 /* "#" */, 1, &stnext[p_value - 1]);
+                    ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+                    SIGERR(__text + 23104 /* "SPICE(RECORDNOTFOUND)" */, 21);
+                    CHKOUT(__text + 23208 /* "DAFFPA" */, 6);
                     *p = p_value;
                     return;
                 }
@@ -3483,7 +3483,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 23208 /* "DAFFPA" */, 6);
+        CHKOUT(__text + 23208 /* "DAFFPA" */, 6);
         *p = p_value;
         return;
     }
@@ -3491,24 +3491,24 @@ public unsafe partial class SpiceLib
     // $Procedure DAFGS ( DAF, get summary )
     public void DAFGS(double* sum)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        double* stsr = (double*)(_state + 5140000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        int* nd = (int*)(_state + 10284324);
-        int* ni = (int*)(_state + 10285332);
-        int* p = (int*)(_state + 10305360);
-        int* sumsiz = (int*)(_state + 10305368);
-        int* offset = (int*)(_state + 10305380);
+        int* stfh = (int*)(__state + 0);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        double* stsr = (double*)(__state + 5140000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        int* nd = (int*)(__state + 10284324);
+        int* ni = (int*)(__state + 10285332);
+        int* p = (int*)(__state + 10305360);
+        int* sumsiz = (int*)(__state + 10305368);
+        int* offset = (int*)(__state + 10305380);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int p_value = *p;
         int offset_value = *offset;
@@ -3828,7 +3828,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23216 /* "DAFGS" */, 5);
+            CHKIN(__text + 23216 /* "DAFGS" */, 5);
         }
 
         //
@@ -3841,9 +3841,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23216 /* "DAFGS" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23216 /* "DAFGS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -3854,11 +3854,11 @@ public unsafe partial class SpiceLib
             // Make sure that the `current' DAF is still open.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6952 /* "READ" */, 4);
+            DAFSIH(&stfh[p_value - 1], __text + 6952 /* "READ" */, 4);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23216 /* "DAFGS" */, 5);
+                CHKOUT(__text + 23216 /* "DAFGS" */, 5);
                 *p = p_value;
                 *offset = offset_value;
                 return;
@@ -3876,10 +3876,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23216 /* "DAFGS" */, 5);
+            SETMSG(__text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23216 /* "DAFGS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -3888,10 +3888,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23216 /* "DAFGS" */, 5);
+            SETMSG(__text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23216 /* "DAFGS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -3909,7 +3909,7 @@ public unsafe partial class SpiceLib
 
         MOVED(&stsr[offset_value + 1 + p_value * 128 - 129], sumsiz, sum);
 
-        CHKOUT(_text + 23216 /* "DAFGS" */, 5);
+        CHKOUT(__text + 23216 /* "DAFGS" */, 5);
         *p = p_value;
         *offset = offset_value;
         return;
@@ -3918,28 +3918,28 @@ public unsafe partial class SpiceLib
     // $Procedure DAFGN ( DAF, get array name )
     public void DAFGN(byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stthis = (int*)(_state + 40000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        byte* stnr = _state + 120000;
-        int* sthvnr = (int*)(_state + 5120000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        int* namsiz = (int*)(_state + 10284320);
-        int* nd = (int*)(_state + 10284324);
-        int* ni = (int*)(_state + 10285332);
-        int* p = (int*)(_state + 10305360);
-        int* sumsiz = (int*)(_state + 10305368);
-        int* offset = (int*)(_state + 10305380);
-        int _i1 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stthis = (int*)(__state + 40000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        byte* stnr = __state + 120000;
+        int* sthvnr = (int*)(__state + 5120000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        int* namsiz = (int*)(__state + 10284320);
+        int* nd = (int*)(__state + 10284324);
+        int* ni = (int*)(__state + 10285332);
+        int* p = (int*)(__state + 10305360);
+        int* sumsiz = (int*)(__state + 10305368);
+        int* offset = (int*)(__state + 10305380);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int namsiz_value = *namsiz;
         int p_value = *p;
@@ -4131,7 +4131,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23392 /* "DAFGN" */, 5);
+            CHKIN(__text + 23392 /* "DAFGN" */, 5);
         }
 
         //
@@ -4144,9 +4144,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23392 /* "DAFGN" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23392 /* "DAFGN" */, 5);
             *namsiz = namsiz_value;
             *p = p_value;
             *sumsiz = sumsiz_value;
@@ -4159,11 +4159,11 @@ public unsafe partial class SpiceLib
             // Make sure that the `current' DAF is still open.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6952 /* "READ" */, 4);
+            DAFSIH(&stfh[p_value - 1], __text + 6952 /* "READ" */, 4);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23392 /* "DAFGN" */, 5);
+                CHKOUT(__text + 23392 /* "DAFGN" */, 5);
                 *namsiz = namsiz_value;
                 *p = p_value;
                 *sumsiz = sumsiz_value;
@@ -4183,10 +4183,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23392 /* "DAFGN" */, 5);
+            SETMSG(__text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23392 /* "DAFGN" */, 5);
             *namsiz = namsiz_value;
             *p = p_value;
             *sumsiz = sumsiz_value;
@@ -4197,10 +4197,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23392 /* "DAFGN" */, 5);
+            SETMSG(__text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23392 /* "DAFGN" */, 5);
             *namsiz = namsiz_value;
             *p = p_value;
             *sumsiz = sumsiz_value;
@@ -4214,7 +4214,7 @@ public unsafe partial class SpiceLib
         //
         if (!(sthvnr[p_value - 1] != 0))
         {
-            DAFRCR(&stfh[p_value - 1], Arg(&_i1, stthis[p_value - 1] + 1), stnr + (p_value - 1) * 1000, 1000);
+            DAFRCR(&stfh[p_value - 1], Arg(&__i1, stthis[p_value - 1] + 1), stnr + (p_value - 1) * 1000, 1000);
 
             sthvnr[p_value - 1] = 1;
         }
@@ -4233,7 +4233,7 @@ public unsafe partial class SpiceLib
 
         Assign(name, name_len, stnr + (p_value - 1) * 1000 + offset_value + 1 - 1, offset_value + namsiz_value - (offset_value + 1) + 1);
 
-        CHKOUT(_text + 23392 /* "DAFGN" */, 5);
+        CHKOUT(__text + 23392 /* "DAFGN" */, 5);
         *namsiz = namsiz_value;
         *p = p_value;
         *sumsiz = sumsiz_value;
@@ -4244,16 +4244,16 @@ public unsafe partial class SpiceLib
     // $Procedure DAFGH ( DAF, get handle )
     public void DAFGH(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* sthead = (int*)(_state + 10280000);
-        int* p = (int*)(_state + 10305360);
+        int* stfh = (int*)(__state + 0);
+        int* sthead = (int*)(__state + 10280000);
+        int* p = (int*)(__state + 10305360);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int p_value = *p;
 
@@ -4479,7 +4479,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23400 /* "DAFGH" */, 5);
+            CHKIN(__text + 23400 /* "DAFGH" */, 5);
         }
 
         //
@@ -4492,9 +4492,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23400 /* "DAFGH" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23400 /* "DAFGH" */, 5);
             *p = p_value;
             return;
         }
@@ -4504,11 +4504,11 @@ public unsafe partial class SpiceLib
             // Make sure that the `current' DAF is still open.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6952 /* "READ" */, 4);
+            DAFSIH(&stfh[p_value - 1], __text + 6952 /* "READ" */, 4);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23400 /* "DAFGH" */, 5);
+                CHKOUT(__text + 23400 /* "DAFGH" */, 5);
                 *p = p_value;
                 return;
             }
@@ -4516,7 +4516,7 @@ public unsafe partial class SpiceLib
 
         *handle = stfh[p_value - 1];
 
-        CHKOUT(_text + 23400 /* "DAFGH" */, 5);
+        CHKOUT(__text + 23400 /* "DAFGH" */, 5);
         *p = p_value;
         return;
     }
@@ -4524,31 +4524,31 @@ public unsafe partial class SpiceLib
     // $Procedure DAFRS ( DAF, replace summary )
     public void DAFRS(double* sum)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stthis = (int*)(_state + 40000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        double* stsr = (double*)(_state + 5140000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        double* exdc = (double*)(_state + 10280328);
-        double* exsum = (double*)(_state + 10281320);
-        double* newdc = (double*)(_state + 10282312);
-        int* exic = (int*)(_state + 10283308);
-        int* nd = (int*)(_state + 10284324);
-        int* newic = (int*)(_state + 10284328);
-        int* ni = (int*)(_state + 10285332);
-        int* p = (int*)(_state + 10305360);
-        int* sumsiz = (int*)(_state + 10305368);
-        int* offset = (int*)(_state + 10305380);
-        int _i1 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stthis = (int*)(__state + 40000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        double* stsr = (double*)(__state + 5140000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        double* exdc = (double*)(__state + 10280328);
+        double* exsum = (double*)(__state + 10281320);
+        double* newdc = (double*)(__state + 10282312);
+        int* exic = (int*)(__state + 10283308);
+        int* nd = (int*)(__state + 10284324);
+        int* newic = (int*)(__state + 10284328);
+        int* ni = (int*)(__state + 10285332);
+        int* p = (int*)(__state + 10305360);
+        int* sumsiz = (int*)(__state + 10305368);
+        int* offset = (int*)(__state + 10305380);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int p_value = *p;
         int offset_value = *offset;
@@ -4744,7 +4744,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23408 /* "DAFRS" */, 5);
+            CHKIN(__text + 23408 /* "DAFRS" */, 5);
         }
 
         //
@@ -4757,9 +4757,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23408 /* "DAFRS" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23408 /* "DAFRS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -4771,11 +4771,11 @@ public unsafe partial class SpiceLib
             // is open for writing.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6944 /* "WRITE" */, 5);
+            DAFSIH(&stfh[p_value - 1], __text + 6944 /* "WRITE" */, 5);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23408 /* "DAFRS" */, 5);
+                CHKOUT(__text + 23408 /* "DAFRS" */, 5);
                 *p = p_value;
                 *offset = offset_value;
                 return;
@@ -4793,10 +4793,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23408 /* "DAFRS" */, 5);
+            SETMSG(__text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23408 /* "DAFRS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -4805,10 +4805,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23408 /* "DAFRS" */, 5);
+            SETMSG(__text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23408 /* "DAFRS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -4835,7 +4835,7 @@ public unsafe partial class SpiceLib
         DAFUS(sum, nd, ni, newdc, newic);
 
         MOVED(newdc, nd, exdc);
-        MOVEI(newic, Arg(&_i1, *ni - 2), exic);
+        MOVEI(newic, Arg(&__i1, *ni - 2), exic);
         DAFPS(nd, ni, exdc, exic, exsum);
 
         MOVED(exsum, sumsiz, &stsr[offset_value + 1 + p_value * 128 - 129]);
@@ -4845,7 +4845,7 @@ public unsafe partial class SpiceLib
         //
         DAFWDR(&stfh[p_value - 1], &stthis[p_value - 1], &stsr[p_value * 128 - 128]);
 
-        CHKOUT(_text + 23408 /* "DAFRS" */, 5);
+        CHKOUT(__text + 23408 /* "DAFRS" */, 5);
         *p = p_value;
         *offset = offset_value;
         return;
@@ -4854,28 +4854,28 @@ public unsafe partial class SpiceLib
     // $Procedure DAFRN ( DAF, change array name )
     public void DAFRN(byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stthis = (int*)(_state + 40000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        byte* stnr = _state + 120000;
-        int* sthvnr = (int*)(_state + 5120000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        int* namsiz = (int*)(_state + 10284320);
-        int* nd = (int*)(_state + 10284324);
-        int* ni = (int*)(_state + 10285332);
-        int* p = (int*)(_state + 10305360);
-        int* sumsiz = (int*)(_state + 10305368);
-        int* offset = (int*)(_state + 10305380);
-        int _i1 = 0;
+        int* stfh = (int*)(__state + 0);
+        int* stthis = (int*)(__state + 40000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        byte* stnr = __state + 120000;
+        int* sthvnr = (int*)(__state + 5120000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        int* namsiz = (int*)(__state + 10284320);
+        int* nd = (int*)(__state + 10284324);
+        int* ni = (int*)(__state + 10285332);
+        int* p = (int*)(__state + 10305360);
+        int* sumsiz = (int*)(__state + 10305368);
+        int* offset = (int*)(__state + 10305380);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int namsiz_value = *namsiz;
         int p_value = *p;
@@ -5068,7 +5068,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23416 /* "DAFRN" */, 5);
+            CHKIN(__text + 23416 /* "DAFRN" */, 5);
         }
 
         //
@@ -5081,9 +5081,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23416 /* "DAFRN" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23416 /* "DAFRN" */, 5);
             *namsiz = namsiz_value;
             *p = p_value;
             *sumsiz = sumsiz_value;
@@ -5097,11 +5097,11 @@ public unsafe partial class SpiceLib
             // is open for writing.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6944 /* "WRITE" */, 5);
+            DAFSIH(&stfh[p_value - 1], __text + 6944 /* "WRITE" */, 5);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23416 /* "DAFRN" */, 5);
+                CHKOUT(__text + 23416 /* "DAFRN" */, 5);
                 *namsiz = namsiz_value;
                 *p = p_value;
                 *sumsiz = sumsiz_value;
@@ -5121,10 +5121,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23416 /* "DAFRN" */, 5);
+            SETMSG(__text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23416 /* "DAFRN" */, 5);
             *namsiz = namsiz_value;
             *p = p_value;
             *sumsiz = sumsiz_value;
@@ -5135,10 +5135,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23416 /* "DAFRN" */, 5);
+            SETMSG(__text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23416 /* "DAFRN" */, 5);
             *namsiz = namsiz_value;
             *p = p_value;
             *sumsiz = sumsiz_value;
@@ -5152,7 +5152,7 @@ public unsafe partial class SpiceLib
         //
         if (!(sthvnr[p_value - 1] != 0))
         {
-            DAFRCR(&stfh[p_value - 1], Arg(&_i1, stthis[p_value - 1] + 1), stnr + (p_value - 1) * 1000, 1000);
+            DAFRCR(&stfh[p_value - 1], Arg(&__i1, stthis[p_value - 1] + 1), stnr + (p_value - 1) * 1000, 1000);
 
             sthvnr[p_value - 1] = 1;
         }
@@ -5174,9 +5174,9 @@ public unsafe partial class SpiceLib
         //
         // Rewrite the character record.
         //
-        DAFWCR(&stfh[p_value - 1], Arg(&_i1, stthis[p_value - 1] + 1), stnr + (p_value - 1) * 1000, 1000);
+        DAFWCR(&stfh[p_value - 1], Arg(&__i1, stthis[p_value - 1] + 1), stnr + (p_value - 1) * 1000, 1000);
 
-        CHKOUT(_text + 23416 /* "DAFRN" */, 5);
+        CHKOUT(__text + 23416 /* "DAFRN" */, 5);
         *namsiz = namsiz_value;
         *p = p_value;
         *sumsiz = sumsiz_value;
@@ -5187,25 +5187,25 @@ public unsafe partial class SpiceLib
     // $Procedure DAFWS ( DAF, write summary )
     public void DAFWS(double* sum)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stthis = (int*)(_state + 40000);
-        int* stnseg = (int*)(_state + 80000);
-        int* stcurr = (int*)(_state + 100000);
-        double* stsr = (double*)(_state + 5140000);
-        int* sthead = (int*)(_state + 10280000);
-        byte* dafnam = _state + 10280008;
-        int* nd = (int*)(_state + 10284324);
-        int* ni = (int*)(_state + 10285332);
-        int* p = (int*)(_state + 10305360);
-        int* sumsiz = (int*)(_state + 10305368);
-        int* offset = (int*)(_state + 10305380);
+        int* stfh = (int*)(__state + 0);
+        int* stthis = (int*)(__state + 40000);
+        int* stnseg = (int*)(__state + 80000);
+        int* stcurr = (int*)(__state + 100000);
+        double* stsr = (double*)(__state + 5140000);
+        int* sthead = (int*)(__state + 10280000);
+        byte* dafnam = __state + 10280008;
+        int* nd = (int*)(__state + 10284324);
+        int* ni = (int*)(__state + 10285332);
+        int* p = (int*)(__state + 10305360);
+        int* sumsiz = (int*)(__state + 10305368);
+        int* offset = (int*)(__state + 10305380);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int p_value = *p;
         int offset_value = *offset;
@@ -5396,7 +5396,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23424 /* "DAFWS" */, 5);
+            CHKIN(__text + 23424 /* "DAFWS" */, 5);
         }
 
         //
@@ -5409,9 +5409,9 @@ public unsafe partial class SpiceLib
         //
         if (p_value == nil)
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23424 /* "DAFWS" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23424 /* "DAFWS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -5423,11 +5423,11 @@ public unsafe partial class SpiceLib
             // open for writing.
             //
 
-            DAFSIH(&stfh[p_value - 1], _text + 6952 /* "READ" */, 4);
+            DAFSIH(&stfh[p_value - 1], __text + 6952 /* "READ" */, 4);
 
             if (FAILED())
             {
-                CHKOUT(_text + 23424 /* "DAFWS" */, 5);
+                CHKOUT(__text + 23424 /* "DAFWS" */, 5);
                 *p = p_value;
                 *offset = offset_value;
                 return;
@@ -5445,10 +5445,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23424 /* "DAFWS" */, 5);
+            SETMSG(__text + 23224 /* "No array is current; the `next' array is the first array of DAF #" */, 65);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23424 /* "DAFWS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -5457,10 +5457,10 @@ public unsafe partial class SpiceLib
         {
             DAFHFN(&stfh[p_value - 1], dafnam, 255);
 
-            SETMSG(_text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
-            ERRCH(_text + 992 /* "#" */, 1, dafnam, 255);
-            SIGERR(_text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
-            CHKOUT(_text + 23424 /* "DAFWS" */, 5);
+            SETMSG(__text + 23320 /* "No array is current; the `previous' array is the last array of DAF #" */, 68);
+            ERRCH(__text + 992 /* "#" */, 1, dafnam, 255);
+            SIGERR(__text + 23296 /* "SPICE(NOCURRENTARRAY)" */, 21);
+            CHKOUT(__text + 23424 /* "DAFWS" */, 5);
             *p = p_value;
             *offset = offset_value;
             return;
@@ -5483,7 +5483,7 @@ public unsafe partial class SpiceLib
         //
         DAFWDR(&stfh[p_value - 1], &stthis[p_value - 1], &stsr[p_value * 128 - 128]);
 
-        CHKOUT(_text + 23424 /* "DAFWS" */, 5);
+        CHKOUT(__text + 23424 /* "DAFWS" */, 5);
         *p = p_value;
         *offset = offset_value;
         return;
@@ -5492,19 +5492,19 @@ public unsafe partial class SpiceLib
     // $Procedure DAFCS ( DAF, continue search )
     public void DAFCS(int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nil = -1;
-        byte* _state = _state_DAFFA;
-        if (_state == null)
+        byte* __state = _state_DAFFA;
+        if (__state == null)
         {
-            _state = _load_DAFFA();
+            __state = _load_DAFFA();
         }
-        int* stfh = (int*)(_state + 0);
-        int* stpool = (int*)(_state + 10260000);
-        int* sthead = (int*)(_state + 10280000);
-        int* p = (int*)(_state + 10305360);
-        int* prev = (int*)(_state + 10305364);
-        int* fnd = (int*)(_state + 10305376);
+        int* stfh = (int*)(__state + 0);
+        int* stpool = (int*)(__state + 10260000);
+        int* sthead = (int*)(__state + 10280000);
+        int* p = (int*)(__state + 10305360);
+        int* prev = (int*)(__state + 10305364);
+        int* fnd = (int*)(__state + 10305376);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -5672,19 +5672,19 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 23432 /* "DAFCS" */, 5);
+            CHKIN(__text + 23432 /* "DAFCS" */, 5);
         }
 
         //
         // Validate the DAF's handle before going any further. DAFSIH will
         // signal an error if HANDLE doesn't designate an open DAF.
         //
-        DAFSIH(handle, _text + 6952 /* "READ" */, 4);
+        DAFSIH(handle, __text + 6952 /* "READ" */, 4);
         handle_value = *handle;
 
         if (FAILED())
         {
-            CHKOUT(_text + 23432 /* "DAFCS" */, 5);
+            CHKOUT(__text + 23432 /* "DAFCS" */, 5);
             *sthead = sthead_value;
             *p = p_value;
             *prev = prev_value;
@@ -5724,9 +5724,9 @@ public unsafe partial class SpiceLib
         //
         if (!(fnd_value != 0))
         {
-            SETMSG(_text + 23136 /* "No DAF is currently being searched." */, 35);
-            SIGERR(_text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
-            CHKOUT(_text + 23432 /* "DAFCS" */, 5);
+            SETMSG(__text + 23136 /* "No DAF is currently being searched." */, 35);
+            SIGERR(__text + 23176 /* "SPICE(DAFNOSEARCH)" */, 18);
+            CHKOUT(__text + 23432 /* "DAFCS" */, 5);
             *sthead = sthead_value;
             *p = p_value;
             *prev = prev_value;
@@ -5756,7 +5756,7 @@ public unsafe partial class SpiceLib
             sthead_value = p_value;
         }
 
-        CHKOUT(_text + 23432 /* "DAFCS" */, 5);
+        CHKOUT(__text + 23432 /* "DAFCS" */, 5);
         *sthead = sthead_value;
         *p = p_value;
         *prev = prev_value;

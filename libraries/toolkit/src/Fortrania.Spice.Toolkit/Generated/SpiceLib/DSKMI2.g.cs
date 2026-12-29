@@ -785,7 +785,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvrt = 16000002;
         const int maxplt = 32000000;
         const int ixifix = 100007;
@@ -801,7 +801,7 @@ public unsafe partial class SpiceLib
         int vtxlsz = 0;
         int vxlidx = 0;
         int vxpidx = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nv_value = *nv;
         int voxpsz_value = *voxpsz;
@@ -811,78 +811,78 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 40112 /* "DSKMI2" */, 6);
+        CHKIN(__text + 40112 /* "DSKMI2" */, 6);
 
         //
         // Perform error checks on inputs.
         //
         if (*finscl <= 0.0)
         {
-            SETMSG(_text + 40120 /* "Fine voxel scale = #; scale must be positive. Usually scale should be > 1.0." */, 76);
-            ERRDP(_text + 992 /* "#" */, 1, finscl);
-            SIGERR(_text + 40200 /* "SPICE(BADFINEVOXELSCALE)" */, 24);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            SETMSG(__text + 40120 /* "Fine voxel scale = #; scale must be positive. Usually scale should be > 1.0." */, 76);
+            ERRDP(__text + 992 /* "#" */, 1, finscl);
+            SIGERR(__text + 40200 /* "SPICE(BADFINEVOXELSCALE)" */, 24);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
         if (*corscl < 1)
         {
-            SETMSG(_text + 40232 /* "Coarse voxel scale = #; scale must be >= 1." */, 43);
-            ERRINT(_text + 992 /* "#" */, 1, corscl);
-            SIGERR(_text + 40280 /* "SPICE(BADCOARSEVOXSCALE)" */, 24);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            SETMSG(__text + 40232 /* "Coarse voxel scale = #; scale must be >= 1." */, 43);
+            ERRINT(__text + 992 /* "#" */, 1, corscl);
+            SIGERR(__text + 40280 /* "SPICE(BADCOARSEVOXSCALE)" */, 24);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
         if ((nv_value < 3) || (nv_value > maxvrt))
         {
-            SETMSG(_text + 40312 /* "Vertex count NV = #; count must be in the range 3:#." */, 52);
-            ERRINT(_text + 992 /* "#" */, 1, nv);
+            SETMSG(__text + 40312 /* "Vertex count NV = #; count must be in the range 3:#." */, 52);
+            ERRINT(__text + 992 /* "#" */, 1, nv);
             nv_value = *nv;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxvrt));
-            SIGERR(_text + 40368 /* "SPICE(BADVERTEXCOUNT)" */, 21);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxvrt));
+            SIGERR(__text + 40368 /* "SPICE(BADVERTEXCOUNT)" */, 21);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
         if ((*np < 1) || (*np > maxplt))
         {
-            SETMSG(_text + 40392 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
-            ERRINT(_text + 992 /* "#" */, 1, np);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxplt));
-            SIGERR(_text + 40448 /* "SPICE(BADPLATECOUNT)" */, 20);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            SETMSG(__text + 40392 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
+            ERRINT(__text + 992 /* "#" */, 1, np);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxplt));
+            SIGERR(__text + 40448 /* "SPICE(BADPLATECOUNT)" */, 20);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
         if (*worksz < (*np + 1))
         {
-            SETMSG(_text + 40472 /* "Workspace size = #; size is too small to hold all voxel-plate associations. Size should be at least # * (average number of voxels intersected by each plate)." */, 157);
-            ERRINT(_text + 992 /* "#" */, 1, worksz);
-            ERRINT(_text + 992 /* "#" */, 1, np);
-            SIGERR(_text + 40632 /* "SPICE(WORKSPACETOOSMALL)" */, 24);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            SETMSG(__text + 40472 /* "Workspace size = #; size is too small to hold all voxel-plate associations. Size should be at least # * (average number of voxels intersected by each plate)." */, 157);
+            ERRINT(__text + 992 /* "#" */, 1, worksz);
+            ERRINT(__text + 992 /* "#" */, 1, np);
+            SIGERR(__text + 40632 /* "SPICE(WORKSPACETOOSMALL)" */, 24);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
         if (voxpsz_value < 1)
         {
-            SETMSG(_text + 40664 /* "Voxel-pointer array size = #; size is too small to hold all voxel-plate list pointers. Size should be at least # * (number of non-empty coarse voxels)." */, 151);
-            ERRINT(_text + 992 /* "#" */, 1, voxpsz);
+            SETMSG(__text + 40664 /* "Voxel-pointer array size = #; size is too small to hold all voxel-plate list pointers. Size should be at least # * (number of non-empty coarse voxels)." */, 151);
+            ERRINT(__text + 992 /* "#" */, 1, voxpsz);
             voxpsz_value = *voxpsz;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, Pow(*corscl, 3)));
-            SIGERR(_text + 40816 /* "SPICE(PTRARRAYTOOSMALL)" */, 23);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, Pow(*corscl, 3)));
+            SIGERR(__text + 40816 /* "SPICE(PTRARRAYTOOSMALL)" */, 23);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
         if (*voxlsz < (*np + 1))
         {
-            SETMSG(_text + 40840 /* "Voxel-plate list array size = #; size is too small to hold all voxel-plate associations. Size should be at least # * (average number of voxels intersected by each plate)." */, 170);
-            ERRINT(_text + 992 /* "#" */, 1, voxlsz);
-            ERRINT(_text + 992 /* "#" */, 1, np);
-            SIGERR(_text + 41016 /* "SPICE(PLATELISTTOOSMALL)" */, 24);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            SETMSG(__text + 40840 /* "Voxel-plate list array size = #; size is too small to hold all voxel-plate associations. Size should be at least # * (average number of voxels intersected by each plate)." */, 170);
+            ERRINT(__text + 992 /* "#" */, 1, voxlsz);
+            ERRINT(__text + 992 /* "#" */, 1, np);
+            SIGERR(__text + 41016 /* "SPICE(PLATELISTTOOSMALL)" */, 24);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
@@ -923,11 +923,11 @@ public unsafe partial class SpiceLib
 
         if (*spxisz < reqsiz)
         {
-            SETMSG(_text + 41048 /* "Integer spatial index size = #; size must be at least #." */, 56);
-            ERRINT(_text + 992 /* "#" */, 1, spxisz);
-            ERRINT(_text + 992 /* "#" */, 1, &reqsiz);
-            SIGERR(_text + 41112 /* "SPICE(INTINDEXTOOSMALL)" */, 23);
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            SETMSG(__text + 41048 /* "Integer spatial index size = #; size must be at least #." */, 56);
+            ERRINT(__text + 992 /* "#" */, 1, spxisz);
+            ERRINT(__text + 992 /* "#" */, 1, &reqsiz);
+            SIGERR(__text + 41112 /* "SPICE(INTINDEXTOOSMALL)" */, 23);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
@@ -959,7 +959,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+            CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
             return;
         }
 
@@ -971,8 +971,8 @@ public unsafe partial class SpiceLib
         //
         nshift = voxpsz_value - spaixi[4];
 
-        int _last1 = spaixi[5];
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = spaixi[5];
+        for (i = 1; i <= __last1; i += 1)
         {
             j = vxlidx - 1 + i;
 
@@ -1013,7 +1013,7 @@ public unsafe partial class SpiceLib
             spaixi[6] = 0;
         }
 
-        CHKOUT(_text + 40112 /* "DSKMI2" */, 6);
+        CHKOUT(__text + 40112 /* "DSKMI2" */, 6);
         return;
     }
 }

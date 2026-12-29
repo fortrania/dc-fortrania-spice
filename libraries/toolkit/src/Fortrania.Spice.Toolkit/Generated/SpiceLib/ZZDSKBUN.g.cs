@@ -288,41 +288,41 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int keysgr = 2;
         const int latsys = 1;
         const int recsys = 3;
         const int pdtsys = 4;
         const int maxhit = 1000;
         double dist = 0;
-        byte* _locals = _region.Start + 352;
+        byte* __locals = _region.Start + 352;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[208];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[208];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 560;
+        byte* __large = _region.Start + 560;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[76000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[76000];
+            __large = __largeOnStack;
         }
-        double* segpt = (double*)_locals;
+        double* segpt = (double*)__locals;
         double sgmarg = 0;
-        double* sgxbuf = (double*)_large;
-        double* verts = (double*)(_locals + 24);
-        double* vtemp = (double*)(_locals + 96);
-        double* xform = (double*)(_locals + 120);
+        double* sgxbuf = (double*)__large;
+        double* verts = (double*)(__locals + 24);
+        double* vtemp = (double*)(__locals + 96);
+        double* xform = (double*)(__locals + 120);
         int corsys = 0;
         int dtype = 0;
         int i = 0;
         int j = 0;
         int nhit = 0;
-        int* plate = (int*)(_locals + 192);
+        int* plate = (int*)(__locals + 192);
         int plid = 0;
         int prvfrm = 0;
         int segfid = 0;
-        int* sghit = (int*)(_large + 72000);
+        int* sghit = (int*)(__large + 72000);
         int surfce = 0;
         int winner = 0;
         int bodyok = 0;
@@ -332,7 +332,7 @@ public unsafe partial class SpiceLib
         int surfok = 0;
         int timeok = 0;
         int xfnd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bodyid_value = *bodyid;
         int nsurf_value = *nsurf;
@@ -353,25 +353,25 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+        _CHKIN_core(__text + 164024 /* "ZZDSKBUN" */, 8);
 
         //
         // Check the incoming segment count.
         //
         if (nseg_value <= 0)
         {
-            SETMSG(_text + 164040 /* "Input segment list was empty. This may be due to no DSKs containing data for body # having been loaded." */, 103);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
+            SETMSG(__text + 164040 /* "Input segment list was empty. This may be due to no DSKs containing data for body # having been loaded." */, 103);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
             bodyid_value = *bodyid;
-            SIGERR(_text + 164144 /* "SPICE(NODSKSEGMENTS)" */, 20);
-            _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+            SIGERR(__text + 164144 /* "SPICE(NODSKSEGMENTS)" */, 20);
+            _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
             return;
         }
 
         //
         // Get the segment margin from the tolerance database.
         //
-        DSKGTL(Arg(&_i1, keysgr), &sgmarg);
+        DSKGTL(Arg(&__i1, keysgr), &sgmarg);
 
         //
         // Indicate we haven't yet seen a segment frame different
@@ -397,8 +397,8 @@ public unsafe partial class SpiceLib
         nhit = 0;
         prvfrm = 0;
 
-        int _last1 = nseg_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nseg_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // BODYOK indicates whether the input body ID matches that
@@ -473,7 +473,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                            _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                             return;
                         }
 
@@ -520,28 +520,28 @@ public unsafe partial class SpiceLib
 
                     if (corsys == latsys)
                     {
-                        ZZINLAT(segpt, &dskbuf[i * 24 - 8], &sgmarg, Arg(&_i1, 0), &inside);
+                        ZZINLAT(segpt, &dskbuf[i * 24 - 8], &sgmarg, Arg(&__i1, 0), &inside);
                     }
                     else if (corsys == recsys)
                     {
-                        _ZZINREC_core(segpt, &dskbuf[i * 24 - 8], &sgmarg, Arg(&_i1, 0), &inside);
+                        _ZZINREC_core(segpt, &dskbuf[i * 24 - 8], &sgmarg, Arg(&__i1, 0), &inside);
                     }
                     else if (corsys == pdtsys)
                     {
-                        ZZINPDT(segpt, &dskbuf[i * 24 - 8], &dskbuf[i * 24 - 18], &sgmarg, Arg(&_i1, 0), &inside);
+                        ZZINPDT(segpt, &dskbuf[i * 24 - 8], &dskbuf[i * 24 - 18], &sgmarg, Arg(&__i1, 0), &inside);
                     }
                     else
                     {
-                        SETMSG(_text + 42416 /* "Coordinate system # is not supported." */, 37);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &corsys);
-                        SIGERR(_text + 164168 /* "SPICE(BADCOORDSYS)" */, 18);
-                        _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                        SETMSG(__text + 42416 /* "Coordinate system # is not supported." */, 37);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &corsys);
+                        SIGERR(__text + 164168 /* "SPICE(BADCOORDSYS)" */, 18);
+                        _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                         return;
                     }
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                        _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                         return;
                     }
 
@@ -554,10 +554,10 @@ public unsafe partial class SpiceLib
                         //
                         if (nhit == maxhit)
                         {
-                            SETMSG(_text + 164192 /* "Too many segments contain the input point. Buffer size is #." */, 60);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxhit));
-                            SIGERR(_text + 164256 /* "SPICE(TOOMANYHITS)" */, 18);
-                            _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                            SETMSG(__text + 164192 /* "Too many segments contain the input point. Buffer size is #." */, 60);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxhit));
+                            SIGERR(__text + 164256 /* "SPICE(TOOMANYHITS)" */, 18);
+                            _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                             return;
                         }
 
@@ -567,7 +567,7 @@ public unsafe partial class SpiceLib
                         //
                         // Save the frame transformation for this segment.
                         //
-                        MOVED(xform, Arg(&_i1, 9), &sgxbuf[nhit * 9 - 9]);
+                        MOVED(xform, Arg(&__i1, 9), &sgxbuf[nhit * 9 - 9]);
                     }
                 }
 
@@ -587,16 +587,16 @@ public unsafe partial class SpiceLib
         //
         if (nhit == 0)
         {
-            SETMSG(_text + 164280 /* "Input point (# # #) in frame # does not lie inside any segment for the specified body (#) and surfaces." */, 103);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &point[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &point[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &point[2]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, fixfid);
+            SETMSG(__text + 164280 /* "Input point (# # #) in frame # does not lie inside any segment for the specified body (#) and surfaces." */, 103);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &point[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &point[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &point[2]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, fixfid);
             fixfid_value = *fixfid;
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
             bodyid_value = *bodyid;
-            SIGERR(_text + 164384 /* "SPICE(POINTNOTINSEGMENT)" */, 24);
-            _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+            SIGERR(__text + 164384 /* "SPICE(POINTNOTINSEGMENT)" */, 24);
+            _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
             return;
         }
 
@@ -631,7 +631,7 @@ public unsafe partial class SpiceLib
                     // Here I is an index in the hit list and J is
                     // an index in the input arrays.
                     //
-                    MOVED(&sgxbuf[i * 9 - 9], Arg(&_i1, 9), xform);
+                    MOVED(&sgxbuf[i * 9 - 9], Arg(&__i1, 9), xform);
 
                     _MXV_core(xform, point, segpt);
 
@@ -661,7 +661,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                    _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                     return;
                 }
 
@@ -674,7 +674,7 @@ public unsafe partial class SpiceLib
                     _PLTNRM_core(&verts[0], &verts[3], &verts[6], normal);
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                        _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                         return;
                     }
 
@@ -690,16 +690,16 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 164416 /* "Segment type is #; this type is not currently supported." */, 56);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                SETMSG(__text + 164416 /* "Segment type is #; this type is not currently supported." */, 56);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                 return;
             }
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+                _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
                 return;
             }
 
@@ -742,7 +742,7 @@ public unsafe partial class SpiceLib
                 // The segment frame and input frame differ. The normal
                 // vector must be converted back to the input frame.
                 //
-                MOVED(&sgxbuf[winner * 9 - 9], Arg(&_i1, 9), xform);
+                MOVED(&sgxbuf[winner * 9 - 9], Arg(&__i1, 9), xform);
 
                 _MTXV_core(xform, normal, vtemp);
                 VEQU(vtemp, normal);
@@ -754,20 +754,20 @@ public unsafe partial class SpiceLib
             // The input point was not legitimate; otherwise we
             // would have found a solution.
             //
-            SETMSG(_text + 164480 /* "Input point (# # #) in frame # does not lie on the surface contained in any segment for the specified body (#) and surfaces." */, 124);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &point[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &point[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &point[2]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, fixfid);
+            SETMSG(__text + 164480 /* "Input point (# # #) in frame # does not lie on the surface contained in any segment for the specified body (#) and surfaces." */, 124);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &point[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &point[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &point[2]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, fixfid);
             fixfid_value = *fixfid;
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
             bodyid_value = *bodyid;
-            SIGERR(_text + 164608 /* "SPICE(POINTOFFSURFACE)" */, 22);
-            _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+            SIGERR(__text + 164608 /* "SPICE(POINTOFFSURFACE)" */, 22);
+            _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 164024 /* "ZZDSKBUN" */, 8);
+        _CHKOUT_core(__text + 164024 /* "ZZDSKBUN" */, 8);
         return;
     }
 
@@ -775,14 +775,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKBUN_scoped(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* point, double* normal)
     {
         // ZZDSKBUN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKBUN_core(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, point, normal);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

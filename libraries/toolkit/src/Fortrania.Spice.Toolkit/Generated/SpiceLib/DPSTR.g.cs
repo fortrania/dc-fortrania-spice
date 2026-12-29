@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DPSTR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(472);
-        double* power = (double*)(_state + 0);
-        double* ipower = (double*)(_state + 144);
-        byte* digits = _state + 288;
-        double* values = (double*)(_state + 304);
-        byte* vaxexp = _state + 384;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(472);
+        double* power = (double*)(__state + 0);
+        double* ipower = (double*)(__state + 144);
+        byte* digits = __state + 288;
+        double* values = (double*)(__state + 304);
+        byte* vaxexp = __state + 384;
         power[0] = 1.0;
         power[1] = 10.0;
         power[2] = 100.0;
@@ -95,49 +95,49 @@ public unsafe partial class SpiceLib
         values[7] = 7.0;
         values[8] = 8.0;
         values[9] = 9.0;
-        Assign(vaxexp, 2, _text + 39096 /* "00" */, 2);
-        Assign(vaxexp + 2, 2, _text + 39104 /* "01" */, 2);
-        Assign(vaxexp + 4, 2, _text + 39112 /* "02" */, 2);
-        Assign(vaxexp + 6, 2, _text + 39120 /* "03" */, 2);
-        Assign(vaxexp + 8, 2, _text + 39128 /* "04" */, 2);
-        Assign(vaxexp + 10, 2, _text + 39136 /* "05" */, 2);
-        Assign(vaxexp + 12, 2, _text + 39144 /* "06" */, 2);
-        Assign(vaxexp + 14, 2, _text + 39152 /* "07" */, 2);
-        Assign(vaxexp + 16, 2, _text + 39160 /* "08" */, 2);
-        Assign(vaxexp + 18, 2, _text + 39168 /* "09" */, 2);
-        Assign(vaxexp + 20, 2, _text + 39176 /* "10" */, 2);
-        Assign(vaxexp + 22, 2, _text + 39184 /* "11" */, 2);
-        Assign(vaxexp + 24, 2, _text + 39192 /* "12" */, 2);
-        Assign(vaxexp + 26, 2, _text + 39200 /* "13" */, 2);
-        Assign(vaxexp + 28, 2, _text + 39208 /* "14" */, 2);
-        Assign(vaxexp + 30, 2, _text + 39216 /* "15" */, 2);
-        Assign(vaxexp + 32, 2, _text + 39224 /* "16" */, 2);
-        Assign(vaxexp + 34, 2, _text + 39232 /* "17" */, 2);
-        Assign(vaxexp + 36, 2, _text + 39240 /* "18" */, 2);
-        Assign(vaxexp + 38, 2, _text + 39248 /* "19" */, 2);
-        Assign(vaxexp + 40, 2, _text + 39256 /* "20" */, 2);
-        Assign(vaxexp + 42, 2, _text + 39264 /* "21" */, 2);
-        Assign(vaxexp + 44, 2, _text + 39272 /* "22" */, 2);
-        Assign(vaxexp + 46, 2, _text + 39280 /* "23" */, 2);
-        Assign(vaxexp + 48, 2, _text + 39288 /* "24" */, 2);
-        Assign(vaxexp + 50, 2, _text + 39296 /* "25" */, 2);
-        Assign(vaxexp + 52, 2, _text + 39304 /* "26" */, 2);
-        Assign(vaxexp + 54, 2, _text + 39312 /* "27" */, 2);
-        Assign(vaxexp + 56, 2, _text + 39320 /* "28" */, 2);
-        Assign(vaxexp + 58, 2, _text + 39328 /* "29" */, 2);
-        Assign(vaxexp + 60, 2, _text + 39336 /* "30" */, 2);
-        Assign(vaxexp + 62, 2, _text + 39344 /* "31" */, 2);
-        Assign(vaxexp + 64, 2, _text + 39352 /* "32" */, 2);
-        Assign(vaxexp + 66, 2, _text + 39360 /* "33" */, 2);
-        Assign(vaxexp + 68, 2, _text + 39368 /* "34" */, 2);
-        Assign(vaxexp + 70, 2, _text + 39376 /* "35" */, 2);
-        Assign(vaxexp + 72, 2, _text + 39384 /* "36" */, 2);
-        Assign(vaxexp + 74, 2, _text + 39392 /* "37" */, 2);
-        Assign(vaxexp + 76, 2, _text + 39400 /* "38" */, 2);
-        Assign(vaxexp + 78, 2, _text + 39408 /* "39" */, 2);
-        Assign(vaxexp + 80, 2, _text + 39416 /* "40" */, 2);
-        _state_DPSTR = _state;
-        return _state;
+        Assign(vaxexp, 2, __text + 39096 /* "00" */, 2);
+        Assign(vaxexp + 2, 2, __text + 39104 /* "01" */, 2);
+        Assign(vaxexp + 4, 2, __text + 39112 /* "02" */, 2);
+        Assign(vaxexp + 6, 2, __text + 39120 /* "03" */, 2);
+        Assign(vaxexp + 8, 2, __text + 39128 /* "04" */, 2);
+        Assign(vaxexp + 10, 2, __text + 39136 /* "05" */, 2);
+        Assign(vaxexp + 12, 2, __text + 39144 /* "06" */, 2);
+        Assign(vaxexp + 14, 2, __text + 39152 /* "07" */, 2);
+        Assign(vaxexp + 16, 2, __text + 39160 /* "08" */, 2);
+        Assign(vaxexp + 18, 2, __text + 39168 /* "09" */, 2);
+        Assign(vaxexp + 20, 2, __text + 39176 /* "10" */, 2);
+        Assign(vaxexp + 22, 2, __text + 39184 /* "11" */, 2);
+        Assign(vaxexp + 24, 2, __text + 39192 /* "12" */, 2);
+        Assign(vaxexp + 26, 2, __text + 39200 /* "13" */, 2);
+        Assign(vaxexp + 28, 2, __text + 39208 /* "14" */, 2);
+        Assign(vaxexp + 30, 2, __text + 39216 /* "15" */, 2);
+        Assign(vaxexp + 32, 2, __text + 39224 /* "16" */, 2);
+        Assign(vaxexp + 34, 2, __text + 39232 /* "17" */, 2);
+        Assign(vaxexp + 36, 2, __text + 39240 /* "18" */, 2);
+        Assign(vaxexp + 38, 2, __text + 39248 /* "19" */, 2);
+        Assign(vaxexp + 40, 2, __text + 39256 /* "20" */, 2);
+        Assign(vaxexp + 42, 2, __text + 39264 /* "21" */, 2);
+        Assign(vaxexp + 44, 2, __text + 39272 /* "22" */, 2);
+        Assign(vaxexp + 46, 2, __text + 39280 /* "23" */, 2);
+        Assign(vaxexp + 48, 2, __text + 39288 /* "24" */, 2);
+        Assign(vaxexp + 50, 2, __text + 39296 /* "25" */, 2);
+        Assign(vaxexp + 52, 2, __text + 39304 /* "26" */, 2);
+        Assign(vaxexp + 54, 2, __text + 39312 /* "27" */, 2);
+        Assign(vaxexp + 56, 2, __text + 39320 /* "28" */, 2);
+        Assign(vaxexp + 58, 2, __text + 39328 /* "29" */, 2);
+        Assign(vaxexp + 60, 2, __text + 39336 /* "30" */, 2);
+        Assign(vaxexp + 62, 2, __text + 39344 /* "31" */, 2);
+        Assign(vaxexp + 64, 2, __text + 39352 /* "32" */, 2);
+        Assign(vaxexp + 66, 2, __text + 39360 /* "33" */, 2);
+        Assign(vaxexp + 68, 2, __text + 39368 /* "34" */, 2);
+        Assign(vaxexp + 70, 2, __text + 39376 /* "35" */, 2);
+        Assign(vaxexp + 72, 2, __text + 39384 /* "36" */, 2);
+        Assign(vaxexp + 74, 2, __text + 39392 /* "37" */, 2);
+        Assign(vaxexp + 76, 2, __text + 39400 /* "38" */, 2);
+        Assign(vaxexp + 78, 2, __text + 39408 /* "39" */, 2);
+        Assign(vaxexp + 80, 2, __text + 39416 /* "40" */, 2);
+        _state_DPSTR = __state;
+        return __state;
     }
 
     // $Procedure DPSTR ( Double Precision Number to Character )
@@ -436,18 +436,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mostdg = 14;
-        byte* _state = _state_DPSTR;
-        if (_state == null)
+        byte* __state = _state_DPSTR;
+        if (__state == null)
         {
-            _state = _load_DPSTR();
+            __state = _load_DPSTR();
         }
-        double* power = (double*)(_state + 0);
-        double* ipower = (double*)(_state + 144);
-        byte* digits = _state + 288;
-        double* values = (double*)(_state + 304);
-        byte* vaxexp = _state + 384;
+        double* power = (double*)(__state + 0);
+        double* ipower = (double*)(__state + 144);
+        byte* digits = __state + 288;
+        double* values = (double*)(__state + 304);
+        byte* vaxexp = __state + 384;
         double copy = 0;
         int postn = 0;
         int expont = 0;
@@ -456,15 +456,15 @@ public unsafe partial class SpiceLib
         int i = 0;
         int k = 0;
         int last = 0;
-        byte* _locals = _region.Start + 378488;
+        byte* __locals = _region.Start + 378488;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* expc = _locals;
-        byte* zero = _locals + 20;
-        byte* numstr = _locals + 48;
+        byte* expc = __locals;
+        byte* zero = __locals + 20;
+        byte* numstr = __locals + 48;
 
         //
         // Transfer X to the local variable COPY and leave X alone for the
@@ -475,7 +475,7 @@ public unsafe partial class SpiceLib
         //
         // Wipe out anything sitting in NUMSTR
         //
-        Assign(numstr, 32, _text + 488 /* " " */, 1);
+        Assign(numstr, 32, __text + 488 /* " " */, 1);
 
         //
         // At least 1 significant digit is required.  The most allowed is 14.
@@ -503,8 +503,8 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            Assign(zero, 28, _text + 39424 /* " 0.0000000000000000000000000" */, 28);
-            Concat(numstr, 32).Add(zero, maxsig + 2).Add(_text + 39456 /* "E+00" */, 4).Pad();
+            Assign(zero, 28, __text + 39424 /* " 0.0000000000000000000000000" */, 28);
+            Concat(numstr, 32).Add(zero, maxsig + 2).Add(__text + 39456 /* "E+00" */, 4).Pad();
 
             Assign(@string, string_len, numstr, 32);
             return;
@@ -610,12 +610,12 @@ public unsafe partial class SpiceLib
         //
         if (expont >= 0)
         {
-            Assign(numstr + postn - 1, 32 - postn + 1, _text + 39464 /* "E+" */, 2);
+            Assign(numstr + postn - 1, 32 - postn + 1, __text + 39464 /* "E+" */, 2);
         }
         else
         {
             expont = -expont;
-            Assign(numstr + postn - 1, 32 - postn + 1, _text + 39472 /* "E-" */, 2);
+            Assign(numstr + postn - 1, 32 - postn + 1, __text + 39472 /* "E-" */, 2);
         }
 
         postn = postn + 2;
@@ -645,14 +645,14 @@ public unsafe partial class SpiceLib
     private void _DPSTR_scoped(double* x, int* sigdig, byte* @string, int string_len)
     {
         // DPSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DPSTR_core(x, sigdig, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

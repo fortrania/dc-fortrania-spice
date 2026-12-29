@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZVRTPLT()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        _state_ZZVRTPLT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16);
+        _state_ZZVRTPLT = __state;
+        return __state;
     }
 
     // $Procedure  ZZVRTPLT  ( create vertex-plate mapping )
@@ -273,16 +273,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZVRTPLT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZVRTPLT;
+        if (__state == null)
         {
-            _state = _load_ZZVRTPLT();
+            __state = _load_ZZVRTPLT();
         }
-        int* i = (int*)(_state + 0);
-        int* j = (int*)(_state + 4);
-        int* ncell = (int*)(_state + 8);
-        int _i1 = 0;
+        int* i = (int*)(__state + 0);
+        int* j = (int*)(__state + 4);
+        int* ncell = (int*)(__state + 8);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int np_value = *np;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -298,48 +298,48 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 257608 /* "ZZVRTPLT" */, 8);
+        CHKIN(__text + 257608 /* "ZZVRTPLT" */, 8);
 
         if (*nv < 1)
         {
-            SETMSG(_text + 257624 /* "Vertex count NV = #; count must be positive.be positive." */, 56);
-            ERRINT(_text + 992 /* "#" */, 1, nv);
-            SIGERR(_text + 40368 /* "SPICE(BADVERTEXCOUNT)" */, 21);
-            CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+            SETMSG(__text + 257624 /* "Vertex count NV = #; count must be positive.be positive." */, 56);
+            ERRINT(__text + 992 /* "#" */, 1, nv);
+            SIGERR(__text + 40368 /* "SPICE(BADVERTEXCOUNT)" */, 21);
+            CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
             *j = j_value;
             return;
         }
 
         if (np_value < 1)
         {
-            SETMSG(_text + 257688 /* "Plate count NP = #; count must be positive.be positive." */, 55);
-            ERRINT(_text + 992 /* "#" */, 1, np);
+            SETMSG(__text + 257688 /* "Plate count NP = #; count must be positive.be positive." */, 55);
+            ERRINT(__text + 992 /* "#" */, 1, np);
             np_value = *np;
-            SIGERR(_text + 40448 /* "SPICE(BADPLATECOUNT)" */, 20);
-            CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+            SIGERR(__text + 40448 /* "SPICE(BADPLATECOUNT)" */, 20);
+            CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
             *j = j_value;
             return;
         }
 
         if (*cellsz < 3 * np_value)
         {
-            SETMSG(_text + 257744 /* "Cell array size CELLSZ = #; size must be >= 3*NP. NP is the plate count #." */, 74);
-            ERRINT(_text + 992 /* "#" */, 1, cellsz);
-            ERRINT(_text + 992 /* "#" */, 1, np);
+            SETMSG(__text + 257744 /* "Cell array size CELLSZ = #; size must be >= 3*NP. NP is the plate count #." */, 74);
+            ERRINT(__text + 992 /* "#" */, 1, cellsz);
+            ERRINT(__text + 992 /* "#" */, 1, np);
             np_value = *np;
-            SIGERR(_text + 152600 /* "SPICE(CELLARRAYTOOSMALL)" */, 24);
-            CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+            SIGERR(__text + 152600 /* "SPICE(CELLARRAYTOOSMALL)" */, 24);
+            CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
             *j = j_value;
             return;
         }
 
         if (*maxlst < (*nv + 3 * np_value))
         {
-            SETMSG(_text + 257824 /* "Plate list array size MAXPLT = #; size must be >= 3*NP + NV, which is #. (NV = vertex count, NP = plate count.)" */, 111);
-            ERRINT(_text + 992 /* "#" */, 1, maxlst);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, 3 * np_value + *nv));
-            SIGERR(_text + 41016 /* "SPICE(PLATELISTTOOSMALL)" */, 24);
-            CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+            SETMSG(__text + 257824 /* "Plate list array size MAXPLT = #; size must be >= 3*NP + NV, which is #. (NV = vertex count, NP = plate count.)" */, 111);
+            ERRINT(__text + 992 /* "#" */, 1, maxlst);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, 3 * np_value + *nv));
+            SIGERR(__text + 41016 /* "SPICE(PLATELISTTOOSMALL)" */, 24);
+            CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
             *j = j_value;
             return;
         }
@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+            CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
             *j = j_value;
             return;
         }
@@ -360,8 +360,8 @@ public unsafe partial class SpiceLib
         // Loop over all plate IDS. Add each plate/vertex
         // combination to the linked list.
         //
-        int _last1 = np_value;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = np_value;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+                    CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
                     *j = j_value;
                     return;
                 }
@@ -406,7 +406,7 @@ public unsafe partial class SpiceLib
         //
         // Standard SPICE error handling.
         //
-        CHKOUT(_text + 257608 /* "ZZVRTPLT" */, 8);
+        CHKOUT(__text + 257608 /* "ZZVRTPLT" */, 8);
         *j = j_value;
         return;
     }

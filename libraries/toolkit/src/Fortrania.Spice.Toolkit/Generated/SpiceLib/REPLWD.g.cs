@@ -215,14 +215,14 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* @short = _locals;
+        byte* @short = __locals;
         int begin = 0;
         int i = 0;
         int j = 0;
@@ -260,7 +260,7 @@ public unsafe partial class SpiceLib
         // Now insert only the non-blank part of the replacement string.
         // If the replacement string is blank, don't insert anything.
         //
-        if (!IsEqual(@new, new_len, _text + 488 /* " " */, 1))
+        if (!IsEqual(@new, new_len, __text + 488 /* " " */, 1))
         {
             f = FRSTNB(@new, new_len);
             l = LASTNB(@new, new_len);
@@ -342,7 +342,7 @@ public unsafe partial class SpiceLib
                 //
                 if (i <= outstr_len)
                 {
-                    Assign(outstr + i - 1, outstr_len - i + 1, _text + 488 /* " " */, 1);
+                    Assign(outstr + i - 1, outstr_len - i + 1, __text + 488 /* " " */, 1);
                 }
             }
         }
@@ -354,14 +354,14 @@ public unsafe partial class SpiceLib
     private void _REPLWD_scoped(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
         // REPLWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPLWD_core(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

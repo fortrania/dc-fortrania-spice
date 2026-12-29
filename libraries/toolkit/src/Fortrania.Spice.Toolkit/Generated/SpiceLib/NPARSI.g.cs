@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NPARSI()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* first = (int*)(_state + 16);
+        byte* __state = _stateMemory.Allocate(24);
+        int* first = (int*)(__state + 16);
         first[0] = 1;
-        _state_NPARSI = _state;
-        return _state;
+        _state_NPARSI = __state;
+        return __state;
     }
 
     // $Procedure NPARSI ( Integer parsing of a character string)
@@ -285,15 +285,15 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_NPARSI;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_NPARSI;
+        if (__state == null)
         {
-            _state = _load_NPARSI();
+            __state = _load_NPARSI();
         }
-        double* xmnint = (double*)(_state + 0);
-        double* xmxint = (double*)(_state + 8);
-        int* first = (int*)(_state + 16);
+        double* xmnint = (double*)(__state + 0);
+        double* xmxint = (double*)(__state + 8);
+        int* first = (int*)(__state + 16);
         double x = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double xmnint_value = *xmnint;
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
             if ((Math.Truncate(x) < xmnint_value) || (Math.Truncate(x) > xmxint_value))
             {
                 *pnter = 1;
-                Assign(error, error_len, _text + 86008 /* "NPARSI: Value entered is beyond the bounds of representable integers." */, 69);
+                Assign(error, error_len, __text + 86008 /* "NPARSI: Value entered is beyond the bounds of representable integers." */, 69);
             }
             else
             {

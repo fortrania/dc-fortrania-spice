@@ -33,9 +33,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DISPLY()
     {
-        byte* _state = _stateMemory.Allocate(36001376);
-        _state_DISPLY = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(36001376);
+        _state_DISPLY = __state;
+        return __state;
     }
 
     // $Procedure DISPLY ( BRIEF Display Summary )
@@ -189,59 +189,59 @@ public unsafe partial class BriefMain
         // version of brief to run under cygwin.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxbod = 100000;
-        byte* _state = _state_DISPLY;
-        if (_state == null)
+        byte* __state = _state_DISPLY;
+        if (__state == null)
         {
-            _state = _load_DISPLY();
+            __state = _load_DISPLY();
         }
-        byte* header = _state + 0;
-        byte* line = _state + 264;
-        byte* rest = _state + 400;
-        byte* p1 = _state + 536;
-        byte* p2 = _state + 544;
-        byte* wd = _state + 552;
-        byte* timlbl = _state + 560;
-        byte* timstr = _state + 568;
-        byte* name = _state + 632;
-        byte* names = _state + 696;
-        byte* sname = _state + 6401080;
-        double* sstart = (double*)(_state + 6401144);
-        double* sstop = (double*)(_state + 14401144);
-        int* obj1 = (int*)(_state + 22401144);
-        int* obj2 = (int*)(_state + 26401144);
-        int* iorder = (int*)(_state + 30401144);
-        int* stotal = (int*)(_state + 34401144);
-        double* filwin = (double*)(_state + 34401152);
-        double* lstwin = (double*)(_state + 35201200);
-        int* b = (int*)(_state + 36001248);
-        int* e = (int*)(_state + 36001252);
-        int* i = (int*)(_state + 36001256);
-        int* j = (int*)(_state + 36001260);
-        int* n1 = (int*)(_state + 36001264);
-        int* n2 = (int*)(_state + 36001268);
-        int* ngroup = (int*)(_state + 36001272);
-        int* nlines = (int*)(_state + 36001276);
-        int* nobj = (int*)(_state + 36001280);
-        int* npline = (int*)(_state + 36001284);
-        int* obj = (int*)(_state + 36001288);
-        int* objtmp = (int*)(_state + 36001296);
-        int* @object = (int*)(_state + 36001304);
-        int* objct2 = (int*)(_state + 36001316);
-        int* objn = (int*)(_state + 36001328);
-        int* remain = (int*)(_state + 36001336);
-        int* s = (int*)(_state + 36001340);
-        int* size = (int*)(_state + 36001344);
-        int* sobj = (int*)(_state + 36001348);
-        int* start = (int*)(_state + 36001352);
-        int* widest = (int*)(_state + 36001356);
-        int* fnd = (int*)(_state + 36001360);
-        int* found = (int*)(_state + 36001364);
-        int* group = (int*)(_state + 36001368);
-        int* same = (int*)(_state + 36001372);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* header = __state + 0;
+        byte* line = __state + 264;
+        byte* rest = __state + 400;
+        byte* p1 = __state + 536;
+        byte* p2 = __state + 544;
+        byte* wd = __state + 552;
+        byte* timlbl = __state + 560;
+        byte* timstr = __state + 568;
+        byte* name = __state + 632;
+        byte* names = __state + 696;
+        byte* sname = __state + 6401080;
+        double* sstart = (double*)(__state + 6401144);
+        double* sstop = (double*)(__state + 14401144);
+        int* obj1 = (int*)(__state + 22401144);
+        int* obj2 = (int*)(__state + 26401144);
+        int* iorder = (int*)(__state + 30401144);
+        int* stotal = (int*)(__state + 34401144);
+        double* filwin = (double*)(__state + 34401152);
+        double* lstwin = (double*)(__state + 35201200);
+        int* b = (int*)(__state + 36001248);
+        int* e = (int*)(__state + 36001252);
+        int* i = (int*)(__state + 36001256);
+        int* j = (int*)(__state + 36001260);
+        int* n1 = (int*)(__state + 36001264);
+        int* n2 = (int*)(__state + 36001268);
+        int* ngroup = (int*)(__state + 36001272);
+        int* nlines = (int*)(__state + 36001276);
+        int* nobj = (int*)(__state + 36001280);
+        int* npline = (int*)(__state + 36001284);
+        int* obj = (int*)(__state + 36001288);
+        int* objtmp = (int*)(__state + 36001296);
+        int* @object = (int*)(__state + 36001304);
+        int* objct2 = (int*)(__state + 36001316);
+        int* objn = (int*)(__state + 36001328);
+        int* remain = (int*)(__state + 36001336);
+        int* s = (int*)(__state + 36001340);
+        int* size = (int*)(__state + 36001344);
+        int* sobj = (int*)(__state + 36001348);
+        int* start = (int*)(__state + 36001352);
+        int* widest = (int*)(__state + 36001356);
+        int* fnd = (int*)(__state + 36001360);
+        int* found = (int*)(__state + 36001364);
+        int* group = (int*)(__state + 36001368);
+        int* same = (int*)(__state + 36001372);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int tdsp_value = *tdsp;
         int gdsp_value = *gdsp;
@@ -289,13 +289,13 @@ public unsafe partial class BriefMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 5464 /* "DISPLY" */, 6);
+            _SpiceLib.CHKIN(__text + 5464 /* "DISPLY" */, 6);
         }
 
         //
         // Get time system label for the table header.
         //
-        DISTIM(timtyp, timtyp_len, Arg(&_d1, 0.0), timlbl, 8, timstr, 64);
+        DISTIM(timtyp, timtyp_len, Arg(&__d1, 0.0), timlbl, 8, timstr, 64);
 
         //
         // Set local grouping flag.
@@ -311,7 +311,7 @@ public unsafe partial class BriefMain
         _SpiceLib.NEXTWD(rest, 132, p2, 8, rest, 132);
 
         *size = 1;
-        if (!IsEqual(p2, 8, _text + 240 /* " " */, 1))
+        if (!IsEqual(p2, 8, __text + 240 /* " " */, 1))
         {
             *size = 3;
         }
@@ -328,7 +328,7 @@ public unsafe partial class BriefMain
         //
         if (nobj_value == 0)
         {
-            _SpiceLib.CHKOUT(_text + 5464 /* "DISPLY" */, 6);
+            _SpiceLib.CHKOUT(__text + 5464 /* "DISPLY" */, 6);
             *stotal = stotal_value;
             *b = b_value;
             *e = e_value;
@@ -348,7 +348,7 @@ public unsafe partial class BriefMain
         }
 
         *found = found_value;
-        OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+        OBJNTH(objlis, Arg(&__i1, 1), obj, found);
         found_value = *found;
 
         widest_value = 0;
@@ -374,38 +374,38 @@ public unsafe partial class BriefMain
             s_value = widest_value + 3;
             e_value = s_value + 32;
 
-            if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+            if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
             {
-                Assign(line, 132, _text + 5472 /* "Bodies" */, 6);
+                Assign(line, 132, __text + 5472 /* "Bodies" */, 6);
             }
-            else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3))
+            else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3))
             {
-                Assign(line, 132, _text + 5480 /* "Frames" */, 6);
+                Assign(line, 132, __text + 5480 /* "Frames" */, 6);
             }
             else
             {
-                Assign(line, 132, _text + 5488 /* "IDs" */, 3);
+                Assign(line, 132, __text + 5488 /* "IDs" */, 3);
             }
-            Concat(line + s_value - 1, 132 - s_value + 1).Add(_text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
-            Concat(line + e_value - 1, 132 - e_value + 1).Add(_text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
+            Concat(line + s_value - 1, 132 - s_value + 1).Add(__text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
+            Concat(line + e_value - 1, 132 - e_value + 1).Add(__text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
 
             WRITIT(line, 132);
 
-            Assign(line, 132, _text + 5552 /* "-------" */, 7);
-            Assign(line + s_value - 1, 132 - s_value + 1, _text + 5560 /* "-----------------------------" */, 29);
-            Assign(line + e_value - 1, 132 - e_value + 1, _text + 5560 /* "-----------------------------" */, 29);
+            Assign(line, 132, __text + 5552 /* "-------" */, 7);
+            Assign(line + s_value - 1, 132 - s_value + 1, __text + 5560 /* "-----------------------------" */, 29);
+            Assign(line + e_value - 1, 132 - e_value + 1, __text + 5560 /* "-----------------------------" */, 29);
 
             WRITIT(line, 132);
 
             *found = found_value;
-            OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+            OBJNTH(objlis, Arg(&__i1, 1), obj, found);
             found_value = *found;
 
             n1_value = 0;
 
             while (found_value != 0)
             {
-                Assign(line, 132, _text + 240 /* " " */, 1);
+                Assign(line, 132, __text + 240 /* " " */, 1);
                 OBJGET(obj, objlis, @object);
                 PRNAME(@object, sobj, p1, 8, wd, 8, p2, 8, size, kertyp, kertyp_len, line, 132);
                 MAKNAM(@object, sobj, obnam, kertyp, kertyp_len, name, 64);
@@ -432,13 +432,13 @@ public unsafe partial class BriefMain
 
                 if (!(same_value != 0))
                 {
-                    int _last1 = n2_value;
-                    for (i_value = 1; i_value <= _last1; i_value += 2)
+                    int __last1 = n2_value;
+                    for (i_value = 1; i_value <= __last1; i_value += 2)
                     {
                         DISTIM(timtyp, timtyp_len, &filwin[i_value + 5], timlbl, 8, line + s_value - 1, 132 - s_value + 1);
                         DISTIM(timtyp, timtyp_len, &filwin[i_value + 1 + 5], timlbl, 8, line + e_value - 1, 132 - e_value + 1);
                         WRITIT(line, 132);
-                        Assign(line, 132, _text + 240 /* " " */, 1);
+                        Assign(line, 132, __text + 240 /* " " */, 1);
                         lstwin[i_value + 5] = filwin[i_value + 5];
                         lstwin[i_value + 1 + 5] = filwin[i_value + 1 + 5];
                         n1_value = n2_value;
@@ -446,7 +446,7 @@ public unsafe partial class BriefMain
                 }
                 else
                 {
-                    Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, _text + 5592 /* "Same coverage as previous object " */, 33);
+                    Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, __text + 5592 /* "Same coverage as previous object " */, 33);
                     WRITIT(line, 132);
                 }
 
@@ -468,31 +468,31 @@ public unsafe partial class BriefMain
             s_value = widest_value + 3;
             e_value = s_value + 32;
 
-            if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+            if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
             {
-                Assign(line, 132, _text + 5472 /* "Bodies" */, 6);
+                Assign(line, 132, __text + 5472 /* "Bodies" */, 6);
             }
-            else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3))
+            else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3))
             {
-                Assign(line, 132, _text + 5480 /* "Frames" */, 6);
+                Assign(line, 132, __text + 5480 /* "Frames" */, 6);
             }
             else
             {
-                Assign(line, 132, _text + 5488 /* "IDs" */, 3);
+                Assign(line, 132, __text + 5488 /* "IDs" */, 3);
             }
-            Concat(line + s_value - 1, 132 - s_value + 1).Add(_text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
-            Concat(line + e_value - 1, 132 - e_value + 1).Add(_text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
+            Concat(line + s_value - 1, 132 - s_value + 1).Add(__text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
+            Concat(line + e_value - 1, 132 - e_value + 1).Add(__text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
 
             WRITIT(line, 132);
 
-            Assign(line, 132, _text + 5552 /* "-------" */, 7);
-            Assign(line + s_value - 1, 132 - s_value + 1, _text + 5560 /* "-----------------------------" */, 29);
-            Assign(line + e_value - 1, 132 - e_value + 1, _text + 5560 /* "-----------------------------" */, 29);
+            Assign(line, 132, __text + 5552 /* "-------" */, 7);
+            Assign(line + s_value - 1, 132 - s_value + 1, __text + 5560 /* "-----------------------------" */, 29);
+            Assign(line + e_value - 1, 132 - e_value + 1, __text + 5560 /* "-----------------------------" */, 29);
 
             WRITIT(line, 132);
 
             *found = found_value;
-            OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+            OBJNTH(objlis, Arg(&__i1, 1), obj, found);
             found_value = *found;
 
             n1_value = 0;
@@ -512,8 +512,8 @@ public unsafe partial class BriefMain
                 found_value = *found;
 
                 stotal_value = 0;
-                int _last2 = n2_value;
-                for (i_value = 1; i_value <= _last2; i_value += 2)
+                int __last2 = n2_value;
+                for (i_value = 1; i_value <= __last2; i_value += 2)
                 {
                     stotal_value = stotal_value + 1;
                     obj1[stotal_value - 1] = obj[0];
@@ -547,8 +547,8 @@ public unsafe partial class BriefMain
                         n2_value = *n2;
                         found_value = *found;
 
-                        int _last3 = n2_value;
-                        for (i_value = 1; i_value <= _last3; i_value += 2)
+                        int __last3 = n2_value;
+                        for (i_value = 1; i_value <= __last3; i_value += 2)
                         {
                             stotal_value = stotal_value + 1;
                             obj1[stotal_value - 1] = obj[0];
@@ -626,13 +626,13 @@ public unsafe partial class BriefMain
 
                         if (!(same_value != 0))
                         {
-                            int _last4 = n2_value;
-                            for (i_value = 1; i_value <= _last4; i_value += 2)
+                            int __last4 = n2_value;
+                            for (i_value = 1; i_value <= __last4; i_value += 2)
                             {
                                 DISTIM(timtyp, timtyp_len, &filwin[i_value + 5], timlbl, 8, line + s_value - 1, 132 - s_value + 1);
                                 DISTIM(timtyp, timtyp_len, &filwin[i_value + 1 + 5], timlbl, 8, line + e_value - 1, 132 - e_value + 1);
                                 WRITIT(line, 132);
-                                Assign(line, 132, _text + 240 /* " " */, 1);
+                                Assign(line, 132, __text + 240 /* " " */, 1);
                                 lstwin[i_value + 5] = filwin[i_value + 5];
                                 lstwin[i_value + 1 + 5] = filwin[i_value + 1 + 5];
                                 n1_value = n2_value;
@@ -640,7 +640,7 @@ public unsafe partial class BriefMain
                         }
                         else
                         {
-                            Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, _text + 5592 /* "Same coverage as previous object " */, 33);
+                            Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, __text + 5592 /* "Same coverage as previous object " */, 33);
                             WRITIT(line, 132);
                         }
 
@@ -680,13 +680,13 @@ public unsafe partial class BriefMain
 
                 if (!(same_value != 0))
                 {
-                    int _last5 = n2_value;
-                    for (i_value = 1; i_value <= _last5; i_value += 2)
+                    int __last5 = n2_value;
+                    for (i_value = 1; i_value <= __last5; i_value += 2)
                     {
                         DISTIM(timtyp, timtyp_len, &filwin[i_value + 5], timlbl, 8, line + s_value - 1, 132 - s_value + 1);
                         DISTIM(timtyp, timtyp_len, &filwin[i_value + 1 + 5], timlbl, 8, line + e_value - 1, 132 - e_value + 1);
                         WRITIT(line, 132);
-                        Assign(line, 132, _text + 240 /* " " */, 1);
+                        Assign(line, 132, __text + 240 /* " " */, 1);
                         lstwin[i_value + 5] = filwin[i_value + 5];
                         lstwin[i_value + 1 + 5] = filwin[i_value + 1 + 5];
                         n1_value = n2_value;
@@ -694,7 +694,7 @@ public unsafe partial class BriefMain
                 }
                 else
                 {
-                    Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, _text + 5592 /* "Same coverage as previous object " */, 33);
+                    Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, __text + 5592 /* "Same coverage as previous object " */, 33);
                     WRITIT(line, 132);
                 }
 
@@ -718,36 +718,36 @@ public unsafe partial class BriefMain
             s_value = widest_value + 3;
             e_value = s_value + 32;
 
-            if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+            if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
             {
-                Assign(line, 132, _text + 5472 /* "Bodies" */, 6);
+                Assign(line, 132, __text + 5472 /* "Bodies" */, 6);
             }
-            else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3))
+            else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3))
             {
-                Assign(line, 132, _text + 5480 /* "Frames" */, 6);
+                Assign(line, 132, __text + 5480 /* "Frames" */, 6);
             }
             else
             {
-                Assign(line, 132, _text + 5488 /* "IDs" */, 3);
+                Assign(line, 132, __text + 5488 /* "IDs" */, 3);
             }
-            Concat(line + s_value - 1, 132 - s_value + 1).Add(_text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
-            Concat(line + e_value - 1, 132 - e_value + 1).Add(_text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
+            Concat(line + s_value - 1, 132 - s_value + 1).Add(__text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
+            Concat(line + e_value - 1, 132 - e_value + 1).Add(__text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
 
             WRITIT(line, 132);
 
-            Assign(line, 132, _text + 5552 /* "-------" */, 7);
-            Assign(line + s_value - 1, 132 - s_value + 1, _text + 5560 /* "-----------------------------" */, 29);
-            Assign(line + e_value - 1, 132 - e_value + 1, _text + 5560 /* "-----------------------------" */, 29);
+            Assign(line, 132, __text + 5552 /* "-------" */, 7);
+            Assign(line + s_value - 1, 132 - s_value + 1, __text + 5560 /* "-----------------------------" */, 29);
+            Assign(line + e_value - 1, 132 - e_value + 1, __text + 5560 /* "-----------------------------" */, 29);
 
             WRITIT(line, 132);
 
             *found = found_value;
-            OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+            OBJNTH(objlis, Arg(&__i1, 1), obj, found);
             found_value = *found;
 
             while (found_value != 0)
             {
-                Assign(line, 132, _text + 240 /* " " */, 1);
+                Assign(line, 132, __text + 240 /* " " */, 1);
                 OBJGET(obj, objlis, @object);
                 PRNAME(@object, sobj, p1, 8, wd, 8, p2, 8, size, kertyp, kertyp_len, line, 132);
                 MAKNAM(@object, sobj, obnam, kertyp, kertyp_len, name, 64);
@@ -757,13 +757,13 @@ public unsafe partial class BriefMain
                 n1_value = *n1;
                 found_value = *found;
 
-                int _last6 = n1_value;
-                for (i_value = 1; i_value <= _last6; i_value += 2)
+                int __last6 = n1_value;
+                for (i_value = 1; i_value <= __last6; i_value += 2)
                 {
                     DISTIM(timtyp, timtyp_len, &filwin[i_value + 5], timlbl, 8, line + s_value - 1, 132 - s_value + 1);
                     DISTIM(timtyp, timtyp_len, &filwin[i_value + 1 + 5], timlbl, 8, line + e_value - 1, 132 - e_value + 1);
                     WRITIT(line, 132);
-                    Assign(line, 132, _text + 240 /* " " */, 1);
+                    Assign(line, 132, __text + 240 /* " " */, 1);
                     lstwin[i_value + 5] = filwin[i_value + 5];
                     lstwin[i_value + 1 + 5] = filwin[i_value + 1 + 5];
                 }
@@ -776,7 +776,7 @@ public unsafe partial class BriefMain
 
                 while (fnd_value != 0)
                 {
-                    Assign(line, 132, _text + 240 /* " " */, 1);
+                    Assign(line, 132, __text + 240 /* " " */, 1);
                     OBJGET(obj, objlis, @object);
                     PRNAME(@object, sobj, p1, 8, wd, 8, p2, 8, size, kertyp, kertyp_len, line, 132);
                     MAKNAM(@object, sobj, obnam, kertyp, kertyp_len, name, 64);
@@ -803,7 +803,7 @@ public unsafe partial class BriefMain
 
                     if (same_value != 0)
                     {
-                        Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, _text + 5592 /* "Same coverage as previous object " */, 33);
+                        Assign(line + s_value + 12 - 1, 132 - (s_value + 12) + 1, __text + 5592 /* "Same coverage as previous object " */, 33);
                         WRITIT(line, 132);
                     }
 
@@ -820,7 +820,7 @@ public unsafe partial class BriefMain
                 }
 
                 *found = found_value;
-                OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+                OBJNTH(objlis, Arg(&__i1, 1), obj, found);
                 found_value = *found;
             }
         }
@@ -831,12 +831,12 @@ public unsafe partial class BriefMain
             //
 
             *found = found_value;
-            OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+            OBJNTH(objlis, Arg(&__i1, 1), obj, found);
             found_value = *found;
 
             while (found_value != 0)
             {
-                _SpiceLib.SSIZEC(Arg(&_i1, maxbod), names, 64);
+                _SpiceLib.SSIZEC(Arg(&__i1, maxbod), names, 64);
                 OBJGET(obj, objlis, @object);
                 PRNAME(@object, sobj, p1, 8, wd, 8, p2, 8, size, kertyp, kertyp_len, name, 64);
                 _SpiceLib.APPNDC(name, 64, names, 64);
@@ -908,37 +908,37 @@ public unsafe partial class BriefMain
 
                 if (ngroup_value == 1)
                 {
-                    if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+                    if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
                     {
-                        Assign(line, 132, _text + 5632 /* "Body: " */, 6);
+                        Assign(line, 132, __text + 5632 /* "Body: " */, 6);
                         start_value = 7;
                     }
-                    else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3))
+                    else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3))
                     {
-                        Assign(line, 132, _text + 5640 /* "Frame: " */, 7);
+                        Assign(line, 132, __text + 5640 /* "Frame: " */, 7);
                         start_value = 8;
                     }
                     else
                     {
-                        Assign(line, 132, _text + 5648 /* "ID: " */, 4);
+                        Assign(line, 132, __text + 5648 /* "ID: " */, 4);
                         start_value = 5;
                     }
                 }
                 else
                 {
-                    if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+                    if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
                     {
-                        Assign(line, 132, _text + 5656 /* "Bodies: " */, 8);
+                        Assign(line, 132, __text + 5656 /* "Bodies: " */, 8);
                         start_value = 9;
                     }
-                    else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3))
+                    else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3))
                     {
-                        Assign(line, 132, _text + 5672 /* "Frames: " */, 8);
+                        Assign(line, 132, __text + 5672 /* "Frames: " */, 8);
                         start_value = 9;
                     }
                     else
                     {
-                        Assign(line, 132, _text + 5688 /* "IDs: " */, 5);
+                        Assign(line, 132, __text + 5688 /* "IDs: " */, 5);
                         start_value = 6;
                     }
                 }
@@ -957,52 +957,52 @@ public unsafe partial class BriefMain
                     nlines_value = nlines_value + 1;
                 }
 
-                int _last7 = nlines_value;
-                for (j_value = 1; j_value <= _last7; j_value += 1)
+                int __last7 = nlines_value;
+                for (j_value = 1; j_value <= __last7; j_value += 1)
                 {
                     b_value = start_value;
 
-                    int _step8 = nlines_value;
-                    int _last8 = ngroup_value;
+                    int __step8 = nlines_value;
+                    int __last8 = ngroup_value;
                     i_value = j_value;
-                    for (int _count8 = (int)((_last8 - i_value + _step8) / _step8); _count8 > 0; _count8--, i_value += _step8)
+                    for (int __count8 = (int)((__last8 - i_value + __step8) / __step8); __count8 > 0; __count8--, i_value += __step8)
                     {
                         Assign(line + b_value - 1, 132 - b_value + 1, names + (i_value + 5) * 64, 64);
                         b_value = b_value + widest_value + 2;
                     }
 
                     WRITIT(line, 132);
-                    Assign(line, 132, _text + 240 /* " " */, 1);
+                    Assign(line, 132, __text + 240 /* " " */, 1);
                 }
 
                 s_value = start_value;
                 e_value = start_value + 36;
 
-                Assign(header, 132, _text + 240 /* " " */, 1);
-                Assign(header + 1 * 132, 132, _text + 240 /* " " */, 1);
+                Assign(header, 132, __text + 240 /* " " */, 1);
+                Assign(header + 1 * 132, 132, __text + 240 /* " " */, 1);
 
-                Concat(header + s_value - 1, 132 - s_value + 1).Add(_text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
-                Concat(header + e_value - 1, 132 - e_value + 1).Add(_text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(_text + 5520 /* ")" */, 1).Pad();
+                Concat(header + s_value - 1, 132 - s_value + 1).Add(__text + 5496 /* "Start of Interval (" */, 19).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
+                Concat(header + e_value - 1, 132 - e_value + 1).Add(__text + 5528 /* "End of Interval (" */, 17).Add(timlbl, _SpiceLib.RTRIM(timlbl, 8)).Add(__text + 5520 /* ")" */, 1).Pad();
 
-                Assign(header + 1 * 132 + s_value - 1, 132 - s_value + 1, _text + 5560 /* "-----------------------------" */, 29);
-                Assign(header + 1 * 132 + e_value - 1, 132 - e_value + 1, _text + 5560 /* "-----------------------------" */, 29);
+                Assign(header + 1 * 132 + s_value - 1, 132 - s_value + 1, __text + 5560 /* "-----------------------------" */, 29);
+                Assign(header + 1 * 132 + e_value - 1, 132 - e_value + 1, __text + 5560 /* "-----------------------------" */, 29);
 
                 WRITIT(header, 132);
                 WRITIT(header + 1 * 132, 132);
 
-                int _last9 = n1_value;
-                for (i_value = 1; i_value <= _last9; i_value += 2)
+                int __last9 = n1_value;
+                for (i_value = 1; i_value <= __last9; i_value += 2)
                 {
-                    Assign(line, 132, _text + 240 /* " " */, 1);
+                    Assign(line, 132, __text + 240 /* " " */, 1);
                     DISTIM(timtyp, timtyp_len, &lstwin[i_value + 5], timlbl, 8, line + s_value - 1, 132 - s_value + 1);
                     DISTIM(timtyp, timtyp_len, &lstwin[i_value + 1 + 5], timlbl, 8, line + e_value - 1, 132 - e_value + 1);
                     WRITIT(line, 132);
                 }
 
-                WRITIT(_text + 240 /* " " */, 1);
+                WRITIT(__text + 240 /* " " */, 1);
 
                 *found = found_value;
-                OBJNTH(objlis, Arg(&_i1, 1), obj, found);
+                OBJNTH(objlis, Arg(&__i1, 1), obj, found);
                 found_value = *found;
             }
         }
@@ -1010,7 +1010,7 @@ public unsafe partial class BriefMain
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 5464 /* "DISPLY" */, 6);
+        _SpiceLib.CHKOUT(__text + 5464 /* "DISPLY" */, 6);
         *stotal = stotal_value;
         *b = b_value;
         *e = e_value;

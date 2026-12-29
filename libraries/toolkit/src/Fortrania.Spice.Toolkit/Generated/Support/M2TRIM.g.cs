@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2TRIM()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_M2TRIM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_M2TRIM = __state;
+        return __state;
     }
 
     // $Procedure      M2TRIM ( META/2 trim the name portion from a word )
@@ -191,26 +191,26 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2TRIM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2TRIM;
+        if (__state == null)
         {
-            _state = _load_M2TRIM();
+            __state = _load_M2TRIM();
         }
-        int* e = (int*)(_state + 0);
-        int* b = (int*)(_state + 4);
-        int* lbrace = (int*)(_state + 8);
-        int* rbrace = (int*)(_state + 12);
-        int* blank = (int*)(_state + 16);
+        int* e = (int*)(__state + 0);
+        int* b = (int*)(__state + 4);
+        int* lbrace = (int*)(__state + 8);
+        int* rbrace = (int*)(__state + 12);
+        int* blank = (int*)(__state + 16);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int e_value = *e;
         int b_value = *b;
         int lbrace_value = *lbrace;
         int rbrace_value = *rbrace;
         Assign(root, root_len, word, word_len);
-        lbrace_value = (int)(_text + 48536 /* "[" */)[0];
-        rbrace_value = (int)(_text + 48544 /* "]" */)[0];
-        *blank = (int)(_text + 48 /* " " */)[0];
+        lbrace_value = (int)(__text + 48536 /* "[" */)[0];
+        rbrace_value = (int)(__text + 48544 /* "]" */)[0];
+        *blank = (int)(__text + 48 /* " " */)[0];
         e_value = word_len;
 
         //
@@ -240,7 +240,7 @@ public unsafe partial class Support
                     // of the word.  Record the end of the meta-2
                     // word and then reset L so that we exit this loop.
                     //
-                    Assign(root + b_value - 1, root_len - b_value + 1, _text + 48 /* " " */, 1);
+                    Assign(root + b_value - 1, root_len - b_value + 1, __text + 48 /* " " */, 1);
                     b_value = e_value;
                 }
 

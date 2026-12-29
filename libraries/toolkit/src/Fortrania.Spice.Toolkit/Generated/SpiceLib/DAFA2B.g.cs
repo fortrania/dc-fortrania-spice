@@ -234,7 +234,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int unit = 0;
 
         //
@@ -246,7 +246,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 19648 /* "DAFA2B" */, 6);
+            CHKIN(__text + 19648 /* "DAFA2B" */, 6);
         }
 
         //
@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 19648 /* "DAFA2B" */, 6);
+            CHKOUT(__text + 19648 /* "DAFA2B" */, 6);
             return;
         }
 
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             _io.Require(_io.Close(ProgramUnits.DAFA2B.Value, unit));
-            CHKOUT(_text + 19648 /* "DAFA2B" */, 6);
+            CHKOUT(__text + 19648 /* "DAFA2B" */, 6);
             return;
         }
 
@@ -281,7 +281,7 @@ public unsafe partial class SpiceLib
         //
         _io.Require(_io.Close(ProgramUnits.DAFA2B.Value, unit));
 
-        CHKOUT(_text + 19648 /* "DAFA2B" */, 6);
+        CHKOUT(__text + 19648 /* "DAFA2B" */, 6);
         return;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFRRU()
     {
-        byte* _state = _stateMemory.Allocate(64);
-        _state_ZZGFRRU = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(64);
+        _state_ZZGFRRU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFRRU ( Private --- GF, range rate utility routine )
@@ -295,10 +295,10 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 211728 /* "ZZGFRRU" */, 7);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 211728 /* "ZZGFRRU" */, 7);
+        byte* __text = _textBlock;
+        CHKIN(__text + 211728 /* "ZZGFRRU" */, 7);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 211728 /* "ZZGFRRU" */, 7);
 
         return;
     }
@@ -318,26 +318,26 @@ public unsafe partial class SpiceLib
     // What ZZGFRRIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFRRIN_core(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* dt)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFRRU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFRRU;
+        if (__state == null)
         {
-            _state = _load_ZZGFRRU();
+            __state = _load_ZZGFRRU();
         }
-        byte* svabco = _state + 0;
-        int* svtarg = (int*)(_state + 8);
-        byte* svref = _state + 16;
-        int* svobs = (int*)(_state + 48);
-        double* svdt = (double*)(_state + 56);
-        byte* _locals = _region.Start + 4888;
+        byte* svabco = __state + 0;
+        int* svtarg = (int*)(__state + 8);
+        byte* svref = __state + 16;
+        int* svobs = (int*)(__state + 48);
+        double* svdt = (double*)(__state + 56);
+        byte* __locals = _region.Start + 4888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        int* attblk = (int*)_locals;
+        int* attblk = (int*)__locals;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double dt_value = *dt;
 
@@ -544,7 +544,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+        _CHKIN_core(__text + 211736 /* "ZZGFRRIN" */, 8);
 
         //
         // Find NAIF IDs for TARGET and OBSRVR.
@@ -553,10 +553,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+            SETMSG(__text + 203976 /* "The target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 162);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 211736 /* "ZZGFRRIN" */, 8);
             return;
         }
 
@@ -564,10 +564,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+            SETMSG(__text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 211736 /* "ZZGFRRIN" */, 8);
             return;
         }
 
@@ -576,11 +576,11 @@ public unsafe partial class SpiceLib
         //
         if (*svtarg == *svobs)
         {
-            SETMSG(_text + 204304 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #." */, 86);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+            SETMSG(__text + 204304 /* "The observer and target must be distinct objects, but are not: OBSRVR = #; TARGET = #." */, 86);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 211736 /* "ZZGFRRIN" */, 8);
             return;
         }
 
@@ -588,7 +588,7 @@ public unsafe partial class SpiceLib
         // Squeeze all blanks out of the aberration correction
         // string; ensure the string is in upper case.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, svabco, 5);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, svabco, 5);
         UCASE(svabco, 5, svabco, 5);
 
         //
@@ -599,7 +599,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+            _CHKOUT_core(__text + 211736 /* "ZZGFRRIN" */, 8);
             return;
         }
 
@@ -608,19 +608,19 @@ public unsafe partial class SpiceLib
         //
         if (dt_value == 0.0)
         {
-            SETMSG(_text + 211752 /* "Delta value for QDERIV is zero; a non-zero value is required." */, 61);
-            SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-            _CHKOUT_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+            SETMSG(__text + 211752 /* "Delta value for QDERIV is zero; a non-zero value is required." */, 61);
+            SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+            _CHKOUT_core(__text + 211736 /* "ZZGFRRIN" */, 8);
             return;
         }
 
         //
         // Save the DT value.
         //
-        Assign(svref, 32, _text + 2944 /* "J2000" */, 5);
+        Assign(svref, 32, __text + 2944 /* "J2000" */, 5);
         *svdt = dt_value;
 
-        _CHKOUT_core(_text + 211736 /* "ZZGFRRIN" */, 8);
+        _CHKOUT_core(__text + 211736 /* "ZZGFRRIN" */, 8);
         return;
     }
 
@@ -628,14 +628,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFRRIN_scoped(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* dt)
     {
         // ZZGFRRIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFRRIN_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -654,31 +654,31 @@ public unsafe partial class SpiceLib
     // What ZZGFRRDC does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFRRDC_core(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZGFRRU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZGFRRU;
+        if (__state == null)
         {
-            _state = _load_ZZGFRRU();
+            __state = _load_ZZGFRRU();
         }
-        byte* svabco = _state + 0;
-        int* svtarg = (int*)(_state + 8);
-        byte* svref = _state + 16;
-        int* svobs = (int*)(_state + 48);
-        double* svdt = (double*)(_state + 56);
+        byte* svabco = __state + 0;
+        int* svtarg = (int*)(__state + 8);
+        byte* svref = __state + 16;
+        int* svobs = (int*)(__state + 48);
+        double* svdt = (double*)(__state + 56);
         double lt = 0;
         double drvel = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        double* srhat = (double*)_locals;
-        double* state = (double*)(_locals + 48);
-        double* dfdt = (double*)(_locals + 96);
-        double* states = (double*)(_locals + 144);
+        double* srhat = (double*)__locals;
+        double* state = (double*)(__locals + 48);
+        double* dfdt = (double*)(__locals + 96);
+        double* states = (double*)(__locals + 144);
         int n = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -823,7 +823,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211816 /* "ZZGFRRDC" */, 8);
+        _CHKIN_core(__text + 211816 /* "ZZGFRRDC" */, 8);
 
         n = 6;
 
@@ -833,8 +833,8 @@ public unsafe partial class SpiceLib
         // to SVOBS.
         //
 
-        SPKEZ(svtarg, Arg(&_d1, *et - *svdt), svref, 32, svabco, 5, svobs, &states[0], &lt);
-        SPKEZ(svtarg, Arg(&_d1, *et + *svdt), svref, 32, svabco, 5, svobs, &states[6], &lt);
+        SPKEZ(svtarg, Arg(&__d1, *et - *svdt), svref, 32, svabco, 5, svobs, &states[0], &lt);
+        SPKEZ(svtarg, Arg(&__d1, *et + *svdt), svref, 32, svabco, 5, svobs, &states[6], &lt);
 
         //
         // Approximate the derivative of the position and velocity by
@@ -853,7 +853,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211816 /* "ZZGFRRDC" */, 8);
+            _CHKOUT_core(__text + 211816 /* "ZZGFRRDC" */, 8);
             return;
         }
 
@@ -873,7 +873,7 @@ public unsafe partial class SpiceLib
         drvel = VDOT(&dfdt[3], srhat) + VDOT(&state[3], &srhat[3]);
         *decres = drvel < 0.0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 211816 /* "ZZGFRRDC" */, 8);
+        _CHKOUT_core(__text + 211816 /* "ZZGFRRDC" */, 8);
         return;
     }
 
@@ -881,28 +881,28 @@ public unsafe partial class SpiceLib
     private void _ZZGFRRDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFRRDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFRRDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZGFRRGQ ( Private --- GF, get range rate between bodies )
     public void ZZGFRRGQ(double* et, double* rvl)
     {
-        byte* _state = _state_ZZGFRRU;
-        if (_state == null)
+        byte* __state = _state_ZZGFRRU;
+        if (__state == null)
         {
-            _state = _load_ZZGFRRU();
+            __state = _load_ZZGFRRU();
         }
-        byte* svabco = _state + 0;
-        int* svtarg = (int*)(_state + 8);
-        int* svobs = (int*)(_state + 48);
+        byte* svabco = __state + 0;
+        int* svtarg = (int*)(__state + 8);
+        int* svobs = (int*)(__state + 48);
 
         // $ Abstract
         //
@@ -1021,15 +1021,15 @@ public unsafe partial class SpiceLib
     // $Procedure ZZGFRRX ( Private -- GF, retrieve ZZGFRRIN values )
     public void ZZGFRRX(int* xtarg, byte* xabcor, int xabcor_len, int* xobs, double* xdt)
     {
-        byte* _state = _state_ZZGFRRU;
-        if (_state == null)
+        byte* __state = _state_ZZGFRRU;
+        if (__state == null)
         {
-            _state = _load_ZZGFRRU();
+            __state = _load_ZZGFRRU();
         }
-        byte* svabco = _state + 0;
-        int* svtarg = (int*)(_state + 8);
-        int* svobs = (int*)(_state + 48);
-        double* svdt = (double*)(_state + 56);
+        byte* svabco = __state + 0;
+        int* svtarg = (int*)(__state + 8);
+        int* svobs = (int*)(__state + 48);
+        double* svdt = (double*)(__state + 56);
 
         // $ Abstract
         //

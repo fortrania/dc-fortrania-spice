@@ -185,7 +185,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int j = 0;
         int count = 0;
@@ -204,8 +204,8 @@ public unsafe partial class SpiceLib
         count = 0;
         j = 0;
 
-        int _last1 = inlen;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = inlen;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Check each character to see if it is a delimiter or not.
@@ -247,7 +247,7 @@ public unsafe partial class SpiceLib
         //
         if (j < outlen)
         {
-            Assign(output + j + 1 - 1, output_len - (j + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(output + j + 1 - 1, output_len - (j + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         return;

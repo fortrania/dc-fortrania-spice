@@ -228,7 +228,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ne_value = *ne;
@@ -245,7 +245,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 97072 /* "REMLAI" */, 6);
+            CHKIN(__text + 97072 /* "REMLAI" */, 6);
         }
 
         //
@@ -256,11 +256,11 @@ public unsafe partial class SpiceLib
 
         if ((loc_value < 1) || (loc_value > na_value))
         {
-            SETMSG(_text + 74496 /* "Location was *." */, 15);
-            ERRINT(_text + 600 /* "*" */, 1, loc);
+            SETMSG(__text + 74496 /* "Location was *." */, 15);
+            ERRINT(__text + 600 /* "*" */, 1, loc);
             loc_value = *loc;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 97072 /* "REMLAI" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 97072 /* "REMLAI" */, 6);
             *na = na_value;
             return;
         }
@@ -270,9 +270,9 @@ public unsafe partial class SpiceLib
             // Don't try to remove non-existent elements.
             //
 
-            SETMSG(_text + 97000 /* "Trying to remove non-existent elements." */, 39);
-            SIGERR(_text + 97040 /* "SPICE(NONEXISTELEMENTS)" */, 23);
-            CHKOUT(_text + 97072 /* "REMLAI" */, 6);
+            SETMSG(__text + 97000 /* "Trying to remove non-existent elements." */, 39);
+            SIGERR(__text + 97040 /* "SPICE(NONEXISTELEMENTS)" */, 23);
+            CHKOUT(__text + 97072 /* "REMLAI" */, 6);
             *na = na_value;
             return;
         }
@@ -286,8 +286,8 @@ public unsafe partial class SpiceLib
             //
             // Move the elements forward.
             //
-            int _last1 = na_value - ne_value;
-            for (i = loc_value; i <= _last1; i += 1)
+            int __last1 = na_value - ne_value;
+            for (i = loc_value; i <= __last1; i += 1)
             {
                 array[i - 1] = array[i + ne_value - 1];
             }
@@ -298,7 +298,7 @@ public unsafe partial class SpiceLib
             na_value = na_value - ne_value;
         }
 
-        CHKOUT(_text + 97072 /* "REMLAI" */, 6);
+        CHKOUT(__text + 97072 /* "REMLAI" */, 6);
         *na = na_value;
         return;
     }

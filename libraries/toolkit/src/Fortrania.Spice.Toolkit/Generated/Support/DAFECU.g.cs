@@ -221,21 +221,21 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 22;
-        byte* _large = _region.Start;
+        byte* __large = _region.Start;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[22000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[22000];
+            __large = __largeOnStack;
         }
-        byte* combuf = _large;
+        byte* combuf = __large;
         int iostat = 0;
         int numcom = 0;
         int eoc = 0;
         int gotsom = 0;
         int opened = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -246,17 +246,17 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 5848 /* "DAFECU" */, 6);
+            _SpiceLib._CHKIN_core(__text + 5848 /* "DAFECU" */, 6);
         }
 
         //
         // Verify that the DAF file attached to HANDLE is opened for reading.
         //
-        _SpiceLib.DAFSIH(handle, _text + 5856 /* "READ" */, 4);
+        _SpiceLib.DAFSIH(handle, __text + 5856 /* "READ" */, 4);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+            _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
             return;
         }
 
@@ -265,10 +265,10 @@ public unsafe partial class Support
         //
         if (*comlun <= 0)
         {
-            _SpiceLib.SETMSG(_text + 5168 /* "# is not a valid logical unit. Logical units must be positive." */, 62);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, comlun);
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+            _SpiceLib.SETMSG(__text + 5168 /* "# is not a valid logical unit. Logical units must be positive." */, 62);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, comlun);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
             return;
         }
 
@@ -279,20 +279,20 @@ public unsafe partial class Support
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 5256 /* "The INQUIRE on logical unit # failed. The value of IOSTAT was #." */, 64);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, comlun);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 5328 /* "SPICE(INQUIREFAILED)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+            _SpiceLib.SETMSG(__text + 5256 /* "The INQUIRE on logical unit # failed. The value of IOSTAT was #." */, 64);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, comlun);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 5328 /* "SPICE(INQUIREFAILED)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
             return;
         }
 
         if (!(opened != 0))
         {
-            _SpiceLib.SETMSG(_text + 5864 /* "There is no open file attached to logical unit #, so no comments could be written." */, 82);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, comlun);
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+            _SpiceLib.SETMSG(__text + 5864 /* "There is no open file attached to logical unit #, so no comments could be written." */, 82);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, comlun);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
             return;
         }
 
@@ -309,11 +309,11 @@ public unsafe partial class Support
             // While we have not reached the end of the comments, get some
             // more.
             //
-            _SpiceLib.DAFEC(handle, Arg(&_i1, bufsiz), &numcom, combuf, 1000, &eoc);
+            _SpiceLib.DAFEC(handle, Arg(&__i1, bufsiz), &numcom, combuf, 1000, &eoc);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
                 return;
             }
 
@@ -333,7 +333,7 @@ public unsafe partial class Support
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+                    _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
                     return;
                 }
             }
@@ -344,7 +344,7 @@ public unsafe partial class Support
         //
         *comnts = gotsom != 0 ? 1 : 0;
 
-        _SpiceLib._CHKOUT_core(_text + 5848 /* "DAFECU" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 5848 /* "DAFECU" */, 6);
         return;
     }
 
@@ -352,14 +352,14 @@ public unsafe partial class Support
     private void _DAFECU_scoped(int* handle, int* comlun, int* comnts)
     {
         // DAFECU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFECU_core(handle, comlun, comnts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

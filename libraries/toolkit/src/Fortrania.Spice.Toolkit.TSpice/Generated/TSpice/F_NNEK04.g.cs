@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_NNEK04()
     {
-        byte* _state = _stateMemory.Allocate(67328);
-        _state_F_NNEK04 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(67328);
+        _state_F_NNEK04 = __state;
+        return __state;
     }
 
     // $Procedure F_NNEK04 ( EK tests, subset 4 )
@@ -172,7 +172,7 @@ public unsafe partial class TSpiceMain
         // To avoid portability problems, make all data static.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ltli3e = 2;
         const int bigi3e = 1;
         const int maxstr = 1024;
@@ -188,45 +188,45 @@ public unsafe partial class TSpiceMain
         const int @int = 3;
         const int dp = 2;
         const int time = 4;
-        byte* _state = _state_F_NNEK04;
-        if (_state == null)
+        byte* __state = _state_F_NNEK04;
+        if (__state == null)
         {
-            _state = _load_F_NNEK04();
+            __state = _load_F_NNEK04();
         }
-        byte* cdata = _state + 0;
-        byte* cval = _state + 40960;
-        byte* cnames = _state + 43008;
-        byte* decls = _state + 46208;
-        byte* tabnam = _state + 66208;
-        double* ddata = (double*)(_state + 66272);
-        double* dval = (double*)(_state + 66432);
-        double* tdata = (double*)(_state + 66440);
-        int* cldsc1 = (int*)(_state + 66600);
-        int* cldsc3 = (int*)(_state + 66644);
-        int* cldsc4 = (int*)(_state + 66688);
-        int* cldsc5 = (int*)(_state + 66732);
-        int* dtype = (int*)(_state + 66776);
-        int* eltidx = (int*)(_state + 66780);
-        int* entszs = (int*)(_state + 66784);
-        int* handle = (int*)(_state + 66864);
-        int* i = (int*)(_state + 66868);
-        int* idata = (int*)(_state + 66872);
-        int* ival = (int*)(_state + 66952);
-        int* natbff = (int*)(_state + 66956);
-        int* ncols = (int*)(_state + 66960);
-        int* nnbff = (int*)(_state + 66964);
-        int* nrows = (int*)(_state + 66968);
-        int* rcptrs = (int*)(_state + 66972);
-        int* recptr = (int*)(_state + 67052);
-        int* row = (int*)(_state + 67056);
-        int* segdsc = (int*)(_state + 67060);
-        int* segno = (int*)(_state + 67156);
-        int* wkindx = (int*)(_state + 67160);
-        int* match = (int*)(_state + 67240);
-        int* nlflgs = (int*)(_state + 67244);
-        int* @null = (int*)(_state + 67324);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* cdata = __state + 0;
+        byte* cval = __state + 40960;
+        byte* cnames = __state + 43008;
+        byte* decls = __state + 46208;
+        byte* tabnam = __state + 66208;
+        double* ddata = (double*)(__state + 66272);
+        double* dval = (double*)(__state + 66432);
+        double* tdata = (double*)(__state + 66440);
+        int* cldsc1 = (int*)(__state + 66600);
+        int* cldsc3 = (int*)(__state + 66644);
+        int* cldsc4 = (int*)(__state + 66688);
+        int* cldsc5 = (int*)(__state + 66732);
+        int* dtype = (int*)(__state + 66776);
+        int* eltidx = (int*)(__state + 66780);
+        int* entszs = (int*)(__state + 66784);
+        int* handle = (int*)(__state + 66864);
+        int* i = (int*)(__state + 66868);
+        int* idata = (int*)(__state + 66872);
+        int* ival = (int*)(__state + 66952);
+        int* natbff = (int*)(__state + 66956);
+        int* ncols = (int*)(__state + 66960);
+        int* nnbff = (int*)(__state + 66964);
+        int* nrows = (int*)(__state + 66968);
+        int* rcptrs = (int*)(__state + 66972);
+        int* recptr = (int*)(__state + 67052);
+        int* row = (int*)(__state + 67056);
+        int* segdsc = (int*)(__state + 67060);
+        int* segno = (int*)(__state + 67156);
+        int* wkindx = (int*)(__state + 67160);
+        int* match = (int*)(__state + 67240);
+        int* nlflgs = (int*)(__state + 67244);
+        int* @null = (int*)(__state + 67324);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -234,7 +234,7 @@ public unsafe partial class TSpiceMain
         // Open the test family.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 260056 /* "F_NNEK04" */, 8);
+        _TestUtil.TOPEN(__text + 260056 /* "F_NNEK04" */, 8);
         i_value = *i;
 
         //
@@ -244,12 +244,12 @@ public unsafe partial class TSpiceMain
         // --- Setup
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 259824 /* "Set native and non-native binary file format codes." */, 51);
+        _TestUtil.TCASE(__text + 259824 /* "Set native and non-native binary file format codes." */, 51);
         i_value = *i;
 
         _SpiceLib.ZZDDHNFC(natbff);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         if (*natbff == ltli3e)
@@ -265,7 +265,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 172720 /* "Setup:  create a custom EK." */, 27);
+        _TestUtil.TCASE(__text + 172720 /* "Setup:  create a custom EK." */, 27);
         i_value = *i;
 
         //
@@ -274,9 +274,9 @@ public unsafe partial class TSpiceMain
         //
         // Open a new EK.
         //
-        _SpiceLib.EKOPN(_text + 167960 /* EK1NAT = "test1.ek" */, 8, _text + 167960 /* EK1NAT = "test1.ek" */, 8, Arg(&_i1, 0), handle);
+        _SpiceLib.EKOPN(__text + 167960 /* EK1NAT = "test1.ek" */, 8, __text + 167960 /* EK1NAT = "test1.ek" */, 8, Arg(&__i1, 0), handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -293,33 +293,33 @@ public unsafe partial class TSpiceMain
         //
         // Start building a segment by creating a schema for an EK table.
         //
-        Assign(tabnam, 64, _text + 172752 /* "TAB1" */, 4);
+        Assign(tabnam, 64, __text + 172752 /* "TAB1" */, 4);
 
         *ncols = 5;
         *nrows = 5;
 
-        Assign(cnames, 32, _text + 172760 /* "CCOL1" */, 5);
-        Assign(cnames + 1 * 32, 32, _text + 172768 /* "CCOL2" */, 5);
-        Assign(cnames + 2 * 32, 32, _text + 172776 /* "ICOL1" */, 5);
-        Assign(cnames + 3 * 32, 32, _text + 172784 /* "DCOL1" */, 5);
-        Assign(cnames + 4 * 32, 32, _text + 172792 /* "TCOL1" */, 5);
+        Assign(cnames, 32, __text + 172760 /* "CCOL1" */, 5);
+        Assign(cnames + 1 * 32, 32, __text + 172768 /* "CCOL2" */, 5);
+        Assign(cnames + 2 * 32, 32, __text + 172776 /* "ICOL1" */, 5);
+        Assign(cnames + 3 * 32, 32, __text + 172784 /* "DCOL1" */, 5);
+        Assign(cnames + 4 * 32, 32, __text + 172792 /* "TCOL1" */, 5);
 
-        Assign(decls, 200, _text + 171608 /* "DATATYPE = CHARACTER*(*), INDEXED  = TRUE, NULLS_OK = TRUE" */, 58);
+        Assign(decls, 200, __text + 171608 /* "DATATYPE = CHARACTER*(*), INDEXED  = TRUE, NULLS_OK = TRUE" */, 58);
 
         Assign(decls + 1 * 200, 200, decls, 200);
 
-        Assign(decls + 2 * 200, 200, _text + 171456 /* "DATATYPE = INTEGER, INDEXED  = TRUE, NULLS_OK = TRUE" */, 52);
+        Assign(decls + 2 * 200, 200, __text + 171456 /* "DATATYPE = INTEGER, INDEXED  = TRUE, NULLS_OK = TRUE" */, 52);
 
-        Assign(decls + 3 * 200, 200, _text + 171528 /* "DATATYPE = DOUBLE PRECISION, INDEXED  = TRUE, NULLS_OK = TRUE" */, 61);
+        Assign(decls + 3 * 200, 200, __text + 171528 /* "DATATYPE = DOUBLE PRECISION, INDEXED  = TRUE, NULLS_OK = TRUE" */, 61);
 
-        Assign(decls + 4 * 200, 200, _text + 172800 /* "DATATYPE = TIME, INDEXED  = TRUE, NULLS_OK = TRUE" */, 49);
+        Assign(decls + 4 * 200, 200, __text + 172800 /* "DATATYPE = TIME, INDEXED  = TRUE, NULLS_OK = TRUE" */, 49);
 
         //
         // Initiate a fast load.
         //
         _SpiceLib.EKIFLD(handle, tabnam, 64, ncols, nrows, cnames, 32, decls, 200, segno, rcptrs);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -328,10 +328,10 @@ public unsafe partial class TSpiceMain
         // are identical up to their first MAXSTR characters, and
         // strings that differ in their first MAXSTR characters.
         //
-        int _last1 = *nrows;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nrows;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
-            Assign(cdata + (i_value - 1) * 2048, 2048, _text + 1072 /* " " */, 1);
+            Assign(cdata + (i_value - 1) * 2048, 2048, __text + 1072 /* " " */, 1);
         }
 
         for (i_value = 1; i_value <= maxstr - 1; i_value += 1)
@@ -342,18 +342,18 @@ public unsafe partial class TSpiceMain
             *(cdata + 3 * 2048 + i_value - 1) = (byte)'X';
         }
 
-        Assign(cdata + 1023, 3, _text + 172856 /* "ZAB" */, 3);
-        Assign(cdata + 1 * 2048 + 1023, 3, _text + 172864 /* "ZAC" */, 3);
-        Assign(cdata + 2 * 2048 + 1023, 3, _text + 172872 /* "WAB" */, 3);
-        Assign(cdata + 3 * 2048 + 1023, 3, _text + 172880 /* "VAB" */, 3);
-        Assign(cdata + 4 * 2048 + 1023, 3, _text + 172880 /* "VAB" */, 3);
+        Assign(cdata + 1023, 3, __text + 172856 /* "ZAB" */, 3);
+        Assign(cdata + 1 * 2048 + 1023, 3, __text + 172864 /* "ZAC" */, 3);
+        Assign(cdata + 2 * 2048 + 1023, 3, __text + 172872 /* "WAB" */, 3);
+        Assign(cdata + 3 * 2048 + 1023, 3, __text + 172880 /* "VAB" */, 3);
+        Assign(cdata + 4 * 2048 + 1023, 3, __text + 172880 /* "VAB" */, 3);
 
         //
         // Add the first column to the segment.
         //
-        _SpiceLib.FILLI(Arg(&_i1, 1), Arg(&_i2, maxrow), entszs);
+        _SpiceLib.FILLI(Arg(&__i1, 1), Arg(&__i2, maxrow), entszs);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         for (i_value = 1; i_value <= maxrow; i_value += 1)
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EKACLC(handle, segno, cnames, 32, cdata, 2048, entszs, nlflgs, rcptrs, wkindx);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -378,14 +378,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EKACLC(handle, segno, cnames + 1 * 32, 32, cdata, 2048, entszs, nlflgs, rcptrs, wkindx);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create data for and load the integer column.
         //
-        int _last4 = *nrows;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = *nrows;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             idata[i_value - 1] = 100 * i_value;
         }
@@ -393,14 +393,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EKACLI(handle, segno, cnames + 2 * 32, 32, idata, entszs, nlflgs, rcptrs, wkindx);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create data for and load the d.p. column.
         //
-        int _last5 = *nrows;
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = *nrows;
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             ddata[i_value - 1] = (double)(100 * i_value);
         }
@@ -408,14 +408,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EKACLD(handle, segno, cnames + 3 * 32, 32, ddata, entszs, nlflgs, rcptrs, wkindx);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create data for and load the time column.
         //
-        int _last6 = *nrows;
-        for (i_value = 1; i_value <= _last6; i_value += 1)
+        int __last6 = *nrows;
+        for (i_value = 1; i_value <= __last6; i_value += 1)
         {
             tdata[i_value - 1] = i_value * 86400.0;
         }
@@ -423,7 +423,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EKACLD(handle, segno, cnames + 4 * 32, 32, tdata, entszs, nlflgs, rcptrs, wkindx);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -432,7 +432,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.EKFFLD(handle, segno, rcptrs);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -440,27 +440,27 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.EKCLS(handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 259912 /* "Create non-native EK from native version." */, 41);
+        _TestUtil.TCASE(__text + 259912 /* "Create non-native EK from native version." */, 41);
         i_value = *i;
 
         //
         // Replace the EK with a non-native version.
         //
-        T_BINGO(_text + 167960 /* EK1NAT = "test1.ek" */, 8, _text + 259880 /* EK1 = "test1nn.ek" */, 10, nnbff);
+        T_BINGO(__text + 167960 /* EK1NAT = "test1.ek" */, 8, __text + 259880 /* EK1 = "test1nn.ek" */, 10, nnbff);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 167960 /* EK1NAT = "test1.ek" */, 8);
+        _SpiceLib.DELFIL(__text + 167960 /* EK1NAT = "test1.ek" */, 8);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -468,13 +468,13 @@ public unsafe partial class TSpiceMain
         // removed when the current test family is done with its
         // task.
         //
-        _TestUtil.TFILES(_text + 259880 /* EK1 = "test1nn.ek" */, 10);
+        _TestUtil.TFILES(__text + 259880 /* EK1 = "test1nn.ek" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 260072 /* "Load non-native EK for read access using EKLEF." */, 47);
+        _TestUtil.TCASE(__text + 260072 /* "Load non-native EK for read access using EKLEF." */, 47);
         i_value = *i;
 
         //
@@ -482,9 +482,9 @@ public unsafe partial class TSpiceMain
         // it's easier to use the load entry point from the query
         // manager.
         //
-        _SpiceLib.EKLEF(_text + 259880 /* EK1 = "test1nn.ek" */, 10, handle);
+        _SpiceLib.EKLEF(__text + 259880 /* EK1 = "test1nn.ek" */, 10, handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -495,15 +495,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on long strings.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 172888 /* "ZZEKSCMP: compare strings that are identical up to length MAXSTR." */, 65);
+        _TestUtil.TCASE(__text + 172888 /* "ZZEKSCMP: compare strings that are identical up to length MAXSTR." */, 65);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames, 32, cldsc1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -536,97 +536,97 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&__i1, 1), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
@@ -637,15 +637,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on long strings.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173136 /* "ZZEKSCMP: compare a string element than is less than a given scalar value." */, 74);
+        _TestUtil.TCASE(__text + 173136 /* "ZZEKSCMP: compare a string element than is less than a given scalar value." */, 74);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames, 32, cldsc1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -678,97 +678,97 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173216 /* "*XV" */, 3, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173216 /* "*XV" */, 3, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173216 /* "*XV" */, 3, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&__i1, 1), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173216 /* "*XV" */, 3, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
@@ -779,15 +779,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on long strings.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173224 /* "ZZEKSCMP: compare a string element than is greater than a given scalar value." */, 77);
+        _TestUtil.TCASE(__text + 173224 /* "ZZEKSCMP: compare a string element than is greater than a given scalar value." */, 77);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -795,7 +795,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames, 32, cldsc1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -820,97 +820,97 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&__i1, 1), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
@@ -921,15 +921,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on long strings.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173304 /* "ZZEKSCMP: compare a non-null string element to a null value." */, 60);
+        _TestUtil.TCASE(__text + 173304 /* "ZZEKSCMP: compare a non-null string element to a null value." */, 60);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames, 32, cldsc1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -962,97 +962,97 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
@@ -1063,15 +1063,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on long strings.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173368 /* "ZZEKSCMP: compare a null string element to a null value." */, 56);
+        _TestUtil.TCASE(__text + 173368 /* "ZZEKSCMP: compare a null string element to a null value." */, 56);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1079,7 +1079,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames, 32, cldsc1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1104,97 +1104,97 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 1), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
         //
@@ -1205,15 +1205,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on long strings.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173432 /* "ZZEKSCMP: compare a null string element to a non-null value." */, 60);
+        _TestUtil.TCASE(__text + 173432 /* "ZZEKSCMP: compare a null string element to a non-null value." */, 60);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1221,7 +1221,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames, 32, cldsc1);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1246,97 +1246,97 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, _text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 173016 /* "LIKE MATCH (0)" */, 14, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, like), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 173040 /* "LIKE MATCH (1)" */, 14, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173032 /* "*X" */, 2, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173056 /* "NOT LIKE MATCH (0)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, unlike), handle, segdsc, cldsc1, recptr, eltidx, dtype, __text + 173008 /* "*XZ" */, 3, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173080 /* "NOT LIKE MATCH (1)" */, 18, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 1), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc1, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
         //
@@ -1347,15 +1347,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on integers.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173496 /* "ZZEKSCMP: compare matching integers." */, 36);
+        _TestUtil.TCASE(__text + 173496 /* "ZZEKSCMP: compare matching integers." */, 36);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1363,7 +1363,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames + 2 * 32, 32, cldsc3);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1372,7 +1372,7 @@ public unsafe partial class TSpiceMain
         //
         *eltidx = 1;
         *dtype = @int;
-        Assign(cval, 2048, _text + 1072 /* " " */, 1);
+        Assign(cval, 2048, __text + 1072 /* " " */, 1);
         *dval = 0.0;
         *ival = idata[0];
         *@null = 0;
@@ -1387,57 +1387,57 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc3, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
@@ -1448,15 +1448,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on d.p numbers.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173536 /* "ZZEKSCMP: compare matching d.p. numbers." */, 40);
+        _TestUtil.TCASE(__text + 173536 /* "ZZEKSCMP: compare matching d.p. numbers." */, 40);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1464,7 +1464,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames + 3 * 32, 32, cldsc4);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1473,7 +1473,7 @@ public unsafe partial class TSpiceMain
         //
         *eltidx = 1;
         *dtype = dp;
-        Assign(cval, 2048, _text + 1072 /* " " */, 1);
+        Assign(cval, 2048, __text + 1072 /* " " */, 1);
         *dval = ddata[0];
         *ival = 0;
         *@null = 0;
@@ -1488,57 +1488,57 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc4, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         // --- Case: ------------------------------------------------------
@@ -1548,15 +1548,15 @@ public unsafe partial class TSpiceMain
         // Test operation of ZZEKSCMP on times.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 173584 /* "ZZEKSCMP: compare matching times." */, 33);
+        _TestUtil.TCASE(__text + 173584 /* "ZZEKSCMP: compare matching times." */, 33);
         i_value = *i;
 
         //
         // Get the segment descriptor for the first segment of EK1.
         //
-        _SpiceLib.ZZEKSDSC(handle, Arg(&_i1, 1), segdsc);
+        _SpiceLib.ZZEKSDSC(handle, Arg(&__i1, 1), segdsc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1564,7 +1564,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKCDSC(handle, segdsc, cnames + 4 * 32, 32, cldsc5);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -1573,7 +1573,7 @@ public unsafe partial class TSpiceMain
         //
         *eltidx = 1;
         *dtype = time;
-        Assign(cval, 2048, _text + 1072 /* " " */, 1);
+        Assign(cval, 2048, __text + 1072 /* " " */, 1);
         *dval = tdata[0];
         *ival = 0;
         *@null = 0;
@@ -1588,57 +1588,57 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZEKTRDP(handle, &segdsc[6], row, recptr);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, eq), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, eq), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172960 /* "EQ MATCH" */, 8, match, Arg(&_i1, 1), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, lt), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 172976 /* "LT MATCH" */, 8, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172960 /* "EQ MATCH" */, 8, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, gt), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, lt), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        i_value = *i;
-
-        *i = i_value;
-        _TestUtil.CHCKSL(_text + 172992 /* "GT MATCH" */, 8, match, Arg(&_i1, 0), ok);
-        i_value = *i;
-
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, isnull), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
-
-        *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 172976 /* "LT MATCH" */, 8, match, Arg(&__i1, 0), ok);
         i_value = *i;
 
-        *match = _SpiceLib.ZZEKSCMP(Arg(&_i1, notnul), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, gt), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 172992 /* "GT MATCH" */, 8, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, isnull), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173104 /* "ISNULL MATCH" */, 12, match, Arg(&__i1, 0), ok);
+        i_value = *i;
+
+        *match = _SpiceLib.ZZEKSCMP(Arg(&__i1, notnul), handle, segdsc, cldsc5, recptr, eltidx, dtype, cval, 2048, dval, ival, @null) ? 1 : 0;
+
+        *i = i_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        i_value = *i;
+
+        *i = i_value;
+        _TestUtil.CHCKSL(__text + 173120 /* "NOTNUL MATCH" */, 12, match, Arg(&__i1, 1), ok);
         i_value = *i;
 
         //
@@ -1649,17 +1649,17 @@ public unsafe partial class TSpiceMain
         // Unload the EKs and delete the files.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 171328 /* "Unload EKs from query system." */, 29);
+        _TestUtil.TCASE(__text + 171328 /* "Unload EKs from query system." */, 29);
         i_value = *i;
 
         _SpiceLib.EKUEF(handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 259880 /* EK1 = "test1nn.ek" */, 10);
+        _SpiceLib.DELFIL(__text + 259880 /* EK1 = "test1nn.ek" */, 10);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //

@@ -198,15 +198,15 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ssb = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[672];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[672];
+            __locals = __onStack;
         }
-        double* acc = (double*)_locals;
+        double* acc = (double*)__locals;
         double delta = 0;
         double dlt = 0;
         double dltctr = 0;
@@ -214,28 +214,28 @@ public unsafe partial class TestUtil
         double ltcent = 0;
         double ltsign = 0;
         double ltssb = 0;
-        double* sastat = (double*)(_locals + 24);
-        double* ssbobs = (double*)(_locals + 72);
-        double* state = (double*)(_locals + 120);
-        double* stctr = (double*)(_locals + 168);
-        double* stobs = (double*)(_locals + 216);
+        double* sastat = (double*)(__locals + 24);
+        double* ssbobs = (double*)(__locals + 72);
+        double* state = (double*)(__locals + 120);
+        double* stctr = (double*)(__locals + 168);
+        double* stobs = (double*)(__locals + 216);
         double t = 0;
-        double* xform = (double*)(_locals + 312);
-        double* xstate = (double*)(_locals + 600);
+        double* xform = (double*)(__locals + 312);
+        double* xstate = (double*)(__locals + 600);
         int center = 0;
         int i = 0;
         int reqfrm = 0;
         int type = 0;
         int typeid = 0;
-        int* attblk = (int*)(_locals + 648);
+        int* attblk = (int*)(__locals + 648);
         int found = 0;
         int xmit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
-        _SpiceLib.CHKIN(_text + 54344 /* "T_GETSA" */, 7);
+        _SpiceLib.CHKIN(__text + 54344 /* "T_GETSA" */, 7);
 
         //
         // Compute the corrections in the J2000 frame. We'll
@@ -255,20 +255,20 @@ public unsafe partial class TestUtil
         {
             t = et_value + (2 * i - 3) * delta;
 
-            _SpiceLib.SPKGEO(obs, &t, _text + 22472 /* "J2000" */, 5, Arg(&_i1, ssb), &stobs[i * 6 - 6], &ltssb);
+            _SpiceLib.SPKGEO(obs, &t, __text + 22472 /* "J2000" */, 5, Arg(&__i1, ssb), &stobs[i * 6 - 6], &ltssb);
         }
 
-        _SpiceLib.QDERIV(Arg(&_i1, 3), &stobs[3], &stobs[9], &delta, acc);
+        _SpiceLib.QDERIV(Arg(&__i1, 3), &stobs[3], &stobs[9], &delta, acc);
 
         //
         // Get the light-time corrected state of the target with respect
         // to the observer. Also get the geometric state of the observer
         // with respect to the solar system barycenter at ET.
         //
-        _SpiceLib.SPKSSB(obs, et, _text + 22472 /* "J2000" */, 5, ssbobs);
+        _SpiceLib.SPKSSB(obs, et, __text + 22472 /* "J2000" */, 5, ssbobs);
         et_value = *et;
 
-        _SpiceLib.SPKLTC(targ, et, _text + 22472 /* "J2000" */, 5, abcorr, abcorr_len, ssbobs, state, &lt, &dlt);
+        _SpiceLib.SPKLTC(targ, et, __text + 22472 /* "J2000" */, 5, abcorr, abcorr_len, ssbobs, state, &lt, &dlt);
         et_value = *et;
 
         //
@@ -287,10 +287,10 @@ public unsafe partial class TestUtil
 
         if (reqfrm == 0)
         {
-            _SpiceLib.SETMSG(_text + 54352 /* "The requested output frame '#' is not recognized by the reference frame subsystem.  Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 209);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, @ref, ref_len);
-            _SpiceLib.SIGERR(_text + 54568 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 54344 /* "T_GETSA" */, 7);
+            _SpiceLib.SETMSG(__text + 54352 /* "The requested output frame '#' is not recognized by the reference frame subsystem.  Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 209);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, @ref, ref_len);
+            _SpiceLib.SIGERR(__text + 54568 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _SpiceLib.CHKOUT(__text + 54344 /* "T_GETSA" */, 7);
             return;
         }
 
@@ -315,7 +315,7 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.SPKLTC(&center, et, _text + 22472 /* "J2000" */, 5, abcorr, abcorr_len, ssbobs, stctr, &ltcent, &dltctr);
+            _SpiceLib.SPKLTC(&center, et, __text + 22472 /* "J2000" */, 5, abcorr, abcorr_len, ssbobs, stctr, &ltcent, &dltctr);
             et_value = *et;
         }
 
@@ -325,7 +325,7 @@ public unsafe partial class TestUtil
         //
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 54344 /* "T_GETSA" */, 7);
+            _SpiceLib.CHKOUT(__text + 54344 /* "T_GETSA" */, 7);
             return;
         }
 
@@ -348,11 +348,11 @@ public unsafe partial class TestUtil
         // Look up the transformation from J2000 to REF at the light time
         // corrected epoch.
         //
-        _SpiceLib.SXFORM(_text + 22472 /* "J2000" */, 5, @ref, ref_len, Arg(&_d1, et_value + ltsign * ltcent), xform);
+        _SpiceLib.SXFORM(__text + 22472 /* "J2000" */, 5, @ref, ref_len, Arg(&__d1, et_value + ltsign * ltcent), xform);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 54344 /* "T_GETSA" */, 7);
+            _SpiceLib.CHKOUT(__text + 54344 /* "T_GETSA" */, 7);
             return;
         }
 
@@ -382,7 +382,7 @@ public unsafe partial class TestUtil
         //
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.VSCLIP(Arg(&_d1, 1.0 + ltsign * dltctr), &xform[i * 6 - 3]);
+            _SpiceLib.VSCLIP(Arg(&__d1, 1.0 + ltsign * dltctr), &xform[i * 6 - 3]);
         }
 
         //
@@ -393,7 +393,7 @@ public unsafe partial class TestUtil
         _SpiceLib.VEQU(pcorr, sastat);
         _SpiceLib.VEQU(dpcorr, &sastat[3]);
 
-        _SpiceLib.MXVG(xform, sastat, Arg(&_i1, 6), Arg(&_i2, 6), xstate);
+        _SpiceLib.MXVG(xform, sastat, Arg(&__i1, 6), Arg(&__i2, 6), xstate);
 
         //
         // Now unpack the stellar aberration correction components.
@@ -401,7 +401,7 @@ public unsafe partial class TestUtil
         _SpiceLib.VEQU(xstate, pcorr);
         _SpiceLib.VEQU(&xstate[3], dpcorr);
 
-        _SpiceLib.CHKOUT(_text + 54344 /* "T_GETSA" */, 7);
+        _SpiceLib.CHKOUT(__text + 54344 /* "T_GETSA" */, 7);
         return;
     }
 
@@ -409,14 +409,14 @@ public unsafe partial class TestUtil
     private void _T_GETSA_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obs, double* pcorr, double* dpcorr)
     {
         // T_GETSA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_GETSA_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, pcorr, dpcorr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

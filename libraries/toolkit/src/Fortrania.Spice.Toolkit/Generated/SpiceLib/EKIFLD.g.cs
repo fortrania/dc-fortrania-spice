@@ -611,20 +611,20 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nridx = 6;
         int mbase = 0;
         int p = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* segdsc = (int*)_locals;
+        int* segdsc = (int*)__locals;
         int stype = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -635,7 +635,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49744 /* "EKIFLD" */, 6);
+            _CHKIN_core(__text + 49744 /* "EKIFLD" */, 6);
         }
 
         //
@@ -643,10 +643,10 @@ public unsafe partial class SpiceLib
         //
         if (*nrows < 1)
         {
-            SETMSG(_text + 49752 /* "Number of rows must be > 0, was #. " */, 35);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nrows);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 49744 /* "EKIFLD" */, 6);
+            SETMSG(__text + 49752 /* "Number of rows must be > 0, was #. " */, 35);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nrows);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 49744 /* "EKIFLD" */, 6);
             return;
         }
 
@@ -657,7 +657,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49744 /* "EKIFLD" */, 6);
+            _CHKOUT_core(__text + 49744 /* "EKIFLD" */, 6);
             return;
         }
 
@@ -665,7 +665,7 @@ public unsafe partial class SpiceLib
         // Fill the number of rows into the (file's) segment descriptor.
         //
         ZZEKMLOC(handle, segno, &p, &mbase);
-        DASUDI(handle, Arg(&_i1, mbase + nridx), Arg(&_i2, mbase + nridx), nrows);
+        DASUDI(handle, Arg(&__i1, mbase + nridx), Arg(&__i2, mbase + nridx), nrows);
 
         //
         // Read in the segment descriptor, and get the segment's type.
@@ -688,14 +688,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 49512 /* "Segment type # is not currently supported." */, 42);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &stype);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 49744 /* "EKIFLD" */, 6);
+            SETMSG(__text + 49512 /* "Segment type # is not currently supported." */, 42);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &stype);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 49744 /* "EKIFLD" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 49744 /* "EKIFLD" */, 6);
+        _CHKOUT_core(__text + 49744 /* "EKIFLD" */, 6);
         return;
     }
 
@@ -703,14 +703,14 @@ public unsafe partial class SpiceLib
     private void _EKIFLD_scoped(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
     {
         // EKIFLD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKIFLD_core(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

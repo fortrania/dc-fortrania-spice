@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDSKSBF()
     {
-        byte* _state = _stateMemory.Allocate(2840152);
-        int* first = (int*)(_state + 2840144);
-        int* stfree = (int*)(_state + 2280128);
+        byte* __state = _stateMemory.Allocate(2840152);
+        int* first = (int*)(__state + 2840144);
+        int* stfree = (int*)(__state + 2280128);
         first[0] = 1;
         stfree[0] = 1;
-        _state_ZZDSKSBF = _state;
-        return _state;
+        _state_ZZDSKSBF = __state;
+        return __state;
     }
 
     // $Procedure ZZDSKSBF ( DSK, manage the API segment buffer )
@@ -277,15 +277,15 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 165088 /* "ZZDSKSBF" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 165088 /* "ZZDSKSBF" */, 8);
+        CHKIN(__text + 165088 /* "ZZDSKSBF" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 165088 /* "ZZDSKSBF" */, 8);
         return;
     }
 
@@ -304,42 +304,42 @@ public unsafe partial class SpiceLib
     // What ZZSBFXR does, reached from its entry and from the cores of the project that call it.
     internal void _ZZSBFXR_core(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int btsize = 10;
         const int stsize = 10000;
-        byte* _state = _state_ZZDSKSBF;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSBF;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSBF();
+            __state = _load_ZZDSKSBF();
         }
-        int* btnbod = (int*)(_state + 0);
-        int* btbody = (int*)(_state + 4);
-        int* btsegp = (int*)(_state + 44);
-        int* btstsz = (int*)(_state + 84);
-        int* sthan = (int*)(_state + 124);
-        double* stdscr = (double*)(_state + 40128);
-        int* stdlad = (int*)(_state + 1960128);
-        int* stfree = (int*)(_state + 2280128);
-        double* stoff = (double*)(_state + 2280136);
-        double* stctr = (double*)(_state + 2520136);
-        double* strad = (double*)(_state + 2760136);
-        int* bsrctr = (int*)(_state + 2840136);
-        int* first = (int*)(_state + 2840144);
-        byte* _locals = _region.Start + 16880;
+        int* btnbod = (int*)(__state + 0);
+        int* btbody = (int*)(__state + 4);
+        int* btsegp = (int*)(__state + 44);
+        int* btstsz = (int*)(__state + 84);
+        int* sthan = (int*)(__state + 124);
+        double* stdscr = (double*)(__state + 40128);
+        int* stdlad = (int*)(__state + 1960128);
+        int* stfree = (int*)(__state + 2280128);
+        double* stoff = (double*)(__state + 2280136);
+        double* stctr = (double*)(__state + 2520136);
+        double* strad = (double*)(__state + 2760136);
+        int* bsrctr = (int*)(__state + 2840136);
+        int* first = (int*)(__state + 2840144);
+        byte* __locals = _region.Start + 16880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* locdc = (double*)_locals;
+        double* locdc = (double*)__locals;
         int bix = 0;
         int j = 0;
-        int* locic = (int*)(_locals + 8);
+        int* locic = (int*)(__locals + 8);
         int nseg = 0;
         int segidx = 0;
         int update = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -513,7 +513,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 165104 /* "ZZSBFXR" */, 7);
+        _CHKIN_core(__text + 165104 /* "ZZSBFXR" */, 7);
 
         if (*first != 0)
         {
@@ -544,12 +544,12 @@ public unsafe partial class SpiceLib
             // Initialize the local buffers. We restart from scratch
             // each time the BSR loaded kernel state changes.
             //
-            ZZDSKSBI(Arg(&_i1, btsize), Arg(&_i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            ZZDSKSBI(Arg(&__i1, btsize), Arg(&__i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 165104 /* "ZZSBFXR" */, 7);
+            _CHKOUT_core(__text + 165104 /* "ZZSBFXR" */, 7);
             return;
         }
 
@@ -565,11 +565,11 @@ public unsafe partial class SpiceLib
             // We don't have buffered information for this body. Update
             // the body and segment tables to store data for it.
             //
-            _ZZDSKSBA_core(bodyid, Arg(&_i1, btsize), Arg(&_i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            _ZZDSKSBA_core(bodyid, Arg(&__i1, btsize), Arg(&__i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 165104 /* "ZZSBFXR" */, 7);
+                _CHKOUT_core(__text + 165104 /* "ZZSBFXR" */, 7);
                 return;
             }
 
@@ -588,7 +588,7 @@ public unsafe partial class SpiceLib
 
         _ZZDSKBUX_core(bodyid, nsurf, srflst, et, fixfid, &nseg, &sthan[j - 1], &stdlad[j * 8 - 8], &stdscr[j * 24 - 24], &stoff[j * 3 - 3], &stctr[j * 3 - 3], &strad[j - 1], vertex, raydir, xpt, &segidx, locdc, locic, found);
 
-        _CHKOUT_core(_text + 165104 /* "ZZSBFXR" */, 7);
+        _CHKOUT_core(__text + 165104 /* "ZZSBFXR" */, 7);
         return;
     }
 
@@ -596,50 +596,50 @@ public unsafe partial class SpiceLib
     private void _ZZSBFXR_scoped(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
         // ZZSBFXR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSBFXR_core(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZSBFXRI ( DSK, unprioritized intercept with info )
     public void ZZSBFXRI(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* handle, int* dladsc, double* dskdsc, double* dc, int* ic, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int btsize = 10;
         const int stsize = 10000;
         const int dladsz = 8;
         const int dskdsz = 24;
-        byte* _state = _state_ZZDSKSBF;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSBF;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSBF();
+            __state = _load_ZZDSKSBF();
         }
-        int* btnbod = (int*)(_state + 0);
-        int* btbody = (int*)(_state + 4);
-        int* btsegp = (int*)(_state + 44);
-        int* btstsz = (int*)(_state + 84);
-        int* sthan = (int*)(_state + 124);
-        double* stdscr = (double*)(_state + 40128);
-        int* stdlad = (int*)(_state + 1960128);
-        int* stfree = (int*)(_state + 2280128);
-        double* stoff = (double*)(_state + 2280136);
-        double* stctr = (double*)(_state + 2520136);
-        double* strad = (double*)(_state + 2760136);
-        int* bsrctr = (int*)(_state + 2840136);
-        int* first = (int*)(_state + 2840144);
+        int* btnbod = (int*)(__state + 0);
+        int* btbody = (int*)(__state + 4);
+        int* btsegp = (int*)(__state + 44);
+        int* btstsz = (int*)(__state + 84);
+        int* sthan = (int*)(__state + 124);
+        double* stdscr = (double*)(__state + 40128);
+        int* stdlad = (int*)(__state + 1960128);
+        int* stfree = (int*)(__state + 2280128);
+        double* stoff = (double*)(__state + 2280136);
+        double* stctr = (double*)(__state + 2520136);
+        double* strad = (double*)(__state + 2760136);
+        int* bsrctr = (int*)(__state + 2840136);
+        int* first = (int*)(__state + 2840144);
         int bix = 0;
         int j = 0;
         int nseg = 0;
         int segidx = 0;
         int update = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -844,7 +844,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 165112 /* "ZZSBFXRI" */, 8);
+        CHKIN(__text + 165112 /* "ZZSBFXRI" */, 8);
 
         if (*first != 0)
         {
@@ -875,12 +875,12 @@ public unsafe partial class SpiceLib
             // Initialize the local buffers. We restart from scratch
             // each time the BSR loaded kernel state changes.
             //
-            ZZDSKSBI(Arg(&_i1, btsize), Arg(&_i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            ZZDSKSBI(Arg(&__i1, btsize), Arg(&__i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
         }
 
         if (FAILED())
         {
-            CHKOUT(_text + 165112 /* "ZZSBFXRI" */, 8);
+            CHKOUT(__text + 165112 /* "ZZSBFXRI" */, 8);
             return;
         }
 
@@ -896,11 +896,11 @@ public unsafe partial class SpiceLib
             // We don't have buffered information for this body. Update
             // the body and segment tables to store data for it.
             //
-            ZZDSKSBA(bodyid, Arg(&_i1, btsize), Arg(&_i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            ZZDSKSBA(bodyid, Arg(&__i1, btsize), Arg(&__i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
 
             if (FAILED())
             {
-                CHKOUT(_text + 165112 /* "ZZSBFXRI" */, 8);
+                CHKOUT(__text + 165112 /* "ZZSBFXRI" */, 8);
                 return;
             }
 
@@ -921,7 +921,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 165112 /* "ZZSBFXRI" */, 8);
+            CHKOUT(__text + 165112 /* "ZZSBFXRI" */, 8);
             return;
         }
 
@@ -935,44 +935,44 @@ public unsafe partial class SpiceLib
 
             *handle = sthan[segidx - 1];
 
-            MOVEI(&stdlad[segidx * 8 - 8], Arg(&_i1, dladsz), dladsc);
-            MOVED(&stdscr[segidx * 24 - 24], Arg(&_i1, dskdsz), dskdsc);
+            MOVEI(&stdlad[segidx * 8 - 8], Arg(&__i1, dladsz), dladsc);
+            MOVED(&stdscr[segidx * 24 - 24], Arg(&__i1, dskdsz), dskdsc);
         }
 
-        CHKOUT(_text + 165112 /* "ZZSBFXRI" */, 8);
+        CHKOUT(__text + 165112 /* "ZZSBFXRI" */, 8);
         return;
     }
 
     // $Procedure ZZSBFNRM ( DSK, prepare and compute unprioritized normal )
     public void ZZSBFNRM(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* point, double* normal)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int btsize = 10;
         const int stsize = 10000;
-        byte* _state = _state_ZZDSKSBF;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSBF;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSBF();
+            __state = _load_ZZDSKSBF();
         }
-        int* btnbod = (int*)(_state + 0);
-        int* btbody = (int*)(_state + 4);
-        int* btsegp = (int*)(_state + 44);
-        int* btstsz = (int*)(_state + 84);
-        int* sthan = (int*)(_state + 124);
-        double* stdscr = (double*)(_state + 40128);
-        int* stdlad = (int*)(_state + 1960128);
-        int* stfree = (int*)(_state + 2280128);
-        double* stoff = (double*)(_state + 2280136);
-        double* stctr = (double*)(_state + 2520136);
-        double* strad = (double*)(_state + 2760136);
-        int* bsrctr = (int*)(_state + 2840136);
-        int* first = (int*)(_state + 2840144);
+        int* btnbod = (int*)(__state + 0);
+        int* btbody = (int*)(__state + 4);
+        int* btsegp = (int*)(__state + 44);
+        int* btstsz = (int*)(__state + 84);
+        int* sthan = (int*)(__state + 124);
+        double* stdscr = (double*)(__state + 40128);
+        int* stdlad = (int*)(__state + 1960128);
+        int* stfree = (int*)(__state + 2280128);
+        double* stoff = (double*)(__state + 2280136);
+        double* stctr = (double*)(__state + 2520136);
+        double* strad = (double*)(__state + 2760136);
+        int* bsrctr = (int*)(__state + 2840136);
+        int* first = (int*)(__state + 2840144);
         int bix = 0;
         int j = 0;
         int nseg = 0;
         int update = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         // $ Abstract
         //
@@ -1141,7 +1141,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 165128 /* "ZZSBFNRM" */, 8);
+        CHKIN(__text + 165128 /* "ZZSBFNRM" */, 8);
 
         //
         // The following block of code is straight cut-and-paste from
@@ -1177,12 +1177,12 @@ public unsafe partial class SpiceLib
             // Initialize the local buffers. We restart from scratch
             // each time the BSR loaded kernel state changes.
             //
-            ZZDSKSBI(Arg(&_i1, btsize), Arg(&_i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            ZZDSKSBI(Arg(&__i1, btsize), Arg(&__i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
         }
 
         if (FAILED())
         {
-            CHKOUT(_text + 165128 /* "ZZSBFNRM" */, 8);
+            CHKOUT(__text + 165128 /* "ZZSBFNRM" */, 8);
             return;
         }
 
@@ -1198,11 +1198,11 @@ public unsafe partial class SpiceLib
             // We don't have buffered information for this body. Update
             // the body and segment tables to store data for it.
             //
-            ZZDSKSBA(bodyid, Arg(&_i1, btsize), Arg(&_i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            ZZDSKSBA(bodyid, Arg(&__i1, btsize), Arg(&__i2, stsize), btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
 
             if (FAILED())
             {
-                CHKOUT(_text + 165128 /* "ZZSBFNRM" */, 8);
+                CHKOUT(__text + 165128 /* "ZZSBFNRM" */, 8);
                 return;
             }
 
@@ -1221,7 +1221,7 @@ public unsafe partial class SpiceLib
 
         ZZDSKBUN(bodyid, nsurf, srflst, et, fixfid, &nseg, &sthan[j - 1], &stdlad[j * 8 - 8], &stdscr[j * 24 - 24], &stoff[j * 3 - 3], &stctr[j * 3 - 3], &strad[j - 1], point, normal);
 
-        CHKOUT(_text + 165128 /* "ZZSBFNRM" */, 8);
+        CHKOUT(__text + 165128 /* "ZZSBFNRM" */, 8);
         return;
     }
 }

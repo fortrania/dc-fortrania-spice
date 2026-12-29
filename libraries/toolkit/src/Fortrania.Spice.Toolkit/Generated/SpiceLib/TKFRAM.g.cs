@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TKFRAM()
     {
-        byte* _state = _stateMemory.Allocate(19048);
-        int* first = (int*)(_state + 19024);
+        byte* __state = _stateMemory.Allocate(19048);
+        int* first = (int*)(__state + 19024);
         first[0] = 1;
-        _state_TKFRAM = _state;
-        return _state;
+        _state_TKFRAM = __state;
+        return __state;
     }
 
     // $Procedure TKFRAM ( TK frame, find position rotation )
@@ -431,54 +431,54 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 200;
-        byte* _state = _state_TKFRAM;
-        if (_state == null)
+        byte* __state = _state_TKFRAM;
+        if (__state == null)
         {
-            _state = _load_TKFRAM();
+            __state = _load_TKFRAM();
         }
-        byte* agent = _state + 0;
-        byte* alt = _state + 32;
-        byte* altnat = _state + 480;
-        byte* frname = _state + 512;
-        byte* idstr = _state + 544;
-        byte* item = _state + 576;
-        byte* oldagt = _state + 1024;
-        byte* name = _state + 1056;
-        byte* spec = _state + 1088;
-        byte* type = _state + 1120;
-        byte* units = _state + 1128;
-        double* angles = (double*)(_state + 1160);
-        double* buffd = (double*)(_state + 1184);
-        double* matrix = (double*)(_state + 15584);
-        double* quatrn = (double*)(_state + 15656);
-        double* qtmp = (double*)(_state + 15688);
-        double* tempd = (double*)(_state + 15720);
-        int* ar = (int*)(_state + 15728);
-        int* at = (int*)(_state + 15732);
-        int* axes = (int*)(_state + 15736);
-        int* buffi = (int*)(_state + 15748);
-        int* i = (int*)(_state + 16548);
-        int* idents = (int*)(_state + 16552);
-        int* idnt = (int*)(_state + 17352);
-        int* n = (int*)(_state + 17356);
-        int* oldid = (int*)(_state + 17360);
-        int* pool = (int*)(_state + 17364);
-        int* r = (int*)(_state + 19012);
-        int* tail = (int*)(_state + 19016);
-        int* buffrd = (int*)(_state + 19020);
-        int* first = (int*)(_state + 19024);
-        int* found1 = (int*)(_state + 19028);
-        int* found2 = (int*)(_state + 19032);
-        int* fnd = (int*)(_state + 19036);
-        int* full = (int*)(_state + 19040);
-        int* update = (int*)(_state + 19044);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
+        byte* agent = __state + 0;
+        byte* alt = __state + 32;
+        byte* altnat = __state + 480;
+        byte* frname = __state + 512;
+        byte* idstr = __state + 544;
+        byte* item = __state + 576;
+        byte* oldagt = __state + 1024;
+        byte* name = __state + 1056;
+        byte* spec = __state + 1088;
+        byte* type = __state + 1120;
+        byte* units = __state + 1128;
+        double* angles = (double*)(__state + 1160);
+        double* buffd = (double*)(__state + 1184);
+        double* matrix = (double*)(__state + 15584);
+        double* quatrn = (double*)(__state + 15656);
+        double* qtmp = (double*)(__state + 15688);
+        double* tempd = (double*)(__state + 15720);
+        int* ar = (int*)(__state + 15728);
+        int* at = (int*)(__state + 15732);
+        int* axes = (int*)(__state + 15736);
+        int* buffi = (int*)(__state + 15748);
+        int* i = (int*)(__state + 16548);
+        int* idents = (int*)(__state + 16552);
+        int* idnt = (int*)(__state + 17352);
+        int* n = (int*)(__state + 17356);
+        int* oldid = (int*)(__state + 17360);
+        int* pool = (int*)(__state + 17364);
+        int* r = (int*)(__state + 19012);
+        int* tail = (int*)(__state + 19016);
+        int* buffrd = (int*)(__state + 19020);
+        int* first = (int*)(__state + 19024);
+        int* found1 = (int*)(__state + 19028);
+        int* found2 = (int*)(__state + 19032);
+        int* fnd = (int*)(__state + 19036);
+        int* full = (int*)(__state + 19040);
+        int* update = (int*)(__state + 19044);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frame_value = *frame;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
         {
             first_value = 0;
 
-            LNKINI(Arg(&_i1, bufsiz), pool);
+            LNKINI(Arg(&__i1, bufsiz), pool);
         }
 
         //
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 141920 /* "TKFRAM" */, 6);
+        CHKIN(__text + 141920 /* "TKFRAM" */, 6);
 
         //
         // So far, we've not FOUND the rotation to the specified frame.
@@ -544,11 +544,11 @@ public unsafe partial class SpiceLib
         //
         if (*frcode == 0)
         {
-            LNKINI(Arg(&_i1, bufsiz), pool);
+            LNKINI(Arg(&__i1, bufsiz), pool);
 
-            SETMSG(_text + 141928 /* "Frame identification codes are required to be non-zero.  You've specified a frame with ID value zero. " */, 102);
-            SIGERR(_text + 142032 /* "SPICE(ZEROFRAMEID)" */, 18);
-            CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+            SETMSG(__text + 141928 /* "Frame identification codes are required to be non-zero.  You've specified a frame with ID value zero. " */, 102);
+            SIGERR(__text + 142032 /* "SPICE(ZEROFRAMEID)" */, 18);
+            CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
             *frame = frame_value;
             *ar = ar_value;
             *i = i_value;
@@ -586,15 +586,15 @@ public unsafe partial class SpiceLib
             // Create the name of the agent associated with the old
             // frame.
             //
-            Assign(oldagt, 32, _text + 142056 /* "TKFRAME_#" */, 9);
-            REPMI(oldagt, 32, _text + 992 /* "#" */, 1, oldid, oldagt, 32);
+            Assign(oldagt, 32, __text + 142056 /* "TKFRAME_#" */, 9);
+            REPMI(oldagt, 32, __text + 992 /* "#" */, 1, oldid, oldagt, 32);
         }
 
         //
         // Look up the address of the instance data.
         //
         idnt[0] = *frcode;
-        LOCATI(idnt, Arg(&_i1, 1), idents, pool, at, buffrd);
+        LOCATI(idnt, Arg(&__i1, 1), idents, pool, at, buffrd);
         at_value = *at;
         buffrd_value = *buffrd;
 
@@ -631,14 +631,14 @@ public unsafe partial class SpiceLib
         INTSTR(frcode, idstr, 32);
         FRMNAM(frcode, frname, 32);
 
-        if (IsEqual(frname, 32, _text + 488 /* " " */, 1))
+        if (IsEqual(frname, 32, __text + 488 /* " " */, 1))
         {
-            LNKINI(Arg(&_i1, bufsiz), pool);
+            LNKINI(Arg(&__i1, bufsiz), pool);
 
-            SETMSG(_text + 142072 /* "The Text Kernel (TK) frame with ID code # does not have a recognized name. " */, 75);
-            ERRINT(_text + 992 /* "#" */, 1, frcode);
-            SIGERR(_text + 142152 /* "SPICE(INCOMPLETEFRAME)" */, 22);
-            CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+            SETMSG(__text + 142072 /* "The Text Kernel (TK) frame with ID code # does not have a recognized name. " */, 75);
+            ERRINT(__text + 992 /* "#" */, 1, frcode);
+            SIGERR(__text + 142152 /* "SPICE(INCOMPLETEFRAME)" */, 22);
+            CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
             *frame = frame_value;
             *ar = ar_value;
             *i = i_value;
@@ -649,10 +649,10 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        Concat(agent, 32).Add(_text + 142176 /* "TKFRAME_" */, 8).Add(idstr, RTRIM(idstr, 32)).Pad();
+        Concat(agent, 32).Add(__text + 142176 /* "TKFRAME_" */, 8).Add(idstr, RTRIM(idstr, 32)).Pad();
         r_value = RTRIM(agent, 32);
 
-        Concat(altnat, 32).Add(_text + 142176 /* "TKFRAME_" */, 8).Add(frname, RTRIM(frname, 32)).Pad();
+        Concat(altnat, 32).Add(__text + 142176 /* "TKFRAME_" */, 8).Add(frname, RTRIM(frname, 32)).Pad();
         ar_value = RTRIM(altnat, 32);
 
         //
@@ -699,11 +699,11 @@ public unsafe partial class SpiceLib
             // are TKFRAME_#_SPEC and TKFRAME_#_RELATIVE where # is
             // replaced by the text value of ID or the frame name.
             //
-            Concat(item, 32).Add(agent, r_value).Add(_text + 142192 /* "_SPEC" */, 5).Pad();
-            Concat(item + 1 * 32, 32).Add(agent, r_value).Add(_text + 142200 /* "_RELATIVE" */, 9).Pad();
+            Concat(item, 32).Add(agent, r_value).Add(__text + 142192 /* "_SPEC" */, 5).Pad();
+            Concat(item + 1 * 32, 32).Add(agent, r_value).Add(__text + 142200 /* "_RELATIVE" */, 9).Pad();
 
-            Concat(alt, 32).Add(altnat, ar_value).Add(_text + 142192 /* "_SPEC" */, 5).Pad();
-            Concat(alt + 1 * 32, 32).Add(altnat, ar_value).Add(_text + 142200 /* "_RELATIVE" */, 9).Pad();
+            Concat(alt, 32).Add(altnat, ar_value).Add(__text + 142192 /* "_SPEC" */, 5).Pad();
+            Concat(alt + 1 * 32, 32).Add(altnat, ar_value).Add(__text + 142200 /* "_RELATIVE" */, 9).Pad();
 
             //
             // See if the friendlier version of the kernel pool variables
@@ -720,15 +720,15 @@ public unsafe partial class SpiceLib
 
                 if (found1_value != 0 && found2_value != 0)
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    SETMSG(_text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
-                    ERRCH(_text + 992 /* "#" */, 1, item + (i_value - 1) * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, alt + (i_value - 1) * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, frname, 32);
-                    SIGERR(_text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    SETMSG(__text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
+                    ERRCH(__text + 992 /* "#" */, 1, item + (i_value - 1) * 32, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, alt + (i_value - 1) * 32, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, frname, 32);
+                    SIGERR(__text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -749,12 +749,12 @@ public unsafe partial class SpiceLib
             // If either the SPEC or RELATIVE frame are missing from
             // the kernel pool, we simply return.
             //
-            if (BADKPV(_text + 141920 /* "TKFRAM" */, 6, item, 32, _text + 1704 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 1), _text + 2280 /* "C" */, 1) || BADKPV(_text + 141920 /* "TKFRAM" */, 6, item + 1 * 32, 32, _text + 1704 /* "=" */, 1, Arg(&_i3, 1), Arg(&_i4, 1), _text + 2280 /* "C" */, 1))
+            if (BADKPV(__text + 141920 /* "TKFRAM" */, 6, item, 32, __text + 1704 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 1), __text + 2280 /* "C" */, 1) || BADKPV(__text + 141920 /* "TKFRAM" */, 6, item + 1 * 32, 32, __text + 1704 /* "=" */, 1, Arg(&__i3, 1), Arg(&__i4, 1), __text + 2280 /* "C" */, 1))
             {
-                LNKINI(Arg(&_i1, bufsiz), pool);
+                LNKINI(Arg(&__i1, bufsiz), pool);
                 frame_value = 0;
                 IDENT(rot);
-                CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                 *frame = frame_value;
                 *ar = ar_value;
                 *i = i_value;
@@ -768,8 +768,8 @@ public unsafe partial class SpiceLib
             //
             // If we make it this far, look up the SPEC and RELATIVE frame.
             //
-            GCPOOL(item, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, spec, 32, fnd);
-            GCPOOL(item + 1 * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, name, 32, fnd);
+            GCPOOL(item, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, spec, 32, fnd);
+            GCPOOL(item + 1 * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, name, 32, fnd);
 
             //
             // Look up the ID code for this frame.
@@ -780,13 +780,13 @@ public unsafe partial class SpiceLib
 
             if (frame_value == 0)
             {
-                LNKINI(Arg(&_i1, bufsiz), pool);
+                LNKINI(Arg(&__i1, bufsiz), pool);
                 IDENT(rot);
-                SETMSG(_text + 142504 /* "The frame to which frame # is relatively defined is not recognized. The kernel pool specification of the relative frame is '#'.  This is not a recognized frame. " */, 161);
-                ERRINT(_text + 992 /* "#" */, 1, frcode);
-                ERRCH(_text + 992 /* "#" */, 1, name, 32);
-                SIGERR(_text + 142672 /* "SPICE(BADFRAMESPEC)" */, 19);
-                CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                SETMSG(__text + 142504 /* "The frame to which frame # is relatively defined is not recognized. The kernel pool specification of the relative frame is '#'.  This is not a recognized frame. " */, 161);
+                ERRINT(__text + 992 /* "#" */, 1, frcode);
+                ERRCH(__text + 992 /* "#" */, 1, name, 32);
+                SIGERR(__text + 142672 /* "SPICE(BADFRAMESPEC)" */, 19);
+                CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                 *frame = frame_value;
                 *ar = ar_value;
                 *i = i_value;
@@ -804,14 +804,14 @@ public unsafe partial class SpiceLib
             //
             if (frame_value == *frcode)
             {
-                LNKINI(Arg(&_i1, bufsiz), pool);
+                LNKINI(Arg(&__i1, bufsiz), pool);
                 frame_value = 0;
                 IDENT(rot);
-                SETMSG(_text + 142696 /* "Bad fixed offset frame specification: the frame '#' (frame ID #) is defined relative to itself. SPICE cannot work with such frames. " */, 132);
-                ERRCH(_text + 992 /* "#" */, 1, name, 32);
-                ERRINT(_text + 992 /* "#" */, 1, frcode);
-                SIGERR(_text + 142832 /* "SPICE(BADFRAMESPEC2)" */, 20);
-                CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                SETMSG(__text + 142696 /* "Bad fixed offset frame specification: the frame '#' (frame ID #) is defined relative to itself. SPICE cannot work with such frames. " */, 132);
+                ERRCH(__text + 992 /* "#" */, 1, name, 32);
+                ERRINT(__text + 992 /* "#" */, 1, frcode);
+                SIGERR(__text + 142832 /* "SPICE(BADFRAMESPEC2)" */, 20);
+                CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                 *frame = frame_value;
                 *ar = ar_value;
                 *i = i_value;
@@ -828,7 +828,7 @@ public unsafe partial class SpiceLib
             //
             UCASE(spec, 32, spec, 32);
 
-            if (IsEqual(spec, 32, _text + 142856 /* "MATRIX" */, 6))
+            if (IsEqual(spec, 32, __text + 142856 /* "MATRIX" */, 6))
             {
                 //
                 // This is the easiest case.  Just grab the matrix
@@ -840,8 +840,8 @@ public unsafe partial class SpiceLib
                 //
                 // If both forms are present, we signal an error.
                 //
-                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(_text + 142864 /* "_MATRIX" */, 7).Pad();
-                Concat(alt + 2 * 32, 32).Add(altnat, ar_value).Add(_text + 142864 /* "_MATRIX" */, 7).Pad();
+                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(__text + 142864 /* "_MATRIX" */, 7).Pad();
+                Concat(alt + 2 * 32, 32).Add(altnat, ar_value).Add(__text + 142864 /* "_MATRIX" */, 7).Pad();
 
                 DTPOOL(item + 2 * 32, 32, found1, n, type, 1);
                 found1_value = *found1;
@@ -850,15 +850,15 @@ public unsafe partial class SpiceLib
 
                 if (found1_value != 0 && found2_value != 0)
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    SETMSG(_text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
-                    ERRCH(_text + 992 /* "#" */, 1, item + 2 * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, alt + 2 * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, frname, 32);
-                    SIGERR(_text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    SETMSG(__text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
+                    ERRCH(__text + 992 /* "#" */, 1, item + 2 * 32, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, alt + 2 * 32, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, frname, 32);
+                    SIGERR(__text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -874,12 +874,12 @@ public unsafe partial class SpiceLib
                     Assign(item + 2 * 32, 32, alt + 2 * 32, 32);
                 }
 
-                if (BADKPV(_text + 141920 /* "TKFRAM" */, 6, item + 2 * 32, 32, _text + 1704 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 1), _text + 120 /* "N" */, 1))
+                if (BADKPV(__text + 141920 /* "TKFRAM" */, 6, item + 2 * 32, 32, __text + 1704 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 1), __text + 120 /* "N" */, 1))
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -894,13 +894,13 @@ public unsafe partial class SpiceLib
                 // The variable meets current expectations, look it up
                 // from the kernel pool.
                 //
-                GDPOOL(item + 2 * 32, 32, Arg(&_i1, 1), Arg(&_i2, 9), n, matrix, fnd);
+                GDPOOL(item + 2 * 32, 32, Arg(&__i1, 1), Arg(&__i2, 9), n, matrix, fnd);
 
                 //
                 // In this case the full transformation matrix has been
                 // specified.  We simply polish it up a bit.
                 //
-                MOVED(matrix, Arg(&_i1, 9), rot);
+                MOVED(matrix, Arg(&__i1, 9), rot);
                 SHARPR(rot);
 
                 //
@@ -909,15 +909,15 @@ public unsafe partial class SpiceLib
                 //
                 if (VDOT(&rot[3], &matrix[3]) < 0.0)
                 {
-                    VSCLIP(Arg(&_d1, -1.0), &rot[3]);
+                    VSCLIP(Arg(&__d1, -1.0), &rot[3]);
                 }
 
                 if (VDOT(&rot[6], &matrix[6]) < 0.0)
                 {
-                    VSCLIP(Arg(&_d1, -1.0), &rot[6]);
+                    VSCLIP(Arg(&__d1, -1.0), &rot[6]);
                 }
             }
-            else if (IsEqual(spec, 32, _text + 65408 /* "ANGLES" */, 6))
+            else if (IsEqual(spec, 32, __text + 65408 /* "ANGLES" */, 6))
             {
                 //
                 // Look up the angles, their units and axes for the
@@ -925,13 +925,13 @@ public unsafe partial class SpiceLib
                 // As in the previous case we give preference to the
                 // form TKFRAME_<name>_<item> over TKFRAME_<id>_<item>.
                 //
-                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(_text + 142872 /* "_ANGLES" */, 7).Pad();
-                Concat(item + 3 * 32, 32).Add(agent, r_value).Add(_text + 142880 /* "_AXES" */, 5).Pad();
-                Concat(item + 4 * 32, 32).Add(agent, r_value).Add(_text + 142888 /* "_UNITS" */, 6).Pad();
+                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(__text + 142872 /* "_ANGLES" */, 7).Pad();
+                Concat(item + 3 * 32, 32).Add(agent, r_value).Add(__text + 142880 /* "_AXES" */, 5).Pad();
+                Concat(item + 4 * 32, 32).Add(agent, r_value).Add(__text + 142888 /* "_UNITS" */, 6).Pad();
 
-                Concat(alt + 2 * 32, 32).Add(altnat, ar_value).Add(_text + 142872 /* "_ANGLES" */, 7).Pad();
-                Concat(alt + 3 * 32, 32).Add(altnat, ar_value).Add(_text + 142880 /* "_AXES" */, 5).Pad();
-                Concat(alt + 4 * 32, 32).Add(altnat, ar_value).Add(_text + 142888 /* "_UNITS" */, 6).Pad();
+                Concat(alt + 2 * 32, 32).Add(altnat, ar_value).Add(__text + 142872 /* "_ANGLES" */, 7).Pad();
+                Concat(alt + 3 * 32, 32).Add(altnat, ar_value).Add(__text + 142880 /* "_AXES" */, 5).Pad();
+                Concat(alt + 4 * 32, 32).Add(altnat, ar_value).Add(__text + 142888 /* "_UNITS" */, 6).Pad();
 
                 //
                 // Again, we give preference to the more friendly form
@@ -948,15 +948,15 @@ public unsafe partial class SpiceLib
 
                     if (found1_value != 0 && found2_value != 0)
                     {
-                        LNKINI(Arg(&_i1, bufsiz), pool);
+                        LNKINI(Arg(&__i1, bufsiz), pool);
                         frame_value = 0;
                         IDENT(rot);
-                        SETMSG(_text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
-                        ERRCH(_text + 992 /* "#" */, 1, item + (i_value - 1) * 32, 32);
-                        ERRCH(_text + 992 /* "#" */, 1, alt + (i_value - 1) * 32, 32);
-                        ERRCH(_text + 992 /* "#" */, 1, frname, 32);
-                        SIGERR(_text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
-                        CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                        SETMSG(__text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
+                        ERRCH(__text + 992 /* "#" */, 1, item + (i_value - 1) * 32, 32);
+                        ERRCH(__text + 992 /* "#" */, 1, alt + (i_value - 1) * 32, 32);
+                        ERRCH(__text + 992 /* "#" */, 1, frname, 32);
+                        SIGERR(__text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
+                        CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                         *frame = frame_value;
                         *ar = ar_value;
                         *i = i_value;
@@ -973,12 +973,12 @@ public unsafe partial class SpiceLib
                     }
                 }
 
-                if (BADKPV(_text + 141920 /* "TKFRAM" */, 6, item + 2 * 32, 32, _text + 1704 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 1), _text + 120 /* "N" */, 1) || BADKPV(_text + 141920 /* "TKFRAM" */, 6, item + 3 * 32, 32, _text + 1704 /* "=" */, 1, Arg(&_i3, 3), Arg(&_i4, 1), _text + 120 /* "N" */, 1))
+                if (BADKPV(__text + 141920 /* "TKFRAM" */, 6, item + 2 * 32, 32, __text + 1704 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 1), __text + 120 /* "N" */, 1) || BADKPV(__text + 141920 /* "TKFRAM" */, 6, item + 3 * 32, 32, __text + 1704 /* "=" */, 1, Arg(&__i3, 3), Arg(&__i4, 1), __text + 120 /* "N" */, 1))
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -989,18 +989,18 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                Assign(units, 32, _text + 5896 /* "RADIANS" */, 7);
+                Assign(units, 32, __text + 5896 /* "RADIANS" */, 7);
 
-                GDPOOL(item + 2 * 32, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, angles, fnd);
-                GIPOOL(item + 3 * 32, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, axes, fnd);
-                GCPOOL(item + 4 * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, units, 32, fnd);
+                GDPOOL(item + 2 * 32, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, angles, fnd);
+                GIPOOL(item + 3 * 32, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, axes, fnd);
+                GCPOOL(item + 4 * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, units, 32, fnd);
 
                 //
                 // Convert angles to radians.
                 //
                 for (i_value = 1; i_value <= 3; i_value += 1)
                 {
-                    CONVRT(&angles[i_value - 1], units, 32, _text + 5896 /* "RADIANS" */, 7, tempd);
+                    CONVRT(&angles[i_value - 1], units, 32, __text + 5896 /* "RADIANS" */, 7, tempd);
                     tempd_value = *tempd;
                     angles[i_value - 1] = tempd_value;
                 }
@@ -1012,10 +1012,10 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -1026,7 +1026,7 @@ public unsafe partial class SpiceLib
                     return;
                 }
             }
-            else if (IsEqual(spec, 32, _text + 142896 /* "QUATERNION" */, 10))
+            else if (IsEqual(spec, 32, __text + 142896 /* "QUATERNION" */, 10))
             {
                 //
                 // Look up the quaternion and convert it to a rotation
@@ -1036,8 +1036,8 @@ public unsafe partial class SpiceLib
                 //
                 // If both forms are present, we signal an error.
                 //
-                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(_text + 142912 /* "_Q" */, 2).Pad();
-                Concat(alt + 2 * 32, 32).Add(altnat, ar_value).Add(_text + 142912 /* "_Q" */, 2).Pad();
+                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(__text + 142912 /* "_Q" */, 2).Pad();
+                Concat(alt + 2 * 32, 32).Add(altnat, ar_value).Add(__text + 142912 /* "_Q" */, 2).Pad();
 
                 DTPOOL(item + 2 * 32, 32, found1, n, type, 1);
                 found1_value = *found1;
@@ -1046,15 +1046,15 @@ public unsafe partial class SpiceLib
 
                 if (found1_value != 0 && found2_value != 0)
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    SETMSG(_text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
-                    ERRCH(_text + 992 /* "#" */, 1, item + 2 * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, alt + 2 * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, frname, 32);
-                    SIGERR(_text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    SETMSG(__text + 142216 /* "Frame name-based and frame ID-based text kernel (fixed-offset) frame definition keywords '#' and '#' are both present in the POOL. Most likely this is because loaded text kernels contain competing definitions of the '#' frame using different keyword styles, which is not allowed. " */, 280);
+                    ERRCH(__text + 992 /* "#" */, 1, item + 2 * 32, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, alt + 2 * 32, 32);
+                    ERRCH(__text + 992 /* "#" */, 1, frname, 32);
+                    SIGERR(__text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -1070,12 +1070,12 @@ public unsafe partial class SpiceLib
                     Assign(item + 2 * 32, 32, alt + 2 * 32, 32);
                 }
 
-                if (BADKPV(_text + 141920 /* "TKFRAM" */, 6, item + 2 * 32, 32, _text + 1704 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 1), _text + 120 /* "N" */, 1))
+                if (BADKPV(__text + 141920 /* "TKFRAM" */, 6, item + 2 * 32, 32, __text + 1704 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 1), __text + 120 /* "N" */, 1))
                 {
-                    LNKINI(Arg(&_i1, bufsiz), pool);
+                    LNKINI(Arg(&__i1, bufsiz), pool);
                     frame_value = 0;
                     IDENT(rot);
-                    CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                    CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                     *frame = frame_value;
                     *ar = ar_value;
                     *i = i_value;
@@ -1090,8 +1090,8 @@ public unsafe partial class SpiceLib
                 // In this case we have the quaternion representation.
                 // Again, we do a small amount of polishing of the input.
                 //
-                GDPOOL(item + 2 * 32, 32, Arg(&_i1, 1), Arg(&_i2, 4), n, quatrn, fnd);
-                VHATG(quatrn, Arg(&_i1, 4), qtmp);
+                GDPOOL(item + 2 * 32, 32, Arg(&__i1, 1), Arg(&__i2, 4), n, quatrn, fnd);
+                VHATG(quatrn, Arg(&__i1, 4), qtmp);
                 Q2M(qtmp, rot);
             }
             else
@@ -1101,15 +1101,15 @@ public unsafe partial class SpiceLib
                 // so.  Also note that perhaps the user needs to upgrade
                 // the toolkit.
                 //
-                LNKINI(Arg(&_i1, bufsiz), pool);
+                LNKINI(Arg(&__i1, bufsiz), pool);
                 frame_value = 0;
                 IDENT(rot);
-                SETMSG(_text + 142920 /* "The frame specification \"# = '#'\" is not one of the recognized means of specifying a text-kernel constant offset frame. This may reflect a typographical error or may indicate that you need to consider updating your version of the SPICE toolkit. " */, 245);
+                SETMSG(__text + 142920 /* "The frame specification \"# = '#'\" is not one of the recognized means of specifying a text-kernel constant offset frame. This may reflect a typographical error or may indicate that you need to consider updating your version of the SPICE toolkit. " */, 245);
 
-                ERRCH(_text + 992 /* "#" */, 1, item, 32);
-                ERRCH(_text + 992 /* "#" */, 1, spec, 32);
-                SIGERR(_text + 143168 /* "SPICE(UNKNOWNFRAMESPEC)" */, 23);
-                CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+                ERRCH(__text + 992 /* "#" */, 1, item, 32);
+                ERRCH(__text + 992 /* "#" */, 1, spec, 32);
+                SIGERR(__text + 143168 /* "SPICE(UNKNOWNFRAMESPEC)" */, 23);
+                CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
                 *frame = frame_value;
                 *ar = ar_value;
                 *i = i_value;
@@ -1147,33 +1147,33 @@ public unsafe partial class SpiceLib
                 // not redundantly look for this item the next time this
                 // routine is called.
                 //
-                Concat(item, 32).Add(agent, r_value).Add(_text + 142200 /* "_RELATIVE" */, 9).Pad();
-                Concat(item + 1 * 32, 32).Add(agent, r_value).Add(_text + 142192 /* "_SPEC" */, 5).Pad();
-                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(_text + 142880 /* "_AXES" */, 5).Pad();
-                Concat(item + 3 * 32, 32).Add(agent, r_value).Add(_text + 142864 /* "_MATRIX" */, 7).Pad();
-                Concat(item + 4 * 32, 32).Add(agent, r_value).Add(_text + 142912 /* "_Q" */, 2).Pad();
-                Concat(item + 5 * 32, 32).Add(agent, r_value).Add(_text + 142872 /* "_ANGLES" */, 7).Pad();
-                Concat(item + 6 * 32, 32).Add(agent, r_value).Add(_text + 142888 /* "_UNITS" */, 6).Pad();
+                Concat(item, 32).Add(agent, r_value).Add(__text + 142200 /* "_RELATIVE" */, 9).Pad();
+                Concat(item + 1 * 32, 32).Add(agent, r_value).Add(__text + 142192 /* "_SPEC" */, 5).Pad();
+                Concat(item + 2 * 32, 32).Add(agent, r_value).Add(__text + 142880 /* "_AXES" */, 5).Pad();
+                Concat(item + 3 * 32, 32).Add(agent, r_value).Add(__text + 142864 /* "_MATRIX" */, 7).Pad();
+                Concat(item + 4 * 32, 32).Add(agent, r_value).Add(__text + 142912 /* "_Q" */, 2).Pad();
+                Concat(item + 5 * 32, 32).Add(agent, r_value).Add(__text + 142872 /* "_ANGLES" */, 7).Pad();
+                Concat(item + 6 * 32, 32).Add(agent, r_value).Add(__text + 142888 /* "_UNITS" */, 6).Pad();
 
-                Concat(item + 7 * 32, 32).Add(altnat, ar_value).Add(_text + 142200 /* "_RELATIVE" */, 9).Pad();
-                Concat(item + 8 * 32, 32).Add(altnat, ar_value).Add(_text + 142192 /* "_SPEC" */, 5).Pad();
-                Concat(item + 9 * 32, 32).Add(altnat, ar_value).Add(_text + 142880 /* "_AXES" */, 5).Pad();
-                Concat(item + 10 * 32, 32).Add(altnat, ar_value).Add(_text + 142864 /* "_MATRIX" */, 7).Pad();
-                Concat(item + 11 * 32, 32).Add(altnat, ar_value).Add(_text + 142912 /* "_Q" */, 2).Pad();
-                Concat(item + 12 * 32, 32).Add(altnat, ar_value).Add(_text + 142872 /* "_ANGLES" */, 7).Pad();
-                Concat(item + 13 * 32, 32).Add(altnat, ar_value).Add(_text + 142888 /* "_UNITS" */, 6).Pad();
+                Concat(item + 7 * 32, 32).Add(altnat, ar_value).Add(__text + 142200 /* "_RELATIVE" */, 9).Pad();
+                Concat(item + 8 * 32, 32).Add(altnat, ar_value).Add(__text + 142192 /* "_SPEC" */, 5).Pad();
+                Concat(item + 9 * 32, 32).Add(altnat, ar_value).Add(__text + 142880 /* "_AXES" */, 5).Pad();
+                Concat(item + 10 * 32, 32).Add(altnat, ar_value).Add(__text + 142864 /* "_MATRIX" */, 7).Pad();
+                Concat(item + 11 * 32, 32).Add(altnat, ar_value).Add(__text + 142912 /* "_Q" */, 2).Pad();
+                Concat(item + 12 * 32, 32).Add(altnat, ar_value).Add(__text + 142872 /* "_ANGLES" */, 7).Pad();
+                Concat(item + 13 * 32, 32).Add(altnat, ar_value).Add(__text + 142888 /* "_UNITS" */, 6).Pad();
 
-                SWPOOL(agent, 32, Arg(&_i1, 14), item, 32);
+                SWPOOL(agent, 32, Arg(&__i1, 14), item, 32);
                 CVPOOL(agent, 32, update);
             }
         }
 
         if (FAILED())
         {
-            LNKINI(Arg(&_i1, bufsiz), pool);
+            LNKINI(Arg(&__i1, bufsiz), pool);
             frame_value = 0;
             IDENT(rot);
-            CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+            CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
             *frame = frame_value;
             *ar = ar_value;
             *i = i_value;
@@ -1194,7 +1194,7 @@ public unsafe partial class SpiceLib
         //
         // That's it
         //
-        CHKOUT(_text + 141920 /* "TKFRAM" */, 6);
+        CHKOUT(__text + 141920 /* "TKFRAM" */, 6);
         *frame = frame_value;
         *ar = ar_value;
         *i = i_value;

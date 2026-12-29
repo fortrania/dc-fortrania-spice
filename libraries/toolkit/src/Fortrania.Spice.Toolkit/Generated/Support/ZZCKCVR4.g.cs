@@ -159,26 +159,26 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1232];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1232];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         double left = 0;
         double right = 0;
-        double* values = (double*)(_locals + 56);
-        int* ends = (int*)(_locals + 1200);
+        double* values = (double*)(__locals + 56);
+        int* ends = (int*)(__locals + 1200);
         int i = 0;
-        int* ic = (int*)(_locals + 1208);
+        int* ic = (int*)(__locals + 1208);
         int nrec = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -188,7 +188,7 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib._CHKIN_core(_text + 59360 /* "ZZCKCVR4" */, 8);
+        _SpiceLib._CHKIN_core(__text + 59360 /* "ZZCKCVR4" */, 8);
 
         //
         // Build a descriptor record that satisfies the requirements
@@ -209,15 +209,15 @@ public unsafe partial class Support
         dc[0] = 0.0;
         dc[1] = 0.0;
 
-        _SpiceLib._DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
+        _SpiceLib._DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, descr);
 
         //
         // Determine the number of records in the array.
         //
         _SpiceLib._CKNR04_core(handle, descr, &nrec);
 
-        int _last1 = nrec;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nrec;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Extract each packet of pointing coefficients.
@@ -237,7 +237,7 @@ public unsafe partial class Support
             _SpiceLib.WNINSD(&left, &right, schedl);
         }
 
-        _SpiceLib._CHKOUT_core(_text + 59360 /* "ZZCKCVR4" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 59360 /* "ZZCKCVR4" */, 8);
         return;
     }
 
@@ -245,14 +245,14 @@ public unsafe partial class Support
     private void _ZZCKCVR4_scoped(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
         // ZZCKCVR4 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKCVR4_core(handle, arrbeg, arrend, schedl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

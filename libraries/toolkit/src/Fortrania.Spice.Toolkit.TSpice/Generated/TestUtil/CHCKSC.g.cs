@@ -201,35 +201,35 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1538296;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[568];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[568];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1538864;
+        byte* __large = _region.Start + 1538864;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[8000];
+            __large = __largeOnStack;
         }
-        byte* messge = _locals;
+        byte* messge = __locals;
         int fail = 0;
         int lval = 0;
         int lexp = 0;
-        byte* myval = _large;
-        byte* myexp = _large + 4000;
-        byte* mycomp = _locals + 320;
-        byte* good = _locals + 324;
-        byte* bad = _locals + 444;
+        byte* myval = __large;
+        byte* myexp = __large + 4000;
+        byte* mycomp = __locals + 320;
+        byte* good = __locals + 324;
+        byte* bad = __locals + 444;
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
         //
         // Set placeholder message.
         //
-        Assign(messge, 320, _text + 3160 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKSC bug." */, 95);
+        Assign(messge, 320, __text + 3160 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKSC bug." */, 95);
 
         lval = val_len;
         lexp = exp_len;
@@ -249,103 +249,103 @@ public unsafe partial class TestUtil
 
         fail = 0;
 
-        if (IsEqual(mycomp, 4, _text + 112 /* "=" */, 1))
+        if (IsEqual(mycomp, 4, __text + 112 /* "=" */, 1))
         {
             fail = !IsEqual(myval, lval, myexp, lexp) ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 3256 /* "The value of # was not the value expected./crThe value was:/cr(3:) '#' /cr(-3:) the expected value was:/cr(3:) '#'. " */, 116);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myval, lval, messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                Assign(messge, 320, __text + 3256 /* "The value of # was not the value expected./crThe value was:/cr(3:) '#' /cr(-3:) the expected value was:/cr(3:) '#'. " */, 116);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myval, lval, messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
             }
         }
-        else if (IsEqual(mycomp, 4, _text + 392 /* "<" */, 1))
+        else if (IsEqual(mycomp, 4, __text + 392 /* "<" */, 1))
         {
             fail = Compare(myval, lval, myexp, lexp) >= 0 ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 3376 /* "The value of # was not less than '#' as was expected. /cr The value was: '#'. " */, 78);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myval, lval, messge, 320);
+                Assign(messge, 320, __text + 3376 /* "The value of # was not less than '#' as was expected. /cr The value was: '#'. " */, 78);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myval, lval, messge, 320);
             }
         }
-        else if (IsEqual(mycomp, 4, _text + 256 /* ">" */, 1))
+        else if (IsEqual(mycomp, 4, __text + 256 /* ">" */, 1))
         {
             fail = Compare(myval, lval, myexp, lexp) <= 0 ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 3456 /* "The value of # was not greater than '#' as was expected. /cr The value was: '#'. " */, 81);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myval, lval, messge, 320);
+                Assign(messge, 320, __text + 3456 /* "The value of # was not greater than '#' as was expected. /cr The value was: '#'. " */, 81);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myval, lval, messge, 320);
             }
         }
-        else if (IsEqual(mycomp, 4, _text + 528 /* ">=" */, 2))
+        else if (IsEqual(mycomp, 4, __text + 528 /* ">=" */, 2))
         {
             fail = Compare(myval, lval, myexp, lexp) < 0 ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 3456 /* "The value of # was not greater than '#' as was expected. /cr The value was: '#'. " */, 81);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myval, lval, messge, 320);
+                Assign(messge, 320, __text + 3456 /* "The value of # was not greater than '#' as was expected. /cr The value was: '#'. " */, 81);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myval, lval, messge, 320);
             }
         }
-        else if (IsEqual(mycomp, 4, _text + 680 /* "<=" */, 2))
+        else if (IsEqual(mycomp, 4, __text + 680 /* "<=" */, 2))
         {
             fail = Compare(myval, lval, myexp, lexp) > 0 ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 3376 /* "The value of # was not less than '#' as was expected. /cr The value was: '#'. " */, 78);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myval, lval, messge, 320);
+                Assign(messge, 320, __text + 3376 /* "The value of # was not less than '#' as was expected. /cr The value was: '#'. " */, 78);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myval, lval, messge, 320);
             }
         }
-        else if (IsEqual(mycomp, 4, _text + 832 /* "!=" */, 2))
+        else if (IsEqual(mycomp, 4, __text + 832 /* "!=" */, 2))
         {
             fail = IsEqual(myval, lval, myexp, lexp) ? 1 : 0;
 
             if (fail != 0)
             {
-                Assign(messge, 320, _text + 3544 /* "The value of # should have been different from '#'./cr It wasn't. " */, 66);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                Assign(messge, 320, __text + 3544 /* "The value of # should have been different from '#'./cr It wasn't. " */, 66);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
             }
         }
         else
         {
             fail = 1;
 
-            Assign(messge, 320, _text + 3616 /* "The comparison # is not recognized. " */, 36);
-            _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
+            Assign(messge, 320, __text + 3616 /* "The comparison # is not recognized. " */, 36);
+            _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
         }
 
         if (!(fail != 0))
         {
             if (VERBOS())
             {
-                Assign(messge, 320, _text + 3656 /* "The comparison/cr/cr(3:) # # '#' /cr/cr(-3:)was satisfied./crThe value of # was '#'. " */, 85);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, myval, lval, messge, 320);
+                Assign(messge, 320, __text + 3656 /* "The comparison/cr/cr(3:) # # '#' /cr/cr(-3:)was satisfied./crThe value of # was '#'. " */, 85);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myexp, lexp, messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, myval, lval, messge, 320);
 
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 320, &fail);
             }
         }
         else
         {
-            _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+            _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
             _TSTLOG_core(messge, 320, &fail);
         }
 
@@ -359,14 +359,14 @@ public unsafe partial class TestUtil
     private void _CHCKSC_scoped(byte* name, int name_len, byte* val, int val_len, byte* comp, int comp_len, byte* exp, int exp_len, int* ok)
     {
         // CHCKSC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKSC_core(name, name_len, val, val_len, comp, comp_len, exp, exp_len, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

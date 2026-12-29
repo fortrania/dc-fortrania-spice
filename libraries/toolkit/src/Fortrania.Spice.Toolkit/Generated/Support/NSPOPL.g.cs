@@ -95,47 +95,47 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int room = 2;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3072];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3072];
+            __locals = __onStack;
         }
-        byte* logfil = _locals;
-        byte* myerr = _locals + 128;
-        byte* rest = _locals + 1728;
-        byte* style = _locals + 2528;
-        byte* env = _locals + 2608;
-        byte* tkv = _locals + 2688;
-        byte* err = _locals + 2768;
-        byte* attr = _locals + 2848;
-        byte* was = _locals + 2912;
-        byte* value = _locals + 2944;
-        byte* io = _locals + 2976;
-        byte* time = _locals + 3008;
-        byte* warn = _locals + 3040;
+        byte* logfil = __locals;
+        byte* myerr = __locals + 128;
+        byte* rest = __locals + 1728;
+        byte* style = __locals + 2528;
+        byte* env = __locals + 2608;
+        byte* tkv = __locals + 2688;
+        byte* err = __locals + 2768;
+        byte* attr = __locals + 2848;
+        byte* was = __locals + 2912;
+        byte* value = __locals + 2944;
+        byte* io = __locals + 2976;
+        byte* time = __locals + 3008;
+        byte* warn = __locals + 3040;
         int i = 0;
         int n = 0;
         int ptr = 0;
         int start = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Empty out the internal error buffers.
         //
 
-        Assign(myerr, 800, _text + 48 /* " " */, 1);
-        Assign(myerr + 1 * 800, 800, _text + 48 /* " " */, 1);
+        Assign(myerr, 800, __text + 48 /* " " */, 1);
+        Assign(myerr + 1 * 800, 800, __text + 48 /* " " */, 1);
 
         for (i = 1; i <= room; i += 1)
         {
-            Assign(attr + (i - 1) * 32, 32, _text + 48 /* " " */, 1);
+            Assign(attr + (i - 1) * 32, 32, __text + 48 /* " " */, 1);
         }
 
-        _NEWFIL_core(lognam, lognam_len, _text + 33976 /* "LOG" */, 3, logfil, 128);
+        _NEWFIL_core(lognam, lognam_len, __text + 33976 /* "LOG" */, 3, logfil, 128);
 
         if (_HAVE_core(myerr, 800))
         {
@@ -145,7 +145,7 @@ public unsafe partial class Support
             // pretty, but we can possibly get a better idea of
             // what went wrong this way.
             //
-            start = _SpiceLib.POS(myerr, 800, _text + 52184 /* "IOSTAT" */, 6, Arg(&_i1, 1));
+            start = _SpiceLib.POS(myerr, 800, __text + 52184 /* "IOSTAT" */, 6, Arg(&__i1, 1));
 
             if (start > 0)
             {
@@ -155,12 +155,12 @@ public unsafe partial class Support
                 _SpiceLib.NEXTWD(rest, 800, was, 32, rest, 800);
                 _SpiceLib.NEXTWD(rest, 800, value, 32, rest, 800);
 
-                if ((_SpiceLib.EQSTR(was, 32, _text + 52192 /* "was" */, 3)) && (!IsEqual(value, 32, _text + 48 /* " " */, 1)))
+                if ((_SpiceLib.EQSTR(was, 32, __text + 52192 /* "was" */, 3)) && (!IsEqual(value, 32, __text + 48 /* " " */, 1)))
                 {
-                    Assign(err, 80, _text + 48 /* " " */, 1);
+                    Assign(err, 80, __text + 48 /* " " */, 1);
                     _SpiceLib.NPARSI(value, 32, &i, err, 80, &ptr);
 
-                    if (IsEqual(err, 80, _text + 48 /* " " */, 1))
+                    if (IsEqual(err, 80, __text + 48 /* " " */, 1))
                     {
                         DCYPHR(&i, &found, rest, 800);
 
@@ -173,33 +173,33 @@ public unsafe partial class Support
             }
 
             Assign(rest, 800, myerr, 800);
-            Assign(warn, 32, _text + 48 /* " " */, 1);
+            Assign(warn, 32, __text + 48 /* " " */, 1);
 
-            TRNLAT(_text + 52200 /* "WARNING" */, 7, warn, 32);
-            TRNLAT(_text + 52208 /* "CANNOTOPENLOG" */, 13, myerr + 1 * 800, 800);
+            TRNLAT(__text + 52200 /* "WARNING" */, 7, warn, 32);
+            TRNLAT(__text + 52208 /* "CANNOTOPENLOG" */, 13, myerr + 1 * 800, 800);
 
             start = _SpiceLib.RTRIM(myerr + 1 * 800, 800);
 
-            _SpiceLib.PREFIX(myerr + 1 * 800, start, Arg(&_i1, 1), rest, 800);
+            _SpiceLib.PREFIX(myerr + 1 * 800, start, Arg(&__i1, 1), rest, 800);
 
-            Concat(style, 80).Add(_text + 52224 /* "LEFT 1 RIGHT 78 NEWLINE /cr FLAG " */, 33).Add(warn, 32).Pad();
+            Concat(style, 80).Add(__text + 52224 /* "LEFT 1 RIGHT 78 NEWLINE /cr FLAG " */, 33).Add(warn, 32).Pad();
 
             _NICEPR_1_core(rest, 800, style, 80, &_NSPOPL_passes_NSPWLN, this);
         }
         else
         {
             CURTIM(time, 32);
-            _PLTFRM_core(Arg(&_i1, room), &n, attr, 32);
-            _SpiceLib.TKVRSN(_text + 52264 /* "TOOLKIT" */, 7, tkv, 80);
+            _PLTFRM_core(Arg(&__i1, room), &n, attr, 32);
+            _SpiceLib.TKVRSN(__text + 52264 /* "TOOLKIT" */, 7, tkv, 80);
             Assign(env, 80, attr, 32);
-            _SpiceLib.SUFFIX(_text + 52272 /* "---" */, 3, Arg(&_i1, 1), env, 80);
-            _SpiceLib.SUFFIX(attr + 1 * 32, 32, Arg(&_i1, 1), env, 80);
-            _SpiceLib.PREFIX(_text + 52280 /* "SPICE Toolkit " */, 14, Arg(&_i1, 1), tkv, 80);
+            _SpiceLib.SUFFIX(__text + 52272 /* "---" */, 3, Arg(&__i1, 1), env, 80);
+            _SpiceLib.SUFFIX(attr + 1 * 32, 32, Arg(&__i1, 1), env, 80);
+            _SpiceLib.PREFIX(__text + 52280 /* "SPICE Toolkit " */, 14, Arg(&__i1, 1), tkv, 80);
 
-            NSPLOG(env, 80, Arg(&_i1, 1));
-            NSPLOG(versn, versn_len, Arg(&_i1, 1));
-            NSPLOG(tkv, 80, Arg(&_i1, 1));
-            NSPLOG(time, 32, Arg(&_i1, 1));
+            NSPLOG(env, 80, Arg(&__i1, 1));
+            NSPLOG(versn, versn_len, Arg(&__i1, 1));
+            NSPLOG(tkv, 80, Arg(&__i1, 1));
+            NSPLOG(time, 32, Arg(&__i1, 1));
         }
 
         return;
@@ -209,14 +209,14 @@ public unsafe partial class Support
     private void _NSPOPL_scoped(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
         // NSPOPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPOPL_core(lognam, lognam_len, versn, versn_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZHOLDD()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        int* init = (int*)(_state + 32);
+        byte* __state = _stateMemory.Allocate(56);
+        int* init = (int*)(__state + 32);
         init[0] = 1;
-        _state_ZZHOLDD = _state;
-        return _state;
+        _state_ZZHOLDD = __state;
+        return __state;
     }
 
     // $Procedure ZZHOLDD ( Private --- hold a scalar DP )
@@ -303,22 +303,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nid = 4;
         const int zzget = -1;
         const int zzput = -2;
         const int zzreset = -3;
-        byte* _state = _state_ZZHOLDD;
-        if (_state == null)
+        byte* __state = _state_ZZHOLDD;
+        if (__state == null)
         {
-            _state = _load_ZZHOLDD();
+            __state = _load_ZZHOLDD();
         }
-        double* svalue = (double*)(_state + 0);
-        int* init = (int*)(_state + 32);
-        int* first = (int*)(_state + 36);
+        double* svalue = (double*)(__state + 0);
+        int* init = (int*)(__state + 32);
+        int* first = (int*)(__state + 36);
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int op_value = *op;
         double value_value = *value;
@@ -340,17 +340,17 @@ public unsafe partial class SpiceLib
         //
         // Confirm a proper ID value.
         //
-        if (BRCKTI(id, Arg(&_i1, 1), Arg(&_i2, nid)) != *id)
+        if (BRCKTI(id, Arg(&__i1, 1), Arg(&__i2, nid)) != *id)
         {
             value_value = 0.0;
             *ok = 0;
 
-            CHKIN(_text + 215328 /* "ZZHOLDD" */, 7);
-            SETMSG(_text + 215336 /* "ID value unknown. ID value #1 not an element of [1, #2]. Confirmthe ID value exists in the zzholdd.inc parameter file." */, 118);
-            ERRINT(_text + 24184 /* "#1" */, 2, id);
-            ERRINT(_text + 24192 /* "#2" */, 2, Arg(&_i1, nid));
-            SIGERR(_text + 215456 /* "SPICE(UNKNOWNID)" */, 16);
-            CHKOUT(_text + 215328 /* "ZZHOLDD" */, 7);
+            CHKIN(__text + 215328 /* "ZZHOLDD" */, 7);
+            SETMSG(__text + 215336 /* "ID value unknown. ID value #1 not an element of [1, #2]. Confirmthe ID value exists in the zzholdd.inc parameter file." */, 118);
+            ERRINT(__text + 24184 /* "#1" */, 2, id);
+            ERRINT(__text + 24192 /* "#2" */, 2, Arg(&__i1, nid));
+            SIGERR(__text + 215456 /* "SPICE(UNKNOWNID)" */, 16);
+            CHKOUT(__text + 215328 /* "ZZHOLDD" */, 7);
             *value = value_value;
             *init = init_value;
             return;
@@ -426,12 +426,12 @@ public unsafe partial class SpiceLib
             value_value = 0.0;
             *ok = 0;
 
-            CHKIN(_text + 215328 /* "ZZHOLDD" */, 7);
-            SETMSG(_text + 215480 /* "Unknown operation. Confirm the OP value # exists in the zzholdd.inc parameter file." */, 83);
-            ERRINT(_text + 992 /* "#" */, 1, op);
+            CHKIN(__text + 215328 /* "ZZHOLDD" */, 7);
+            SETMSG(__text + 215480 /* "Unknown operation. Confirm the OP value # exists in the zzholdd.inc parameter file." */, 83);
+            ERRINT(__text + 992 /* "#" */, 1, op);
             op_value = *op;
-            SIGERR(_text + 215568 /* "SPICE(UNKNOWNOP)" */, 16);
-            CHKOUT(_text + 215328 /* "ZZHOLDD" */, 7);
+            SIGERR(__text + 215568 /* "SPICE(UNKNOWNOP)" */, 16);
+            CHKOUT(__text + 215328 /* "ZZHOLDD" */, 7);
             *value = value_value;
             *init = init_value;
             return;

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKEZR()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        int* first = (int*)(_state + 108);
+        byte* __state = _stateMemory.Allocate(112);
+        int* first = (int*)(__state + 108);
         first[0] = 1;
-        _state_SPKEZR = _state;
-        return _state;
+        _state_SPKEZR = __state;
+        return __state;
     }
 
     // $Procedure SPKEZR ( S/P Kernel, easier reader )
@@ -600,21 +600,21 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SPKEZR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SPKEZR;
+        if (__state == null)
         {
-            _state = _load_SPKEZR();
+            __state = _load_SPKEZR();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svtarg = _state + 8;
-        int* svtgid = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* svctr2 = (int*)(_state + 52);
-        byte* svobsn = _state + 64;
-        int* svobsi = (int*)(_state + 100);
-        int* svfnd2 = (int*)(_state + 104);
-        int* first = (int*)(_state + 108);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svtarg = __state + 8;
+        int* svtgid = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* svctr2 = (int*)(__state + 52);
+        byte* svobsn = __state + 64;
+        int* svobsi = (int*)(__state + 100);
+        int* svfnd2 = (int*)(__state + 104);
+        int* first = (int*)(__state + 108);
         int targid = 0;
         int obsid = 0;
         int found = 0;
@@ -631,7 +631,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 114040 /* "SPKEZR" */, 6);
+            CHKIN(__text + 114040 /* "SPKEZR" */, 6);
         }
 
         //
@@ -655,12 +655,12 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 114048 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. Alternatively you may call SPKEZ directly if you know the SPICE ID codes for both '#' and '#' " */, 249);
-            ERRCH(_text + 992 /* "#" */, 1, targ, targ_len);
-            ERRCH(_text + 992 /* "#" */, 1, targ, targ_len);
-            ERRCH(_text + 992 /* "#" */, 1, obs, obs_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 114040 /* "SPKEZR" */, 6);
+            SETMSG(__text + 114048 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. Alternatively you may call SPKEZ directly if you know the SPICE ID codes for both '#' and '#' " */, 249);
+            ERRCH(__text + 992 /* "#" */, 1, targ, targ_len);
+            ERRCH(__text + 992 /* "#" */, 1, targ, targ_len);
+            ERRCH(__text + 992 /* "#" */, 1, obs, obs_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 114040 /* "SPKEZR" */, 6);
             *first = first_value;
             return;
         }
@@ -672,12 +672,12 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 114304 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. Alternatively you may call SPKEZ directly if you know the SPICE ID codes for both '#' and '#' " */, 251);
-            ERRCH(_text + 992 /* "#" */, 1, obs, obs_len);
-            ERRCH(_text + 992 /* "#" */, 1, targ, targ_len);
-            ERRCH(_text + 992 /* "#" */, 1, obs, obs_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            CHKOUT(_text + 114040 /* "SPKEZR" */, 6);
+            SETMSG(__text + 114304 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. Alternatively you may call SPKEZ directly if you know the SPICE ID codes for both '#' and '#' " */, 251);
+            ERRCH(__text + 992 /* "#" */, 1, obs, obs_len);
+            ERRCH(__text + 992 /* "#" */, 1, targ, targ_len);
+            ERRCH(__text + 992 /* "#" */, 1, obs, obs_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            CHKOUT(__text + 114040 /* "SPKEZR" */, 6);
             *first = first_value;
             return;
         }
@@ -687,7 +687,7 @@ public unsafe partial class SpiceLib
         //
         SPKEZ(&targid, et, @ref, ref_len, abcorr, abcorr_len, &obsid, starg, lt);
 
-        CHKOUT(_text + 114040 /* "SPKEZR" */, 6);
+        CHKOUT(__text + 114040 /* "SPKEZR" */, 6);
         *first = first_value;
         return;
     }

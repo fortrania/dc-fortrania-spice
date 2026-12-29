@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_XLTFWD()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* first = (int*)(_state + 36);
+        byte* __state = _stateMemory.Allocate(40);
+        int* first = (int*)(__state + 36);
         first[0] = 1;
-        _state_T_XLTFWD = _state;
-        return _state;
+        _state_T_XLTFWD = __state;
+        return __state;
     }
 
     // $Procedure T_XLTFWD ( Translate For Write, Double Precision Values )
@@ -217,34 +217,34 @@ public unsafe partial class TSpiceMain
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numbff = 4;
         const int bigi3e = 1;
         const int ltli3e = 2;
-        byte* _state = _state_T_XLTFWD;
-        if (_state == null)
+        byte* __state = _state_T_XLTFWD;
+        if (__state == null)
         {
-            _state = _load_T_XLTFWD();
+            __state = _load_T_XLTFWD();
         }
-        byte* strbff = _state + 0;
-        int* natbff = (int*)(_state + 32);
-        int* first = (int*)(_state + 36);
-        byte* _locals = _region.Start + 34064;
+        byte* strbff = __state + 0;
+        int* natbff = (int*)(__state + 32);
+        int* first = (int*)(__state + 36);
+        byte* __locals = _region.Start + 34064;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        double* dequiv = (double*)(_e1 + 0);
-        int* iequiv = (int*)(_e1 + 0);
-        byte* tmpstr = _locals + 8;
+        byte* __e1 = __locals;
+        double* dequiv = (double*)(__e1 + 0);
+        int* iequiv = (int*)(__e1 + 0);
+        byte* tmpstr = __locals + 8;
         int i = 0;
         int j = 0;
         int lenopt = 0;
         int space = 0;
         int value = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int numdp_value = *numdp;
         int outbff_value = *outbff;
@@ -263,7 +263,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 636160 /* "T_XLTFWD" */, 8);
+            _SpiceLib.CHKIN(__text + 636160 /* "T_XLTFWD" */, 8);
         }
 
         //
@@ -277,23 +277,23 @@ public unsafe partial class TSpiceMain
             //
             for (i = 1; i <= numbff; i += 1)
             {
-                _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
+                _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
             }
 
             //
             // Fetch the native binary file format.
             //
-            _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, tmpstr, 8);
+            _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, tmpstr, 8);
             _SpiceLib.UCASE(tmpstr, 8, tmpstr, 8);
 
-            natbff_value = _SpiceLib.ISRCHC(tmpstr, 8, Arg(&_i1, numbff), strbff, 8);
+            natbff_value = _SpiceLib.ISRCHC(tmpstr, 8, Arg(&__i1, numbff), strbff, 8);
 
             if (natbff_value == 0)
             {
-                _SpiceLib.SETMSG(_text + 632184 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, tmpstr, 8);
-                _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                _SpiceLib.SETMSG(__text + 632184 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, tmpstr, 8);
+                _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -311,11 +311,11 @@ public unsafe partial class TSpiceMain
         //
         if ((outbff_value < 1) || (outbff_value > numbff))
         {
-            _SpiceLib.SETMSG(_text + 632304 /* "The integer code used to indicate the binary file format of the input integers, #, is out of range.  This error should never occur." */, 131);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, outbff);
+            _SpiceLib.SETMSG(__text + 632304 /* "The integer code used to indicate the binary file format of the input integers, #, is out of range.  This error should never occur." */, 131);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, outbff);
             outbff_value = *outbff;
-            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
             *natbff = natbff_value;
             *first = first_value;
             return;
@@ -346,11 +346,11 @@ public unsafe partial class TSpiceMain
 
                 if (lenopt - (space * 8) != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 636176 /* "The output string that is to be translated from the binary format # to format # has a length that is not a multiple of 8 bytes.  This error should never occur." */, 159);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                    _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                    _SpiceLib.SETMSG(__text + 636176 /* "The output string that is to be translated from the binary format # to format # has a length that is not a multiple of 8 bytes.  This error should never occur." */, 159);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                     *natbff = natbff_value;
                     *first = first_value;
                     return;
@@ -362,14 +362,14 @@ public unsafe partial class TSpiceMain
                 //
                 if (numdp_value > space)
                 {
-                    _SpiceLib.SETMSG(_text + 636336 /* "The caller specified that # double precision numbers are to be translated from binary format # to #.  However there is only room to hold # numbers in the output array.  This error should never occur." */, 199);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, numdp);
+                    _SpiceLib.SETMSG(__text + 636336 /* "The caller specified that # double precision numbers are to be translated from binary format # to #.  However there is only room to hold # numbers in the output array.  This error should never occur." */, 199);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, numdp);
                     numdp_value = *numdp;
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &space);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                    _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &space);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                     *natbff = natbff_value;
                     *first = first_value;
                     return;
@@ -380,8 +380,8 @@ public unsafe partial class TSpiceMain
                 // converting them to the 8-byte character packages to
                 // be stored in OUTPUT.
                 //
-                int _last2 = numdp_value;
-                for (i = 1; i <= _last2; i += 1)
+                int __last2 = numdp_value;
+                for (i = 1; i <= __last2; i += 1)
                 {
                     //
                     // Compute the substring index of the first character
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Perform the necessary computations.
                     //
-                    _SpiceLib.MOVED(&input[i - 1], Arg(&_i1, 1), dequiv);
+                    _SpiceLib.MOVED(&input[i - 1], Arg(&__i1, 1), dequiv);
 
                     value = Ishft(iequiv[1], 24);
                     value = Ishft(value, -24);
@@ -444,11 +444,11 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 636536 /* "Unable to translate double precision numbers from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 149);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
-                _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                _SpiceLib.SETMSG(__text + 636536 /* "Unable to translate double precision numbers from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 149);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
+                _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -471,11 +471,11 @@ public unsafe partial class TSpiceMain
 
                 if (lenopt - (space * 8) != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 636176 /* "The output string that is to be translated from the binary format # to format # has a length that is not a multiple of 8 bytes.  This error should never occur." */, 159);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                    _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                    _SpiceLib.SETMSG(__text + 636176 /* "The output string that is to be translated from the binary format # to format # has a length that is not a multiple of 8 bytes.  This error should never occur." */, 159);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                     *natbff = natbff_value;
                     *first = first_value;
                     return;
@@ -487,14 +487,14 @@ public unsafe partial class TSpiceMain
                 //
                 if (numdp_value > space)
                 {
-                    _SpiceLib.SETMSG(_text + 636688 /* "The caller specified that # double precision numbers are to be translated from binary format # to #. However there is only room to hold # numbers in the output array.  This error should never occur." */, 198);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, numdp);
+                    _SpiceLib.SETMSG(__text + 636688 /* "The caller specified that # double precision numbers are to be translated from binary format # to #. However there is only room to hold # numbers in the output array.  This error should never occur." */, 198);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, numdp);
                     numdp_value = *numdp;
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                    _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &space);
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                    _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                    _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &space);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                     *natbff = natbff_value;
                     *first = first_value;
                     return;
@@ -505,8 +505,8 @@ public unsafe partial class TSpiceMain
                 // converting them to the 8-byte character packages to
                 // be stored in OUTPUT.
                 //
-                int _last3 = numdp_value;
-                for (i = 1; i <= _last3; i += 1)
+                int __last3 = numdp_value;
+                for (i = 1; i <= __last3; i += 1)
                 {
                     //
                     // Compute the substring index of the first character
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Perform the necessary computations.
                     //
-                    _SpiceLib.MOVED(&input[i - 1], Arg(&_i1, 1), dequiv);
+                    _SpiceLib.MOVED(&input[i - 1], Arg(&__i1, 1), dequiv);
 
                     value = Ishft(iequiv[1], -24);
                     *(output + j - 1) = *ToCharacter(value);
@@ -569,11 +569,11 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 636536 /* "Unable to translate double precision numbers from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 149);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
-                _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+                _SpiceLib.SETMSG(__text + 636536 /* "Unable to translate double precision numbers from binary file format # to #. This error should never occur and is indicative of a bug.  Contact NAIF." */, 149);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (outbff_value - 1) * 8, 8);
+                _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -587,16 +587,16 @@ public unsafe partial class TSpiceMain
             // of code should never be reached in normal operation.
             //
 
-            _SpiceLib.SETMSG(_text + 636888 /* "The native binary file format of this toolkit build, #, is not currently supported for translation of double precision numbers from non-native formats." */, 151);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+            _SpiceLib.SETMSG(__text + 636888 /* "The native binary file format of this toolkit build, #, is not currently supported for translation of double precision numbers from non-native formats." */, 151);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
             *natbff = natbff_value;
             *first = first_value;
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 636160 /* "T_XLTFWD" */, 8);
+        _SpiceLib.CHKOUT(__text + 636160 /* "T_XLTFWD" */, 8);
         *natbff = natbff_value;
         *first = first_value;
         return;
@@ -606,14 +606,14 @@ public unsafe partial class TSpiceMain
     private void _T_XLTFWD_scoped(double* input, int* numdp, int* outbff, byte* output, int output_len)
     {
         // T_XLTFWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_XLTFWD_core(input, numdp, outbff, output, output_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

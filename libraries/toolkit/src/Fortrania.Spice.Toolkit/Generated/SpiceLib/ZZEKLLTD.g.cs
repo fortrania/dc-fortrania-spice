@@ -198,19 +198,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int dp = 2;
         const int time = 4;
         const int ge = 2;
         const int lt = 5;
-        byte* _locals = _region.Start + 139176;
+        byte* __locals = _region.Start + 139176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* column = _locals;
+        byte* column = __locals;
         int begin = 0;
         int begptr = 0;
         int dtype = 0;
@@ -220,11 +220,11 @@ public unsafe partial class SpiceLib
         int midptr = 0;
         int nrows = 0;
         int indexd = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
 
         //
         // Use discovery check-in.
@@ -237,11 +237,11 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 183328 /* "ZZEKLLTD" */, 8);
-            SETMSG(_text + 181576 /* "Column # is not indexed." */, 24);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 181608 /* "SPICE(NOTINDEXED)" */, 17);
-            _CHKOUT_core(_text + 183328 /* "ZZEKLLTD" */, 8);
+            _CHKIN_core(__text + 183328 /* "ZZEKLLTD" */, 8);
+            SETMSG(__text + 181576 /* "Column # is not indexed." */, 24);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 181608 /* "SPICE(NOTINDEXED)" */, 17);
+            _CHKOUT_core(__text + 183328 /* "ZZEKLLTD" */, 8);
             return;
         }
 
@@ -254,12 +254,12 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 183328 /* "ZZEKLLTD" */, 8);
-            SETMSG(_text + 181720 /* "Column # should be DP or TIME but has type #." */, 45);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            _CHKOUT_core(_text + 183328 /* "ZZEKLLTD" */, 8);
+            _CHKIN_core(__text + 183328 /* "ZZEKLLTD" */, 8);
+            SETMSG(__text + 181720 /* "Column # should be DP or TIME but has type #." */, 45);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            _CHKOUT_core(__text + 183328 /* "ZZEKLLTD" */, 8);
             return;
         }
 
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         ZZEKIXLK(handle, coldsc, &begin, &begptr);
         ZZEKIXLK(handle, coldsc, &end, &endptr);
 
-        if (_ZZEKSCMP_core(Arg(&_i1, ge), handle, segdsc, coldsc, &begptr, Arg(&_i2, 1), Arg(&_i3, dp), _text + 488 /* " " */, 1, dkey, Arg(&_i4, 0), Arg(&_i5, 0)))
+        if (_ZZEKSCMP_core(Arg(&__i1, ge), handle, segdsc, coldsc, &begptr, Arg(&__i2, 1), Arg(&__i3, dp), __text + 488 /* " " */, 1, dkey, Arg(&__i4, 0), Arg(&__i5, 0)))
         {
             //
             // The smallest entry of the column is greater than or equal to
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
             *prvloc = 0;
             *prvptr = 0;
         }
-        else if (_ZZEKSCMP_core(Arg(&_i1, lt), handle, segdsc, coldsc, &endptr, Arg(&_i2, 1), Arg(&_i3, dp), _text + 488 /* " " */, 1, dkey, Arg(&_i4, 0), Arg(&_i5, 0)))
+        else if (_ZZEKSCMP_core(Arg(&__i1, lt), handle, segdsc, coldsc, &endptr, Arg(&__i2, 1), Arg(&__i3, dp), __text + 488 /* " " */, 1, dkey, Arg(&__i4, 0), Arg(&__i5, 0)))
         {
             //
             // The last element of the array is less than the input value of
@@ -327,7 +327,7 @@ public unsafe partial class SpiceLib
 
                 ZZEKIXLK(handle, coldsc, &middle, &midptr);
 
-                if (_ZZEKSCMP_core(Arg(&_i1, lt), handle, segdsc, coldsc, &midptr, Arg(&_i2, 1), Arg(&_i3, dp), _text + 488 /* " " */, 1, dkey, Arg(&_i4, 0), Arg(&_i5, 0)))
+                if (_ZZEKSCMP_core(Arg(&__i1, lt), handle, segdsc, coldsc, &midptr, Arg(&__i2, 1), Arg(&__i3, dp), __text + 488 /* " " */, 1, dkey, Arg(&__i4, 0), Arg(&__i5, 0)))
                 {
                     //
                     // The middle value is less than the input value of the
@@ -358,14 +358,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKLLTD_scoped(int* handle, int* segdsc, int* coldsc, double* dkey, int* prvloc, int* prvptr)
     {
         // ZZEKLLTD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKLLTD_core(handle, segdsc, coldsc, dkey, prvloc, prvptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

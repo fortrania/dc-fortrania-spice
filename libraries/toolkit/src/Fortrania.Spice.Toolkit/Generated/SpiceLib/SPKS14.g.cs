@@ -194,23 +194,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int nstate = 6;
         const int maxrec = 128;
-        byte* _locals = _region.Start + 80;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1080];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1080];
+            __locals = __onStack;
         }
-        byte* myfram = _locals + 1064;
+        byte* myfram = __locals + 1064;
         double begtim = 0;
-        double* dtemp = (double*)_locals;
+        double* dtemp = (double*)__locals;
         double endtim = 0;
         double myref = 0;
-        double* record = (double*)(_locals + 16);
+        double* record = (double*)(__locals + 16);
         int begidx = 0;
         int body = 0;
         int center = 0;
@@ -219,11 +219,11 @@ public unsafe partial class SpiceLib
         int endidx = 0;
         int i = 0;
         int iframe = 0;
-        int* itemp = (int*)(_locals + 1040);
+        int* itemp = (int*)(__locals + 1040);
         int recsiz = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -234,14 +234,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 119888 /* "SPKS14" */, 6);
+            _CHKIN_core(__text + 119888 /* "SPKS14" */, 6);
         }
 
         //
         // First, unpack the destination segment descriptor and set some
         // local variables.
         //
-        _DAFUS_core(dstdsc, Arg(&_i1, nd), Arg(&_i2, ni), dtemp, itemp);
+        _DAFUS_core(dstdsc, Arg(&__i1, nd), Arg(&__i2, ni), dtemp, itemp);
 
         begtim = dtemp[0];
         endtim = dtemp[1];
@@ -256,18 +256,18 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 119888 /* "SPKS14" */, 6);
+            _CHKOUT_core(__text + 119888 /* "SPKS14" */, 6);
             return;
         }
 
         //
         // Get the constants for this segment. There is only one.
         //
-        SGFCON(srchan, srcdsc, Arg(&_i1, 1), Arg(&_i2, 1), dtemp);
+        SGFCON(srchan, srcdsc, Arg(&__i1, 1), Arg(&__i2, 1), dtemp);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 119888 /* "SPKS14" */, 6);
+            _CHKOUT_core(__text + 119888 /* "SPKS14" */, 6);
             return;
         }
 
@@ -286,11 +286,11 @@ public unsafe partial class SpiceLib
 
         if (recsiz > maxrec)
         {
-            SETMSG(_text + 119896 /* "Storage for # double precision numbers is needed for an SPK data record and only # locations were available. Update the parameter MAXREC in the subroutine SPKS14 and notify the NAIF group of this problem." */, 204);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recsiz);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrec));
-            SIGERR(_text + 117256 /* "SPICE(SPKRECTOOLARGE)" */, 21);
-            _CHKOUT_core(_text + 119888 /* "SPKS14" */, 6);
+            SETMSG(__text + 119896 /* "Storage for # double precision numbers is needed for an SPK data record and only # locations were available. Update the parameter MAXREC in the subroutine SPKS14 and notify the NAIF group of this problem." */, 204);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recsiz);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrec));
+            SIGERR(__text + 117256 /* "SPICE(SPKRECTOOLARGE)" */, 21);
+            _CHKOUT_core(__text + 119888 /* "SPKS14" */, 6);
             return;
         }
 
@@ -308,7 +308,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 119888 /* "SPKS14" */, 6);
+            _CHKOUT_core(__text + 119888 /* "SPKS14" */, 6);
             return;
         }
 
@@ -316,16 +316,16 @@ public unsafe partial class SpiceLib
         // Now we get the data one record at a time from the source segment
         // and write it out to the destination segment.
         //
-        int _last1 = endidx;
-        for (i = begidx; i <= _last1; i += 1)
+        int __last1 = endidx;
+        for (i = begidx; i <= __last1; i += 1)
         {
             _SGFPKT_core(srchan, srcdsc, &i, &i, record, &dummy);
             _SGFREF_core(srchan, srcdsc, &i, &i, &myref);
-            SPK14A(dsthan, Arg(&_i1, 1), record, &myref);
+            SPK14A(dsthan, Arg(&__i1, 1), record, &myref);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 119888 /* "SPKS14" */, 6);
+                _CHKOUT_core(__text + 119888 /* "SPKS14" */, 6);
                 return;
             }
         }
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
         //
         SPK14E(dsthan);
 
-        _CHKOUT_core(_text + 119888 /* "SPKS14" */, 6);
+        _CHKOUT_core(__text + 119888 /* "SPKS14" */, 6);
         return;
     }
 
@@ -343,14 +343,14 @@ public unsafe partial class SpiceLib
     private void _SPKS14_scoped(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
     {
         // SPKS14 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS14_core(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

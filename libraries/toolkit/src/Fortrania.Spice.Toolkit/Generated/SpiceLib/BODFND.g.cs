@@ -214,20 +214,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bodfnd = 0;
-        byte* _locals = _region.Start + 149616;
+        byte* __locals = _region.Start + 149616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        byte* dtype = _locals;
-        byte* code = _locals + 1;
-        byte* varnam = _locals + 17;
+        byte* dtype = __locals;
+        byte* code = __locals + 1;
+        byte* varnam = __locals + 17;
         int n = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -239,18 +239,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 3600 /* "BODFND" */, 6);
+            _CHKIN_core(__text + 3600 /* "BODFND" */, 6);
         }
 
         //
         // Construct the variable name from BODY and ITEM.
         //
-        Assign(varnam, 32, _text + 3608 /* "BODY" */, 4);
+        Assign(varnam, 32, __text + 3608 /* "BODY" */, 4);
 
         _INTSTR_core(body, code, 16);
-        SUFFIX(code, 16, Arg(&_i1, 0), varnam, 32);
-        SUFFIX(_text + 3616 /* "_" */, 1, Arg(&_i1, 0), varnam, 32);
-        SUFFIX(item, item_len, Arg(&_i1, 0), varnam, 32);
+        SUFFIX(code, 16, Arg(&__i1, 0), varnam, 32);
+        SUFFIX(__text + 3616 /* "_" */, 1, Arg(&__i1, 0), varnam, 32);
+        SUFFIX(item, item_len, Arg(&__i1, 0), varnam, 32);
 
         //
         // Search the kernel pool for the item.
@@ -262,7 +262,7 @@ public unsafe partial class SpiceLib
         //
         bodfnd = found != 0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 3600 /* "BODFND" */, 6);
+        _CHKOUT_core(__text + 3600 /* "BODFND" */, 6);
         return bodfnd != 0;
     }
 
@@ -270,14 +270,14 @@ public unsafe partial class SpiceLib
     private bool _BODFND_scoped(int* body, byte* item, int item_len)
     {
         // BODFND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _BODFND_core(body, item, item_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

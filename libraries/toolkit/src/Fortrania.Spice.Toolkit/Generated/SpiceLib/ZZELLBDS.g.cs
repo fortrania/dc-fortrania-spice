@@ -81,8 +81,8 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
-        double _d1 = 0;
+        byte* __text = _textBlock;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -393,39 +393,39 @@ public unsafe partial class SpiceLib
         //
         if (b_value <= 0.0)
         {
-            CHKIN(_text + 197328 /* "ZZELLBDS" */, 8);
-            SETMSG(_text + 197344 /* "This routine requires B > 0, but B = #." */, 39);
-            ERRDP(_text + 992 /* "#" */, 1, b);
+            CHKIN(__text + 197328 /* "ZZELLBDS" */, 8);
+            SETMSG(__text + 197344 /* "This routine requires B > 0, but B = #." */, 39);
+            ERRDP(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            SIGERR(_text + 197384 /* "SPICE(NONPOSITIVERADIUS)" */, 24);
-            CHKOUT(_text + 197328 /* "ZZELLBDS" */, 8);
+            SIGERR(__text + 197384 /* "SPICE(NONPOSITIVERADIUS)" */, 24);
+            CHKOUT(__text + 197328 /* "ZZELLBDS" */, 8);
             return;
         }
 
         if (b_value > a_value)
         {
-            CHKIN(_text + 197328 /* "ZZELLBDS" */, 8);
-            SETMSG(_text + 197416 /* "This routine requires A >= B, but A = #; B = #." */, 47);
-            ERRDP(_text + 992 /* "#" */, 1, a);
+            CHKIN(__text + 197328 /* "ZZELLBDS" */, 8);
+            SETMSG(__text + 197416 /* "This routine requires A >= B, but A = #; B = #." */, 47);
+            ERRDP(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            ERRDP(_text + 992 /* "#" */, 1, b);
+            ERRDP(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            SIGERR(_text + 197464 /* "SPICE(RADIIOUTOFORDER)" */, 22);
-            CHKOUT(_text + 197328 /* "ZZELLBDS" */, 8);
+            SIGERR(__text + 197464 /* "SPICE(RADIIOUTOFORDER)" */, 22);
+            CHKOUT(__text + 197328 /* "ZZELLBDS" */, 8);
             return;
         }
 
         if ((b_value + hmin_value) <= 0.0)
         {
-            CHKIN(_text + 197328 /* "ZZELLBDS" */, 8);
-            SETMSG(_text + 197488 /* "This routine requires B + HMIN > 0, but B = #; HMIN = #, B+HMIN = #." */, 68);
-            ERRDP(_text + 992 /* "#" */, 1, b);
+            CHKIN(__text + 197328 /* "ZZELLBDS" */, 8);
+            SETMSG(__text + 197488 /* "This routine requires B + HMIN > 0, but B = #; HMIN = #, B+HMIN = #." */, 68);
+            ERRDP(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            ERRDP(_text + 992 /* "#" */, 1, hmin);
+            ERRDP(__text + 992 /* "#" */, 1, hmin);
             hmin_value = *hmin;
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, b_value + hmin_value));
-            SIGERR(_text + 197560 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23);
-            CHKOUT(_text + 197328 /* "ZZELLBDS" */, 8);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, b_value + hmin_value));
+            SIGERR(__text + 197560 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23);
+            CHKOUT(__text + 197328 /* "ZZELLBDS" */, 8);
             return;
         }
 
@@ -433,31 +433,31 @@ public unsafe partial class SpiceLib
         {
             if ((b_value + (a_value / b_value) * hmin_value) <= 0.0)
             {
-                CHKIN(_text + 197328 /* "ZZELLBDS" */, 8);
-                SETMSG(_text + 197584 /* "For oblate spheroids and HMIN < 0, This routine requires B + (A/B)HMIN > 0, but A = #, B = #; HMIN = #, B+(A/B)HMIN = #." */, 120);
-                ERRDP(_text + 992 /* "#" */, 1, a);
+                CHKIN(__text + 197328 /* "ZZELLBDS" */, 8);
+                SETMSG(__text + 197584 /* "For oblate spheroids and HMIN < 0, This routine requires B + (A/B)HMIN > 0, but A = #, B = #; HMIN = #, B+(A/B)HMIN = #." */, 120);
+                ERRDP(__text + 992 /* "#" */, 1, a);
                 a_value = *a;
-                ERRDP(_text + 992 /* "#" */, 1, b);
+                ERRDP(__text + 992 /* "#" */, 1, b);
                 b_value = *b;
-                ERRDP(_text + 992 /* "#" */, 1, hmin);
+                ERRDP(__text + 992 /* "#" */, 1, hmin);
                 hmin_value = *hmin;
-                ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, b_value + (a_value / b_value) * hmin_value));
-                SIGERR(_text + 197560 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23);
-                CHKOUT(_text + 197328 /* "ZZELLBDS" */, 8);
+                ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, b_value + (a_value / b_value) * hmin_value));
+                SIGERR(__text + 197560 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23);
+                CHKOUT(__text + 197328 /* "ZZELLBDS" */, 8);
                 return;
             }
         }
 
         if (hmin_value > hmax_value)
         {
-            CHKIN(_text + 197328 /* "ZZELLBDS" */, 8);
-            SETMSG(_text + 197712 /* "This routine requires HMAX >= HMIN, but HMIN = #; HMAX = #." */, 59);
-            ERRDP(_text + 992 /* "#" */, 1, hmin);
+            CHKIN(__text + 197328 /* "ZZELLBDS" */, 8);
+            SETMSG(__text + 197712 /* "This routine requires HMAX >= HMIN, but HMIN = #; HMAX = #." */, 59);
+            ERRDP(__text + 992 /* "#" */, 1, hmin);
             hmin_value = *hmin;
-            ERRDP(_text + 992 /* "#" */, 1, hmax);
+            ERRDP(__text + 992 /* "#" */, 1, hmax);
             hmax_value = *hmax;
-            SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-            CHKOUT(_text + 197328 /* "ZZELLBDS" */, 8);
+            SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+            CHKOUT(__text + 197328 /* "ZZELLBDS" */, 8);
             return;
         }
 

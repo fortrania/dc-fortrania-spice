@@ -230,7 +230,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double limit = 0.01;
         int zzpdpltc = 0;
         double a = 0;
@@ -252,17 +252,17 @@ public unsafe partial class SpiceLib
             return zzpdpltc != 0;
         }
 
-        CHKIN(_text + 231384 /* "ZZPDPLTC" */, 8);
+        CHKIN(__text + 231384 /* "ZZPDPLTC" */, 8);
 
         //
         // The equatorial radius must be greater than zero.
         //
         if (*re <= 0.0)
         {
-            SETMSG(_text + 61840 /* "Equatorial radius was *." */, 24);
-            ERRDP(_text + 600 /* "*" */, 1, re);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 231384 /* "ZZPDPLTC" */, 8);
+            SETMSG(__text + 61840 /* "Equatorial radius was *." */, 24);
+            ERRDP(__text + 600 /* "*" */, 1, re);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 231384 /* "ZZPDPLTC" */, 8);
             return zzpdpltc != 0;
         }
 
@@ -274,11 +274,11 @@ public unsafe partial class SpiceLib
         //
         if (f_value >= 1)
         {
-            SETMSG(_text + 37168 /* "Flattening coefficient was *." */, 29);
-            ERRDP(_text + 600 /* "*" */, 1, f);
+            SETMSG(__text + 37168 /* "Flattening coefficient was *." */, 29);
+            ERRDP(__text + 600 /* "*" */, 1, f);
             f_value = *f;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 231384 /* "ZZPDPLTC" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 231384 /* "ZZPDPLTC" */, 8);
             return zzpdpltc != 0;
         }
 
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 231384 /* "ZZPDPLTC" */, 8);
+                    CHKOUT(__text + 231384 /* "ZZPDPLTC" */, 8);
                     return zzpdpltc != 0;
                 }
 
@@ -390,7 +390,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 231384 /* "ZZPDPLTC" */, 8);
+        CHKOUT(__text + 231384 /* "ZZPDPLTC" */, 8);
         return zzpdpltc != 0;
     }
 }

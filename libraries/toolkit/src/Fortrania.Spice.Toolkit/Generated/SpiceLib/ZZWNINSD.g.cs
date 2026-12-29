@@ -209,20 +209,20 @@ public unsafe partial class SpiceLib
         // Local parameters
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int size = 0;
         int card = 0;
         int i = 0;
         int j = 0;
-        byte* _locals = _region.Start + 17216;
+        byte* __locals = _region.Start + 17216;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3680];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3680];
+            __locals = __onStack;
         }
-        byte* msg = _locals;
-        byte* _s1 = _locals + 1840;
-        int _i1 = 0;
+        byte* msg = __locals;
+        byte* __s1 = __locals + 1840;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double left_value = *left;
         double right_value = *right;
@@ -236,7 +236,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 258064 /* "ZZWNINSD" */, 8);
+            _CHKIN_core(__text + 258064 /* "ZZWNINSD" */, 8);
         }
 
         //
@@ -251,18 +251,18 @@ public unsafe partial class SpiceLib
         //
         if (left_value > right_value)
         {
-            Assign(msg, 1840, _text + 258080 /* "Left endpoint greater-than right. Left endpoint was #1. Right endpoint was #2." */, 78);
+            Assign(msg, 1840, __text + 258080 /* "Left endpoint greater-than right. Left endpoint was #1. Right endpoint was #2." */, 78);
 
-            Assign(msg, 1840, Concat(_s1, 1840).Add(msg, LASTNB(msg, 1840)).Add(_text + 488 /* " " */, 1).Add(context, LASTNB(context, context_len)).End(&_i1), _i1);
+            Assign(msg, 1840, Concat(__s1, 1840).Add(msg, LASTNB(msg, 1840)).Add(__text + 488 /* " " */, 1).Add(context, LASTNB(context, context_len)).End(&__i1), __i1);
 
             SETMSG(msg, 1840);
-            _ERRDP_core(_text + 24184 /* "#1" */, 2, left);
+            _ERRDP_core(__text + 24184 /* "#1" */, 2, left);
             left_value = *left;
-            _ERRDP_core(_text + 24192 /* "#2" */, 2, right);
+            _ERRDP_core(__text + 24192 /* "#2" */, 2, right);
             right_value = *right;
-            SIGERR(_text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
+            SIGERR(__text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
 
-            _CHKOUT_core(_text + 258064 /* "ZZWNINSD" */, 8);
+            _CHKOUT_core(__text + 258064 /* "ZZWNINSD" */, 8);
             return;
         }
         else if (card == 0 || left_value > window[card + 5])
@@ -273,23 +273,23 @@ public unsafe partial class SpiceLib
             //
             if (size >= card + 2)
             {
-                SCARDD(Arg(&_i1, card + 2), window);
+                SCARDD(Arg(&__i1, card + 2), window);
                 window[card + 1 + 5] = left_value;
                 window[card + 2 + 5] = right_value;
             }
             else
             {
-                Assign(msg, 1840, _text + 258160 /* "Window has size, #1, cardinality #2. Cannot insert an additional interval into the window." */, 90);
+                Assign(msg, 1840, __text + 258160 /* "Window has size, #1, cardinality #2. Cannot insert an additional interval into the window." */, 90);
 
-                Assign(msg, 1840, Concat(_s1, 1840).Add(msg, LASTNB(msg, 1840)).Add(_text + 488 /* " " */, 1).Add(context, LASTNB(context, context_len)).End(&_i1), _i1);
+                Assign(msg, 1840, Concat(__s1, 1840).Add(msg, LASTNB(msg, 1840)).Add(__text + 488 /* " " */, 1).Add(context, LASTNB(context, context_len)).End(&__i1), __i1);
 
                 SETMSG(msg, 1840);
-                _ERRINT_core(_text + 24184 /* "#1" */, 2, &size);
-                _ERRINT_core(_text + 24192 /* "#2" */, 2, &card);
-                SIGERR(_text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
+                _ERRINT_core(__text + 24184 /* "#1" */, 2, &size);
+                _ERRINT_core(__text + 24192 /* "#2" */, 2, &card);
+                SIGERR(__text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
             }
 
-            _CHKOUT_core(_text + 258064 /* "ZZWNINSD" */, 8);
+            _CHKOUT_core(__text + 258064 /* "ZZWNINSD" */, 8);
             return;
         }
 
@@ -328,28 +328,28 @@ public unsafe partial class SpiceLib
         {
             if (size >= card + 2)
             {
-                int _last1 = i - 1;
-                for (j = card; j >= _last1; j -= 1)
+                int __last1 = i - 1;
+                for (j = card; j >= __last1; j -= 1)
                 {
                     window[j + 2 + 5] = window[j + 5];
                 }
 
-                SCARDD(Arg(&_i1, card + 2), window);
+                SCARDD(Arg(&__i1, card + 2), window);
                 window[i - 1 + 5] = left_value;
                 window[i + 5] = right_value;
             }
             else
             {
-                Assign(msg, 1840, _text + 258256 /* "Window has size, #1, cardinality #2. Cannot insert an additional interval into the window. The new interval lies entirely between the previous interval and thenext." */, 164);
+                Assign(msg, 1840, __text + 258256 /* "Window has size, #1, cardinality #2. Cannot insert an additional interval into the window. The new interval lies entirely between the previous interval and thenext." */, 164);
 
-                Assign(msg, 1840, Concat(_s1, 1840).Add(msg, LASTNB(msg, 1840)).Add(_text + 488 /* " " */, 1).Add(context, LASTNB(context, context_len)).End(&_i1), _i1);
+                Assign(msg, 1840, Concat(__s1, 1840).Add(msg, LASTNB(msg, 1840)).Add(__text + 488 /* " " */, 1).Add(context, LASTNB(context, context_len)).End(&__i1), __i1);
 
                 SETMSG(msg, 1840);
-                _ERRINT_core(_text + 24184 /* "#1" */, 2, &size);
-                _ERRINT_core(_text + 24192 /* "#2" */, 2, &card);
-                SIGERR(_text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
+                _ERRINT_core(__text + 24184 /* "#1" */, 2, &size);
+                _ERRINT_core(__text + 24192 /* "#2" */, 2, &card);
+                SIGERR(__text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
 
-                _CHKOUT_core(_text + 258064 /* "ZZWNINSD" */, 8);
+                _CHKOUT_core(__text + 258064 /* "ZZWNINSD" */, 8);
                 return;
             }
         }
@@ -404,7 +404,7 @@ public unsafe partial class SpiceLib
             SCARDD(&i, window);
         }
 
-        _CHKOUT_core(_text + 258064 /* "ZZWNINSD" */, 8);
+        _CHKOUT_core(__text + 258064 /* "ZZWNINSD" */, 8);
 
         return;
     }
@@ -413,14 +413,14 @@ public unsafe partial class SpiceLib
     private void _ZZWNINSD_scoped(double* left, double* right, byte* context, int context_len, double* window)
     {
         // ZZWNINSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZWNINSD_core(left, right, context, context_len, window);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

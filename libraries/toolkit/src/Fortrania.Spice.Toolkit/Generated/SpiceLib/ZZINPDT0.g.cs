@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZINPDT0()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
-        double* pi2 = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
+        double* pi2 = (double*)(__state + 0);
         first[0] = 1;
         pi2[0] = -1.0;
-        _state_ZZINPDT0 = _state;
-        return _state;
+        _state_ZZINPDT0 = __state;
+        return __state;
     }
 
     // $Procedure ZZINPDT0 ( DSK, in planetodetic element, w/o margin? )
@@ -316,7 +316,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latidx = 2;
         const double angmrg = 1E-12;
         const int lt = -1;
@@ -324,13 +324,13 @@ public unsafe partial class SpiceLib
         const int lonidx = 1;
         const double lonali = 1E-12;
         const int altidx = 3;
-        byte* _state = _state_ZZINPDT0;
-        if (_state == null)
+        byte* __state = _state_ZZINPDT0;
+        if (__state == null)
         {
-            _state = _load_ZZINPDT0();
+            __state = _load_ZZINPDT0();
         }
-        double* pi2 = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
+        double* pi2 = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
         double emax = 0;
         double emin = 0;
         double f = 0;
@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
         double rp = 0;
         int maxrel = 0;
         int minrel = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lon_value = *lon;
         int exclud_value = *exclud;
@@ -362,7 +362,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 226656 /* "ZZINPDT0" */, 8);
+        CHKIN(__text + 226656 /* "ZZINPDT0" */, 8);
 
         if (first_value != 0)
         {
@@ -404,7 +404,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 226656 /* "ZZINPDT0" */, 8);
+                CHKOUT(__text + 226656 /* "ZZINPDT0" */, 8);
                 *pi2 = pi2_value;
                 *first = first_value;
                 return;
@@ -415,7 +415,7 @@ public unsafe partial class SpiceLib
                 //
                 // The point's latitude is outside of the segment's range.
                 //
-                CHKOUT(_text + 226656 /* "ZZINPDT0" */, 8);
+                CHKOUT(__text + 226656 /* "ZZINPDT0" */, 8);
                 *pi2 = pi2_value;
                 *first = first_value;
                 return;
@@ -434,7 +434,7 @@ public unsafe partial class SpiceLib
             //
             // Put the local longitude bounds in order, if necessary.
             //
-            ZZNRMLON(&bounds[0], &bounds[1], Arg(&_d1, angmrg), &minlon, &maxlon);
+            ZZNRMLON(&bounds[0], &bounds[1], Arg(&__d1, angmrg), &minlon, &maxlon);
 
             //
             // Compare the point's longitude to the segment's longitude
@@ -467,7 +467,7 @@ public unsafe partial class SpiceLib
                 // The point's longitude, adjusted if necessary for
                 // comparison, is outside of the segment's range.
                 //
-                CHKOUT(_text + 226656 /* "ZZINPDT0" */, 8);
+                CHKOUT(__text + 226656 /* "ZZINPDT0" */, 8);
                 *pi2 = pi2_value;
                 *first = first_value;
                 return;
@@ -520,7 +520,7 @@ public unsafe partial class SpiceLib
                 //
                 // The point is outside of the outer bounding ellipsoid.
                 //
-                CHKOUT(_text + 226656 /* "ZZINPDT0" */, 8);
+                CHKOUT(__text + 226656 /* "ZZINPDT0" */, 8);
                 *pi2 = pi2_value;
                 *first = first_value;
                 return;
@@ -534,7 +534,7 @@ public unsafe partial class SpiceLib
                 // The point is inside the inner bounding ellipsoid, which
                 // implies it is outside of the segment's boundaries.
                 //
-                CHKOUT(_text + 226656 /* "ZZINPDT0" */, 8);
+                CHKOUT(__text + 226656 /* "ZZINPDT0" */, 8);
                 *pi2 = pi2_value;
                 *first = first_value;
                 return;
@@ -547,7 +547,7 @@ public unsafe partial class SpiceLib
         //
         *inside = 1;
 
-        CHKOUT(_text + 226656 /* "ZZINPDT0" */, 8);
+        CHKOUT(__text + 226656 /* "ZZINPDT0" */, 8);
         *pi2 = pi2_value;
         *first = first_value;
         return;

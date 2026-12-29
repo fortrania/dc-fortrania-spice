@@ -213,13 +213,13 @@ public unsafe partial class MkSpkMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double twothr = 0;
         double sense = 0;
         double wrkel = 0;
         double meanm = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double cngmvl_value = *cngmvl;
         double dstcof_value = *dstcof;
@@ -234,7 +234,7 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 13928 /* "SETELM" */, 6);
+            _SpiceLib.CHKIN(__text + 13928 /* "SETELM" */, 6);
         }
 
         //
@@ -262,14 +262,14 @@ public unsafe partial class MkSpkMain
         //
         // First we need to compute the distance of the periapsis.
         //
-        if (_SpiceLib.ISRCHI(Arg(&_i1, 10), nparam, param) != 0)
+        if (_SpiceLib.ISRCHI(Arg(&__i1, 10), nparam, param) != 0)
         {
             //
             // Distance of the peripsis is defined in input file.
             //
             elts[0] = dvl[9] * dstcof_value;
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 8), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 8), nparam, param) != 0)
         {
             //
             // Semi-major axis is defined in input file.
@@ -285,23 +285,23 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of parabolic orbit. Complain and exit.
                 //
-                Assign(errtxt, errtxt_len, _text + 13936 /* "Semi-major axis can not be used as input parameter in case of a parabolic orbit (ecc = 1.0)." */, 92);
-                Assign(errtxt + 1 * errtxt_len, errtxt_len, _text + 14032 /* "SPICE(INCONSISTELEMENTS)" */, 24);
+                Assign(errtxt, errtxt_len, __text + 13936 /* "Semi-major axis can not be used as input parameter in case of a parabolic orbit (ecc = 1.0)." */, 92);
+                Assign(errtxt + 1 * errtxt_len, errtxt_len, __text + 14032 /* "SPICE(INCONSISTELEMENTS)" */, 24);
 
                 *errflg = 1;
 
-                _SpiceLib.CHKOUT(_text + 13928 /* "SETELM" */, 6);
+                _SpiceLib.CHKOUT(__text + 13928 /* "SETELM" */, 6);
                 return;
             }
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 12), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 12), nparam, param) != 0)
         {
             //
             // Semi-latus rectum is defined in input file.
             //
             elts[0] = dvl[11] / (1.0 + dvl[8]) * dstcof_value;
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 11), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 11), nparam, param) != 0)
         {
             //
             // Orbital period is defined in input file.
@@ -318,12 +318,12 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of parabolic or hyperbolic orbit. Complain and exit.
                 //
-                Assign(errtxt, errtxt_len, _text + 14064 /* "Orbital period can not be used as input parameter in case of a parabolic (ecc = 1.0) or hyperbolic (ecc > 1.0) orbit." */, 117);
-                Assign(errtxt + 1 * errtxt_len, errtxt_len, _text + 14032 /* "SPICE(INCONSISTELEMENTS)" */, 24);
+                Assign(errtxt, errtxt_len, __text + 14064 /* "Orbital period can not be used as input parameter in case of a parabolic (ecc = 1.0) or hyperbolic (ecc > 1.0) orbit." */, 117);
+                Assign(errtxt + 1 * errtxt_len, errtxt_len, __text + 14032 /* "SPICE(INCONSISTELEMENTS)" */, 24);
 
                 *errflg = 1;
 
-                _SpiceLib.CHKOUT(_text + 13928 /* "SETELM" */, 6);
+                _SpiceLib.CHKOUT(__text + 13928 /* "SETELM" */, 6);
                 return;
             }
         }
@@ -333,26 +333,26 @@ public unsafe partial class MkSpkMain
             // Not enough input data to calculate the periapsis distance.
             // Complain and exit.
             //
-            Assign(errtxt, errtxt_len, _text + 14184 /* "Perifocal distance can not be computed from given set of orbital elements." */, 74);
-            Assign(errtxt + 1 * errtxt_len, errtxt_len, _text + 14264 /* "SPICE(INCOMPLETEELEMENTS)" */, 25);
+            Assign(errtxt, errtxt_len, __text + 14184 /* "Perifocal distance can not be computed from given set of orbital elements." */, 74);
+            Assign(errtxt + 1 * errtxt_len, errtxt_len, __text + 14264 /* "SPICE(INCOMPLETEELEMENTS)" */, 25);
 
             *errflg = 1;
 
-            _SpiceLib.CHKOUT(_text + 13928 /* "SETELM" */, 6);
+            _SpiceLib.CHKOUT(__text + 13928 /* "SETELM" */, 6);
             return;
         }
 
         //
         // Second we need to compute the mean anomaly.
         //
-        if (_SpiceLib.ISRCHI(Arg(&_i1, 16), nparam, param) != 0)
+        if (_SpiceLib.ISRCHI(Arg(&__i1, 16), nparam, param) != 0)
         {
             //
             // Mean anomaly is defined in the input file.
             //
             elts[5] = dvl[15] * angcof_value;
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 17), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 17), nparam, param) != 0)
         {
             //
             // Eccentric anomaly is defined in the input file.
@@ -378,15 +378,15 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of parabolic  orbit. Complain and exit.
                 //
-                Assign(errtxt, errtxt_len, _text + 14296 /* "Eccentric anomaly can not be used as input parameter in case of a parabolic orbit (ecc = 1.0)." */, 94);
-                Assign(errtxt + 1 * errtxt_len, errtxt_len, _text + 14032 /* "SPICE(INCONSISTELEMENTS)" */, 24);
+                Assign(errtxt, errtxt_len, __text + 14296 /* "Eccentric anomaly can not be used as input parameter in case of a parabolic orbit (ecc = 1.0)." */, 94);
+                Assign(errtxt + 1 * errtxt_len, errtxt_len, __text + 14032 /* "SPICE(INCONSISTELEMENTS)" */, 24);
                 *errflg = 1;
 
-                _SpiceLib.CHKOUT(_text + 13928 /* "SETELM" */, 6);
+                _SpiceLib.CHKOUT(__text + 13928 /* "SETELM" */, 6);
                 return;
             }
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 18), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 18), nparam, param) != 0)
         {
             //
             // True anomaly is defined in input file.
@@ -420,7 +420,7 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of hyperbolic orbit.
                 //
-                wrkel = _SpiceLib.DACOSH(Arg(&_d1, (dvl[8] + Math.Cos(wrkel)) / (1.0 + dvl[8] * Math.Cos(wrkel))));
+                wrkel = _SpiceLib.DACOSH(Arg(&__d1, (dvl[8] + Math.Cos(wrkel)) / (1.0 + dvl[8] * Math.Cos(wrkel))));
                 elts[5] = sense * ((dvl[8] * Math.Sinh(wrkel) - wrkel));
             }
             else
@@ -432,7 +432,7 @@ public unsafe partial class MkSpkMain
                 elts[5] = sense * (wrkel + Pow(wrkel, 3) / 3.0);
             }
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 19), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 19), nparam, param) != 0)
         {
             //
             // Epoch of periapsis is defined in input file.
@@ -464,7 +464,7 @@ public unsafe partial class MkSpkMain
                 elts[5] = meanm * (dvl[0] - dvl[18]);
             }
         }
-        else if (_SpiceLib.ISRCHI(Arg(&_i1, 20), nparam, param) != 0)
+        else if (_SpiceLib.ISRCHI(Arg(&__i1, 20), nparam, param) != 0)
         {
             //
             // Time interval between current epoch and periapsis epoch
@@ -503,15 +503,15 @@ public unsafe partial class MkSpkMain
             // Not enough input data to calculate mean anomaly.
             // Complain and exit.
             //
-            Assign(errtxt, errtxt_len, _text + 14392 /* "Mean anomaly can not be computed from given set of orbital elements." */, 68);
-            Assign(errtxt + 1 * errtxt_len, errtxt_len, _text + 14264 /* "SPICE(INCOMPLETEELEMENTS)" */, 25);
+            Assign(errtxt, errtxt_len, __text + 14392 /* "Mean anomaly can not be computed from given set of orbital elements." */, 68);
+            Assign(errtxt + 1 * errtxt_len, errtxt_len, __text + 14264 /* "SPICE(INCOMPLETEELEMENTS)" */, 25);
             *errflg = 1;
 
-            _SpiceLib.CHKOUT(_text + 13928 /* "SETELM" */, 6);
+            _SpiceLib.CHKOUT(__text + 13928 /* "SETELM" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 13928 /* "SETELM" */, 6);
+        _SpiceLib.CHKOUT(__text + 13928 /* "SETELM" */, 6);
         return;
     }
 }

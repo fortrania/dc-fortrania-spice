@@ -241,18 +241,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int outlen = 0;
         int widest = 0;
         int limit = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* last = _locals;
-        byte* temp = _locals + 1;
+        byte* last = __locals;
+        byte* temp = __locals + 1;
         int c = 0;
         int g = 0;
         int i = 0;
@@ -273,7 +273,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 19304 /* "CYCLAC" */, 6);
+            _CHKIN_core(__text + 19304 /* "CYCLAC" */, 6);
         }
 
         //
@@ -281,7 +281,7 @@ public unsafe partial class SpiceLib
         //
         if (nelt_value < 1)
         {
-            _CHKOUT_core(_text + 19304 /* "CYCLAC" */, 6);
+            _CHKOUT_core(__text + 19304 /* "CYCLAC" */, 6);
             return;
         }
 
@@ -302,10 +302,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 19232 /* "Cycling direction was *." */, 24);
-            _ERRCH_core(_text + 600 /* "*" */, 1, dir, 1);
-            SIGERR(_text + 19264 /* "SPICE(INVALIDDIRECTION)" */, 23);
-            _CHKOUT_core(_text + 19304 /* "CYCLAC" */, 6);
+            SETMSG(__text + 19232 /* "Cycling direction was *." */, 24);
+            _ERRCH_core(__text + 600 /* "*" */, 1, dir, 1);
+            SIGERR(__text + 19264 /* "SPICE(INVALIDDIRECTION)" */, 23);
+            _CHKOUT_core(__text + 19304 /* "CYCLAC" */, 6);
             return;
         }
 
@@ -317,7 +317,7 @@ public unsafe partial class SpiceLib
         {
             MOVEC(array, array_len, nelt, @out, out_len);
             nelt_value = *nelt;
-            _CHKOUT_core(_text + 19304 /* "CYCLAC" */, 6);
+            _CHKOUT_core(__text + 19304 /* "CYCLAC" */, 6);
             return;
         }
 
@@ -355,17 +355,17 @@ public unsafe partial class SpiceLib
         //
         // To make this a non-character routine, remove all references to C.
         //
-        int _last1 = limit;
-        for (c = 1; c <= _last1; c += 1)
+        int __last1 = limit;
+        for (c = 1; c <= __last1; c += 1)
         {
-            int _last2 = g;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = g;
+            for (i = 1; i <= __last2; i += 1)
             {
                 l = i;
                 *last = *(array + (l - 1) * array_len + c - 1);
 
-                int _last3 = m;
-                for (j = 1; j <= _last3; j += 1)
+                int __last3 = m;
+                for (j = 1; j <= __last3; j += 1)
                 {
                     l = l + k;
 
@@ -386,14 +386,14 @@ public unsafe partial class SpiceLib
         //
         if (outlen > limit)
         {
-            int _last4 = nelt_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = nelt_value;
+            for (i = 1; i <= __last4; i += 1)
             {
-                Assign(@out + (i - 1) * out_len + limit + 1 - 1, out_len - (limit + 1) + 1, _text + 488 /* " " */, 1);
+                Assign(@out + (i - 1) * out_len + limit + 1 - 1, out_len - (limit + 1) + 1, __text + 488 /* " " */, 1);
             }
         }
 
-        _CHKOUT_core(_text + 19304 /* "CYCLAC" */, 6);
+        _CHKOUT_core(__text + 19304 /* "CYCLAC" */, 6);
         return;
     }
 
@@ -401,14 +401,14 @@ public unsafe partial class SpiceLib
     private void _CYCLAC_scoped(byte* array, int array_len, int* nelt, byte* dir, int dir_len, int* ncycle, byte* @out, int out_len)
     {
         // CYCLAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CYCLAC_core(array, array_len, nelt, dir, dir_len, ncycle, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

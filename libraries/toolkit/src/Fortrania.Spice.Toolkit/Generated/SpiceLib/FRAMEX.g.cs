@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FRAMEX()
     {
-        byte* _state = _stateMemory.Allocate(541592);
-        int* first = (int*)(_state + 11616);
+        byte* __state = _stateMemory.Allocate(541592);
+        int* first = (int*)(__state + 11616);
         first[0] = 1;
-        _state_FRAMEX = _state;
-        return _state;
+        _state_FRAMEX = __state;
+        return __state;
     }
 
     // $Procedure FRAMEX ( FRAMe EXpert )
@@ -426,58 +426,58 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 60424 /* "FRAMEX" */, 6);
-        SETMSG(_text + 60432 /* "A call has been made to the umbrella routine FRAMEX. This routine doesn't do anything. It acts only as an umbrella routine for its entry points. This call probably indicates a misunderstanding in programming. " */, 209);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 60424 /* "FRAMEX" */, 6);
+        byte* __text = _textBlock;
+        CHKIN(__text + 60424 /* "FRAMEX" */, 6);
+        SETMSG(__text + 60432 /* "A call has been made to the umbrella routine FRAMEX. This routine doesn't do anything. It acts only as an umbrella routine for its entry points. This call probably indicates a misunderstanding in programming. " */, 209);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 60424 /* "FRAMEX" */, 6);
         return;
     }
 
     // $Procedure NAMFRM ( frame NAMe to FRaMe id )
     public void NAMFRM(byte* frname, int frname_len, int* frcode)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxkfr = 5209;
         const int ncount = 145;
         const int maxbfr = 149;
         const int room = 8;
-        byte* _state = _state_FRAMEX;
-        if (_state == null)
+        byte* __state = _state_FRAMEX;
+        if (__state == null)
         {
-            _state = _load_FRAMEX();
+            __state = _load_FRAMEX();
         }
-        byte* name = _state + 80;
-        byte* pname = _state + 4720;
-        int* center = (int*)(_state + 8656);
-        int* centrd = (int*)(_state + 9236);
-        int* idcode = (int*)(_state + 9824);
-        int* item = (int*)(_state + 10404);
-        int* n = (int*)(_state + 10416);
-        int* type = (int*)(_state + 10424);
-        int* typeid = (int*)(_state + 11004);
-        int* values = (int*)(_state + 11584);
-        int* first = (int*)(_state + 11616);
-        int* gotit = (int*)(_state + 11624);
-        int* pulctr = (int*)(_state + 11628);
-        int* knmlst = (int*)(_state + 11636);
-        int* knmpol = (int*)(_state + 32472);
-        byte* knmnms = _state + 53336;
-        int* knmids = (int*)(_state + 220024);
-        int* kidlst = (int*)(_state + 240860);
-        int* kidpol = (int*)(_state + 261696);
-        int* lupdte = (int*)(_state + 532588);
-        int* lnew = (int*)(_state + 532592);
-        int* bnmlst = (int*)(_state + 532596);
-        int* bnmpol = (int*)(_state + 533192);
-        byte* bnmnms = _state + 533816;
-        int* bnmidx = (int*)(_state + 538584);
-        int* bidlst = (int*)(_state + 539180);
-        int* bidpol = (int*)(_state + 539776);
-        int* bidids = (int*)(_state + 540396);
-        int* bididx = (int*)(_state + 540992);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* name = __state + 80;
+        byte* pname = __state + 4720;
+        int* center = (int*)(__state + 8656);
+        int* centrd = (int*)(__state + 9236);
+        int* idcode = (int*)(__state + 9824);
+        int* item = (int*)(__state + 10404);
+        int* n = (int*)(__state + 10416);
+        int* type = (int*)(__state + 10424);
+        int* typeid = (int*)(__state + 11004);
+        int* values = (int*)(__state + 11584);
+        int* first = (int*)(__state + 11616);
+        int* gotit = (int*)(__state + 11624);
+        int* pulctr = (int*)(__state + 11628);
+        int* knmlst = (int*)(__state + 11636);
+        int* knmpol = (int*)(__state + 32472);
+        byte* knmnms = __state + 53336;
+        int* knmids = (int*)(__state + 220024);
+        int* kidlst = (int*)(__state + 240860);
+        int* kidpol = (int*)(__state + 261696);
+        int* lupdte = (int*)(__state + 532588);
+        int* lnew = (int*)(__state + 532592);
+        int* bnmlst = (int*)(__state + 532596);
+        int* bnmpol = (int*)(__state + 533192);
+        byte* bnmnms = __state + 533816;
+        int* bnmidx = (int*)(__state + 538584);
+        int* bidlst = (int*)(__state + 539180);
+        int* bidpol = (int*)(__state + 539776);
+        int* bidids = (int*)(__state + 540396);
+        int* bididx = (int*)(__state + 540992);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frcode_value = *frcode;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -690,7 +690,7 @@ public unsafe partial class SpiceLib
         //
         // For efficiency, J2000 deserves special treatment.
         //
-        if (IsEqual(frname, frname_len, _text + 2944 /* "J2000" */, 5) || IsEqual(frname, frname_len, _text + 6112 /* "j2000" */, 5))
+        if (IsEqual(frname, frname_len, __text + 2944 /* "J2000" */, 5) || IsEqual(frname, frname_len, __text + 6112 /* "j2000" */, 5))
         {
             frcode_value = 1;
             *frcode = frcode_value;
@@ -699,7 +699,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60648 /* "NAMFRM" */, 6);
+        CHKIN(__text + 60648 /* "NAMFRM" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -714,17 +714,17 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
-            ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
+            ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
+            ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
 
             //
             // Initialize built-in frame tables and hashes.
             //
-            ZZFDAT(Arg(&_i1, ncount), Arg(&_i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, ncount), Arg(&__i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 60648 /* "NAMFRM" */, 6);
+                CHKOUT(__text + 60648 /* "NAMFRM" */, 6);
                 *frcode = frcode_value;
                 *item = item_value;
                 *first = first_value;
@@ -767,8 +767,8 @@ public unsafe partial class SpiceLib
 
             if (*lupdte != 0)
             {
-                ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
             }
 
             //
@@ -788,12 +788,12 @@ public unsafe partial class SpiceLib
                 // The name wasn't in the hash, see if we can find this frame
                 // in the kernel pool.
                 //
-                PREFIX(_text + 60656 /* "FRAME_" */, 6, Arg(&_i1, 0), pname, 32);
-                GIPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, values, gotit);
+                PREFIX(__text + 60656 /* "FRAME_" */, 6, Arg(&__i1, 0), pname, 32);
+                GIPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, values, gotit);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 60648 /* "NAMFRM" */, 6);
+                    CHKOUT(__text + 60648 /* "NAMFRM" */, 6);
                     *frcode = frcode_value;
                     *item = item_value;
                     *first = first_value;
@@ -825,7 +825,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 60648 /* "NAMFRM" */, 6);
+        CHKOUT(__text + 60648 /* "NAMFRM" */, 6);
         *frcode = frcode_value;
         *item = item_value;
         *first = first_value;
@@ -835,46 +835,46 @@ public unsafe partial class SpiceLib
     // $Procedure FRMNAM ( FRaMe id to frame NAMe )
     public void FRMNAM(int* frcode, byte* frname, int frname_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxkfr = 5209;
         const int ncount = 145;
         const int maxbfr = 149;
         const int room = 8;
-        byte* _state = _state_FRAMEX;
-        if (_state == null)
+        byte* __state = _state_FRAMEX;
+        if (__state == null)
         {
-            _state = _load_FRAMEX();
+            __state = _load_FRAMEX();
         }
-        byte* name = _state + 80;
-        byte* pname = _state + 4720;
-        byte* line = _state + 8016;
-        int* center = (int*)(_state + 8656);
-        int* centrd = (int*)(_state + 9236);
-        int* idcode = (int*)(_state + 9824);
-        int* item = (int*)(_state + 10404);
-        int* n = (int*)(_state + 10416);
-        int* type = (int*)(_state + 10424);
-        int* typeid = (int*)(_state + 11004);
-        int* first = (int*)(_state + 11616);
-        int* gotit = (int*)(_state + 11624);
-        int* pulctr = (int*)(_state + 11628);
-        int* knmlst = (int*)(_state + 11636);
-        int* knmpol = (int*)(_state + 32472);
-        int* kidlst = (int*)(_state + 240860);
-        int* kidpol = (int*)(_state + 261696);
-        int* kidids = (int*)(_state + 282556);
-        byte* kname = _state + 303392;
-        int* lupdte = (int*)(_state + 532588);
-        int* bnmlst = (int*)(_state + 532596);
-        int* bnmpol = (int*)(_state + 533192);
-        byte* bnmnms = _state + 533816;
-        int* bnmidx = (int*)(_state + 538584);
-        int* bidlst = (int*)(_state + 539180);
-        int* bidpol = (int*)(_state + 539776);
-        int* bidids = (int*)(_state + 540396);
-        int* bididx = (int*)(_state + 540992);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* name = __state + 80;
+        byte* pname = __state + 4720;
+        byte* line = __state + 8016;
+        int* center = (int*)(__state + 8656);
+        int* centrd = (int*)(__state + 9236);
+        int* idcode = (int*)(__state + 9824);
+        int* item = (int*)(__state + 10404);
+        int* n = (int*)(__state + 10416);
+        int* type = (int*)(__state + 10424);
+        int* typeid = (int*)(__state + 11004);
+        int* first = (int*)(__state + 11616);
+        int* gotit = (int*)(__state + 11624);
+        int* pulctr = (int*)(__state + 11628);
+        int* knmlst = (int*)(__state + 11636);
+        int* knmpol = (int*)(__state + 32472);
+        int* kidlst = (int*)(__state + 240860);
+        int* kidpol = (int*)(__state + 261696);
+        int* kidids = (int*)(__state + 282556);
+        byte* kname = __state + 303392;
+        int* lupdte = (int*)(__state + 532588);
+        int* bnmlst = (int*)(__state + 532596);
+        int* bnmpol = (int*)(__state + 533192);
+        byte* bnmnms = __state + 533816;
+        int* bnmidx = (int*)(__state + 538584);
+        int* bidlst = (int*)(__state + 539180);
+        int* bidpol = (int*)(__state + 539776);
+        int* bidids = (int*)(__state + 540396);
+        int* bididx = (int*)(__state + 540992);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int item_value = *item;
         int first_value = *first;
@@ -1080,7 +1080,7 @@ public unsafe partial class SpiceLib
         //
         // Standard SPICE error handling.
         //
-        Assign(frname, frname_len, _text + 488 /* " " */, 1);
+        Assign(frname, frname_len, __text + 488 /* " " */, 1);
 
         if (RETURN())
         {
@@ -1094,13 +1094,13 @@ public unsafe partial class SpiceLib
         //
         if (*frcode == 1)
         {
-            Assign(frname, frname_len, _text + 2944 /* "J2000" */, 5);
+            Assign(frname, frname_len, __text + 2944 /* "J2000" */, 5);
             *item = item_value;
             *first = first_value;
             return;
         }
 
-        CHKIN(_text + 60664 /* "FRMNAM" */, 6);
+        CHKIN(__text + 60664 /* "FRMNAM" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -1115,17 +1115,17 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
-            ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
+            ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
+            ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
 
             //
             // Initialize built-in frame tables and hashes.
             //
-            ZZFDAT(Arg(&_i1, ncount), Arg(&_i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, ncount), Arg(&__i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 60664 /* "FRMNAM" */, 6);
+                CHKOUT(__text + 60664 /* "FRMNAM" */, 6);
                 *item = item_value;
                 *first = first_value;
                 return;
@@ -1156,8 +1156,8 @@ public unsafe partial class SpiceLib
 
             if (*lupdte != 0)
             {
-                ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
             }
 
             //
@@ -1177,10 +1177,10 @@ public unsafe partial class SpiceLib
                 // The ID wasn't in the hash, see if we can find this frame in
                 // the kernel pool.
                 //
-                Assign(pname, 32, _text + 60672 /* "FRAME_#_NAME" */, 12);
-                REPMI(pname, 32, _text + 992 /* "#" */, 1, frcode, pname, 32);
+                Assign(pname, 32, __text + 60672 /* "FRAME_#_NAME" */, 12);
+                REPMI(pname, 32, __text + 992 /* "#" */, 1, frcode, pname, 32);
 
-                GCPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, line, 80, gotit);
+                GCPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, line, 80, gotit);
 
                 if (*n == 1 && *gotit != 0)
                 {
@@ -1194,12 +1194,12 @@ public unsafe partial class SpiceLib
                     // to the hash. This addition is done only by FRINFO.
                     //
 
-                    Assign(frname, frname_len, _text + 488 /* " " */, 1);
+                    Assign(frname, frname_len, __text + 488 /* " " */, 1);
                 }
             }
         }
 
-        CHKOUT(_text + 60664 /* "FRMNAM" */, 6);
+        CHKOUT(__text + 60664 /* "FRMNAM" */, 6);
         *item = item_value;
         *first = first_value;
         return;
@@ -1208,56 +1208,56 @@ public unsafe partial class SpiceLib
     // $Procedure FRINFO ( FRame INFOrmation )
     public void FRINFO(int* frcode, int* cent, int* frclss, int* clssid, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const int maxkfr = 5209;
         const int ncount = 145;
         const int maxbfr = 149;
         const int room = 8;
         const int pck = 2;
-        byte* _state = _state_FRAMEX;
-        if (_state == null)
+        byte* __state = _state_FRAMEX;
+        if (__state == null)
         {
-            _state = _load_FRAMEX();
+            __state = _load_FRAMEX();
         }
-        byte* lcfram = _state + 48;
-        byte* name = _state + 80;
-        byte* pname = _state + 4720;
-        byte* line = _state + 8016;
-        int* center = (int*)(_state + 8656);
-        int* centrd = (int*)(_state + 9236);
-        int* idcode = (int*)(_state + 9824);
-        int* item = (int*)(_state + 10404);
-        int* n = (int*)(_state + 10416);
-        int* type = (int*)(_state + 10424);
-        int* typeid = (int*)(_state + 11004);
-        int* values = (int*)(_state + 11584);
-        int* first = (int*)(_state + 11616);
-        int* gotit = (int*)(_state + 11624);
-        int* pulctr = (int*)(_state + 11628);
-        int* knmlst = (int*)(_state + 11636);
-        int* knmpol = (int*)(_state + 32472);
-        byte* knmnms = _state + 53336;
-        int* knmids = (int*)(_state + 220024);
-        int* kidlst = (int*)(_state + 240860);
-        int* kidpol = (int*)(_state + 261696);
-        int* kidids = (int*)(_state + 282556);
-        byte* kname = _state + 303392;
-        int* kcent = (int*)(_state + 470080);
-        int* kclass = (int*)(_state + 490916);
-        int* kclsid = (int*)(_state + 511752);
-        int* lupdte = (int*)(_state + 532588);
-        int* lnew = (int*)(_state + 532592);
-        int* bnmlst = (int*)(_state + 532596);
-        int* bnmpol = (int*)(_state + 533192);
-        byte* bnmnms = _state + 533816;
-        int* bnmidx = (int*)(_state + 538584);
-        int* bidlst = (int*)(_state + 539180);
-        int* bidpol = (int*)(_state + 539776);
-        int* bidids = (int*)(_state + 540396);
-        int* bididx = (int*)(_state + 540992);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* lcfram = __state + 48;
+        byte* name = __state + 80;
+        byte* pname = __state + 4720;
+        byte* line = __state + 8016;
+        int* center = (int*)(__state + 8656);
+        int* centrd = (int*)(__state + 9236);
+        int* idcode = (int*)(__state + 9824);
+        int* item = (int*)(__state + 10404);
+        int* n = (int*)(__state + 10416);
+        int* type = (int*)(__state + 10424);
+        int* typeid = (int*)(__state + 11004);
+        int* values = (int*)(__state + 11584);
+        int* first = (int*)(__state + 11616);
+        int* gotit = (int*)(__state + 11624);
+        int* pulctr = (int*)(__state + 11628);
+        int* knmlst = (int*)(__state + 11636);
+        int* knmpol = (int*)(__state + 32472);
+        byte* knmnms = __state + 53336;
+        int* knmids = (int*)(__state + 220024);
+        int* kidlst = (int*)(__state + 240860);
+        int* kidpol = (int*)(__state + 261696);
+        int* kidids = (int*)(__state + 282556);
+        byte* kname = __state + 303392;
+        int* kcent = (int*)(__state + 470080);
+        int* kclass = (int*)(__state + 490916);
+        int* kclsid = (int*)(__state + 511752);
+        int* lupdte = (int*)(__state + 532588);
+        int* lnew = (int*)(__state + 532592);
+        int* bnmlst = (int*)(__state + 532596);
+        int* bnmpol = (int*)(__state + 533192);
+        byte* bnmnms = __state + 533816;
+        int* bnmidx = (int*)(__state + 538584);
+        int* bidlst = (int*)(__state + 539180);
+        int* bidpol = (int*)(__state + 539776);
+        int* bidids = (int*)(__state + 540396);
+        int* bididx = (int*)(__state + 540992);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int cent_value = *cent;
         int frclss_value = *frclss;
@@ -1575,7 +1575,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60688 /* "FRINFO" */, 6);
+        CHKIN(__text + 60688 /* "FRINFO" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -1590,17 +1590,17 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
-            ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
+            ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
+            ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
 
             //
             // Initialize built-in frame tables and hashes.
             //
-            ZZFDAT(Arg(&_i1, ncount), Arg(&_i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, ncount), Arg(&__i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 60688 /* "FRINFO" */, 6);
+                CHKOUT(__text + 60688 /* "FRINFO" */, 6);
                 *cent = cent_value;
                 *frclss = frclss_value;
                 *clssid = clssid_value;
@@ -1651,8 +1651,8 @@ public unsafe partial class SpiceLib
 
             if (*lupdte != 0)
             {
-                ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
             }
 
             //
@@ -1675,10 +1675,10 @@ public unsafe partial class SpiceLib
                 // The ID wasn't in the hash, see if we can find this frame in
                 // the kernel pool.
                 //
-                Assign(pname, 32, _text + 60672 /* "FRAME_#_NAME" */, 12);
-                REPMI(pname, 32, _text + 992 /* "#" */, 1, frcode, pname, 32);
+                Assign(pname, 32, __text + 60672 /* "FRAME_#_NAME" */, 12);
+                REPMI(pname, 32, __text + 992 /* "#" */, 1, frcode, pname, 32);
 
-                GCPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, line, 80, gotit);
+                GCPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, line, 80, gotit);
 
                 if (*gotit != 0)
                 {
@@ -1688,10 +1688,10 @@ public unsafe partial class SpiceLib
                         // We have an array-valued variable that looks like
                         // a frame name. We consider this an error.
                         //
-                        SETMSG(_text + 60696 /* "Kernel variable # is array-valued; Frame name variables must be scalar-valued." */, 78);
-                        ERRCH(_text + 992 /* "#" */, 1, pname, 32);
-                        SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-                        CHKOUT(_text + 60688 /* "FRINFO" */, 6);
+                        SETMSG(__text + 60696 /* "Kernel variable # is array-valued; Frame name variables must be scalar-valued." */, 78);
+                        ERRCH(__text + 992 /* "#" */, 1, pname, 32);
+                        SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+                        CHKOUT(__text + 60688 /* "FRINFO" */, 6);
                         *cent = cent_value;
                         *frclss = frclss_value;
                         *clssid = clssid_value;
@@ -1710,12 +1710,12 @@ public unsafe partial class SpiceLib
                     // specified by name or body ID.
                     //
                     *cent = cent_value;
-                    ZZDYNBID(lcfram, 32, frcode, _text + 60800 /* "CENTER" */, 6, cent);
+                    ZZDYNBID(lcfram, 32, frcode, __text + 60800 /* "CENTER" */, 6, cent);
                     cent_value = *cent;
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 60688 /* "FRINFO" */, 6);
+                        CHKOUT(__text + 60688 /* "FRINFO" */, 6);
                         *cent = cent_value;
                         *frclss = frclss_value;
                         *clssid = clssid_value;
@@ -1733,15 +1733,15 @@ public unsafe partial class SpiceLib
                     //
                     // Next look up the frame class and class ID.
                     //
-                    ZZDYNVAI(lcfram, 32, frcode, _text + 60808 /* "CLASS" */, 5, Arg(&_i1, 1), n, values);
+                    ZZDYNVAI(lcfram, 32, frcode, __text + 60808 /* "CLASS" */, 5, Arg(&__i1, 1), n, values);
                     frclss_value = values[0];
 
-                    ZZDYNVAI(lcfram, 32, frcode, _text + 60816 /* "CLASS_ID" */, 8, Arg(&_i1, 1), n, values);
+                    ZZDYNVAI(lcfram, 32, frcode, __text + 60816 /* "CLASS_ID" */, 8, Arg(&__i1, 1), n, values);
                     clssid_value = values[0];
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 60688 /* "FRINFO" */, 6);
+                        CHKOUT(__text + 60688 /* "FRINFO" */, 6);
                         *cent = cent_value;
                         *frclss = frclss_value;
                         *clssid = clssid_value;
@@ -1796,7 +1796,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 60688 /* "FRINFO" */, 6);
+        CHKOUT(__text + 60688 /* "FRINFO" */, 6);
         *cent = cent_value;
         *frclss = frclss_value;
         *clssid = clssid_value;
@@ -1809,53 +1809,53 @@ public unsafe partial class SpiceLib
     // $Procedure CIDFRM ( Center ID to FRaMe id and name )
     public void CIDFRM(int* cent, int* frcode, byte* frname, int frname_len, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxkfr = 5209;
         const int ncount = 145;
         const int maxbfr = 149;
         const int room = 8;
-        byte* _state = _state_FRAMEX;
-        if (_state == null)
+        byte* __state = _state_FRAMEX;
+        if (__state == null)
         {
-            _state = _load_FRAMEX();
+            __state = _load_FRAMEX();
         }
-        byte* dattyp = _state + 0;
-        byte* lcname = _state + 8;
-        byte* name = _state + 80;
-        byte* pname = _state + 4720;
-        byte* lookup = _state + 7984;
-        byte* line = _state + 8016;
-        int* center = (int*)(_state + 8656);
-        int* centrd = (int*)(_state + 9236);
-        int* idcode = (int*)(_state + 9824);
-        int* item = (int*)(_state + 10404);
-        int* n = (int*)(_state + 10416);
-        int* type = (int*)(_state + 10424);
-        int* typeid = (int*)(_state + 11004);
-        int* values = (int*)(_state + 11584);
-        int* first = (int*)(_state + 11616);
-        int* gotit = (int*)(_state + 11624);
-        int* pulctr = (int*)(_state + 11628);
-        int* knmlst = (int*)(_state + 11636);
-        int* knmpol = (int*)(_state + 32472);
-        byte* knmnms = _state + 53336;
-        int* knmids = (int*)(_state + 220024);
-        int* kidlst = (int*)(_state + 240860);
-        int* kidpol = (int*)(_state + 261696);
-        int* kidids = (int*)(_state + 282556);
-        byte* kname = _state + 303392;
-        int* lupdte = (int*)(_state + 532588);
-        int* lnew = (int*)(_state + 532592);
-        int* bnmlst = (int*)(_state + 532596);
-        int* bnmpol = (int*)(_state + 533192);
-        byte* bnmnms = _state + 533816;
-        int* bnmidx = (int*)(_state + 538584);
-        int* bidlst = (int*)(_state + 539180);
-        int* bidpol = (int*)(_state + 539776);
-        int* bidids = (int*)(_state + 540396);
-        int* bididx = (int*)(_state + 540992);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* dattyp = __state + 0;
+        byte* lcname = __state + 8;
+        byte* name = __state + 80;
+        byte* pname = __state + 4720;
+        byte* lookup = __state + 7984;
+        byte* line = __state + 8016;
+        int* center = (int*)(__state + 8656);
+        int* centrd = (int*)(__state + 9236);
+        int* idcode = (int*)(__state + 9824);
+        int* item = (int*)(__state + 10404);
+        int* n = (int*)(__state + 10416);
+        int* type = (int*)(__state + 10424);
+        int* typeid = (int*)(__state + 11004);
+        int* values = (int*)(__state + 11584);
+        int* first = (int*)(__state + 11616);
+        int* gotit = (int*)(__state + 11624);
+        int* pulctr = (int*)(__state + 11628);
+        int* knmlst = (int*)(__state + 11636);
+        int* knmpol = (int*)(__state + 32472);
+        byte* knmnms = __state + 53336;
+        int* knmids = (int*)(__state + 220024);
+        int* kidlst = (int*)(__state + 240860);
+        int* kidpol = (int*)(__state + 261696);
+        int* kidids = (int*)(__state + 282556);
+        byte* kname = __state + 303392;
+        int* lupdte = (int*)(__state + 532588);
+        int* lnew = (int*)(__state + 532592);
+        int* bnmlst = (int*)(__state + 532596);
+        int* bnmpol = (int*)(__state + 533192);
+        byte* bnmnms = __state + 533816;
+        int* bnmidx = (int*)(__state + 538584);
+        int* bidlst = (int*)(__state + 539180);
+        int* bidpol = (int*)(__state + 539776);
+        int* bidids = (int*)(__state + 540396);
+        int* bididx = (int*)(__state + 540992);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frcode_value = *frcode;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2072,7 +2072,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60832 /* "CIDFRM" */, 6);
+        CHKIN(__text + 60832 /* "CIDFRM" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -2087,17 +2087,17 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
-            ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
+            ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
+            ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
 
             //
             // Initialize built-in frame tables and hashes.
             //
-            ZZFDAT(Arg(&_i1, ncount), Arg(&_i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, ncount), Arg(&__i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 60832 /* "CIDFRM" */, 6);
+                CHKOUT(__text + 60832 /* "CIDFRM" */, 6);
                 *frcode = frcode_value;
                 *item = item_value;
                 *first = first_value;
@@ -2111,9 +2111,9 @@ public unsafe partial class SpiceLib
         // First look up in the kernel pool the frame associated with this
         // center.
         //
-        Assign(lookup, 32, _text + 60840 /* "OBJECT_#_FRAME" */, 14);
+        Assign(lookup, 32, __text + 60840 /* "OBJECT_#_FRAME" */, 14);
 
-        REPMI(lookup, 32, _text + 992 /* "#" */, 1, cent, lookup, 32);
+        REPMI(lookup, 32, __text + 992 /* "#" */, 1, cent, lookup, 32);
         DTPOOL(lookup, 32, gotit, n, dattyp, 1);
 
         //
@@ -2134,9 +2134,9 @@ public unsafe partial class SpiceLib
                 // Construct and look up the alternative name in the
                 // kernel pool.
                 //
-                Assign(lookup, 32, _text + 60840 /* "OBJECT_#_FRAME" */, 14);
+                Assign(lookup, 32, __text + 60840 /* "OBJECT_#_FRAME" */, 14);
 
-                REPMC(lookup, 32, _text + 992 /* "#" */, 1, lcname, 36, lookup, 32);
+                REPMC(lookup, 32, __text + 992 /* "#" */, 1, lcname, 36, lookup, 32);
                 UCASE(lookup, 32, lookup, 32);
                 DTPOOL(lookup, 32, gotit, n, dattyp, 1);
             }
@@ -2152,7 +2152,7 @@ public unsafe partial class SpiceLib
         {
             if (*dattyp == 'C')
             {
-                GCPOOL(lookup, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, pname, 32, gotit);
+                GCPOOL(lookup, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, pname, 32, gotit);
 
                 //
                 // We've got the name:  See if we have this in our handy hash
@@ -2182,8 +2182,8 @@ public unsafe partial class SpiceLib
 
                     if (*lupdte != 0)
                     {
-                        ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                        ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                        ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                        ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
                     }
 
                     //
@@ -2210,12 +2210,12 @@ public unsafe partial class SpiceLib
                         //
                         Assign(frname, frname_len, pname, 32);
 
-                        PREFIX(_text + 60656 /* "FRAME_" */, 6, Arg(&_i1, 0), pname, 32);
-                        GIPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, values, gotit);
+                        PREFIX(__text + 60656 /* "FRAME_" */, 6, Arg(&__i1, 0), pname, 32);
+                        GIPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, values, gotit);
 
                         if (FAILED())
                         {
-                            CHKOUT(_text + 60832 /* "CIDFRM" */, 6);
+                            CHKOUT(__text + 60832 /* "CIDFRM" */, 6);
                             *frcode = frcode_value;
                             *item = item_value;
                             *first = first_value;
@@ -2244,7 +2244,7 @@ public unsafe partial class SpiceLib
                         else
                         {
                             frcode_value = 0;
-                            Assign(frname, frname_len, _text + 488 /* " " */, 1);
+                            Assign(frname, frname_len, __text + 488 /* " " */, 1);
                             *found = 0;
                         }
                     }
@@ -2258,11 +2258,11 @@ public unsafe partial class SpiceLib
                 // First we retrieve the frame ID they've loaded into the
                 // kernel pool.
                 //
-                GIPOOL(lookup, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, values, gotit);
+                GIPOOL(lookup, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, values, gotit);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 60832 /* "CIDFRM" */, 6);
+                    CHKOUT(__text + 60832 /* "CIDFRM" */, 6);
                     *frcode = frcode_value;
                     *item = item_value;
                     *first = first_value;
@@ -2300,8 +2300,8 @@ public unsafe partial class SpiceLib
 
                     if (*lupdte != 0)
                     {
-                        ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                        ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                        ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                        ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
                     }
 
                     //
@@ -2323,9 +2323,9 @@ public unsafe partial class SpiceLib
                         // It is not in the hash. See if it's in the kernel pool
                         // somewhere.
                         //
-                        Assign(pname, 32, _text + 60672 /* "FRAME_#_NAME" */, 12);
-                        REPMI(pname, 32, _text + 992 /* "#" */, 1, &values[0], pname, 32);
-                        GCPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, line, 80, gotit);
+                        Assign(pname, 32, __text + 60672 /* "FRAME_#_NAME" */, 12);
+                        REPMI(pname, 32, __text + 992 /* "#" */, 1, &values[0], pname, 32);
+                        GCPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, line, 80, gotit);
 
                         if (*n == 1 && *gotit != 0)
                         {
@@ -2343,7 +2343,7 @@ public unsafe partial class SpiceLib
                             //
 
                             frcode_value = values[0];
-                            Assign(frname, frname_len, _text + 488 /* " " */, 1);
+                            Assign(frname, frname_len, __text + 488 /* " " */, 1);
                             *found = 0;
                         }
                     }
@@ -2354,7 +2354,7 @@ public unsafe partial class SpiceLib
             // One way or the other we've filled in the values at this
             // point. Nothing left to do but check out and return.
             //
-            CHKOUT(_text + 60832 /* "CIDFRM" */, 6);
+            CHKOUT(__text + 60832 /* "CIDFRM" */, 6);
             *frcode = frcode_value;
             *item = item_value;
             *first = first_value;
@@ -2370,9 +2370,9 @@ public unsafe partial class SpiceLib
         if (*cent == 399)
         {
             frcode_value = 10013;
-            Assign(frname, frname_len, _text + 60856 /* "IAU_EARTH" */, 9);
+            Assign(frname, frname_len, __text + 60856 /* "IAU_EARTH" */, 9);
             *found = 1;
-            CHKOUT(_text + 60832 /* "CIDFRM" */, 6);
+            CHKOUT(__text + 60832 /* "CIDFRM" */, 6);
             *frcode = frcode_value;
             *item = item_value;
             *first = first_value;
@@ -2383,7 +2383,7 @@ public unsafe partial class SpiceLib
         // Determine the location of the requested item in the array
         // of centers.
         //
-        item_value = BSCHOI(cent, Arg(&_i1, ncount), center, centrd);
+        item_value = BSCHOI(cent, Arg(&__i1, ncount), center, centrd);
 
         //
         // If the name is in our list, we can just look up its ID code and
@@ -2401,12 +2401,12 @@ public unsafe partial class SpiceLib
             // There's nothing we can do now. We don't know what frame
             // might be associated with this object.
             //
-            Assign(frname, frname_len, _text + 488 /* " " */, 1);
+            Assign(frname, frname_len, __text + 488 /* " " */, 1);
             frcode_value = 0;
             *found = 0;
         }
 
-        CHKOUT(_text + 60832 /* "CIDFRM" */, 6);
+        CHKOUT(__text + 60832 /* "CIDFRM" */, 6);
         *frcode = frcode_value;
         *item = item_value;
         *first = first_value;
@@ -2416,53 +2416,53 @@ public unsafe partial class SpiceLib
     // $Procedure CNMFRM ( Center NaMe to FRaMe id and name )
     public void CNMFRM(byte* cname, int cname_len, int* frcode, byte* frname, int frname_len, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxkfr = 5209;
         const int ncount = 145;
         const int maxbfr = 149;
         const int room = 8;
-        byte* _state = _state_FRAMEX;
-        if (_state == null)
+        byte* __state = _state_FRAMEX;
+        if (__state == null)
         {
-            _state = _load_FRAMEX();
+            __state = _load_FRAMEX();
         }
-        byte* dattyp = _state + 0;
-        byte* name = _state + 80;
-        byte* pname = _state + 4720;
-        byte* lookup = _state + 7984;
-        byte* line = _state + 8016;
-        int* center = (int*)(_state + 8656);
-        int* centrd = (int*)(_state + 9236);
-        int* id = (int*)(_state + 9820);
-        int* idcode = (int*)(_state + 9824);
-        int* item = (int*)(_state + 10404);
-        int* n = (int*)(_state + 10416);
-        int* type = (int*)(_state + 10424);
-        int* typeid = (int*)(_state + 11004);
-        int* values = (int*)(_state + 11584);
-        int* first = (int*)(_state + 11616);
-        int* gotit = (int*)(_state + 11624);
-        int* pulctr = (int*)(_state + 11628);
-        int* knmlst = (int*)(_state + 11636);
-        int* knmpol = (int*)(_state + 32472);
-        byte* knmnms = _state + 53336;
-        int* knmids = (int*)(_state + 220024);
-        int* kidlst = (int*)(_state + 240860);
-        int* kidpol = (int*)(_state + 261696);
-        int* kidids = (int*)(_state + 282556);
-        byte* kname = _state + 303392;
-        int* lupdte = (int*)(_state + 532588);
-        int* lnew = (int*)(_state + 532592);
-        int* bnmlst = (int*)(_state + 532596);
-        int* bnmpol = (int*)(_state + 533192);
-        byte* bnmnms = _state + 533816;
-        int* bnmidx = (int*)(_state + 538584);
-        int* bidlst = (int*)(_state + 539180);
-        int* bidpol = (int*)(_state + 539776);
-        int* bidids = (int*)(_state + 540396);
-        int* bididx = (int*)(_state + 540992);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* dattyp = __state + 0;
+        byte* name = __state + 80;
+        byte* pname = __state + 4720;
+        byte* lookup = __state + 7984;
+        byte* line = __state + 8016;
+        int* center = (int*)(__state + 8656);
+        int* centrd = (int*)(__state + 9236);
+        int* id = (int*)(__state + 9820);
+        int* idcode = (int*)(__state + 9824);
+        int* item = (int*)(__state + 10404);
+        int* n = (int*)(__state + 10416);
+        int* type = (int*)(__state + 10424);
+        int* typeid = (int*)(__state + 11004);
+        int* values = (int*)(__state + 11584);
+        int* first = (int*)(__state + 11616);
+        int* gotit = (int*)(__state + 11624);
+        int* pulctr = (int*)(__state + 11628);
+        int* knmlst = (int*)(__state + 11636);
+        int* knmpol = (int*)(__state + 32472);
+        byte* knmnms = __state + 53336;
+        int* knmids = (int*)(__state + 220024);
+        int* kidlst = (int*)(__state + 240860);
+        int* kidpol = (int*)(__state + 261696);
+        int* kidids = (int*)(__state + 282556);
+        byte* kname = __state + 303392;
+        int* lupdte = (int*)(__state + 532588);
+        int* lnew = (int*)(__state + 532592);
+        int* bnmlst = (int*)(__state + 532596);
+        int* bnmpol = (int*)(__state + 533192);
+        byte* bnmnms = __state + 533816;
+        int* bnmidx = (int*)(__state + 538584);
+        int* bidlst = (int*)(__state + 539180);
+        int* bidpol = (int*)(__state + 539776);
+        int* bidids = (int*)(__state + 540396);
+        int* bididx = (int*)(__state + 540992);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frcode_value = *frcode;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2682,7 +2682,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60872 /* "CNMFRM" */, 6);
+        CHKIN(__text + 60872 /* "CNMFRM" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -2697,17 +2697,17 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
-            ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
+            ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
+            ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
 
             //
             // Initialize built-in frame tables and hashes.
             //
-            ZZFDAT(Arg(&_i1, ncount), Arg(&_i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, ncount), Arg(&__i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 60872 /* "CNMFRM" */, 6);
+                CHKOUT(__text + 60872 /* "CNMFRM" */, 6);
                 *frcode = frcode_value;
                 *item = item_value;
                 *first = first_value;
@@ -2721,9 +2721,9 @@ public unsafe partial class SpiceLib
         // First look up in the kernel pool the frame associated with this
         // center.
         //
-        Assign(lookup, 32, _text + 60840 /* "OBJECT_#_FRAME" */, 14);
+        Assign(lookup, 32, __text + 60840 /* "OBJECT_#_FRAME" */, 14);
 
-        REPMC(lookup, 32, _text + 992 /* "#" */, 1, cname, cname_len, lookup, 32);
+        REPMC(lookup, 32, __text + 992 /* "#" */, 1, cname, cname_len, lookup, 32);
         UCASE(lookup, 32, lookup, 32);
         DTPOOL(lookup, 32, gotit, n, dattyp, 1);
 
@@ -2745,9 +2745,9 @@ public unsafe partial class SpiceLib
                 // Construct and look up the alternative name in the
                 // kernel pool.
                 //
-                Assign(lookup, 32, _text + 60840 /* "OBJECT_#_FRAME" */, 14);
+                Assign(lookup, 32, __text + 60840 /* "OBJECT_#_FRAME" */, 14);
 
-                REPMI(lookup, 32, _text + 992 /* "#" */, 1, id, lookup, 32);
+                REPMI(lookup, 32, __text + 992 /* "#" */, 1, id, lookup, 32);
                 DTPOOL(lookup, 32, gotit, n, dattyp, 1);
             }
         }
@@ -2762,7 +2762,7 @@ public unsafe partial class SpiceLib
         {
             if (*dattyp == 'C')
             {
-                GCPOOL(lookup, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, pname, 32, gotit);
+                GCPOOL(lookup, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, pname, 32, gotit);
 
                 //
                 // We've got the name:  See if we have this in our handy hash
@@ -2792,8 +2792,8 @@ public unsafe partial class SpiceLib
 
                     if (*lupdte != 0)
                     {
-                        ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                        ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                        ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                        ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
                     }
 
                     //
@@ -2820,12 +2820,12 @@ public unsafe partial class SpiceLib
                         //
                         Assign(frname, frname_len, pname, 32);
 
-                        PREFIX(_text + 60656 /* "FRAME_" */, 6, Arg(&_i1, 0), pname, 32);
-                        GIPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, values, gotit);
+                        PREFIX(__text + 60656 /* "FRAME_" */, 6, Arg(&__i1, 0), pname, 32);
+                        GIPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, values, gotit);
 
                         if (FAILED())
                         {
-                            CHKOUT(_text + 60872 /* "CNMFRM" */, 6);
+                            CHKOUT(__text + 60872 /* "CNMFRM" */, 6);
                             *frcode = frcode_value;
                             *item = item_value;
                             *first = first_value;
@@ -2854,7 +2854,7 @@ public unsafe partial class SpiceLib
                         else
                         {
                             frcode_value = 0;
-                            Assign(frname, frname_len, _text + 488 /* " " */, 1);
+                            Assign(frname, frname_len, __text + 488 /* " " */, 1);
                             *found = 0;
                         }
                     }
@@ -2868,11 +2868,11 @@ public unsafe partial class SpiceLib
                 // First we retrieve the frame ID they've loaded into the
                 // kernel pool.
                 //
-                GIPOOL(lookup, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, values, gotit);
+                GIPOOL(lookup, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, values, gotit);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 60872 /* "CNMFRM" */, 6);
+                    CHKOUT(__text + 60872 /* "CNMFRM" */, 6);
                     *frcode = frcode_value;
                     *item = item_value;
                     *first = first_value;
@@ -2910,8 +2910,8 @@ public unsafe partial class SpiceLib
 
                     if (*lupdte != 0)
                     {
-                        ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
-                        ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
+                        ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
+                        ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
                     }
 
                     //
@@ -2933,9 +2933,9 @@ public unsafe partial class SpiceLib
                         // It is not in the hash. See if it's in the kernel pool
                         // somewhere.
                         //
-                        Assign(pname, 32, _text + 60672 /* "FRAME_#_NAME" */, 12);
-                        REPMI(pname, 32, _text + 992 /* "#" */, 1, &values[0], pname, 32);
-                        GCPOOL(pname, 32, Arg(&_i1, 1), Arg(&_i2, room), n, line, 80, gotit);
+                        Assign(pname, 32, __text + 60672 /* "FRAME_#_NAME" */, 12);
+                        REPMI(pname, 32, __text + 992 /* "#" */, 1, &values[0], pname, 32);
+                        GCPOOL(pname, 32, Arg(&__i1, 1), Arg(&__i2, room), n, line, 80, gotit);
 
                         if (*n == 1 && *gotit != 0)
                         {
@@ -2953,7 +2953,7 @@ public unsafe partial class SpiceLib
                             //
 
                             frcode_value = values[0];
-                            Assign(frname, frname_len, _text + 488 /* " " */, 1);
+                            Assign(frname, frname_len, __text + 488 /* " " */, 1);
                             *found = 0;
                         }
                     }
@@ -2964,7 +2964,7 @@ public unsafe partial class SpiceLib
             // One way or the other we've filled in the values at this
             // point. Nothing left to do but check out and return.
             //
-            CHKOUT(_text + 60872 /* "CNMFRM" */, 6);
+            CHKOUT(__text + 60872 /* "CNMFRM" */, 6);
             *frcode = frcode_value;
             *item = item_value;
             *first = first_value;
@@ -2976,8 +2976,8 @@ public unsafe partial class SpiceLib
         // specify via the kernel pool a frame to use for this center.
         //
         //
-        Assign(frname, frname_len, _text + 60880 /* "IAU_#" */, 5);
-        REPMC(frname, frname_len, _text + 992 /* "#" */, 1, cname, cname_len, frname, frname_len);
+        Assign(frname, frname_len, __text + 60880 /* "IAU_#" */, 5);
+        REPMC(frname, frname_len, __text + 992 /* "#" */, 1, cname, cname_len, frname, frname_len);
         UCASE(frname, frname_len, frname, frname_len);
 
         //
@@ -3011,7 +3011,7 @@ public unsafe partial class SpiceLib
             *found = 0;
         }
 
-        CHKOUT(_text + 60872 /* "CNMFRM" */, 6);
+        CHKOUT(__text + 60872 /* "CNMFRM" */, 6);
         *frcode = frcode_value;
         *item = item_value;
         *first = first_value;
@@ -3021,47 +3021,47 @@ public unsafe partial class SpiceLib
     // $Procedure CCIFRM ( frame Class and Class Id to FRaMe id and name )
     public void CCIFRM(int* frclss, int* clssid, int* frcode, byte* frname, int frname_len, int* cent, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxkfr = 5209;
         const int ncount = 145;
         const int maxbfr = 149;
         const int kvbsz = 100;
-        byte* _state = _state_FRAMEX;
-        if (_state == null)
+        byte* __state = _state_FRAMEX;
+        if (__state == null)
         {
-            _state = _load_FRAMEX();
+            __state = _load_FRAMEX();
         }
-        byte* name = _state + 80;
-        byte* kvbuff = _state + 4752;
-        byte* look2 = _state + 7952;
-        byte* lookup = _state + 7984;
-        int* center = (int*)(_state + 8656);
-        int* centrd = (int*)(_state + 9236);
-        int* i = (int*)(_state + 9816);
-        int* idcode = (int*)(_state + 9824);
-        int* kvclid = (int*)(_state + 10408);
-        int* kvclss = (int*)(_state + 10412);
-        int* n = (int*)(_state + 10416);
-        int* start = (int*)(_state + 10420);
-        int* type = (int*)(_state + 10424);
-        int* typeid = (int*)(_state + 11004);
-        int* first = (int*)(_state + 11616);
-        int* fnd = (int*)(_state + 11620);
-        int* pulctr = (int*)(_state + 11628);
-        int* knmlst = (int*)(_state + 11636);
-        int* knmpol = (int*)(_state + 32472);
-        int* kidlst = (int*)(_state + 240860);
-        int* kidpol = (int*)(_state + 261696);
-        int* bnmlst = (int*)(_state + 532596);
-        int* bnmpol = (int*)(_state + 533192);
-        byte* bnmnms = _state + 533816;
-        int* bnmidx = (int*)(_state + 538584);
-        int* bidlst = (int*)(_state + 539180);
-        int* bidpol = (int*)(_state + 539776);
-        int* bidids = (int*)(_state + 540396);
-        int* bididx = (int*)(_state + 540992);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* name = __state + 80;
+        byte* kvbuff = __state + 4752;
+        byte* look2 = __state + 7952;
+        byte* lookup = __state + 7984;
+        int* center = (int*)(__state + 8656);
+        int* centrd = (int*)(__state + 9236);
+        int* i = (int*)(__state + 9816);
+        int* idcode = (int*)(__state + 9824);
+        int* kvclid = (int*)(__state + 10408);
+        int* kvclss = (int*)(__state + 10412);
+        int* n = (int*)(__state + 10416);
+        int* start = (int*)(__state + 10420);
+        int* type = (int*)(__state + 10424);
+        int* typeid = (int*)(__state + 11004);
+        int* first = (int*)(__state + 11616);
+        int* fnd = (int*)(__state + 11620);
+        int* pulctr = (int*)(__state + 11628);
+        int* knmlst = (int*)(__state + 11636);
+        int* knmpol = (int*)(__state + 32472);
+        int* kidlst = (int*)(__state + 240860);
+        int* kidpol = (int*)(__state + 261696);
+        int* bnmlst = (int*)(__state + 532596);
+        int* bnmpol = (int*)(__state + 533192);
+        byte* bnmnms = __state + 533816;
+        int* bnmidx = (int*)(__state + 538584);
+        int* bidlst = (int*)(__state + 539180);
+        int* bidpol = (int*)(__state + 539776);
+        int* bidids = (int*)(__state + 540396);
+        int* bididx = (int*)(__state + 540992);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frclss_value = *frclss;
         int clssid_value = *clssid;
@@ -3379,7 +3379,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60888 /* "CCIFRM" */, 6);
+        CHKIN(__text + 60888 /* "CCIFRM" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -3394,17 +3394,17 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxkfr), kidlst, kidpol);
-            ZZHSCINI(Arg(&_i1, maxkfr), knmlst, knmpol);
+            ZZHSIINI(Arg(&__i1, maxkfr), kidlst, kidpol);
+            ZZHSCINI(Arg(&__i1, maxkfr), knmlst, knmpol);
 
             //
             // Initialize built-in frame tables and hashes.
             //
-            ZZFDAT(Arg(&_i1, ncount), Arg(&_i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+            ZZFDAT(Arg(&__i1, ncount), Arg(&__i2, maxbfr), name, 32, idcode, center, type, typeid, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
 
             if (FAILED())
             {
-                CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                 *i = i_value;
                 *start = start_value;
                 *first = first_value;
@@ -3436,7 +3436,7 @@ public unsafe partial class SpiceLib
                 *cent = center[i_value - 1];
                 *found = 1;
 
-                CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                 *i = i_value;
                 *start = start_value;
                 *first = first_value;
@@ -3452,11 +3452,11 @@ public unsafe partial class SpiceLib
         // the frame specifications in the kernel pool. Start out by looking
         // the frame class assignments from any loaded frame specifications.
         //
-        Assign(lookup, 32, _text + 60896 /* "FRAME_*_CLASS" */, 13);
+        Assign(lookup, 32, __text + 60896 /* "FRAME_*_CLASS" */, 13);
 
         start_value = 1;
         *start = start_value;
-        GNPOOL(lookup, 32, start, Arg(&_i1, kvbsz), n, kvbuff, 32, fnd);
+        GNPOOL(lookup, 32, start, Arg(&__i1, kvbsz), n, kvbuff, 32, fnd);
         n_value = *n;
         start_value = *start;
         fnd_value = *fnd;
@@ -3469,17 +3469,17 @@ public unsafe partial class SpiceLib
             // up the class ID as well. Set the output arguments and return
             // if we get a complete match.
             //
-            int _last2 = n_value;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = n_value;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
-                GIPOOL(kvbuff + (i_value - 1) * 32, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, kvclss, fnd);
+                GIPOOL(kvbuff + (i_value - 1) * 32, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, kvclss, fnd);
                 kvclss_value = *kvclss;
                 n_value = *n;
                 fnd_value = *fnd;
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                    CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                     *i = i_value;
                     *start = start_value;
                     *first = first_value;
@@ -3488,10 +3488,10 @@ public unsafe partial class SpiceLib
 
                 if (!(fnd_value != 0))
                 {
-                    SETMSG(_text + 60912 /* "Invalid frame specification found in kernel pool: frame class keyword is # but integer class was not associated with this keyword." */, 130);
-                    ERRCH(_text + 992 /* "#" */, 1, kvbuff + (i_value - 1) * 32, 32);
-                    SIGERR(_text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
-                    CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                    SETMSG(__text + 60912 /* "Invalid frame specification found in kernel pool: frame class keyword is # but integer class was not associated with this keyword." */, 130);
+                    ERRCH(__text + 992 /* "#" */, 1, kvbuff + (i_value - 1) * 32, 32);
+                    SIGERR(__text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
+                    CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                     *i = i_value;
                     *start = start_value;
                     *first = first_value;
@@ -3505,16 +3505,16 @@ public unsafe partial class SpiceLib
                     //
                     Assign(look2, 32, kvbuff + (i_value - 1) * 32, 32);
 
-                    SUFFIX(_text + 61072 /* "_ID" */, 3, Arg(&_i1, 0), look2, 32);
+                    SUFFIX(__text + 61072 /* "_ID" */, 3, Arg(&__i1, 0), look2, 32);
 
-                    GIPOOL(look2, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, kvclid, fnd);
+                    GIPOOL(look2, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, kvclid, fnd);
                     kvclid_value = *kvclid;
                     n_value = *n;
                     fnd_value = *fnd;
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                        CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                         *i = i_value;
                         *start = start_value;
                         *first = first_value;
@@ -3523,10 +3523,10 @@ public unsafe partial class SpiceLib
 
                     if (!(fnd_value != 0))
                     {
-                        SETMSG(_text + 61080 /* "Invalid frame specification found in kernel pool: frame class keyword is # but associated integer class ID assignment was not found." */, 132);
-                        ERRCH(_text + 992 /* "#" */, 1, kvbuff + (i_value - 1) * 32, 32);
-                        SIGERR(_text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
-                        CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                        SETMSG(__text + 61080 /* "Invalid frame specification found in kernel pool: frame class keyword is # but associated integer class ID assignment was not found." */, 132);
+                        ERRCH(__text + 992 /* "#" */, 1, kvbuff + (i_value - 1) * 32, 32);
+                        SIGERR(__text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
+                        CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                         *i = i_value;
                         *start = start_value;
                         *first = first_value;
@@ -3548,18 +3548,18 @@ public unsafe partial class SpiceLib
                         // Look up the frame name first. Create the frame
                         // name keyword.
                         //
-                        REPMC(kvbuff + (i_value - 1) * 32, 32, _text + 61216 /* "_CLASS" */, 6, _text + 61224 /* "_NAME" */, 5, look2, 32);
+                        REPMC(kvbuff + (i_value - 1) * 32, 32, __text + 61216 /* "_CLASS" */, 6, __text + 61224 /* "_NAME" */, 5, look2, 32);
 
-                        GCPOOL(look2, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, frname, frname_len, fnd);
+                        GCPOOL(look2, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, frname, frname_len, fnd);
                         n_value = *n;
                         fnd_value = *fnd;
 
                         if (!(fnd_value != 0))
                         {
-                            SETMSG(_text + 61232 /* "Invalid frame specification found in kernel pool: frame class keyword is # but associated frame name assignment was not found." */, 126);
-                            ERRCH(_text + 992 /* "#" */, 1, kvbuff + (i_value - 1) * 32, 32);
-                            SIGERR(_text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
-                            CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                            SETMSG(__text + 61232 /* "Invalid frame specification found in kernel pool: frame class keyword is # but associated frame name assignment was not found." */, 126);
+                            ERRCH(__text + 992 /* "#" */, 1, kvbuff + (i_value - 1) * 32, 32);
+                            SIGERR(__text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
+                            CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                             *i = i_value;
                             *start = start_value;
                             *first = first_value;
@@ -3572,15 +3572,15 @@ public unsafe partial class SpiceLib
                         // kernel pool.
                         //
                         Assign(look2, 32, frname, frname_len);
-                        PREFIX(_text + 60656 /* "FRAME_" */, 6, Arg(&_i1, 0), look2, 32);
+                        PREFIX(__text + 60656 /* "FRAME_" */, 6, Arg(&__i1, 0), look2, 32);
 
-                        GIPOOL(look2, 32, Arg(&_i1, 1), Arg(&_i2, 1), n, frcode, fnd);
+                        GIPOOL(look2, 32, Arg(&__i1, 1), Arg(&__i2, 1), n, frcode, fnd);
                         n_value = *n;
                         fnd_value = *fnd;
 
                         if (FAILED())
                         {
-                            CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                            CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                             *i = i_value;
                             *start = start_value;
                             *first = first_value;
@@ -3589,10 +3589,10 @@ public unsafe partial class SpiceLib
 
                         if (!(fnd_value != 0))
                         {
-                            SETMSG(_text + 61360 /* "Invalid frame specification found in kernel pool: frame name is is # but associated frame ID assignment was not found." */, 118);
-                            ERRCH(_text + 992 /* "#" */, 1, frname, frname_len);
-                            SIGERR(_text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
-                            CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                            SETMSG(__text + 61360 /* "Invalid frame specification found in kernel pool: frame name is is # but associated frame ID assignment was not found." */, 118);
+                            ERRCH(__text + 992 /* "#" */, 1, frname, frname_len);
+                            SIGERR(__text + 61048 /* "SPICE(INVALIDFRAMEDEF)" */, 22);
+                            CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                             *i = i_value;
                             *start = start_value;
                             *first = first_value;
@@ -3604,7 +3604,7 @@ public unsafe partial class SpiceLib
                         // has been specified by name or ID code, the ID code
                         // will be returned by ZZDYNBID.
                         //
-                        ZZDYNBID(frname, frname_len, frcode, _text + 60800 /* "CENTER" */, 6, cent);
+                        ZZDYNBID(frname, frname_len, frcode, __text + 60800 /* "CENTER" */, 6, cent);
 
                         //
                         // As long as we looked up the center successfully,
@@ -3619,7 +3619,7 @@ public unsafe partial class SpiceLib
                         // Exit here, whether or not we looked up the frame's
                         // center successfully.
                         //
-                        CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+                        CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
                         *i = i_value;
                         *start = start_value;
                         *first = first_value;
@@ -3638,7 +3638,7 @@ public unsafe partial class SpiceLib
             //
             start_value = start_value + n_value;
             *start = start_value;
-            GNPOOL(lookup, 32, start, Arg(&_i1, kvbsz), n, kvbuff, 32, fnd);
+            GNPOOL(lookup, 32, start, Arg(&__i1, kvbsz), n, kvbuff, 32, fnd);
             n_value = *n;
             start_value = *start;
             fnd_value = *fnd;
@@ -3648,7 +3648,7 @@ public unsafe partial class SpiceLib
         // We drop down to this point only if no matching frame was found.
         // The FOUND flag has already been set to .FALSE.
         //
-        CHKOUT(_text + 60888 /* "CCIFRM" */, 6);
+        CHKOUT(__text + 60888 /* "CCIFRM" */, 6);
         *i = i_value;
         *start = start_value;
         *first = first_value;

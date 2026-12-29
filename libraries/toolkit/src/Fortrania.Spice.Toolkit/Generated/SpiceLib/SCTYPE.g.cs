@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int sctype = 0;
 
         //
@@ -236,14 +236,14 @@ public unsafe partial class SpiceLib
             return sctype;
         }
 
-        CHKIN(_text + 100944 /* "SCTYPE" */, 6);
+        CHKIN(__text + 100944 /* "SCTYPE" */, 6);
 
         //
         // Get the type from the type 1 subsystem.
         //
         SCTY01(sc, &sctype);
 
-        CHKOUT(_text + 100944 /* "SCTYPE" */, 6);
+        CHKOUT(__text + 100944 /* "SCTYPE" */, 6);
         return sctype;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FOVTRG()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_FOVTRG = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_FOVTRG = __state;
+        return __state;
     }
 
     // $Procedure FOVTRG ( Is target in FOV at time? )
@@ -644,13 +644,13 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_FOVTRG;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_FOVTRG;
+        if (__state == null)
         {
-            _state = _load_FOVTRG();
+            __state = _load_FOVTRG();
         }
-        double* raydir = (double*)(_state + 0);
+        double* raydir = (double*)(__state + 0);
 
         //
         // Standard SPICE error handling.
@@ -660,16 +660,16 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60328 /* "FOVTRG" */, 6);
+        CHKIN(__text + 60328 /* "FOVTRG" */, 6);
 
         //
         // Reject the target shape 'RAY'.
         //
-        if (EQSTR(tshape, tshape_len, _text + 60320 /* RYSHAP = "RAY" */, 3))
+        if (EQSTR(tshape, tshape_len, __text + 60320 /* RYSHAP = "RAY" */, 3))
         {
-            SETMSG(_text + 60336 /* "The target shape RAY is not supported by this routine. Use the routine FOVRAY instead." */, 86);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 60328 /* "FOVTRG" */, 6);
+            SETMSG(__text + 60336 /* "The target shape RAY is not supported by this routine. Use the routine FOVRAY instead." */, 86);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 60328 /* "FOVTRG" */, 6);
             return;
         }
 
@@ -687,7 +687,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 60328 /* "FOVTRG" */, 6);
+            CHKOUT(__text + 60328 /* "FOVTRG" */, 6);
             return;
         }
 
@@ -696,7 +696,7 @@ public unsafe partial class SpiceLib
         //
         ZZGFFVST(et, visibl);
 
-        CHKOUT(_text + 60328 /* "FOVTRG" */, 6);
+        CHKOUT(__text + 60328 /* "FOVTRG" */, 6);
         return;
     }
 }

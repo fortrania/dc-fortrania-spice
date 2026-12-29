@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int countc = 0;
         int chars = 0;
         int iostat = 0;
@@ -245,7 +245,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 18792 /* "COUNTC" */, 6);
+            CHKIN(__text + 18792 /* "COUNTC" */, 6);
             countc = 0;
         }
 
@@ -254,13 +254,13 @@ public unsafe partial class SpiceLib
         //
         if ((bline_value > eline_value) || (bline_value <= 0))
         {
-            SETMSG(_text + 18800 /* "The line numbers do not make sense:  BLINE = # and  ELINE = #." */, 62);
-            ERRINT(_text + 992 /* "#" */, 1, bline);
+            SETMSG(__text + 18800 /* "The line numbers do not make sense:  BLINE = # and  ELINE = #." */, 62);
+            ERRINT(__text + 992 /* "#" */, 1, bline);
             bline_value = *bline;
-            ERRINT(_text + 992 /* "#" */, 1, eline);
+            ERRINT(__text + 992 /* "#" */, 1, eline);
             eline_value = *eline;
-            SIGERR(_text + 18864 /* "SPICE(CANNOTFINDGRP)" */, 20);
-            CHKOUT(_text + 18792 /* "COUNTC" */, 6);
+            SIGERR(__text + 18864 /* "SPICE(CANNOTFINDGRP)" */, 20);
+            CHKOUT(__text + 18792 /* "COUNTC" */, 6);
             return countc;
         }
 
@@ -277,9 +277,9 @@ public unsafe partial class SpiceLib
 
         while (!(done != 0))
         {
-            var _reader1 = _io.BeginFormattedRead(ProgramUnits.COUNTC.Value, unit_value, "(A)"u8);
-            _reader1.Read(line, line_len);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.COUNTC.Value, unit_value, "(A)"u8);
+            __reader1.Read(line, line_len);
+            iostat = __reader1.End();
 
             //
             // An end-of-file condition is indicated by a negative value
@@ -288,26 +288,26 @@ public unsafe partial class SpiceLib
             //
             if (iostat > 0)
             {
-                SETMSG(_text + 18888 /* "Error reading text file named FILENAME.The value of IOSTAT is #." */, 64);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                ERRFNM(_text + 18960 /* "FILENAME" */, 8, unit);
+                SETMSG(__text + 18888 /* "Error reading text file named FILENAME.The value of IOSTAT is #." */, 64);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                ERRFNM(__text + 18960 /* "FILENAME" */, 8, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                CHKOUT(_text + 18792 /* "COUNTC" */, 6);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                CHKOUT(__text + 18792 /* "COUNTC" */, 6);
                 return countc;
             }
             else if (iostat < 0)
             {
-                SETMSG(_text + 19000 /* "Reached end of file unexpectedly at line # in file FILE.  BLINE = # and ELINE = #." */, 82);
-                ERRINT(_text + 992 /* "#" */, 1, &linect);
-                ERRINT(_text + 992 /* "#" */, 1, bline);
+                SETMSG(__text + 19000 /* "Reached end of file unexpectedly at line # in file FILE.  BLINE = # and ELINE = #." */, 82);
+                ERRINT(__text + 992 /* "#" */, 1, &linect);
+                ERRINT(__text + 992 /* "#" */, 1, bline);
                 bline_value = *bline;
-                ERRINT(_text + 992 /* "#" */, 1, eline);
+                ERRINT(__text + 992 /* "#" */, 1, eline);
                 eline_value = *eline;
-                ERRFNM(_text + 19088 /* "FILE" */, 4, unit);
+                ERRFNM(__text + 19088 /* "FILE" */, 4, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18864 /* "SPICE(CANNOTFINDGRP)" */, 20);
-                CHKOUT(_text + 18792 /* "COUNTC" */, 6);
+                SIGERR(__text + 18864 /* "SPICE(CANNOTFINDGRP)" */, 20);
+                CHKOUT(__text + 18792 /* "COUNTC" */, 6);
                 return countc;
             }
             else
@@ -335,14 +335,14 @@ public unsafe partial class SpiceLib
                     //
                     ASTRIP(line, line_len, ToCharacter(32), 1, ToCharacter(126), 1, line, line_len);
 
-                    if (!IsEqual(line, line_len, _text + 488 /* " " */, 1))
+                    if (!IsEqual(line, line_len, __text + 488 /* " " */, 1))
                     {
-                        SETMSG(_text + 19096 /* "Non-printing ASCII characters were found when counting characters on line number # in file FILENAME." */, 100);
-                        ERRINT(_text + 992 /* "#" */, 1, &linect);
-                        ERRFNM(_text + 18960 /* "FILENAME" */, 8, unit);
+                        SETMSG(__text + 19096 /* "Non-printing ASCII characters were found when counting characters on line number # in file FILENAME." */, 100);
+                        ERRINT(__text + 992 /* "#" */, 1, &linect);
+                        ERRFNM(__text + 18960 /* "FILENAME" */, 8, unit);
                         unit_value = *unit;
-                        SIGERR(_text + 19200 /* "SPICE(INVALIDTEXT)" */, 18);
-                        CHKOUT(_text + 18792 /* "COUNTC" */, 6);
+                        SIGERR(__text + 19200 /* "SPICE(INVALIDTEXT)" */, 18);
+                        CHKOUT(__text + 18792 /* "COUNTC" */, 6);
                         return countc;
                     }
                 }
@@ -359,7 +359,7 @@ public unsafe partial class SpiceLib
         //
         countc = chars;
 
-        CHKOUT(_text + 18792 /* "COUNTC" */, 6);
+        CHKOUT(__text + 18792 /* "COUNTC" */, 6);
         return countc;
     }
 
@@ -367,14 +367,14 @@ public unsafe partial class SpiceLib
     private int _COUNTC_scoped(int* unit, int* bline, int* eline, byte* line, int line_len)
     {
         // COUNTC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             return _COUNTC_core(unit, bline, eline, line, line_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

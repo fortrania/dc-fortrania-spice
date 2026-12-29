@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDTEXT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(656);
-        byte* lstfil = _state + 0;
-        Assign(lstfil, 255, _text + 488 /* " " */, 1);
-        _state_RDTEXT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(656);
+        byte* lstfil = __state + 0;
+        Assign(lstfil, 255, __text + 488 /* " " */, 1);
+        _state_RDTEXT = __state;
+        return __state;
     }
 
     // $Procedure RDTEXT ( Read a line from a text file )
@@ -581,18 +581,18 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxopn = 96;
-        byte* _state = _state_RDTEXT;
-        if (_state == null)
+        byte* __state = _state_RDTEXT;
+        if (__state == null)
         {
-            _state = _load_RDTEXT();
+            __state = _load_RDTEXT();
         }
-        byte* lstfil = _state + 0;
-        int* units = (int*)(_state + 256);
-        int* lstunt = (int*)(_state + 640);
-        int* n = (int*)(_state + 644);
-        int* index = (int*)(_state + 648);
+        byte* lstfil = __state + 0;
+        int* units = (int*)(__state + 256);
+        int* lstunt = (int*)(__state + 640);
+        int* n = (int*)(__state + 644);
+        int* index = (int*)(__state + 648);
         int unit = 0;
         int number = 0;
         int iostat = 0;
@@ -618,7 +618,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 96688 /* "RDTEXT" */, 6);
+            CHKIN(__text + 96688 /* "RDTEXT" */, 6);
         }
 
         //
@@ -636,7 +636,7 @@ public unsafe partial class SpiceLib
         //
         // Are we reading the same file?
         //
-        same = (IsEqual(lstfil, 255, file, file_len)) && (!IsEqual(lstfil, 255, _text + 488 /* " " */, 1)) ? 1 : 0;
+        same = (IsEqual(lstfil, 255, file, file_len)) && (!IsEqual(lstfil, 255, __text + 488 /* " " */, 1)) ? 1 : 0;
 
         if (!(same != 0))
         {
@@ -664,11 +664,11 @@ public unsafe partial class SpiceLib
                 // This is weird.  How can an INQUIRE statement fail,
                 // if the syntax is correct?  But just in case...
                 //
-                SETMSG(_text + 96696 /* "INQUIRE error.  File = #, IOSTAT = #." */, 37);
-                ERRCH(_text + 992 /* "#" */, 1, file, file_len);
-                ERRINT(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-                CHKOUT(_text + 96688 /* "RDTEXT" */, 6);
+                SETMSG(__text + 96696 /* "INQUIRE error.  File = #, IOSTAT = #." */, 37);
+                ERRCH(__text + 992 /* "#" */, 1, file, file_len);
+                ERRINT(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+                CHKOUT(__text + 96688 /* "RDTEXT" */, 6);
                 *eof = eof_value;
                 *lstunt = lstunt_value;
                 *n = n_value;
@@ -689,9 +689,9 @@ public unsafe partial class SpiceLib
                 //
                 if (n_value == maxopn)
                 {
-                    SETMSG(_text + 96736 /* "Too many files open already." */, 28);
-                    SIGERR(_text + 59184 /* "SPICE(TOOMANYFILESOPEN)" */, 23);
-                    CHKOUT(_text + 96688 /* "RDTEXT" */, 6);
+                    SETMSG(__text + 96736 /* "Too many files open already." */, 28);
+                    SIGERR(__text + 59184 /* "SPICE(TOOMANYFILESOPEN)" */, 23);
+                    CHKOUT(__text + 96688 /* "RDTEXT" */, 6);
                     *eof = eof_value;
                     *lstunt = lstunt_value;
                     *n = n_value;
@@ -713,10 +713,10 @@ public unsafe partial class SpiceLib
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 96768 /* "Could not open #." */, 17);
-                    ERRCH(_text + 992 /* "#" */, 1, file, file_len);
-                    SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-                    CHKOUT(_text + 96688 /* "RDTEXT" */, 6);
+                    SETMSG(__text + 96768 /* "Could not open #." */, 17);
+                    ERRCH(__text + 992 /* "#" */, 1, file, file_len);
+                    SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+                    CHKOUT(__text + 96688 /* "RDTEXT" */, 6);
                     *eof = eof_value;
                     *lstunt = lstunt_value;
                     *n = n_value;
@@ -744,9 +744,9 @@ public unsafe partial class SpiceLib
         //
         // This is the easy part. Read the next line from the file.
         //
-        var _reader1 = _io.BeginFormattedRead(ProgramUnits.RDTEXT.Value, lstunt_value, "(A)"u8);
-        _reader1.Read(line, line_len);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.RDTEXT.Value, lstunt_value, "(A)"u8);
+        __reader1.Read(line, line_len);
+        iostat = __reader1.End();
 
         //
         // Well, what happened? An end-of-file condition is indicated by
@@ -761,8 +761,8 @@ public unsafe partial class SpiceLib
         {
             _io.Require(_io.Close(ProgramUnits.RDTEXT.Value, units[index_value - 1]));
 
-            int _last1 = n_value;
-            for (i = index_value + 1; i <= _last1; i += 1)
+            int __last1 = n_value;
+            for (i = index_value + 1; i <= __last1; i += 1)
             {
                 units[i - 1 - 1] = units[i - 1];
             }
@@ -772,12 +772,12 @@ public unsafe partial class SpiceLib
             //
             // Fill LINE with blanks.
             //
-            Assign(line, line_len, _text + 488 /* " " */, 1);
+            Assign(line, line_len, __text + 488 /* " " */, 1);
 
             //
             // LSTFIL is no longer valid
             //
-            Assign(lstfil, 255, _text + 488 /* " " */, 1);
+            Assign(lstfil, 255, __text + 488 /* " " */, 1);
 
             //
             // If this is just the end of the file, don't report an error.
@@ -785,10 +785,10 @@ public unsafe partial class SpiceLib
             //
             if (!(eof_value != 0))
             {
-                SETMSG(_text + 96792 /* "Could not read from #." */, 22);
-                ERRCH(_text + 992 /* "#" */, 1, file, file_len);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                CHKOUT(_text + 96688 /* "RDTEXT" */, 6);
+                SETMSG(__text + 96792 /* "Could not read from #." */, 22);
+                ERRCH(__text + 992 /* "#" */, 1, file, file_len);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                CHKOUT(__text + 96688 /* "RDTEXT" */, 6);
                 *eof = eof_value;
                 *lstunt = lstunt_value;
                 *n = n_value;
@@ -797,7 +797,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 96688 /* "RDTEXT" */, 6);
+        CHKOUT(__text + 96688 /* "RDTEXT" */, 6);
         *eof = eof_value;
         *lstunt = lstunt_value;
         *n = n_value;
@@ -809,31 +809,31 @@ public unsafe partial class SpiceLib
     private void _RDTEXT_scoped(byte* file, int file_len, byte* line, int line_len, int* eof)
     {
         // RDTEXT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDTEXT_core(file, file_len, line, line_len, eof);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure CLTEXT ( Close a text file opened by RDTEXT)
     public void CLTEXT(byte* file, int file_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_RDTEXT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_RDTEXT;
+        if (__state == null)
         {
-            _state = _load_RDTEXT();
+            __state = _load_RDTEXT();
         }
-        byte* lstfil = _state + 0;
-        int* units = (int*)(_state + 256);
-        int* lstunt = (int*)(_state + 640);
-        int* n = (int*)(_state + 644);
-        int* index = (int*)(_state + 648);
+        byte* lstfil = __state + 0;
+        int* units = (int*)(__state + 256);
+        int* lstunt = (int*)(__state + 640);
+        int* n = (int*)(__state + 644);
+        int* index = (int*)(__state + 648);
         int number = 0;
         int iostat = 0;
         int i = 0;
@@ -1043,7 +1043,7 @@ public unsafe partial class SpiceLib
         //
         // Set up the error processing.
         //
-        CHKIN(_text + 96816 /* "CLTEXT" */, 6);
+        CHKIN(__text + 96816 /* "CLTEXT" */, 6);
 
         //
         // Which file?
@@ -1058,11 +1058,11 @@ public unsafe partial class SpiceLib
             // This is weird.  How can an INQUIRE statement fail,
             // if the syntax is correct?  But just in case...
             //
-            SETMSG(_text + 96696 /* "INQUIRE error.  File = #, IOSTAT = #." */, 37);
-            ERRCH(_text + 992 /* "#" */, 1, file, file_len);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 96816 /* "CLTEXT" */, 6);
+            SETMSG(__text + 96696 /* "INQUIRE error.  File = #, IOSTAT = #." */, 37);
+            ERRCH(__text + 992 /* "#" */, 1, file, file_len);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 96816 /* "CLTEXT" */, 6);
             *n = n_value;
             *index = index_value;
             return;
@@ -1078,15 +1078,15 @@ public unsafe partial class SpiceLib
 
             if (units[index_value - 1] == *lstunt)
             {
-                Assign(lstfil, 255, _text + 488 /* " " */, 1);
+                Assign(lstfil, 255, __text + 488 /* " " */, 1);
             }
 
             //
             // Remember all that salient information about the file?
             // Lose it.
             //
-            int _last1 = n_value;
-            for (i = index_value + 1; i <= _last1; i += 1)
+            int __last1 = n_value;
+            for (i = index_value + 1; i <= __last1; i += 1)
             {
                 units[i - 1 - 1] = units[i - 1];
             }
@@ -1094,7 +1094,7 @@ public unsafe partial class SpiceLib
             n_value = n_value - 1;
         }
 
-        CHKOUT(_text + 96816 /* "CLTEXT" */, 6);
+        CHKOUT(__text + 96816 /* "CLTEXT" */, 6);
 
         *n = n_value;
         *index = index_value;

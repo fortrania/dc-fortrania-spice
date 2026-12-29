@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_PATH()
     {
-        byte* _state = _stateMemory.Allocate(1800);
-        _state_T_PATH = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1800);
+        _state_T_PATH = __state;
+        return __state;
     }
 
     // **********************************************************************
@@ -58,14 +58,14 @@ public unsafe partial class TSpiceMain
     public void T_PTHNEW()
     {
         const int depth = 30;
-        byte* _state = _state_T_PATH;
-        if (_state == null)
+        byte* __state = _state_T_PATH;
+        if (__state == null)
         {
-            _state = _load_T_PATH();
+            __state = _load_T_PATH();
         }
-        byte* svpath = _state + 0;
-        int _i1 = 0;
-        _SpiceLib.SSIZEC(Arg(&_i1, depth), svpath, 50);
+        byte* svpath = __state + 0;
+        int __i1 = 0;
+        _SpiceLib.SSIZEC(Arg(&__i1, depth), svpath, 50);
 
         return;
     }
@@ -75,12 +75,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_PTHAPP(byte* str, int str_len)
     {
-        byte* _state = _state_T_PATH;
-        if (_state == null)
+        byte* __state = _state_T_PATH;
+        if (__state == null)
         {
-            _state = _load_T_PATH();
+            __state = _load_T_PATH();
         }
-        byte* svpath = _state + 0;
+        byte* svpath = __state + 0;
         _SpiceLib.APPNDC(str, str_len, svpath, 50);
 
         return;
@@ -91,12 +91,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_PTHGET(byte* path, int path_len)
     {
-        byte* _state = _state_T_PATH;
-        if (_state == null)
+        byte* __state = _state_T_PATH;
+        if (__state == null)
         {
-            _state = _load_T_PATH();
+            __state = _load_T_PATH();
         }
-        byte* svpath = _state + 0;
+        byte* svpath = __state + 0;
         _SpiceLib.COPYC(svpath, 50, path, path_len);
     }
 }

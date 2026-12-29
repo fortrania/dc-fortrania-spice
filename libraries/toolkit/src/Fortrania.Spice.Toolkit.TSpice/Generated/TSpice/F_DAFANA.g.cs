@@ -150,41 +150,41 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sumlen = 125;
         const int numdaf = 21;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3600];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3600];
+            __locals = __onStack;
         }
-        byte* fname = _locals + 3084;
-        byte* fnmtmp = _locals + 3339;
-        double* sum = (double*)_locals;
-        double* ones = (double*)(_locals + 1000);
-        double* vals = (double*)(_locals + 2000);
+        byte* fname = __locals + 3084;
+        byte* fnmtmp = __locals + 3339;
+        double* sum = (double*)__locals;
+        double* ones = (double*)(__locals + 1000);
+        double* vals = (double*)(__locals + 2000);
         int i = 0;
-        int* hanlst = (int*)(_locals + 3000);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int* hanlst = (int*)(__locals + 3000);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 103960 /* "F_DAFANA" */, 8);
+        _TestUtil.TOPEN(__text + 103960 /* "F_DAFANA" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103976 /* "F_DAFANA Initialization" */, 23);
+        _TestUtil.TCASE(__text + 103976 /* "F_DAFANA Initialization" */, 23);
 
         //
         // Set the file name template.
         //
-        Assign(fnmtmp, 255, _text + 103536 /* "test#.daf" */, 9);
+        Assign(fnmtmp, 255, __text + 103536 /* "test#.daf" */, 9);
 
         //
         // Initialize the summary record for testing purposes.
@@ -195,16 +195,16 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104000 /* "DAFBNA SPICE(STFULL) Exception" */, 30);
+        _TestUtil.TCASE(__text + 104000 /* "DAFBNA SPICE(STFULL) Exception" */, 30);
 
         //
         // Create and load some test DAFs to use.
         //
         for (i = 1; i <= numdaf; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
-            _SpiceLib.DAFONW(fname, 255, _text + 104032 /* "SPK " */, 4, Arg(&_i1, 2), Arg(&_i2, 6), _text + 104040 /* "TEST DAF" */, 8, Arg(&_i3, 0), &hanlst[i - 1]);
+            _SpiceLib.DAFONW(fname, 255, __text + 104032 /* "SPK " */, 4, Arg(&__i1, 2), Arg(&__i2, 6), __text + 104040 /* "TEST DAF" */, 8, Arg(&__i3, 0), &hanlst[i - 1]);
         }
 
         //
@@ -214,13 +214,13 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= numdaf; i += 1)
         {
-            _SpiceLib.DAFBNA(&hanlst[i - 1], sum, _text + 104056 /* "TEST SEGMENT" */, 12);
+            _SpiceLib.DAFBNA(&hanlst[i - 1], sum, __text + 104056 /* "TEST SEGMENT" */, 12);
         }
 
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 104072 /* "SPICE(STFULL)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 104072 /* "SPICE(STFULL)" */, 13, ok);
 
         //
         // Clean up.
@@ -228,23 +228,23 @@ public unsafe partial class TSpiceMain
         for (i = 1; i <= numdaf; i += 1)
         {
             _SpiceLib.DAFCLS(&hanlst[i - 1]);
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 104088 /* "DAFBNA Remove Inactive Entries in State Table" */, 45);
+        _TestUtil.TCASE(__text + 104088 /* "DAFBNA Remove Inactive Entries in State Table" */, 45);
 
         //
         // Create and load some test DAFs to use.
         //
         for (i = 1; i <= numdaf; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
-            _SpiceLib.DAFONW(fname, 255, _text + 104032 /* "SPK " */, 4, Arg(&_i1, 2), Arg(&_i2, 6), _text + 104040 /* "TEST DAF" */, 8, Arg(&_i3, 0), &hanlst[i - 1]);
+            _SpiceLib.DAFONW(fname, 255, __text + 104032 /* "SPK " */, 4, Arg(&__i1, 2), Arg(&__i2, 6), __text + 104040 /* "TEST DAF" */, 8, Arg(&__i3, 0), &hanlst[i - 1]);
         }
 
         //
@@ -252,8 +252,8 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= numdaf - 1; i += 1)
         {
-            _SpiceLib.DAFBNA(&hanlst[i - 1], sum, _text + 104056 /* "TEST SEGMENT" */, 12);
-            _SpiceLib.DAFADA(sum, Arg(&_i1, sumlen));
+            _SpiceLib.DAFBNA(&hanlst[i - 1], sum, __text + 104056 /* "TEST SEGMENT" */, 12);
+            _SpiceLib.DAFADA(sum, Arg(&__i1, sumlen));
         }
 
         //
@@ -265,47 +265,47 @@ public unsafe partial class TSpiceMain
         //
         // Now attempt to write to the NUMDAF DAF.
         //
-        _SpiceLib.DAFBNA(&hanlst[20], sum, _text + 104056 /* "TEST SEGMENT" */, 12);
+        _SpiceLib.DAFBNA(&hanlst[20], sum, __text + 104056 /* "TEST SEGMENT" */, 12);
 
         /* A loop that fills, done at once; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop. */
         i = FillElements(ones, sumlen, 1.0);
 
-        _SpiceLib.DAFADA(ones, Arg(&_i1, sumlen));
+        _SpiceLib.DAFADA(ones, Arg(&__i1, sumlen));
         _SpiceLib.DAFENA();
 
         //
         // Check to see that no exception was signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // And that the data was added appropriately.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, sumlen), vals);
-        _SpiceLib.DAFRDA(&hanlst[20], Arg(&_i1, 385), Arg(&_i2, 509), vals);
+        _SpiceLib.CLEARD(Arg(&__i1, sumlen), vals);
+        _SpiceLib.DAFRDA(&hanlst[20], Arg(&__i1, 385), Arg(&__i2, 509), vals);
 
-        _TestUtil._CHCKAD_core(_text + 104136 /* "VALS" */, 4, vals, _text + 1192 /* "=" */, 1, ones, Arg(&_i1, sumlen), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 104136 /* "VALS" */, 4, vals, __text + 1192 /* "=" */, 1, ones, Arg(&__i1, sumlen), Arg(&__d1, 0.0), ok);
 
         //
         // Lastly, begin appending a new array to the file we originally
         // bumped.
         //
-        _SpiceLib.DAFBNA(&hanlst[0], sum, _text + 104144 /* "TEST SEGMENT 2" */, 14);
-        _SpiceLib.DAFADA(ones, Arg(&_i1, sumlen));
+        _SpiceLib.DAFBNA(&hanlst[0], sum, __text + 104144 /* "TEST SEGMENT 2" */, 14);
+        _SpiceLib.DAFADA(ones, Arg(&__i1, sumlen));
         _SpiceLib.DAFENA();
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the values of the data we just added.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, sumlen), vals);
-        _SpiceLib.DAFRDA(&hanlst[0], Arg(&_i1, 510), Arg(&_i2, 634), vals);
+        _SpiceLib.CLEARD(Arg(&__i1, sumlen), vals);
+        _SpiceLib.DAFRDA(&hanlst[0], Arg(&__i1, 510), Arg(&__i2, 634), vals);
 
-        _TestUtil._CHCKAD_core(_text + 104136 /* "VALS" */, 4, vals, _text + 1192 /* "=" */, 1, ones, Arg(&_i1, sumlen), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 104136 /* "VALS" */, 4, vals, __text + 1192 /* "=" */, 1, ones, Arg(&__i1, sumlen), Arg(&__d1, 0.0), ok);
 
         //
         // Clean up.
@@ -313,7 +313,7 @@ public unsafe partial class TSpiceMain
         for (i = 1; i <= numdaf; i += 1)
         {
             _SpiceLib.DAFCLS(&hanlst[i - 1]);
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
         }
 
@@ -328,14 +328,14 @@ public unsafe partial class TSpiceMain
     private void _F_DAFANA_scoped(int* ok)
     {
         // F_DAFANA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DAFANA_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -234,14 +234,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 373792;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 373792;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* chr = _locals;
+        byte* chr = __locals;
         int from = 0;
         int i = 0;
         int inlen = 0;
@@ -346,7 +346,7 @@ public unsafe partial class SpiceLib
         //
         if (outlen > inlen + sublen)
         {
-            Assign(@out + inlen + sublen + 1 - 1, out_len - (inlen + sublen + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(@out + inlen + sublen + 1 - 1, out_len - (inlen + sublen + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         return;
@@ -356,14 +356,14 @@ public unsafe partial class SpiceLib
     private void _ZZINSSUB_scoped(byte* @in, int in_len, byte* sub, int sub_len, int* loc, byte* @out, int out_len)
     {
         // ZZINSSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZINSSUB_core(@in, in_len, sub, sub_len, loc, @out, out_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

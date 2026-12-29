@@ -377,17 +377,17 @@ public unsafe partial class SpiceLib
 
         double f1 = 0;
         double f2 = 0;
-        byte* _locals = _region.Start + 144800;
+        byte* __locals = _region.Start + 144800;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* scls1 = (double*)_locals;
-        double* scls2 = (double*)(_locals + 48);
-        double* tmpsta = (double*)(_locals + 96);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* scls1 = (double*)__locals;
+        double* scls2 = (double*)(__locals + 48);
+        double* tmpsta = (double*)(__locals + 96);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Scale the components of the input states so the states have the
@@ -400,20 +400,20 @@ public unsafe partial class SpiceLib
 
         if (f1 > 0.0)
         {
-            VSCLG(Arg(&_d1, 1.0 / f1), s1, Arg(&_i1, 6), scls1);
+            VSCLG(Arg(&__d1, 1.0 / f1), s1, Arg(&__i1, 6), scls1);
         }
         else
         {
-            MOVED(s1, Arg(&_i1, 6), scls1);
+            MOVED(s1, Arg(&__i1, 6), scls1);
         }
 
         if (f2 > 0.0)
         {
-            VSCLG(Arg(&_d1, 1.0 / f2), s2, Arg(&_i1, 6), scls2);
+            VSCLG(Arg(&__d1, 1.0 / f2), s2, Arg(&__i1, 6), scls2);
         }
         else
         {
-            MOVED(s2, Arg(&_i1, 6), scls2);
+            MOVED(s2, Arg(&__i1, 6), scls2);
         }
 
         //
@@ -430,14 +430,14 @@ public unsafe partial class SpiceLib
     private void _DUCRSS_scoped(double* s1, double* s2, double* sout)
     {
         // DUCRSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DUCRSS_core(s1, s2, sout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

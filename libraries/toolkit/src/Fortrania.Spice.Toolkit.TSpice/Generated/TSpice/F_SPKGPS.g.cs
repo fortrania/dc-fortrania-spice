@@ -91,28 +91,28 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 46;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1864];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2888;
+        byte* __large = _region.Start + 2888;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[3680];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[3680];
+            __large = __largeOnStack;
         }
-        byte* error = _locals + 1672;
-        byte* lines = _large;
-        byte* segid = _locals + 1752;
-        byte* @ref = _locals + 1792;
+        byte* error = __locals + 1672;
+        byte* lines = __large;
+        byte* segid = __locals + 1752;
+        byte* @ref = __locals + 1792;
         int center = 0;
         int ckhan = 0;
         int iaue = 0;
-        int* idcode = (int*)(_locals + 1488);
+        int* idcode = (int*)(__locals + 1488);
         int j = 0;
         int k = 0;
         int obs = 0;
@@ -128,100 +128,100 @@ public unsafe partial class TSpiceMain
         int targ = 0;
         double et = 0;
         double gm = 0;
-        double* iaust1 = (double*)_locals;
-        double* iaust2 = (double*)(_locals + 48);
-        double* iaust3 = (double*)(_locals + 96);
-        double* iaust4 = (double*)(_locals + 144);
-        double* iaust5 = (double*)(_locals + 192);
-        double* iaust6 = (double*)(_locals + 240);
-        double* iaust7 = (double*)(_locals + 288);
+        double* iaust1 = (double*)__locals;
+        double* iaust2 = (double*)(__locals + 48);
+        double* iaust3 = (double*)(__locals + 96);
+        double* iaust4 = (double*)(__locals + 144);
+        double* iaust5 = (double*)(__locals + 192);
+        double* iaust6 = (double*)(__locals + 240);
+        double* iaust7 = (double*)(__locals + 288);
         double lt = 0;
         double lt2 = 0;
-        double* state = (double*)(_locals + 336);
-        double* state1 = (double*)(_locals + 384);
-        double* state2 = (double*)(_locals + 432);
-        double* state3 = (double*)(_locals + 480);
-        double* state4 = (double*)(_locals + 528);
-        double* state5 = (double*)(_locals + 576);
-        double* state6 = (double*)(_locals + 624);
-        double* state7 = (double*)(_locals + 672);
-        double* tsipm = (double*)(_locals + 720);
-        double* tstate = (double*)(_locals + 792);
-        double* xform = (double*)(_locals + 840);
-        double* xform1 = (double*)(_locals + 912);
-        double* xform2 = (double*)(_locals + 984);
-        double* xform3 = (double*)(_locals + 1056);
-        double* xform4 = (double*)(_locals + 1128);
-        double* xform5 = (double*)(_locals + 1200);
-        double* xform6 = (double*)(_locals + 1272);
-        double* xform7 = (double*)(_locals + 1344);
-        double* stxfrm = (double*)(_locals + 1416);
-        byte* _s1 = _locals + 1824;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        Assign(lines, 80, _TestUtil.BEGTXT(_s1, 40), 40);
-        Assign(lines + 1 * 80, 80, _text + 359736 /* "This PCK file contains definitions for TOPOGRAPHIC reference" */, 60);
-        Assign(lines + 2 * 80, 80, _text + 359800 /* "frames at 3 different observatories around the world.  Note" */, 59);
-        Assign(lines + 3 * 80, 80, _text + 359864 /* "that the definition of these frames is approximate and that" */, 59);
-        Assign(lines + 4 * 80, 80, _text + 359928 /* "they are accurate to only about 0.1 degrees." */, 44);
-        Assign(lines + 5 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 6 * 80, 80, _TestUtil.BEGDAT(_s1, 40), 40);
-        Assign(lines + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 8 * 80, 80, _text + 359976 /* "FRAME_CANBERRA_TOPO    = 1000002" */, 32);
-        Assign(lines + 9 * 80, 80, _text + 360016 /* "FRAME_MADRID_TOPO      = 1000019" */, 32);
-        Assign(lines + 10 * 80, 80, _text + 360056 /* "FRAME_GOLDSTONE_TOPO   = 1000023" */, 32);
-        Assign(lines + 11 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 12 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 13 * 80, 80, _text + 360096 /* "FRAME_1000002_CENTER   =  399" */, 29);
-        Assign(lines + 14 * 80, 80, _text + 360128 /* "FRAME_1000002_CLASS    =  4" */, 27);
-        Assign(lines + 15 * 80, 80, _text + 360160 /* "FRAME_1000002_CLASS_ID = 1000002" */, 32);
-        Assign(lines + 16 * 80, 80, _text + 360200 /* "FRAME_1000002_NAME     = 'CANBERRA_TOPO'" */, 40);
-        Assign(lines + 17 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 18 * 80, 80, _text + 360248 /* "FRAME_1000019_CENTER   =  399" */, 29);
-        Assign(lines + 19 * 80, 80, _text + 360280 /* "FRAME_1000019_CLASS    =  4" */, 27);
-        Assign(lines + 20 * 80, 80, _text + 360312 /* "FRAME_1000019_CLASS_ID = 1000019" */, 32);
-        Assign(lines + 21 * 80, 80, _text + 360352 /* "FRAME_1000019_NAME     = 'MADRID_TOPO'" */, 38);
-        Assign(lines + 22 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 23 * 80, 80, _text + 360392 /* "FRAME_1000023_CENTER   =  399" */, 29);
-        Assign(lines + 24 * 80, 80, _text + 360424 /* "FRAME_1000023_CLASS    =  4" */, 27);
-        Assign(lines + 25 * 80, 80, _text + 360456 /* "FRAME_1000023_CLASS_ID = 1000023" */, 32);
-        Assign(lines + 26 * 80, 80, _text + 360496 /* "FRAME_1000023_NAME     = 'GOLDSTONE_TOPO'" */, 41);
-        Assign(lines + 27 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 28 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 29 * 80, 80, _text + 360544 /* "TKFRAME_1000002_ANGLES   = ( -149.0, -125.3, 180 )" */, 50);
-        Assign(lines + 30 * 80, 80, _text + 360600 /* "TKFRAME_1000002_AXES     = (       3,        2,   3 )" */, 53);
-        Assign(lines + 31 * 80, 80, _text + 360656 /* "TKFRAME_1000002_RELATIVE = 'IAU_EARTH'" */, 38);
-        Assign(lines + 32 * 80, 80, _text + 360696 /* "TKFRAME_1000002_SPEC     = 'ANGLES'" */, 35);
-        Assign(lines + 33 * 80, 80, _text + 360736 /* "TKFRAME_1000002_UNITS    = 'DEGREES'" */, 36);
-        Assign(lines + 34 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 35 * 80, 80, _text + 360776 /* "TKFRAME_1000019_ANGLES   = ( 03.7, -49.6, 180 )" */, 47);
-        Assign(lines + 36 * 80, 80, _text + 360824 /* "TKFRAME_1000019_AXES     = (       3,        2,   3 )" */, 53);
-        Assign(lines + 37 * 80, 80, _text + 360880 /* "TKFRAME_1000019_RELATIVE = 'IAU_EARTH'" */, 38);
-        Assign(lines + 38 * 80, 80, _text + 360920 /* "TKFRAME_1000019_SPEC     = 'ANGLES'" */, 35);
-        Assign(lines + 39 * 80, 80, _text + 360960 /* "TKFRAME_1000019_UNITS    = 'DEGREES'" */, 36);
-        Assign(lines + 40 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(lines + 41 * 80, 80, _text + 361000 /* "TKFRAME_1000023_ANGLES   = ( 116.8, -54.6, 180 )" */, 48);
-        Assign(lines + 42 * 80, 80, _text + 361056 /* "TKFRAME_1000023_AXES     = (       3,        2,   3 )" */, 53);
-        Assign(lines + 43 * 80, 80, _text + 361112 /* "TKFRAME_1000023_RELATIVE = 'IAU_EARTH'" */, 38);
-        Assign(lines + 44 * 80, 80, _text + 361152 /* "TKFRAME_1000023_SPEC     = 'ANGLES'" */, 35);
-        Assign(lines + 45 * 80, 80, _text + 361192 /* "TKFRAME_1000023_UNITS    = 'DEGREES'" */, 36);
+        double* state = (double*)(__locals + 336);
+        double* state1 = (double*)(__locals + 384);
+        double* state2 = (double*)(__locals + 432);
+        double* state3 = (double*)(__locals + 480);
+        double* state4 = (double*)(__locals + 528);
+        double* state5 = (double*)(__locals + 576);
+        double* state6 = (double*)(__locals + 624);
+        double* state7 = (double*)(__locals + 672);
+        double* tsipm = (double*)(__locals + 720);
+        double* tstate = (double*)(__locals + 792);
+        double* xform = (double*)(__locals + 840);
+        double* xform1 = (double*)(__locals + 912);
+        double* xform2 = (double*)(__locals + 984);
+        double* xform3 = (double*)(__locals + 1056);
+        double* xform4 = (double*)(__locals + 1128);
+        double* xform5 = (double*)(__locals + 1200);
+        double* xform6 = (double*)(__locals + 1272);
+        double* xform7 = (double*)(__locals + 1344);
+        double* stxfrm = (double*)(__locals + 1416);
+        byte* __s1 = __locals + 1824;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        Assign(lines, 80, _TestUtil.BEGTXT(__s1, 40), 40);
+        Assign(lines + 1 * 80, 80, __text + 359736 /* "This PCK file contains definitions for TOPOGRAPHIC reference" */, 60);
+        Assign(lines + 2 * 80, 80, __text + 359800 /* "frames at 3 different observatories around the world.  Note" */, 59);
+        Assign(lines + 3 * 80, 80, __text + 359864 /* "that the definition of these frames is approximate and that" */, 59);
+        Assign(lines + 4 * 80, 80, __text + 359928 /* "they are accurate to only about 0.1 degrees." */, 44);
+        Assign(lines + 5 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 6 * 80, 80, _TestUtil.BEGDAT(__s1, 40), 40);
+        Assign(lines + 7 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 8 * 80, 80, __text + 359976 /* "FRAME_CANBERRA_TOPO    = 1000002" */, 32);
+        Assign(lines + 9 * 80, 80, __text + 360016 /* "FRAME_MADRID_TOPO      = 1000019" */, 32);
+        Assign(lines + 10 * 80, 80, __text + 360056 /* "FRAME_GOLDSTONE_TOPO   = 1000023" */, 32);
+        Assign(lines + 11 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 12 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 13 * 80, 80, __text + 360096 /* "FRAME_1000002_CENTER   =  399" */, 29);
+        Assign(lines + 14 * 80, 80, __text + 360128 /* "FRAME_1000002_CLASS    =  4" */, 27);
+        Assign(lines + 15 * 80, 80, __text + 360160 /* "FRAME_1000002_CLASS_ID = 1000002" */, 32);
+        Assign(lines + 16 * 80, 80, __text + 360200 /* "FRAME_1000002_NAME     = 'CANBERRA_TOPO'" */, 40);
+        Assign(lines + 17 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 18 * 80, 80, __text + 360248 /* "FRAME_1000019_CENTER   =  399" */, 29);
+        Assign(lines + 19 * 80, 80, __text + 360280 /* "FRAME_1000019_CLASS    =  4" */, 27);
+        Assign(lines + 20 * 80, 80, __text + 360312 /* "FRAME_1000019_CLASS_ID = 1000019" */, 32);
+        Assign(lines + 21 * 80, 80, __text + 360352 /* "FRAME_1000019_NAME     = 'MADRID_TOPO'" */, 38);
+        Assign(lines + 22 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 23 * 80, 80, __text + 360392 /* "FRAME_1000023_CENTER   =  399" */, 29);
+        Assign(lines + 24 * 80, 80, __text + 360424 /* "FRAME_1000023_CLASS    =  4" */, 27);
+        Assign(lines + 25 * 80, 80, __text + 360456 /* "FRAME_1000023_CLASS_ID = 1000023" */, 32);
+        Assign(lines + 26 * 80, 80, __text + 360496 /* "FRAME_1000023_NAME     = 'GOLDSTONE_TOPO'" */, 41);
+        Assign(lines + 27 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 28 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 29 * 80, 80, __text + 360544 /* "TKFRAME_1000002_ANGLES   = ( -149.0, -125.3, 180 )" */, 50);
+        Assign(lines + 30 * 80, 80, __text + 360600 /* "TKFRAME_1000002_AXES     = (       3,        2,   3 )" */, 53);
+        Assign(lines + 31 * 80, 80, __text + 360656 /* "TKFRAME_1000002_RELATIVE = 'IAU_EARTH'" */, 38);
+        Assign(lines + 32 * 80, 80, __text + 360696 /* "TKFRAME_1000002_SPEC     = 'ANGLES'" */, 35);
+        Assign(lines + 33 * 80, 80, __text + 360736 /* "TKFRAME_1000002_UNITS    = 'DEGREES'" */, 36);
+        Assign(lines + 34 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 35 * 80, 80, __text + 360776 /* "TKFRAME_1000019_ANGLES   = ( 03.7, -49.6, 180 )" */, 47);
+        Assign(lines + 36 * 80, 80, __text + 360824 /* "TKFRAME_1000019_AXES     = (       3,        2,   3 )" */, 53);
+        Assign(lines + 37 * 80, 80, __text + 360880 /* "TKFRAME_1000019_RELATIVE = 'IAU_EARTH'" */, 38);
+        Assign(lines + 38 * 80, 80, __text + 360920 /* "TKFRAME_1000019_SPEC     = 'ANGLES'" */, 35);
+        Assign(lines + 39 * 80, 80, __text + 360960 /* "TKFRAME_1000019_UNITS    = 'DEGREES'" */, 36);
+        Assign(lines + 40 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(lines + 41 * 80, 80, __text + 361000 /* "TKFRAME_1000023_ANGLES   = ( 116.8, -54.6, 180 )" */, 48);
+        Assign(lines + 42 * 80, 80, __text + 361056 /* "TKFRAME_1000023_AXES     = (       3,        2,   3 )" */, 53);
+        Assign(lines + 43 * 80, 80, __text + 361112 /* "TKFRAME_1000023_RELATIVE = 'IAU_EARTH'" */, 38);
+        Assign(lines + 44 * 80, 80, __text + 361152 /* "TKFRAME_1000023_SPEC     = 'ANGLES'" */, 35);
+        Assign(lines + 45 * 80, 80, __text + 361192 /* "TKFRAME_1000023_UNITS    = 'DEGREES'" */, 36);
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 362240 /* "F_SPKGPS" */, 8);
+        _TestUtil.TOPEN(__text + 362240 /* "F_SPKGPS" */, 8);
 
         //
         // Set up the data needed for testing.
         //
 
-        _TestUtil.KILFIL(_text + 296320 /* "test_pck.ker" */, 12);
-        _TestUtil.TSTPCK(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.TSTCK3(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &ckhan);
-        _SpiceLib.CKLPF(_text + 98520 /* "phoenix.bc" */, 10, &ckhan);
-        _TestUtil._TSTSPK_core(_text + 348176 /* "test_spk.bsp" */, 12, Arg(&_i1, 1), &spkhan);
+        _TestUtil.KILFIL(__text + 296320 /* "test_pck.ker" */, 12);
+        _TestUtil.TSTPCK(__text + 296320 /* "test_pck.ker" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil.TSTCK3(__text + 98520 /* "phoenix.bc" */, 10, __text + 186600 /* "phoenix.tsc" */, 11, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 0), &ckhan);
+        _SpiceLib.CKLPF(__text + 98520 /* "phoenix.bc" */, 10, &ckhan);
+        _TestUtil._TSTSPK_core(__text + 348176 /* "test_spk.bsp" */, 12, Arg(&__i1, 1), &spkhan);
 
         idcode[0] = 1;
         idcode[1] = 2;
@@ -272,46 +272,46 @@ public unsafe partial class TSpiceMain
 
         et = 0.0;
 
-        _TestUtil.TCASE(_text + 361248 /* "Check that exceptions behave as expected." */, 41);
+        _TestUtil.TCASE(__text + 361248 /* "Check that exceptions behave as expected." */, 41);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, -10), &et, _text /* "J2000" */, 5, Arg(&_i2, 399), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _SpiceLib.SPKGPS(Arg(&__i1, -10), &et, __text /* "J2000" */, 5, Arg(&__i2, 399), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
-        _TestUtil.TCASE(_text + 361296 /* "Get the state of the moon in the earth bodyfixed frame and compare it to the old fashioned way of computing this. " */, 114);
+        _TestUtil.TCASE(__text + 361296 /* "Get the state of the moon in the earth bodyfixed frame and compare it to the old fashioned way of computing this. " */, 114);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 301), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 399), state, &lt);
-        _SpiceLib.SPKGEO(Arg(&_i1, 301), &et, _text /* "J2000" */, 5, Arg(&_i2, 399), state1, &lt2);
-        _SpiceLib.TIPBOD(_text /* "J2000" */, 5, Arg(&_i1, 399), &et, tsipm);
+        _SpiceLib.SPKGPS(Arg(&__i1, 301), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 399), state, &lt);
+        _SpiceLib.SPKGEO(Arg(&__i1, 301), &et, __text /* "J2000" */, 5, Arg(&__i2, 399), state1, &lt2);
+        _SpiceLib.TIPBOD(__text /* "J2000" */, 5, Arg(&__i1, 399), &et, tsipm);
         _SpiceLib.MXV(tsipm, state1, state2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &lt2, Arg(&_d1, 1E-10), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &lt2, Arg(&__d1, 1E-10), ok);
 
-        _TestUtil.TCASE(_text + 361416 /* "Get the state of the moon relative to the earth in the mars bodyfixed frame and compare it to the old fashioned way of computing this. " */, 135);
+        _TestUtil.TCASE(__text + 361416 /* "Get the state of the moon relative to the earth in the mars bodyfixed frame and compare it to the old fashioned way of computing this. " */, 135);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 301), &et, _text + 126888 /* "IAU_MARS" */, 8, Arg(&_i2, 399), state, &lt);
-        _SpiceLib.SPKGEO(Arg(&_i1, 301), &et, _text /* "J2000" */, 5, Arg(&_i2, 399), state1, &lt2);
-        _SpiceLib.TIPBOD(_text /* "J2000" */, 5, Arg(&_i1, 499), &et, xform);
+        _SpiceLib.SPKGPS(Arg(&__i1, 301), &et, __text + 126888 /* "IAU_MARS" */, 8, Arg(&__i2, 399), state, &lt);
+        _SpiceLib.SPKGEO(Arg(&__i1, 301), &et, __text /* "J2000" */, 5, Arg(&__i2, 399), state1, &lt2);
+        _SpiceLib.TIPBOD(__text /* "J2000" */, 5, Arg(&__i1, 499), &et, xform);
         _SpiceLib.MXV(xform, state1, state2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &lt2, Arg(&_d1, 1E-10), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &lt2, Arg(&__d1, 1E-10), ok);
 
-        _TestUtil.TCASE(_text + 362256 /* "Compute the state of body -9 relative to 401 in the IAU_EARTH frame using SPKGPS and computed via TSTST. " */, 105);
+        _TestUtil.TCASE(__text + 362256 /* "Compute the state of body -9 relative to 401 in the IAU_EARTH frame using SPKGPS and computed via TSTST. " */, 105);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, -9), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 401), state, &lt);
+        _SpiceLib.SPKGPS(Arg(&__i1, -9), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 401), state, &lt);
 
-        _SpiceLib.NAMFRM(_text + 4456 /* "IAU_EARTH" */, 9, &iaue);
+        _SpiceLib.NAMFRM(__text + 4456 /* "IAU_EARTH" */, 9, &iaue);
 
-        _TestUtil.TSTST(Arg(&_i1, -9), &et, segid, 40, &ref1, state1, &center, &gm);
-        _TestUtil.TSTST(Arg(&_i1, 301), &et, segid, 40, &ref2, state2, &center, &gm);
-        _TestUtil.TSTST(Arg(&_i1, 399), &et, segid, 40, &ref3, state3, &center, &gm);
-        _TestUtil.TSTST(Arg(&_i1, 3), &et, segid, 40, &ref4, state4, &center, &gm);
-        _TestUtil.TSTST(Arg(&_i1, 401), &et, segid, 40, &ref5, state5, &center, &gm);
-        _TestUtil.TSTST(Arg(&_i1, 499), &et, segid, 40, &ref6, state6, &center, &gm);
-        _TestUtil.TSTST(Arg(&_i1, 4), &et, segid, 40, &ref7, state7, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, -9), &et, segid, 40, &ref1, state1, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, 301), &et, segid, 40, &ref2, state2, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, 399), &et, segid, 40, &ref3, state3, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, 3), &et, segid, 40, &ref4, state4, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, 401), &et, segid, 40, &ref5, state5, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, 499), &et, segid, 40, &ref6, state6, &center, &gm);
+        _TestUtil.TSTST(Arg(&__i1, 4), &et, segid, 40, &ref7, state7, &center, &gm);
 
         _SpiceLib.REFCHG(&ref1, &iaue, &et, xform1);
         _SpiceLib.REFCHG(&ref2, &iaue, &et, xform2);
@@ -329,28 +329,28 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MXV(xform6, state6, iaust6);
         _SpiceLib.MXV(xform7, state7, iaust7);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), state1);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), state2);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), state1);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), state2);
 
-        _SpiceLib.VADDG(state1, iaust1, Arg(&_i1, 6), tstate);
-        _SpiceLib.VADDG(tstate, iaust2, Arg(&_i1, 6), state1);
-        _SpiceLib.VADDG(state1, iaust3, Arg(&_i1, 6), tstate);
-        _SpiceLib.VADDG(tstate, iaust4, Arg(&_i1, 6), state1);
+        _SpiceLib.VADDG(state1, iaust1, Arg(&__i1, 6), tstate);
+        _SpiceLib.VADDG(tstate, iaust2, Arg(&__i1, 6), state1);
+        _SpiceLib.VADDG(state1, iaust3, Arg(&__i1, 6), tstate);
+        _SpiceLib.VADDG(tstate, iaust4, Arg(&__i1, 6), state1);
 
-        _SpiceLib.VADDG(state2, iaust5, Arg(&_i1, 6), tstate);
-        _SpiceLib.VADDG(tstate, iaust6, Arg(&_i1, 6), state2);
-        _SpiceLib.VADDG(state2, iaust7, Arg(&_i1, 6), tstate);
-        _SpiceLib.MOVED(tstate, Arg(&_i1, 6), state2);
+        _SpiceLib.VADDG(state2, iaust5, Arg(&__i1, 6), tstate);
+        _SpiceLib.VADDG(tstate, iaust6, Arg(&__i1, 6), state2);
+        _SpiceLib.VADDG(state2, iaust7, Arg(&__i1, 6), tstate);
+        _SpiceLib.MOVED(tstate, Arg(&__i1, 6), state2);
 
         _SpiceLib.VSUB(state1, state2, state3);
 
         lt2 = _SpiceLib.VNORM(state3) / _SpiceLib.CLIGHT();
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state3, Arg(&_i1, 3), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &lt2, Arg(&_d1, 1E-10), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state3, Arg(&__i1, 3), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &lt2, Arg(&__d1, 1E-10), ok);
 
-        _TestUtil.TCASE(_text + 362368 /* "Compare states as generated with the old version of SPKGEO with SPKGPS. This case uses a long ephemeris and a large variety of observer-target pairs." */, 149);
+        _TestUtil.TCASE(__text + 362368 /* "Compare states as generated with the old version of SPKGEO with SPKGPS. This case uses a long ephemeris and a large variety of observer-target pairs." */, 149);
 
         //
         // This routine tests the states of every object
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         // latest upgrade of the SPK system.
         //
 
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
 
         for (refid = 1; refid <= 18; refid += 5)
         {
@@ -372,7 +372,7 @@ public unsafe partial class TSpiceMain
             {
                 for (k = 46; k >= 1; k -= 3)
                 {
-                    _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 361832 /* "ET: #, Frame: #, Target: #, Observer: #. " */, 41);
+                    _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 361832 /* "ET: #, Frame: #, Target: #, Observer: #. " */, 41);
 
                     targ = idcode[j - 1];
                     obs = idcode[k - 1];
@@ -385,38 +385,38 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.SPKGPS(&targ, &et, @ref, 32, &obs, state, &lt);
                     _SpiceLib.SPKGEO(&targ, &et, @ref, 32, &obs, state2, &lt2);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, 1E-10), ok);
-                    _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &lt2, Arg(&_d1, 1E-10), ok);
+                    _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, 1E-10), ok);
+                    _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &lt2, Arg(&__d1, 1E-10), ok);
                 }
             }
         }
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 361880 /* "Check to make sure that the logic that handles long chains of target center pairs functions as expected. " */, 105);
+        _TestUtil.TCASE(__text + 361880 /* "Check to make sure that the logic that handles long chains of target center pairs functions as expected. " */, 105);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 301001), state, &lt);
-        _SpiceLib.SPKGEO(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 301001), state2, &lt2);
+        _SpiceLib.SPKGPS(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 301001), state, &lt);
+        _SpiceLib.SPKGEO(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 301001), state2, &lt2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, 1E-10), ok);
-        _TestUtil._CHCKSD_core(_text + 141624 /* "LT" */, 2, &lt, _text + 3440 /* "~/" */, 2, &lt2, Arg(&_d1, 1E-10), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, 1E-10), ok);
+        _TestUtil._CHCKSD_core(__text + 141624 /* "LT" */, 2, &lt, __text + 3440 /* "~/" */, 2, &lt2, Arg(&__d1, 1E-10), ok);
 
-        _TestUtil.TCASE(_text + 362128 /* "Make sure we can get the state of an object relative to a topocentric frame. " */, 77);
+        _TestUtil.TCASE(__text + 362128 /* "Make sure we can get the state of an object relative to a topocentric frame. " */, 77);
 
-        _TestUtil.KILFIL(_text + 362208 /* "topo.txt" */, 8);
-        _TestUtil.TSTTXT(_text + 362208 /* "topo.txt" */, 8, lines, 80, Arg(&_i1, nlines), Arg(&_i2, 1), Arg(&_i3, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.KILFIL(__text + 362208 /* "topo.txt" */, 8);
+        _TestUtil.TSTTXT(__text + 362208 /* "topo.txt" */, 8, lines, 80, Arg(&__i1, nlines), Arg(&__i2, 1), Arg(&__i3, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i2, 301001), state, &lt);
-        _SpiceLib.REFCHG(&iaue, Arg(&_i1, 1000023), &et, stxfrm);
+        _SpiceLib.SPKGPS(Arg(&__i1, 401001), &et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i2, 301001), state, &lt);
+        _SpiceLib.REFCHG(&iaue, Arg(&__i1, 1000023), &et, stxfrm);
         _SpiceLib.MXV(stxfrm, state, state2);
 
-        _SpiceLib.SPKGPS(Arg(&_i1, 401001), &et, _text + 362224 /* "GOLDSTONE_TOPO" */, 14, Arg(&_i2, 301001), state, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3440 /* "~/" */, 2, state2, Arg(&_i1, 3), Arg(&_d1, 1E-10), ok);
+        _SpiceLib.SPKGPS(Arg(&__i1, 401001), &et, __text + 362224 /* "GOLDSTONE_TOPO" */, 14, Arg(&__i2, 301001), state, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3440 /* "~/" */, 2, state2, Arg(&__i1, 3), Arg(&__d1, 1E-10), ok);
 
         //
         // That's all folks.
@@ -424,9 +424,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&spkhan);
         _SpiceLib.CKUPF(&ckhan);
 
-        _TestUtil.KILFIL(_text + 98520 /* "phoenix.bc" */, 10);
-        _TestUtil.KILFIL(_text + 348176 /* "test_spk.bsp" */, 12);
-        _TestUtil.KILFIL(_text + 362208 /* "topo.txt" */, 8);
+        _TestUtil.KILFIL(__text + 98520 /* "phoenix.bc" */, 10);
+        _TestUtil.KILFIL(__text + 348176 /* "test_spk.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 362208 /* "topo.txt" */, 8);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -436,14 +436,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKGPS_scoped(int* ok)
     {
         // F_SPKGPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKGPS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

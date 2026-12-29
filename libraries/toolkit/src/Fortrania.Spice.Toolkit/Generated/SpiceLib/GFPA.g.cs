@@ -1064,7 +1064,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwpa = 5;
         const int zzget = -1;
         const int gf_tol = 3;
@@ -1074,21 +1074,21 @@ public unsafe partial class SpiceLib
         const bool nobail = false;
         double tol = 0;
         int ok = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[704];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[704];
+            __locals = __onStack;
         }
-        byte* qcpars = _locals + 64;
-        byte* qpnams = _locals + 384;
-        double* qdpars = (double*)_locals;
-        int* qipars = (int*)(_locals + 32);
-        int* qlpars = (int*)(_locals + 48);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        byte* qcpars = __locals + 64;
+        byte* qpnams = __locals + 384;
+        double* qdpars = (double*)__locals;
+        int* qipars = (int*)(__locals + 32);
+        int* qlpars = (int*)(__locals + 48);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1101,55 +1101,55 @@ public unsafe partial class SpiceLib
         //
         // Check into the error subsystem.
         //
-        _CHKIN_core(_text + 70448 /* "GFPA" */, 4);
+        _CHKIN_core(__text + 70448 /* "GFPA" */, 4);
 
         //
         // Confirm minimum window sizes.
         //
         if ((*mw < 2) || ODD(mw))
         {
-            SETMSG(_text + 70456 /* "Workspace window size was #; size must be at least 2 and an even value." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mw);
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 70448 /* "GFPA" */, 4);
+            SETMSG(__text + 70456 /* "Workspace window size was #; size must be at least 2 and an even value." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mw);
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 70448 /* "GFPA" */, 4);
             return;
         }
 
         if (*nw < nwpa)
         {
-            SETMSG(_text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwpa));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 70448 /* "GFPA" */, 4);
+            SETMSG(__text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwpa));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 70448 /* "GFPA" */, 4);
             return;
         }
 
         //
         // Check the result window size.
         //
-        if ((SIZED(result) < 2) || ODD(Arg(&_i1, SIZED(result))))
+        if ((SIZED(result) < 2) || ODD(Arg(&__i1, SIZED(result))))
         {
-            SETMSG(_text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 70448 /* "GFPA" */, 4);
+            SETMSG(__text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 70448 /* "GFPA" */, 4);
             return;
         }
 
         //
         // Set up a call to GFEVNT specific to the phase angle search.
         //
-        Assign(qpnams, 80, _text + 68680 /* "TARGET" */, 6);
+        Assign(qpnams, 80, __text + 68680 /* "TARGET" */, 6);
         Assign(qcpars, 80, target, target_len);
 
-        Assign(qpnams + 1 * 80, 80, _text + 1408 /* "OBSERVER" */, 8);
+        Assign(qpnams + 1 * 80, 80, __text + 1408 /* "OBSERVER" */, 8);
         Assign(qcpars + 1 * 80, 80, obsrvr, obsrvr_len);
 
-        Assign(qpnams + 2 * 80, 80, _text + 68688 /* "ABCORR" */, 6);
+        Assign(qpnams + 2 * 80, 80, __text + 68688 /* "ABCORR" */, 6);
         Assign(qcpars + 2 * 80, 80, abcorr, abcorr_len);
 
-        Assign(qpnams + 3 * 80, 80, _text + 68960 /* "ILLUM" */, 5);
+        Assign(qpnams + 3 * 80, 80, __text + 68960 /* "ILLUM" */, 5);
         Assign(qcpars + 3 * 80, 80, illmn, illmn_len);
 
         //
@@ -1160,7 +1160,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if no stored tolerance value.
@@ -1173,16 +1173,16 @@ public unsafe partial class SpiceLib
         //
         // Initialize the RESULT window to empty.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Look for solutions.
         //
         // Progress report and interrupt options are set to .FALSE.
         //
-        _GFEVNT_core((void*)(delegate*<object, double*, double*, void>)&_GFPA_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFPA_passes_GFREFN, this, _text + 68752 /* "PHASE ANGLE" */, 11, Arg(&_i1, qnpars), qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, relate_len, refval, &tol, adjust, cnfine, Arg(&_i2, norpt ? 1 : 0), (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_GFPA_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFPA_passes_GFREPU, this, (void*)(delegate*<object, void>)&_GFPA_passes_GFREPF, this, mw, Arg(&_i3, nwpa), work, Arg(&_i4, nobail ? 1 : 0), (void*)(delegate*<object, bool>)&_GFPA_passes_GFBAIL, this, result);
+        _GFEVNT_core((void*)(delegate*<object, double*, double*, void>)&_GFPA_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFPA_passes_GFREFN, this, __text + 68752 /* "PHASE ANGLE" */, 11, Arg(&__i1, qnpars), qpnams, 80, qcpars, 80, qdpars, qipars, qlpars, relate, relate_len, refval, &tol, adjust, cnfine, Arg(&__i2, norpt ? 1 : 0), (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_GFPA_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFPA_passes_GFREPU, this, (void*)(delegate*<object, void>)&_GFPA_passes_GFREPF, this, mw, Arg(&__i3, nwpa), work, Arg(&__i4, nobail ? 1 : 0), (void*)(delegate*<object, bool>)&_GFPA_passes_GFBAIL, this, result);
 
-        _CHKOUT_core(_text + 70448 /* "GFPA" */, 4);
+        _CHKOUT_core(__text + 70448 /* "GFPA" */, 4);
         return;
     }
 
@@ -1190,14 +1190,14 @@ public unsafe partial class SpiceLib
     private void _GFPA_scoped(byte* target, int target_len, byte* illmn, int illmn_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFPA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFPA_core(target, target_len, illmn, illmn_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

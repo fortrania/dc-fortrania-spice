@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPK01()
     {
-        byte* _state = _stateMemory.Allocate(5763496);
-        _state_F_SPK01 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(5763496);
+        _state_F_SPK01 = __state;
+        return __state;
     }
 
     // $Procedure F_SPK01 ( SPK data type 01 tests )
@@ -181,49 +181,49 @@ public unsafe partial class TSpiceMain
         // platforms.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnrec = 10000;
         const int mdasz1 = 71;
         const int nd = 2;
         const int ni = 6;
         const int maxt01 = 15;
         const double tight = 5E-12;
-        byte* _state = _state_F_SPK01;
-        if (_state == null)
+        byte* __state = _state_F_SPK01;
+        if (__state == null)
         {
-            _state = _load_F_SPK01();
+            __state = _load_F_SPK01();
         }
-        byte* segid = _state + 0;
-        byte* frame = _state + 80;
-        byte* label = _state + 112;
-        double* dc = (double*)(_state + 192);
-        double* descr = (double*)(_state + 208);
-        double* dlbuff = (double*)(_state + 248);
-        double* tbuff = (double*)(_state + 5680248);
-        double* first = (double*)(_state + 5760248);
-        double* last = (double*)(_state + 5760256);
-        double* lt = (double*)(_state + 5760264);
-        double* et = (double*)(_state + 5760272);
-        double* state = (double*)(_state + 5760280);
-        double* step = (double*)(_state + 5760328);
-        double* t13rec = (double*)(_state + 5760336);
-        double* t21rec = (double*)(_state + 5761920);
-        double* t01rec = (double*)(_state + 5762816);
-        double* xstate = (double*)(_state + 5763384);
-        int* body = (int*)(_state + 5763432);
-        int* center = (int*)(_state + 5763436);
-        int* frcode = (int*)(_state + 5763440);
-        int* han0 = (int*)(_state + 5763444);
-        int* han2 = (int*)(_state + 5763448);
-        int* handle = (int*)(_state + 5763452);
-        int* i = (int*)(_state + 5763456);
-        int* ic = (int*)(_state + 5763460);
-        int* j = (int*)(_state + 5763484);
-        int* n = (int*)(_state + 5763488);
-        int* found = (int*)(_state + 5763492);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* segid = __state + 0;
+        byte* frame = __state + 80;
+        byte* label = __state + 112;
+        double* dc = (double*)(__state + 192);
+        double* descr = (double*)(__state + 208);
+        double* dlbuff = (double*)(__state + 248);
+        double* tbuff = (double*)(__state + 5680248);
+        double* first = (double*)(__state + 5760248);
+        double* last = (double*)(__state + 5760256);
+        double* lt = (double*)(__state + 5760264);
+        double* et = (double*)(__state + 5760272);
+        double* state = (double*)(__state + 5760280);
+        double* step = (double*)(__state + 5760328);
+        double* t13rec = (double*)(__state + 5760336);
+        double* t21rec = (double*)(__state + 5761920);
+        double* t01rec = (double*)(__state + 5762816);
+        double* xstate = (double*)(__state + 5763384);
+        int* body = (int*)(__state + 5763432);
+        int* center = (int*)(__state + 5763436);
+        int* frcode = (int*)(__state + 5763440);
+        int* han0 = (int*)(__state + 5763444);
+        int* han2 = (int*)(__state + 5763448);
+        int* handle = (int*)(__state + 5763452);
+        int* i = (int*)(__state + 5763456);
+        int* ic = (int*)(__state + 5763460);
+        int* j = (int*)(__state + 5763484);
+        int* n = (int*)(__state + 5763488);
+        int* found = (int*)(__state + 5763492);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double et_value = *et;
         double step_value = *step;
@@ -237,7 +237,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TOPEN(_text + 328256 /* "F_SPK01" */, 7);
+        _TestUtil.TOPEN(__text + 328256 /* "F_SPK01" */, 7);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -254,27 +254,27 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328264 /* "Setup:  open a new SPK file for writing." */, 40);
+        _TestUtil.TCASE(__text + 328264 /* "Setup:  open a new SPK file for writing." */, 40);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18);
             *et = et_value;
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
             n_value = *n;
         }
 
-        _SpiceLib.SPKOPN(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         //
         // Initialize the time and data buffers with values that are
@@ -295,7 +295,7 @@ public unsafe partial class TSpiceMain
         //
         *body = 3;
         *center = 10;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         //
         // Initial difference line count.
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize segment identifier.
         //
-        Assign(segid, 80, _text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
+        Assign(segid, 80, __text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
 
         //
         // *****************************************************************
@@ -328,21 +328,21 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 263664 /* "Invalid frame." */, 14);
+        _TestUtil.TCASE(__text + 263664 /* "Invalid frame." */, 14);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
         *n = n_value;
-        _SpiceLib.SPKW01(handle, body, center, _text + 131952 /* "XXX" */, 3, first, last, segid, 80, n, dlbuff, tbuff);
+        _SpiceLib.SPKW01(handle, body, center, __text + 131952 /* "XXX" */, 3, first, last, segid, 80, n, dlbuff, tbuff);
         n_value = *n;
 
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -355,13 +355,13 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 263744 /* "SEGID too long." */, 15);
+        _TestUtil.TCASE(__text + 263744 /* "SEGID too long." */, 15);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        Assign(segid, 80, _text + 263760 /* "1234567890123456789012345678912345678901234567890" */, 49);
+        Assign(segid, 80, __text + 263760 /* "1234567890123456789012345678912345678901234567890" */, 49);
 
         *n = n_value;
         _SpiceLib.SPKW01(handle, body, center, frame, 32, first, last, segid, 80, n, dlbuff, tbuff);
@@ -371,7 +371,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -384,13 +384,13 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 263840 /* "SEGID contains non-printable characters." */, 40);
+        _TestUtil.TCASE(__text + 263840 /* "SEGID contains non-printable characters." */, 40);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        Assign(segid, 80, _text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
+        Assign(segid, 80, __text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
 
         *(segid + 4) = *ToCharacter(7);
 
@@ -402,7 +402,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -415,13 +415,13 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328360 /* "Invalid difference line count" */, 29);
+        _TestUtil.TCASE(__text + 328360 /* "Invalid difference line count" */, 29);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        Assign(segid, 80, _text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
+        Assign(segid, 80, __text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
         n_value = 0;
 
         *n = n_value;
@@ -432,7 +432,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -448,7 +448,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 263920 /* "Descriptor times out of order" */, 29);
+        _TestUtil.TCASE(__text + 263920 /* "Descriptor times out of order" */, 29);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -479,7 +479,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -498,7 +498,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -513,7 +513,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328392 /* "epochs out of order" */, 19);
+        _TestUtil.TCASE(__text + 328392 /* "epochs out of order" */, 19);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -530,7 +530,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -545,7 +545,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 263952 /* "Gap following last epoch" */, 24);
+        _TestUtil.TCASE(__text + 263952 /* "Gap following last epoch" */, 24);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -562,7 +562,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -583,7 +583,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328416 /* "Make sure segment containing one difference line is readable." */, 61);
+        _TestUtil.TCASE(__text + 328416 /* "Make sure segment containing one difference line is readable." */, 61);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -591,12 +591,12 @@ public unsafe partial class TSpiceMain
 
         *last = tbuff[0];
 
-        _SpiceLib.SPKW01(handle, body, center, frame, 32, first, last, segid, 80, Arg(&_i1, 1), dlbuff, tbuff);
+        _SpiceLib.SPKW01(handle, body, center, frame, 32, first, last, segid, 80, Arg(&__i1, 1), dlbuff, tbuff);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -607,18 +607,18 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.DAFOPR(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, handle);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -629,7 +629,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -650,7 +650,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 328480 /* "Segment found" */, 13, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 328480 /* "Segment found" */, 13, found, Arg(&__i1, 1), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -661,18 +661,18 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -687,7 +687,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328496 /* "Body" */, 4, &ic[0], _text + 1192 /* "=" */, 1, body, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 328496 /* "Body" */, 4, &ic[0], __text + 1192 /* "=" */, 1, body, Arg(&__i1, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328504 /* "Center" */, 6, &ic[1], _text + 1192 /* "=" */, 1, center, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 328504 /* "Center" */, 6, &ic[1], __text + 1192 /* "=" */, 1, center, Arg(&__i1, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328512 /* "Frame" */, 5, &ic[2], _text + 1192 /* "=" */, 1, frcode, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 328512 /* "Frame" */, 5, &ic[2], __text + 1192 /* "=" */, 1, frcode, Arg(&__i1, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -714,7 +714,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328520 /* "Data type" */, 9, &ic[3], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 328520 /* "Data type" */, 9, &ic[3], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -724,7 +724,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 328536 /* "Start time" */, 10, &dc[0], _text + 1192 /* "=" */, 1, first, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 328536 /* "Start time" */, 10, &dc[0], __text + 1192 /* "=" */, 1, first, Arg(&__d1, 0.0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -733,7 +733,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 328552 /* "Stop time" */, 9, &dc[1], _text + 1192 /* "=" */, 1, last, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 328552 /* "Stop time" */, 9, &dc[1], __text + 1192 /* "=" */, 1, last, Arg(&__d1, 0.0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -749,7 +749,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 328568 /* "Diff line" */, 9, &t01rec[0], _text + 1192 /* "=" */, 1, &dlbuff[0], Arg(&_i1, mdasz1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 328568 /* "Diff line" */, 9, &t01rec[0], __text + 1192 /* "=" */, 1, &dlbuff[0], Arg(&__i1, mdasz1), Arg(&__d1, 0.0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -768,12 +768,12 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328584 /* "Create and read segment with multiple difference lines." */, 55);
+        _TestUtil.TCASE(__text + 328584 /* "Create and read segment with multiple difference lines." */, 55);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
-        _SpiceLib.SPKOPA(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, handle);
+        _SpiceLib.SPKOPA(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, handle);
 
         n_value = mxnrec;
         *last = tbuff[n_value - 1];
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -796,7 +796,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -805,12 +805,12 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for read access; find the 2nd descriptor.
         //
-        _SpiceLib.DAFOPR(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18, handle);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -843,7 +843,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -853,7 +853,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 328480 /* "Segment found" */, 13, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 328480 /* "Segment found" */, 13, found, Arg(&__i1, 1), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -864,18 +864,18 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -890,7 +890,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328496 /* "Body" */, 4, &ic[0], _text + 1192 /* "=" */, 1, body, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 328496 /* "Body" */, 4, &ic[0], __text + 1192 /* "=" */, 1, body, Arg(&__i1, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -899,7 +899,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328504 /* "Center" */, 6, &ic[1], _text + 1192 /* "=" */, 1, center, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 328504 /* "Center" */, 6, &ic[1], __text + 1192 /* "=" */, 1, center, Arg(&__i1, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -908,7 +908,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328512 /* "Frame" */, 5, &ic[2], _text + 1192 /* "=" */, 1, frcode, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 328512 /* "Frame" */, 5, &ic[2], __text + 1192 /* "=" */, 1, frcode, Arg(&__i1, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -917,7 +917,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 328520 /* "Data type" */, 9, &ic[3], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 328520 /* "Data type" */, 9, &ic[3], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -927,7 +927,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 328536 /* "Start time" */, 10, &dc[0], _text + 1192 /* "=" */, 1, first, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 328536 /* "Start time" */, 10, &dc[0], __text + 1192 /* "=" */, 1, first, Arg(&__d1, 0.0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -936,7 +936,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 328552 /* "Stop time" */, 9, &dc[1], _text + 1192 /* "=" */, 1, last, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 328552 /* "Stop time" */, 9, &dc[1], __text + 1192 /* "=" */, 1, last, Arg(&__d1, 0.0), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -946,13 +946,13 @@ public unsafe partial class TSpiceMain
         // Look up the data and compare it to what we put in.  We
         // expect an exact match.
         //
-        int _last3 = n_value;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = n_value;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
-            Assign(label, 80, _text + 328640 /* "Difference line number *, time *" */, 32);
+            Assign(label, 80, __text + 328640 /* "Difference line number *, time *" */, 32);
 
-            _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
-            _SpiceLib.REPMD(label, 80, _text + 84000 /* "*" */, 1, &tbuff[*i - 1], Arg(&_i1, 14), label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
+            _SpiceLib.REPMD(label, 80, __text + 84000 /* "*" */, 1, &tbuff[*i - 1], Arg(&__i1, 14), label, 80);
 
             _SpiceLib.SPKR01(handle, descr, &tbuff[*i - 1], t01rec);
 
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKAD(label, 80, &t01rec[0], _text + 1192 /* "=" */, 1, &dlbuff[*i * 71 - 71], Arg(&_i1, mdasz1), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 80, &t01rec[0], __text + 1192 /* "=" */, 1, &dlbuff[*i * 71 - 71], Arg(&__i1, mdasz1), Arg(&__d1, 0.0), ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
@@ -990,7 +990,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328680 /* "Create realistic data for a type 01 record." */, 43);
+        _TestUtil.TCASE(__text + 328680 /* "Create realistic data for a type 01 record." */, 43);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -999,12 +999,12 @@ public unsafe partial class TSpiceMain
         //
         // Start out with a generic SPK file.
         //
-        _TestUtil.TSTSPK(_text + 4312 /* SPK0 = "test.bsp" */, 8, Arg(&_i1, 0), han0);
+        _TestUtil.TSTSPK(__text + 4312 /* SPK0 = "test.bsp" */, 8, Arg(&__i1, 0), han0);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1025,16 +1025,16 @@ public unsafe partial class TSpiceMain
         *first = 0;
         *last = *first + (n_value - 1) * step_value;
 
-        Assign(segid, 80, _text + 328728 /* "Type 01 Jup Barycenter" */, 22);
+        Assign(segid, 80, __text + 328728 /* "Type 01 Jup Barycenter" */, 22);
 
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
-        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.FURNSH(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1042,19 +1042,19 @@ public unsafe partial class TSpiceMain
 
         t13rec[0] = (double)n_value;
 
-        int _last4 = n_value;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = n_value;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             et_value = *first + (*i - 1) * step_value;
 
             *et = et_value;
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, state, lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, state, lt);
             et_value = *et;
             *et = et_value;
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
@@ -1062,19 +1062,19 @@ public unsafe partial class TSpiceMain
 
             j_value = 2 + (*i - 1) * 6;
 
-            _SpiceLib.MOVED(state, Arg(&_i1, 6), &t13rec[j_value - 1]);
+            _SpiceLib.MOVED(state, Arg(&__i1, 6), &t13rec[j_value - 1]);
 
             j_value = 1 + (n_value * 6) + *i;
 
             t13rec[j_value - 1] = et_value;
         }
 
-        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.UNLOAD(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1087,7 +1087,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328752 /* "Create a type 01 record from a type 13 record." */, 46);
+        _TestUtil.TCASE(__text + 328752 /* "Create a type 01 record from a type 13 record." */, 46);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1099,7 +1099,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1109,7 +1109,7 @@ public unsafe partial class TSpiceMain
         // Create a type 01 record from the type 21 record we just
         // created.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, mdasz1), t01rec);
+        _SpiceLib.CLEARD(Arg(&__i1, mdasz1), t01rec);
 
         //
         // Copy the reference epoch.
@@ -1119,21 +1119,21 @@ public unsafe partial class TSpiceMain
         //
         // Copy the stepsize vector.
         //
-        _SpiceLib.MOVED(&t21rec[2], Arg(&_i1, maxt01), &t01rec[1]);
+        _SpiceLib.MOVED(&t21rec[2], Arg(&__i1, maxt01), &t01rec[1]);
 
         //
         // Copy the reference position and velocity.
         //
-        _SpiceLib.MOVED(&t21rec[27], Arg(&_i1, 6), &t01rec[16]);
+        _SpiceLib.MOVED(&t21rec[27], Arg(&__i1, 6), &t01rec[16]);
 
         //
         // Copy the difference table. Since each component of the type 21
         // difference table has a difference size from the corresponding
         // type 1 component, we must copy the components individually.
         //
-        _SpiceLib.MOVED(&t21rec[33], Arg(&_i1, maxt01), &t01rec[22]);
-        _SpiceLib.MOVED(&t21rec[58], Arg(&_i1, maxt01), &t01rec[37]);
-        _SpiceLib.MOVED(&t21rec[83], Arg(&_i1, maxt01), &t01rec[52]);
+        _SpiceLib.MOVED(&t21rec[33], Arg(&__i1, maxt01), &t01rec[22]);
+        _SpiceLib.MOVED(&t21rec[58], Arg(&__i1, maxt01), &t01rec[37]);
+        _SpiceLib.MOVED(&t21rec[83], Arg(&__i1, maxt01), &t01rec[52]);
 
         //
         // Don't copy the order parameters; set the parameters for
@@ -1148,7 +1148,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 328800 /* "Type 01 record created" */, 22, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 328800 /* "Type 01 record created" */, 22, found, Arg(&__i1, 1), ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1161,32 +1161,32 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328824 /* "Create a new SPK from a type 01 record." */, 39);
+        _TestUtil.TCASE(__text + 328824 /* "Create a new SPK from a type 01 record." */, 39);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
             *et = et_value;
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
             n_value = *n;
         }
 
-        _SpiceLib.SPKOPN(_text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18, _text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18, Arg(&_i1, 0), han2);
+        _SpiceLib.SPKOPN(__text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18, __text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18, Arg(&__i1, 0), han2);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1195,12 +1195,12 @@ public unsafe partial class TSpiceMain
         //
         // Note that our time buffer contains a single element.
         //
-        _SpiceLib.SPKW01(han2, body, center, frame, 32, first, last, segid, 80, Arg(&_i1, 1), &t01rec[0], last);
+        _SpiceLib.SPKW01(han2, body, center, frame, 32, first, last, segid, 80, Arg(&__i1, 1), &t01rec[0], last);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1211,7 +1211,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1230,36 +1230,36 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 328888 /* "Recover states from the type 01 segment." */, 40);
+        _TestUtil.TCASE(__text + 328888 /* "Recover states from the type 01 segment." */, 40);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
+        _SpiceLib.FURNSH(__text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        int _last5 = n_value;
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = n_value;
+        for (*i = 1; *i <= __last5; *i += 1)
         {
-            et_value = _SpiceLib.BRCKTD(Arg(&_d1, *first + (*i - 1) * step_value), first, last);
+            et_value = _SpiceLib.BRCKTD(Arg(&__d1, *first + (*i - 1) * step_value), first, last);
 
             *et = et_value;
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, state, lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, state, lt);
             et_value = *et;
             *et = et_value;
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
@@ -1267,49 +1267,49 @@ public unsafe partial class TSpiceMain
 
             j_value = 2 + (*i - 1) * 6;
 
-            _SpiceLib.MOVED(&t13rec[j_value - 1], Arg(&_i1, 6), xstate);
+            _SpiceLib.MOVED(&t13rec[j_value - 1], Arg(&__i1, 6), xstate);
 
-            Assign(label, 80, _text + 328936 /* "Position number *, time *" */, 25);
+            Assign(label, 80, __text + 328936 /* "Position number *, time *" */, 25);
 
-            _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
             *et = et_value;
-            _SpiceLib.REPMD(label, 80, _text + 84000 /* "*" */, 1, et, Arg(&_i1, 14), label, 80);
+            _SpiceLib.REPMD(label, 80, __text + 84000 /* "*" */, 1, et, Arg(&__i1, 14), label, 80);
             et_value = *et;
 
             *et = et_value;
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKAD(label, 80, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(label, 80, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
             n_value = *n;
 
-            Assign(label, 80, _text + 328968 /* "Velocity number *, time *" */, 25);
+            Assign(label, 80, __text + 328968 /* "Velocity number *, time *" */, 25);
 
-            _SpiceLib.REPMI(label, 80, _text + 84000 /* "*" */, 1, i, label, 80);
+            _SpiceLib.REPMI(label, 80, __text + 84000 /* "*" */, 1, i, label, 80);
             *et = et_value;
-            _SpiceLib.REPMD(label, 80, _text + 84000 /* "*" */, 1, et, Arg(&_i1, 14), label, 80);
+            _SpiceLib.REPMD(label, 80, __text + 84000 /* "*" */, 1, et, Arg(&__i1, 14), label, 80);
             et_value = *et;
 
             *et = et_value;
             *step = step_value;
             *j = j_value;
             *n = n_value;
-            _TestUtil.CHCKAD(label, 80, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(label, 80, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
             et_value = *et;
             step_value = *step;
             j_value = *j;
             n_value = *n;
         }
 
-        _SpiceLib.UNLOAD(_text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1325,7 +1325,7 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1336,18 +1336,18 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.DELFIL(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1358,18 +1358,18 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 328312 /* SPK1 = "spk_test_01_v1.bsp" */, 18);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
@@ -1380,18 +1380,18 @@ public unsafe partial class TSpiceMain
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 328864 /* SPK2 = "spk_test_01_v2.bsp" */, 18);
         *et = et_value;
         *step = step_value;
         *j = j_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et_value = *et;
         step_value = *step;
         j_value = *j;

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TISBOD()
     {
-        byte* _state = _stateMemory.Allocate(1796992);
-        int* first = (int*)(_state + 20300);
+        byte* __state = _stateMemory.Allocate(1796992);
+        int* first = (int*)(__state + 20300);
         first[0] = 1;
-        _state_TISBOD = _state;
-        return _state;
+        _state_TISBOD = __state;
+        return __state;
     }
 
     // $Procedure TISBOD ( Transformation, inertial state to bodyfixed )
@@ -914,109 +914,109 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxbod = 157;
         const int pck = 2;
         const int mxpoly = 3;
         const int mxphas = 4;
         const int maxang = 200;
-        byte* _state = _state_TISBOD;
-        if (_state == null)
+        byte* __state = _state_TISBOD;
+        if (__state == null)
         {
-            _state = _load_TISBOD();
+            __state = _load_TISBOD();
         }
-        byte* dtype = _state + 0;
-        byte* errmsg = _state + 8;
-        byte* fixfrm = _state + 1848;
-        byte* item = _state + 1880;
-        byte* item2 = _state + 1912;
-        byte* timstr = _state + 1944;
-        double* ac = (double*)(_state + 1984);
-        double* costh = (double*)(_state + 3584);
-        double* d = (double*)(_state + 5184);
-        double* dc = (double*)(_state + 5192);
-        double* dcoef = (double*)(_state + 6792);
-        double* dcosth = (double*)(_state + 6816);
-        double* ddec = (double*)(_state + 8416);
-        double* ddelta = (double*)(_state + 8424);
-        double* dec = (double*)(_state + 8432);
-        double* delta = (double*)(_state + 8440);
-        double* dphi = (double*)(_state + 8448);
-        double* dpval = (double*)(_state + 8456);
-        double* dra = (double*)(_state + 8464);
-        double* dsinth = (double*)(_state + 8472);
-        double* dtipm = (double*)(_state + 10072);
-        double* dtheta = (double*)(_state + 10144);
-        double* dw = (double*)(_state + 10152);
-        double* eulsta = (double*)(_state + 10160);
-        double* epoch = (double*)(_state + 10208);
-        double* pckepc = (double*)(_state + 10216);
-        double* phi = (double*)(_state + 10224);
-        double* ra = (double*)(_state + 10232);
-        double* rcoef = (double*)(_state + 10240);
-        double* req2pc = (double*)(_state + 10264);
-        double* sinth = (double*)(_state + 10336);
-        double* t = (double*)(_state + 11936);
-        double* tc = (double*)(_state + 11944);
-        double* td = (double*)(_state + 11952);
-        double* tcoef = (double*)(_state + 11960);
-        double* tipm = (double*)(_state + 18360);
-        double* theta = (double*)(_state + 18432);
-        double* tmpepc = (double*)(_state + 18440);
-        double* w = (double*)(_state + 18448);
-        double* wc = (double*)(_state + 18456);
-        double* wcoef = (double*)(_state + 20056);
-        double* xdtipm = (double*)(_state + 20080);
-        double* xtipm = (double*)(_state + 20152);
-        int* cent = (int*)(_state + 20224);
-        int* deg = (int*)(_state + 20228);
-        int* dim = (int*)(_state + 20232);
-        int* frcode = (int*)(_state + 20236);
-        int* i = (int*)(_state + 20240);
-        int* j = (int*)(_state + 20244);
-        int* j2code = (int*)(_state + 20248);
-        int* k = (int*)(_state + 20252);
-        int* l = (int*)(_state + 20256);
-        int* m = (int*)(_state + 20260);
-        int* na = (int*)(_state + 20264);
-        int* nd = (int*)(_state + 20268);
-        int* nphase = (int*)(_state + 20272);
-        int* nphsco = (int*)(_state + 20276);
-        int* ntheta = (int*)(_state + 20280);
-        int* nw = (int*)(_state + 20284);
-        int* pcref = (int*)(_state + 20288);
-        int* refid = (int*)(_state + 20292);
-        int* reqref = (int*)(_state + 20296);
-        int* first = (int*)(_state + 20300);
-        int* found = (int*)(_state + 20304);
-        int* found2 = (int*)(_state + 20308);
-        int* pulctr = (int*)(_state + 20312);
-        int* update = (int*)(_state + 20320);
-        int* bidlst = (int*)(_state + 20324);
-        int* bidpol = (int*)(_state + 20952);
-        int* bidids = (int*)(_state + 21604);
-        double* bac = (double*)(_state + 22232);
-        double* bdc = (double*)(_state + 273432);
-        double* bdcoef = (double*)(_state + 524632);
-        double* bpckep = (double*)(_state + 528400);
-        double* brcoef = (double*)(_state + 529656);
-        double* btcoef = (double*)(_state + 533424);
-        double* bwc = (double*)(_state + 1538224);
-        double* bwcoef = (double*)(_state + 1789424);
-        int* bna = (int*)(_state + 1793192);
-        int* bnd = (int*)(_state + 1793820);
-        int* bnphas = (int*)(_state + 1794448);
-        int* bnphco = (int*)(_state + 1795076);
-        int* bnw = (int*)(_state + 1795704);
-        int* bpcref = (int*)(_state + 1796332);
-        double* sintmp = (double*)(_state + 1796960);
-        double* costmp = (double*)(_state + 1796968);
-        int* at = (int*)(_state + 1796976);
-        int* avail = (int*)(_state + 1796980);
-        int* @new = (int*)(_state + 1796984);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* dtype = __state + 0;
+        byte* errmsg = __state + 8;
+        byte* fixfrm = __state + 1848;
+        byte* item = __state + 1880;
+        byte* item2 = __state + 1912;
+        byte* timstr = __state + 1944;
+        double* ac = (double*)(__state + 1984);
+        double* costh = (double*)(__state + 3584);
+        double* d = (double*)(__state + 5184);
+        double* dc = (double*)(__state + 5192);
+        double* dcoef = (double*)(__state + 6792);
+        double* dcosth = (double*)(__state + 6816);
+        double* ddec = (double*)(__state + 8416);
+        double* ddelta = (double*)(__state + 8424);
+        double* dec = (double*)(__state + 8432);
+        double* delta = (double*)(__state + 8440);
+        double* dphi = (double*)(__state + 8448);
+        double* dpval = (double*)(__state + 8456);
+        double* dra = (double*)(__state + 8464);
+        double* dsinth = (double*)(__state + 8472);
+        double* dtipm = (double*)(__state + 10072);
+        double* dtheta = (double*)(__state + 10144);
+        double* dw = (double*)(__state + 10152);
+        double* eulsta = (double*)(__state + 10160);
+        double* epoch = (double*)(__state + 10208);
+        double* pckepc = (double*)(__state + 10216);
+        double* phi = (double*)(__state + 10224);
+        double* ra = (double*)(__state + 10232);
+        double* rcoef = (double*)(__state + 10240);
+        double* req2pc = (double*)(__state + 10264);
+        double* sinth = (double*)(__state + 10336);
+        double* t = (double*)(__state + 11936);
+        double* tc = (double*)(__state + 11944);
+        double* td = (double*)(__state + 11952);
+        double* tcoef = (double*)(__state + 11960);
+        double* tipm = (double*)(__state + 18360);
+        double* theta = (double*)(__state + 18432);
+        double* tmpepc = (double*)(__state + 18440);
+        double* w = (double*)(__state + 18448);
+        double* wc = (double*)(__state + 18456);
+        double* wcoef = (double*)(__state + 20056);
+        double* xdtipm = (double*)(__state + 20080);
+        double* xtipm = (double*)(__state + 20152);
+        int* cent = (int*)(__state + 20224);
+        int* deg = (int*)(__state + 20228);
+        int* dim = (int*)(__state + 20232);
+        int* frcode = (int*)(__state + 20236);
+        int* i = (int*)(__state + 20240);
+        int* j = (int*)(__state + 20244);
+        int* j2code = (int*)(__state + 20248);
+        int* k = (int*)(__state + 20252);
+        int* l = (int*)(__state + 20256);
+        int* m = (int*)(__state + 20260);
+        int* na = (int*)(__state + 20264);
+        int* nd = (int*)(__state + 20268);
+        int* nphase = (int*)(__state + 20272);
+        int* nphsco = (int*)(__state + 20276);
+        int* ntheta = (int*)(__state + 20280);
+        int* nw = (int*)(__state + 20284);
+        int* pcref = (int*)(__state + 20288);
+        int* refid = (int*)(__state + 20292);
+        int* reqref = (int*)(__state + 20296);
+        int* first = (int*)(__state + 20300);
+        int* found = (int*)(__state + 20304);
+        int* found2 = (int*)(__state + 20308);
+        int* pulctr = (int*)(__state + 20312);
+        int* update = (int*)(__state + 20320);
+        int* bidlst = (int*)(__state + 20324);
+        int* bidpol = (int*)(__state + 20952);
+        int* bidids = (int*)(__state + 21604);
+        double* bac = (double*)(__state + 22232);
+        double* bdc = (double*)(__state + 273432);
+        double* bdcoef = (double*)(__state + 524632);
+        double* bpckep = (double*)(__state + 528400);
+        double* brcoef = (double*)(__state + 529656);
+        double* btcoef = (double*)(__state + 533424);
+        double* bwc = (double*)(__state + 1538224);
+        double* bwcoef = (double*)(__state + 1789424);
+        int* bna = (int*)(__state + 1793192);
+        int* bnd = (int*)(__state + 1793820);
+        int* bnphas = (int*)(__state + 1794448);
+        int* bnphco = (int*)(__state + 1795076);
+        int* bnw = (int*)(__state + 1795704);
+        int* bpcref = (int*)(__state + 1796332);
+        double* sintmp = (double*)(__state + 1796960);
+        double* costmp = (double*)(__state + 1796968);
+        int* at = (int*)(__state + 1796976);
+        int* avail = (int*)(__state + 1796980);
+        int* @new = (int*)(__state + 1796984);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double d_value = *d;
         double ddec_value = *ddec;
@@ -1082,7 +1082,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 141104 /* "TISBOD" */, 6);
+        CHKIN(__text + 141104 /* "TISBOD" */, 6);
 
         //
         // Perform any needed first pass initializations.
@@ -1097,12 +1097,12 @@ public unsafe partial class SpiceLib
             //
             // Initialize kernel POOL frame hashes.
             //
-            ZZHSIINI(Arg(&_i1, maxbod), bidlst, bidpol);
+            ZZHSIINI(Arg(&__i1, maxbod), bidlst, bidpol);
 
             //
             // Get the code for the J2000 frame.
             //
-            IRFNUM(_text + 2944 /* "J2000" */, 5, j2code);
+            IRFNUM(__text + 2944 /* "J2000" */, 5, j2code);
 
             //
             // Set seconds per day and per century.
@@ -1135,7 +1135,7 @@ public unsafe partial class SpiceLib
 
             if (*update != 0)
             {
-                ZZHSIINI(Arg(&_i1, maxbod), bidlst, bidpol);
+                ZZHSIINI(Arg(&__i1, maxbod), bidlst, bidpol);
             }
 
             //
@@ -1161,8 +1161,8 @@ public unsafe partial class SpiceLib
                 // error; we want to issue the error signal locally, with a
                 // better error message.
                 //
-                Assign(item, 32, _text + 38944 /* "BODY#_PM" */, 8);
-                REPMI(item, 32, _text + 992 /* "#" */, 1, body, item, 32);
+                Assign(item, 32, __text + 38944 /* "BODY#_PM" */, 8);
+                REPMI(item, 32, __text + 992 /* "#" */, 1, body, item, 32);
                 DTPOOL(item, 32, found, nw, dtype, 1);
 
                 if (!(*found != 0))
@@ -1178,10 +1178,10 @@ public unsafe partial class SpiceLib
                     // really identified by a PCK frame class ID code, though
                     // most of the documentation just calls it a body ID code.
                     //
-                    CCIFRM(Arg(&_i1, pck), body, frcode, fixfrm, 32, cent, found);
+                    CCIFRM(Arg(&__i1, pck), body, frcode, fixfrm, 32, cent, found);
                     ETCAL(et, timstr, 35);
 
-                    Assign(errmsg, 1840, _text + 141112 /* "PCK data required to compute the orientation of the # # for epoch # TDB were not found. If these data were to be provided by a binary PCK file, then it is possible that the PCK file does not have coverage for the specified body-fixed frame at the time of interest. If the data were to be provided by a text PCK file, then possibly the file does not contain data for the specified body-fixed frame. In either case it is possible that a required PCK file was not loaded at all." */, 475);
+                    Assign(errmsg, 1840, __text + 141112 /* "PCK data required to compute the orientation of the # # for epoch # TDB were not found. If these data were to be provided by a binary PCK file, then it is possible that the PCK file does not have coverage for the specified body-fixed frame at the time of interest. If the data were to be provided by a text PCK file, then possibly the file does not contain data for the specified body-fixed frame. In either case it is possible that a required PCK file was not loaded at all." */, 475);
 
                     //
                     // Fill in the variable data in the error message.
@@ -1193,9 +1193,9 @@ public unsafe partial class SpiceLib
                         // frame.
                         //
                         SETMSG(errmsg, 1840);
-                        ERRCH(_text + 992 /* "#" */, 1, _text + 141592 /* "body-fixed frame" */, 16);
-                        ERRCH(_text + 992 /* "#" */, 1, fixfrm, 32);
-                        ERRCH(_text + 992 /* "#" */, 1, timstr, 35);
+                        ERRCH(__text + 992 /* "#" */, 1, __text + 141592 /* "body-fixed frame" */, 16);
+                        ERRCH(__text + 992 /* "#" */, 1, fixfrm, 32);
+                        ERRCH(__text + 992 /* "#" */, 1, timstr, 35);
                     }
                     else
                     {
@@ -1204,17 +1204,17 @@ public unsafe partial class SpiceLib
                         // body-fixed frame, most likely due to a missing
                         // frame kernel.
                         //
-                        SUFFIX(_text + 992 /* "#" */, 1, Arg(&_i1, 1), errmsg, 1840);
+                        SUFFIX(__text + 992 /* "#" */, 1, Arg(&__i1, 1), errmsg, 1840);
                         SETMSG(errmsg, 1840);
-                        ERRCH(_text + 992 /* "#" */, 1, _text + 141616 /* "body-fixed frame associated with the ID code" */, 44);
-                        ERRINT(_text + 992 /* "#" */, 1, body);
-                        ERRCH(_text + 992 /* "#" */, 1, timstr, 35);
-                        ERRCH(_text + 992 /* "#" */, 1, _text + 141664 /* "Also, a frame kernel defining the body-fixed frame associated with body # may need to be loaded." */, 96);
-                        ERRINT(_text + 992 /* "#" */, 1, body);
+                        ERRCH(__text + 992 /* "#" */, 1, __text + 141616 /* "body-fixed frame associated with the ID code" */, 44);
+                        ERRINT(__text + 992 /* "#" */, 1, body);
+                        ERRCH(__text + 992 /* "#" */, 1, timstr, 35);
+                        ERRCH(__text + 992 /* "#" */, 1, __text + 141664 /* "Also, a frame kernel defining the body-fixed frame associated with body # may need to be loaded." */, 96);
+                        ERRINT(__text + 992 /* "#" */, 1, body);
                     }
 
-                    SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                    CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                    SIGERR(__text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
+                    CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                     *d = d_value;
                     *ddec = ddec_value;
                     *dec = dec_value;
@@ -1264,17 +1264,17 @@ public unsafe partial class SpiceLib
                 // Look for both forms of the JED epoch kernel variable. At
                 // most one is allowed to be present.
                 //
-                Assign(item, 32, _text + 2968 /* "BODY#_CONSTANTS_JED_EPOCH" */, 25);
-                REPMI(item, 32, _text + 992 /* "#" */, 1, refid, item, 32);
+                Assign(item, 32, __text + 2968 /* "BODY#_CONSTANTS_JED_EPOCH" */, 25);
+                REPMI(item, 32, __text + 992 /* "#" */, 1, refid, item, 32);
 
-                Assign(item2, 32, _text + 3000 /* "BODY#_CONSTS_JED_EPOCH" */, 22);
-                REPMI(item2, 32, _text + 992 /* "#" */, 1, refid, item2, 32);
+                Assign(item2, 32, __text + 3000 /* "BODY#_CONSTS_JED_EPOCH" */, 22);
+                REPMI(item2, 32, __text + 992 /* "#" */, 1, refid, item2, 32);
 
-                GDPOOL(item, 32, Arg(&_i1, 1), Arg(&_i2, 1), dim, pckepc, found);
+                GDPOOL(item, 32, Arg(&__i1, 1), Arg(&__i2, 1), dim, pckepc, found);
 
                 if (!(*found != 0))
                 {
-                    GDPOOL(item2, 32, Arg(&_i1, 1), Arg(&_i2, 1), dim, pckepc, found2);
+                    GDPOOL(item2, 32, Arg(&__i1, 1), Arg(&__i2, 1), dim, pckepc, found2);
 
                     if (!(*found2 != 0))
                     {
@@ -1290,11 +1290,11 @@ public unsafe partial class SpiceLib
 
                     if (*found2 != 0)
                     {
-                        SETMSG(_text + 3024 /* "Both kernel variables # and # are present in the kernel pool. At most one form of the kernel variable name may be present." */, 122);
-                        ERRCH(_text + 992 /* "#" */, 1, item, 32);
-                        ERRCH(_text + 992 /* "#" */, 1, item2, 32);
-                        SIGERR(_text + 3152 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25);
-                        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                        SETMSG(__text + 3024 /* "Both kernel variables # and # are present in the kernel pool. At most one form of the kernel variable name may be present." */, 122);
+                        ERRCH(__text + 992 /* "#" */, 1, item, 32);
+                        ERRCH(__text + 992 /* "#" */, 1, item2, 32);
+                        SIGERR(__text + 3152 /* "SPICE(COMPETINGEPOCHSPEC)" */, 25);
+                        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                         *d = d_value;
                         *ddec = ddec_value;
                         *dec = dec_value;
@@ -1331,18 +1331,18 @@ public unsafe partial class SpiceLib
                 // frame is specified by a code recognized by CHGIRF. The
                 // default frame is J2000, symbolized by the code J2CODE.
                 //
-                Assign(item, 32, _text + 3184 /* "BODY#_CONSTANTS_REF_FRAME" */, 25);
-                REPMI(item, 32, _text + 992 /* "#" */, 1, refid, item, 32);
+                Assign(item, 32, __text + 3184 /* "BODY#_CONSTANTS_REF_FRAME" */, 25);
+                REPMI(item, 32, __text + 992 /* "#" */, 1, refid, item, 32);
 
-                Assign(item2, 32, _text + 3216 /* "BODY#_CONSTS_REF_FRAME" */, 22);
-                REPMI(item2, 32, _text + 992 /* "#" */, 1, refid, item2, 32);
+                Assign(item2, 32, __text + 3216 /* "BODY#_CONSTS_REF_FRAME" */, 22);
+                REPMI(item2, 32, __text + 992 /* "#" */, 1, refid, item2, 32);
 
-                REPMI(item, 32, _text + 992 /* "#" */, 1, refid, item, 32);
-                GIPOOL(item, 32, Arg(&_i1, 1), Arg(&_i2, 1), dim, pcref, found);
+                REPMI(item, 32, __text + 992 /* "#" */, 1, refid, item, 32);
+                GIPOOL(item, 32, Arg(&__i1, 1), Arg(&__i2, 1), dim, pcref, found);
 
                 if (!(*found != 0))
                 {
-                    GIPOOL(item2, 32, Arg(&_i1, 1), Arg(&_i2, 1), dim, pcref, found);
+                    GIPOOL(item2, 32, Arg(&__i1, 1), Arg(&__i2, 1), dim, pcref, found);
 
                     if (!(*found != 0))
                     {
@@ -1358,11 +1358,11 @@ public unsafe partial class SpiceLib
 
                     if (*found != 0)
                     {
-                        SETMSG(_text + 3024 /* "Both kernel variables # and # are present in the kernel pool. At most one form of the kernel variable name may be present." */, 122);
-                        ERRCH(_text + 992 /* "#" */, 1, item, 32);
-                        ERRCH(_text + 992 /* "#" */, 1, item2, 32);
-                        SIGERR(_text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
-                        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                        SETMSG(__text + 3024 /* "Both kernel variables # and # are present in the kernel pool. At most one form of the kernel variable name may be present." */, 122);
+                        ERRCH(__text + 992 /* "#" */, 1, item, 32);
+                        ERRCH(__text + 992 /* "#" */, 1, item2, 32);
+                        SIGERR(__text + 3240 /* "SPICE(COMPETINGFRAMESPEC)" */, 25);
+                        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                         *d = d_value;
                         *ddec = ddec_value;
                         *dec = dec_value;
@@ -1399,15 +1399,15 @@ public unsafe partial class SpiceLib
                 // the RA and Dec of the pole, and for the rotation of the
                 // Prime Meridian.
                 //
-                Assign(item, 32, _text + 3272 /* "POLE_RA" */, 7);
-                CLEARD(Arg(&_i1, mxpoly), rcoef);
+                Assign(item, 32, __text + 3272 /* "POLE_RA" */, 7);
+                CLEARD(Arg(&__i1, mxpoly), rcoef);
                 *na = na_value;
-                BODVCD(body, item, 32, Arg(&_i1, mxpoly), na, rcoef);
+                BODVCD(body, item, 32, Arg(&__i1, mxpoly), na, rcoef);
                 na_value = *na;
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                    CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                     *d = d_value;
                     *ddec = ddec_value;
                     *dec = dec_value;
@@ -1438,15 +1438,15 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                Assign(item, 32, _text + 3280 /* "POLE_DEC" */, 8);
-                CLEARD(Arg(&_i1, mxpoly), dcoef);
+                Assign(item, 32, __text + 3280 /* "POLE_DEC" */, 8);
+                CLEARD(Arg(&__i1, mxpoly), dcoef);
                 *nd = nd_value;
-                BODVCD(body, item, 32, Arg(&_i1, mxpoly), nd, dcoef);
+                BODVCD(body, item, 32, Arg(&__i1, mxpoly), nd, dcoef);
                 nd_value = *nd;
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                    CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                     *d = d_value;
                     *ddec = ddec_value;
                     *dec = dec_value;
@@ -1477,13 +1477,13 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                Assign(item, 32, _text + 3296 /* "PM" */, 2);
-                CLEARD(Arg(&_i1, mxpoly), wcoef);
-                BODVCD(body, item, 32, Arg(&_i1, mxpoly), nw, wcoef);
+                Assign(item, 32, __text + 3296 /* "PM" */, 2);
+                CLEARD(Arg(&__i1, mxpoly), wcoef);
+                BODVCD(body, item, 32, Arg(&__i1, mxpoly), nw, wcoef);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                    CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                     *d = d_value;
                     *ddec = ddec_value;
                     *dec = dec_value;
@@ -1525,31 +1525,31 @@ public unsafe partial class SpiceLib
                 nd_value = 0;
                 *nw = 0;
 
-                Assign(item, 32, _text + 3304 /* "NUT_PREC_ANGLES" */, 15);
+                Assign(item, 32, __text + 3304 /* "NUT_PREC_ANGLES" */, 15);
 
                 if (BODFND(refid, item, 32))
                 {
                     // Find out whether the maximum phase angle degree
                     // has been explicitly set.
                     //
-                    Assign(item2, 32, _text + 3320 /* "MAX_PHASE_DEGREE" */, 16);
+                    Assign(item2, 32, __text + 3320 /* "MAX_PHASE_DEGREE" */, 16);
 
                     if (BODFND(refid, item2, 32))
                     {
-                        BODVCD(refid, item2, 32, Arg(&_i1, 1), dim, dpval);
+                        BODVCD(refid, item2, 32, Arg(&__i1, 1), dim, dpval);
 
                         deg_value = Nint(*dpval);
 
                         if ((deg_value < 1) || (deg_value > mxphas - 1))
                         {
-                            SETMSG(_text + 3344 /* "Maximum phase angle degree for body # must be in the range 1:# but was #." */, 73);
-                            ERRINT(_text + 992 /* "#" */, 1, refid);
-                            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, mxphas - 1));
+                            SETMSG(__text + 3344 /* "Maximum phase angle degree for body # must be in the range 1:# but was #." */, 73);
+                            ERRINT(__text + 992 /* "#" */, 1, refid);
+                            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, mxphas - 1));
                             *deg = deg_value;
-                            ERRINT(_text + 992 /* "#" */, 1, deg);
+                            ERRINT(__text + 992 /* "#" */, 1, deg);
                             deg_value = *deg;
-                            SIGERR(_text + 3424 /* "SPICE(DEGREEOUTOFRANGE)" */, 23);
-                            CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                            SIGERR(__text + 3424 /* "SPICE(DEGREEOUTOFRANGE)" */, 23);
+                            CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                             *d = d_value;
                             *ddec = ddec_value;
                             *dec = dec_value;
@@ -1601,11 +1601,11 @@ public unsafe partial class SpiceLib
                     // loaded, but we will need the actual limit on the second
                     // dimension. That is --- NTHETA / NPHSCO.
                     //
-                    BODVCD(refid, item, 32, Arg(&_i1, maxang * mxphas), ntheta, tcoef);
+                    BODVCD(refid, item, 32, Arg(&__i1, maxang * mxphas), ntheta, tcoef);
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                         *d = d_value;
                         *ddec = ddec_value;
                         *dec = dec_value;
@@ -1647,17 +1647,17 @@ public unsafe partial class SpiceLib
                 // the pole. NA is the number of Ascension coefficients. AC
                 // are the Ascension coefficients.
                 //
-                Assign(item, 32, _text + 3448 /* "NUT_PREC_RA" */, 11);
+                Assign(item, 32, __text + 3448 /* "NUT_PREC_RA" */, 11);
 
                 if (BODFND(body, item, 32))
                 {
                     *na = na_value;
-                    BODVCD(body, item, 32, Arg(&_i1, maxang), na, ac);
+                    BODVCD(body, item, 32, Arg(&__i1, maxang), na, ac);
                     na_value = *na;
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                         *d = d_value;
                         *ddec = ddec_value;
                         *dec = dec_value;
@@ -1694,17 +1694,17 @@ public unsafe partial class SpiceLib
                 // pole. ND is the number of Declination coefficients. DC are
                 // the Declination coefficients.
                 //
-                Assign(item, 32, _text + 3464 /* "NUT_PREC_DEC" */, 12);
+                Assign(item, 32, __text + 3464 /* "NUT_PREC_DEC" */, 12);
 
                 if (BODFND(body, item, 32))
                 {
                     *nd = nd_value;
-                    BODVCD(body, item, 32, Arg(&_i1, maxang), nd, dc);
+                    BODVCD(body, item, 32, Arg(&__i1, maxang), nd, dc);
                     nd_value = *nd;
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                         *d = d_value;
                         *ddec = ddec_value;
                         *dec = dec_value;
@@ -1740,15 +1740,15 @@ public unsafe partial class SpiceLib
                 // Finally look up the prime meridian nutations. NW is the
                 // number of coefficients. WC is the array of coefficients.
                 //
-                Assign(item, 32, _text + 3480 /* "NUT_PREC_PM" */, 11);
+                Assign(item, 32, __text + 3480 /* "NUT_PREC_PM" */, 11);
 
                 if (BODFND(body, item, 32))
                 {
-                    BODVCD(body, item, 32, Arg(&_i1, maxang), nw, wc);
+                    BODVCD(body, item, 32, Arg(&__i1, maxang), nw, wc);
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                         *d = d_value;
                         *ddec = ddec_value;
                         *dec = dec_value;
@@ -1787,15 +1787,15 @@ public unsafe partial class SpiceLib
                 //
                 if (Math.Max(Math.Max(na_value, nd_value), *nw) > nphase_value)
                 {
-                    SETMSG(_text + 141800 /* "Insufficient number of nutation/precession angles for body * at time #. Number of angles is #; number required is #." */, 116);
-                    ERRINT(_text + 600 /* "*" */, 1, body);
-                    ERRDP(_text + 992 /* "#" */, 1, et);
+                    SETMSG(__text + 141800 /* "Insufficient number of nutation/precession angles for body * at time #. Number of angles is #; number required is #." */, 116);
+                    ERRINT(__text + 600 /* "*" */, 1, body);
+                    ERRDP(__text + 992 /* "#" */, 1, et);
                     *nphase = nphase_value;
-                    ERRINT(_text + 992 /* "#" */, 1, nphase);
+                    ERRINT(__text + 992 /* "#" */, 1, nphase);
                     nphase_value = *nphase;
-                    ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, Math.Max(Math.Max(na_value, nd_value), *nw)));
-                    SIGERR(_text + 3568 /* "SPICE(INSUFFICIENTANGLES)" */, 25);
-                    CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                    ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, Math.Max(Math.Max(na_value, nd_value), *nw)));
+                    SIGERR(__text + 3568 /* "SPICE(INSUFFICIENTANGLES)" */, 25);
+                    CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                     *d = d_value;
                     *ddec = ddec_value;
                     *dec = dec_value;
@@ -1834,7 +1834,7 @@ public unsafe partial class SpiceLib
                 ZZHSIAVL(bidpol, avail);
                 if (*avail <= 0)
                 {
-                    ZZHSIINI(Arg(&_i1, maxbod), bidlst, bidpol);
+                    ZZHSIINI(Arg(&__i1, maxbod), bidlst, bidpol);
                 }
 
                 //
@@ -1851,13 +1851,13 @@ public unsafe partial class SpiceLib
                 bnd[at_value - 1] = nd_value;
                 bnw[at_value - 1] = *nw;
 
-                MOVED(&rcoef[0], Arg(&_i1, mxpoly), &brcoef[at_value * 3 - 3]);
-                MOVED(&dcoef[0], Arg(&_i1, mxpoly), &bdcoef[at_value * 3 - 3]);
-                MOVED(&wcoef[0], Arg(&_i1, mxpoly), &bwcoef[at_value * 3 - 3]);
-                MOVED(&tcoef[0], Arg(&_i1, maxang * nphsco_value), &btcoef[at_value * 800 - 800]);
-                MOVED(&ac[0], Arg(&_i1, maxang), &bac[at_value * 200 - 200]);
-                MOVED(&dc[0], Arg(&_i1, maxang), &bdc[at_value * 200 - 200]);
-                MOVED(&wc[0], Arg(&_i1, maxang), &bwc[at_value * 200 - 200]);
+                MOVED(&rcoef[0], Arg(&__i1, mxpoly), &brcoef[at_value * 3 - 3]);
+                MOVED(&dcoef[0], Arg(&__i1, mxpoly), &bdcoef[at_value * 3 - 3]);
+                MOVED(&wcoef[0], Arg(&__i1, mxpoly), &bwcoef[at_value * 3 - 3]);
+                MOVED(&tcoef[0], Arg(&__i1, maxang * nphsco_value), &btcoef[at_value * 800 - 800]);
+                MOVED(&ac[0], Arg(&__i1, maxang), &bac[at_value * 200 - 200]);
+                MOVED(&dc[0], Arg(&__i1, maxang), &bdc[at_value * 200 - 200]);
+                MOVED(&wc[0], Arg(&__i1, maxang), &bwc[at_value * 200 - 200]);
             }
 
             //
@@ -1888,8 +1888,8 @@ public unsafe partial class SpiceLib
             // Compute the nutations and librations (and their derivatives)
             // as appropriate.
             //
-            int _last1 = bnphas[at_value - 1];
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = bnphas[at_value - 1];
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 if (bnphco[at_value - 1] == 2)
                 {
@@ -1912,8 +1912,8 @@ public unsafe partial class SpiceLib
                     //
                     theta_value = 0.0;
 
-                    int _last2 = bnphco[at_value - 1];
-                    for (j_value = 1; j_value <= _last2; j_value += 1)
+                    int __last2 = bnphco[at_value - 1];
+                    for (j_value = 1; j_value <= __last2; j_value += 1)
                     {
                         //
                         // K is the start index for the coefficients of the
@@ -1931,8 +1931,8 @@ public unsafe partial class SpiceLib
 
                     dtheta_value = btcoef[m_value + at_value * 800 - 801] / t_value;
 
-                    int _last3 = bnphco[at_value - 1];
-                    for (j_value = 3; j_value <= _last3; j_value += 1)
+                    int __last3 = bnphco[at_value - 1];
+                    for (j_value = 3; j_value <= __last3; j_value += 1)
                     {
                         k_value = j_value + bnphco[at_value - 1] * (i_value - 1);
                         l_value = j_value - 1;
@@ -1992,7 +1992,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                 *d = d_value;
                 *ddec = ddec_value;
                 *dec = dec_value;
@@ -2048,7 +2048,7 @@ public unsafe partial class SpiceLib
             //    |       :      |
             //     -            -
             //
-            EUL2XF(eulsta, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tsipm);
+            EUL2XF(eulsta, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tsipm);
         }
 
         //
@@ -2068,7 +2068,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+                CHKOUT(__text + 141104 /* "TISBOD" */, 6);
                 *d = d_value;
                 *ddec = ddec_value;
                 *dec = dec_value;
@@ -2140,7 +2140,7 @@ public unsafe partial class SpiceLib
         //
         // That's all folks. Check out and get out.
         //
-        CHKOUT(_text + 141104 /* "TISBOD" */, 6);
+        CHKOUT(__text + 141104 /* "TISBOD" */, 6);
         *d = d_value;
         *ddec = ddec_value;
         *dec = dec_value;

@@ -83,33 +83,33 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double angle1 = 0;
         double angle = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[960];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[960];
+            __locals = __onStack;
         }
-        double* axis = (double*)_locals;
-        double* cmat = (double*)(_locals + 24);
+        double* axis = (double*)__locals;
+        double* cmat = (double*)(__locals + 24);
         double dangl1 = 0;
         double m = 0;
-        double* resx = (double*)(_locals + 96);
+        double* resx = (double*)(__locals + 96);
         double s = 0;
-        double* xf = (double*)(_locals + 384);
-        double* xform = (double*)(_locals + 672);
+        double* xf = (double*)(__locals + 384);
+        double* xform = (double*)(__locals + 672);
         int i = 0;
         int j = 0;
         int k = 0;
         int samfrm = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segno_value = *segno;
         int mnsgno_value = *mnsgno;
@@ -120,7 +120,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 632896 /* "T_GENC06" */, 8);
+        _SpiceLib.CHKIN(__text + 632896 /* "T_GENC06" */, 8);
 
         //
         // We'll construct a sequence of C-matrices and angular velocities
@@ -128,7 +128,7 @@ public unsafe partial class TSpiceMain
         // designated by IREF. Those rotations and corresponding angular
         // velocities will be transformed to the requested output frame.
         //
-        samfrm = _SpiceLib.EQSTR(_text /* IREF = "J2000" */, 5, frame, frame_len) ? 1 : 0;
+        samfrm = _SpiceLib.EQSTR(__text /* IREF = "J2000" */, 5, frame, frame_len) ? 1 : 0;
 
         //
         // Below we define some parameters used for rotation angle
@@ -146,7 +146,7 @@ public unsafe partial class TSpiceMain
         //
         // AXIS is the rotation axis in the J2000 frame.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), axis);
 
         //
         // ANGLE1 is the base angle used to generate all of the rotation
@@ -158,8 +158,8 @@ public unsafe partial class TSpiceMain
 
         angle1 = Math.Pow(_SpiceLib.DPR(), (1.0 / (s * segno_value + m * mnsgno_value + 100000)));
 
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             j = begrec_value - 1 + i;
 
@@ -167,7 +167,7 @@ public unsafe partial class TSpiceMain
 
             angle = Math.Pow(angle1, (s * segno_value + m * mnsgno_value + j));
 
-            _SpiceLib.AXISAR(axis, Arg(&_d1, -angle), cmat);
+            _SpiceLib.AXISAR(axis, Arg(&__d1, -angle), cmat);
 
             //
             // Create an angular velocity vector that is roughly consistent
@@ -195,20 +195,20 @@ public unsafe partial class TSpiceMain
             //
             if (!(samfrm != 0))
             {
-                _SpiceLib.SXFORM(frame, frame_len, _text /* IREF = "J2000" */, 5, &epochs[i - 1], xform);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.SXFORM(frame, frame_len, __text /* IREF = "J2000" */, 5, &epochs[i - 1], xform);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.RAV2XF(cmat, &avvs[i * 3 - 3], xf);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _SpiceLib.MXMG(xf, xform, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), resx);
+                _SpiceLib.MXMG(xf, xform, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), resx);
 
                 _SpiceLib.XF2RAV(resx, cmat, &avvs[i * 3 - 3]);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
 
             _SpiceLib.M2Q(cmat, &quats[i * 4 - 4]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (quats[i * 4 - 4] < 0.0)
             {
@@ -219,7 +219,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 632896 /* "T_GENC06" */, 8);
+        _SpiceLib.CHKOUT(__text + 632896 /* "T_GENC06" */, 8);
         return;
     }
 
@@ -227,14 +227,14 @@ public unsafe partial class TSpiceMain
     private void _T_GENC06_scoped(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
     {
         // T_GENC06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_GENC06_core(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

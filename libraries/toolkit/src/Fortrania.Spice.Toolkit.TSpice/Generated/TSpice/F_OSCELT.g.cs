@@ -169,7 +169,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nargp = 8;
         const double close = 1E-10;
         const int nlnode = 4;
@@ -182,27 +182,27 @@ public unsafe partial class TSpiceMain
         const double easy = 1E-10;
         const double tight = 1E-13;
         const double vloose = 1E-06;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[960];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[960];
+            __locals = __onStack;
         }
-        byte* tstdsc = _locals + 560;
-        double* elts = (double*)_locals;
+        byte* tstdsc = __locals + 560;
+        double* elts = (double*)__locals;
         double et = 0;
-        double* inelts = (double*)(_locals + 64);
+        double* inelts = (double*)(__locals + 64);
         double mu = 0;
-        double* state = (double*)(_locals + 128);
-        double* state2 = (double*)(_locals + 176);
+        double* state = (double*)(__locals + 128);
+        double* state2 = (double*)(__locals + 176);
         double tol = 0;
-        double* xargp = (double*)(_locals + 224);
-        double* xecc = (double*)(_locals + 288);
-        double* xelts = (double*)(_locals + 336);
-        double* xinc = (double*)(_locals + 400);
-        double* xlnode = (double*)(_locals + 456);
-        double* xm0 = (double*)(_locals + 488);
-        double* xrp = (double*)(_locals + 552);
+        double* xargp = (double*)(__locals + 224);
+        double* xecc = (double*)(__locals + 288);
+        double* xelts = (double*)(__locals + 336);
+        double* xinc = (double*)(__locals + 400);
+        double* xlnode = (double*)(__locals + 456);
+        double* xm0 = (double*)(__locals + 488);
+        double* xrp = (double*)(__locals + 552);
         int i = 0;
         int iecc = 0;
         int iargp = 0;
@@ -210,16 +210,16 @@ public unsafe partial class TSpiceMain
         int iinc = 0;
         int im0 = 0;
         int succes = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 263312 /* "F_OSCELT" */, 8);
+        _TestUtil.TOPEN(__text + 263312 /* "F_OSCELT" */, 8);
 
         //
         // Error tests:
@@ -234,23 +234,23 @@ public unsafe partial class TSpiceMain
             state[i - 1] = -(10.0 * i);
         }
 
-        _TestUtil.TCASE(_text + 263328 /* "Invalid GM." */, 11);
+        _TestUtil.TCASE(__text + 263328 /* "Invalid GM." */, 11);
 
-        _SpiceLib.OSCELT(state, Arg(&_d1, 100.0), Arg(&_d2, 0.0), elts);
+        _SpiceLib.OSCELT(state, Arg(&__d1, 100.0), Arg(&__d2, 0.0), elts);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
         ok_value = *ok;
 
-        _TestUtil.TCASE(_text + 263368 /* "Specific angular momentum == 0" */, 30);
+        _TestUtil.TCASE(__text + 263368 /* "Specific angular momentum == 0" */, 30);
 
         for (i = 4; i <= 6; i += 1)
         {
             state[i - 1] = 0.0;
         }
 
-        _SpiceLib.OSCELT(state, Arg(&_d1, 100.0), Arg(&_d2, 10000000000.0), elts);
+        _SpiceLib.OSCELT(state, Arg(&__d1, 100.0), Arg(&__d2, 10000000000.0), elts);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
         //
@@ -377,15 +377,15 @@ public unsafe partial class TSpiceMain
                             //
                             // If the eccentricity is "close" to 1, make it 1.
                             //
-                            xelts[1] = _SpiceLib.EXACT(&xelts[1], Arg(&_d1, 1.0), Arg(&_d2, close));
+                            xelts[1] = _SpiceLib.EXACT(&xelts[1], Arg(&__d1, 1.0), Arg(&__d2, close));
 
                             //
                             // Set up the test description for the TCASE call.
                             //
-                            Assign(tstdsc, 400, _text + 263400 /* "RP = #; ECC = #; INC = #; LNODE = #; ARGP = #; M0 = #; ET = #;, MU = #" */, 70);
+                            Assign(tstdsc, 400, __text + 263400 /* "RP = #; ECC = #; INC = #; LNODE = #; ARGP = #; M0 = #; ET = #;, MU = #" */, 70);
                             for (i = 1; i <= 8; i += 1)
                             {
-                                _SpiceLib.REPMD(tstdsc, 400, _text + 1000 /* "#" */, 1, &inelts[i - 1], Arg(&_i1, 14), tstdsc, 400);
+                                _SpiceLib.REPMD(tstdsc, 400, __text + 1000 /* "#" */, 1, &inelts[i - 1], Arg(&__i1, 14), tstdsc, 400);
                             }
 
                             _TestUtil.TCASE(tstdsc, 400);
@@ -396,12 +396,12 @@ public unsafe partial class TSpiceMain
                             //
                             _SpiceLib.CONICS(inelts, &et, state);
 
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
 
                             _SpiceLib.OSCELT(state, &et, &mu, elts);
 
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
 
                             // WRITE (*,*) 'ELTS(2) = ', ELTS(2)
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
                                 tol = easy;
                             }
 
-                            _TestUtil._CHCKSD_core(_text + 263472 /* "RP" */, 2, &elts[0], _text + 3440 /* "~/" */, 2, &xelts[0], &tol, ok);
+                            _TestUtil._CHCKSD_core(__text + 263472 /* "RP" */, 2, &elts[0], __text + 3440 /* "~/" */, 2, &xelts[0], &tol, ok);
                             ok_value = *ok;
 
                             succes = succes != 0 && ok_value != 0 ? 1 : 0;
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
                             // We use the same tolerances for eccentricity
                             // as for inclination.
                             //
-                            _TestUtil._CHCKSD_core(_text + 263480 /* "ECC" */, 3, &elts[1], _text + 3432 /* "~" */, 1, &xelts[1], &tol, ok);
+                            _TestUtil._CHCKSD_core(__text + 263480 /* "ECC" */, 3, &elts[1], __text + 3432 /* "~" */, 1, &xelts[1], &tol, ok);
                             ok_value = *ok;
 
                             succes = succes != 0 && ok_value != 0 ? 1 : 0;
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
                             //
                             tol = easy;
 
-                            _TestUtil._CHCKSD_core(_text + 263488 /* "INC" */, 3, &elts[2], _text + 3432 /* "~" */, 1, &xelts[2], &tol, ok);
+                            _TestUtil._CHCKSD_core(__text + 263488 /* "INC" */, 3, &elts[2], __text + 3432 /* "~" */, 1, &xelts[2], &tol, ok);
                             ok_value = *ok;
 
                             succes = succes != 0 && ok_value != 0 ? 1 : 0;
@@ -475,7 +475,7 @@ public unsafe partial class TSpiceMain
 
                             if (Math.Abs(elts[3] - xelts[3]) <= _SpiceLib.PI())
                             {
-                                _TestUtil._CHCKSD_core(_text + 263496 /* "LNODE" */, 5, &elts[3], _text + 3432 /* "~" */, 1, &xelts[3], &tol, ok);
+                                _TestUtil._CHCKSD_core(__text + 263496 /* "LNODE" */, 5, &elts[3], __text + 3432 /* "~" */, 1, &xelts[3], &tol, ok);
                                 ok_value = *ok;
                             }
                             else
@@ -489,7 +489,7 @@ public unsafe partial class TSpiceMain
                                     xelts[3] = xelts[3] - _SpiceLib.TWOPI();
                                 }
 
-                                _TestUtil._CHCKSD_core(_text + 263496 /* "LNODE" */, 5, &elts[3], _text + 3432 /* "~" */, 1, &xelts[3], &tol, ok);
+                                _TestUtil._CHCKSD_core(__text + 263496 /* "LNODE" */, 5, &elts[3], __text + 3432 /* "~" */, 1, &xelts[3], &tol, ok);
                                 ok_value = *ok;
                             }
 
@@ -619,7 +619,7 @@ public unsafe partial class TSpiceMain
 
                             if (Math.Abs(elts[4] - xelts[4]) <= _SpiceLib.PI())
                             {
-                                _TestUtil._CHCKSD_core(_text + 263504 /* "ARGP" */, 4, &elts[4], _text + 3432 /* "~" */, 1, &xelts[4], &tol, ok);
+                                _TestUtil._CHCKSD_core(__text + 263504 /* "ARGP" */, 4, &elts[4], __text + 3432 /* "~" */, 1, &xelts[4], &tol, ok);
                                 ok_value = *ok;
                             }
                             else
@@ -633,7 +633,7 @@ public unsafe partial class TSpiceMain
                                     xelts[4] = xelts[4] - _SpiceLib.TWOPI();
                                 }
 
-                                _TestUtil._CHCKSD_core(_text + 263504 /* "ARGP" */, 4, &elts[4], _text + 3432 /* "~" */, 1, &xelts[4], &tol, ok);
+                                _TestUtil._CHCKSD_core(__text + 263504 /* "ARGP" */, 4, &elts[4], __text + 3432 /* "~" */, 1, &xelts[4], &tol, ok);
                                 ok_value = *ok;
                             }
 
@@ -694,7 +694,7 @@ public unsafe partial class TSpiceMain
 
                             if (Math.Abs(elts[5] - xelts[5]) <= _SpiceLib.PI())
                             {
-                                _TestUtil._CHCKSD_core(_text + 263512 /* "M0" */, 2, &elts[5], _text + 3432 /* "~" */, 1, &xelts[5], &tol, ok);
+                                _TestUtil._CHCKSD_core(__text + 263512 /* "M0" */, 2, &elts[5], __text + 3432 /* "~" */, 1, &xelts[5], &tol, ok);
                                 ok_value = *ok;
                             }
                             else
@@ -708,13 +708,13 @@ public unsafe partial class TSpiceMain
                                     xelts[5] = xelts[5] - _SpiceLib.TWOPI();
                                 }
 
-                                _TestUtil._CHCKSD_core(_text + 263512 /* "M0" */, 2, &elts[5], _text + 3432 /* "~" */, 1, &xelts[5], &tol, ok);
+                                _TestUtil._CHCKSD_core(__text + 263512 /* "M0" */, 2, &elts[5], __text + 3432 /* "~" */, 1, &xelts[5], &tol, ok);
                                 ok_value = *ok;
                             }
 
                             succes = succes != 0 && ok_value != 0 ? 1 : 0;
 
-                            _TestUtil._CHCKSD_core(_text + 263520 /* "MU" */, 2, &elts[7], _text + 1192 /* "=" */, 1, &xelts[7], Arg(&_d1, tight), ok);
+                            _TestUtil._CHCKSD_core(__text + 263520 /* "MU" */, 2, &elts[7], __text + 1192 /* "=" */, 1, &xelts[7], Arg(&__d1, tight), ok);
                             ok_value = *ok;
 
                             //
@@ -752,10 +752,10 @@ public unsafe partial class TSpiceMain
                                 tol = medium;
                             }
 
-                            _TestUtil._CHCKAD_core(_text + 5128 /* "Position" */, 8, state2, _text + 3584 /* "~~/" */, 3, state, Arg(&_i1, 3), &tol, ok);
+                            _TestUtil._CHCKAD_core(__text + 5128 /* "Position" */, 8, state2, __text + 3584 /* "~~/" */, 3, state, Arg(&__i1, 3), &tol, ok);
                             ok_value = *ok;
 
-                            _TestUtil._CHCKAD_core(_text + 5144 /* "Velocity" */, 8, &state2[3], _text + 3584 /* "~~/" */, 3, &state[3], Arg(&_i1, 3), &tol, ok);
+                            _TestUtil._CHCKAD_core(__text + 5144 /* "Velocity" */, 8, &state2[3], __text + 3584 /* "~~/" */, 3, &state[3], Arg(&__i1, 3), &tol, ok);
                             ok_value = *ok;
 
                             if (!(succes != 0))
@@ -779,14 +779,14 @@ public unsafe partial class TSpiceMain
     private void _F_OSCELT_scoped(int* ok)
     {
         // F_OSCELT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_OSCELT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

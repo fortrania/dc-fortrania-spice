@@ -166,10 +166,10 @@ public unsafe partial class Support
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int end = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -182,7 +182,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52928 /* "PODAEC" */, 6);
+            _SpiceLib.CHKIN(__text + 52928 /* "PODAEC" */, 6);
         }
 
         //
@@ -190,7 +190,7 @@ public unsafe partial class Support
         //
         if (n_value < 1)
         {
-            _SpiceLib.CHKOUT(_text + 52928 /* "PODAEC" */, 6);
+            _SpiceLib.CHKOUT(__text + 52928 /* "PODAEC" */, 6);
             return;
         }
 
@@ -200,11 +200,11 @@ public unsafe partial class Support
         //
         if (_SpiceLib.SIZEC(pod, pod_len) < _SpiceLib.CARDC(pod, pod_len) + n_value)
         {
-            _SpiceLib.SETMSG(_text + 52936 /* "Cannot fit # elements into # spaces." */, 36);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, n);
+            _SpiceLib.SETMSG(__text + 52936 /* "Cannot fit # elements into # spaces." */, 36);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZEC(pod, pod_len) - _SpiceLib.CARDC(pod, pod_len)));
-            _SpiceLib.SIGERR(_text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZEC(pod, pod_len) - _SpiceLib.CARDC(pod, pod_len)));
+            _SpiceLib.SIGERR(__text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
         }
         else
         {
@@ -217,16 +217,16 @@ public unsafe partial class Support
 
             end = _SpiceLib.CARDC(pod, pod_len);
 
-            int _last1 = n_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = n_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 Assign(pod + (end + i + 5) * pod_len, pod_len, elems + (i - 1) * elems_len, elems_len);
             }
 
-            _SpiceLib.SCARDC(Arg(&_i1, end + n_value), pod, pod_len);
+            _SpiceLib.SCARDC(Arg(&__i1, end + n_value), pod, pod_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 52928 /* "PODAEC" */, 6);
+        _SpiceLib.CHKOUT(__text + 52928 /* "PODAEC" */, 6);
         return;
     }
 }

@@ -71,7 +71,7 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         // $ Brief_I/O
         //
@@ -192,205 +192,205 @@ public unsafe partial class SpiceLib
         // alphabetically.
         //
 
-        if (IsEqual(msg, msg_len, _text + 56728 /* "SPICE(BADENDPOINTS)" */, 19))
+        if (IsEqual(msg, msg_len, __text + 56728 /* "SPICE(BADENDPOINTS)" */, 19))
         {
-            Assign(expl, expl_len, _text + 56752 /* "Invalid Endpoints--Left Endpoint Exceeds Right Endpoint" */, 55);
+            Assign(expl, expl_len, __text + 56752 /* "Invalid Endpoints--Left Endpoint Exceeds Right Endpoint" */, 55);
         }
-        else if (IsEqual(msg, msg_len, _text + 56808 /* "SPICE(BADGEFVERSION)" */, 20))
+        else if (IsEqual(msg, msg_len, __text + 56808 /* "SPICE(BADGEFVERSION)" */, 20))
         {
-            Assign(expl, expl_len, _text + 56832 /* "Version Identification of GEF File is Invalid" */, 45);
+            Assign(expl, expl_len, __text + 56832 /* "Version Identification of GEF File is Invalid" */, 45);
         }
-        else if (IsEqual(msg, msg_len, _text + 56880 /* "SPICE(BLANKMODULENAME)" */, 22))
+        else if (IsEqual(msg, msg_len, __text + 56880 /* "SPICE(BLANKMODULENAME)" */, 22))
         {
-            Assign(expl, expl_len, _text + 56904 /* "A blank string was used as a module name" */, 40);
+            Assign(expl, expl_len, __text + 56904 /* "A blank string was used as a module name" */, 40);
         }
-        else if (IsEqual(msg, msg_len, _text + 5848 /* "SPICE(BOGUSENTRY)" */, 17))
+        else if (IsEqual(msg, msg_len, __text + 5848 /* "SPICE(BOGUSENTRY)" */, 17))
         {
-            Assign(expl, expl_len, _text + 56952 /* "This Entry Point Contains No Executable Code" */, 44);
+            Assign(expl, expl_len, __text + 56952 /* "This Entry Point Contains No Executable Code" */, 44);
         }
-        else if (IsEqual(msg, msg_len, _text + 608 /* "SPICE(CELLTOOSMALL)" */, 19))
+        else if (IsEqual(msg, msg_len, __text + 608 /* "SPICE(CELLTOOSMALL)" */, 19))
         {
-            Assign(expl, expl_len, _text + 57000 /* "Cardinality of Output Cell is Too Small" */, 39);
+            Assign(expl, expl_len, __text + 57000 /* "Cardinality of Output Cell is Too Small" */, 39);
         }
-        else if (IsEqual(msg, msg_len, _text + 57040 /* "SPICE(CLUSTERWRITEERROR)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 57040 /* "SPICE(CLUSTERWRITEERROR)" */, 24))
         {
-            Assign(expl, expl_len, _text + 57072 /* "Error Writing to Ephemeris File" */, 31);
+            Assign(expl, expl_len, __text + 57072 /* "Error Writing to Ephemeris File" */, 31);
         }
-        else if (IsEqual(msg, msg_len, _text + 57104 /* "SPICE(DATATYPENOTRECOG)" */, 23))
+        else if (IsEqual(msg, msg_len, __text + 57104 /* "SPICE(DATATYPENOTRECOG)" */, 23))
         {
-            Assign(expl, expl_len, _text + 57128 /* "Unrecognized Data Type Specification was Encountered" */, 52);
+            Assign(expl, expl_len, __text + 57128 /* "Unrecognized Data Type Specification was Encountered" */, 52);
         }
-        else if (IsEqual(msg, msg_len, _text + 57184 /* "SPICE(DATEEXPECTED)" */, 19))
+        else if (IsEqual(msg, msg_len, __text + 57184 /* "SPICE(DATEEXPECTED)" */, 19))
         {
-            Assign(expl, expl_len, _text + 57208 /* "The Value in the Kernel File was Expected to be a date." */, 55);
+            Assign(expl, expl_len, __text + 57208 /* "The Value in the Kernel File was Expected to be a date." */, 55);
         }
-        else if (IsEqual(msg, msg_len, _text + 54512 /* "SPICE(DEVICENAMETOOLONG)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 54512 /* "SPICE(DEVICENAMETOOLONG)" */, 24))
         {
-            Assign(expl, expl_len, _text + 57264 /* "Name of Device Exceeds 128-Character Limit" */, 42);
+            Assign(expl, expl_len, __text + 57264 /* "Name of Device Exceeds 128-Character Limit" */, 42);
         }
-        else if (IsEqual(msg, msg_len, _text + 57312 /* "SPICE(EMBEDDEDBLANK)" */, 20))
+        else if (IsEqual(msg, msg_len, __text + 57312 /* "SPICE(EMBEDDEDBLANK)" */, 20))
         {
-            Assign(expl, expl_len, _text + 57336 /* "Invalid embedded blank was found in character string" */, 52);
+            Assign(expl, expl_len, __text + 57336 /* "Invalid embedded blank was found in character string" */, 52);
         }
-        else if (IsEqual(msg, msg_len, _text + 57392 /* "SPICE(FILEALREADYOPEN)" */, 22))
+        else if (IsEqual(msg, msg_len, __text + 57392 /* "SPICE(FILEALREADYOPEN)" */, 22))
         {
-            Assign(expl, expl_len, _text + 57416 /* "File Open Failed Because the File was Already Open" */, 50);
+            Assign(expl, expl_len, __text + 57416 /* "File Open Failed Because the File was Already Open" */, 50);
         }
-        else if (IsEqual(msg, msg_len, _text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21))
         {
-            Assign(expl, expl_len, _text + 57472 /* "An Attempt to Open a File Failed" */, 32);
+            Assign(expl, expl_len, __text + 57472 /* "An Attempt to Open a File Failed" */, 32);
         }
-        else if (IsEqual(msg, msg_len, _text + 18976 /* "SPICE(FILEREADFAILED)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 18976 /* "SPICE(FILEREADFAILED)" */, 21))
         {
-            Assign(expl, expl_len, _text + 57512 /* "An Attempt to Read a File Failed" */, 32);
+            Assign(expl, expl_len, __text + 57512 /* "An Attempt to Read a File Failed" */, 32);
         }
-        else if (IsEqual(msg, msg_len, _text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22))
+        else if (IsEqual(msg, msg_len, __text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22))
         {
-            Assign(expl, expl_len, _text + 57552 /* "An Attempt to Write a File Failed" */, 33);
+            Assign(expl, expl_len, __text + 57552 /* "An Attempt to Write a File Failed" */, 33);
         }
-        else if (IsEqual(msg, msg_len, _text + 18632 /* "SPICE(INCOMPATIBLEUNITS)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 18632 /* "SPICE(INCOMPATIBLEUNITS)" */, 24))
         {
-            Assign(expl, expl_len, _text + 57592 /* "The Input and Output Units are Incompatible" */, 43);
+            Assign(expl, expl_len, __text + 57592 /* "The Input and Output Units are Incompatible" */, 43);
         }
-        else if (IsEqual(msg, msg_len, _text + 54264 /* "SPICE(INVALIDACTION)" */, 20))
+        else if (IsEqual(msg, msg_len, __text + 54264 /* "SPICE(INVALIDACTION)" */, 20))
         {
-            Assign(expl, expl_len, _text + 57640 /* "An Invalid Action Value Was Supplied" */, 36);
+            Assign(expl, expl_len, __text + 57640 /* "An Invalid Action Value Was Supplied" */, 36);
         }
-        else if (IsEqual(msg, msg_len, _text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22))
+        else if (IsEqual(msg, msg_len, __text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22))
         {
-            Assign(expl, expl_len, _text + 57680 /* "An Invalid Function Argument was Supplied" */, 41);
+            Assign(expl, expl_len, __text + 57680 /* "An Invalid Function Argument was Supplied" */, 41);
         }
-        else if (IsEqual(msg, msg_len, _text + 57728 /* "SPICE(INVALIDCHECKOUT)" */, 22))
+        else if (IsEqual(msg, msg_len, __text + 57728 /* "SPICE(INVALIDCHECKOUT)" */, 22))
         {
-            Assign(expl, expl_len, _text + 57752 /* "Checkout Was Attempted When No Routines Were Checked In" */, 55);
+            Assign(expl, expl_len, __text + 57752 /* "Checkout Was Attempted When No Routines Were Checked In" */, 55);
         }
-        else if (IsEqual(msg, msg_len, _text + 57808 /* "SPICE(INVALIDCLUSTERNUM)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 57808 /* "SPICE(INVALIDCLUSTERNUM)" */, 24))
         {
-            Assign(expl, expl_len, _text + 57840 /* "Invalid Cluster Number -- Cluster Numbers Must Exceed 1 " */, 56);
+            Assign(expl, expl_len, __text + 57840 /* "Invalid Cluster Number -- Cluster Numbers Must Exceed 1 " */, 56);
         }
-        else if (IsEqual(msg, msg_len, _text + 37136 /* "SPICE(INVALIDEPOCH)" */, 19))
+        else if (IsEqual(msg, msg_len, __text + 37136 /* "SPICE(INVALIDEPOCH)" */, 19))
         {
-            Assign(expl, expl_len, _text + 57904 /* "An Invalid Epoch Type Specification Was Supplied" */, 48);
+            Assign(expl, expl_len, __text + 57904 /* "An Invalid Epoch Type Specification Was Supplied" */, 48);
         }
-        else if (IsEqual(msg, msg_len, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19))
+        else if (IsEqual(msg, msg_len, __text + 35752 /* "SPICE(INVALIDINDEX)" */, 19))
         {
-            Assign(expl, expl_len, _text + 57960 /* "There Is No Element Corresponding to the Supplied Index" */, 55);
+            Assign(expl, expl_len, __text + 57960 /* "There Is No Element Corresponding to the Supplied Index" */, 55);
         }
-        else if (IsEqual(msg, msg_len, _text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24))
         {
-            Assign(expl, expl_len, _text + 58048 /* "Time String Could Not Be Parsed" */, 31);
+            Assign(expl, expl_len, __text + 58048 /* "Time String Could Not Be Parsed" */, 31);
         }
-        else if (IsEqual(msg, msg_len, _text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22))
+        else if (IsEqual(msg, msg_len, __text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22))
         {
-            Assign(expl, expl_len, _text + 58080 /* "An Invalid Item Was Found in a List" */, 35);
+            Assign(expl, expl_len, __text + 58080 /* "An Invalid Item Was Found in a List" */, 35);
         }
-        else if (IsEqual(msg, msg_len, _text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21))
         {
-            Assign(expl, expl_len, _text + 58144 /* "An Invalid Error Message Type Was Specified" */, 43);
+            Assign(expl, expl_len, __text + 58144 /* "An Invalid Error Message Type Was Specified" */, 43);
         }
-        else if (IsEqual(msg, msg_len, _text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23))
+        else if (IsEqual(msg, msg_len, __text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23))
         {
-            Assign(expl, expl_len, _text + 58192 /* "An Invalid Operation Value Was Supplied" */, 39);
+            Assign(expl, expl_len, __text + 58192 /* "An Invalid Operation Value Was Supplied" */, 39);
         }
-        else if (IsEqual(msg, msg_len, _text + 7288 /* "SPICE(INVALIDOPTION)" */, 20))
+        else if (IsEqual(msg, msg_len, __text + 7288 /* "SPICE(INVALIDOPTION)" */, 20))
         {
-            Assign(expl, expl_len, _text + 58232 /* "An Invalid Option Value Was Supplied" */, 36);
+            Assign(expl, expl_len, __text + 58232 /* "An Invalid Option Value Was Supplied" */, 36);
         }
-        else if (IsEqual(msg, msg_len, _text + 56056 /* "SPICE(INVALIDTIMEFORMAT)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 56056 /* "SPICE(INVALIDTIMEFORMAT)" */, 24))
         {
-            Assign(expl, expl_len, _text + 58272 /* "Specification of Time String Format Was Not Recognized" */, 54);
+            Assign(expl, expl_len, __text + 58272 /* "Specification of Time String Format Was Not Recognized" */, 54);
         }
-        else if (IsEqual(msg, msg_len, _text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24))
         {
-            Assign(expl, expl_len, _text + 58328 /* "The Variable Was not Found in the Kernel Pool." */, 46);
+            Assign(expl, expl_len, __text + 58328 /* "The Variable Was not Found in the Kernel Pool." */, 46);
         }
-        else if (IsEqual(msg, msg_len, _text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20))
+        else if (IsEqual(msg, msg_len, __text + 58376 /* "SPICE(NAMETABLEFULL)" */, 20))
         {
-            Assign(expl, expl_len, _text + 58400 /* "No Further Symbols Can be Inserted; the Name Table is Full" */, 58);
+            Assign(expl, expl_len, __text + 58400 /* "No Further Symbols Can be Inserted; the Name Table is Full" */, 58);
         }
-        else if (IsEqual(msg, msg_len, _text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24))
         {
-            Assign(expl, expl_len, _text + 58496 /* "No More Logical Units are Available for Allocation" */, 50);
+            Assign(expl, expl_len, __text + 58496 /* "No More Logical Units are Available for Allocation" */, 50);
         }
-        else if (IsEqual(msg, msg_len, _text + 58552 /* "SPICE(NOINTERVAL)" */, 17))
+        else if (IsEqual(msg, msg_len, __text + 58552 /* "SPICE(NOINTERVAL)" */, 17))
         {
-            Assign(expl, expl_len, _text + 58576 /* "Window Does Not Contain Interval Corresponding to the Supplied Index" */, 68);
+            Assign(expl, expl_len, __text + 58576 /* "Window Does Not Contain Interval Corresponding to the Supplied Index" */, 68);
         }
-        else if (IsEqual(msg, msg_len, _text + 58648 /* "SPICE(NOSEGMENT)" */, 16))
+        else if (IsEqual(msg, msg_len, __text + 58648 /* "SPICE(NOSEGMENT)" */, 16))
         {
-            Assign(expl, expl_len, _text + 58672 /* "No Applicable Segment Found in Ephemeris File" */, 45);
+            Assign(expl, expl_len, __text + 58672 /* "No Applicable Segment Found in Ephemeris File" */, 45);
         }
-        else if (IsEqual(msg, msg_len, _text + 58720 /* "SPICE(NOSUCHSYMBOL)" */, 19))
+        else if (IsEqual(msg, msg_len, __text + 58720 /* "SPICE(NOSUCHSYMBOL)" */, 19))
         {
-            Assign(expl, expl_len, _text + 58744 /* "The Symbol Does Not Exist in the Symbol Table" */, 45);
+            Assign(expl, expl_len, __text + 58744 /* "The Symbol Does Not Exist in the Symbol Table" */, 45);
         }
-        else if (IsEqual(msg, msg_len, _text + 58792 /* "SPICE(NOTDISTINCT)" */, 18))
+        else if (IsEqual(msg, msg_len, __text + 58792 /* "SPICE(NOTDISTINCT)" */, 18))
         {
-            Assign(expl, expl_len, _text + 58816 /* "The Elements Must Be Distinct" */, 29);
+            Assign(expl, expl_len, __text + 58816 /* "The Elements Must Be Distinct" */, 29);
         }
-        else if (IsEqual(msg, msg_len, _text + 58848 /* "SPICE(NUMBEREXPECTED)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 58848 /* "SPICE(NUMBEREXPECTED)" */, 21))
         {
-            Assign(expl, expl_len, _text + 58872 /* "The Value in the Kernel File was Expected to be a Number." */, 57);
+            Assign(expl, expl_len, __text + 58872 /* "The Value in the Kernel File was Expected to be a Number." */, 57);
         }
-        else if (IsEqual(msg, msg_len, _text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23))
+        else if (IsEqual(msg, msg_len, __text + 58936 /* "SPICE(POINTERTABLEFULL)" */, 23))
         {
-            Assign(expl, expl_len, _text + 58960 /* "No Further Symbols Can be Inserted; the Pointer Table is Full" */, 61);
+            Assign(expl, expl_len, __text + 58960 /* "No Further Symbols Can be Inserted; the Pointer Table is Full" */, 61);
         }
-        else if (IsEqual(msg, msg_len, _text + 59024 /* "SPICE(REFNOTREC)" */, 16))
+        else if (IsEqual(msg, msg_len, __text + 59024 /* "SPICE(REFNOTREC)" */, 16))
         {
-            Assign(expl, expl_len, _text + 59048 /* "A Reference Frame Specification was Not Recognized" */, 50);
+            Assign(expl, expl_len, __text + 59048 /* "A Reference Frame Specification was Not Recognized" */, 50);
         }
-        else if (IsEqual(msg, msg_len, _text + 37696 /* "SPICE(SETEXCESS)" */, 16))
+        else if (IsEqual(msg, msg_len, __text + 37696 /* "SPICE(SETEXCESS)" */, 16))
         {
-            Assign(expl, expl_len, _text + 59104 /* "Cardinality of Set Is Too Small to Contain Result of the Requested Operation" */, 76);
+            Assign(expl, expl_len, __text + 59104 /* "Cardinality of Set Is Too Small to Contain Result of the Requested Operation" */, 76);
         }
-        else if (IsEqual(msg, msg_len, _text + 59184 /* "SPICE(TOOMANYFILESOPEN)" */, 23))
+        else if (IsEqual(msg, msg_len, __text + 59184 /* "SPICE(TOOMANYFILESOPEN)" */, 23))
         {
-            Assign(expl, expl_len, _text + 59208 /* "The SPICELIB Limit for Number of Open Files Has Already Been Reached" */, 68);
+            Assign(expl, expl_len, __text + 59208 /* "The SPICELIB Limit for Number of Open Files Has Already Been Reached" */, 68);
         }
-        else if (IsEqual(msg, msg_len, _text + 59280 /* "SPICE(TRACEBACKOVERFLOW)" */, 24))
+        else if (IsEqual(msg, msg_len, __text + 59280 /* "SPICE(TRACEBACKOVERFLOW)" */, 24))
         {
-            Assign(expl, expl_len, _text + 59312 /* "No More Entries Can Be Added to the Traceback Representation" */, 60);
+            Assign(expl, expl_len, __text + 59312 /* "No More Entries Can Be Added to the Traceback Representation" */, 60);
         }
-        else if (IsEqual(msg, msg_len, _text + 18456 /* "SPICE(UNITSNOTREC)" */, 18))
+        else if (IsEqual(msg, msg_len, __text + 18456 /* "SPICE(UNITSNOTREC)" */, 18))
         {
-            Assign(expl, expl_len, _text + 59376 /* "The Input or Output Units Were Not Recognized" */, 45);
+            Assign(expl, expl_len, __text + 59376 /* "The Input or Output Units Were Not Recognized" */, 45);
         }
-        else if (IsEqual(msg, msg_len, _text + 59424 /* "SPICE(UNMATCHENDPTS)" */, 20))
+        else if (IsEqual(msg, msg_len, __text + 59424 /* "SPICE(UNMATCHENDPTS)" */, 20))
         {
-            Assign(expl, expl_len, _text + 59448 /* "Window Does Not Have an Even Number of Endpoints" */, 48);
+            Assign(expl, expl_len, __text + 59448 /* "Window Does Not Have an Even Number of Endpoints" */, 48);
         }
-        else if (IsEqual(msg, msg_len, _text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 59504 /* "SPICE(VALUETABLEFULL)" */, 21))
         {
-            Assign(expl, expl_len, _text + 59528 /* "No Further Symbols Can be Inserted; the Value Table is Full" */, 59);
+            Assign(expl, expl_len, __text + 59528 /* "No Further Symbols Can be Inserted; the Value Table is Full" */, 59);
         }
-        else if (IsEqual(msg, msg_len, _text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19))
+        else if (IsEqual(msg, msg_len, __text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19))
         {
-            Assign(expl, expl_len, _text + 59616 /* "Cardinality of Window Is Too Small to Contain Result of the Requested Operation" */, 79);
+            Assign(expl, expl_len, __text + 59616 /* "Cardinality of Window Is Too Small to Contain Result of the Requested Operation" */, 79);
         }
-        else if (IsEqual(msg, msg_len, _text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21))
         {
-            Assign(expl, expl_len, _text + 59720 /* "Cardinality of Output Window is Too Small" */, 41);
+            Assign(expl, expl_len, __text + 59720 /* "Cardinality of Output Window is Too Small" */, 41);
         }
-        else if (IsEqual(msg, msg_len, _text + 59768 /* "SPICE(WRITEERROR)" */, 17))
+        else if (IsEqual(msg, msg_len, __text + 59768 /* "SPICE(WRITEERROR)" */, 17))
         {
-            Assign(expl, expl_len, _text + 59792 /* "An Attempt to write to a specified unit failed." */, 47);
+            Assign(expl, expl_len, __text + 59792 /* "An Attempt to write to a specified unit failed." */, 47);
         }
-        else if (IsEqual(msg, msg_len, _text + 59840 /* "SPICE(ZERORADIUS)" */, 17))
+        else if (IsEqual(msg, msg_len, __text + 59840 /* "SPICE(ZERORADIUS)" */, 17))
         {
-            Assign(expl, expl_len, _text + 59864 /* "Invalid Radius--Equatorial or Polar Radius is Zero" */, 50);
+            Assign(expl, expl_len, __text + 59864 /* "Invalid Radius--Equatorial or Polar Radius is Zero" */, 50);
         }
-        else if (IsEqual(msg, msg_len, _text + 47432 /* "SPICE(ZEROVECTOR)" */, 17))
+        else if (IsEqual(msg, msg_len, __text + 47432 /* "SPICE(ZEROVECTOR)" */, 17))
         {
-            Assign(expl, expl_len, _text + 59920 /* "Input Vector is the Zero Vector" */, 31);
+            Assign(expl, expl_len, __text + 59920 /* "Input Vector is the Zero Vector" */, 31);
         }
-        else if (IsEqual(msg, msg_len, _text + 59952 /* "SPICE(ZEROAXISLENGTH)" */, 21))
+        else if (IsEqual(msg, msg_len, __text + 59952 /* "SPICE(ZEROAXISLENGTH)" */, 21))
         {
-            Assign(expl, expl_len, _text + 59976 /* "Input Axis Length is Zero" */, 25);
+            Assign(expl, expl_len, __text + 59976 /* "Input Axis Length is Zero" */, 25);
         }
         else
         {
-            Assign(expl, expl_len, _text + 488 /* " " */, 1);
+            Assign(expl, expl_len, __text + 488 /* " " */, 1);
         }
     }
 }

@@ -34,16 +34,16 @@ public unsafe partial class TSpiceMain
     //
     public void PACKFS(int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd, int* fsum)
     {
-        int _i1 = 0;
+        int __i1 = 0;
         fsum[0] = *nresvr;
         fsum[1] = *nresvc;
         fsum[2] = *ncomr;
         fsum[3] = *ncomc;
         fsum[4] = *free;
 
-        _SpiceLib.MOVEI(lastla, Arg(&_i1, 3), &fsum[5]);
-        _SpiceLib.MOVEI(lastrc, Arg(&_i1, 3), &fsum[8]);
-        _SpiceLib.MOVEI(lastwd, Arg(&_i1, 3), &fsum[11]);
+        _SpiceLib.MOVEI(lastla, Arg(&__i1, 3), &fsum[5]);
+        _SpiceLib.MOVEI(lastrc, Arg(&__i1, 3), &fsum[8]);
+        _SpiceLib.MOVEI(lastwd, Arg(&__i1, 3), &fsum[11]);
 
         return;
     }

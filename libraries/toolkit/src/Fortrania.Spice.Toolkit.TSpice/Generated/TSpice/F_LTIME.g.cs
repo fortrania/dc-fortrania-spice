@@ -89,70 +89,70 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* error = _locals + 48;
+        byte* error = __locals + 48;
         double elaps = 0;
         double et = 0;
         double et2 = 0;
         double expet = 0;
         double expet2 = 0;
         double lt = 0;
-        double* state = (double*)_locals;
+        double* state = (double*)__locals;
         int handle = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 255776 /* "F_LTIME" */, 7);
+        _TestUtil.TOPEN(__text + 255776 /* "F_LTIME" */, 7);
 
-        _TestUtil._TSTSPK_core(_text + 4312 /* "test.bsp" */, 8, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(__text + 4312 /* "test.bsp" */, 8, Arg(&__i1, 1), &handle);
 
-        _TestUtil.TCASE(_text + 255784 /* "Test the advertised exception" */, 29);
+        _TestUtil.TCASE(__text + 255784 /* "Test the advertised exception" */, 29);
 
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
-        _SpiceLib.LTIME(&et, Arg(&_i1, 399), _text + 255816 /* "TO" */, 2, Arg(&_i2, 499), &et2, &elaps);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _SpiceLib.LTIME(&et, Arg(&__i1, 399), __text + 255816 /* "TO" */, 2, Arg(&__i2, 499), &et2, &elaps);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 255824 /* "SPICE(BADDIRECTION)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 255824 /* "SPICE(BADDIRECTION)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 255848 /* "Check to make sure downlink light time matches the light time returned by SPKEZ when the option 'CN' is used in SPKEZ. " */, 119);
+        _TestUtil.TCASE(__text + 255848 /* "Check to make sure downlink light time matches the light time returned by SPKEZ when the option 'CN' is used in SPKEZ. " */, 119);
 
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
-        _SpiceLib.LTIME(&et, Arg(&_i1, 399), _text + 255968 /* "<-" */, 2, Arg(&_i2, 599), &et2, &elaps);
-        _SpiceLib.SPKEZ(Arg(&_i1, 599), &et, _text /* "J2000" */, 5, _text + 141656 /* "CN" */, 2, Arg(&_i2, 399), state, &lt);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _SpiceLib.LTIME(&et, Arg(&__i1, 399), __text + 255968 /* "<-" */, 2, Arg(&__i2, 599), &et2, &elaps);
+        _SpiceLib.SPKEZ(Arg(&__i1, 599), &et, __text /* "J2000" */, 5, __text + 141656 /* "CN" */, 2, Arg(&__i2, 399), state, &lt);
 
         expet2 = et - lt;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 255976 /* "ELAPS" */, 5, &elaps, _text + 3432 /* "~" */, 1, &lt, Arg(&_d1, 1E-12), ok);
-        _TestUtil._CHCKSD_core(_text + 255984 /* "ET2" */, 3, &et2, _text + 3440 /* "~/" */, 2, &expet2, Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 255976 /* "ELAPS" */, 5, &elaps, __text + 3432 /* "~" */, 1, &lt, Arg(&__d1, 1E-12), ok);
+        _TestUtil._CHCKSD_core(__text + 255984 /* "ET2" */, 3, &et2, __text + 3440 /* "~/" */, 2, &expet2, Arg(&__d1, 1E-13), ok);
 
-        _TestUtil.TCASE(_text + 255992 /* "Check to make sure that the uplink time is compatible with the down link time. " */, 79);
+        _TestUtil.TCASE(__text + 255992 /* "Check to make sure that the uplink time is compatible with the down link time. " */, 79);
 
-        _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
-        _SpiceLib.LTIME(&et, Arg(&_i1, 399), _text + 256072 /* "->" */, 2, Arg(&_i2, 599), &et2, &lt);
-        _SpiceLib.LTIME(&et2, Arg(&_i1, 599), _text + 255968 /* "<-" */, 2, Arg(&_i2, 399), &expet, &elaps);
+        _SpiceLib.TPARSE(__text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
+        _SpiceLib.LTIME(&et, Arg(&__i1, 399), __text + 256072 /* "->" */, 2, Arg(&__i2, 599), &et2, &lt);
+        _SpiceLib.LTIME(&et2, Arg(&__i1, 599), __text + 255968 /* "<-" */, 2, Arg(&__i2, 399), &expet, &elaps);
 
         expet2 = et + lt;
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 255984 /* "ET2" */, 3, &et2, _text + 3440 /* "~/" */, 2, &expet2, Arg(&_d1, 1E-13), ok);
-        _TestUtil._CHCKSD_core(_text + 255976 /* "ELAPS" */, 5, &elaps, _text + 3440 /* "~/" */, 2, &lt, Arg(&_d1, 1E-13), ok);
-        _TestUtil._CHCKSD_core(_text + 170712 /* "ET" */, 2, &et, _text + 3440 /* "~/" */, 2, &expet, Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 255984 /* "ET2" */, 3, &et2, __text + 3440 /* "~/" */, 2, &expet2, Arg(&__d1, 1E-13), ok);
+        _TestUtil._CHCKSD_core(__text + 255976 /* "ELAPS" */, 5, &elaps, __text + 3440 /* "~/" */, 2, &lt, Arg(&__d1, 1E-13), ok);
+        _TestUtil._CHCKSD_core(__text + 170712 /* "ET" */, 2, &et, __text + 3440 /* "~/" */, 2, &expet, Arg(&__d1, 1E-13), ok);
 
         //
         // That's all folks.
         //
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil.KILFIL(_text + 4312 /* "test.bsp" */, 8);
+        _TestUtil.KILFIL(__text + 4312 /* "test.bsp" */, 8);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -162,14 +162,14 @@ public unsafe partial class TSpiceMain
     private void _F_LTIME_scoped(int* ok)
     {
         // F_LTIME called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_LTIME_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

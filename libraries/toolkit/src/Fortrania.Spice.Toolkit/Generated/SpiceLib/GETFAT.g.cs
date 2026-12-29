@@ -703,21 +703,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
         const int idlen = 12;
         const int minpch = 32;
         const int maxpch = 126;
-        byte* _locals = _region.Start + 1344;
+        byte* __locals = _region.Start + 1344;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[312];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[312];
+            __locals = __onStack;
         }
-        byte* filarc = _locals;
-        byte* fname = _locals + 32;
-        byte* idword = _locals + 287;
-        byte* tmpwrd = _locals + 299;
+        byte* filarc = __locals;
+        byte* fname = __locals + 32;
+        byte* idword = __locals + 287;
+        byte* tmpwrd = __locals + 299;
         int handle = 0;
         int i = 0;
         int intamn = 0;
@@ -729,7 +729,7 @@ public unsafe partial class SpiceLib
         int exist = 0;
         int found = 0;
         int opened = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -740,22 +740,22 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 61920 /* "GETFAT" */, 6);
+            _CHKIN_core(__text + 61920 /* "GETFAT" */, 6);
         }
 
         //
         // Initialize the temporary storage variables that we use.
         //
-        Assign(idword, 12, _text + 488 /* " " */, 1);
+        Assign(idword, 12, __text + 488 /* " " */, 1);
 
         //
         // If the filename we have is blank, signal an error and return.
         //
-        if (IsEqual(file, file_len, _text + 488 /* " " */, 1))
+        if (IsEqual(file, file_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 36368 /* "The file name is blank." */, 23);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+            SETMSG(__text + 36368 /* "The file name is blank." */, 23);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
             return;
         }
 
@@ -780,8 +780,8 @@ public unsafe partial class SpiceLib
             // Translate the architecture ID to a string and retrieve the
             // logical unit to use with this file.
             //
-            _ZZDDHGSD_core(_text + 61928 /* "ARCH" */, 4, &intarc, filarc, 32);
-            _ZZDDHHLU_core(&handle, filarc, 32, Arg(&_i1, 0), &number);
+            _ZZDDHGSD_core(__text + 61928 /* "ARCH" */, 4, &intarc, filarc, 32);
+            _ZZDDHHLU_core(&handle, filarc, 32, Arg(&__i1, 0), &number);
 
             opened = 1;
         }
@@ -797,10 +797,10 @@ public unsafe partial class SpiceLib
             //
             if (iostat != 0)
             {
-                SETMSG(_text + 61936 /* "IOSTAT error in INQUIRE statement. IOSTAT = #." */, 46);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 61984 /* "SPICE(INQUIREERROR)" */, 19);
-                _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+                SETMSG(__text + 61936 /* "IOSTAT error in INQUIRE statement. IOSTAT = #." */, 46);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 61984 /* "SPICE(INQUIREERROR)" */, 19);
+                _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
                 return;
             }
 
@@ -811,10 +811,10 @@ public unsafe partial class SpiceLib
             //
             if (!(exist != 0))
             {
-                SETMSG(_text + 62008 /* "The kernel file '#' does not exist." */, 35);
-                _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                SIGERR(_text + 62048 /* "SPICE(FILENOTFOUND)" */, 19);
-                _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+                SETMSG(__text + 62008 /* "The kernel file '#' does not exist." */, 35);
+                _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                SIGERR(__text + 62048 /* "SPICE(FILENOTFOUND)" */, 19);
+                _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
                 return;
             }
 
@@ -829,10 +829,10 @@ public unsafe partial class SpiceLib
                 // All we can do is signal an error letting the caller
                 // know that we are helpless in this case.
                 //
-                SETMSG(_text + 62072 /* "The file '#' is already open." */, 29);
-                _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                SIGERR(_text + 62104 /* "SPICE(EXTERNALOPEN)" */, 19);
-                _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+                SETMSG(__text + 62072 /* "The file '#' is already open." */, 29);
+                _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                SIGERR(__text + 62104 /* "SPICE(EXTERNALOPEN)" */, 19);
+                _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
                 return;
             }
         }
@@ -871,13 +871,13 @@ public unsafe partial class SpiceLib
                 //
                 if (iostat != 0)
                 {
-                    Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-                    Assign(kertyp, kertyp_len, _text + 6624 /* "?" */, 1);
-                    SETMSG(_text + 62128 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-                    _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+                    Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+                    Assign(kertyp, kertyp_len, __text + 6624 /* "?" */, 1);
+                    SETMSG(__text + 62128 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+                    _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
                     return;
                 }
             }
@@ -891,9 +891,9 @@ public unsafe partial class SpiceLib
         //
         if (diropn != 0)
         {
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.GETFAT.Value, number, record: 1);
-            _reader1.Read(tmpwrd, 12, 1);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.GETFAT.Value, number, record: 1);
+            __reader1.Read(tmpwrd, 12, 1);
+            iostat = __reader1.End();
 
             //
             // If we couldn't read from the file as a direct access file with
@@ -913,11 +913,11 @@ public unsafe partial class SpiceLib
                     // There's nothing we can do but abandon our quest to
                     // determine the type of the file.
                     //
-                    SETMSG(_text + 62184 /* "The file '#' is opened as a binary SPICE kernel.  But it cannot be read using a direct access read. The value of IOSTAT returned by the attempted READ is #. " */, 157);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+                    SETMSG(__text + 62184 /* "The file '#' is opened as a binary SPICE kernel.  But it cannot be read using a direct access read. The value of IOSTAT returned by the attempted READ is #. " */, 157);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
                     return;
                 }
 
@@ -938,29 +938,29 @@ public unsafe partial class SpiceLib
                 //
                 if (iostat != 0)
                 {
-                    Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-                    Assign(kertyp, kertyp_len, _text + 6624 /* "?" */, 1);
-                    SETMSG(_text + 62128 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-                    _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+                    Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+                    Assign(kertyp, kertyp_len, __text + 6624 /* "?" */, 1);
+                    SETMSG(__text + 62128 /* "Attempt to open the file '#' failed. IOSTAT = #." */, 48);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+                    _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
                     return;
                 }
 
                 //
                 // Try to read from the file.
                 //
-                var _reader2 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
-                _reader2.Read(tmpwrd, 12);
-                iostat = _reader2.End();
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
+                __reader2.Read(tmpwrd, 12);
+                iostat = __reader2.End();
             }
         }
         else
         {
-            var _reader3 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
-            _reader3.Read(tmpwrd, 12);
-            iostat = _reader3.End();
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
+            __reader3.Read(tmpwrd, 12);
+            iostat = __reader3.End();
         }
 
         //
@@ -968,14 +968,14 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            Assign(arch, arch_len, _text + 6624 /* "?" */, 1);
-            Assign(kertyp, kertyp_len, _text + 6624 /* "?" */, 1);
+            Assign(arch, arch_len, __text + 6624 /* "?" */, 1);
+            Assign(kertyp, kertyp_len, __text + 6624 /* "?" */, 1);
             _io.Require(_io.Close(ProgramUnits.GETFAT.Value, number));
-            SETMSG(_text + 62344 /* "Attempt to read from file '#' failed. IOSTAT = #." */, 49);
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+            SETMSG(__text + 62344 /* "Attempt to read from file '#' failed. IOSTAT = #." */, 49);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
             return;
         }
 
@@ -1008,37 +1008,37 @@ public unsafe partial class SpiceLib
         UCASE(tmpwrd, 12, tmpwrd, 12);
         NEXTWD(tmpwrd, 12, idword, 12, tmpwrd, 12);
 
-        if (IsEqual(idword, 12, _text + 62400 /* "DAFETF" */, 6))
+        if (IsEqual(idword, 12, __text + 62400 /* "DAFETF" */, 6))
         {
             //
             // We have a DAF encoded transfer file.
             //
-            Assign(arch, arch_len, _text + 7312 /* "XFR" */, 3);
-            Assign(kertyp, kertyp_len, _text + 7552 /* "DAF" */, 3);
+            Assign(arch, arch_len, __text + 7312 /* "XFR" */, 3);
+            Assign(kertyp, kertyp_len, __text + 7552 /* "DAF" */, 3);
         }
-        else if (IsEqual(idword, 12, _text + 62408 /* "DASETF" */, 6))
+        else if (IsEqual(idword, 12, __text + 62408 /* "DASETF" */, 6))
         {
             //
             // We have a DAS encoded transfer file.
             //
-            Assign(arch, arch_len, _text + 7312 /* "XFR" */, 3);
-            Assign(kertyp, kertyp_len, _text + 26792 /* "DAS" */, 3);
+            Assign(arch, arch_len, __text + 7312 /* "XFR" */, 3);
+            Assign(kertyp, kertyp_len, __text + 26792 /* "DAS" */, 3);
         }
-        else if (IsEqual(idword, 10, _text + 62416 /* "'NAIF/DAF'" */, 10))
+        else if (IsEqual(idword, 10, __text + 62416 /* "'NAIF/DAF'" */, 10))
         {
             //
             // We have an old DAF decimal text file.
             //
-            Assign(arch, arch_len, _text + 55856 /* "DEC" */, 3);
-            Assign(kertyp, kertyp_len, _text + 7552 /* "DAF" */, 3);
+            Assign(arch, arch_len, __text + 55856 /* "DEC" */, 3);
+            Assign(kertyp, kertyp_len, __text + 7552 /* "DAF" */, 3);
         }
-        else if (IsEqual(idword, 8, _text + 29048 /* "NAIF/DAS" */, 8))
+        else if (IsEqual(idword, 8, __text + 29048 /* "NAIF/DAS" */, 8))
         {
             //
             // We have a pre release DAS binary file.
             //
-            Assign(arch, arch_len, _text + 26792 /* "DAS" */, 3);
-            Assign(kertyp, kertyp_len, _text + 62432 /* "PRE" */, 3);
+            Assign(arch, arch_len, __text + 26792 /* "DAS" */, 3);
+            Assign(kertyp, kertyp_len, __text + 62432 /* "PRE" */, 3);
         }
         else
         {
@@ -1053,7 +1053,7 @@ public unsafe partial class SpiceLib
         // have either an SPK file, a CK file, or something we don't
         // understand. Let's check it out.
         //
-        if ((IsEqual(arch, arch_len, _text + 7552 /* "DAF" */, 3)) && (IsEqual(kertyp, kertyp_len, _text + 6624 /* "?" */, 1)))
+        if ((IsEqual(arch, arch_len, __text + 7552 /* "DAF" */, 3)) && (IsEqual(kertyp, kertyp_len, __text + 6624 /* "?" */, 1)))
         {
             //
             // We have a DAF file and we do not know what the type is. This
@@ -1071,7 +1071,7 @@ public unsafe partial class SpiceLib
             DAFCLS(&handle);
         }
 
-        _CHKOUT_core(_text + 61920 /* "GETFAT" */, 6);
+        _CHKOUT_core(__text + 61920 /* "GETFAT" */, 6);
         return;
     }
 
@@ -1079,14 +1079,14 @@ public unsafe partial class SpiceLib
     private void _GETFAT_scoped(byte* file, int file_len, byte* arch, int arch_len, byte* kertyp, int kertyp_len)
     {
         // GETFAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _GETFAT_core(file, file_len, arch, arch_len, kertyp, kertyp_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

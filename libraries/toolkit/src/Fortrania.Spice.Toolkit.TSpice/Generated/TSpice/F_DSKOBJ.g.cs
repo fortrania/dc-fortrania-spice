@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DSKOBJ()
     {
-        byte* _state = _stateMemory.Allocate(80208);
-        _state_F_DSKOBJ = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(80208);
+        _state_F_DSKOBJ = __state;
+        return __state;
     }
 
     // $Procedure      F_DSKOBJ ( Test DSK body/surface coverage routines )
@@ -159,35 +159,35 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nbod = 10;
         const int ndsk0 = 10;
         const int ndsk1 = 1000;
         const int maxsiz = 5000;
-        byte* _state = _state_F_DSKOBJ;
-        if (_state == null)
+        byte* __state = _state_F_DSKOBJ;
+        if (__state == null)
         {
-            _state = _load_F_DSKOBJ();
+            __state = _load_F_DSKOBJ();
         }
-        byte* frname = _state + 0;
-        int* bodset = (int*)(_state + 32);
-        int* bodlst = (int*)(_state + 20056);
-        int* bodyid = (int*)(_state + 20096);
-        int* framid = (int*)(_state + 20100);
-        int* handle = (int*)(_state + 20104);
-        int* i = (int*)(_state + 20108);
-        int* j = (int*)(_state + 20112);
-        int* k = (int*)(_state + 20116);
-        int* n = (int*)(_state + 20120);
-        int* srfset = (int*)(_state + 20124);
-        int* unit = (int*)(_state + 40148);
-        int* xbdset = (int*)(_state + 40152);
-        int* xn = (int*)(_state + 60176);
-        int* xsfset = (int*)(_state + 60180);
-        int* found = (int*)(_state + 80204);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* frname = __state + 0;
+        int* bodset = (int*)(__state + 32);
+        int* bodlst = (int*)(__state + 20056);
+        int* bodyid = (int*)(__state + 20096);
+        int* framid = (int*)(__state + 20100);
+        int* handle = (int*)(__state + 20104);
+        int* i = (int*)(__state + 20108);
+        int* j = (int*)(__state + 20112);
+        int* k = (int*)(__state + 20116);
+        int* n = (int*)(__state + 20120);
+        int* srfset = (int*)(__state + 20124);
+        int* unit = (int*)(__state + 40148);
+        int* xbdset = (int*)(__state + 40152);
+        int* xn = (int*)(__state + 60176);
+        int* xsfset = (int*)(__state + 60180);
+        int* found = (int*)(__state + 80204);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -205,7 +205,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TOPEN(_text + 131560 /* "F_DSKOBJ" */, 8);
+        _TestUtil.TOPEN(__text + 131560 /* "F_DSKOBJ" */, 8);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -216,7 +216,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131576 /* "Setup: create DSK files" */, 23);
+        _TestUtil.TCASE(__text + 131576 /* "Setup: create DSK files" */, 23);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -226,13 +226,13 @@ public unsafe partial class TSpiceMain
         // then append to it, we don't want to create an ever-growing
         // monster file.
         //
-        if (_SpiceLib.EXISTS(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16))
+        if (_SpiceLib.EXISTS(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -276,19 +276,19 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
             k_value = *k;
 
             *i = i_value;
-            _TestUtil.T_SMLDSK(bodyid, i, frname, 32, _text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
+            _TestUtil.T_SMLDSK(bodyid, i, frname, 32, __text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
             i_value = *i;
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -298,13 +298,13 @@ public unsafe partial class TSpiceMain
         //
         // Create a DSK file containing NDSK1 segments.
         //
-        if (_SpiceLib.EXISTS(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16))
+        if (_SpiceLib.EXISTS(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
+            _SpiceLib.DELFIL(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -326,7 +326,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -335,17 +335,17 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
             k_value = *k;
 
-            _TestUtil.T_SMLDSK(bodyid, Arg(&_i1, -i_value), frname, 32, _text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
+            _TestUtil.T_SMLDSK(bodyid, Arg(&__i1, -i_value), frname, 32, __text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -358,7 +358,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131648 /* "Check the body set for DSK0." */, 28);
+        _TestUtil.TCASE(__text + 131648 /* "Check the body set for DSK0." */, 28);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -366,11 +366,11 @@ public unsafe partial class TSpiceMain
         //
         // Create the expected body set.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), xbdset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), xbdset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -382,7 +382,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -392,21 +392,21 @@ public unsafe partial class TSpiceMain
         //
         // Get the body set for DSK0.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), bodset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -421,7 +421,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSI(_text + 131680 /* "CARDI(BODSET)" */, 13, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 131680 /* "CARDI(BODSET)" */, 13, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAI(_text + 131696 /* "BODSET" */, 6, &bodset[6], _text + 1192 /* "=" */, 1, &xbdset[6], xn, ok);
+            _TestUtil.CHCKAI(__text + 131696 /* "BODSET" */, 6, &bodset[6], __text + 1192 /* "=" */, 1, &xbdset[6], xn, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -448,7 +448,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131704 /* "Check the body set for DSK1." */, 28);
+        _TestUtil.TCASE(__text + 131704 /* "Check the body set for DSK1." */, 28);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -456,11 +456,11 @@ public unsafe partial class TSpiceMain
         //
         // Create the expected body set.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), xbdset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), xbdset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -472,7 +472,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -482,21 +482,21 @@ public unsafe partial class TSpiceMain
         //
         // Get the body set for DSK1.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), bodset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKSI(_text + 131680 /* "CARDI(BODSET)" */, 13, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 131680 /* "CARDI(BODSET)" */, 13, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -525,7 +525,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAI(_text + 131696 /* "BODSET" */, 6, &bodset[6], _text + 1192 /* "=" */, 1, &xbdset[6], xn, ok);
+            _TestUtil.CHCKAI(__text + 131696 /* "BODSET" */, 6, &bodset[6], __text + 1192 /* "=" */, 1, &xbdset[6], xn, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -538,51 +538,51 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131736 /* "Check the surface set for each body in DSK0." */, 44);
+        _TestUtil.TCASE(__text + 131736 /* "Check the surface set for each body in DSK0." */, 44);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), srfset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), xsfset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), xsfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), bodset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), bodset);
 
-        _SpiceLib.DSKOBJ(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        int _last6 = _SpiceLib.CARDI(bodset);
-        for (i_value = 1; i_value <= _last6; i_value += 1)
+        int __last6 = _SpiceLib.CARDI(bodset);
+        for (i_value = 1; i_value <= __last6; i_value += 1)
         {
-            _SpiceLib.SCARDI(Arg(&_i1, 0), srfset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), srfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -591,11 +591,11 @@ public unsafe partial class TSpiceMain
             //
             // Create the expected surface set.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, 0), xsfset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), xsfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
 
             *bodyid = bodset[i_value + 5];
 
-            j_value = _SpiceLib.ISRCHI(bodyid, Arg(&_i1, nbod), bodlst);
+            j_value = _SpiceLib.ISRCHI(bodyid, Arg(&__i1, nbod), bodlst);
             k_value = j_value;
 
             while (k_value <= ndsk0)
@@ -614,7 +614,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 i_value = *i;
                 j_value = *j;
@@ -625,11 +625,11 @@ public unsafe partial class TSpiceMain
 
             *xn = _SpiceLib.CARDI(xsfset);
 
-            _SpiceLib.DSKSRF(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, &bodset[i_value + 5], srfset);
+            _SpiceLib.DSKSRF(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, &bodset[i_value + 5], srfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -643,7 +643,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 131784 /* "CARDI(SRFSET)" */, 13, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 131784 /* "CARDI(SRFSET)" */, 13, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKAI(_text + 131800 /* "SRFSET" */, 6, &srfset[6], _text + 1192 /* "=" */, 1, &xsfset[6], xn, ok);
+                _TestUtil.CHCKAI(__text + 131800 /* "SRFSET" */, 6, &srfset[6], __text + 1192 /* "=" */, 1, &xsfset[6], xn, ok);
                 ok_value = *ok;
                 i_value = *i;
                 j_value = *j;
@@ -671,51 +671,51 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131808 /* "Check the surface set for each body in DSK1." */, 44);
+        _TestUtil.TCASE(__text + 131808 /* "Check the surface set for each body in DSK1." */, 44);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), srfset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxsiz), xsfset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxsiz), xsfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), bodset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), bodset);
 
-        _SpiceLib.DSKOBJ(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        int _last7 = _SpiceLib.CARDI(bodset);
-        for (i_value = 1; i_value <= _last7; i_value += 1)
+        int __last7 = _SpiceLib.CARDI(bodset);
+        for (i_value = 1; i_value <= __last7; i_value += 1)
         {
-            _SpiceLib.SCARDI(Arg(&_i1, 0), srfset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), srfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -724,11 +724,11 @@ public unsafe partial class TSpiceMain
             //
             // Create the expected surface set.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, 0), xsfset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), xsfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -736,16 +736,16 @@ public unsafe partial class TSpiceMain
 
             *bodyid = bodset[i_value + 5];
 
-            j_value = _SpiceLib.ISRCHI(bodyid, Arg(&_i1, nbod), bodlst);
+            j_value = _SpiceLib.ISRCHI(bodyid, Arg(&__i1, nbod), bodlst);
             k_value = j_value;
 
             while (k_value <= ndsk1)
             {
-                _SpiceLib.INSRTI(Arg(&_i1, -k_value), xsfset);
+                _SpiceLib.INSRTI(Arg(&__i1, -k_value), xsfset);
                 *i = i_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 i_value = *i;
                 j_value = *j;
@@ -756,11 +756,11 @@ public unsafe partial class TSpiceMain
 
             *xn = _SpiceLib.CARDI(xsfset);
 
-            _SpiceLib.DSKSRF(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, &bodset[i_value + 5], srfset);
+            _SpiceLib.DSKSRF(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, &bodset[i_value + 5], srfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -774,7 +774,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKSI(_text + 131784 /* "CARDI(SRFSET)" */, 13, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 131784 /* "CARDI(SRFSET)" */, 13, n, __text + 1192 /* "=" */, 1, xn, Arg(&__i1, 0), ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
@@ -788,7 +788,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *j = j_value;
                 *k = k_value;
-                _TestUtil.CHCKAI(_text + 131800 /* "SRFSET" */, 6, &srfset[6], _text + 1192 /* "=" */, 1, &xsfset[6], xn, ok);
+                _TestUtil.CHCKAI(__text + 131800 /* "SRFSET" */, 6, &srfset[6], __text + 1192 /* "=" */, 1, &xsfset[6], xn, ok);
                 ok_value = *ok;
                 i_value = *i;
                 j_value = *j;
@@ -810,26 +810,26 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131856 /* "DSKOBJ: output cell is too small." */, 33);
+        _TestUtil.TCASE(__text + 131856 /* "DSKOBJ: output cell is too small." */, 33);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3), bodset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131896 /* "SPICE(CELLTOOSMALL)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131896 /* "SPICE(CELLTOOSMALL)" */, 19, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -845,67 +845,26 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 131920 /* "DSKOBJ: DSK doesn't exist." */, 26);
+        _TestUtil.TCASE(__text + 131920 /* "DSKOBJ: DSK doesn't exist." */, 26);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), bodset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131952 /* "XXX" */, 3, bodset);
+        _SpiceLib.DSKOBJ(__text + 131952 /* "XXX" */, 3, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
-        ok_value = *ok;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.TCASE(_text + 131960 /* "DSKOBJ: file is a non-DSK DAS." */, 30);
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-
-        _TestUtil.TSTEK(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, Arg(&_i1, 1), Arg(&_i2, 10), Arg(&_i3, 0), handle);
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-
-        _SpiceLib.SCARDI(Arg(&_i1, 0), bodset);
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-
-        _SpiceLib.DSKOBJ(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, bodset);
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -917,26 +876,36 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132016 /* "DSKOBJ: file is a DAF." */, 22);
+        _TestUtil.TCASE(__text + 131960 /* "DSKOBJ: file is a non-DSK DAS." */, 30);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _TestUtil.TSTSPK(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTEK(__text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, Arg(&__i1, 1), Arg(&__i2, 10), Arg(&__i3, 0), handle);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, bodset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.DSKOBJ(__text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, bodset);
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -948,39 +917,70 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132064 /* "DSKOBJ: file is an XFR file." */, 28);
+        _TestUtil.TCASE(__text + 132016 /* "DSKOBJ: file is a DAF." */, 22);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        if (_SpiceLib.EXISTS(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16))
+        _TestUtil.TSTSPK(__text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, Arg(&__i1, 0), Arg(&__i2, 1));
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.DSKOBJ(__text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, bodset);
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        ok_value = *ok;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.TCASE(__text + 132064 /* "DSKOBJ: file is an XFR file." */, 28);
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+
+        if (_SpiceLib.EXISTS(__text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16);
+            _SpiceLib.DELFIL(__text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             i_value = *i;
             j_value = *j;
             k_value = *k;
         }
 
-        _SpiceLib.TXTOPN(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, unit);
+        _SpiceLib.TXTOPN(__text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, unit);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DASBT(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, unit);
+        _SpiceLib.DASBT(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, unit);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -988,11 +988,11 @@ public unsafe partial class TSpiceMain
 
         _io.Require(_io.Close(ProgramUnits.F_DSKOBJ.Value, *unit));
 
-        _SpiceLib.DSKOBJ(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, bodset);
+        _SpiceLib.DSKOBJ(__text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -1012,47 +1012,26 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132120 /* "DSKSRF: DSK doesn't exist." */, 26);
+        _TestUtil.TCASE(__text + 132120 /* "DSKSRF: DSK doesn't exist." */, 26);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), srfset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 131952 /* "XXX" */, 3, Arg(&_i1, 1), srfset);
+        _SpiceLib.DSKSRF(__text + 131952 /* "XXX" */, 3, Arg(&__i1, 1), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
-        ok_value = *ok;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.TCASE(_text + 132152 /* "DSKSRF: file is a non-DSK DAS." */, 30);
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-
-        _SpiceLib.DSKSRF(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, Arg(&_i1, 1), srfset);
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -1064,16 +1043,16 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132184 /* "DSKSRF: file is a DAF." */, 22);
+        _TestUtil.TCASE(__text + 132152 /* "DSKSRF: file is a non-DSK DAS." */, 30);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, Arg(&_i1, 1), srfset);
+        _SpiceLib.DSKSRF(__text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, Arg(&__i1, 1), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -1085,16 +1064,16 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132208 /* "DSKSRF: file is an XFR file." */, 28);
+        _TestUtil.TCASE(__text + 132184 /* "DSKSRF: file is a DAF." */, 22);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, Arg(&_i1, 1), bodset);
+        _SpiceLib.DSKSRF(__text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, Arg(&__i1, 1), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -1106,26 +1085,47 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132240 /* "DSKSRF: output cell is too small." */, 33);
+        _TestUtil.TCASE(__text + 132208 /* "DSKSRF: file is an XFR file." */, 28);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, 3), bodset);
+        _SpiceLib.DSKSRF(__text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, Arg(&__i1, 1), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, Arg(&_i1, 199), bodset);
+        //
+        // --- Case --------------------------------------------------------
+        //
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131896 /* "SPICE(CELLTOOSMALL)" */, 19, ok);
+        _TestUtil.TCASE(__text + 132240 /* "DSKSRF: output cell is too small." */, 33);
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.SSIZEI(Arg(&__i1, 3), bodset);
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+
+        _SpiceLib.DSKSRF(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, Arg(&__i1, 199), bodset);
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131896 /* "SPICE(CELLTOOSMALL)" */, 19, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
@@ -1141,56 +1141,56 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 132280 /* "Clean up: delete kernels." */, 25);
+        _TestUtil.TCASE(__text + 132280 /* "Clean up: delete kernels." */, 25);
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16);
+        _SpiceLib.DELFIL(__text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
+        _SpiceLib.DELFIL(__text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16);
+        _SpiceLib.DELFIL(__text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16);
+        _SpiceLib.DELFIL(__text + 131992 /* EK0 = "dskobj_test0.bes" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         i_value = *i;
         j_value = *j;

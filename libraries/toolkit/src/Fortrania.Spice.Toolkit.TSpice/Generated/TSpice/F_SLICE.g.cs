@@ -33,15 +33,15 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SLICE()
     {
-        byte* _state = _stateMemory.Allocate(624);
-        double* easya = (double*)(_state + 0);
-        double* easyb = (double*)(_state + 24);
-        double* easyc = (double*)(_state + 48);
-        double* easypt = (double*)(_state + 72);
-        double* smprad = (double*)(_state + 400);
-        double* smpn = (double*)(_state + 208);
-        double* smpc = (double*)(_state + 144);
-        int* xfound = (int*)(_state + 592);
+        byte* __state = _stateMemory.Allocate(624);
+        double* easya = (double*)(__state + 0);
+        double* easyb = (double*)(__state + 24);
+        double* easyc = (double*)(__state + 48);
+        double* easypt = (double*)(__state + 72);
+        double* smprad = (double*)(__state + 400);
+        double* smpn = (double*)(__state + 208);
+        double* smpc = (double*)(__state + 144);
+        int* xfound = (int*)(__state + 592);
         easya[0] = 100.0;
         easya[1] = 200.0;
         easya[2] = 4.0;
@@ -92,8 +92,8 @@ public unsafe partial class TSpiceMain
         smpn[23] = 1.0;
         smpc[7] = 1.0000000001;
         new Span<int>(xfound, 7).Fill(1);
-        _state_F_SLICE = _state;
-        return _state;
+        _state_F_SLICE = __state;
+        return __state;
     }
 
     // $Procedure F_SLICE ( Ellipsoid/plane intersection routine tests )
@@ -250,57 +250,57 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsimpl = 8;
         const double axtol = 1E-14;
         const int nrandm = 1000;
         const int neasy = 3;
-        byte* _state = _state_F_SLICE;
-        if (_state == null)
+        byte* __state = _state_F_SLICE;
+        if (__state == null)
         {
-            _state = _load_F_SLICE();
+            __state = _load_F_SLICE();
         }
-        double* easya = (double*)(_state + 0);
-        double* easyb = (double*)(_state + 24);
-        double* easyc = (double*)(_state + 48);
-        double* easypt = (double*)(_state + 72);
-        double* smpc = (double*)(_state + 144);
-        double* smpn = (double*)(_state + 208);
-        double* smprad = (double*)(_state + 400);
-        int* xfound = (int*)(_state + 592);
-        byte* _locals = _region.Start + 1024;
+        double* easya = (double*)(__state + 0);
+        double* easyb = (double*)(__state + 24);
+        double* easyc = (double*)(__state + 48);
+        double* easypt = (double*)(__state + 72);
+        double* smpc = (double*)(__state + 144);
+        double* smpn = (double*)(__state + 208);
+        double* smprad = (double*)(__state + 400);
+        int* xfound = (int*)(__state + 592);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[688];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[688];
+            __locals = __onStack;
         }
-        byte* title = _locals + 448;
+        byte* title = __locals + 448;
         double a = 0;
         double alt = 0;
         double b = 0;
         double c = 0;
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double @const = 0;
-        double* ellips = (double*)(_locals + 24);
-        double* limb = (double*)(_locals + 96);
-        double* near = (double*)(_locals + 168);
-        double* normal = (double*)(_locals + 192);
+        double* ellips = (double*)(__locals + 24);
+        double* limb = (double*)(__locals + 96);
+        double* near = (double*)(__locals + 168);
+        double* normal = (double*)(__locals + 192);
         double pfactr = 0;
-        double* plane = (double*)(_locals + 216);
-        double* pt = (double*)(_locals + 248);
+        double* plane = (double*)(__locals + 216);
+        double* pt = (double*)(__locals + 248);
         double sfactr = 0;
-        double* smajor = (double*)(_locals + 272);
-        double* sminor = (double*)(_locals + 296);
-        double* xl = (double*)(_locals + 320);
+        double* smajor = (double*)(__locals + 272);
+        double* sminor = (double*)(__locals + 296);
+        double* xl = (double*)(__locals + 320);
         int i = 0;
         int seed = 0;
         int found = 0;
         int iselvl = 0;
         int valell = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 327728 /* "F_SLICE" */, 7);
+        _TestUtil.TOPEN(__text + 327728 /* "F_SLICE" */, 7);
 
         //
         // Perform a number of simple INEDPL tests for which we can compute
@@ -382,8 +382,8 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 327736 /* "An INEDPL case that can be checked by inspection; case #." */, 57);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 327736 /* "An INEDPL case that can be checked by inspection; case #." */, 57);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil.TCASE(title, 240);
 
             _SpiceLib.VHAT(&smpn[i * 3 - 3], normal);
@@ -395,11 +395,11 @@ public unsafe partial class TSpiceMain
             c = smprad[i * 3 - 1];
 
             _SpiceLib.NVC2PL(normal, &@const, plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.INEDPL(&a, &b, &c, plane, ellips, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             if (i != 7)
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
                 // Check the FOUND flag on all cases but case 7.  Case
                 // 7 is a boundary case that may fail on some platforms.
                 //
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, &xfound[i - 1], ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, &xfound[i - 1], ok);
                 ok_value = *ok;
             }
 
@@ -422,13 +422,13 @@ public unsafe partial class TSpiceMain
                 ok_value = *ok;
 
                 _SpiceLib.EL2CGV(ellips, center, smajor, sminor);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 //
                 // Check the lengths of the semi-axes.
                 //
-                _TestUtil._CHCKSD_core(_text + 327800 /* "||SMAJOR||" */, 10, Arg(&_d1, _SpiceLib.VNORM(smajor)), _text + 3440 /* "~/" */, 2, &xl[i * 2 - 2], Arg(&_d2, axtol), ok);
+                _TestUtil._CHCKSD_core(__text + 327800 /* "||SMAJOR||" */, 10, Arg(&__d1, _SpiceLib.VNORM(smajor)), __text + 3440 /* "~/" */, 2, &xl[i * 2 - 2], Arg(&__d2, axtol), ok);
                 ok_value = *ok;
             }
         }
@@ -456,35 +456,35 @@ public unsafe partial class TSpiceMain
             //
             // Get a scale factor.
             //
-            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -290.0), Arg(&_d2, 290.0), &seed));
+            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -290.0), Arg(&__d2, 290.0), &seed));
 
             //
             // Make up ellipsoid axes and plane constant.
             //
-            a = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-            b = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-            c = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
+            a = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+            b = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+            c = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
 
-            @const = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
+            @const = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
 
             //
             // We gotta have a plane normal vector.
             //
-            normal[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            normal[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            normal[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            normal[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            normal[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            normal[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             _SpiceLib.VHATIP(normal);
 
-            Assign(title, 240, _text + 327816 /* "INEDPL Random case #.  A, B, C = # # #; CONST = #; NORMAL = (#, #, #)" */, 69);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &a, Arg(&_i1, 14), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &b, Arg(&_i1, 14), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &c, Arg(&_i1, 14), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &@const, Arg(&_i1, 14), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &normal[0], Arg(&_i1, 14), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &normal[1], Arg(&_i1, 14), title, 240);
-            _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, &normal[2], Arg(&_i1, 14), title, 240);
+            Assign(title, 240, __text + 327816 /* "INEDPL Random case #.  A, B, C = # # #; CONST = #; NORMAL = (#, #, #)" */, 69);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &a, Arg(&__i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &b, Arg(&__i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &c, Arg(&__i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &@const, Arg(&__i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &normal[0], Arg(&__i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &normal[1], Arg(&__i1, 14), title, 240);
+            _SpiceLib.REPMD(title, 240, __text + 1000 /* "#" */, 1, &normal[2], Arg(&__i1, 14), title, 240);
 
             _TestUtil.TCASE(title, 240);
 
@@ -492,15 +492,15 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NVC2PL(normal, &@const, plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.INEDPL(&a, &b, &c, plane, ellips, &found);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             _SpiceLib.EL2CGV(ellips, center, smajor, sminor);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             if (found != 0)
@@ -513,7 +513,7 @@ public unsafe partial class TSpiceMain
                 valell = _T_ISPXED_core(ellips, &a, &b, &c, plane, ok) ? 1 : 0;
                 ok_value = *ok;
 
-                _TestUtil._CHCKSL_core(_text + 327888 /* "Is ellipse valid?" */, 17, &valell, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 327888 /* "Is ellipse valid?" */, 17, &valell, Arg(&__i1, 1), ok);
                 ok_value = *ok;
             }
         }
@@ -524,52 +524,52 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 327912 /* "INEDPL: invalid plane" */, 21);
+        _TestUtil.TCASE(__text + 327912 /* "INEDPL: invalid plane" */, 21);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 4), plane);
+        _SpiceLib.CLEARD(Arg(&__i1, 4), plane);
 
-        _SpiceLib.INEDPL(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 241984 /* "SPICE(INVALIDPLANE)" */, 19, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 241984 /* "SPICE(INVALIDPLANE)" */, 19, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 327936 /* "INEDPL: ellipsoid has one zero-length axis." */, 43);
+        _TestUtil.TCASE(__text + 327936 /* "INEDPL: ellipsoid has one zero-length axis." */, 43);
 
-        _SpiceLib.FILLD(Arg(&_d1, 1.0), Arg(&_i1, 3), normal);
+        _SpiceLib.FILLD(Arg(&__d1, 1.0), Arg(&__i1, 3), normal);
 
-        _SpiceLib.NVC2PL(normal, Arg(&_d1, 0.0), plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NVC2PL(normal, Arg(&__d1, 0.0), plane);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.INEDPL(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
-        _SpiceLib.INEDPL(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
-        _SpiceLib.INEDPL(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 327984 /* "INEDPL: ellipsoid has one negative-length axis." */, 47);
+        _TestUtil.TCASE(__text + 327984 /* "INEDPL: ellipsoid has one negative-length axis." */, 47);
 
-        _SpiceLib.INEDPL(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
-        _SpiceLib.INEDPL(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
-        _SpiceLib.INEDPL(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), plane, ellips, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.INEDPL(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), plane, ellips, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
         //
@@ -584,8 +584,8 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 328032 /* "An EDLIMB case that can be checked by inspection; case #." */, 57);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 328032 /* "An EDLIMB case that can be checked by inspection; case #." */, 57);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil.TCASE(title, 240);
 
             a = easya[i - 1];
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VEQU(&easypt[i * 3 - 3], pt);
 
             _SpiceLib.EDLIMB(&a, &b, &c, pt, limb);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             iselvl = _T_ISLIMB_core(limb, &a, &b, &c, pt, ok) ? 1 : 0;
@@ -605,7 +605,7 @@ public unsafe partial class TSpiceMain
             {
                 valell = iselvl != 0 && (ok_value != 0) ? 1 : 0;
 
-                _TestUtil._CHCKSL_core(_text + 327888 /* "Is ellipse valid?" */, 17, &valell, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 327888 /* "Is ellipse valid?" */, 17, &valell, Arg(&__i1, 1), ok);
                 ok_value = *ok;
             }
         }
@@ -618,28 +618,28 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 328096 /* "EDLIMB Random case #" */, 20);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 328096 /* "EDLIMB Random case #" */, 20);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil.TCASE(title, 240);
 
             //
             // Get a scale factor.
             //
-            sfactr = Math.Pow(10.0, (_TestUtil.T_RANDD(Arg(&_d1, -20.0), Arg(&_d2, 20.0), &seed)));
+            sfactr = Math.Pow(10.0, (_TestUtil.T_RANDD(Arg(&__d1, -20.0), Arg(&__d2, 20.0), &seed)));
 
             //
             // Make up ellipsoid axes and viewing point.
             //
-            a = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-            b = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
-            c = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 100.0), &seed);
+            a = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+            b = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
+            c = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 100.0), &seed);
 
             //
             // The viewing point must be outside the ellipsoid.
             //
-            pt[0] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            pt[1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            pt[2] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            pt[0] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            pt[1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            pt[2] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             //
             // In half of the cases, we'll scale PT by widely varying
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
             //
             if (i <= nrandm / 2)
             {
-                pfactr = Math.Pow(10.0, (_TestUtil.T_RANDD(Arg(&_d1, 0.1), Arg(&_d2, 10.0), &seed)));
+                pfactr = Math.Pow(10.0, (_TestUtil.T_RANDD(Arg(&__d1, 0.1), Arg(&__d2, 10.0), &seed)));
             }
             else
             {
@@ -658,7 +658,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VSCLIP(&pfactr, pt);
 
             _SpiceLib.NEARPT(pt, &a, &b, &c, near, &alt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             //
@@ -668,21 +668,21 @@ public unsafe partial class TSpiceMain
             if (alt < 0)
             {
                 _SpiceLib.SURFNM(&a, &b, &c, near, normal);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
                 _SpiceLib.VHATIP(normal);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
 
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0), near, Arg(&_d2, -alt), normal, pt);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0), near, Arg(&__d2, -alt), normal, pt);
             }
 
             //
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.EDLIMB(&a, &b, &c, pt, limb);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             iselvl = _T_ISLIMB_core(limb, &a, &b, &c, pt, ok) ? 1 : 0;
@@ -692,7 +692,7 @@ public unsafe partial class TSpiceMain
             {
                 valell = iselvl != 0 && (ok_value != 0) ? 1 : 0;
 
-                _TestUtil._CHCKSL_core(_text + 327888 /* "Is ellipse valid?" */, 17, &valell, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 327888 /* "Is ellipse valid?" */, 17, &valell, Arg(&__i1, 1), ok);
                 ok_value = *ok;
             }
         }
@@ -703,48 +703,48 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 328120 /* "EDLIMB: view point inside ellipsoid." */, 36);
+        _TestUtil.TCASE(__text + 328120 /* "EDLIMB: view point inside ellipsoid." */, 36);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), pt);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), pt);
 
-        _SpiceLib.EDLIMB(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 328160 /* "EDLIMB: ellipsoid has one zero-length axis." */, 43);
+        _TestUtil.TCASE(__text + 328160 /* "EDLIMB: ellipsoid has one zero-length axis." */, 43);
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 3), pt);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 3), pt);
 
-        _SpiceLib.EDLIMB(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
 
-        _SpiceLib.EDLIMB(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
 
-        _SpiceLib.EDLIMB(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 328208 /* "EDLIMB: ellipsoid has one negative-length axis." */, 47);
+        _TestUtil.TCASE(__text + 328208 /* "EDLIMB: ellipsoid has one negative-length axis." */, 47);
 
-        _SpiceLib.EDLIMB(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
 
-        _SpiceLib.EDLIMB(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
 
-        _SpiceLib.EDLIMB(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), pt, limb);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.EDLIMB(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), pt, limb);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
         ok_value = *ok;
 
         //
@@ -776,14 +776,14 @@ public unsafe partial class TSpiceMain
     private void _F_SLICE_scoped(int* ok)
     {
         // F_SLICE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SLICE_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

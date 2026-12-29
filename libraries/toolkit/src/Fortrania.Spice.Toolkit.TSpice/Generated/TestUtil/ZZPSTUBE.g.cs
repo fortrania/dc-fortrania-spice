@@ -402,28 +402,28 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double angle = 0;
-        byte* _locals = _region.Start + 1304;
+        byte* __locals = _region.Start + 1304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* cp = (double*)_locals;
-        double* curve = (double*)(_locals + 24);
-        double* deriv = (double*)(_locals + 48);
+        double* cp = (double*)__locals;
+        double* curve = (double*)(__locals + 24);
+        double* deriv = (double*)(__locals + 48);
         double dp = 0;
         double dtwist = 0;
-        double* normal = (double*)(_locals + 72);
-        double* prvcrv = (double*)(_locals + 96);
-        double* prvdir = (double*)(_locals + 120);
+        double* normal = (double*)(__locals + 72);
+        double* prvcrv = (double*)(__locals + 96);
+        double* prvdir = (double*)(__locals + 120);
         double prvtws = 0;
         double step = 0;
         double t = 0;
         double twist = 0;
-        double* vtemp = (double*)(_locals + 144);
-        double* vtemp2 = (double*)(_locals + 168);
+        double* vtemp = (double*)(__locals + 144);
+        double* vtemp2 = (double*)(__locals + 168);
         int cpout = 0;
         int cvout = 0;
         int i = 0;
@@ -437,8 +437,8 @@ public unsafe partial class TestUtil
         int p3 = 0;
         int pstart = 0;
         int vstart = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int nsamp_value = *nsamp;
@@ -448,18 +448,18 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 203368 /* "ZZPSTUBE" */, 8);
+        _SpiceLib.CHKIN(__text + 203368 /* "ZZPSTUBE" */, 8);
 
         //
         // Check the sample count.
         //
         if (nsamp_value < 2)
         {
-            _SpiceLib.SETMSG(_text + 203384 /* "Cross section sample count was #; count must be at least 2." */, 59);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nsamp);
+            _SpiceLib.SETMSG(__text + 203384 /* "Cross section sample count was #; count must be at least 2." */, 59);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nsamp);
             nsamp_value = *nsamp;
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 203368 /* "ZZPSTUBE" */, 8);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 203368 /* "ZZPSTUBE" */, 8);
             return;
         }
 
@@ -479,28 +479,28 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.SIZED(vout) < cvout)
         {
-            _SpiceLib.SETMSG(_text + 202976 /* "Output vertex array size is #; required space is # elements." */, 60);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZED(vout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cvout);
-            _SpiceLib.SIGERR(_text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
-            _SpiceLib.CHKOUT(_text + 203368 /* "ZZPSTUBE" */, 8);
+            _SpiceLib.SETMSG(__text + 202976 /* "Output vertex array size is #; required space is # elements." */, 60);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZED(vout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cvout);
+            _SpiceLib.SIGERR(__text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
+            _SpiceLib.CHKOUT(__text + 203368 /* "ZZPSTUBE" */, 8);
             return;
         }
 
         if (_SpiceLib.SIZEI(pout) < cpout)
         {
-            _SpiceLib.SETMSG(_text + 203040 /* "Output plate array size is #; required space is # elements." */, 59);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZEI(pout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cpout);
-            _SpiceLib.SIGERR(_text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
-            _SpiceLib.CHKOUT(_text + 203368 /* "ZZPSTUBE" */, 8);
+            _SpiceLib.SETMSG(__text + 203040 /* "Output plate array size is #; required space is # elements." */, 59);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZEI(pout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cpout);
+            _SpiceLib.SIGERR(__text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
+            _SpiceLib.CHKOUT(__text + 203368 /* "ZZPSTUBE" */, 8);
             return;
         }
 
         //
         // Look up the initial polygon center and curve direction.
         //
-        crvsub(_context.SuspendCallScope(crvsub_target), Arg(&_d1, 0.0), prvcrv, prvdir, &prvtws);
+        crvsub(_context.SuspendCallScope(crvsub_target), Arg(&__d1, 0.0), prvcrv, prvdir, &prvtws);
         _context.ResumeCallScope();
 
         _SpiceLib.VHATIP(prvdir);
@@ -508,8 +508,8 @@ public unsafe partial class TestUtil
         //
         // Check the order of the cross section vectors.
         //
-        int _last1 = n_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             _SpiceLib.VCRSS(&vrtces[(i - 1) * 3 - 3], &vrtces[i * 3 - 3], cp);
 
@@ -517,11 +517,11 @@ public unsafe partial class TestUtil
 
             if (dp <= 0.0)
             {
-                _SpiceLib.SETMSG(_text + 203448 /* "Cross section vertices are not in strictly increasing order: rotation angle from vertex # to vertex # about the initial curve derivative vector is not positive." */, 160);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, i + 1));
-                _SpiceLib.SIGERR(_text + 203240 /* "SPICE(BADVERTEXORDER)" */, 21);
-                _SpiceLib.CHKOUT(_text + 203368 /* "ZZPSTUBE" */, 8);
+                _SpiceLib.SETMSG(__text + 203448 /* "Cross section vertices are not in strictly increasing order: rotation angle from vertex # to vertex # about the initial curve derivative vector is not positive." */, 160);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, i + 1));
+                _SpiceLib.SIGERR(__text + 203240 /* "SPICE(BADVERTEXORDER)" */, 21);
+                _SpiceLib.CHKOUT(__text + 203368 /* "ZZPSTUBE" */, 8);
                 return;
             }
         }
@@ -530,8 +530,8 @@ public unsafe partial class TestUtil
         // Store the input vertices. Each vertex is an offset from
         // CURVE.
         //
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             _SpiceLib.VROTV(&vrtces[i * 3 - 3], prvdir, &prvtws, vtemp);
 
@@ -546,8 +546,8 @@ public unsafe partial class TestUtil
         vstart = 3 * n_value + 1;
         pstart = 1;
 
-        int _last3 = nsamp_value;
-        for (i = 2; i <= _last3; i += 1)
+        int __last3 = nsamp_value;
+        for (i = 2; i <= __last3; i += 1)
         {
             if ((i < nsamp_value) || (!(closed_value != 0)))
             {
@@ -575,8 +575,8 @@ public unsafe partial class TestUtil
                     //
                     k = (3 * n_value * (i - 2)) + 1;
 
-                    int _last4 = n_value;
-                    for (j = 1; j <= _last4; j += 1)
+                    int __last4 = n_value;
+                    for (j = 1; j <= __last4; j += 1)
                     {
                         _SpiceLib.VSUB(&vout[k + 5], prvcrv, vtemp2);
 
@@ -596,8 +596,8 @@ public unsafe partial class TestUtil
                     //
                     k = (3 * n_value * (i - 2)) + 1;
 
-                    int _last5 = n_value;
-                    for (j = 1; j <= _last5; j += 1)
+                    int __last5 = n_value;
+                    for (j = 1; j <= __last5; j += 1)
                     {
                         _SpiceLib.VSUB(&vout[k + 5], prvcrv, vtemp2);
 
@@ -626,14 +626,14 @@ public unsafe partial class TestUtil
                 //
                 k = 3 * n_value * (nsamp_value - 1);
 
-                _SpiceLib.MOVED(&vout[6], Arg(&_i1, 3 * n_value), &vout[k + 1 + 5]);
+                _SpiceLib.MOVED(&vout[6], Arg(&__i1, 3 * n_value), &vout[k + 1 + 5]);
             }
 
             //
             // Create plates.
             //
-            int _last6 = n_value;
-            for (j = 1; j <= _last6; j += 1)
+            int __last6 = n_value;
+            for (j = 1; j <= __last6; j += 1)
             {
                 if (j < n_value)
                 {
@@ -667,7 +667,7 @@ public unsafe partial class TestUtil
         _SpiceLib.SCARDD(&cvout, vout);
         _SpiceLib.SCARDI(&cpout, pout);
 
-        _SpiceLib.CHKOUT(_text + 203368 /* "ZZPSTUBE" */, 8);
+        _SpiceLib.CHKOUT(__text + 203368 /* "ZZPSTUBE" */, 8);
         return;
     }
 
@@ -675,14 +675,14 @@ public unsafe partial class TestUtil
     private void _ZZPSTUBE_scoped(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
         // ZZPSTUBE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSTUBE_core(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

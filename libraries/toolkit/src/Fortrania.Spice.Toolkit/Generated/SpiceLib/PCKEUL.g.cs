@@ -231,25 +231,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 5;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1160];
+            __locals = __onStack;
         }
-        byte* ident = _locals + 1116;
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
-        double* record = (double*)(_locals + 56);
+        byte* ident = __locals + 1116;
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
+        double* record = (double*)(__locals + 56);
         int type = 0;
         int handle = 0;
-        int* icd = (int*)(_locals + 1096);
+        int* icd = (int*)(__locals + 1096);
         int iref = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE Error handling.
@@ -260,7 +260,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 89360 /* "PCKEUL" */, 6);
+            _CHKIN_core(__text + 89360 /* "PCKEUL" */, 6);
         }
 
         //
@@ -273,7 +273,7 @@ public unsafe partial class SpiceLib
             //
             // Look at parts of the descriptor.
             //
-            _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd);
+            _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd);
             type = icd[2];
             iref = icd[1];
             IRFNAM(&iref, @ref, ref_len);
@@ -300,7 +300,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 89360 /* "PCKEUL" */, 6);
+        _CHKOUT_core(__text + 89360 /* "PCKEUL" */, 6);
         return;
     }
 
@@ -308,14 +308,14 @@ public unsafe partial class SpiceLib
     private void _PCKEUL_scoped(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
     {
         // PCKEUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKEUL_core(body, et, found, @ref, ref_len, eulang);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

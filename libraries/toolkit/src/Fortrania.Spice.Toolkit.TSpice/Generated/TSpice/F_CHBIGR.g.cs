@@ -196,33 +196,33 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcof = 100;
         const double vtight = 1E-14;
         const double medtol = 1E-10;
         const double tight = 1E-12;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2752];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2752];
+            __locals = __onStack;
         }
-        byte* title = _locals + 2432;
-        double* cp = (double*)_locals;
+        byte* title = __locals + 2432;
+        double* cp = (double*)__locals;
         double delta = 0;
         double itgrlp = 0;
         double p = 0;
-        double* work = (double*)(_locals + 800);
+        double* work = (double*)(__locals + 800);
         double x = 0;
-        double* x2s = (double*)(_locals + 2416);
+        double* x2s = (double*)(__locals + 2416);
         double xitgrl = 0;
         double xp = 0;
         int degp = 0;
         int i = 0;
         int j = 0;
         int nsamp = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Saved variables
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 75736 /* "F_CHBIGR" */, 8);
+        _TestUtil.TOPEN(__text + 75736 /* "F_CHBIGR" */, 8);
 
         //
         // *****************************************************************
@@ -246,10 +246,10 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 75752 /* "Exception: expansion degree is negative." */, 40);
+        _TestUtil.TCASE(__text + 75752 /* "Exception: expansion degree is negative." */, 40);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxcof), cp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, maxcof), cp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         degp = -1;
         cp[0] = 0.0;
@@ -257,15 +257,15 @@ public unsafe partial class TSpiceMain
         x2s[0] = 0.0;
         x2s[1] = 1.0;
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 75824 /* "Exception: interval radius is non-positive." */, 43);
+        _TestUtil.TCASE(__text + 75824 /* "Exception: interval radius is non-positive." */, 43);
 
-        _SpiceLib.CLEARD(Arg(&_i1, maxcof), cp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARD(Arg(&__i1, maxcof), cp);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         degp = 0;
         cp[0] = 0.0;
@@ -273,7 +273,7 @@ public unsafe partial class TSpiceMain
         x2s[0] = 0.0;
         x2s[1] = 0.0;
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
 
         //
         // *****************************************************************
@@ -288,12 +288,12 @@ public unsafe partial class TSpiceMain
         // Initialize the coefficient array with numbers that will cause
         // problems if they are incorrectly accessed.
         //
-        _SpiceLib.FILLD(Arg(&_d1, _SpiceLib.DPMAX()), Arg(&_i1, maxcof), cp);
+        _SpiceLib.FILLD(Arg(&__d1, _SpiceLib.DPMAX()), Arg(&__i1, maxcof), cp);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 75896 /* "Polynomial is f(x) = 6x**5; interval is [10, 30]; X = 30." */, 57);
+        _TestUtil.TCASE(__text + 75896 /* "Polynomial is f(x) = 6x**5; interval is [10, 30]; X = 30." */, 57);
 
         //
         // Let our domain be the interval [10, 30].
@@ -316,7 +316,7 @@ public unsafe partial class TSpiceMain
         x = 30.0;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The indefinite integral is F(x) = x**6, defined on
@@ -326,13 +326,13 @@ public unsafe partial class TSpiceMain
         xitgrl = 10.0;
         xp = 6.0;
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 75976 /* "Polynomial is f(x) = 6x**5; interval is [10, 30]; X = 20." */, 57);
+        _TestUtil.TCASE(__text + 75976 /* "Polynomial is f(x) = 6x**5; interval is [10, 30]; X = 20." */, 57);
 
         //
         // Let our domain be the interval [10, 30].
@@ -355,7 +355,7 @@ public unsafe partial class TSpiceMain
         x = 20.0;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The indefinite integral is F(x) = x**6, defined on
@@ -364,8 +364,8 @@ public unsafe partial class TSpiceMain
         xitgrl = 0.0;
         xp = 0.0;
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // The following cases use T_CHBIGR to produce expected results.
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76040 /* "Polynomial degree is 0; radius is 10000, X = midpoint + radius/2." */, 65);
+        _TestUtil.TCASE(__text + 76040 /* "Polynomial degree is 0; radius is 10000, X = midpoint + radius/2." */, 65);
 
         degp = 0;
 
@@ -385,53 +385,36 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76112 /* "Continue previous degree 0 case. Sample along domain interval." */, 62);
+        _TestUtil.TCASE(__text + 76112 /* "Continue previous degree 0 case. Sample along domain interval." */, 62);
 
         nsamp = 101;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last1 = nsamp;
-        for (j = 1; j <= _last1; j += 1)
+        int __last1 = nsamp;
+        for (j = 1; j <= __last1; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, tight), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -439,18 +422,35 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, tight), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, tight), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76200 /* "Polynomial degree is 1; radius is 10000, X = midpoint + radius/2." */, 65);
+        _TestUtil.TCASE(__text + 76200 /* "Polynomial degree is 1; radius is 10000, X = midpoint + radius/2." */, 65);
 
         degp = 1;
 
@@ -463,36 +463,36 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76272 /* "Continue previous degree 1 case. Sample along domain interval." */, 62);
+        _TestUtil.TCASE(__text + 76272 /* "Continue previous degree 1 case. Sample along domain interval." */, 62);
 
         nsamp = 101;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last2 = nsamp;
-        for (j = 1; j <= _last2; j += 1)
+        int __last2 = nsamp;
+        for (j = 1; j <= __last2; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Note that in this case, the function passes through 0
@@ -504,16 +504,16 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, tight), ok);
             }
 
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -521,18 +521,18 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, tight), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76336 /* "Polynomial degree is 2; radius is 10000, X = midpoint + radius/2." */, 65);
+        _TestUtil.TCASE(__text + 76336 /* "Polynomial degree is 2; radius is 10000, X = midpoint + radius/2." */, 65);
 
         degp = 2;
 
@@ -546,53 +546,36 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76408 /* "Continue previous degree 2 case. Sample along domain interval." */, 62);
+        _TestUtil.TCASE(__text + 76408 /* "Continue previous degree 2 case. Sample along domain interval." */, 62);
 
         nsamp = 101;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last3 = nsamp;
-        for (j = 1; j <= _last3; j += 1)
+        int __last3 = nsamp;
+        for (j = 1; j <= __last3; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, medtol), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -600,18 +583,35 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, medtol), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, medtol), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76472 /* "Polynomial degree is 3; radius is 10000, X = midpoint + radius/2." */, 65);
+        _TestUtil.TCASE(__text + 76472 /* "Polynomial degree is 3; radius is 10000, X = midpoint + radius/2." */, 65);
 
         degp = 3;
 
@@ -626,53 +626,36 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76544 /* "Continue previous degree 3 case. Sample along domain interval." */, 62);
+        _TestUtil.TCASE(__text + 76544 /* "Continue previous degree 3 case. Sample along domain interval." */, 62);
 
         nsamp = 101;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last4 = nsamp;
-        for (j = 1; j <= _last4; j += 1)
+        int __last4 = nsamp;
+        for (j = 1; j <= __last4; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, tight), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -680,18 +663,35 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, tight), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, medtol), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76608 /* "Polynomial degree is 4; radius is 10000, X = midpoint - radius/2." */, 65);
+        _TestUtil.TCASE(__text + 76608 /* "Polynomial degree is 4; radius is 10000, X = midpoint - radius/2." */, 65);
 
         degp = 4;
 
@@ -710,53 +710,36 @@ public unsafe partial class TSpiceMain
         x = x2s[0] - x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76680 /* "Continue previous degree 4 case. Sample along domain interval." */, 62);
+        _TestUtil.TCASE(__text + 76680 /* "Continue previous degree 4 case. Sample along domain interval." */, 62);
 
         nsamp = 101;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last5 = nsamp;
-        for (j = 1; j <= _last5; j += 1)
+        int __last5 = nsamp;
+        for (j = 1; j <= __last5; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, medtol), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -764,18 +747,35 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, medtol), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, medtol), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76744 /* "Polynomial degree is 5; radius is 10000, X = midpoint - radius/2." */, 65);
+        _TestUtil.TCASE(__text + 76744 /* "Polynomial degree is 5; radius is 10000, X = midpoint - radius/2." */, 65);
 
         degp = 5;
 
@@ -795,53 +795,36 @@ public unsafe partial class TSpiceMain
         x = x2s[0] - x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76816 /* "Continue previous degree 5 case. Sample along domain interval." */, 62);
+        _TestUtil.TCASE(__text + 76816 /* "Continue previous degree 5 case. Sample along domain interval." */, 62);
 
         nsamp = 101;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last6 = nsamp;
-        for (j = 1; j <= _last6; j += 1)
+        int __last6 = nsamp;
+        for (j = 1; j <= __last6; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, medtol), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -849,26 +832,43 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, medtol), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, medtol), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76880 /* "Polynomial degree is 15; radius is 10000, X = midpoint + radius/2." */, 66);
+        _TestUtil.TCASE(__text + 76880 /* "Polynomial degree is 15; radius is 10000, X = midpoint + radius/2." */, 66);
 
         degp = 15;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last7 = degp + 1;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = degp + 1;
+        for (i = 1; i <= __last7; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -876,26 +876,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 76952 /* "Polynomial degree is 15; radius is 10000, X = midpoint." */, 55);
+        _TestUtil.TCASE(__text + 76952 /* "Polynomial degree is 15; radius is 10000, X = midpoint." */, 55);
 
         degp = 15;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last8 = degp + 1;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = degp + 1;
+        for (i = 1; i <= __last8; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -903,29 +903,29 @@ public unsafe partial class TSpiceMain
         x = x2s[0];
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Use absolute error tests since results should be close to 0.
         //
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77008 /* "Polynomial degree is 30; radius is 10000, X = midpoint + radius/2." */, 66);
+        _TestUtil.TCASE(__text + 77008 /* "Polynomial degree is 30; radius is 10000, X = midpoint + radius/2." */, 66);
 
         degp = 30;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last9 = degp + 1;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = degp + 1;
+        for (i = 1; i <= __last9; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -933,26 +933,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77080 /* "Polynomial degree is 60; radius is 10000, X = midpoint + radius/2." */, 66);
+        _TestUtil.TCASE(__text + 77080 /* "Polynomial degree is 60; radius is 10000, X = midpoint + radius/2." */, 66);
 
         degp = 60;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last10 = degp + 1;
-        for (i = 1; i <= _last10; i += 1)
+        int __last10 = degp + 1;
+        for (i = 1; i <= __last10; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -960,26 +960,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77152 /* "Polynomial degree is 98; radius is 10000, X = midpoint + radius/2." */, 66);
+        _TestUtil.TCASE(__text + 77152 /* "Polynomial degree is 98; radius is 10000, X = midpoint + radius/2." */, 66);
 
         degp = 98;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last11 = degp + 1;
-        for (i = 1; i <= _last11; i += 1)
+        int __last11 = degp + 1;
+        for (i = 1; i <= __last11; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -987,26 +987,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1] / 2;
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77224 /* "Polynomial degree is 98; radius is 10000, X = midpoint + radius." */, 64);
+        _TestUtil.TCASE(__text + 77224 /* "Polynomial degree is 98; radius is 10000, X = midpoint + radius." */, 64);
 
         degp = 98;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last12 = degp + 1;
-        for (i = 1; i <= _last12; i += 1)
+        int __last12 = degp + 1;
+        for (i = 1; i <= __last12; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1017,26 +1017,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1];
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77296 /* "Polynomial degree is 98; radius is 10000, X = midpoint - radius." */, 64);
+        _TestUtil.TCASE(__text + 77296 /* "Polynomial degree is 98; radius is 10000, X = midpoint - radius." */, 64);
 
         degp = 98;
 
         x2s[0] = 100000.0;
         x2s[1] = 10000.0;
 
-        int _last13 = degp + 1;
-        for (i = 1; i <= _last13; i += 1)
+        int __last13 = degp + 1;
+        for (i = 1; i <= __last13; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1047,26 +1047,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] - x2s[1];
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77368 /* "Polynomial degree is 98; radius is 1000000, X = midpoint + radius." */, 66);
+        _TestUtil.TCASE(__text + 77368 /* "Polynomial degree is 98; radius is 1000000, X = midpoint + radius." */, 66);
 
         degp = 98;
 
         x2s[0] = 1000000.0;
         x2s[1] = 1000000.0;
 
-        int _last14 = degp + 1;
-        for (i = 1; i <= _last14; i += 1)
+        int __last14 = degp + 1;
+        for (i = 1; i <= __last14; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1077,26 +1077,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] + x2s[1];
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77440 /* "Polynomial degree is 98; radius is 1000000, X = midpoint - radius." */, 66);
+        _TestUtil.TCASE(__text + 77440 /* "Polynomial degree is 98; radius is 1000000, X = midpoint - radius." */, 66);
 
         degp = 98;
 
         x2s[0] = 1000000.0;
         x2s[1] = 1000000.0;
 
-        int _last15 = degp + 1;
-        for (i = 1; i <= _last15; i += 1)
+        int __last15 = degp + 1;
+        for (i = 1; i <= __last15; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1107,26 +1107,26 @@ public unsafe partial class TSpiceMain
         x = x2s[0] - x2s[1];
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77512 /* "Polynomial degree is 98; radius is 1000000, X = midpoint." */, 57);
+        _TestUtil.TCASE(__text + 77512 /* "Polynomial degree is 98; radius is 1000000, X = midpoint." */, 57);
 
         degp = 98;
 
         x2s[0] = 1000000.0;
         x2s[1] = 1000000.0;
 
-        int _last16 = degp + 1;
-        for (i = 1; i <= _last16; i += 1)
+        int __last16 = degp + 1;
+        for (i = 1; i <= __last16; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1137,29 +1137,29 @@ public unsafe partial class TSpiceMain
         x = x2s[0];
 
         _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Use absolute error tests since results should be close to 0.
         //
-        _TestUtil._CHCKSD_core(_text + 75960 /* "P" */, 1, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-        _TestUtil._CHCKSD_core(_text + 75968 /* "ITGRLP" */, 6, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+        _TestUtil._CHCKSD_core(__text + 75960 /* "P" */, 1, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
+        _TestUtil._CHCKSD_core(__text + 75968 /* "ITGRLP" */, 6, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77576 /* "Polynomial degree is 15; radius is 1000000, sample results along the domain." */, 76);
+        _TestUtil.TCASE(__text + 77576 /* "Polynomial degree is 15; radius is 1000000, sample results along the domain." */, 76);
 
         degp = 15;
 
         x2s[0] = 1000000.0;
         x2s[1] = 1000000.0;
 
-        int _last17 = degp + 1;
-        for (i = 1; i <= _last17; i += 1)
+        int __last17 = degp + 1;
+        for (i = 1; i <= __last17; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1167,37 +1167,20 @@ public unsafe partial class TSpiceMain
         nsamp = 10001;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last18 = nsamp;
-        for (j = 1; j <= _last18; j += 1)
+        int __last18 = nsamp;
+        for (j = 1; j <= __last18; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, medtol), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -1205,26 +1188,43 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, medtol), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, medtol), ok);
             }
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77656 /* "Polynomial degree is 98; radius is 1000000, Sample results along the domain." */, 76);
+        _TestUtil.TCASE(__text + 77656 /* "Polynomial degree is 98; radius is 1000000, Sample results along the domain." */, 76);
 
         degp = 98;
 
         x2s[0] = 1000000.0;
         x2s[1] = 1000000.0;
 
-        int _last19 = degp + 1;
-        for (i = 1; i <= _last19; i += 1)
+        int __last19 = degp + 1;
+        for (i = 1; i <= __last19; i += 1)
         {
             cp[i - 1] = (double)((degp / 2) - i);
         }
@@ -1232,37 +1232,20 @@ public unsafe partial class TSpiceMain
         nsamp = 10001;
         delta = 2 * x2s[1] / (nsamp - 1);
 
-        int _last20 = nsamp;
-        for (j = 1; j <= _last20; j += 1)
+        int __last20 = nsamp;
+        for (j = 1; j <= __last20; j += 1)
         {
             x = x2s[0] - x2s[1] + (j - 1) * delta;
 
             _SpiceLib.CHBIGR(&degp, cp, x2s, &x, &p, &itgrlp);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.T_CHBIGR(Arg(&_i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.T_CHBIGR(Arg(&__i1, 1), &degp, cp, x2s, &x, work, &xp, &xitgrl);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            Assign(title, 320, _text + 76176 /* "P at @" */, 6);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-            if (j == (nsamp / 2) + 1)
-            {
-                //
-                // Use absolute error tests since results should be close to
-                // 0.
-                //
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3432 /* "~" */, 1, &xp, Arg(&_d1, medtol), ok);
-            }
-            else
-            {
-                _TestUtil._CHCKSD_core(title, 320, &p, _text + 3440 /* "~/" */, 2, &xp, Arg(&_d1, medtol), ok);
-            }
-
-            Assign(title, 320, _text + 76184 /* "ITGRLP at @" */, 11);
-            _SpiceLib.REPMD(title, 320, _text + 2120 /* "@" */, 1, &x, Arg(&_i1, 14), title, 320);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            Assign(title, 320, __text + 76176 /* "P at @" */, 6);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (j == (nsamp / 2) + 1)
             {
@@ -1270,11 +1253,28 @@ public unsafe partial class TSpiceMain
                 // Use absolute error tests since results should be close to
                 // 0.
                 //
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3432 /* "~" */, 1, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3432 /* "~" */, 1, &xp, Arg(&__d1, medtol), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(title, 320, &itgrlp, _text + 3440 /* "~/" */, 2, &xitgrl, Arg(&_d1, medtol), ok);
+                _TestUtil._CHCKSD_core(title, 320, &p, __text + 3440 /* "~/" */, 2, &xp, Arg(&__d1, medtol), ok);
+            }
+
+            Assign(title, 320, __text + 76184 /* "ITGRLP at @" */, 11);
+            _SpiceLib.REPMD(title, 320, __text + 2120 /* "@" */, 1, &x, Arg(&__i1, 14), title, 320);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+            if (j == (nsamp / 2) + 1)
+            {
+                //
+                // Use absolute error tests since results should be close to
+                // 0.
+                //
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3432 /* "~" */, 1, &xitgrl, Arg(&__d1, medtol), ok);
+            }
+            else
+            {
+                _TestUtil._CHCKSD_core(title, 320, &itgrlp, __text + 3440 /* "~/" */, 2, &xitgrl, Arg(&__d1, medtol), ok);
             }
         }
 
@@ -1289,14 +1289,14 @@ public unsafe partial class TSpiceMain
     private void _F_CHBIGR_scoped(int* ok)
     {
         // F_CHBIGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CHBIGR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

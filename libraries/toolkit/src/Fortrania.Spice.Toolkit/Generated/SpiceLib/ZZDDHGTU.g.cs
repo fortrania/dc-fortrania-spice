@@ -184,16 +184,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int utsize = 23;
         int i = 0;
-        byte* _locals = _region.Start + 156624;
+        byte* __locals = _region.Start + 156624;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* orderv = (int*)_locals;
+        int* orderv = (int*)__locals;
         int done = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nut_value = *nut;
@@ -338,10 +338,10 @@ public unsafe partial class SpiceLib
         if (!(done != 0))
         {
             uindex_value = 0;
-            _CHKIN_core(_text + 158264 /* "ZZDDHGTU" */, 8);
-            SETMSG(_text + 158280 /* "The unit table is full and all entries are locked.  This should never happen. Contact NAIF." */, 91);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 158264 /* "ZZDDHGTU" */, 8);
+            _CHKIN_core(__text + 158264 /* "ZZDDHGTU" */, 8);
+            SETMSG(__text + 158280 /* "The unit table is full and all entries are locked.  This should never happen. Contact NAIF." */, 91);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 158264 /* "ZZDDHGTU" */, 8);
             *nut = nut_value;
             *uindex = uindex_value;
             return;
@@ -373,14 +373,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHGTU_scoped(int* utcst, int* uthan, int* utlck, int* utlun, int* nut, int* uindex)
     {
         // ZZDDHGTU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHGTU_core(utcst, uthan, utlck, utlun, nut, uindex);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

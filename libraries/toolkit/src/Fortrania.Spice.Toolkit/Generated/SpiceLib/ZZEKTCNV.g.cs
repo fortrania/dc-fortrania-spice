@@ -220,20 +220,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 132552;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 132552;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[752];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[752];
+            __locals = __onStack;
         }
-        byte* locstr = _locals + 80;
-        byte* modify = _locals + 160;
-        byte* pictur = _locals + 480;
-        byte* sclmsg = _locals + 560;
-        byte* type = _locals + 720;
+        byte* locstr = __locals + 80;
+        byte* modify = __locals + 160;
+        byte* pictur = __locals + 480;
+        byte* sclmsg = __locals + 560;
+        byte* type = __locals + 720;
         double sclkdp = 0;
-        double* tvec = (double*)_locals;
+        double* tvec = (double*)__locals;
         int clkid = 0;
         int loc = 0;
         int ntvec = 0;
@@ -241,7 +241,7 @@ public unsafe partial class SpiceLib
         int mods = 0;
         int succes = 0;
         int yabbrv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int error_value = *error;
         if (RETURN())
@@ -250,13 +250,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+        _CHKIN_core(__text + 193888 /* "ZZEKTCNV" */, 8);
 
         //
         // No error to start with.
         //
         error_value = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
 
         //
         // Get a left-justified, compressed, upper-case copy of
@@ -265,11 +265,11 @@ public unsafe partial class SpiceLib
         // match, remove the identifying substring (of the form
         // 'MO SCLK', 'VGR1 SCLK', etc.).
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), timstr, timstr_len, locstr, 80);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), timstr, timstr_len, locstr, 80);
         LJUST(locstr, 80, locstr, 80);
         UCASE(locstr, 80, locstr, 80);
 
-        loc = POSR(locstr, 80, _text + 208 /* "SCLK" */, 4, Arg(&_i1, RTRIM(locstr, 80)));
+        loc = POSR(locstr, 80, __text + 208 /* "SCLK" */, 4, Arg(&__i1, RTRIM(locstr, 80)));
 
         if (loc > 0)
         {
@@ -287,16 +287,16 @@ public unsafe partial class SpiceLib
 
                 if (loc > 1)
                 {
-                    Assign(errmsg, errmsg_len, _text + 193904 /* "Time conversion failed; SCLK type <#> was not recognized." */, 57);
+                    Assign(errmsg, errmsg_len, __text + 193904 /* "Time conversion failed; SCLK type <#> was not recognized." */, 57);
 
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, timstr, loc - 1, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, timstr, loc - 1, errmsg, errmsg_len);
                 }
                 else
                 {
-                    Assign(errmsg, errmsg_len, _text + 193968 /* "Time conversion failed; SCLK name was not supplied." */, 51);
+                    Assign(errmsg, errmsg_len, __text + 193968 /* "Time conversion failed; SCLK name was not supplied." */, 51);
                 }
 
-                _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+                _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
                 *error = error_value;
                 return;
             }
@@ -316,19 +316,19 @@ public unsafe partial class SpiceLib
                 // been loaded.
                 //
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 194024 /* "Unexpected SPICELIB error encountered while attempting to parse the string <" */, 76);
-                SUFFIX(timstr, timstr_len, Arg(&_i1, 0), errmsg, errmsg_len);
-                SUFFIX(_text + 1720 /* ">" */, 1, Arg(&_i1, 0), errmsg, errmsg_len);
-                _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+                Assign(errmsg, errmsg_len, __text + 194024 /* "Unexpected SPICELIB error encountered while attempting to parse the string <" */, 76);
+                SUFFIX(timstr, timstr_len, Arg(&__i1, 0), errmsg, errmsg_len);
+                SUFFIX(__text + 1720 /* ">" */, 1, Arg(&__i1, 0), errmsg, errmsg_len);
+                _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
                 *error = error_value;
                 return;
             }
             else if (error_value != 0)
             {
-                Assign(errmsg, errmsg_len, _text + 194104 /* "The string <#> didn't parse as a spacecraft clock string." */, 57);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, timstr, timstr_len, errmsg, errmsg_len);
-                SUFFIX(sclmsg, 160, Arg(&_i1, 3), errmsg, errmsg_len);
-                _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+                Assign(errmsg, errmsg_len, __text + 194104 /* "The string <#> didn't parse as a spacecraft clock string." */, 57);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, timstr, timstr_len, errmsg, errmsg_len);
+                SUFFIX(sclmsg, 160, Arg(&__i1, 3), errmsg, errmsg_len);
+                _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
                 *error = error_value;
                 return;
             }
@@ -339,10 +339,10 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     error_value = 1;
-                    Assign(errmsg, errmsg_len, _text + 194024 /* "Unexpected SPICELIB error encountered while attempting to parse the string <" */, 76);
-                    SUFFIX(timstr, timstr_len, Arg(&_i1, 0), errmsg, errmsg_len);
-                    SUFFIX(_text + 1720 /* ">" */, 1, Arg(&_i1, 0), errmsg, errmsg_len);
-                    _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+                    Assign(errmsg, errmsg_len, __text + 194024 /* "Unexpected SPICELIB error encountered while attempting to parse the string <" */, 76);
+                    SUFFIX(timstr, timstr_len, Arg(&__i1, 0), errmsg, errmsg_len);
+                    SUFFIX(__text + 1720 /* ">" */, 1, Arg(&__i1, 0), errmsg, errmsg_len);
+                    _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
                     *error = error_value;
                     return;
                 }
@@ -366,10 +366,10 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     error_value = 1;
-                    Assign(errmsg, errmsg_len, _text + 194024 /* "Unexpected SPICELIB error encountered while attempting to parse the string <" */, 76);
-                    SUFFIX(timstr, timstr_len, Arg(&_i1, 0), errmsg, errmsg_len);
-                    SUFFIX(_text + 1720 /* ">" */, 1, Arg(&_i1, 0), errmsg, errmsg_len);
-                    _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+                    Assign(errmsg, errmsg_len, __text + 194024 /* "Unexpected SPICELIB error encountered while attempting to parse the string <" */, 76);
+                    SUFFIX(timstr, timstr_len, Arg(&__i1, 0), errmsg, errmsg_len);
+                    SUFFIX(__text + 1720 /* ">" */, 1, Arg(&__i1, 0), errmsg, errmsg_len);
+                    _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
                     *error = error_value;
                     return;
                 }
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
                 // was set by TPARTV.
                 //
                 error_value = 1;
-                _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+                _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
                 *error = error_value;
                 return;
             }
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
         //
         // We've parsed a time string, if it was an SCLK or standard string.
         //
-        _CHKOUT_core(_text + 193888 /* "ZZEKTCNV" */, 8);
+        _CHKOUT_core(__text + 193888 /* "ZZEKTCNV" */, 8);
         *error = error_value;
         return;
     }
@@ -403,14 +403,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTCNV_scoped(byte* timstr, int timstr_len, double* et, int* error, byte* errmsg, int errmsg_len)
     {
         // ZZEKTCNV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTCNV_core(timstr, timstr_len, et, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

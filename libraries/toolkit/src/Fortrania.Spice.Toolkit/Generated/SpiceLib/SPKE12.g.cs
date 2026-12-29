@@ -236,22 +236,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int staidx = 4;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1032];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1032];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 144488;
+        byte* __large = _region.Start + 144488;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4128];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4128];
+            __large = __largeOnStack;
         }
-        double* locrec = (double*)_locals;
-        double* work = (double*)_large;
+        double* locrec = (double*)__locals;
+        double* work = (double*)__large;
         int from = 0;
         int i = 0;
         int j = 0;
@@ -267,7 +267,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 111920 /* "SPKE12" */, 6);
+        _CHKIN_core(__text + 111920 /* "SPKE12" */, 6);
 
         n = Nint(record[0]);
 
@@ -278,8 +278,8 @@ public unsafe partial class SpiceLib
 
         for (i = 1; i <= 3; i += 1)
         {
-            int _last2 = n;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = n;
+            for (j = 1; j <= __last2; j += 1)
             {
                 //
                 // For the Jth input state vector, copy the Ith position and
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
             HRMESP(&n, &record[1], &record[2], locrec, et, work, &state[i - 1], &state[i + 3 - 1]);
         }
 
-        _CHKOUT_core(_text + 111920 /* "SPKE12" */, 6);
+        _CHKOUT_core(__text + 111920 /* "SPKE12" */, 6);
         return;
     }
 
@@ -307,14 +307,14 @@ public unsafe partial class SpiceLib
     private void _SPKE12_scoped(double* et, double* record, double* state)
     {
         // SPKE12 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE12_core(et, record, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,14 +33,14 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SC01S2D()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(816);
-        byte* namlst = _state + 0;
-        Assign(namlst, 32, _text + 20864 /* "SCLK01_N_FIELDS" */, 15);
-        Assign(namlst + 32, 32, _text + 20880 /* "SCLK01_OFFSETS" */, 14);
-        Assign(namlst + 64, 32, _text + 20896 /* "SCLK01_MODULI" */, 13);
-        _state_SC01S2D = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(816);
+        byte* namlst = __state + 0;
+        Assign(namlst, 32, __text + 20864 /* "SCLK01_N_FIELDS" */, 15);
+        Assign(namlst + 32, 32, __text + 20880 /* "SCLK01_OFFSETS" */, 14);
+        Assign(namlst + 64, 32, __text + 20896 /* "SCLK01_MODULI" */, 13);
+        _state_SC01S2D = __state;
+        return __state;
     }
 
     // $Procedure      SC01S2D ( Type 1 SCLK String to Decimal Form )
@@ -279,35 +279,35 @@ public unsafe partial class FrmDiffMain
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nkitem = 3;
         const int mxnfld = 10;
-        byte* _state = _state_SC01S2D;
-        if (_state == null)
+        byte* __state = _state_SC01S2D;
+        if (__state == null)
         {
-            _state = _load_SC01S2D();
+            __state = _load_SC01S2D();
         }
-        byte* namlst = _state + 0;
-        byte* kvname = _state + 96;
-        byte* error = _state + 192;
-        double* fvalue = (double*)(_state + 512);
-        double* offset = (double*)(_state + 592);
-        double* moduli = (double*)(_state + 672);
-        double* fractn = (double*)(_state + 752);
-        int* oldsc = (int*)(_state + 760);
-        int* i = (int*)(_state + 764);
-        int* n = (int*)(_state + 768);
-        int* noff = (int*)(_state + 772);
-        int* nmod = (int*)(_state + 776);
-        int* nfield = (int*)(_state + 780);
-        int* start = (int*)(_state + 784);
-        int* last = (int*)(_state + 788);
-        int* ptr = (int*)(_state + 792);
-        int* findex = (int*)(_state + 796);
-        int* next = (int*)(_state + 800);
-        int* first = (int*)(_state + 804);
-        int* update = (int*)(_state + 808);
-        int _i1 = 0;
+        byte* namlst = __state + 0;
+        byte* kvname = __state + 96;
+        byte* error = __state + 192;
+        double* fvalue = (double*)(__state + 512);
+        double* offset = (double*)(__state + 592);
+        double* moduli = (double*)(__state + 672);
+        double* fractn = (double*)(__state + 752);
+        int* oldsc = (int*)(__state + 760);
+        int* i = (int*)(__state + 764);
+        int* n = (int*)(__state + 768);
+        int* noff = (int*)(__state + 772);
+        int* nmod = (int*)(__state + 776);
+        int* nfield = (int*)(__state + 780);
+        int* start = (int*)(__state + 784);
+        int* last = (int*)(__state + 788);
+        int* ptr = (int*)(__state + 792);
+        int* findex = (int*)(__state + 796);
+        int* next = (int*)(__state + 800);
+        int* first = (int*)(__state + 804);
+        int* update = (int*)(__state + 808);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double fractn_value = *fractn;
         int oldsc_value = *oldsc;
@@ -338,7 +338,7 @@ public unsafe partial class FrmDiffMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 20912 /* "SC01S2D" */, 7);
+            _SpiceLib.CHKIN(__text + 20912 /* "SC01S2D" */, 7);
         }
 
         //
@@ -346,12 +346,12 @@ public unsafe partial class FrmDiffMain
         //
         if (_SpiceLib.SCTYPE(sc) != 1)
         {
-            _SpiceLib.SETMSG(_text + 20920 /* "The clock type associated with the ID # was #. The SCLK string '#' cannot be converted to decimal form because such conversion is supported only for type 1 clocks." */, 163);
-            _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, sc);
-            _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, Arg(&_i1, _SpiceLib.SCTYPE(sc)));
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch, sclkch_len);
-            _SpiceLib.SIGERR(_text + 21088 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+            _SpiceLib.SETMSG(__text + 20920 /* "The clock type associated with the ID # was #. The SCLK string '#' cannot be converted to decimal form because such conversion is supported only for type 1 clocks." */, 163);
+            _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, sc);
+            _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, Arg(&__i1, _SpiceLib.SCTYPE(sc)));
+            _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch, sclkch_len);
+            _SpiceLib.SIGERR(__text + 21088 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
             *fractn = fractn_value;
             *oldsc = oldsc_value;
             *i = i_value;
@@ -366,11 +366,11 @@ public unsafe partial class FrmDiffMain
         //
         // Report an error if input string is blank.
         //
-        if (IsEqual(sclkch, sclkch_len, _text + 216 /* " " */, 1))
+        if (IsEqual(sclkch, sclkch_len, __text + 216 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 21112 /* "Input SCLK string is blank." */, 27);
-            _SpiceLib.SIGERR(_text + 21144 /* "SPICE(BLANKSCLKSTRING)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+            _SpiceLib.SETMSG(__text + 21112 /* "Input SCLK string is blank." */, 27);
+            _SpiceLib.SIGERR(__text + 21144 /* "SPICE(BLANKSCLKSTRING)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
             *fractn = fractn_value;
             *oldsc = oldsc_value;
             *i = i_value;
@@ -394,18 +394,18 @@ public unsafe partial class FrmDiffMain
             //
             // Make up a list of names of kernel variables that we'll use.
             //
-            _SpiceLib.MOVEC(namlst, 32, Arg(&_i1, nkitem), kvname, 32);
+            _SpiceLib.MOVEC(namlst, 32, Arg(&__i1, nkitem), kvname, 32);
 
             for (i_value = 1; i_value <= nkitem; i_value += 1)
             {
-                _SpiceLib.SUFFIX(_text + 21168 /* "_#" */, 2, Arg(&_i1, 0), kvname + (i_value - 1) * 32, 32);
-                _SpiceLib.REPMI(kvname + (i_value - 1) * 32, 32, _text + 2040 /* "#" */, 1, Arg(&_i1, -*sc), kvname + (i_value - 1) * 32, 32);
+                _SpiceLib.SUFFIX(__text + 21168 /* "_#" */, 2, Arg(&__i1, 0), kvname + (i_value - 1) * 32, 32);
+                _SpiceLib.REPMI(kvname + (i_value - 1) * 32, 32, __text + 2040 /* "#" */, 1, Arg(&__i1, -*sc), kvname + (i_value - 1) * 32, 32);
             }
 
             //
             // Set a watch on all of the kernel variables we use.
             //
-            _SpiceLib.SWPOOL(_text + 20912 /* "SC01S2D" */, 7, Arg(&_i1, nkitem), kvname, 32);
+            _SpiceLib.SWPOOL(__text + 20912 /* "SC01S2D" */, 7, Arg(&__i1, nkitem), kvname, 32);
 
             //
             // Keep track of the last spacecraft clock ID encountered.
@@ -419,7 +419,7 @@ public unsafe partial class FrmDiffMain
         // we have to do a look-up. Note that changing the s/c clock ID
         // causes a new watch to be set, so a look-up is required.
         //
-        _SpiceLib.CVPOOL(_text + 20912 /* "SC01S2D" */, 7, update);
+        _SpiceLib.CVPOOL(__text + 20912 /* "SC01S2D" */, 7, update);
 
         if (*update != 0)
         {
@@ -434,18 +434,18 @@ public unsafe partial class FrmDiffMain
             //    -  The offsets for each clock field.
             //
 
-            _SpiceLib.SCLI01(namlst, 32, sc, Arg(&_i1, 1), n, nfield);
+            _SpiceLib.SCLI01(namlst, 32, sc, Arg(&__i1, 1), n, nfield);
             n_value = *n;
             nfield_value = *nfield;
-            _SpiceLib.SCLD01(namlst + 1 * 32, 32, sc, Arg(&_i1, mxnfld), noff, offset);
-            _SpiceLib.SCLD01(namlst + 2 * 32, 32, sc, Arg(&_i1, mxnfld), nmod, moduli);
+            _SpiceLib.SCLD01(namlst + 1 * 32, 32, sc, Arg(&__i1, mxnfld), noff, offset);
+            _SpiceLib.SCLD01(namlst + 2 * 32, 32, sc, Arg(&__i1, mxnfld), nmod, moduli);
 
             //
             // Don't try to continue if we had a lookup error.
             //
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                 *fractn = fractn_value;
                 *oldsc = oldsc_value;
                 *i = i_value;
@@ -463,15 +463,15 @@ public unsafe partial class FrmDiffMain
             //
             if (nfield_value != *noff)
             {
-                _SpiceLib.SETMSG(_text + 21176 /* "Invalid SCLK parameters for ID #. The number of fields (#) provided by keyword '#' does not match the count of field offsets (#) provided in the keyword '#'." */, 157);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, sc);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, nfield);
+                _SpiceLib.SETMSG(__text + 21176 /* "Invalid SCLK parameters for ID #. The number of fields (#) provided by keyword '#' does not match the count of field offsets (#) provided in the keyword '#'." */, 157);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, sc);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, nfield);
                 nfield_value = *nfield;
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kvname, 32);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, noff);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kvname + 1 * 32, 32);
-                _SpiceLib.SIGERR(_text + 21336 /* "SPICE(BADSCLKDATA1)" */, 19);
-                _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kvname, 32);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, noff);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kvname + 1 * 32, 32);
+                _SpiceLib.SIGERR(__text + 21336 /* "SPICE(BADSCLKDATA1)" */, 19);
+                _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                 *fractn = fractn_value;
                 *oldsc = oldsc_value;
                 *i = i_value;
@@ -485,15 +485,15 @@ public unsafe partial class FrmDiffMain
 
             if (nfield_value != *nmod)
             {
-                _SpiceLib.SETMSG(_text + 21360 /* "Invalid SCLK parameters for ID #. The number of fields (#) provided by keyword '#' does not match the count of field moduli (#) provided in the keyword '#'." */, 156);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, sc);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, nfield);
+                _SpiceLib.SETMSG(__text + 21360 /* "Invalid SCLK parameters for ID #. The number of fields (#) provided by keyword '#' does not match the count of field moduli (#) provided in the keyword '#'." */, 156);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, sc);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, nfield);
                 nfield_value = *nfield;
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kvname, 32);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, nmod);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kvname + 2 * 32, 32);
-                _SpiceLib.SIGERR(_text + 21520 /* "SPICE(BADSCLKDATA2)" */, 19);
-                _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kvname, 32);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, nmod);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kvname + 2 * 32, 32);
+                _SpiceLib.SIGERR(__text + 21520 /* "SPICE(BADSCLKDATA2)" */, 19);
+                _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                 *fractn = fractn_value;
                 *oldsc = oldsc_value;
                 *i = i_value;
@@ -505,19 +505,19 @@ public unsafe partial class FrmDiffMain
                 return;
             }
 
-            int _last2 = *nmod;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = *nmod;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 if (moduli[i_value - 1] == 0.0)
                 {
-                    _SpiceLib.SETMSG(_text + 21544 /* "Invalid SCLK parameters for ID #. Modulus for the field number # provided in the keyword '#' is zero." */, 101);
-                    _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, sc);
+                    _SpiceLib.SETMSG(__text + 21544 /* "Invalid SCLK parameters for ID #. Modulus for the field number # provided in the keyword '#' is zero." */, 101);
+                    _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, sc);
                     *i = i_value;
-                    _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, i);
+                    _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, i);
                     i_value = *i;
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kvname + 2 * 32, 32);
-                    _SpiceLib.SIGERR(_text + 21648 /* "SPICE(BADSCLKDATA3)" */, 19);
-                    _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                    _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, kvname + 2 * 32, 32);
+                    _SpiceLib.SIGERR(__text + 21648 /* "SPICE(BADSCLKDATA3)" */, 19);
+                    _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                     *fractn = fractn_value;
                     *oldsc = oldsc_value;
                     *i = i_value;
@@ -539,14 +539,14 @@ public unsafe partial class FrmDiffMain
 
         last_value = _SpiceLib.RTRIM(sclkch, sclkch_len);
 
-        start_value = Math.Max(1, _SpiceLib.CPOS(sclkch, sclkch_len, _text + 4136 /* "/" */, 1, Arg(&_i1, 1)) + 1);
+        start_value = Math.Max(1, _SpiceLib.CPOS(sclkch, sclkch_len, __text + 4136 /* "/" */, 1, Arg(&__i1, 1)) + 1);
 
         if (start_value > last_value)
         {
-            _SpiceLib.SETMSG(_text + 21672 /* "SCLK string '#' is invalid. It has partition separator '/' as the last character." */, 81);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch, sclkch_len);
-            _SpiceLib.SIGERR(_text + 21760 /* "SPICE(INVALIDSCLKSTRING1)" */, 25);
-            _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+            _SpiceLib.SETMSG(__text + 21672 /* "SCLK string '#' is invalid. It has partition separator '/' as the last character." */, 81);
+            _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch, sclkch_len);
+            _SpiceLib.SIGERR(__text + 21760 /* "SPICE(INVALIDSCLKSTRING1)" */, 25);
+            _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
             *fractn = fractn_value;
             *oldsc = oldsc_value;
             *i = i_value;
@@ -566,16 +566,16 @@ public unsafe partial class FrmDiffMain
             // at the beginning of the SCLK without partition, and
             // multiple delimiters in a row any place in the string.
             //
-            if (_SpiceLib.CPOS(_text + 21792 /* DELIMS = ".:-, " */, 5, sclkch + start_value - 1, 1, Arg(&_i1, 1)) != 0)
+            if (_SpiceLib.CPOS(__text + 21792 /* DELIMS = ".:-, " */, 5, sclkch + start_value - 1, 1, Arg(&__i1, 1)) != 0)
             {
-                _SpiceLib.SETMSG(_text + 21800 /* "Delimiter '#' at position # in SCLK string '#' is out of place." */, 63);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch + start_value - 1, 1);
+                _SpiceLib.SETMSG(__text + 21800 /* "Delimiter '#' at position # in SCLK string '#' is out of place." */, 63);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch + start_value - 1, 1);
                 *start = start_value;
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, start);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, start);
                 start_value = *start;
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch, sclkch_len);
-                _SpiceLib.SIGERR(_text + 21864 /* "SPICE(OUTOFPLACEDELIMITER)" */, 26);
-                _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch, sclkch_len);
+                _SpiceLib.SIGERR(__text + 21864 /* "SPICE(OUTOFPLACEDELIMITER)" */, 26);
+                _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                 *fractn = fractn_value;
                 *oldsc = oldsc_value;
                 *i = i_value;
@@ -591,7 +591,7 @@ public unsafe partial class FrmDiffMain
             // Locate next delimiter.
             //
             *start = start_value;
-            next_value = _SpiceLib.CPOS(sclkch, sclkch_len, _text + 21792 /* DELIMS = ".:-, " */, 5, start);
+            next_value = _SpiceLib.CPOS(sclkch, sclkch_len, __text + 21792 /* DELIMS = ".:-, " */, 5, start);
             start_value = *start;
             if (next_value == 0 || next_value > last_value)
             {
@@ -610,11 +610,11 @@ public unsafe partial class FrmDiffMain
             ptr_value = *ptr;
             if (ptr_value != 0)
             {
-                _SpiceLib.SETMSG(_text + 21896 /* "Field '#' in SCLK string '#' is not an integer number." */, 54);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch + start_value - 1, next_value - start_value + 1);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch, sclkch_len);
-                _SpiceLib.SIGERR(_text + 21952 /* "SPICE(NONINTEGERFIELD)" */, 22);
-                _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                _SpiceLib.SETMSG(__text + 21896 /* "Field '#' in SCLK string '#' is not an integer number." */, 54);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch + start_value - 1, next_value - start_value + 1);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch, sclkch_len);
+                _SpiceLib.SIGERR(__text + 21952 /* "SPICE(NONINTEGERFIELD)" */, 22);
+                _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                 *fractn = fractn_value;
                 *oldsc = oldsc_value;
                 *i = i_value;
@@ -637,12 +637,12 @@ public unsafe partial class FrmDiffMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 21976 /* "SCLK string '#' has more fields than the number of fields (#) defined by loaded SCLK parameters." */, 96);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch, sclkch_len);
-                _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, nfield);
+                _SpiceLib.SETMSG(__text + 21976 /* "SCLK string '#' has more fields than the number of fields (#) defined by loaded SCLK parameters." */, 96);
+                _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch, sclkch_len);
+                _SpiceLib.ERRINT(__text + 2040 /* "#" */, 1, nfield);
                 nfield_value = *nfield;
-                _SpiceLib.SIGERR(_text + 22080 /* "SPICE(TOOMANYFIELDS)" */, 20);
-                _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+                _SpiceLib.SIGERR(__text + 22080 /* "SPICE(TOOMANYFIELDS)" */, 20);
+                _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
                 *fractn = fractn_value;
                 *oldsc = oldsc_value;
                 *i = i_value;
@@ -665,10 +665,10 @@ public unsafe partial class FrmDiffMain
         //
         if (findex_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 22104 /* "SCLK string '#' does not contain any fields." */, 44);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch, sclkch_len);
-            _SpiceLib.SIGERR(_text + 22152 /* "SPICE(INVALIDSCLKSTRING2)" */, 25);
-            _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+            _SpiceLib.SETMSG(__text + 22104 /* "SCLK string '#' does not contain any fields." */, 44);
+            _SpiceLib.ERRCH(__text + 2040 /* "#" */, 1, sclkch, sclkch_len);
+            _SpiceLib.SIGERR(__text + 22152 /* "SPICE(INVALIDSCLKSTRING2)" */, 25);
+            _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
             *fractn = fractn_value;
             *oldsc = oldsc_value;
             *i = i_value;
@@ -699,7 +699,7 @@ public unsafe partial class FrmDiffMain
         //
         // That's all folks.
         //
-        _SpiceLib.CHKOUT(_text + 20912 /* "SC01S2D" */, 7);
+        _SpiceLib.CHKOUT(__text + 20912 /* "SC01S2D" */, 7);
 
         *fractn = fractn_value;
         *oldsc = oldsc_value;

@@ -302,13 +302,13 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int last = 0;
         int eol = 0;
         int b = 0;
         int atdelm = 0;
         int onspce = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // %&END_DECLARATIONS
 
@@ -321,7 +321,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 35424 /* "FNDPTK" */, 6);
+            _SpiceLib.CHKIN(__text + 35424 /* "FNDPTK" */, 6);
         }
 
         //
@@ -340,7 +340,7 @@ public unsafe partial class Support
         {
             *beg = 0;
             *end = 0;
-            _SpiceLib.CHKOUT(_text + 35424 /* "FNDPTK" */, 6);
+            _SpiceLib.CHKOUT(__text + 35424 /* "FNDPTK" */, 6);
             return;
         }
 
@@ -378,7 +378,7 @@ public unsafe partial class Support
             //
             // Yes.  Move left to a non-blank character
             //
-            b = _SpiceLib.NCPOSR(@string, string_len, _text + 48 /* " " */, 1, Arg(&_i1, b - 1));
+            b = _SpiceLib.NCPOSR(@string, string_len, __text + 48 /* " " */, 1, Arg(&__i1, b - 1));
 
             //
             // If we didn't find a non-blank, then there is not a previous
@@ -388,7 +388,7 @@ public unsafe partial class Support
             {
                 *beg = 0;
                 *end = 0;
-                _SpiceLib.CHKOUT(_text + 35424 /* "FNDPTK" */, 6);
+                _SpiceLib.CHKOUT(__text + 35424 /* "FNDPTK" */, 6);
                 return;
             }
 
@@ -400,7 +400,7 @@ public unsafe partial class Support
                 //
                 // Yes. Move left to a non-blank.
                 //
-                b = _SpiceLib.NCPOSR(@string, string_len, _text + 48 /* " " */, 1, Arg(&_i1, b - 1));
+                b = _SpiceLib.NCPOSR(@string, string_len, __text + 48 /* " " */, 1, Arg(&__i1, b - 1));
             }
 
             //
@@ -418,7 +418,7 @@ public unsafe partial class Support
             // Yes.  (note: space is not a delimiter ) Find the next
             // non-blank to the right.
             //
-            b = _SpiceLib.NCPOS(@string, string_len, _text + 48 /* " " */, 1, &b);
+            b = _SpiceLib.NCPOS(@string, string_len, __text + 48 /* " " */, 1, &b);
 
             //
             // Is this a delimiter?
@@ -448,7 +448,7 @@ public unsafe partial class Support
                 {
                     *beg = 0;
                     *end = 0;
-                    _SpiceLib.CHKOUT(_text + 35424 /* "FNDPTK" */, 6);
+                    _SpiceLib.CHKOUT(__text + 35424 /* "FNDPTK" */, 6);
                     return;
                 }
             }
@@ -457,7 +457,7 @@ public unsafe partial class Support
             // Move left to the first delimiter.
             // Move right 1
             //
-            b = _SpiceLib.CPOSR(@string, string_len, delims, delims_len, Arg(&_i1, b - 1)) + 1;
+            b = _SpiceLib.CPOSR(@string, string_len, delims, delims_len, Arg(&__i1, b - 1)) + 1;
         }
         else
         {
@@ -485,7 +485,7 @@ public unsafe partial class Support
             {
                 *beg = 0;
                 *end = 0;
-                _SpiceLib.CHKOUT(_text + 35424 /* "FNDPTK" */, 6);
+                _SpiceLib.CHKOUT(__text + 35424 /* "FNDPTK" */, 6);
                 return;
             }
 
@@ -494,19 +494,19 @@ public unsafe partial class Support
             //
             if (b < eol)
             {
-                b = _SpiceLib.NCPOSR(@string, string_len, _text + 48 /* " " */, 1, &b);
+                b = _SpiceLib.NCPOSR(@string, string_len, __text + 48 /* " " */, 1, &b);
 
                 //
                 // B is now pointing to the first non-blank character to the
                 // left of the token we started in.
                 //
-                if ((Index(delims, delims_len, @string + b - 1, 1) != 0) && (Index(delims, delims_len, _text + 48 /* " " */, 1) != 0) && (*(@string + b - 1 - 1) == ' '))
+                if ((Index(delims, delims_len, @string + b - 1, 1) != 0) && (Index(delims, delims_len, __text + 48 /* " " */, 1) != 0) && (*(@string + b - 1 - 1) == ' '))
                 {
                     //
                     // Move backwards to the true delimiter for the token
                     // that ends here.
                     //
-                    b = _SpiceLib.NCPOSR(@string, string_len, _text + 48 /* " " */, 1, Arg(&_i1, b - 1)) + 1;
+                    b = _SpiceLib.NCPOSR(@string, string_len, __text + 48 /* " " */, 1, Arg(&__i1, b - 1)) + 1;
                 }
             }
             else
@@ -516,7 +516,7 @@ public unsafe partial class Support
                 // know if backing up to a non-blank puts us on a delimiter
                 // or not.  If it does reset B to EOL.
                 //
-                b = _SpiceLib.NCPOSR(@string, string_len, _text + 48 /* " " */, 1, &b);
+                b = _SpiceLib.NCPOSR(@string, string_len, __text + 48 /* " " */, 1, &b);
 
                 if (Index(delims, delims_len, @string + b - 1, 1) != 0)
                 {
@@ -527,12 +527,12 @@ public unsafe partial class Support
             //
             // Move left to the first deliter, and then move right 1.
             //
-            b = _SpiceLib.CPOSR(@string, string_len, delims, delims_len, Arg(&_i1, b - 1)) + 1;
+            b = _SpiceLib.CPOSR(@string, string_len, delims, delims_len, Arg(&__i1, b - 1)) + 1;
         }
 
         FNDNTK(@string, string_len, delims, delims_len, &b, beg, end);
 
-        _SpiceLib.CHKOUT(_text + 35424 /* "FNDPTK" */, 6);
+        _SpiceLib.CHKOUT(__text + 35424 /* "FNDPTK" */, 6);
         return;
     }
 }

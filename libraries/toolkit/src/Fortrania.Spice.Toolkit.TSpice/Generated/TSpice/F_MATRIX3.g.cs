@@ -210,7 +210,7 @@ public unsafe partial class TSpiceMain
         // Expected value of EVAL
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int n = 3;
         const int seed0 = 19920810;
         const int ne = 9;
@@ -220,31 +220,31 @@ public unsafe partial class TSpiceMain
         int j = 0;
         int indx = 0;
         int seed = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[408];
+            __locals = __onStack;
         }
-        double* vindx = (double*)_locals;
-        double* vran = (double*)(_locals + 24);
-        double* vout = (double*)(_locals + 48);
-        double* vexpt = (double*)(_locals + 72);
-        double* vtemp = (double*)(_locals + 96);
-        double* mzero = (double*)(_locals + 120);
-        double* mran = (double*)(_locals + 192);
-        double* mindx = (double*)(_locals + 264);
-        double* mout = (double*)(_locals + 336);
+        double* vindx = (double*)__locals;
+        double* vran = (double*)(__locals + 24);
+        double* vout = (double*)(__locals + 48);
+        double* vexpt = (double*)(__locals + 72);
+        double* vtemp = (double*)(__locals + 96);
+        double* mzero = (double*)(__locals + 120);
+        double* mran = (double*)(__locals + 192);
+        double* mindx = (double*)(__locals + 264);
+        double* mout = (double*)(__locals + 336);
         double eval = 0;
         double expt = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 256256 /* "F_MATRIX3" */, 9);
+        _TestUtil.TOPEN(__text + 256256 /* "F_MATRIX3" */, 9);
 
         //
         // Form arrays to be used for more than one test case.
@@ -295,7 +295,7 @@ public unsafe partial class TSpiceMain
 
         for (i = 1; i <= n; i += 1)
         {
-            vran[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            vran[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
         }
 
         //
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
         {
             for (i = 1; i <= n; i += 1)
             {
-                mran[i + j * 3 - 4] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+                mran[i + j * 3 - 4] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
             }
         }
 
@@ -314,22 +314,22 @@ public unsafe partial class TSpiceMain
         // Cases to test MEQU
         //
 
-        _TestUtil.TCASE(_text + 256272 /* "MEQU: copying a 3x3 zero matrix and checking strict equality between the zero matrix and the copied matrix" */, 106);
+        _TestUtil.TCASE(__text + 256272 /* "MEQU: copying a 3x3 zero matrix and checking strict equality between the zero matrix and the copied matrix" */, 106);
 
         _SpiceLib.MEQU(mzero, mout);
 
-        _TestUtil._CHCKAD_core(_text + 256384 /* "MOUT" */, 4, mout, _text + 1192 /* "=" */, 1, mzero, Arg(&_i1, ne), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 256384 /* "MOUT" */, 4, mout, __text + 1192 /* "=" */, 1, mzero, Arg(&__i1, ne), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 256392 /* "MEQU: copying a 3x3 random matrix and checking strict equality between the random matrix and the copied matrix" */, 110);
+        _TestUtil.TCASE(__text + 256392 /* "MEQU: copying a 3x3 random matrix and checking strict equality between the random matrix and the copied matrix" */, 110);
 
         _SpiceLib.MEQU(mran, mout);
 
-        _TestUtil._CHCKAD_core(_text + 256384 /* "MOUT" */, 4, mout, _text + 1192 /* "=" */, 1, mran, Arg(&_i1, ne), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 256384 /* "MOUT" */, 4, mout, __text + 1192 /* "=" */, 1, mran, Arg(&__i1, ne), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test XPOSE
         //
-        _TestUtil.TCASE(_text + 256504 /* "XPOSE: generating the transpose of an index matrix, and checking equality between original and transposed elements" */, 114);
+        _TestUtil.TCASE(__text + 256504 /* "XPOSE: generating the transpose of an index matrix, and checking equality between original and transposed elements" */, 114);
 
         _SpiceLib.XPOSE(mindx, mout);
 
@@ -340,13 +340,13 @@ public unsafe partial class TSpiceMain
             {
                 indx = indx + 1;
                 expt = (double)indx;
-                _TestUtil._CHCKSD_core(_text + 256624 /* "MOUT(J,I)" */, 9, &mout[j + i * 3 - 4], _text + 1192 /* "=" */, 1, &expt, Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(__text + 256624 /* "MOUT(J,I)" */, 9, &mout[j + i * 3 - 4], __text + 1192 /* "=" */, 1, &expt, Arg(&__d1, 0.0), ok);
             }
         }
 
         //
 
-        _TestUtil.TCASE(_text + 256640 /* "XPOSE: generating the transpose of a random matrix, and checking equality between original and transposed elements" */, 114);
+        _TestUtil.TCASE(__text + 256640 /* "XPOSE: generating the transpose of a random matrix, and checking equality between original and transposed elements" */, 114);
 
         _SpiceLib.XPOSE(mran, mout);
 
@@ -354,7 +354,7 @@ public unsafe partial class TSpiceMain
         {
             for (i = 1; i <= n; i += 1)
             {
-                _TestUtil._CHCKSD_core(_text + 256624 /* "MOUT(J,I)" */, 9, &mout[j + i * 3 - 4], _text + 1192 /* "=" */, 1, &mran[i + j * 3 - 4], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(__text + 256624 /* "MOUT(J,I)" */, 9, &mout[j + i * 3 - 4], __text + 1192 /* "=" */, 1, &mran[i + j * 3 - 4], Arg(&__d1, 0.0), ok);
             }
         }
 
@@ -362,15 +362,15 @@ public unsafe partial class TSpiceMain
         // Cases to test TRACE
         //
 
-        _TestUtil.TCASE(_text + 256760 /* "TRACE: an index matrix, whose trace is 15.0D0" */, 45);
+        _TestUtil.TCASE(__text + 256760 /* "TRACE: an index matrix, whose trace is 15.0D0" */, 45);
 
         eval = _SpiceLib.TRACE(mindx);
 
         expt = 15.0;
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 1192 /* "=" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 1192 /* "=" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 256808 /* "TRACE: random matrix" */, 20);
+        _TestUtil.TCASE(__text + 256808 /* "TRACE: random matrix" */, 20);
 
         eval = _SpiceLib.TRACE(mran);
 
@@ -380,13 +380,13 @@ public unsafe partial class TSpiceMain
             expt = expt + mran[i + i * 3 - 4];
         }
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 1192 /* "=" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 1192 /* "=" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test DET
         //
 
-        _TestUtil.TCASE(_text + 256832 /* "DET: random matrix" */, 18);
+        _TestUtil.TCASE(__text + 256832 /* "DET: random matrix" */, 18);
 
         eval = _SpiceLib.DET(mran);
 
@@ -396,12 +396,12 @@ public unsafe partial class TSpiceMain
         //
         expt = mran[0] * mran[4] * mran[8] + mran[3] * mran[7] * mran[2] + mran[6] * mran[1] * mran[5] - mran[0] * mran[7] * mran[5] - mran[3] * mran[1] * mran[8] - mran[6] * mran[4] * mran[2];
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, vtight), ok);
 
         //
         // Cases to test MXV
         //
-        _TestUtil.TCASE(_text + 256856 /* "MXV: random matrix and random vector" */, 36);
+        _TestUtil.TCASE(__text + 256856 /* "MXV: random matrix and random vector" */, 36);
 
         _SpiceLib.MXV(mran, vran, vout);
 
@@ -414,12 +414,12 @@ public unsafe partial class TSpiceMain
             vexpt[i - 1] = _SpiceLib.VDOT(vtemp, vran);
         }
 
-        _TestUtil._CHCKAD_core(_text + 256896 /* "VOUT" */, 4, vout, _text + 3432 /* "~" */, 1, vexpt, Arg(&_i1, n), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 256896 /* "VOUT" */, 4, vout, __text + 3432 /* "~" */, 1, vexpt, Arg(&__i1, n), Arg(&__d1, vtight), ok);
 
         //
         // Cases to test MTXV
         //
-        _TestUtil.TCASE(_text + 256904 /* "MTXV: random matrix and random vector" */, 37);
+        _TestUtil.TCASE(__text + 256904 /* "MTXV: random matrix and random vector" */, 37);
 
         _SpiceLib.MTXV(mran, vran, vout);
 
@@ -432,12 +432,12 @@ public unsafe partial class TSpiceMain
             vexpt[i - 1] = _SpiceLib.VDOT(vtemp, vran);
         }
 
-        _TestUtil._CHCKAD_core(_text + 256896 /* "VOUT" */, 4, vout, _text + 1192 /* "=" */, 1, vexpt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 256896 /* "VOUT" */, 4, vout, __text + 1192 /* "=" */, 1, vexpt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VTMV
         //
-        _TestUtil.TCASE(_text + 256944 /* "VTMV: random vector, random matrix, index vector " */, 49);
+        _TestUtil.TCASE(__text + 256944 /* "VTMV: random vector, random matrix, index vector " */, 49);
 
         eval = _SpiceLib.VTMV(vran, mran, vindx);
 
@@ -451,12 +451,12 @@ public unsafe partial class TSpiceMain
         //
         expt = _SpiceLib.VDOT(vran, vtemp);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
         //
         // Cases to test MXM
         //
-        _TestUtil.TCASE(_text + 257000 /* "MXM: Freivald's Algorithm" */, 25);
+        _TestUtil.TCASE(__text + 257000 /* "MXM: Freivald's Algorithm" */, 25);
 
         //
         // Compute the product MOUT = MRAN * MINDX.
@@ -471,12 +471,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MXV(mran, vout, vtemp);
         _SpiceLib.MXV(mout, vran, vout);
 
-        _TestUtil._CHCKAD_core(_text + 256896 /* "VOUT" */, 4, vout, _text + 3432 /* "~" */, 1, vtemp, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 256896 /* "VOUT" */, 4, vout, __text + 3432 /* "~" */, 1, vtemp, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test MTXM
         //
-        _TestUtil.TCASE(_text + 257032 /* "MTXM: Freivald's Algorithm" */, 26);
+        _TestUtil.TCASE(__text + 257032 /* "MTXM: Freivald's Algorithm" */, 26);
 
         //
         // Compute the product MOUT = Transpose(MRAN) * MINDX.
@@ -491,12 +491,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MTXV(mran, vout, vtemp);
         _SpiceLib.MXV(mout, vran, vout);
 
-        _TestUtil._CHCKAD_core(_text + 256896 /* "VOUT" */, 4, vout, _text + 3432 /* "~" */, 1, vtemp, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 256896 /* "VOUT" */, 4, vout, __text + 3432 /* "~" */, 1, vtemp, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test MXMT
         //
-        _TestUtil.TCASE(_text + 257064 /* "MXMT: Freivald's Algorithm" */, 26);
+        _TestUtil.TCASE(__text + 257064 /* "MXMT: Freivald's Algorithm" */, 26);
 
         //
         // Compute the product MOUT = MRAN * Transpose(MINDX).
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MXV(mran, vout, vtemp);
         _SpiceLib.MXV(mout, vran, vout);
 
-        _TestUtil._CHCKAD_core(_text + 256896 /* "VOUT" */, 4, vout, _text + 3432 /* "~" */, 1, vtemp, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 256896 /* "VOUT" */, 4, vout, __text + 3432 /* "~" */, 1, vtemp, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -522,14 +522,14 @@ public unsafe partial class TSpiceMain
     private void _F_MATRIX3_scoped(int* ok)
     {
         // F_MATRIX3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_MATRIX3_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

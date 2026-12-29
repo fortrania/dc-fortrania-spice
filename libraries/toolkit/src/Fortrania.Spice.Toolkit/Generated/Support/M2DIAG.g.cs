@@ -33,18 +33,18 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2DIAG()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(136);
-        byte* fill = _state + 16;
-        int* pad = (int*)(_state + 96);
-        byte* bmark = _state + 120;
-        byte* emark = _state + 104;
-        Assign(fill, 80, _text + 48 /* " " */, 1);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(136);
+        byte* fill = __state + 16;
+        int* pad = (int*)(__state + 96);
+        byte* bmark = __state + 120;
+        byte* emark = __state + 104;
+        Assign(fill, 80, __text + 48 /* " " */, 1);
         pad[0] = 1;
-        Assign(bmark, 16, _text + 45880 /* ".....<" */, 6);
-        Assign(emark, 16, _text + 45888 /* ">....." */, 6);
-        _state_M2DIAG = _state;
-        return _state;
+        Assign(bmark, 16, __text + 45880 /* ".....<" */, 6);
+        Assign(emark, 16, __text + 45888 /* ">....." */, 6);
+        _state_M2DIAG = __state;
+        return __state;
     }
 
     // $Procedure      M2DIAG ( META/2 diagnostics formatting utility. )
@@ -180,15 +180,15 @@ public unsafe partial class Support
     // $Procedure M2SERR ( Set the META/2 error markers )
     public void M2SERR(byte* filler, int filler_len, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len)
     {
-        byte* _state = _state_M2DIAG;
-        if (_state == null)
+        byte* __state = _state_M2DIAG;
+        if (__state == null)
         {
-            _state = _load_M2DIAG();
+            __state = _load_M2DIAG();
         }
-        byte* fill = _state + 16;
-        int* pad = (int*)(_state + 96);
-        byte* emark = _state + 104;
-        byte* bmark = _state + 120;
+        byte* fill = __state + 16;
+        int* pad = (int*)(__state + 96);
+        byte* emark = __state + 104;
+        byte* bmark = __state + 120;
 
         // $ Abstract
         //
@@ -361,20 +361,20 @@ public unsafe partial class Support
     // $Procedure      M2MARK (META/2 Error Marking Utility)
     public void M2MARK(byte* @string, int string_len, int* sb, int* se, byte* messge, int messge_len)
     {
-        byte* _state = _state_M2DIAG;
-        if (_state == null)
+        byte* __state = _state_M2DIAG;
+        if (__state == null)
         {
-            _state = _load_M2DIAG();
+            __state = _load_M2DIAG();
         }
-        int* place = (int*)(_state + 0);
-        int* b = (int*)(_state + 4);
-        int* e = (int*)(_state + 8);
-        int* bpad = (int*)(_state + 12);
-        byte* fill = _state + 16;
-        int* pad = (int*)(_state + 96);
-        byte* emark = _state + 104;
-        byte* bmark = _state + 120;
-        int _i1 = 0;
+        int* place = (int*)(__state + 0);
+        int* b = (int*)(__state + 4);
+        int* e = (int*)(__state + 8);
+        int* bpad = (int*)(__state + 12);
+        byte* fill = __state + 16;
+        int* pad = (int*)(__state + 96);
+        byte* emark = __state + 104;
+        byte* bmark = __state + 120;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int place_value = *place;
         int b_value = *b;
@@ -593,12 +593,12 @@ public unsafe partial class Support
 
         if (e_value > 0)
         {
-            _SpiceLib.ZZINSSUB(messge, messge_len, emark, e_value, Arg(&_i1, place_value + *se + 1), messge, messge_len);
+            _SpiceLib.ZZINSSUB(messge, messge_len, emark, e_value, Arg(&__i1, place_value + *se + 1), messge, messge_len);
         }
 
         if (b_value > 0)
         {
-            _SpiceLib.ZZINSSUB(messge, messge_len, bmark, b_value, Arg(&_i1, place_value + *sb), messge, messge_len);
+            _SpiceLib.ZZINSSUB(messge, messge_len, bmark, b_value, Arg(&__i1, place_value + *sb), messge, messge_len);
         }
 
         *place = place_value;

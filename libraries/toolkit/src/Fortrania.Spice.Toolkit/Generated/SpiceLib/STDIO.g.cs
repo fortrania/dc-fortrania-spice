@@ -176,22 +176,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 128;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* myname = _locals;
+        byte* myname = __locals;
         LJUST(name, name_len, myname, 8);
         UCASE(myname, 8, myname, 8);
 
-        if (IsEqual(myname, 8, _text + 127544 /* "STDIN" */, 5))
+        if (IsEqual(myname, 8, __text + 127544 /* "STDIN" */, 5))
         {
             *unit = 5;
         }
-        else if (IsEqual(myname, 8, _text + 71128 /* "STDOUT" */, 6))
+        else if (IsEqual(myname, 8, __text + 71128 /* "STDOUT" */, 6))
         {
             *unit = 6;
         }
@@ -201,11 +201,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 127552 /* "STDIO" */, 5);
-            SETMSG(_text + 127560 /* "The only \"names\" recognized by STDIO are 'STDIN' and 'STDOUT' you requested a unit for '#'. " */, 92);
-            _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 127656 /* "SPICE(BADSTDIONAME)" */, 19);
-            _CHKOUT_core(_text + 127552 /* "STDIO" */, 5);
+            _CHKIN_core(__text + 127552 /* "STDIO" */, 5);
+            SETMSG(__text + 127560 /* "The only \"names\" recognized by STDIO are 'STDIN' and 'STDOUT' you requested a unit for '#'. " */, 92);
+            _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 127656 /* "SPICE(BADSTDIONAME)" */, 19);
+            _CHKOUT_core(__text + 127552 /* "STDIO" */, 5);
         }
 
         return;
@@ -215,14 +215,14 @@ public unsafe partial class SpiceLib
     private void _STDIO_scoped(byte* name, int name_len, int* unit)
     {
         // STDIO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STDIO_core(name, name_len, unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

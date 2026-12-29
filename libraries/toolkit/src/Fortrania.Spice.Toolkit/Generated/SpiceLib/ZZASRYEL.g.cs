@@ -485,19 +485,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inf = -1;
         const int bignpt = 400;
         const int smlnpt = 320;
         const int maxitr = 100;
         const double tol = 1E-09;
-        byte* _locals = _region.Start + 5592;
+        byte* __locals = _region.Start + 5592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[304];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[304];
+            __locals = __onStack;
         }
-        byte* exttyp = _locals + 296;
+        byte* exttyp = __locals + 296;
         double a = 0;
         double acomp = 0;
         double asign = 0;
@@ -505,38 +505,38 @@ public unsafe partial class SpiceLib
         double bcomp = 0;
         double btween = 0;
         double btwprx = 0;
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double delta = 0;
-        double* diff = (double*)(_locals + 24);
-        double* eplane = (double*)(_locals + 48);
+        double* diff = (double*)(__locals + 24);
+        double* eplane = (double*)(__locals + 48);
         double extprx = 0;
         double gr = 0;
         double level = 0;
         double lower = 0;
-        double* lpt = (double*)(_locals + 80);
+        double* lpt = (double*)(__locals + 80);
         double newpt = 0;
         double p2 = 0;
         double proxy = 0;
-        double* smajor = (double*)(_locals + 104);
-        double* sminor = (double*)(_locals + 128);
+        double* smajor = (double*)(__locals + 104);
+        double* sminor = (double*)(__locals + 128);
         double theta = 0;
-        double* udiff = (double*)(_locals + 152);
-        double* udir = (double*)(_locals + 176);
+        double* udiff = (double*)(__locals + 152);
+        double* udir = (double*)(__locals + 176);
         double upper = 0;
-        double* v2 = (double*)(_locals + 200);
-        double* vprj = (double*)(_locals + 224);
-        double* xoff = (double*)(_locals + 248);
-        double* xpt = (double*)(_locals + 272);
+        double* v2 = (double*)(__locals + 200);
+        double* vprj = (double*)(__locals + 224);
+        double* xoff = (double*)(__locals + 248);
+        double* xpt = (double*)(__locals + 272);
         int i = 0;
         int extidx = 0;
         int nitr = 0;
         int npt = 0;
         int nxpts = 0;
         int domin = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -547,29 +547,29 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            _CHKIN_core(__text + 153320 /* "ZZASRYEL" */, 8);
         }
 
         //
         // Decide whether we're looking for a minimum or maximum.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), extrem, extrem_len, exttyp, 3);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), extrem, extrem_len, exttyp, 3);
         LJUST(exttyp, 3, exttyp, 3);
 
-        if (IsEqual(exttyp, 3, _text + 153336 /* "MIN" */, 3))
+        if (IsEqual(exttyp, 3, __text + 153336 /* "MIN" */, 3))
         {
             domin = 1;
         }
-        else if (IsEqual(exttyp, 3, _text + 153344 /* "MAX" */, 3))
+        else if (IsEqual(exttyp, 3, __text + 153344 /* "MAX" */, 3))
         {
             domin = 0;
         }
         else
         {
-            SETMSG(_text + 153352 /* "Extremum specifier # was not recognized." */, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, extrem, extrem_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            SETMSG(__text + 153352 /* "Extremum specifier # was not recognized." */, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, extrem, extrem_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
             return;
         }
 
@@ -586,11 +586,11 @@ public unsafe partial class SpiceLib
 
         if (VZERO(smajor) || VZERO(sminor))
         {
-            SETMSG(_text + 153400 /* "Semi-axis lengths:  A = #, B = #." */, 33);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &b);
-            SIGERR(_text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
-            _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            SETMSG(__text + 153400 /* "Semi-axis lengths:  A = #, B = #." */, 33);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &b);
+            SIGERR(__text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
+            _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
             return;
         }
 
@@ -601,7 +601,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
             return;
         }
 
@@ -610,9 +610,9 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(dir))
         {
-            SETMSG(_text + 153440 /* "Ray's direction vector must be non-zero." */, 40);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            SETMSG(__text + 153440 /* "Ray's direction vector must be non-zero." */, 40);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
             return;
         }
 
@@ -625,9 +625,9 @@ public unsafe partial class SpiceLib
 
         if (_VDIST_core(vertex, vprj) == 0.0)
         {
-            SETMSG(_text + 153488 /* "Viewing point is in the plane of the ellipse." */, 45);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            SETMSG(__text + 153488 /* "Viewing point is in the plane of the ellipse." */, 45);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
             return;
         }
 
@@ -648,9 +648,9 @@ public unsafe partial class SpiceLib
             // variations in round-off error make this case possible though
             // unlikely.
             //
-            SETMSG(_text + 153536 /* "Ray lies in the plane of the ellipse." */, 37);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+            SETMSG(__text + 153536 /* "Ray lies in the plane of the ellipse." */, 37);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
             return;
         }
 
@@ -763,12 +763,12 @@ public unsafe partial class SpiceLib
 
         VHAT(dir, udir);
 
-        int _last1 = npt - 1;
-        for (i = 0; i <= _last1; i += 1)
+        int __last1 = npt - 1;
+        for (i = 0; i <= __last1; i += 1)
         {
             theta = i * delta;
 
-            VLCOM3(Arg(&_d1, -1.0), v2, Arg(&_d2, Math.Cos(theta)), smajor, Arg(&_d3, Math.Sin(theta)), sminor, diff);
+            VLCOM3(Arg(&__d1, -1.0), v2, Arg(&__d2, Math.Cos(theta)), smajor, Arg(&__d3, Math.Sin(theta)), sminor, diff);
 
             VHAT(diff, udiff);
 
@@ -859,7 +859,7 @@ public unsafe partial class SpiceLib
         nitr = 0;
         proxy = 3.0;
 
-        while ((nitr <= maxitr) && (TOUCHD(Arg(&_d1, upper - lower)) > tol))
+        while ((nitr <= maxitr) && (TOUCHD(Arg(&__d1, upper - lower)) > tol))
         {
             //
             // At this point, the following order relations hold:
@@ -892,7 +892,7 @@ public unsafe partial class SpiceLib
             // BTWPRX.  To do this, we need the proxy function value at
             // NEWPT.
             //
-            VLCOM3(Arg(&_d1, -1.0), v2, Arg(&_d2, Math.Cos(newpt)), smajor, Arg(&_d3, Math.Sin(newpt)), sminor, diff);
+            VLCOM3(Arg(&__d1, -1.0), v2, Arg(&__d2, Math.Cos(newpt)), smajor, Arg(&__d3, Math.Sin(newpt)), sminor, diff);
 
             VHAT(diff, udiff);
 
@@ -956,7 +956,7 @@ public unsafe partial class SpiceLib
         //
         *angle = _VSEP_core(diff, udir) * asign;
 
-        _CHKOUT_core(_text + 153320 /* "ZZASRYEL" */, 8);
+        _CHKOUT_core(__text + 153320 /* "ZZASRYEL" */, 8);
         return;
     }
 
@@ -964,14 +964,14 @@ public unsafe partial class SpiceLib
     private void _ZZASRYEL_scoped(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
     {
         // ZZASRYEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZASRYEL_core(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

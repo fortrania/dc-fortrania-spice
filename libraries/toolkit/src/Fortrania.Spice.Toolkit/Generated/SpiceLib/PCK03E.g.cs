@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
         // Spicelib functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICELIB error handling.
@@ -362,7 +362,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 88200 /* "PCK03E" */, 6);
+            CHKIN(__text + 88200 /* "PCK03E" */, 6);
         }
 
         //
@@ -375,7 +375,7 @@ public unsafe partial class SpiceLib
         // No need to check FAILED() since all we do is leave. The caller can
         // check it.
         //
-        CHKOUT(_text + 88200 /* "PCK03E" */, 6);
+        CHKOUT(__text + 88200 /* "PCK03E" */, 6);
         return;
     }
 }

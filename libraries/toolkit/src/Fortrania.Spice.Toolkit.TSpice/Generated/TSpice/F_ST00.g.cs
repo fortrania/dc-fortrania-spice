@@ -33,20 +33,20 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ST00()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(888);
-        byte* datarr = _state + 64;
-        byte* xarray = _state + 280;
-        int* xploc = (int*)(_state + 844);
-        byte* xpword = _state + 340;
-        byte* xprest = _state + 392;
-        for (var _k = 0; _k < 2; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(888);
+        byte* datarr = __state + 64;
+        byte* xarray = __state + 280;
+        int* xploc = (int*)(__state + 844);
+        byte* xpword = __state + 340;
+        byte* xprest = __state + 392;
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(datarr + _k * 30, 30, _text + 370720 /* "0123456789" */, 10);
+            Assign(datarr + __k * 30, 30, __text + 370720 /* "0123456789" */, 10);
         }
-        for (var _k = 0; _k < 2; _k++)
+        for (var __k = 0; __k < 2; __k++)
         {
-            Assign(xarray + _k * 30, 30, _text + 370736 /* "                              " */, 30);
+            Assign(xarray + __k * 30, 30, __text + 370736 /* "                              " */, 30);
         }
         xploc[0] = 2;
         xploc[1] = 6;
@@ -58,27 +58,27 @@ public unsafe partial class TSpiceMain
         xploc[7] = 34;
         xploc[8] = 42;
         xploc[9] = 45;
-        Assign(xpword, 5, _text + 370768 /* "Now" */, 3);
-        Assign(xpword + 5, 5, _text + 255392 /* "is" */, 2);
-        Assign(xpword + 10, 5, _text + 370776 /* "the" */, 3);
-        Assign(xpword + 15, 5, _text + 370784 /* "time," */, 5);
-        Assign(xpword + 20, 5, _text + 370792 /* "for" */, 3);
-        Assign(xpword + 25, 5, _text + 370800 /* "all" */, 3);
-        Assign(xpword + 30, 5, _text + 370808 /* "good" */, 4);
-        Assign(xpword + 35, 5, _text + 370816 /* "men" */, 3);
-        Assign(xpword + 40, 5, _text + 370824 /* "to" */, 2);
-        Assign(xpword + 45, 5, _text + 370832 /* "come." */, 5);
-        Assign(xprest, 49, _text + 370840 /* "is the time,   for all good men     to come." */, 44);
-        Assign(xprest + 49, 49, _text + 370888 /* "the time,   for all good men     to come." */, 41);
-        Assign(xprest + 98, 49, _text + 370936 /* "time,   for all good men     to come." */, 37);
-        Assign(xprest + 147, 49, _text + 370976 /* "for all good men     to come." */, 29);
-        Assign(xprest + 196, 49, _text + 371008 /* "all good men     to come." */, 25);
-        Assign(xprest + 245, 49, _text + 371040 /* "good men     to come." */, 21);
-        Assign(xprest + 294, 49, _text + 371064 /* "men     to come." */, 16);
-        Assign(xprest + 343, 49, _text + 371088 /* "to come." */, 8);
-        Assign(xprest + 392, 49, _text + 370832 /* "come." */, 5);
-        _state_F_ST00 = _state;
-        return _state;
+        Assign(xpword, 5, __text + 370768 /* "Now" */, 3);
+        Assign(xpword + 5, 5, __text + 255392 /* "is" */, 2);
+        Assign(xpword + 10, 5, __text + 370776 /* "the" */, 3);
+        Assign(xpword + 15, 5, __text + 370784 /* "time," */, 5);
+        Assign(xpword + 20, 5, __text + 370792 /* "for" */, 3);
+        Assign(xpword + 25, 5, __text + 370800 /* "all" */, 3);
+        Assign(xpword + 30, 5, __text + 370808 /* "good" */, 4);
+        Assign(xpword + 35, 5, __text + 370816 /* "men" */, 3);
+        Assign(xpword + 40, 5, __text + 370824 /* "to" */, 2);
+        Assign(xpword + 45, 5, __text + 370832 /* "come." */, 5);
+        Assign(xprest, 49, __text + 370840 /* "is the time,   for all good men     to come." */, 44);
+        Assign(xprest + 49, 49, __text + 370888 /* "the time,   for all good men     to come." */, 41);
+        Assign(xprest + 98, 49, __text + 370936 /* "time,   for all good men     to come." */, 37);
+        Assign(xprest + 147, 49, __text + 370976 /* "for all good men     to come." */, 29);
+        Assign(xprest + 196, 49, __text + 371008 /* "all good men     to come." */, 25);
+        Assign(xprest + 245, 49, __text + 371040 /* "good men     to come." */, 21);
+        Assign(xprest + 294, 49, __text + 371064 /* "men     to come." */, 16);
+        Assign(xprest + 343, 49, __text + 371088 /* "to come." */, 8);
+        Assign(xprest + 392, 49, __text + 370832 /* "come." */, 5);
+        _state_F_ST00 = __state;
+        return __state;
     }
 
     // $Procedure F_ST00 ( Tests for string routines, subset 00 )
@@ -215,34 +215,34 @@ public unsafe partial class TSpiceMain
         // Save all variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndim = 2;
         const int nwords = 10;
-        byte* _state = _state_F_ST00;
-        if (_state == null)
+        byte* __state = _state_F_ST00;
+        if (__state == null)
         {
-            _state = _load_F_ST00();
+            __state = _load_F_ST00();
         }
-        byte* array = _state + 0;
-        byte* datarr = _state + 64;
-        byte* next = _state + 125;
-        byte* rest = _state + 136;
-        byte* @string = _state + 192;
-        byte* @out = _state + 248;
-        byte* word = _state + 270;
-        byte* xarray = _state + 280;
-        byte* xpword = _state + 340;
-        byte* xprest = _state + 392;
-        int* i = (int*)(_state + 836);
-        int* loc = (int*)(_state + 840);
-        int* xploc = (int*)(_state + 844);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* array = __state + 0;
+        byte* datarr = __state + 64;
+        byte* next = __state + 125;
+        byte* rest = __state + 136;
+        byte* @string = __state + 192;
+        byte* @out = __state + 248;
+        byte* word = __state + 270;
+        byte* xarray = __state + 280;
+        byte* xpword = __state + 340;
+        byte* xprest = __state + 392;
+        int* i = (int*)(__state + 836);
+        int* loc = (int*)(__state + 840);
+        int* xploc = (int*)(__state + 844);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 371104 /* "F_ST00" */, 6);
+        _TestUtil.TOPEN(__text + 371104 /* "F_ST00" */, 6);
 
         //
         // *****************************************************************
@@ -253,25 +253,25 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371112 /* "CLEARC: NDIM < 1" */, 16);
+        _TestUtil.TCASE(__text + 371112 /* "CLEARC: NDIM < 1" */, 16);
 
         Assign(array, 30, datarr, 30);
         Assign(array + 1 * 30, 30, datarr + 1 * 30, 30);
 
-        _SpiceLib.CLEARC(Arg(&_i1, 0), array, 30);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARC(Arg(&__i1, 0), array, 30);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKAC(_text + 371136 /* "ARRAY" */, 5, array, 30, _text + 1192 /* "=" */, 1, datarr, 30, Arg(&_i1, 2), ok);
+        _TestUtil.CHCKAC(__text + 371136 /* "ARRAY" */, 5, array, 30, __text + 1192 /* "=" */, 1, datarr, 30, Arg(&__i1, 2), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371144 /* "CLEARC: Clear an array of 2 dimensions" */, 38);
+        _TestUtil.TCASE(__text + 371144 /* "CLEARC: Clear an array of 2 dimensions" */, 38);
 
-        _SpiceLib.CLEARC(Arg(&_i1, ndim), array, 30);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.CLEARC(Arg(&__i1, ndim), array, 30);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKAC(_text + 371136 /* "ARRAY" */, 5, array, 30, _text + 1192 /* "=" */, 1, xarray, 30, Arg(&_i1, 2), ok);
+        _TestUtil.CHCKAC(__text + 371136 /* "ARRAY" */, 5, array, 30, __text + 1192 /* "=" */, 1, xarray, 30, Arg(&__i1, 2), ok);
 
         //
         // *****************************************************************
@@ -282,18 +282,18 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371184 /* "INSSUB: Insertion before the beginning of the string." */, 53);
+        _TestUtil.TCASE(__text + 371184 /* "INSSUB: Insertion before the beginning of the string." */, 53);
 
-        _SpiceLib.INSSUB(_text + 371240 /* "Apple a day" */, 11, _text + 371256 /* "An " */, 3, Arg(&_i1, 0), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _SpiceLib.INSSUB(__text + 371240 /* "Apple a day" */, 11, __text + 371256 /* "An " */, 3, Arg(&__i1, 0), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371264 /* "INSSUB: Insertion after the end of the string." */, 46);
+        _TestUtil.TCASE(__text + 371264 /* "INSSUB: Insertion after the end of the string." */, 46);
 
-        _SpiceLib.INSSUB(_text + 371312 /* "An Apple a day" */, 14, _text + 371328 /* " keeps" */, 6, Arg(&_i1, 16), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
+        _SpiceLib.INSSUB(__text + 371312 /* "An Apple a day" */, 14, __text + 371328 /* " keeps" */, 6, Arg(&__i1, 16), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109168 /* "SPICE(INVALIDINDEX)" */, 19, ok);
 
         //
         // *****************************************************************
@@ -306,74 +306,74 @@ public unsafe partial class TSpiceMain
         //
         //    Lets use WORD, which has a declared size of 5 characters.
         //
-        _TestUtil.TCASE(_text + 371336 /* "INSSUB: Insertion happens after the end of output string, with different input and output strings." */, 98);
+        _TestUtil.TCASE(__text + 371336 /* "INSSUB: Insertion happens after the end of output string, with different input and output strings." */, 98);
 
-        _SpiceLib.INSSUB(_text + 371440 /* "012345" */, 6, _text + 371448 /* "6789" */, 4, Arg(&_i1, 6), word, 5);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.INSSUB(__text + 371440 /* "012345" */, 6, __text + 371448 /* "6789" */, 4, Arg(&__i1, 6), word, 5);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 371456 /* "01234" */, 5, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 371464 /* "INSSUB: Insertion happens after the end of output string, with equal input and output strings." */, 94);
-
-        Assign(word, 5, _text + 371456 /* "01234" */, 5);
-
-        _SpiceLib.INSSUB(_text + 371440 /* "012345" */, 6, _text + 371448 /* "6789" */, 4, Arg(&_i1, 6), word, 5);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 371456 /* "01234" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 306496 /* "WORD" */, 4, word, 5, __text + 1192 /* "=" */, 1, __text + 371456 /* "01234" */, 5, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371560 /* "INSSUB: Insertion happens at the beginning of the input string." */, 63);
+        _TestUtil.TCASE(__text + 371464 /* "INSSUB: Insertion happens after the end of output string, with equal input and output strings." */, 94);
 
-        _SpiceLib.INSSUB(_text + 371624 /* " other woman" */, 12, _text + 371640 /* "The" */, 3, Arg(&_i1, 1), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        Assign(word, 5, __text + 371456 /* "01234" */, 5);
 
-        _TestUtil.CHCKSC(_text + 371648 /* "OUT" */, 3, @out, 20, _text + 1192 /* "=" */, 1, _text + 371656 /* "The other woman     " */, 20, ok);
+        _SpiceLib.INSSUB(__text + 371440 /* "012345" */, 6, __text + 371448 /* "6789" */, 4, Arg(&__i1, 6), word, 5);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 371680 /* "INSSUB: Insertion happens in the middle of the input string." */, 60);
-
-        _SpiceLib.INSSUB(_text + 371744 /* "The rabbit" */, 10, _text + 371760 /* "best " */, 5, Arg(&_i1, 5), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil.CHCKSC(_text + 371648 /* "OUT" */, 3, @out, 20, _text + 1192 /* "=" */, 1, _text + 371768 /* "The best rabbit     " */, 20, ok);
+        _TestUtil.CHCKSC(__text + 306496 /* "WORD" */, 4, word, 5, __text + 1192 /* "=" */, 1, __text + 371456 /* "01234" */, 5, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371792 /* "INSSUB: Insertion happens at the end of the input string." */, 57);
+        _TestUtil.TCASE(__text + 371560 /* "INSSUB: Insertion happens at the beginning of the input string." */, 63);
 
-        _SpiceLib.INSSUB(_text + 371312 /* "An Apple a day" */, 14, _text + 371328 /* " keeps" */, 6, Arg(&_i1, 15), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.INSSUB(__text + 371624 /* " other woman" */, 12, __text + 371640 /* "The" */, 3, Arg(&__i1, 1), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 371648 /* "OUT" */, 3, @out, 20, _text + 1192 /* "=" */, 1, _text + 371856 /* "An Apple a day keeps" */, 20, ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 371880 /* "INSSUB: Insertion causes truncation of original substring." */, 58);
-
-        _SpiceLib.INSSUB(_text + 371312 /* "An Apple a day" */, 14, _text + 371944 /* " keeps the doctor" */, 17, Arg(&_i1, 15), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil.CHCKSC(_text + 371648 /* "OUT" */, 3, @out, 20, _text + 1192 /* "=" */, 1, _text + 371856 /* "An Apple a day keeps" */, 20, ok);
+        _TestUtil.CHCKSC(__text + 371648 /* "OUT" */, 3, @out, 20, __text + 1192 /* "=" */, 1, __text + 371656 /* "The other woman     " */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 371968 /* "INSSUB: Insertion causes truncation of final part of input string." */, 66);
+        _TestUtil.TCASE(__text + 371680 /* "INSSUB: Insertion happens in the middle of the input string." */, 60);
 
-        _SpiceLib.INSSUB(_text + 372040 /* "An a day keeps the" */, 18, _text + 372064 /* " Apple" */, 6, Arg(&_i1, 3), @out, 20);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.INSSUB(__text + 371744 /* "The rabbit" */, 10, __text + 371760 /* "best " */, 5, Arg(&__i1, 5), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 371648 /* "OUT" */, 3, @out, 20, _text + 1192 /* "=" */, 1, _text + 371856 /* "An Apple a day keeps" */, 20, ok);
+        _TestUtil.CHCKSC(__text + 371648 /* "OUT" */, 3, @out, 20, __text + 1192 /* "=" */, 1, __text + 371768 /* "The best rabbit     " */, 20, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 371792 /* "INSSUB: Insertion happens at the end of the input string." */, 57);
+
+        _SpiceLib.INSSUB(__text + 371312 /* "An Apple a day" */, 14, __text + 371328 /* " keeps" */, 6, Arg(&__i1, 15), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil.CHCKSC(__text + 371648 /* "OUT" */, 3, @out, 20, __text + 1192 /* "=" */, 1, __text + 371856 /* "An Apple a day keeps" */, 20, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 371880 /* "INSSUB: Insertion causes truncation of original substring." */, 58);
+
+        _SpiceLib.INSSUB(__text + 371312 /* "An Apple a day" */, 14, __text + 371944 /* " keeps the doctor" */, 17, Arg(&__i1, 15), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil.CHCKSC(__text + 371648 /* "OUT" */, 3, @out, 20, __text + 1192 /* "=" */, 1, __text + 371856 /* "An Apple a day keeps" */, 20, ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 371968 /* "INSSUB: Insertion causes truncation of final part of input string." */, 66);
+
+        _SpiceLib.INSSUB(__text + 372040 /* "An a day keeps the" */, 18, __text + 372064 /* " Apple" */, 6, Arg(&__i1, 3), @out, 20);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil.CHCKSC(__text + 371648 /* "OUT" */, 3, @out, 20, __text + 1192 /* "=" */, 1, __text + 371856 /* "An Apple a day keeps" */, 20, ok);
 
         //
         // *****************************************************************
@@ -384,28 +384,28 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372072 /* "NEXTWD: Trivial case." */, 21);
+        _TestUtil.TCASE(__text + 372072 /* "NEXTWD: Trivial case." */, 21);
 
-        _SpiceLib.NEXTWD(_text + 1072 /* " " */, 1, next, 5, rest, 49);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NEXTWD(__text + 1072 /* " " */, 1, next, 5, rest, 49);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 372096 /* "NEXT" */, 4, next, 5, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSC(_text + 372104 /* "REST" */, 4, rest, 49, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 372096 /* "NEXT" */, 4, next, 5, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 372104 /* "REST" */, 4, rest, 49, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372112 /* "NEXTWD: Non trivial case." */, 25);
+        _TestUtil.TCASE(__text + 372112 /* "NEXTWD: Non trivial case." */, 25);
 
-        Assign(@string, 49, _text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49);
+        Assign(@string, 49, __text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49);
 
         for (*i = 1; *i <= nwords - 1; *i += 1)
         {
             _SpiceLib.NEXTWD(@string, 49, next, 5, rest, 49);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSC(_text + 372096 /* "NEXT" */, 4, next, 5, _text + 1192 /* "=" */, 1, xpword + (*i - 1) * 5, 5, ok);
-            _TestUtil.CHCKSC(_text + 372104 /* "REST" */, 4, rest, 49, _text + 1192 /* "=" */, 1, xprest + (*i - 1) * 49, 49, ok);
+            _TestUtil.CHCKSC(__text + 372096 /* "NEXT" */, 4, next, 5, __text + 1192 /* "=" */, 1, xpword + (*i - 1) * 5, 5, ok);
+            _TestUtil.CHCKSC(__text + 372104 /* "REST" */, 4, rest, 49, __text + 1192 /* "=" */, 1, xprest + (*i - 1) * 49, 49, ok);
 
             Assign(@string, 49, rest, 49);
         }
@@ -413,13 +413,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372200 /* "NEXTWD: Non trivial case. Empty rest string." */, 44);
+        _TestUtil.TCASE(__text + 372200 /* "NEXTWD: Non trivial case. Empty rest string." */, 44);
 
         _SpiceLib.NEXTWD(xpword + 9 * 5, 5, next, 5, rest, 49);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 372096 /* "NEXT" */, 4, next, 5, _text + 1192 /* "=" */, 1, xpword + 9 * 5, 5, ok);
-        _TestUtil.CHCKSC(_text + 372104 /* "REST" */, 4, rest, 49, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSC(__text + 372096 /* "NEXT" */, 4, next, 5, __text + 1192 /* "=" */, 1, xpword + 9 * 5, 5, ok);
+        _TestUtil.CHCKSC(__text + 372104 /* "REST" */, 4, rest, 49, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
         //
         // *****************************************************************
@@ -430,49 +430,49 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372248 /* "NTHWD: Trivial case (blank string)" */, 34);
+        _TestUtil.TCASE(__text + 372248 /* "NTHWD: Trivial case (blank string)" */, 34);
 
-        _SpiceLib.NTHWD(_text + 1072 /* " " */, 1, Arg(&_i1, 10), word, 5, loc);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NTHWD(__text + 1072 /* " " */, 1, Arg(&__i1, 10), word, 5, loc);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 372288 /* "LOC" */, 3, loc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-
-        //
-        // --- Case: -------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 372296 /* "NTHWD: NTH nonpositive" */, 22);
-
-        _SpiceLib.NTHWD(_text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, Arg(&_i1, 0), word, 5, loc);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 372288 /* "LOC" */, 3, loc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSC(__text + 306496 /* "WORD" */, 4, word, 5, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 372288 /* "LOC" */, 3, loc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372320 /* "NTHWD: Non trivial case." */, 24);
+        _TestUtil.TCASE(__text + 372296 /* "NTHWD: NTH nonpositive" */, 22);
+
+        _SpiceLib.NTHWD(__text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, Arg(&__i1, 0), word, 5, loc);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil.CHCKSC(__text + 306496 /* "WORD" */, 4, word, 5, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 372288 /* "LOC" */, 3, loc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+
+        //
+        // --- Case: -------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 372320 /* "NTHWD: Non trivial case." */, 24);
 
         for (*i = 1; *i <= nwords; *i += 1)
         {
-            _SpiceLib.NTHWD(_text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, i, word, 5, loc);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.NTHWD(__text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, i, word, 5, loc);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, xpword + (*i - 1) * 5, 5, ok);
-            _TestUtil.CHCKSI(_text + 372288 /* "LOC" */, 3, loc, _text + 1192 /* "=" */, 1, &xploc[*i - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSC(__text + 306496 /* "WORD" */, 4, word, 5, __text + 1192 /* "=" */, 1, xpword + (*i - 1) * 5, 5, ok);
+            _TestUtil.CHCKSI(__text + 372288 /* "LOC" */, 3, loc, __text + 1192 /* "=" */, 1, &xploc[*i - 1], Arg(&__i1, 0), ok);
         }
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 372352 /* "NTHWD: NTH too large -- greater than number of words on input string." */, 69);
+        _TestUtil.TCASE(__text + 372352 /* "NTHWD: NTH too large -- greater than number of words on input string." */, 69);
 
-        _SpiceLib.NTHWD(_text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, Arg(&_i1, 30), word, 5, loc);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.NTHWD(__text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, Arg(&__i1, 30), word, 5, loc);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 372288 /* "LOC" */, 3, loc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSC(__text + 306496 /* "WORD" */, 4, word, 5, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 372288 /* "LOC" */, 3, loc, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

@@ -489,7 +489,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -500,7 +500,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 50040 /* "EKOPW" */, 5);
+            CHKIN(__text + 50040 /* "EKOPW" */, 5);
         }
 
         //
@@ -510,7 +510,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 50040 /* "EKOPW" */, 5);
+            CHKOUT(__text + 50040 /* "EKOPW" */, 5);
             return;
         }
 
@@ -518,9 +518,9 @@ public unsafe partial class SpiceLib
         // Nothing doing unless the architecture is correct.  This file
         // should be a paged DAS EK.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
-        CHKOUT(_text + 50040 /* "EKOPW" */, 5);
+        CHKOUT(__text + 50040 /* "EKOPW" */, 5);
         return;
     }
 }

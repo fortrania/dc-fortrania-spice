@@ -313,20 +313,20 @@ public unsafe partial class Support
         //
 
         double angle = 0;
-        byte* _locals = _region.Start + 160;
+        byte* __locals = _region.Start + 160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* axis = (double*)_locals;
-        double* instar = (double*)(_locals + 24);
+        double* axis = (double*)__locals;
+        double* instar = (double*)(__locals + 24);
         double intang = 0;
-        double* q = (double*)(_locals + 56);
-        double* qscale = (double*)(_locals + 88);
+        double* q = (double*)(__locals + 56);
+        double* qscale = (double*)(__locals + 88);
         double vmag = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Use discovery check-in.
@@ -348,7 +348,7 @@ public unsafe partial class Support
         // Extract the rotation angle from Q. Use arccosine for
         // speed, sacrificing some accuracy.
         //
-        angle = 2.0 * Math.Acos(_SpiceLib.BRCKTD(&q[0], Arg(&_d1, -1.0), Arg(&_d2, 1.0)));
+        angle = 2.0 * Math.Acos(_SpiceLib.BRCKTD(&q[0], Arg(&__d1, -1.0), Arg(&__d2, 1.0)));
 
         //
         // Create a quaternion QSCALE from the rotation axis of the quotient
@@ -369,7 +369,7 @@ public unsafe partial class Support
         //
         // Form the vector part of QSCALE.
         //
-        _SpiceLib.VSCL(Arg(&_d1, Math.Sin(intang)), axis, &qscale[1]);
+        _SpiceLib.VSCL(Arg(&__d1, Math.Sin(intang)), axis, &qscale[1]);
 
         //
         // Apply QSCALE to INIT to produce the interpolated quaternion we
@@ -384,14 +384,14 @@ public unsafe partial class Support
     private void _QMINI_scoped(double* init, double* final, double* frac, double* qintrp)
     {
         // QMINI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QMINI_core(init, final, frac, qintrp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

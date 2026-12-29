@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int eqbstr = 4;
         const int eqestr = 5;
@@ -256,15 +256,15 @@ public unsafe partial class SpiceLib
         const int eqvdsz = 6;
         const int eqtord = 6;
         const int eqcidx = 6;
-        byte* _locals = _region.Start + 132536;
+        byte* __locals = _region.Start + 132536;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* column = _locals + 32;
-        byte* ctouch = _locals + 64;
-        int* attdsc = (int*)_locals;
+        byte* column = __locals + 32;
+        byte* ctouch = __locals + 64;
+        int* attdsc = (int*)__locals;
         int cb = 0;
         int cc = 0;
         int ce = 0;
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         int i = 0;
         int iparse = 0;
         int j = 0;
-        int* lxb = (int*)(_locals + 24);
+        int* lxb = (int*)(__locals + 24);
         int nmatch = 0;
         int tabidx = 0;
         int tb = 0;
@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
         // No error to start with.
         //
         *error = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         *errptr = 0;
 
         *ctouch = *query;
@@ -294,7 +294,7 @@ public unsafe partial class SpiceLib
         //
         // The query must have been parsed at this point, or it's no go.
         //
-        ZZEKREQI(eqryi, _text + 179704 /* "PARSED" */, 6, &iparse);
+        ZZEKREQI(eqryi, __text + 179704 /* "PARSED" */, 6, &iparse);
 
         if (FAILED())
         {
@@ -303,10 +303,10 @@ public unsafe partial class SpiceLib
 
         if (iparse == ifalse)
         {
-            _CHKIN_core(_text + 179712 /* "ZZEKCCHK" */, 8);
-            SETMSG(_text + 179728 /* "Encoded query has not been parsed." */, 34);
-            SIGERR(_text + 179768 /* "SPICE(QUERYNOTPARSED)" */, 21);
-            _CHKOUT_core(_text + 179712 /* "ZZEKCCHK" */, 8);
+            _CHKIN_core(__text + 179712 /* "ZZEKCCHK" */, 8);
+            SETMSG(__text + 179728 /* "Encoded query has not been parsed." */, 34);
+            SIGERR(__text + 179768 /* "SPICE(QUERYNOTPARSED)" */, 21);
+            _CHKOUT_core(__text + 179712 /* "ZZEKCCHK" */, 8);
             return;
         }
 
@@ -324,14 +324,14 @@ public unsafe partial class SpiceLib
 
         if ((cb <= 0) || (ce <= 0))
         {
-            _CHKIN_core(_text + 179712 /* "ZZEKCCHK" */, 8);
-            SETMSG(_text + 179792 /* "Invalid string bounds #:# for column.  Column name descriptor base is #." */, 72);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &cb);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ce);
-            _ERRINT_core(_text + 992 /* "#" */, 1, @base);
+            _CHKIN_core(__text + 179712 /* "ZZEKCCHK" */, 8);
+            SETMSG(__text + 179792 /* "Invalid string bounds #:# for column.  Column name descriptor base is #." */, 72);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &cb);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ce);
+            _ERRINT_core(__text + 992 /* "#" */, 1, @base);
             @base_value = *@base;
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 179712 /* "ZZEKCCHK" */, 8);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 179712 /* "ZZEKCCHK" */, 8);
             return;
         }
 
@@ -347,13 +347,13 @@ public unsafe partial class SpiceLib
             //
             nmatch = 0;
 
-            int _last1 = *ntab;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *ntab;
+            for (i = 1; i <= __last1; i += 1)
             {
                 EKCCNT(tablst + (i - 1) * tablst_len, tablst_len, &cc);
 
-                int _last2 = cc;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = cc;
+                for (j = 1; j <= __last2; j += 1)
                 {
                     EKCII(tablst + (i - 1) * tablst_len, tablst_len, &j, column, 32, attdsc);
 
@@ -369,9 +369,9 @@ public unsafe partial class SpiceLib
             if (nmatch == 0)
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 179872 /* "Column <#> is not present in any table in FROM clause." */, 54);
+                Assign(errmsg, errmsg_len, __text + 179872 /* "Column <#> is not present in any table in FROM clause." */, 54);
 
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, eqryc + cb - 1, ce - cb + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, eqryc + cb - 1, ce - cb + 1, errmsg, errmsg_len);
 
                 *errptr = lxb[1];
                 return;
@@ -379,9 +379,9 @@ public unsafe partial class SpiceLib
             else if (nmatch > 1)
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 179928 /* "Column name <#> is ambiguous; a qualifying table name or alias is required." */, 75);
+                Assign(errmsg, errmsg_len, __text + 179928 /* "Column name <#> is ambiguous; a qualifying table name or alias is required." */, 75);
 
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, eqryc + cb - 1, ce - cb + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, eqryc + cb - 1, ce - cb + 1, errmsg, errmsg_len);
 
                 *errptr = lxb[1];
                 return;
@@ -406,9 +406,9 @@ public unsafe partial class SpiceLib
             if (tabidx == 0)
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 180008 /* "Table name <#> is not present in FROM clause." */, 45);
+                Assign(errmsg, errmsg_len, __text + 180008 /* "Table name <#> is not present in FROM clause." */, 45);
 
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, eqryc + tb - 1, te - tb + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, eqryc + tb - 1, te - tb + 1, errmsg, errmsg_len);
 
                 *errptr = lxb[0];
                 return;
@@ -441,10 +441,10 @@ public unsafe partial class SpiceLib
             if (!(fnd != 0))
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 180056 /* "Column <#> does not exist in table <#>." */, 39);
+                Assign(errmsg, errmsg_len, __text + 180056 /* "Column <#> does not exist in table <#>." */, 39);
 
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, eqryc + cb - 1, ce - cb + 1, errmsg, errmsg_len);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, eqryc + tb - 1, te - tb + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, eqryc + cb - 1, ce - cb + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, eqryc + tb - 1, te - tb + 1, errmsg, errmsg_len);
 
                 *errptr = lxb[1];
                 return;
@@ -465,14 +465,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKCCHK_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* ntab, byte* tablst, int tablst_len, byte* alslst, int alslst_len, int* @base, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKCCHK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKCCHK_core(query, query_len, eqryi, eqryc, eqryc_len, ntab, tablst, tablst_len, alslst, alslst_len, @base, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKI04()
     {
-        byte* _state = _stateMemory.Allocate(400);
-        int* pass1 = (int*)(_state + 392);
+        byte* __state = _stateMemory.Allocate(400);
+        int* pass1 = (int*)(__state + 392);
         pass1[0] = 1;
-        _state_DSKI04 = _state;
-        return _state;
+        _state_DSKI04 = __state;
+        return __state;
     }
 
     // $Procedure DSKI04 ( DSK, fetch integer type 4 data )
@@ -266,7 +266,7 @@ public unsafe partial class DskBriefMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dbfsiz = 43;
         const int dladsz = 8;
         const int kwraw = 4;
@@ -274,18 +274,18 @@ public unsafe partial class DskBriefMain
         const int ixndim = 1;
         const int kwgdim = 2;
         const int ixgdim = 2;
-        byte* _state = _state_DSKI04;
-        if (_state == null)
+        byte* __state = _state_DSKI04;
+        if (__state == null)
         {
-            _state = _load_DSKI04();
+            __state = _load_DSKI04();
         }
-        double* dbuff = (double*)(_state + 0);
-        int* nc = (int*)(_state + 344);
-        int* nr = (int*)(_state + 348);
-        int* pixptr = (int*)(_state + 352);
-        int* prvdsc = (int*)(_state + 356);
-        int* prvhan = (int*)(_state + 388);
-        int* pass1 = (int*)(_state + 392);
+        double* dbuff = (double*)(__state + 0);
+        int* nc = (int*)(__state + 344);
+        int* nr = (int*)(__state + 348);
+        int* pixptr = (int*)(__state + 352);
+        int* prvdsc = (int*)(__state + 356);
+        int* prvhan = (int*)(__state + 388);
+        int* pass1 = (int*)(__state + 392);
         int b = 0;
         int dbase = 0;
         int e = 0;
@@ -293,8 +293,8 @@ public unsafe partial class DskBriefMain
         int ndat = 0;
         int ndims = 0;
         int size = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int start_value = *start;
         int room_value = *room;
@@ -321,12 +321,12 @@ public unsafe partial class DskBriefMain
         //
         if (room_value <= 0)
         {
-            _SpiceLib.CHKIN(_text + 2032 /* "DSKI04" */, 6);
-            _SpiceLib.SETMSG(_text + 1672 /* "ROOM was #; must be positive." */, 29);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, room);
+            _SpiceLib.CHKIN(__text + 2032 /* "DSKI04" */, 6);
+            _SpiceLib.SETMSG(__text + 1672 /* "ROOM was #; must be positive." */, 29);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, room);
             room_value = *room;
-            _SpiceLib.SIGERR(_text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 2032 /* "DSKI04" */, 6);
+            _SpiceLib.SIGERR(__text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 2032 /* "DSKI04" */, 6);
             *n = n_value;
             *nc = nc_value;
             *nr = nr_value;
@@ -354,7 +354,7 @@ public unsafe partial class DskBriefMain
             // Read the d.p. parameters first.  These are located at the
             // beginning of the d.p. component of the segment.
             //
-            _SpiceLib.DASRDD(handle, Arg(&_i1, dbase + 1), Arg(&_i2, dbase + dbfsiz), dbuff);
+            _SpiceLib.DASRDD(handle, Arg(&__i1, dbase + 1), Arg(&__i2, dbase + dbfsiz), dbuff);
 
             //
             // Update the pixel pointer.
@@ -386,7 +386,7 @@ public unsafe partial class DskBriefMain
                 //
                 // Update the saved DLA descriptor.
                 //
-                _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), prvdsc);
+                _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), prvdsc);
             }
         }
 
@@ -415,13 +415,13 @@ public unsafe partial class DskBriefMain
             //
             if ((start_value < 1) || (start_value > ndat))
             {
-                _SpiceLib.CHKIN(_text + 2032 /* "DSKI04" */, 6);
-                _SpiceLib.SETMSG(_text + 2040 /* "START must be in the range 1:# but was #." */, 41);
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &ndat);
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, start);
+                _SpiceLib.CHKIN(__text + 2032 /* "DSKI04" */, 6);
+                _SpiceLib.SETMSG(__text + 2040 /* "START must be in the range 1:# but was #." */, 41);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &ndat);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, start);
                 start_value = *start;
-                _SpiceLib.SIGERR(_text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 2032 /* "DSKI04" */, 6);
+                _SpiceLib.SIGERR(__text + 1704 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 2032 /* "DSKI04" */, 6);
                 *n = n_value;
                 *nc = nc_value;
                 *nr = nr_value;
@@ -441,7 +441,7 @@ public unsafe partial class DskBriefMain
             //
             n_value = Math.Min(room_value, ndat - start_value + 1);
 
-            _SpiceLib.DASRDI(handle, Arg(&_i1, b + 1), Arg(&_i2, b + n_value), values);
+            _SpiceLib.DASRDI(handle, Arg(&__i1, b + 1), Arg(&__i2, b + n_value), values);
 
             // Exit here, since we're not going to use the generic
             // data transfer code at the end of this routine.
@@ -479,11 +479,11 @@ public unsafe partial class DskBriefMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 2032 /* "DSKI04" */, 6);
-            _SpiceLib.SETMSG(_text + 1992 /* "Keyword parameter # was not recognized." */, 39);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, item);
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 2032 /* "DSKI04" */, 6);
+            _SpiceLib.CHKIN(__text + 2032 /* "DSKI04" */, 6);
+            _SpiceLib.SETMSG(__text + 1992 /* "Keyword parameter # was not recognized." */, 39);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, item);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 2032 /* "DSKI04" */, 6);
             *n = n_value;
             *nc = nc_value;
             *nr = nr_value;
@@ -497,14 +497,14 @@ public unsafe partial class DskBriefMain
         //
         if ((start_value < 1) || (start_value > size))
         {
-            _SpiceLib.CHKIN(_text + 2032 /* "DSKI04" */, 6);
-            _SpiceLib.SETMSG(_text + 1728 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, item);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &size);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, start);
+            _SpiceLib.CHKIN(__text + 2032 /* "DSKI04" */, 6);
+            _SpiceLib.SETMSG(__text + 1728 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, item);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &size);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, start);
             start_value = *start;
-            _SpiceLib.SIGERR(_text + 1872 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 2032 /* "DSKI04" */, 6);
+            _SpiceLib.SIGERR(__text + 1872 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 2032 /* "DSKI04" */, 6);
             *n = n_value;
             *nc = nc_value;
             *nr = nr_value;

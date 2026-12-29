@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int n = 0;
         int i = 0;
         int length = 0;
@@ -284,9 +284,9 @@ public unsafe partial class SpiceLib
         //
         // Trivial cases first. Blank STRING? Nonpositive NTH?
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1) || nth_value < 1)
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1) || nth_value < 1)
         {
-            Assign(word, word_len, _text + 488 /* " " */, 1);
+            Assign(word, word_len, __text + 488 /* " " */, 1);
             loc_value = 0;
             *loc = loc_value;
             return;
@@ -368,7 +368,7 @@ public unsafe partial class SpiceLib
         //
         if (n < nth_value)
         {
-            Assign(word, word_len, _text + 488 /* " " */, 1);
+            Assign(word, word_len, __text + 488 /* " " */, 1);
             loc_value = 0;
         }
         else
@@ -377,7 +377,7 @@ public unsafe partial class SpiceLib
             // Otherwise, find the rest of WORD (it continues until the next
             // blank), and return the current LOC.
             //
-            i = Index(@string + loc_value - 1, string_len - loc_value + 1, _text + 488 /* " " */, 1);
+            i = Index(@string + loc_value - 1, string_len - loc_value + 1, __text + 488 /* " " */, 1);
 
             if (i == 0)
             {

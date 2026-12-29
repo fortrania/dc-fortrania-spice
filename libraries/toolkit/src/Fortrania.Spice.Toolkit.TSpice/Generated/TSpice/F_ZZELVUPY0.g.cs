@@ -93,37 +93,37 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ncombo = 7;
         const int ncase = 5;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2944];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2944];
+            __locals = __onStack;
         }
-        byte* title = _locals + 2688;
-        double* axis = (double*)_locals;
-        double* center = (double*)(_locals + 24);
-        double* ectr = (double*)(_locals + 48);
-        double* ellips = (double*)(_locals + 72);
-        double* esmaj = (double*)(_locals + 144);
-        double* esmin = (double*)(_locals + 168);
-        double* fov = (double*)(_locals + 192);
+        byte* title = __locals + 2688;
+        double* axis = (double*)__locals;
+        double* center = (double*)(__locals + 24);
+        double* ectr = (double*)(__locals + 48);
+        double* ellips = (double*)(__locals + 72);
+        double* esmaj = (double*)(__locals + 144);
+        double* esmin = (double*)(__locals + 168);
+        double* fov = (double*)(__locals + 192);
         double hafrt2 = 0;
-        double* offset = (double*)(_locals + 2592);
-        double* smajor = (double*)(_locals + 2616);
-        double* sminor = (double*)(_locals + 2640);
-        double* vertex = (double*)(_locals + 2664);
+        double* offset = (double*)(__locals + 2592);
+        double* smajor = (double*)(__locals + 2616);
+        double* sminor = (double*)(__locals + 2640);
+        double* vertex = (double*)(__locals + 2664);
         int i = 0;
         int j = 0;
         int n = 0;
         int found = 0;
         int xfound = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved variables
@@ -136,7 +136,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 507784 /* "F_ZZELVUPY0" */, 11);
+        _TestUtil.TOPEN(__text + 507784 /* "F_ZZELVUPY0" */, 11);
 
         //
         // Test all ellipse/FOV combinations.
@@ -159,61 +159,61 @@ public unsafe partial class TSpiceMain
                 // The first case is a square FOV.
                 //
                 n = 4;
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[3]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[6]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[9]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[0]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[3]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[6]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[9]);
 
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
-                _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), vertex);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
+                _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), vertex);
 
                 //
                 // The default ellipse is oriented with the major axis
                 // vertical and is parallel to the x-z plane.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), smajor);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), sminor);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), smajor);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), sminor);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
             }
             else if (i == 2)
             {
                 //
                 // Rotate the FOV starting index counterclockwise by pi/2.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[0]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[3]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[6]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[9]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[0]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[3]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[6]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[9]);
             }
             else if (i == 3)
             {
                 //
                 // Rotate the FOV starting index clockwise by pi/2.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[0]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[3]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[6]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[9]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[0]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[3]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[6]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[9]);
             }
             else if (i == 4)
             {
                 //
                 // Rotate the FOV starting index clockwise by pi.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[0]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[3]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[6]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[9]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[0]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[3]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[6]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[9]);
             }
             else if (i == 5)
             {
                 //
                 // Reverse ordering of FOV boundary vectors.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[9]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[6]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[3]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[0]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[9]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[6]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[3]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[0]);
             }
             else if (i == 6)
             {
@@ -222,9 +222,9 @@ public unsafe partial class TSpiceMain
                 // edge-on from the apex of the pyramid.  This
                 // ellipse lies in the x-y plane.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), sminor);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
+                _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), sminor);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
             }
             else if (i == 7)
             {
@@ -235,20 +235,20 @@ public unsafe partial class TSpiceMain
                 //
                 n = 8;
 
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, -0.5), &fov[3]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[6]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), &fov[9]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[12]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.5), &fov[15]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[18]);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -0.5), Arg(&_d3, 0.0), &fov[21]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[0]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, -0.5), &fov[3]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[6]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), &fov[9]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[12]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.5), &fov[15]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[18]);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -0.5), Arg(&__d3, 0.0), &fov[21]);
 
                 //
                 // Use the same axis and vertex as before.
                 //
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
-                _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), vertex);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
+                _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), vertex);
 
                 //
                 // The default ellipse is oriented with the major axis slanted
@@ -256,9 +256,9 @@ public unsafe partial class TSpiceMain
                 //
                 hafrt2 = Math.Sqrt(2.0) / 2.0;
 
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), &hafrt2, &hafrt2, smajor);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -(hafrt2 / 2)), &hafrt2, sminor);
-                _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), &hafrt2, &hafrt2, smajor);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -(hafrt2 / 2)), &hafrt2, sminor);
+                _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
             }
 
             //
@@ -277,10 +277,10 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507800 /* "Combo = #; geometric case = ellipse in FOV." */, 43);
+                    Assign(title, 255, __text + 507800 /* "Combo = #; geometric case = ellipse in FOV." */, 43);
 
-                    _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _TestUtil.TCASE(title, 255);
 
                     //
@@ -300,10 +300,10 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507848 /* "Combo = #; geometric case = ellipse is not contained in FOV but contains center of FOV." */, 87);
+                    Assign(title, 255, __text + 507848 /* "Combo = #; geometric case = ellipse is not contained in FOV but contains center of FOV." */, 87);
 
-                    _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _TestUtil.TCASE(title, 255);
 
                     if (i <= 5)
@@ -313,19 +313,19 @@ public unsafe partial class TSpiceMain
                         // shifted in the -z direction so the center of the
                         // ellipse is not in the FOV.
                         //
-                        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -9.5), offset);
+                        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -9.5), offset);
 
                         _SpiceLib.VADD(center, offset, ectr);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), smajor, esmaj);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), sminor, esmin);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), smajor, esmaj);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), sminor, esmin);
                     }
                     else if (i == 6)
                     {
-                        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -9.5), Arg(&_d3, 0.0), offset);
+                        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -9.5), Arg(&__d3, 0.0), offset);
 
                         _SpiceLib.VADD(center, offset, ectr);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), smajor, esmaj);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), sminor, esmin);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), smajor, esmaj);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), sminor, esmin);
                     }
 
                     //
@@ -338,10 +338,10 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507936 /* "Combo = #; geometric case = ellipse is chopped by FOV." */, 54);
+                    Assign(title, 255, __text + 507936 /* "Combo = #; geometric case = ellipse is chopped by FOV." */, 54);
 
-                    _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _TestUtil.TCASE(title, 255);
 
                     if (i <= 5)
@@ -352,11 +352,11 @@ public unsafe partial class TSpiceMain
                         // the FOV and the center of the FOV is not in the
                         // ellipse.
                         //
-                        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -10.999), offset);
+                        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -10.999), offset);
 
                         _SpiceLib.VADD(center, offset, ectr);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), smajor, esmaj);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), sminor, esmin);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), smajor, esmaj);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), sminor, esmin);
                     }
                     else if (i == 6)
                     {
@@ -365,11 +365,11 @@ public unsafe partial class TSpiceMain
                         // the FOV and the center of the FOV is not in the
                         // ellipse.
                         //
-                        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -5.5), Arg(&_d3, 0.0), offset);
+                        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -5.5), Arg(&__d3, 0.0), offset);
 
                         _SpiceLib.VADD(center, offset, ectr);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), smajor, esmaj);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), sminor, esmin);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), smajor, esmaj);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), sminor, esmin);
                     }
 
                     //
@@ -382,10 +382,10 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507992 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are disjoint." */, 75);
+                    Assign(title, 255, __text + 507992 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are disjoint." */, 75);
 
-                    _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _TestUtil.TCASE(title, 255);
 
                     //
@@ -393,11 +393,11 @@ public unsafe partial class TSpiceMain
                     // shifted in the -z direction so the bounding cones
                     // are disjoint.
                     //
-                    _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -30.0), offset);
+                    _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -30.0), offset);
 
                     _SpiceLib.VADD(center, offset, ectr);
-                    _SpiceLib.VSCL(Arg(&_d1, 10.0), smajor, esmaj);
-                    _SpiceLib.VSCL(Arg(&_d1, 10.0), sminor, esmin);
+                    _SpiceLib.VSCL(Arg(&__d1, 10.0), smajor, esmaj);
+                    _SpiceLib.VSCL(Arg(&__d1, 10.0), sminor, esmin);
 
                     //
                     // We expect the intersection NOT to be found.
@@ -409,10 +409,10 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 508072 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are not disjoint, but there is no intersection." */, 109);
+                    Assign(title, 255, __text + 508072 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are not disjoint, but there is no intersection." */, 109);
 
-                    _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMI(title, 255, __text + 1000 /* "#" */, 1, &i, title, 255);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     _TestUtil.TCASE(title, 255);
 
                     if (i <= 5)
@@ -425,16 +425,16 @@ public unsafe partial class TSpiceMain
                         //
                         if (i <= 3)
                         {
-                            _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 2.00050001), Arg(&_d3, 2.0), offset);
+                            _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 2.00050001), Arg(&__d3, 2.0), offset);
                         }
                         else
                         {
-                            _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -2.00050001), Arg(&_d3, 2.0), offset);
+                            _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -2.00050001), Arg(&__d3, 2.0), offset);
                         }
 
                         _SpiceLib.VADD(center, offset, ectr);
                         _SpiceLib.VEQU(smajor, esmaj);
-                        _SpiceLib.VSCL(Arg(&_d1, 0.001), sminor, esmin);
+                        _SpiceLib.VSCL(Arg(&__d1, 0.001), sminor, esmin);
                     }
                     else
                     {
@@ -444,11 +444,11 @@ public unsafe partial class TSpiceMain
                         // are non disjoint, but the ellipse is outside the
                         // FOV.
                         //
-                        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -15.0), offset);
+                        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -15.0), offset);
 
                         _SpiceLib.VADD(center, offset, ectr);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), smajor, esmaj);
-                        _SpiceLib.VSCL(Arg(&_d1, 10.0), sminor, esmin);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), smajor, esmaj);
+                        _SpiceLib.VSCL(Arg(&__d1, 10.0), sminor, esmin);
                     }
 
                     //
@@ -461,12 +461,12 @@ public unsafe partial class TSpiceMain
                 // Pack the ellipse components.
                 //
                 _SpiceLib.CGV2EL(ectr, esmaj, esmin, ellips);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, &xfound, ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, &xfound, ok);
             }
         }
 
@@ -474,99 +474,99 @@ public unsafe partial class TSpiceMain
         // Test error cases.
         //
         n = 4;
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[3]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[6]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[9]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[3]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[9]);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), vertex);
 
         //
         // The default ellipse is oriented with the major axis
         // vertical and is parallel to the x-z plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), sminor);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.5), Arg(&__d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
 
-        _TestUtil.TCASE(_text + 508184 /* "Axis is the zero vector." */, 24);
+        _TestUtil.TCASE(__text + 508184 /* "Axis is the zero vector." */, 24);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508216 /* "Second and third boundary vectors are the same." */, 47);
+        _TestUtil.TCASE(__text + 508216 /* "Second and third boundary vectors are the same." */, 47);
 
         //
         // Restore the orginal axis vector.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), axis);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[6]);
-
-        _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 508264 /* "SPICE(INVALIDFOV)" */, 17, ok);
-
-        _TestUtil.TCASE(_text + 508288 /* "Third boundary vector is the zero vector." */, 41);
-
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &fov[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[6]);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 508264 /* "SPICE(INVALIDFOV)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508336 /* "Ellipse generating vectors are linearly dependent.  The semi-minor axis is therefore zero." */, 90);
+        _TestUtil.TCASE(__text + 508288 /* "Third boundary vector is the zero vector." */, 41);
+
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &fov[6]);
+
+        _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+
+        _TestUtil.TCASE(__text + 508336 /* "Ellipse generating vectors are linearly dependent.  The semi-minor axis is therefore zero." */, 90);
 
         n = 4;
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[3]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[6]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[9]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[3]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[9]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508432 /* "Ellipse semi-minor axis is zero." */, 32);
+        _TestUtil.TCASE(__text + 508432 /* "Ellipse semi-minor axis is zero." */, 32);
 
         n = 4;
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[3]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[6]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[9]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[3]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[9]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
-        _TestUtil.TCASE(_text + 508472 /* "Ellipse semi-axes are both zero." */, 32);
+        _TestUtil.TCASE(__text + 508472 /* "Ellipse semi-axes are both zero." */, 32);
 
         n = 4;
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[3]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &fov[6]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), &fov[9]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, -1.0), &fov[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), &fov[3]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &fov[6]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), &fov[9]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         // This commented-out block is used for timing tests.
         // We set up the square FOV and ellipse in the x-z plane.
@@ -622,14 +622,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZELVUPY0_scoped(int* ok)
     {
         // F_ZZELVUPY0 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZELVUPY0_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

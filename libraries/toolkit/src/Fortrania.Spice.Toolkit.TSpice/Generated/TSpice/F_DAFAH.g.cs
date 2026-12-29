@@ -155,66 +155,66 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numdaf = 28;
         const int das = 2;
         const int utsize = 23;
         const int rsvunt = 2;
         const int scrunt = 1;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1136];
+            __locals = __onStack;
         }
-        byte* fname = _locals + 112;
-        byte* fnmtmp = _locals + 367;
-        byte* outnam = _locals + 622;
-        byte* dasnam = _locals + 877;
+        byte* fname = __locals + 112;
+        byte* fnmtmp = __locals + 367;
+        byte* outnam = __locals + 622;
+        byte* dasnam = __locals + 877;
         int i = 0;
-        int* hanlst = (int*)_locals;
+        int* hanlst = (int*)__locals;
         int handle = 0;
         int outhan = 0;
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 103504 /* "F_DAFAH" */, 7);
+        _TestUtil.TOPEN(__text + 103504 /* "F_DAFAH" */, 7);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103512 /* "F_DAFAH Initialization" */, 22);
+        _TestUtil.TCASE(__text + 103512 /* "F_DAFAH Initialization" */, 22);
 
         //
         // Create some test DAFs to use.
         //
-        Assign(fnmtmp, 255, _text + 103536 /* "test#.daf" */, 9);
+        Assign(fnmtmp, 255, __text + 103536 /* "test#.daf" */, 9);
 
         for (i = 1; i <= numdaf; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
-            _TestUtil._TSTSPK_core(fname, 255, Arg(&_i1, 0), &handle);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
+            _TestUtil._TSTSPK_core(fname, 255, Arg(&__i1, 0), &handle);
         }
 
         //
         // Create something that looks like a DAS.
         //
-        Assign(dasnam, 255, _text + 103552 /* "test.das" */, 8);
+        Assign(dasnam, 255, __text + 103552 /* "test.das" */, 8);
 
         _TestUtil.KILFIL(dasnam, 255);
 
-        T_CPTFIL(dasnam, 255, Arg(&_i1, das), Arg(&_i2, 2), _text + 103568 /* "        " */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 0), Arg(&_i4, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(dasnam, 255, Arg(&__i1, das), Arg(&__i2, 2), __text + 103568 /* "        " */, 8, __text + 103584 /* "ABCD" */, 4, __text + 103592 /* "EFGH" */, 4, __text + 103600 /* "IJKL" */, 4, Arg(&__i3, 0), Arg(&__i4, 0), __text + 1072 /* " " */, 1);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103608 /* "DAFHLU Lock Check" */, 17);
+        _TestUtil.TCASE(__text + 103608 /* "DAFHLU Lock Check" */, 17);
 
         //
         // Open UTSIZE - RSVUNT - SCRUNT and lock them to their
@@ -222,7 +222,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= utsize - rsvunt - scrunt; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _SpiceLib.DAFOPR(fname, 255, &hanlst[i - 1]);
             _SpiceLib.DAFHLU(&hanlst[i - 1], &unit);
         }
@@ -233,13 +233,13 @@ public unsafe partial class TSpiceMain
         //
         i = utsize - rsvunt - scrunt + 1;
 
-        _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+        _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
         _SpiceLib.DAFOPR(fname, 255, &handle);
 
         //
         // Check to make sure we have no exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now call DAFHLU and generate the exception.
@@ -249,12 +249,12 @@ public unsafe partial class TSpiceMain
         //
         // Verify the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103632 /* "SPICE(HLULOCKFAILED)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103632 /* "SPICE(HLULOCKFAILED)" */, 20, ok);
 
         //
         // Check the value of UNIT.
         //
-        _TestUtil._CHCKSI_core(_text + 103656 /* "UNIT" */, 4, &unit, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 103656 /* "UNIT" */, 4, &unit, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Clean up.
@@ -269,18 +269,18 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103664 /* "DAFLUH Exceptions" */, 17);
+        _TestUtil.TCASE(__text + 103664 /* "DAFLUH Exceptions" */, 17);
 
         //
         // First, load up a DAS file and see what DAFLUH does
         // with it.
         //
-        _SpiceLib.ZZDDHOPN(dasnam, 255, _text + 103688 /* "READ" */, 4, _text + 103696 /* "DAS" */, 3, &handle);
+        _SpiceLib.ZZDDHOPN(dasnam, 255, __text + 103688 /* "READ" */, 4, __text + 103696 /* "DAS" */, 3, &handle);
 
         //
         // Fetch the logical unit assigned to DASNAM.
         //
-        _SpiceLib.ZZDDHHLU(&handle, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+        _SpiceLib.ZZDDHHLU(&handle, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
         //
         // Toss UNIT into DAFLUH and see what happens.
@@ -290,17 +290,17 @@ public unsafe partial class TSpiceMain
         //
         // We expect an error, check for it.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103704 /* "SPICE(DAFNOSUCHUNIT)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103704 /* "SPICE(DAFNOSUCHUNIT)" */, 20, ok);
 
         //
         // Check the value of OUTHAN, it should be 0.
         //
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &outhan, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &outhan, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Clean up from this exception.
         //
-        _SpiceLib.ZZDDHCLS(&handle, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 0));
 
         //
         // Now we know HANDLE is no longer known to the handle
@@ -312,27 +312,27 @@ public unsafe partial class TSpiceMain
         // This is a little redundant, check for the same error
         // again.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103704 /* "SPICE(DAFNOSUCHUNIT)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103704 /* "SPICE(DAFNOSUCHUNIT)" */, 20, ok);
 
         //
         // Check the value of OUTHAN, it should be 0.
         //
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &outhan, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &outhan, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103728 /* "DAFHFN Nominal Execution" */, 24);
+        _TestUtil.TCASE(__text + 103728 /* "DAFHFN Nominal Execution" */, 24);
 
         //
         // Setup inputs and outputs.
         //
-        Assign(outnam, 255, _text + 1072 /* " " */, 1);
+        Assign(outnam, 255, __text + 1072 /* " " */, 1);
 
         //
         // Open a DAF with DAFOPR.
         //
-        _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), fname, 255);
+        _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), fname, 255);
 
         _SpiceLib.DAFOPR(fname, 255, &hanlst[0]);
 
@@ -344,12 +344,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output argument.
         //
-        _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, outnam, 255, _text + 1192 /* "=" */, 1, fname, 255, ok);
+        _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, outnam, 255, __text + 1192 /* "=" */, 1, fname, 255, ok);
 
         //
         // Clean up from this test case.
@@ -359,18 +359,18 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103768 /* "DAFHFN Exceptions" */, 17);
+        _TestUtil.TCASE(__text + 103768 /* "DAFHFN Exceptions" */, 17);
 
         //
         // First, load up a DAS file and see what DAFHFN does
         // with it.
         //
-        _SpiceLib.ZZDDHOPN(dasnam, 255, _text + 103688 /* "READ" */, 4, _text + 103696 /* "DAS" */, 3, &handle);
+        _SpiceLib.ZZDDHOPN(dasnam, 255, __text + 103688 /* "READ" */, 4, __text + 103696 /* "DAS" */, 3, &handle);
 
         //
         // Set OUTNAM.
         //
-        Assign(outnam, 255, _text + 103792 /* "NOT A FILENAME" */, 14);
+        Assign(outnam, 255, __text + 103792 /* "NOT A FILENAME" */, 14);
 
         //
         // Invoke the module.
@@ -380,17 +380,17 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103808 /* "SPICE(DAFNOSUCHHANDLE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103808 /* "SPICE(DAFNOSUCHHANDLE)" */, 22, ok);
 
         //
         // Check the value of OUTNAM.
         //
-        _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, outnam, 255, _text + 1192 /* "=" */, 1, _text + 103792 /* "NOT A FILENAME" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, outnam, 255, __text + 1192 /* "=" */, 1, __text + 103792 /* "NOT A FILENAME" */, 14, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.ZZDDHCLS(&handle, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 0));
 
         //
         // Now try passing HANDLE into DAFHFN again.
@@ -400,23 +400,23 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception again.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103808 /* "SPICE(DAFNOSUCHHANDLE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103808 /* "SPICE(DAFNOSUCHHANDLE)" */, 22, ok);
 
         //
         // Check the value of OUTNAM.
         //
-        _TestUtil._CHCKSC_core(_text + 103760 /* "FNAME" */, 5, outnam, 255, _text + 1192 /* "=" */, 1, _text + 103792 /* "NOT A FILENAME" */, 14, ok);
+        _TestUtil._CHCKSC_core(__text + 103760 /* "FNAME" */, 5, outnam, 255, __text + 1192 /* "=" */, 1, __text + 103792 /* "NOT A FILENAME" */, 14, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103832 /* "DAFFNH Exceptions" */, 17);
+        _TestUtil.TCASE(__text + 103832 /* "DAFFNH Exceptions" */, 17);
 
         //
         // Load the test DAS, as we are going to use it to exercise
         // exceptions in DAFFNH.
         //
-        _SpiceLib.ZZDDHOPN(dasnam, 255, _text + 103688 /* "READ" */, 4, _text + 103696 /* "DAS" */, 3, &handle);
+        _SpiceLib.ZZDDHOPN(dasnam, 255, __text + 103688 /* "READ" */, 4, __text + 103696 /* "DAS" */, 3, &handle);
 
         //
         // Set OUTHAN to something ridiculous.
@@ -431,18 +431,18 @@ public unsafe partial class TSpiceMain
         //
         // We expect an exception, check for it.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103856 /* "SPICE(DAFNOSUCHFILE)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103856 /* "SPICE(DAFNOSUCHFILE)" */, 20, ok);
 
         //
         // Check the value of OUTHAN.
         //
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &outhan, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &outhan, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Now as with half the other test cases, unload the DAS and
         // try again.
         //
-        _SpiceLib.ZZDDHCLS(&handle, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 0));
+        _SpiceLib.ZZDDHCLS(&handle, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 0));
 
         outhan = -1;
 
@@ -454,34 +454,34 @@ public unsafe partial class TSpiceMain
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103856 /* "SPICE(DAFNOSUCHFILE)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103856 /* "SPICE(DAFNOSUCHFILE)" */, 20, ok);
 
         //
         // Check the value of OUTHAN.
         //
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &outhan, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &outhan, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 103880 /* "DAFSIH SPICE(DAFINVALIDACCESS) Exception" */, 40);
+        _TestUtil.TCASE(__text + 103880 /* "DAFSIH SPICE(DAFINVALIDACCESS) Exception" */, 40);
 
         //
         // Open a DAF with DAFOPR.
         //
-        _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), fname, 255);
+        _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), fname, 255);
 
         _SpiceLib.DAFOPR(fname, 255, &hanlst[0]);
 
         //
         // See what file name is associated with HANDLE.
         //
-        _SpiceLib.DAFSIH(&hanlst[0], _text + 103928 /* "WRITE" */, 5);
+        _SpiceLib.DAFSIH(&hanlst[0], __text + 103928 /* "WRITE" */, 5);
 
         //
         // Check for the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 103936 /* "SPICE(DAFINVALIDACCESS)" */, 23, ok);
 
         //
         // Clean up from this test case.
@@ -493,7 +493,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= numdaf; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
             _TestUtil.KILFIL(fname, 255);
         }
 
@@ -510,14 +510,14 @@ public unsafe partial class TSpiceMain
     private void _F_DAFAH_scoped(int* ok)
     {
         // F_DAFAH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DAFAH_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

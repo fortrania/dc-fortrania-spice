@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKPDEC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(168);
-        byte* attkey = _state + 0;
-        int* reqkey = (int*)(_state + 160);
-        Assign(attkey, 32, _text + 187680 /* "DATATYPE" */, 8);
-        Assign(attkey + 32, 32, _text + 187696 /* "SIZE" */, 4);
-        Assign(attkey + 64, 32, _text + 187704 /* "INDEXED" */, 7);
-        Assign(attkey + 96, 32, _text + 187712 /* "NULLS_OK" */, 8);
-        Assign(attkey + 128, 32, _text + 187728 /* "FIXED_COUNT" */, 11);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(168);
+        byte* attkey = __state + 0;
+        int* reqkey = (int*)(__state + 160);
+        Assign(attkey, 32, __text + 187680 /* "DATATYPE" */, 8);
+        Assign(attkey + 32, 32, __text + 187696 /* "SIZE" */, 4);
+        Assign(attkey + 64, 32, __text + 187704 /* "INDEXED" */, 7);
+        Assign(attkey + 96, 32, __text + 187712 /* "NULLS_OK" */, 8);
+        Assign(attkey + 128, 32, __text + 187728 /* "FIXED_COUNT" */, 11);
         reqkey[0] = 1;
-        _state_ZZEKPDEC = _state;
-        return _state;
+        _state_ZZEKPDEC = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKPDEC ( EK, parse column declaration )
@@ -375,7 +375,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int cdscsz = 11;
         const int maxtok = 20;
         const int nattr = 5;
@@ -386,30 +386,30 @@ public unsafe partial class SpiceLib
         const int chr = 1;
         const int ifalse = -1;
         const int itrue = 1;
-        byte* _state = _state_ZZEKPDEC;
-        if (_state == null)
+        byte* __state = _state_ZZEKPDEC;
+        if (__state == null)
         {
-            _state = _load_ZZEKPDEC();
+            __state = _load_ZZEKPDEC();
         }
-        byte* attkey = _state + 0;
-        int* reqkey = (int*)(_state + 160);
-        byte* _locals = _region.Start + 4496;
+        byte* attkey = __state + 0;
+        int* reqkey = (int*)(__state + 160);
+        byte* __locals = _region.Start + 4496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1048];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1048];
+            __locals = __onStack;
         }
-        byte* msg = _locals + 88;
-        byte* tokens = _locals + 408;
-        int* attloc = (int*)_locals;
+        byte* msg = __locals + 88;
+        byte* tokens = __locals + 408;
+        int* attloc = (int*)__locals;
         int i = 0;
         int j = 0;
         int n = 0;
         int ptr = 0;
         int tokloc = 0;
-        int* attfnd = (int*)(_locals + 44);
+        int* attfnd = (int*)(__locals + 44);
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -420,13 +420,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+            _CHKIN_core(__text + 187744 /* "ZZEKPDEC" */, 8);
         }
 
         //
         // Start with a clean slate.
         //
-        CLEARI(Arg(&_i1, cdscsz), pardsc);
+        CLEARI(Arg(&__i1, cdscsz), pardsc);
 
         //
         // Our declaration language has been cleverly designed so that the
@@ -473,14 +473,14 @@ public unsafe partial class SpiceLib
         // The order of the token pairs is not necessarily as shown.
         //
         //
-        _LPARSM_core(decl, decl_len, _text + 187760 /* ",=" */, 2, Arg(&_i1, maxtok), &n, tokens, 32);
+        _LPARSM_core(decl, decl_len, __text + 187760 /* ",=" */, 2, Arg(&__i1, maxtok), &n, tokens, 32);
 
         //
         // Make sure the tokens are in upper case.  They are already
         // left-justified.
         //
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             UCASE(tokens + (i - 1) * 32, 32, tokens + (i - 1) * 32, 32);
         }
@@ -494,8 +494,8 @@ public unsafe partial class SpiceLib
             attfnd[i - 1] = 0;
         }
 
-        int _last3 = n;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n;
+        for (i = 1; i <= __last3; i += 1)
         {
             j = 1;
             found = 0;
@@ -522,11 +522,11 @@ public unsafe partial class SpiceLib
         {
             if (!(attfnd[reqkey[i - 1] - 1] != 0))
             {
-                SETMSG(_text + 187768 /* "Required keyword # was not found in column declaration #." */, 57);
-                _ERRCH_core(_text + 992 /* "#" */, 1, attkey + (reqkey[i - 1] - 1) * 32, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187832 /* "SPICE(BADCOLUMDECL)" */, 19);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 187768 /* "Required keyword # was not found in column declaration #." */, 57);
+                _ERRCH_core(__text + 992 /* "#" */, 1, attkey + (reqkey[i - 1] - 1) * 32, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187832 /* "SPICE(BADCOLUMDECL)" */, 19);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
         }
@@ -553,29 +553,29 @@ public unsafe partial class SpiceLib
 
         if (n < tokloc)
         {
-            SETMSG(_text + 187856 /* "Column data type specification did not follow \"DATATYPE\" keyword in declaration #." */, 82);
-            _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-            SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-            _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+            SETMSG(__text + 187856 /* "Column data type specification did not follow \"DATATYPE\" keyword in declaration #." */, 82);
+            _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+            SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+            _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
             return;
         }
 
-        if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 187968 /* "INTEGER" */, 7))
+        if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 187968 /* "INTEGER" */, 7))
         {
             pardsc[1] = @int;
             pardsc[2] = 1;
         }
-        else if (EQSTR(tokens + (tokloc - 1) * 32, 32, _text + 187976 /* "DOUBLE PRECISION" */, 16))
+        else if (EQSTR(tokens + (tokloc - 1) * 32, 32, __text + 187976 /* "DOUBLE PRECISION" */, 16))
         {
             pardsc[1] = dp;
             pardsc[2] = 1;
         }
-        else if (EQSTR(tokens + (tokloc - 1) * 32, 32, _text + 18352 /* "TIME" */, 4))
+        else if (EQSTR(tokens + (tokloc - 1) * 32, 32, __text + 18352 /* "TIME" */, 4))
         {
             pardsc[1] = time;
             pardsc[2] = 1;
         }
-        else if (IsEqual(tokens + (tokloc - 1) * 32, 9, _text + 188000 /* "CHARACTER" */, 9))
+        else if (IsEqual(tokens + (tokloc - 1) * 32, 9, __text + 188000 /* "CHARACTER" */, 9))
         {
             pardsc[1] = chr;
 
@@ -591,17 +591,17 @@ public unsafe partial class SpiceLib
             //    CHARACTER**
             //
             //
-            CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), tokens + (tokloc - 1) * 32, 32, tokens + (tokloc - 1) * 32, 32);
-            CMPRSS(_text + 96640 /* "(" */, 1, Arg(&_i1, 0), tokens + (tokloc - 1) * 32, 32, tokens + (tokloc - 1) * 32, 32);
-            CMPRSS(_text + 96648 /* ")" */, 1, Arg(&_i1, 0), tokens + (tokloc - 1) * 32, 32, tokens + (tokloc - 1) * 32, 32);
+            CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), tokens + (tokloc - 1) * 32, 32, tokens + (tokloc - 1) * 32, 32);
+            CMPRSS(__text + 96640 /* "(" */, 1, Arg(&__i1, 0), tokens + (tokloc - 1) * 32, 32, tokens + (tokloc - 1) * 32, 32);
+            CMPRSS(__text + 96648 /* ")" */, 1, Arg(&__i1, 0), tokens + (tokloc - 1) * 32, 32, tokens + (tokloc - 1) * 32, 32);
 
             if (*(tokens + (tokloc - 1) * 32 + 9) != '*')
             {
-                SETMSG(_text + 188016 /* "Required asterisk missing from character column declaration:  #  in declaration:  #" */, 83);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188016 /* "Required asterisk missing from character column declaration:  #  in declaration:  #" */, 83);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
 
@@ -618,16 +618,16 @@ public unsafe partial class SpiceLib
                 // The portion of the token following the asterisk should be a
                 // string length.
                 //
-                Assign(msg, 320, _text + 488 /* " " */, 1);
+                Assign(msg, 320, __text + 488 /* " " */, 1);
                 NPARSI(tokens + (tokloc - 1) * 32 + 10, 22, &pardsc[2], msg, 320, &ptr);
 
-                if (!IsEqual(msg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(msg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 188104 /* "String length specification # didn't parse as an integer in declaration   #" */, 75);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32 + 10, 22);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                    SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                    _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                    SETMSG(__text + 188104 /* "String length specification # didn't parse as an integer in declaration   #" */, 75);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32 + 10, 22);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                    SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                    _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                     return;
                 }
             }
@@ -637,11 +637,11 @@ public unsafe partial class SpiceLib
             //
             // The type specification is invalid.
             //
-            SETMSG(_text + 188184 /* "Data type specification # is unrecognized in declaration #." */, 59);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-            SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-            _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+            SETMSG(__text + 188184 /* "Data type specification # is unrecognized in declaration #." */, 59);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+            SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+            _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
             return;
         }
 
@@ -655,14 +655,14 @@ public unsafe partial class SpiceLib
 
             if (n < tokloc)
             {
-                SETMSG(_text + 188248 /* "Column size specification did not follow \"SIZE\" keyword in declaration #." */, 73);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188248 /* "Column size specification did not follow \"SIZE\" keyword in declaration #." */, 73);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
 
-            if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 188328 /* "VARIABLE" */, 8))
+            if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 188328 /* "VARIABLE" */, 8))
             {
                 //
                 // Variable size entries are not allowed for CHARACTER*(*)
@@ -672,10 +672,10 @@ public unsafe partial class SpiceLib
                 {
                     if (pardsc[2] == ifalse)
                     {
-                        SETMSG(_text + 188344 /* "Column size specification was VARIABLE for a CHARACTER*(*) column in  declaration #." */, 84);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                        SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                        _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                        SETMSG(__text + 188344 /* "Column size specification was VARIABLE for a CHARACTER*(*) column in  declaration #." */, 84);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                        SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                        _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                         return;
                     }
                 }
@@ -686,13 +686,13 @@ public unsafe partial class SpiceLib
             {
                 NPARSI(tokens + (tokloc - 1) * 32, 32, &pardsc[3], msg, 320, &ptr);
 
-                if (!IsEqual(msg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(msg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 188432 /* "Column element size  specification # didn't parse as an integer in in declaration #" */, 83);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                    SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                    _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                    SETMSG(__text + 188432 /* "Column element size  specification # didn't parse as an integer in in declaration #" */, 83);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                    SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                    _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                     return;
                 }
             }
@@ -761,28 +761,28 @@ public unsafe partial class SpiceLib
 
             if (n < tokloc)
             {
-                SETMSG(_text + 188520 /* "Boolean value did not follow \"NULLS_OK\" keyword in declaration #." */, 65);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188520 /* "Boolean value did not follow \"NULLS_OK\" keyword in declaration #." */, 65);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
 
-            if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 97224 /* "TRUE" */, 4))
+            if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 97224 /* "TRUE" */, 4))
             {
                 pardsc[7] = itrue;
             }
-            else if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 97248 /* "FALSE" */, 5))
+            else if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 97248 /* "FALSE" */, 5))
             {
                 pardsc[7] = ifalse;
             }
             else
             {
-                SETMSG(_text + 188592 /* "Invalid token # follows NULLS_OK keyword in declaration #. " */, 59);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188592 /* "Invalid token # follows NULLS_OK keyword in declaration #. " */, 59);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
         }
@@ -804,14 +804,14 @@ public unsafe partial class SpiceLib
 
             if (n < tokloc)
             {
-                SETMSG(_text + 188656 /* "Boolean value did not follow \"INDEXED\" keyword in declaration #." */, 64);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188656 /* "Boolean value did not follow \"INDEXED\" keyword in declaration #." */, 64);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
 
-            if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 97224 /* "TRUE" */, 4))
+            if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 97224 /* "TRUE" */, 4))
             {
                 //
                 // If we have a fixed-size column whose size is 1, then it's
@@ -820,26 +820,26 @@ public unsafe partial class SpiceLib
                 //
                 if (pardsc[3] != 1)
                 {
-                    SETMSG(_text + 188728 /* "Non-scalar columns cannot be indexed. Declaration was #." */, 56);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                    SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                    _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                    SETMSG(__text + 188728 /* "Non-scalar columns cannot be indexed. Declaration was #." */, 56);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                    SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                    _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                     return;
                 }
 
                 pardsc[5] = itrue;
             }
-            else if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 97248 /* "FALSE" */, 5))
+            else if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 97248 /* "FALSE" */, 5))
             {
                 pardsc[5] = ifalse;
             }
             else
             {
-                SETMSG(_text + 188792 /* "Invalid token # follows INDEXED keyword in declaration #. " */, 58);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188792 /* "Invalid token # follows INDEXED keyword in declaration #. " */, 58);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
         }
@@ -860,14 +860,14 @@ public unsafe partial class SpiceLib
 
             if (n < tokloc)
             {
-                SETMSG(_text + 188856 /* "Boolean value did not follow \"FIXED_COUNT\" keyword in declaration #." */, 68);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188856 /* "Boolean value did not follow \"FIXED_COUNT\" keyword in declaration #." */, 68);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
 
-            if (IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 97224 /* "TRUE" */, 4))
+            if (IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 97224 /* "TRUE" */, 4))
             {
                 //
                 // The column is a fixed-count column.  Only scalar columns
@@ -897,30 +897,30 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    SETMSG(_text + 188928 /* "FIXED_COUNT attribute used in non-scalar column declaration #. " */, 63);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                    SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                    _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                    SETMSG(__text + 188928 /* "FIXED_COUNT attribute used in non-scalar column declaration #. " */, 63);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                    SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                    _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                     return;
                 }
             }
-            else if (!IsEqual(tokens + (tokloc - 1) * 32, 32, _text + 97248 /* "FALSE" */, 5))
+            else if (!IsEqual(tokens + (tokloc - 1) * 32, 32, __text + 97248 /* "FALSE" */, 5))
             {
                 //
                 // No action is required if the FIXED_COUNT keyword is set
                 // to FALSE, but no value other than FALSE or TRUE may appear
                 // on the RHS.
                 //
-                SETMSG(_text + 188592 /* "Invalid token # follows NULLS_OK keyword in declaration #. " */, 59);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, decl, decl_len);
-                SIGERR(_text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
-                _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+                SETMSG(__text + 188592 /* "Invalid token # follows NULLS_OK keyword in declaration #. " */, 59);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tokens + (tokloc - 1) * 32, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, decl, decl_len);
+                SIGERR(__text + 187944 /* "SPICE(BADCOLUMNDECL)" */, 20);
+                _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 187744 /* "ZZEKPDEC" */, 8);
+        _CHKOUT_core(__text + 187744 /* "ZZEKPDEC" */, 8);
         return;
     }
 
@@ -928,14 +928,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKPDEC_scoped(byte* decl, int decl_len, int* pardsc)
     {
         // ZZEKPDEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKPDEC_core(decl, decl_len, pardsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

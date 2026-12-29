@@ -198,9 +198,9 @@ public unsafe partial class SpiceLib
         // Spicelib functions
         //
 
-        byte* _text = _textBlock;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* __text = _textBlock;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -211,15 +211,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 148360 /* "WNCOND" */, 6);
+            CHKIN(__text + 148360 /* "WNCOND" */, 6);
         }
 
         //
         // This is just negative expansion.
         //
-        WNEXPD(Arg(&_d1, -*left), Arg(&_d2, -*right), window);
+        WNEXPD(Arg(&__d1, -*left), Arg(&__d2, -*right), window);
 
-        CHKOUT(_text + 148360 /* "WNCOND" */, 6);
+        CHKOUT(__text + 148360 /* "WNCOND" */, 6);
         return;
     }
 }

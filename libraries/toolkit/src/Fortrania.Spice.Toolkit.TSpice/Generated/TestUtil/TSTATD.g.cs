@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTATD()
     {
-        byte* _state = _stateMemory.Allocate(2272);
-        int* first = (int*)(_state + 2264);
+        byte* __state = _stateMemory.Allocate(2272);
+        int* first = (int*)(__state + 2264);
         first[0] = 1;
-        _state_TSTATD = _state;
-        return _state;
+        _state_TSTATD = __state;
+        return __state;
     }
 
     // $Procedure      TSTATD ( Test Attitude )
@@ -199,22 +199,22 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _state = _state_TSTATD;
-        if (_state == null)
+        byte* __state = _state_TSTATD;
+        if (__state == null)
         {
-            _state = _load_TSTATD();
+            __state = _load_TSTATD();
         }
-        int* i = (int*)(_state + 0);
-        double* axis = (double*)(_state + 8);
-        double* dtheta = (double*)(_state + 488);
-        double* @ref = (double*)(_state + 496);
-        double* reftim = (double*)(_state + 1936);
-        double* rot = (double*)(_state + 2096);
-        double* temp = (double*)(_state + 2168);
-        double* tempax = (double*)(_state + 2240);
-        int* first = (int*)(_state + 2264);
-        int _i1 = 0;
-        double _d1 = 0;
+        int* i = (int*)(__state + 0);
+        double* axis = (double*)(__state + 8);
+        double* dtheta = (double*)(__state + 488);
+        double* @ref = (double*)(__state + 496);
+        double* reftim = (double*)(__state + 1936);
+        double* rot = (double*)(__state + 2096);
+        double* temp = (double*)(__state + 2168);
+        double* tempax = (double*)(__state + 2240);
+        int* first = (int*)(__state + 2264);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int first_value = *first;
@@ -353,7 +353,7 @@ public unsafe partial class TestUtil
         // Compute the offset from the appropriate reference time and
         // simply rotate about the appropriate axis.
         //
-        i_value = Math.Max(1, _SpiceLib.LSTLED(et, Arg(&_i1, 20), reftim));
+        i_value = Math.Max(1, _SpiceLib.LSTLED(et, Arg(&__i1, 20), reftim));
         *dtheta = (*et - reftim[i_value - 1]) / 10000000.0;
 
         _SpiceLib.AXISAR(&axis[i_value * 3 - 3], dtheta, temp);
@@ -361,7 +361,7 @@ public unsafe partial class TestUtil
         _SpiceLib.XPOSE(rot, matrix);
 
         _SpiceLib.VHAT(&axis[i_value * 3 - 3], tempax);
-        _SpiceLib.VSCL(Arg(&_d1, 1E-07), tempax, angvel);
+        _SpiceLib.VSCL(Arg(&__d1, 1E-07), tempax, angvel);
 
         *i = i_value;
         *first = first_value;

@@ -69,7 +69,7 @@ public unsafe partial class BriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int mtasiz = 0;
         int q = 0;
@@ -78,7 +78,7 @@ public unsafe partial class BriefMain
         int size = 0;
         int room = 0;
         int objsiz = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // The null object is always present.
@@ -96,9 +96,9 @@ public unsafe partial class BriefMain
         {
             *ok = 0;
             _SpiceLib.CHKIN(name, name_len);
-            _SpiceLib.SETMSG(_text + 6480 /* "The object id supplied has an invalid pointer component. The pointer component must always be positive.  It had the value #.  This is probably the result of supplying an initialized object id. " */, 193);
+            _SpiceLib.SETMSG(__text + 6480 /* "The object id supplied has an invalid pointer component. The pointer component must always be positive.  It had the value #.  This is probably the result of supplying an initialized object id. " */, 193);
 
-            _SpiceLib.SIGERR(_text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
+            _SpiceLib.SIGERR(__text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
             _SpiceLib.CHKOUT(name, name_len);
             return;
         }
@@ -107,8 +107,8 @@ public unsafe partial class BriefMain
         {
             *ok = 0;
             _SpiceLib.CHKIN(name, name_len);
-            _SpiceLib.SETMSG(_text + 6704 /* "The object id supplied has an invalid identifier component. The identifier component must always be positive.  It had the value #.  This is probably the result of supplying an initialized object id. " */, 199);
-            _SpiceLib.SIGERR(_text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
+            _SpiceLib.SETMSG(__text + 6704 /* "The object id supplied has an invalid identifier component. The identifier component must always be positive.  It had the value #.  This is probably the result of supplying an initialized object id. " */, 199);
+            _SpiceLib.SIGERR(__text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
             _SpiceLib.CHKOUT(name, name_len);
             return;
         }
@@ -124,11 +124,11 @@ public unsafe partial class BriefMain
         {
             *ok = 0;
             _SpiceLib.CHKIN(name, name_len);
-            _SpiceLib.SETMSG(_text + 6904 /* "The pointer specified has an invalid value for the supplied object size.  The object size specified was #.  Given this object size the object pointer should be congruent to 1 MOD #.  The value of the object pointer was #. " */, 222);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &objsiz);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, Arg(&_i1, objsiz + 1));
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &obj[0]);
-            _SpiceLib.SIGERR(_text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
+            _SpiceLib.SETMSG(__text + 6904 /* "The pointer specified has an invalid value for the supplied object size.  The object size specified was #.  Given this object size the object pointer should be congruent to 1 MOD #.  The value of the object pointer was #. " */, 222);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &objsiz);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, Arg(&__i1, objsiz + 1));
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &obj[0]);
+            _SpiceLib.SIGERR(__text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
             _SpiceLib.CHKOUT(name, name_len);
             return;
         }
@@ -137,10 +137,10 @@ public unsafe partial class BriefMain
         {
             *ok = 0;
             _SpiceLib.CHKIN(name, name_len);
-            _SpiceLib.SETMSG(_text + 7128 /* "The pointer component of the object points outside of the object list.  The size of the object list is # and the value of the object pointer is #.  " */, 148);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &size);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &obj[0]);
-            _SpiceLib.SIGERR(_text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
+            _SpiceLib.SETMSG(__text + 7128 /* "The pointer component of the object points outside of the object list.  The size of the object list is # and the value of the object pointer is #.  " */, 148);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &size);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &obj[0]);
+            _SpiceLib.SIGERR(__text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
             _SpiceLib.CHKOUT(name, name_len);
             return;
         }
@@ -158,10 +158,10 @@ public unsafe partial class BriefMain
             // If so the object id may be out of date.  See if we
             // can find this object elsewhere in the list.
             //
-            int _step1 = mtasiz;
-            int _last1 = size;
+            int __step1 = mtasiz;
+            int __last1 = size;
             i = 1;
-            for (int _count1 = (int)((_last1 - i + _step1) / _step1); _count1 > 0; _count1--, i += _step1)
+            for (int __count1 = (int)((__last1 - i + __step1) / __step1); __count1 > 0; __count1--, i += __step1)
             {
                 if (objlis[i + 5] == obj[1])
                 {
@@ -180,10 +180,10 @@ public unsafe partial class BriefMain
             //
             *ok = 0;
             _SpiceLib.CHKIN(name, name_len);
-            _SpiceLib.SETMSG(_text + 7280 /* "The pointer component and the identifier component of the object are not compatible. The pointer points to the identifier value #.  The identifier of the object given is: #.  You may have a \"stale\" object." */, 205);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &objlis[obj[0] + 5]);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &obj[1]);
-            _SpiceLib.SIGERR(_text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
+            _SpiceLib.SETMSG(__text + 7280 /* "The pointer component and the identifier component of the object are not compatible. The pointer points to the identifier value #.  The identifier of the object given is: #.  You may have a \"stale\" object." */, 205);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &objlis[obj[0] + 5]);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &obj[1]);
+            _SpiceLib.SIGERR(__text + 6680 /* "SPICE(BADOBJECTID)" */, 18);
             _SpiceLib.CHKOUT(name, name_len);
             return;
         }

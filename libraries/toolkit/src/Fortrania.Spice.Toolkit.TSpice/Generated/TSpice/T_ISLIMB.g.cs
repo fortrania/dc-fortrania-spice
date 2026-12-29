@@ -61,34 +61,34 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int npt = 4;
         const double lvltol = 5E-14;
         const double iptol = 5E-14;
         int t_islimb = 0;
         int i = 0;
-        byte* _locals = _region.Start + 1712;
+        byte* __locals = _region.Start + 1712;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
-        double* diff = (double*)(_locals + 24);
-        double* elpt = (double*)(_locals + 48);
+        double* center = (double*)__locals;
+        double* diff = (double*)(__locals + 24);
+        double* elpt = (double*)(__locals + 48);
         double level = 0;
-        double* normal = (double*)(_locals + 144);
+        double* normal = (double*)(__locals + 144);
         double scale = 0;
         double scla = 0;
         double sclb = 0;
         double sclc = 0;
         double sep = 0;
-        double* smajor = (double*)(_locals + 168);
-        double* sminor = (double*)(_locals + 192);
-        double* vp = (double*)(_locals + 216);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* smajor = (double*)(__locals + 168);
+        double* sminor = (double*)(__locals + 192);
+        double* vp = (double*)(__locals + 216);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
@@ -101,15 +101,15 @@ public unsafe partial class TSpiceMain
         sclb = *b / scale;
         sclc = *c / scale;
 
-        _SpiceLib.VSCL(Arg(&_d1, 1.0 / scale), viewpt, vp);
+        _SpiceLib.VSCL(Arg(&__d1, 1.0 / scale), viewpt, vp);
 
         _SpiceLib.EL2CGV(limb, center, smajor, sminor);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), center);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), smajor);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), sminor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), center);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), smajor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), sminor);
 
         //
         // Construct the endpoints of the major and minor axes.
@@ -126,7 +126,7 @@ public unsafe partial class TSpiceMain
         {
             level = (Pow(elpt[i * 3 - 3], 2) / (scla * scla)) + (Pow(elpt[i * 3 - 2], 2) / (sclb * sclb)) + (Pow(elpt[i * 3 - 1], 2) / (sclc * sclc));
 
-            _TestUtil._CHCKSD_core(_text + 633248 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+            _TestUtil._CHCKSD_core(__text + 633248 /* "LEVEL" */, 5, &level, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, lvltol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))
@@ -148,12 +148,12 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VSUB(vp, &elpt[i * 3 - 3], diff);
 
             _SpiceLib.SURFNM(a, b, c, &elpt[i * 3 - 3], normal);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
 
             sep = _SpiceLib.VSEP(normal, diff);
 
-            _TestUtil._CHCKSD_core(_text + 271688 /* "SEP" */, 3, &sep, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.HALFPI()), Arg(&_d2, iptol), ok);
+            _TestUtil._CHCKSD_core(__text + 271688 /* "SEP" */, 3, &sep, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.HALFPI()), Arg(&__d2, iptol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))
@@ -171,14 +171,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISLIMB_scoped(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
     {
         // T_ISLIMB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISLIMB_core(limb, a, b, c, viewpt, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

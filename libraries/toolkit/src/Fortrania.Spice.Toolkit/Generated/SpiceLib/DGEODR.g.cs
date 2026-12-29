@@ -452,18 +452,18 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 344;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 344;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* rectan = (double*)_locals;
+        double* rectan = (double*)__locals;
         double @long = 0;
         double lat = 0;
         double alt = 0;
-        double* injacb = (double*)(_locals + 24);
+        double* injacb = (double*)(__locals + 24);
 
         //
         // Standard SPICE error handling.
@@ -474,7 +474,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 37160 /* "DGEODR" */, 6);
+            _CHKIN_core(__text + 37160 /* "DGEODR" */, 6);
         }
 
         //
@@ -485,19 +485,19 @@ public unsafe partial class SpiceLib
         //
         if (*f >= 1.0)
         {
-            SETMSG(_text + 37168 /* "Flattening coefficient was *." */, 29);
-            _ERRDP_core(_text + 600 /* "*" */, 1, f);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 37160 /* "DGEODR" */, 6);
+            SETMSG(__text + 37168 /* "Flattening coefficient was *." */, 29);
+            _ERRDP_core(__text + 600 /* "*" */, 1, f);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 37160 /* "DGEODR" */, 6);
             return;
         }
 
         if (*re <= 0.0)
         {
-            SETMSG(_text + 37200 /* "Equatorial Radius <= 0.0D0. RE = *" */, 34);
-            _ERRDP_core(_text + 600 /* "*" */, 1, re);
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            _CHKOUT_core(_text + 37160 /* "DGEODR" */, 6);
+            SETMSG(__text + 37200 /* "Equatorial Radius <= 0.0D0. RE = *" */, 34);
+            _ERRDP_core(__text + 600 /* "*" */, 1, re);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            _CHKOUT_core(__text + 37160 /* "DGEODR" */, 6);
             return;
         }
 
@@ -506,9 +506,9 @@ public unsafe partial class SpiceLib
         //
         if ((*x == 0) && (*y == 0))
         {
-            SETMSG(_text + 37264 /* "The Jacobian of the transformation from rectangular to geodetic coordinates is not defined for points on the z-axis." */, 116);
-            SIGERR(_text + 36208 /* "SPICE(POINTONZAXIS)" */, 19);
-            _CHKOUT_core(_text + 37160 /* "DGEODR" */, 6);
+            SETMSG(__text + 37264 /* "The Jacobian of the transformation from rectangular to geodetic coordinates is not defined for points on the z-axis." */, 116);
+            SIGERR(__text + 36208 /* "SPICE(POINTONZAXIS)" */, 19);
+            _CHKOUT_core(__text + 37160 /* "DGEODR" */, 6);
             return;
         }
 
@@ -537,7 +537,7 @@ public unsafe partial class SpiceLib
         //
         _INVORT_core(injacb, jacobi);
 
-        _CHKOUT_core(_text + 37160 /* "DGEODR" */, 6);
+        _CHKOUT_core(__text + 37160 /* "DGEODR" */, 6);
         return;
     }
 
@@ -545,14 +545,14 @@ public unsafe partial class SpiceLib
     private void _DGEODR_scoped(double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
         // DGEODR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DGEODR_core(x, y, z, re, f, jacobi);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

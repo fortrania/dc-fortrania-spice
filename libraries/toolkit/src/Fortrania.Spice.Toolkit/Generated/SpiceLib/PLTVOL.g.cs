@@ -337,15 +337,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double pltvol = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* m = (double*)_locals;
+        double* m = (double*)__locals;
         int i = 0;
         int j = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -370,45 +370,45 @@ public unsafe partial class SpiceLib
         //
         if (nv_value < 4)
         {
-            _CHKIN_core(_text + 91936 /* "PLTVOL" */, 6);
-            SETMSG(_text + 91944 /* "At least 4 vertices are needed, but NV = #." */, 43);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nv);
+            _CHKIN_core(__text + 91936 /* "PLTVOL" */, 6);
+            SETMSG(__text + 91944 /* "At least 4 vertices are needed, but NV = #." */, 43);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nv);
             nv_value = *nv;
-            SIGERR(_text + 91704 /* "SPICE(TOOFEWVERTICES)" */, 21);
-            _CHKOUT_core(_text + 91936 /* "PLTVOL" */, 6);
+            SIGERR(__text + 91704 /* "SPICE(TOOFEWVERTICES)" */, 21);
+            _CHKOUT_core(__text + 91936 /* "PLTVOL" */, 6);
             return pltvol;
         }
 
         if (np_value < 4)
         {
-            _CHKIN_core(_text + 91936 /* "PLTVOL" */, 6);
-            SETMSG(_text + 91992 /* "At least 4 plates are needed, but NP = #." */, 41);
-            _ERRINT_core(_text + 992 /* "#" */, 1, np);
+            _CHKIN_core(__text + 91936 /* "PLTVOL" */, 6);
+            SETMSG(__text + 91992 /* "At least 4 plates are needed, but NP = #." */, 41);
+            _ERRINT_core(__text + 992 /* "#" */, 1, np);
             np_value = *np;
-            SIGERR(_text + 92040 /* "SPICE(TOOFEWPLATES)" */, 19);
-            _CHKOUT_core(_text + 91936 /* "PLTVOL" */, 6);
+            SIGERR(__text + 92040 /* "SPICE(TOOFEWPLATES)" */, 19);
+            _CHKOUT_core(__text + 91936 /* "PLTVOL" */, 6);
             return pltvol;
         }
 
         //
         // Make sure the vertex indices are in the range [1, NV].
         //
-        int _last1 = np_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = np_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             for (j = 1; j <= 3; j += 1)
             {
                 if ((plates[j + i * 3 - 4] < 1) || (plates[j + i * 3 - 4] > nv_value))
                 {
-                    _CHKIN_core(_text + 91936 /* "PLTVOL" */, 6);
-                    SETMSG(_text + 91728 /* "Vertex indices must be in the range [1, NV] for all SPICE language versions. The input value of NV was #. Vertex index # in plate # was #. (The vertex and plate numbers in this message are 1-based as well.)" */, 206);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, nv);
+                    _CHKIN_core(__text + 91936 /* "PLTVOL" */, 6);
+                    SETMSG(__text + 91728 /* "Vertex indices must be in the range [1, NV] for all SPICE language versions. The input value of NV was #. Vertex index # in plate # was #. (The vertex and plate numbers in this message are 1-based as well.)" */, 206);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, nv);
                     nv_value = *nv;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &plates[j + i * 3 - 4]);
-                    SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 91936 /* "PLTVOL" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &plates[j + i * 3 - 4]);
+                    SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 91936 /* "PLTVOL" */, 6);
                     return pltvol;
                 }
             }
@@ -617,8 +617,8 @@ public unsafe partial class SpiceLib
         //
         // Note that PLTVOL has already been initialized to 0.D0.
         //
-        int _last3 = np_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = np_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Pack the vertices of the current plate into a 3x3 matrix.
@@ -649,14 +649,14 @@ public unsafe partial class SpiceLib
     private double _PLTVOL_scoped(int* nv, double* vrtces, int* np, int* plates)
     {
         // PLTVOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PLTVOL_core(nv, vrtces, np, plates);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

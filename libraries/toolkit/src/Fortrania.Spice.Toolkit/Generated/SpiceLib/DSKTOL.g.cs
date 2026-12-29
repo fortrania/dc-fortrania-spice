@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKTOL()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(112);
-        double* dppars = (double*)(_state + 40);
-        int* isfixd = (int*)(_state + 88);
-        byte* names = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(112);
+        double* dppars = (double*)(__state + 40);
+        int* isfixd = (int*)(__state + 88);
+        byte* names = __state + 0;
         dppars[0] = 1E-10;
         dppars[1] = 1E-08;
         dppars[2] = 1E-10;
@@ -46,14 +46,14 @@ public unsafe partial class SpiceLib
         dppars[5] = 1E-12;
         isfixd[4] = 1;
         isfixd[5] = 1;
-        Assign(names, 6, _text + 42544 /* "XFRACT" */, 6);
-        Assign(names + 6, 6, _text + 42552 /* "SGREED" */, 6);
-        Assign(names + 12, 6, _text + 42560 /* "SGPADM" */, 6);
-        Assign(names + 18, 6, _text + 42568 /* "PTMEMM" */, 6);
-        Assign(names + 24, 6, _text + 42576 /* "ANGMRG" */, 6);
-        Assign(names + 30, 6, _text + 42584 /* "LONALI" */, 6);
-        _state_DSKTOL = _state;
-        return _state;
+        Assign(names, 6, __text + 42544 /* "XFRACT" */, 6);
+        Assign(names + 6, 6, __text + 42552 /* "SGREED" */, 6);
+        Assign(names + 12, 6, __text + 42560 /* "SGPADM" */, 6);
+        Assign(names + 18, 6, __text + 42568 /* "PTMEMM" */, 6);
+        Assign(names + 24, 6, __text + 42576 /* "ANGMRG" */, 6);
+        Assign(names + 30, 6, __text + 42584 /* "LONALI" */, 6);
+        _state_DSKTOL = __state;
+        return __state;
     }
 
     // $Procedure DSKTOL ( DSK, tolerance umbrella )
@@ -228,25 +228,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 42592 /* "DSKTOL" */, 6);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 42592 /* "DSKTOL" */, 6);
+        byte* __text = _textBlock;
+        CHKIN(__text + 42592 /* "DSKTOL" */, 6);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 42592 /* "DSKTOL" */, 6);
         return;
     }
 
     // $Procedure DSKGTL ( DSK, get tolerance )
     public void DSKGTL(int* keywrd, double* dpval)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndspar = 6;
-        byte* _state = _state_DSKTOL;
-        if (_state == null)
+        byte* __state = _state_DSKTOL;
+        if (__state == null)
         {
-            _state = _load_DSKTOL();
+            __state = _load_DSKTOL();
         }
-        double* dppars = (double*)(_state + 40);
-        int _i1 = 0;
+        double* dppars = (double*)(__state + 40);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int keywrd_value = *keywrd;
 
@@ -428,13 +428,13 @@ public unsafe partial class SpiceLib
         //
         if ((keywrd_value < 1) || (keywrd_value > ndspar))
         {
-            CHKIN(_text + 42600 /* "DSKGTL" */, 6);
-            SETMSG(_text + 42608 /* "Valid keyword range is 1:#; keyword was #." */, 42);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ndspar));
-            ERRINT(_text + 992 /* "#" */, 1, keywrd);
+            CHKIN(__text + 42600 /* "DSKGTL" */, 6);
+            SETMSG(__text + 42608 /* "Valid keyword range is 1:#; keyword was #." */, 42);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ndspar));
+            ERRINT(__text + 992 /* "#" */, 1, keywrd);
             keywrd_value = *keywrd;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 42600 /* "DSKGTL" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 42600 /* "DSKGTL" */, 6);
             return;
         }
 
@@ -446,17 +446,17 @@ public unsafe partial class SpiceLib
     // $Procedure DSKSTL ( DSK, set tolerance )
     public void DSKSTL(int* keywrd, double* dpval)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndspar = 6;
-        byte* _state = _state_DSKTOL;
-        if (_state == null)
+        byte* __state = _state_DSKTOL;
+        if (__state == null)
         {
-            _state = _load_DSKTOL();
+            __state = _load_DSKTOL();
         }
-        byte* names = _state + 0;
-        double* dppars = (double*)(_state + 40);
-        int* isfixd = (int*)(_state + 88);
-        int _i1 = 0;
+        byte* names = __state + 0;
+        double* dppars = (double*)(__state + 40);
+        int* isfixd = (int*)(__state + 88);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int keywrd_value = *keywrd;
 
@@ -667,25 +667,25 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 42656 /* "DSKSTL" */, 6);
+        CHKIN(__text + 42656 /* "DSKSTL" */, 6);
 
         if ((keywrd_value < 1) || (keywrd_value > ndspar))
         {
-            SETMSG(_text + 42608 /* "Valid keyword range is 1:#; keyword was #." */, 42);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, ndspar));
-            ERRINT(_text + 992 /* "#" */, 1, keywrd);
+            SETMSG(__text + 42608 /* "Valid keyword range is 1:#; keyword was #." */, 42);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, ndspar));
+            ERRINT(__text + 992 /* "#" */, 1, keywrd);
             keywrd_value = *keywrd;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 42656 /* "DSKSTL" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 42656 /* "DSKSTL" */, 6);
             return;
         }
 
         if (isfixd[keywrd_value - 1] != 0)
         {
-            SETMSG(_text + 42664 /* "The parameter # cannot be modified." */, 35);
-            ERRCH(_text + 992 /* "#" */, 1, names + (keywrd_value - 1) * 6, 6);
-            SIGERR(_text + 42704 /* "SPICE(IMMUTABLEVALUE)" */, 21);
-            CHKOUT(_text + 42656 /* "DSKSTL" */, 6);
+            SETMSG(__text + 42664 /* "The parameter # cannot be modified." */, 35);
+            ERRCH(__text + 992 /* "#" */, 1, names + (keywrd_value - 1) * 6, 6);
+            SIGERR(__text + 42704 /* "SPICE(IMMUTABLEVALUE)" */, 21);
+            CHKOUT(__text + 42656 /* "DSKSTL" */, 6);
             return;
         }
 
@@ -696,7 +696,7 @@ public unsafe partial class SpiceLib
         //
         dppars[keywrd_value - 1] = *dpval;
 
-        CHKOUT(_text + 42656 /* "DSKSTL" */, 6);
+        CHKOUT(__text + 42656 /* "DSKSTL" */, 6);
         return;
     }
 }

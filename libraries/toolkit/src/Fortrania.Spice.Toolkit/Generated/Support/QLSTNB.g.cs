@@ -162,7 +162,7 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tune = 16;
         int qlstnb = 0;
         int b = 0;
@@ -171,7 +171,7 @@ public unsafe partial class Support
         int m = 0;
         int nl = 0;
         int blank = 0;
-        blank = (int)(_text + 48 /* " " */)[0];
+        blank = (int)(__text + 48 /* " " */)[0];
         l = string_len;
 
         //
@@ -222,7 +222,7 @@ public unsafe partial class Support
                 l = nl;
                 b = m;
             }
-            else if (IsEqual(@string + m + 1 - 1, nl - (m + 1) + 1, _text + 48 /* " " */, 1))
+            else if (IsEqual(@string + m + 1 - 1, nl - (m + 1) + 1, __text + 48 /* " " */, 1))
             {
                 //
                 // If you got here, the STRING(L:L) is a blank.

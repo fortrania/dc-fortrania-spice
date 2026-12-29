@@ -212,11 +212,11 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int locsym = 0;
         int locval = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nth_value = *nth;
 
@@ -229,7 +229,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 133640 /* "SYNTHD" */, 6);
+            CHKIN(__text + 133640 /* "SYNTHD" */, 6);
         }
 
         //
@@ -266,11 +266,11 @@ public unsafe partial class SpiceLib
 
             *found = 1;
 
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + nth_value;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + nth_value;
             *value = tabval[locval + 5];
         }
 
-        CHKOUT(_text + 133640 /* "SYNTHD" */, 6);
+        CHKOUT(__text + 133640 /* "SYNTHD" */, 6);
         return;
     }
 }

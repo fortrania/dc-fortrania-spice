@@ -204,25 +204,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int recl = 1024;
         const int daf = 1;
         const int dafftp = 700;
         const int das = 2;
         const int dasbil = 85;
         const int dasftp = 700;
-        byte* _locals = _region.Start + 22088;
+        byte* __locals = _region.Start + 22088;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1088];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1088];
+            __locals = __onStack;
         }
-        byte* record = _locals;
-        byte* delim = _locals + 1024;
-        byte* ftpstr = _locals + 1025;
-        byte* lftbkt = _locals + 1053;
-        byte* rgtbkt = _locals + 1059;
-        byte* tststr = _locals + 1065;
+        byte* record = __locals;
+        byte* delim = __locals + 1024;
+        byte* ftpstr = __locals + 1025;
+        byte* lftbkt = __locals + 1053;
+        byte* rgtbkt = __locals + 1059;
+        byte* tststr = __locals + 1065;
         int lun = 0;
         int iostat = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 631480 /* "T_CPTFIL" */, 8);
+            _SpiceLib.CHKIN(__text + 631480 /* "T_CPTFIL" */, 8);
         }
 
         //
@@ -261,18 +261,18 @@ public unsafe partial class TSpiceMain
         {
             _io.Require(_io.Close(ProgramUnits.T_CPTFIL.Value, lun));
 
-            _SpiceLib.SETMSG(_text + 631496 /* "Attempt to open file, '#', failed. IOSTAT was $." */, 48);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, name, name_len);
-            _SpiceLib.ERRINT(_text + 631552 /* "$" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
-            _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
+            _SpiceLib.SETMSG(__text + 631496 /* "Attempt to open file, '#', failed. IOSTAT was $." */, 48);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, name, name_len);
+            _SpiceLib.ERRINT(__text + 631552 /* "$" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
+            _SpiceLib.CHKOUT(__text + 631480 /* "T_CPTFIL" */, 8);
             return;
         }
 
         //
         // Initialize RECORD to be a blank string.
         //
-        Assign(record, 1024, _text + 1072 /* " " */, 1);
+        Assign(record, 1024, __text + 1072 /* " " */, 1);
 
         //
         // Do the absolute minimum to produce the necessary test file.
@@ -285,7 +285,7 @@ public unsafe partial class TSpiceMain
             //
             // Assemble the file record.
             //
-            Assign(record, 8, _text + 493632 /* "DAF/TEST" */, 8);
+            Assign(record, 8, __text + 493632 /* "DAF/TEST" */, 8);
             Assign(record + 12, 4, cni, cni_len);
             Assign(record + 76, 4, cfdrec, cfdrec_len);
             Assign(record + 88, 8, bffid, bffid_len);
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
             // Before going any further, check to see if we are to replace
             // the ID word with NEWIDW.
             //
-            if (!IsEqual(newidw, newidw_len, _text + 1072 /* " " */, 1))
+            if (!IsEqual(newidw, newidw_len, __text + 1072 /* " " */, 1))
             {
                 Assign(record, 8, newidw, 8);
             }
@@ -329,34 +329,34 @@ public unsafe partial class TSpiceMain
             //
             // Write the record.
             //
-            var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
-            _writer1.Write(record, 1024, 1);
-            iostat = _writer1.End();
+            var __writer1 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
+            __writer1.Write(record, 1024, 1);
+            iostat = __writer1.End();
 
             //
             // Now create the first descriptor record.
             //
-            Assign(record, 16, _text + 1072 /* " " */, 1);
+            Assign(record, 16, __text + 1072 /* " " */, 1);
             Assign(record + 16, 8, cnsum, cnsum_len);
-            Assign(record + 24, 18, _text + 1072 /* " " */, 1);
+            Assign(record + 24, 18, __text + 1072 /* " " */, 1);
 
-            var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: *fdrec);
-            _writer2.Write(record, 1024, 1);
-            iostat = _writer2.End();
+            var __writer2 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: *fdrec);
+            __writer2.Write(record, 1024, 1);
+            iostat = __writer2.End();
 
             //
             // Check IOSTAT for trouble.
             //
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 631560 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
-                _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, &lun);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
+                _SpiceLib.SETMSG(__text + 631560 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
+                _SpiceLib.ERRFNM(__text + 1000 /* "#" */, 1, &lun);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &iostat);
 
                 _io.Require(_io.Close(ProgramUnits.T_CPTFIL.Value, lun, status: "DELETE"u8));
 
-                _SpiceLib.SIGERR(_text + 631648 /* "SPICE(WRITEFAILURE)" */, 19);
-                _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
+                _SpiceLib.SIGERR(__text + 631648 /* "SPICE(WRITEFAILURE)" */, 19);
+                _SpiceLib.CHKOUT(__text + 631480 /* "T_CPTFIL" */, 8);
                 return;
             }
 
@@ -372,14 +372,14 @@ public unsafe partial class TSpiceMain
             // We need only to place the BFF ID string in the appropriate
             // place in the file record along with the DAS indentifier.
             //
-            Assign(record, 8, _text + 114536 /* "DAS/TEST" */, 8);
+            Assign(record, 8, __text + 114536 /* "DAS/TEST" */, 8);
             Assign(record + 84, 8, bffid, bffid_len);
 
             //
             // Before going any further, check to see if we are to replace
             // the ID word with NEWIDW.
             //
-            if (!IsEqual(newidw, newidw_len, _text + 1072 /* " " */, 1))
+            if (!IsEqual(newidw, newidw_len, __text + 1072 /* " " */, 1))
             {
                 Assign(record, 8, newidw, 8);
             }
@@ -414,23 +414,23 @@ public unsafe partial class TSpiceMain
             //
             // Write the record.
             //
-            var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
-            _writer3.Write(record, 1024, 1);
-            iostat = _writer3.End();
+            var __writer3 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
+            __writer3.Write(record, 1024, 1);
+            iostat = __writer3.End();
 
             //
             // Check IOSTAT for trouble.
             //
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 631560 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
-                _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, &lun);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
+                _SpiceLib.SETMSG(__text + 631560 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
+                _SpiceLib.ERRFNM(__text + 1000 /* "#" */, 1, &lun);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &iostat);
 
                 _io.Require(_io.Close(ProgramUnits.T_CPTFIL.Value, lun, status: "DELETE"u8));
 
-                _SpiceLib.SIGERR(_text + 631648 /* "SPICE(WRITEFAILURE)" */, 19);
-                _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
+                _SpiceLib.SIGERR(__text + 631648 /* "SPICE(WRITEFAILURE)" */, 19);
+                _SpiceLib.CHKOUT(__text + 631480 /* "T_CPTFIL" */, 8);
                 return;
             }
 
@@ -442,13 +442,13 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 631672 /* "Unknown architecture code." */, 26);
-            _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
+            _SpiceLib.SETMSG(__text + 631672 /* "Unknown architecture code." */, 26);
+            _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 631480 /* "T_CPTFIL" */, 8);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
+        _SpiceLib.CHKOUT(__text + 631480 /* "T_CPTFIL" */, 8);
         return;
     }
 
@@ -456,14 +456,14 @@ public unsafe partial class TSpiceMain
     private void _T_CPTFIL_scoped(byte* name, int name_len, int* arch, int* fdrec, byte* bffid, int bffid_len, byte* cni, int cni_len, byte* cfdrec, int cfdrec_len, byte* cnsum, int cnsum_len, int* addftp, int* brkftp, byte* newidw, int newidw_len)
     {
         // T_CPTFIL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _T_CPTFIL_core(name, name_len, arch, fdrec, bffid, bffid_len, cni, cni_len, cfdrec, cfdrec_len, cnsum, cnsum_len, addftp, brkftp, newidw, newidw_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

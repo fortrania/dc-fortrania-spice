@@ -343,11 +343,11 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nulptr = -1;
         const int dladsz = 8;
         int bwd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 37776 /* "DLAFPS" */, 6);
+        CHKIN(__text + 37776 /* "DLAFPS" */, 6);
 
         //
         // Nothing found yet.
@@ -374,18 +374,18 @@ public unsafe partial class SpiceLib
             //
             // There is no segment preceding the input segment.
             //
-            CHKOUT(_text + 37776 /* "DLAFPS" */, 6);
+            CHKOUT(__text + 37776 /* "DLAFPS" */, 6);
             return;
         }
 
         //
         // Look up the previous descriptor
         //
-        DASRDI(handle, &bwd, Arg(&_i1, bwd + dladsz - 1), prvdsc);
+        DASRDI(handle, &bwd, Arg(&__i1, bwd + dladsz - 1), prvdsc);
 
         *found = 1;
 
-        CHKOUT(_text + 37776 /* "DLAFPS" */, 6);
+        CHKOUT(__text + 37776 /* "DLAFPS" */, 6);
         return;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFFOVE()
     {
-        byte* _state = _stateMemory.Allocate(320792);
-        _state_F_GFFOVE = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(320792);
+        _state_F_GFFOVE = __state;
+        return __state;
     }
 
     private static void _F_GFFOVE_passes_GFSTEP(object target, double* a1, double* a2)
@@ -213,41 +213,41 @@ public unsafe partial class TSpiceMain
         // Saved Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 20000;
         const double cnvtol = 1E-06;
         const double timtol = 2E-06;
-        byte* _state = _state_F_GFFOVE;
-        if (_state == null)
+        byte* __state = _state_F_GFFOVE;
+        if (__state == null)
         {
-            _state = _load_F_GFFOVE();
+            __state = _load_F_GFFOVE();
         }
-        byte* abcorr = _state + 0;
-        byte* inst = _state + 200;
-        byte* obsrvr = _state + 240;
-        byte* qname = _state + 280;
-        byte* target = _state + 320;
-        byte* tframe = _state + 360;
-        byte* title = _state + 392;
-        byte* tshape = _state + 592;
-        double* cnfine = (double*)(_state + 608);
-        double* endpt = (double*)(_state + 160656);
-        double* raydir = (double*)(_state + 160672);
-        double* result = (double*)(_state + 160696);
-        double* step = (double*)(_state + 320744);
-        double* tol = (double*)(_state + 320752);
-        double* xtime = (double*)(_state + 320760);
-        int* han2 = (int*)(_state + 320768);
-        int* handle = (int*)(_state + 320772);
-        int* i = (int*)(_state + 320776);
-        int* n = (int*)(_state + 320780);
-        int* bail = (int*)(_state + 320784);
-        int* rpt = (int*)(_state + 320788);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* inst = __state + 200;
+        byte* obsrvr = __state + 240;
+        byte* qname = __state + 280;
+        byte* target = __state + 320;
+        byte* tframe = __state + 360;
+        byte* title = __state + 392;
+        byte* tshape = __state + 592;
+        double* cnfine = (double*)(__state + 608);
+        double* endpt = (double*)(__state + 160656);
+        double* raydir = (double*)(__state + 160672);
+        double* result = (double*)(__state + 160696);
+        double* step = (double*)(__state + 320744);
+        double* tol = (double*)(__state + 320752);
+        double* xtime = (double*)(__state + 320760);
+        int* han2 = (int*)(__state + 320768);
+        int* handle = (int*)(__state + 320772);
+        int* i = (int*)(__state + 320776);
+        int* n = (int*)(__state + 320780);
+        int* bail = (int*)(__state + 320784);
+        int* rpt = (int*)(__state + 320788);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -259,14 +259,14 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 217976 /* "F_GFFOVE" */, 8);
+        _TestUtil.TOPEN(__text + 217976 /* "F_GFFOVE" */, 8);
         i_value = *i;
 
         //
         // ---- Case -------------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         i_value = *i;
 
         // Leapseconds:  Note that the LSK is deleted after loading, so we
@@ -274,39 +274,39 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TSTLSK();
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&__i1, 1), handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(__text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&__i1, 1), han2);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATIK(__text + 178728 /* NIK = "nat.ti" */, 6, __text + 178720 /* NSPK = "nat.bsp" */, 7, __text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -333,22 +333,22 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 215632 /* "Result window too small" */, 23);
+        _TestUtil.TCASE(__text + 215632 /* "Result window too small" */, 23);
         i_value = *i;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 1), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 1), result);
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
         *tol = cnvtol;
 
@@ -362,34 +362,34 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218008 /* "SPICE(WINDOWTOOSMALL)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218008 /* "SPICE(WINDOWTOOSMALL)" */, 21, ok);
         i_value = *i;
 
         //
         // Restore window sizes.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 218032 /* "Bad tolerance value" */, 19);
+        _TestUtil.TCASE(__text + 218032 /* "Bad tolerance value" */, 19);
         i_value = *i;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(target, 36, _text + 178776 /* "BET" */, 3);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(target, 36, __text + 178776 /* "BET" */, 3);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 0.0;
         *tol = 0.0;
 
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         i_value = *i;
 
         // *********************************************************************
@@ -423,22 +423,22 @@ public unsafe partial class TSpiceMain
         //
         // Initialize inputs for the search.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
 
         //
         // Use a 3-day span that covers 3 events.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, -(0.5 * _SpiceLib.SPD())), Arg(&_d2, 2.5 * _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(0.5 * _SpiceLib.SPD())), Arg(&__d2, 2.5 * _SpiceLib.SPD()), cnfine);
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
         *tol = cnvtol;
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
 
         *rpt = 0;
         *bail = 0;
@@ -451,15 +451,15 @@ public unsafe partial class TSpiceMain
         //
         // Set up the TCASE call.
         //
-        Assign(title, 200, _text + 218080 /* "Target #; target shape #; Inst. #; #; target frame #" */, 52);
+        Assign(title, 200, __text + 218080 /* "Target #; target shape #; Inst. #; #; target frame #" */, 52);
 
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, tshape, 9, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, inst, 36, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, tframe, 32, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, tshape, 9, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, inst, 36, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, tframe, 32, title, 200);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
@@ -468,7 +468,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.GFSSTP(step);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -478,7 +478,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFFOVE(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36, tol, (void*)(delegate*<object, double*, double*, void>)&_F_GFFOVE_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFFOVE_passes_GFREFN, _SpiceLib, rpt, &_F_GFFOVE_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFFOVE_passes_GFREPU, _SpiceLib, &_F_GFFOVE_passes_GFREPF, _SpiceLib, bail, &_F_GFFOVE_passes_GFBAIL, _SpiceLib, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *n = _SpiceLib.WNCARD(result);
@@ -487,45 +487,45 @@ public unsafe partial class TSpiceMain
         // We're expecting 3 events.
         //
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         i_value = *i;
 
         if (*n > 0)
         {
-            int _last1 = *n;
-            for (i_value = 1; i_value <= _last1; i_value += 1)
+            int __last1 = *n;
+            for (i_value = 1; i_value <= __last1; i_value += 1)
             {
                 *i = i_value;
                 _SpiceLib.WNFETD(result, i, &endpt[0], &endpt[1]);
                 i_value = *i;
                 *i = i_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
 
                 //
                 // Check the interval endpoints. The event should
                 // start at noon and stop 10 minutes later.
 
-                Assign(qname, 40, _text + 218136 /* "Start time @" */, 12);
+                Assign(qname, 40, __text + 218136 /* "Start time @" */, 12);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                 i_value = *i;
 
                 *xtime = (i_value - 1) * _SpiceLib.SPD();
 
                 *i = i_value;
-                _TestUtil.CHCKSD(qname, 40, &endpt[0], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                _TestUtil.CHCKSD(qname, 40, &endpt[0], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                 i_value = *i;
 
-                Assign(qname, 40, _text + 218152 /* "Stop time @" */, 11);
+                Assign(qname, 40, __text + 218152 /* "Stop time @" */, 11);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                 i_value = *i;
 
                 *xtime = (i_value - 1) * _SpiceLib.SPD() + 600.0;
 
                 *i = i_value;
-                _TestUtil.CHCKSD(qname, 40, &endpt[1], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                _TestUtil.CHCKSD(qname, 40, &endpt[1], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                 i_value = *i;
             }
 
@@ -546,25 +546,25 @@ public unsafe partial class TSpiceMain
         //
         // Initialize inputs for the search.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
 
         //
         // Use a 3-day span that covers 3 events.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, -(0.5 * _SpiceLib.SPD())), Arg(&_d2, 2.5 * _SpiceLib.SPD()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(0.5 * _SpiceLib.SPD())), Arg(&__d2, 2.5 * _SpiceLib.SPD()), cnfine);
 
-        Assign(inst, 36, _text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
-        Assign(target, 36, _text + 218168 /* "<none>" */, 6);
-        Assign(tshape, 9, _text + 179600 /* "RAY" */, 3);
-        Assign(tframe, 32, _text + 179312 /* "BETA_VIEW_XY" */, 12);
+        Assign(inst, 36, __text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(target, 36, __text + 218168 /* "<none>" */, 6);
+        Assign(tshape, 9, __text + 179600 /* "RAY" */, 3);
+        Assign(tframe, 32, __text + 179312 /* "BETA_VIEW_XY" */, 12);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
         *tol = cnvtol;
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
 
         *rpt = 0;
         *bail = 0;
@@ -577,17 +577,17 @@ public unsafe partial class TSpiceMain
         //
         // Set up the TCASE call.
         //
-        Assign(title, 200, _text + 218080 /* "Target #; target shape #; Inst. #; #; target frame #" */, 52);
+        Assign(title, 200, __text + 218080 /* "Target #; target shape #; Inst. #; #; target frame #" */, 52);
 
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, tshape, 9, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, inst, 36, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, tframe, 32, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, target, 36, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, tshape, 9, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, inst, 36, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+        _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, tframe, 32, title, 200);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
-        Assign(title, 200, _text + 218176 /* "Target #; target shape #; Inst. #; #; " */, 38);
+        Assign(title, 200, __text + 218176 /* "Target #; target shape #; Inst. #; #; " */, 38);
 
         *i = i_value;
         _TestUtil.TCASE(title, 200);
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.GFSSTP(step);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -605,7 +605,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFFOVE(inst, 36, tshape, 9, raydir, target, 36, tframe, 32, abcorr, 200, obsrvr, 36, tol, (void*)(delegate*<object, double*, double*, void>)&_F_GFFOVE_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFFOVE_passes_GFREFN, _SpiceLib, rpt, &_F_GFFOVE_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFFOVE_passes_GFREPU, _SpiceLib, &_F_GFFOVE_passes_GFREPF, _SpiceLib, bail, &_F_GFFOVE_passes_GFBAIL, _SpiceLib, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *n = _SpiceLib.WNCARD(result);
@@ -614,45 +614,45 @@ public unsafe partial class TSpiceMain
         // We're expecting 3 events.
         //
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         i_value = *i;
 
         if (*n > 0)
         {
-            int _last2 = *n;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = *n;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 *i = i_value;
                 _SpiceLib.WNFETD(result, i, &endpt[0], &endpt[1]);
                 i_value = *i;
                 *i = i_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
 
                 //
                 // Check the interval endpoints. The event should start at one
                 // minute past noon and stop 8 minutes later.
                 //
-                Assign(qname, 40, _text + 218136 /* "Start time @" */, 12);
+                Assign(qname, 40, __text + 218136 /* "Start time @" */, 12);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                 i_value = *i;
 
                 *xtime = (i_value - 1) * _SpiceLib.SPD() + 60.0;
 
                 *i = i_value;
-                _TestUtil.CHCKSD(qname, 40, &endpt[0], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                _TestUtil.CHCKSD(qname, 40, &endpt[0], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                 i_value = *i;
 
-                Assign(qname, 40, _text + 218152 /* "Stop time @" */, 11);
+                Assign(qname, 40, __text + 218152 /* "Stop time @" */, 11);
                 *i = i_value;
-                _SpiceLib.REPMI(qname, 40, _text + 2120 /* "@" */, 1, i, qname, 40);
+                _SpiceLib.REPMI(qname, 40, __text + 2120 /* "@" */, 1, i, qname, 40);
                 i_value = *i;
 
                 *xtime = (i_value - 1) * _SpiceLib.SPD() + 540.0;
 
                 *i = i_value;
-                _TestUtil.CHCKSD(qname, 40, &endpt[1], _text + 3432 /* "~" */, 1, xtime, Arg(&_d1, timtol), ok);
+                _TestUtil.CHCKSD(qname, 40, &endpt[1], __text + 3432 /* "~" */, 1, xtime, Arg(&__d1, timtol), ok);
                 i_value = *i;
             }
 
@@ -669,27 +669,27 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         i_value = *i;
 
         _SpiceLib.SPKUEF(handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
+        _SpiceLib.DELFIL(__text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.SPKUEF(han2);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* NSPK = "nat.bsp" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _TestUtil.T_SUCCESS(ok);

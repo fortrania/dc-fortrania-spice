@@ -177,7 +177,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int first = 0;
         int i = 0;
         int last = 0;
@@ -187,7 +187,7 @@ public unsafe partial class SpiceLib
         //
         // Blank string? It's all the same.
         //
-        if (IsEqual(input, input_len, _text + 488 /* " " */, 1))
+        if (IsEqual(input, input_len, __text + 488 /* " " */, 1))
         {
             Assign(output, output_len, input, input_len);
         }
@@ -216,8 +216,8 @@ public unsafe partial class SpiceLib
             //
             loc = output_len;
 
-            int _last1 = first;
-            for (i = last; i >= _last1; i -= 1)
+            int __last1 = first;
+            for (i = last; i >= __last1; i -= 1)
             {
                 *(output + loc - 1) = *(input + i - 1);
                 loc = loc - 1;
@@ -228,7 +228,7 @@ public unsafe partial class SpiceLib
             //
             if (start > 1)
             {
-                Assign(output, start - 1, _text + 488 /* " " */, 1);
+                Assign(output, start - 1, __text + 488 /* " " */, 1);
             }
         }
 

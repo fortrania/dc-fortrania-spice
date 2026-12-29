@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_URAND()
     {
-        byte* _state = _stateMemory.Allocate(136);
-        int* idum2 = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(136);
+        int* idum2 = (int*)(__state + 0);
         idum2[0] = 123456789;
-        _state_T_URAND = _state;
-        return _state;
+        _state_T_URAND = __state;
+        return __state;
     }
 
     // $Procedure      T_URAND ( Random double precision number )
@@ -221,14 +221,14 @@ public unsafe partial class TestUtil
         const int imm1 = 2147483562;
         const double am = 4.656613057391769E-10;
         const double rnmx = 0.999999999999999;
-        byte* _state = _state_T_URAND;
-        if (_state == null)
+        byte* __state = _state_T_URAND;
+        if (__state == null)
         {
-            _state = _load_T_URAND();
+            __state = _load_T_URAND();
         }
-        int* idum2 = (int*)(_state + 0);
-        int* iv = (int*)(_state + 4);
-        int* iy = (int*)(_state + 132);
+        int* idum2 = (int*)(__state + 0);
+        int* iv = (int*)(__state + 4);
+        int* iy = (int*)(__state + 132);
         double t_urand = 0;
         int idum = 0;
         int j = 0;

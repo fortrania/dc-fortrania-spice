@@ -118,63 +118,63 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int onames = 20;
         const int maxnam = 100;
         const int nnames = 21;
         const int bad = -1;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1184];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1184];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2208;
+        byte* __large = _region.Start + 2208;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[3392];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[3392];
+            __large = __largeOnStack;
         }
-        byte* newnam = _locals + 480;
-        byte* name = _locals + 1120;
-        byte* expct = _locals + 1152;
-        byte* @new = _large;
-        double* matrix = (double*)_locals;
-        double* rotate = (double*)(_locals + 72);
-        double* quotnt = (double*)(_locals + 144);
-        double* xform = (double*)(_locals + 216);
+        byte* newnam = __locals + 480;
+        byte* name = __locals + 1120;
+        byte* expct = __locals + 1152;
+        byte* @new = __large;
+        double* matrix = (double*)__locals;
+        double* rotate = (double*)(__locals + 72);
+        double* quotnt = (double*)(__locals + 144);
+        double* xform = (double*)(__locals + 216);
         double angle = 0;
-        double* a = (double*)(_locals + 288);
-        double* axis = (double*)(_locals + 312);
-        double* rott = (double*)(_locals + 336);
-        double* rot = (double*)(_locals + 408);
+        double* a = (double*)(__locals + 288);
+        double* axis = (double*)(__locals + 312);
+        double* rott = (double*)(__locals + 336);
+        double* rot = (double*)(__locals + 408);
         int count = 0;
         int i = 0;
         int id = 0;
         int j = 0;
         int k = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // The names that are new to CHGIRF should be placed here.
         //
-        Assign(newnam, 32, _text + 664 /* "DE-143" */, 6);
+        Assign(newnam, 32, __text + 664 /* "DE-143" */, 6);
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 78008 /* "F_CHGIRF" */, 8);
+        _TestUtil.TOPEN(__text + 78008 /* "F_CHGIRF" */, 8);
 
-        _TestUtil.TCASE(_text + 78024 /* "Comparison of old and new transformations." */, 42);
+        _TestUtil.TCASE(__text + 78024 /* "Comparison of old and new transformations." */, 42);
 
         for (i = 1; i <= onames; i += 1)
         {
             for (j = 1; j <= onames; j += 1)
             {
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 78072 /* "Subcase I = #, J = #" */, 20);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 78072 /* "Subcase I = #, J = #" */, 20);
                 _TestUtil.TSTMSI(&i);
                 _TestUtil.TSTMSI(&j);
 
@@ -183,15 +183,15 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.MTXM(matrix, rotate, quotnt);
                 _SpiceLib.RAXISA(quotnt, axis, &angle);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKAD_core(_text + 78096 /* "ROTATE" */, 6, rotate, _text + 3432 /* "~" */, 1, matrix, Arg(&_i1, 9), Arg(&_d1, 1E-15), ok);
-                _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-15), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKAD_core(__text + 78096 /* "ROTATE" */, 6, rotate, __text + 3432 /* "~" */, 1, matrix, Arg(&__i1, 9), Arg(&__d1, 1E-15), ok);
+                _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-15), ok);
             }
         }
 
-        _TestUtil.TCASE(_text + 78112 /* "Converting from id to name and back." */, 36);
+        _TestUtil.TCASE(__text + 78112 /* "Converting from id to name and back." */, 36);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, maxnam), @new, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxnam), @new, 32);
 
         for (i = 1; i <= nnames; i += 1)
         {
@@ -200,15 +200,15 @@ public unsafe partial class TSpiceMain
             _SpiceLib.IRFNUM(name, 32, &k);
             _SpiceLib.INSRTC(name, 32, @new, 32);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 78152 /* "J" */, 1, &j, _text + 1192 /* "=" */, 1, &k, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 78152 /* "J" */, 1, &j, __text + 1192 /* "=" */, 1, &k, Arg(&__i1, 0), ok);
         }
 
         count = _SpiceLib.CARDC(@new, 32);
 
-        _TestUtil._CHCKSI_core(_text + 78160 /* "NameCount" */, 9, &count, _text + 1192 /* "=" */, 1, Arg(&_i1, nnames), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 78160 /* "NameCount" */, 9, &count, __text + 1192 /* "=" */, 1, Arg(&__i1, nnames), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 78176 /* "Converting old names to ID's." */, 29);
+        _TestUtil.TCASE(__text + 78176 /* "Converting old names to ID's." */, 29);
 
         for (i = 1; i <= onames; i += 1)
         {
@@ -216,11 +216,11 @@ public unsafe partial class TSpiceMain
             IRFNAM_O(&j, name, 32);
             _SpiceLib.IRFNUM(name, 32, &k);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 78208 /* "ID Code" */, 7, &k, _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 78208 /* "ID Code" */, 7, &k, __text + 1192 /* "=" */, 1, &j, Arg(&__i1, 0), ok);
         }
 
-        _TestUtil.TCASE(_text + 78216 /* "Comparing new and old names." */, 28);
+        _TestUtil.TCASE(__text + 78216 /* "Comparing new and old names." */, 28);
 
         for (i = 1; i <= onames; i += 1)
         {
@@ -228,11 +228,11 @@ public unsafe partial class TSpiceMain
             _SpiceLib.IRFNAM(&j, name, 32);
             IRFNAM_O(&j, expct, 32);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, expct, 32, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, expct, 32, ok);
         }
 
-        _TestUtil.TCASE(_text + 78248 /* "Checking new names. " */, 20);
+        _TestUtil.TCASE(__text + 78248 /* "Checking new names. " */, 20);
 
         //
         // To update this case simply put the new names in the array below
@@ -244,27 +244,27 @@ public unsafe partial class TSpiceMain
         {
             j = i;
             k = k + 1;
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 78272 /* "Subcase ID = #, NEWNAM = #" */, 26);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 78272 /* "Subcase ID = #, NEWNAM = #" */, 26);
             _TestUtil.TSTMSI(&j);
             _TestUtil.TSTMSC(newnam + (k - 1) * 32, 32);
 
             _SpiceLib.IRFNAM(&j, name, 32);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, newnam + (k - 1) * 32, 32, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, newnam + (k - 1) * 32, 32, ok);
         }
 
-        _TestUtil.TCASE(_text + 78304 /* "Unknown ID-code" */, 15);
+        _TestUtil.TCASE(__text + 78304 /* "Unknown ID-code" */, 15);
 
-        _SpiceLib.IRFNAM(Arg(&_i1, bad), name, 32);
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.IRFNAM(Arg(&__i1, bad), name, 32);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 32, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 78320 /* "Unknown Name" */, 12);
+        _TestUtil.TCASE(__text + 78320 /* "Unknown Name" */, 12);
 
-        _SpiceLib.IRFNUM(_text + 78336 /* "BOGUS" */, 5, &id);
-        _TestUtil._CHCKSI_core(_text + 78344 /* "ID" */, 2, &id, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.IRFNUM(__text + 78336 /* "BOGUS" */, 5, &id);
+        _TestUtil._CHCKSI_core(__text + 78344 /* "ID" */, 2, &id, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 78352 /* "DE-140 check" */, 12);
+        _TestUtil.TCASE(__text + 78352 /* "DE-140 check" */, 12);
 
         xform[0] = 0.9999256765384668;
         xform[1] = -0.0111817701797229;
@@ -278,18 +278,18 @@ public unsafe partial class TSpiceMain
         xform[7] = -2.71545195858E-05;
         xform[8] = 0.9999881948535965;
 
-        _SpiceLib.IRFNUM(_text /* "J2000" */, 5, &j);
-        _SpiceLib.IRFNUM(_text + 520 /* "DE-140" */, 6, &i);
+        _SpiceLib.IRFNUM(__text /* "J2000" */, 5, &j);
+        _SpiceLib.IRFNUM(__text + 520 /* "DE-140" */, 6, &i);
         _SpiceLib.IRFROT(&j, &i, rott);
 
         _SpiceLib.MXMT(xform, rott, rot);
         _SpiceLib.RAXISA(rot, a, &angle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 78096 /* "ROTATE" */, 6, rott, _text + 3432 /* "~" */, 1, xform, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
-        _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 78096 /* "ROTATE" */, 6, rott, __text + 3432 /* "~" */, 1, xform, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
+        _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-13), ok);
 
-        _TestUtil.TCASE(_text + 78368 /* "DE-142 check" */, 12);
+        _TestUtil.TCASE(__text + 78368 /* "DE-142 check" */, 12);
 
         xform[0] = 0.9999256765402605;
         xform[1] = -0.0111817697907755;
@@ -303,18 +303,18 @@ public unsafe partial class TSpiceMain
         xform[7] = -2.7154769317E-05;
         xform[8] = 0.9999881948510477;
 
-        _SpiceLib.IRFNUM(_text /* "J2000" */, 5, &j);
-        _SpiceLib.IRFNUM(_text + 592 /* "DE-142" */, 6, &i);
+        _SpiceLib.IRFNUM(__text /* "J2000" */, 5, &j);
+        _SpiceLib.IRFNUM(__text + 592 /* "DE-142" */, 6, &i);
         _SpiceLib.IRFROT(&j, &i, rott);
 
         _SpiceLib.MXMT(xform, rott, rot);
         _SpiceLib.RAXISA(rot, a, &angle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 78096 /* "ROTATE" */, 6, rott, _text + 3432 /* "~" */, 1, xform, Arg(&_i1, 9), Arg(&_d1, 2E-14), ok);
-        _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 78096 /* "ROTATE" */, 6, rott, __text + 3432 /* "~" */, 1, xform, Arg(&__i1, 9), Arg(&__d1, 2E-14), ok);
+        _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-13), ok);
 
-        _TestUtil.TCASE(_text + 78384 /* "DE-143 check" */, 12);
+        _TestUtil.TCASE(__text + 78384 /* "DE-143 check" */, 12);
 
         xform[0] = 0.9999256765435852;
         xform[1] = -0.0111817743300355;
@@ -328,16 +328,16 @@ public unsafe partial class TSpiceMain
         xform[7] = -2.71622115251E-05;
         xform[8] = 0.9999881949053349;
 
-        _SpiceLib.IRFNUM(_text /* "J2000" */, 5, &j);
-        _SpiceLib.IRFNUM(_text + 664 /* "DE-143" */, 6, &i);
+        _SpiceLib.IRFNUM(__text /* "J2000" */, 5, &j);
+        _SpiceLib.IRFNUM(__text + 664 /* "DE-143" */, 6, &i);
         _SpiceLib.IRFROT(&j, &i, rott);
 
         _SpiceLib.MXMT(xform, rott, rot);
         _SpiceLib.RAXISA(rot, a, &angle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 78096 /* "ROTATE" */, 6, rott, _text + 3432 /* "~" */, 1, xform, Arg(&_i1, 9), Arg(&_d1, 2E-14), ok);
-        _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 78096 /* "ROTATE" */, 6, rott, __text + 3432 /* "~" */, 1, xform, Arg(&__i1, 9), Arg(&__d1, 2E-14), ok);
+        _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-13), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -347,14 +347,14 @@ public unsafe partial class TSpiceMain
     private void _F_CHGIRF_scoped(int* ok)
     {
         // F_CHGIRF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CHGIRF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

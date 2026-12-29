@@ -168,7 +168,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int trkeyr = 5;
         const int trkeyc = 1;
         int addrss = 0;
@@ -190,14 +190,14 @@ public unsafe partial class SpiceLib
         //
         if ((n_value < 0) || (n_value > size))
         {
-            CHKIN(_text + 195456 /* "ZZEKTRKI" */, 8);
-            SETMSG(_text + 195472 /* "Key index = #; valid range in node # is 1:#" */, 43);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            CHKIN(__text + 195456 /* "ZZEKTRKI" */, 8);
+            SETMSG(__text + 195472 /* "Key index = #; valid range in node # is 1:#" */, 43);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            ERRINT(_text + 992 /* "#" */, 1, &node);
-            ERRINT(_text + 992 /* "#" */, 1, &size);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 195456 /* "ZZEKTRKI" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, &node);
+            ERRINT(__text + 992 /* "#" */, 1, &size);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 195456 /* "ZZEKTRKI" */, 8);
             return;
         }
 

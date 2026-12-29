@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STMP03()
     {
-        byte* _state = _stateMemory.Allocate(176);
-        int* first = (int*)(_state + 168);
+        byte* __state = _stateMemory.Allocate(176);
+        int* first = (int*)(__state + 168);
         first[0] = 1;
-        _state_STMP03 = _state;
-        return _state;
+        _state_STMP03 = __state;
+        return __state;
     }
 
     // $Procedure STMP03 ( Stumpff functions 0 through 3 )
@@ -555,18 +555,18 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int npairs = 20;
         const int lpair3 = 20;
         const int lpair2 = 19;
-        byte* _state = _state_STMP03;
-        if (_state == null)
+        byte* __state = _state_STMP03;
+        if (__state == null)
         {
-            _state = _load_STMP03();
+            __state = _load_STMP03();
         }
-        double* lbound = (double*)(_state + 0);
-        double* pairs = (double*)(_state + 8);
-        int* first = (int*)(_state + 168);
+        double* lbound = (double*)(__state + 0);
+        double* pairs = (double*)(__state + 8);
+        int* first = (int*)(__state + 168);
         double y = 0;
         double z = 0;
         int i = 0;
@@ -637,13 +637,13 @@ public unsafe partial class SpiceLib
         //
         if (x_value <= *lbound)
         {
-            CHKIN(_text + 127768 /* "STMP03" */, 6);
-            SETMSG(_text + 127776 /* "The input value of X must be greater than #.  The input value was #" */, 67);
-            ERRDP(_text + 992 /* "#" */, 1, lbound);
-            ERRDP(_text + 992 /* "#" */, 1, x);
+            CHKIN(__text + 127768 /* "STMP03" */, 6);
+            SETMSG(__text + 127776 /* "The input value of X must be greater than #.  The input value was #" */, 67);
+            ERRDP(__text + 992 /* "#" */, 1, lbound);
+            ERRDP(__text + 992 /* "#" */, 1, x);
             x_value = *x;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 127768 /* "STMP03" */, 6);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 127768 /* "STMP03" */, 6);
             *c0 = c0_value;
             *c1 = c1_value;
             *c2 = c2_value;

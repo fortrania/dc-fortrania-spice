@@ -224,23 +224,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int none = 0;
-        byte* _locals = _region.Start + 105112;
+        byte* __locals = _region.Start + 105112;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* boxori = (double*)_locals;
-        double* extent = (double*)(_locals + 24);
-        double* delta = (double*)(_locals + 48);
-        double* l = (double*)(_locals + 72);
+        double* boxori = (double*)__locals;
+        double* extent = (double*)(__locals + 24);
+        double* delta = (double*)(__locals + 48);
+        double* l = (double*)(__locals + 72);
         int i = 0;
         int found = 0;
         int inside = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double margin_value = *margin;
         if (RETURN())
@@ -258,13 +258,13 @@ public unsafe partial class SpiceLib
 
             if (l[i - 1] <= 0.0)
             {
-                _CHKIN_core(_text + 240824 /* "ZZRYTREC" */, 8);
-                SETMSG(_text + 235256 /* "Coordinate # bounds were #:#; bounds must be strictly increasing." */, 65);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &bounds[i * 2 - 2]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &bounds[i * 2 - 1]);
-                SIGERR(_text + 240840 /* "SPICE(BADCOORDBOUNDS)" */, 21);
-                _CHKOUT_core(_text + 240824 /* "ZZRYTREC" */, 8);
+                _CHKIN_core(__text + 240824 /* "ZZRYTREC" */, 8);
+                SETMSG(__text + 235256 /* "Coordinate # bounds were #:#; bounds must be strictly increasing." */, 65);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &bounds[i * 2 - 2]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &bounds[i * 2 - 1]);
+                SIGERR(__text + 240840 /* "SPICE(BADCOORDBOUNDS)" */, 21);
+                _CHKOUT_core(__text + 240824 /* "ZZRYTREC" */, 8);
                 return;
             }
         }
@@ -277,7 +277,7 @@ public unsafe partial class SpiceLib
         //
         *nxpts = 0;
 
-        _ZZINREC_core(vertex, bounds, Arg(&_d1, 2 * margin_value), Arg(&_i1, none), &inside);
+        _ZZINREC_core(vertex, bounds, Arg(&__d1, 2 * margin_value), Arg(&__i1, none), &inside);
 
         if (inside != 0)
         {
@@ -321,14 +321,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYTREC_scoped(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
     {
         // ZZRYTREC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRYTREC_core(vertex, raydir, bounds, margin, nxpts, xpt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

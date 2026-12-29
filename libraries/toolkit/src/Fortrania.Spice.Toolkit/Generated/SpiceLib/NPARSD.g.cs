@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NPARSD()
     {
-        byte* _state = _stateMemory.Allocate(2800);
-        double* lookup = (double*)(_state + 1032);
-        int* first = (int*)(_state + 2756);
+        byte* __state = _stateMemory.Allocate(2800);
+        double* lookup = (double*)(__state + 1032);
+        int* first = (int*)(__state + 2756);
         lookup[0] = 1.0;
         lookup[1] = 10.0;
         lookup[2] = 100.0;
@@ -48,8 +48,8 @@ public unsafe partial class SpiceLib
         lookup[9] = 1000000000.0;
         lookup[10] = 10000000000.0;
         first[0] = 1;
-        _state_NPARSD = _state;
-        return _state;
+        _state_NPARSD = __state;
+        return __state;
     }
 
     // $Procedure NPARSD ( Double Precision parsing of a string )
@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ignore = 4;
         const int dpoint = 2;
         const int expont = 3;
@@ -321,59 +321,59 @@ public unsafe partial class SpiceLib
         const double @base = 10.0;
         const int test = 16;
         const int nknown = 128;
-        byte* _state = _state_NPARSD;
-        if (_state == null)
+        byte* __state = _state_NPARSD;
+        if (__state == null)
         {
-            _state = _load_NPARSD();
+            __state = _load_NPARSD();
         }
-        byte* blnkst = _state + 0;
-        byte* toobig = _state + 160;
-        byte* unrcst = _state + 320;
-        byte* unxpch = _state + 480;
-        byte* unxppt = _state + 640;
-        byte* unxpsn = _state + 800;
-        double* decval = (double*)(_state + 960);
-        double* divisr = (double*)(_state + 968);
-        double* dpsign = (double*)(_state + 976);
-        double* ecount = (double*)(_state + 992);
-        double* expval = (double*)(_state + 1000);
-        double* factor = (double*)(_state + 1008);
-        double* intbnd = (double*)(_state + 1016);
-        double* intval = (double*)(_state + 1024);
-        double* lookup = (double*)(_state + 1032);
-        double* maxexp = (double*)(_state + 1120);
-        double* minexp = (double*)(_state + 1128);
-        double* next = (double*)(_state + 1136);
-        double* smlbnd = (double*)(_state + 1144);
-        double* value = (double*)(_state + 1152);
-        double* values = (double*)(_state + 1160);
-        int* @class = (int*)(_state + 2184);
-        int* exp = (int*)(_state + 2700);
-        int* i = (int*)(_state + 2704);
-        int* id = (int*)(_state + 2708);
-        int* signdx = (int*)(_state + 2712);
-        int* b = (int*)(_state + 2716);
-        int* blank = (int*)(_state + 2720);
-        int* l = (int*)(_state + 2724);
-        int* m = (int*)(_state + 2728);
-        int* nl = (int*)(_state + 2732);
-        int* nexti = (int*)(_state + 2736);
-        int* thisi = (int*)(_state + 2740);
-        int* dodec = (int*)(_state + 2744);
-        int* expok = (int*)(_state + 2748);
-        int* doexp = (int*)(_state + 2752);
-        int* first = (int*)(_state + 2756);
-        int* doint = (int*)(_state + 2760);
-        int* mantsa = (int*)(_state + 2764);
-        int* bpiok = (int*)(_state + 2768);
-        int* epiok = (int*)(_state + 2772);
-        int* pntok = (int*)(_state + 2776);
-        int* roundi = (int*)(_state + 2780);
-        int* roundd = (int*)(_state + 2784);
-        int* sigchr = (int*)(_state + 2788);
-        int* signok = (int*)(_state + 2792);
-        int* zeroi = (int*)(_state + 2796);
-        int _i1 = 0;
+        byte* blnkst = __state + 0;
+        byte* toobig = __state + 160;
+        byte* unrcst = __state + 320;
+        byte* unxpch = __state + 480;
+        byte* unxppt = __state + 640;
+        byte* unxpsn = __state + 800;
+        double* decval = (double*)(__state + 960);
+        double* divisr = (double*)(__state + 968);
+        double* dpsign = (double*)(__state + 976);
+        double* ecount = (double*)(__state + 992);
+        double* expval = (double*)(__state + 1000);
+        double* factor = (double*)(__state + 1008);
+        double* intbnd = (double*)(__state + 1016);
+        double* intval = (double*)(__state + 1024);
+        double* lookup = (double*)(__state + 1032);
+        double* maxexp = (double*)(__state + 1120);
+        double* minexp = (double*)(__state + 1128);
+        double* next = (double*)(__state + 1136);
+        double* smlbnd = (double*)(__state + 1144);
+        double* value = (double*)(__state + 1152);
+        double* values = (double*)(__state + 1160);
+        int* @class = (int*)(__state + 2184);
+        int* exp = (int*)(__state + 2700);
+        int* i = (int*)(__state + 2704);
+        int* id = (int*)(__state + 2708);
+        int* signdx = (int*)(__state + 2712);
+        int* b = (int*)(__state + 2716);
+        int* blank = (int*)(__state + 2720);
+        int* l = (int*)(__state + 2724);
+        int* m = (int*)(__state + 2728);
+        int* nl = (int*)(__state + 2732);
+        int* nexti = (int*)(__state + 2736);
+        int* thisi = (int*)(__state + 2740);
+        int* dodec = (int*)(__state + 2744);
+        int* expok = (int*)(__state + 2748);
+        int* doexp = (int*)(__state + 2752);
+        int* first = (int*)(__state + 2756);
+        int* doint = (int*)(__state + 2760);
+        int* mantsa = (int*)(__state + 2764);
+        int* bpiok = (int*)(__state + 2768);
+        int* epiok = (int*)(__state + 2772);
+        int* pntok = (int*)(__state + 2776);
+        int* roundi = (int*)(__state + 2780);
+        int* roundd = (int*)(__state + 2784);
+        int* sigchr = (int*)(__state + 2788);
+        int* signok = (int*)(__state + 2792);
+        int* zeroi = (int*)(__state + 2796);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double decval_value = *decval;
         double divisr_value = *divisr;
@@ -417,61 +417,61 @@ public unsafe partial class SpiceLib
             //
             // Set up the error messages
             //
-            Assign(toobig, 160, _text + 85544 /* "The number represented by the input string is too large to be stored as a double precision number. " */, 99);
+            Assign(toobig, 160, __text + 85544 /* "The number represented by the input string is too large to be stored as a double precision number. " */, 99);
 
-            Assign(unxpch, 160, _text + 85648 /* "An unexpected character was found while attempting to parse the input string. " */, 78);
+            Assign(unxpch, 160, __text + 85648 /* "An unexpected character was found while attempting to parse the input string. " */, 78);
 
-            Assign(unxppt, 160, _text + 85728 /* "An unexpected decimal point was found in the input string. " */, 59);
+            Assign(unxppt, 160, __text + 85728 /* "An unexpected decimal point was found in the input string. " */, 59);
 
-            Assign(unxpsn, 160, _text + 85792 /* "An unexpected sign character was found in the input string. " */, 60);
+            Assign(unxpsn, 160, __text + 85792 /* "An unexpected sign character was found in the input string. " */, 60);
 
-            Assign(blnkst, 160, _text + 85856 /* "The input string is blank. Blank strings are not considered to be numbers. " */, 75);
+            Assign(blnkst, 160, __text + 85856 /* "The input string is blank. Blank strings are not considered to be numbers. " */, 75);
 
-            Assign(unrcst, 160, _text + 85936 /* "The input string could not be recognized as a number. " */, 54);
+            Assign(unrcst, 160, __text + 85936 /* "The input string could not be recognized as a number. " */, 54);
 
-            blank_value = (int)(_text + 488 /* " " */)[0];
+            blank_value = (int)(__text + 488 /* " " */)[0];
 
-            values[(int)(_text + 22080 /* "0" */)[0] - 1] = 0.0;
-            values[(int)(_text + 22072 /* "1" */)[0] - 1] = 1.0;
-            values[(int)(_text + 84136 /* "2" */)[0] - 1] = 2.0;
-            values[(int)(_text + 84144 /* "3" */)[0] - 1] = 3.0;
-            values[(int)(_text + 84152 /* "4" */)[0] - 1] = 4.0;
-            values[(int)(_text + 84160 /* "5" */)[0] - 1] = 5.0;
-            values[(int)(_text + 84168 /* "6" */)[0] - 1] = 6.0;
-            values[(int)(_text + 84176 /* "7" */)[0] - 1] = 7.0;
-            values[(int)(_text + 84184 /* "8" */)[0] - 1] = 8.0;
-            values[(int)(_text + 71664 /* "9" */)[0] - 1] = 9.0;
-            values[(int)(_text + 38184 /* "-" */)[0] - 1] = -1.0;
-            values[(int)(_text + 38176 /* "+" */)[0] - 1] = 1.0;
+            values[(int)(__text + 22080 /* "0" */)[0] - 1] = 0.0;
+            values[(int)(__text + 22072 /* "1" */)[0] - 1] = 1.0;
+            values[(int)(__text + 84136 /* "2" */)[0] - 1] = 2.0;
+            values[(int)(__text + 84144 /* "3" */)[0] - 1] = 3.0;
+            values[(int)(__text + 84152 /* "4" */)[0] - 1] = 4.0;
+            values[(int)(__text + 84160 /* "5" */)[0] - 1] = 5.0;
+            values[(int)(__text + 84168 /* "6" */)[0] - 1] = 6.0;
+            values[(int)(__text + 84176 /* "7" */)[0] - 1] = 7.0;
+            values[(int)(__text + 84184 /* "8" */)[0] - 1] = 8.0;
+            values[(int)(__text + 71664 /* "9" */)[0] - 1] = 9.0;
+            values[(int)(__text + 38184 /* "-" */)[0] - 1] = -1.0;
+            values[(int)(__text + 38176 /* "+" */)[0] - 1] = 1.0;
 
-            @class[(int)(_text + 488 /* " " */)[0]] = ignore;
-            @class[(int)(_text + 54792 /* "," */)[0]] = ignore;
+            @class[(int)(__text + 488 /* " " */)[0]] = ignore;
+            @class[(int)(__text + 54792 /* "," */)[0]] = ignore;
 
-            @class[(int)(_text + 2680 /* "." */)[0]] = dpoint;
+            @class[(int)(__text + 2680 /* "." */)[0]] = dpoint;
 
-            @class[(int)(_text + 53392 /* "E" */)[0]] = expont;
-            @class[(int)(_text + 53376 /* "D" */)[0]] = expont;
-            @class[(int)(_text + 53384 /* "e" */)[0]] = expont;
-            @class[(int)(_text + 53368 /* "d" */)[0]] = expont;
+            @class[(int)(__text + 53392 /* "E" */)[0]] = expont;
+            @class[(int)(__text + 53376 /* "D" */)[0]] = expont;
+            @class[(int)(__text + 53384 /* "e" */)[0]] = expont;
+            @class[(int)(__text + 53368 /* "d" */)[0]] = expont;
 
-            @class[(int)(_text + 38176 /* "+" */)[0]] = sign;
-            @class[(int)(_text + 38184 /* "-" */)[0]] = sign;
+            @class[(int)(__text + 38176 /* "+" */)[0]] = sign;
+            @class[(int)(__text + 38184 /* "-" */)[0]] = sign;
 
-            @class[(int)(_text + 22072 /* "1" */)[0]] = digit;
-            @class[(int)(_text + 84136 /* "2" */)[0]] = digit;
-            @class[(int)(_text + 84144 /* "3" */)[0]] = digit;
-            @class[(int)(_text + 84152 /* "4" */)[0]] = digit;
-            @class[(int)(_text + 84160 /* "5" */)[0]] = digit;
-            @class[(int)(_text + 84168 /* "6" */)[0]] = digit;
-            @class[(int)(_text + 84176 /* "7" */)[0]] = digit;
-            @class[(int)(_text + 84184 /* "8" */)[0]] = digit;
-            @class[(int)(_text + 71664 /* "9" */)[0]] = digit;
-            @class[(int)(_text + 22080 /* "0" */)[0]] = digit;
+            @class[(int)(__text + 22072 /* "1" */)[0]] = digit;
+            @class[(int)(__text + 84136 /* "2" */)[0]] = digit;
+            @class[(int)(__text + 84144 /* "3" */)[0]] = digit;
+            @class[(int)(__text + 84152 /* "4" */)[0]] = digit;
+            @class[(int)(__text + 84160 /* "5" */)[0]] = digit;
+            @class[(int)(__text + 84168 /* "6" */)[0]] = digit;
+            @class[(int)(__text + 84176 /* "7" */)[0]] = digit;
+            @class[(int)(__text + 84184 /* "8" */)[0]] = digit;
+            @class[(int)(__text + 71664 /* "9" */)[0]] = digit;
+            @class[(int)(__text + 22080 /* "0" */)[0]] = digit;
 
-            @class[(int)(_text + 53520 /* "p" */)[0]] = bpistr;
-            @class[(int)(_text + 53528 /* "P" */)[0]] = bpistr;
-            @class[(int)(_text + 53432 /* "i" */)[0]] = epistr;
-            @class[(int)(_text + 53440 /* "I" */)[0]] = epistr;
+            @class[(int)(__text + 53520 /* "p" */)[0]] = bpistr;
+            @class[(int)(__text + 53528 /* "P" */)[0]] = bpistr;
+            @class[(int)(__text + 53432 /* "i" */)[0]] = epistr;
+            @class[(int)(__text + 53440 /* "I" */)[0]] = epistr;
 
             //
             // Finally create the numbers that will be used for checking
@@ -515,7 +515,7 @@ public unsafe partial class SpiceLib
         // We expect to be constructing the integer part of the
         // numeric string.
         //
-        Assign(error, error_len, _text + 488 /* " " */, 1);
+        Assign(error, error_len, __text + 488 /* " " */, 1);
         *ptr = 0;
 
         pntok_value = 1;
@@ -565,7 +565,7 @@ public unsafe partial class SpiceLib
         // Before doing anything else we determine whether or not
         // the input string is empty.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
             Assign(error, error_len, blnkst, 160);
             *ptr = 1;
@@ -644,7 +644,7 @@ public unsafe partial class SpiceLib
             {
                 b_value = l_value;
             }
-            else if (IsEqual(@string + m_value - 1, nl_value - m_value + 1, _text + 488 /* " " */, 1))
+            else if (IsEqual(@string + m_value - 1, nl_value - m_value + 1, __text + 488 /* " " */, 1))
             {
                 //
                 // If you got here, the STRING(L:L) is a blank.
@@ -712,8 +712,8 @@ public unsafe partial class SpiceLib
         // Begin to collect the number in its various parts: an integer
         // portion, a fractional portion, and an exponent.
         //
-        int _last1 = l_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = l_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             id_value = (int)(@string + i_value - 1)[0];
 
@@ -726,9 +726,9 @@ public unsafe partial class SpiceLib
                 *nexti = i_value + 1;
                 *thisi = i_value;
 
-                ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                PREFIX(unxpch, 160, Arg(&_i1, 1), error, error_len);
+                ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                PREFIX(unxpch, 160, Arg(&__i1, 1), error, error_len);
 
                 *ptr = i_value;
                 *decval = decval_value;
@@ -970,9 +970,9 @@ public unsafe partial class SpiceLib
                     *nexti = i_value + 1;
                     *thisi = i_value;
 
-                    ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                    ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                    PREFIX(unxpch, 160, Arg(&_i1, 1), error, error_len);
+                    ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                    PREFIX(unxpch, 160, Arg(&__i1, 1), error, error_len);
 
                     *ptr = i_value;
                     *decval = decval_value;
@@ -1031,9 +1031,9 @@ public unsafe partial class SpiceLib
                     *nexti = i_value + 1;
                     *thisi = i_value;
 
-                    ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                    ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                    PREFIX(unxppt, 160, Arg(&_i1, 1), error, error_len);
+                    ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                    PREFIX(unxppt, 160, Arg(&__i1, 1), error, error_len);
 
                     *ptr = i_value;
                     *decval = decval_value;
@@ -1095,9 +1095,9 @@ public unsafe partial class SpiceLib
                     *nexti = i_value + 1;
                     *thisi = i_value;
 
-                    ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                    ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                    PREFIX(unxpch, 160, Arg(&_i1, 1), error, error_len);
+                    ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                    PREFIX(unxpch, 160, Arg(&__i1, 1), error, error_len);
 
                     *ptr = i_value;
                     *decval = decval_value;
@@ -1150,9 +1150,9 @@ public unsafe partial class SpiceLib
                     *nexti = i_value + 1;
                     *thisi = i_value;
 
-                    ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                    ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                    PREFIX(unxpsn, 160, Arg(&_i1, 1), error, error_len);
+                    ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                    PREFIX(unxpsn, 160, Arg(&__i1, 1), error, error_len);
 
                     *ptr = i_value;
                     *decval = decval_value;
@@ -1213,9 +1213,9 @@ public unsafe partial class SpiceLib
                     *nexti = i_value + 1;
                     *thisi = i_value;
 
-                    ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                    ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                    PREFIX(unxpch, 160, Arg(&_i1, 1), error, error_len);
+                    ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                    PREFIX(unxpch, 160, Arg(&__i1, 1), error, error_len);
 
                     *ptr = i_value;
                     *decval = decval_value;
@@ -1277,9 +1277,9 @@ public unsafe partial class SpiceLib
                     *nexti = i_value + 1;
                     *thisi = i_value;
 
-                    ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                    ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                    PREFIX(unxpch, 160, Arg(&_i1, 1), error, error_len);
+                    ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                    PREFIX(unxpch, 160, Arg(&__i1, 1), error, error_len);
 
                     *ptr = i_value;
                     *decval = decval_value;
@@ -1336,9 +1336,9 @@ public unsafe partial class SpiceLib
                 *nexti = i_value + 1;
                 *thisi = i_value;
 
-                ZZINSSUB(@string, string_len, _text + 85992 /* "]" */, 1, nexti, error, error_len);
-                ZZINSSUB(error, error_len, _text + 86000 /* "[" */, 1, thisi, error, error_len);
-                PREFIX(unxpch, 160, Arg(&_i1, 1), error, error_len);
+                ZZINSSUB(@string, string_len, __text + 85992 /* "]" */, 1, nexti, error, error_len);
+                ZZINSSUB(error, error_len, __text + 86000 /* "[" */, 1, thisi, error, error_len);
+                PREFIX(unxpch, 160, Arg(&__i1, 1), error, error_len);
 
                 *ptr = i_value;
                 *decval = decval_value;

@@ -477,17 +477,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ubel = 9;
         double level = 0;
-        byte* _locals = _region.Start + 16880;
+        byte* __locals = _region.Start + 16880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[152];
+            __locals = __onStack;
         }
-        double* lplane = (double*)_locals;
-        double* normal = (double*)(_locals + 32);
+        double* lplane = (double*)__locals;
+        double* normal = (double*)(__locals + 32);
         double scale = 0;
         double scla = 0;
         double scla2 = 0;
@@ -495,11 +495,11 @@ public unsafe partial class SpiceLib
         double sclb2 = 0;
         double sclc = 0;
         double sclc2 = 0;
-        double* tmpel = (double*)(_locals + 56);
-        double* v = (double*)(_locals + 128);
+        double* tmpel = (double*)(__locals + 56);
+        double* v = (double*)(__locals + 128);
         int found = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -510,7 +510,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 46856 /* "EDLIMB" */, 6);
+            _CHKIN_core(__text + 46856 /* "EDLIMB" */, 6);
         }
 
         //
@@ -518,12 +518,12 @@ public unsafe partial class SpiceLib
         //
         if ((*a <= 0.0) || (*b <= 0.0) || (*c <= 0.0))
         {
-            SETMSG(_text + 46864 /* "Semi-axis lengths:  A = #, B = #, C = #. " */, 41);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
-            SIGERR(_text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
-            _CHKOUT_core(_text + 46856 /* "EDLIMB" */, 6);
+            SETMSG(__text + 46864 /* "Semi-axis lengths:  A = #, B = #, C = #. " */, 41);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
+            SIGERR(__text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
+            _CHKOUT_core(__text + 46856 /* "EDLIMB" */, 6);
             return;
         }
 
@@ -545,16 +545,16 @@ public unsafe partial class SpiceLib
 
         if ((scla2 == 0.0) || (sclb2 == 0.0) || (sclc2 == 0.0))
         {
-            SETMSG(_text + 46944 /* "Semi-axis too small:  A = #, B = #, C = #. " */, 43);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 46856 /* "EDLIMB" */, 6);
+            SETMSG(__text + 46944 /* "Semi-axis too small:  A = #, B = #, C = #. " */, 43);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 46856 /* "EDLIMB" */, 6);
             return;
         }
 
-        VSCL(Arg(&_d1, 1.0 / scale), viewpt, v);
+        VSCL(Arg(&__d1, 1.0 / scale), viewpt, v);
 
         //
         // The viewing point must be outside of the ellipsoid.  LEVEL is the
@@ -565,9 +565,9 @@ public unsafe partial class SpiceLib
 
         if (level < 1.0)
         {
-            SETMSG(_text + 46992 /* "Viewing point is inside the ellipsoid." */, 38);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 46856 /* "EDLIMB" */, 6);
+            SETMSG(__text + 46992 /* "Viewing point is inside the ellipsoid." */, 38);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 46856 /* "EDLIMB" */, 6);
             return;
         }
 
@@ -634,7 +634,7 @@ public unsafe partial class SpiceLib
         normal[1] = v[1] / sclb2;
         normal[2] = v[2] / sclc2;
 
-        _NVC2PL_core(normal, Arg(&_d1, 1.0), lplane);
+        _NVC2PL_core(normal, Arg(&__d1, 1.0), lplane);
 
         //
         // Find the limb by intersecting the limb plane with the ellipsoid.
@@ -646,19 +646,19 @@ public unsafe partial class SpiceLib
         //
         if (!(found != 0))
         {
-            SETMSG(_text + 47032 /* "Ellipsoid shape and viewing geometry are too extreme; the limb was not found. " */, 78);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 46856 /* "EDLIMB" */, 6);
+            SETMSG(__text + 47032 /* "Ellipsoid shape and viewing geometry are too extreme; the limb was not found. " */, 78);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 46856 /* "EDLIMB" */, 6);
             return;
         }
 
         //
         // Undo the scaling before returning the limb.
         //
-        VSCLG(&scale, limb, Arg(&_i1, ubel), tmpel);
-        MOVED(tmpel, Arg(&_i1, ubel), limb);
+        VSCLG(&scale, limb, Arg(&__i1, ubel), tmpel);
+        MOVED(tmpel, Arg(&__i1, ubel), limb);
 
-        _CHKOUT_core(_text + 46856 /* "EDLIMB" */, 6);
+        _CHKOUT_core(__text + 46856 /* "EDLIMB" */, 6);
         return;
     }
 
@@ -666,14 +666,14 @@ public unsafe partial class SpiceLib
     private void _EDLIMB_scoped(double* a, double* b, double* c, double* viewpt, double* limb)
     {
         // EDLIMB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EDLIMB_core(a, b, c, viewpt, limb);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

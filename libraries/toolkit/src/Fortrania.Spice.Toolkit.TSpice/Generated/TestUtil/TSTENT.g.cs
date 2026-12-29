@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTENT()
     {
-        byte* _state = _stateMemory.Allocate(26664);
-        int* first = (int*)(_state + 25856);
+        byte* __state = _stateMemory.Allocate(26664);
+        int* first = (int*)(__state + 25856);
         first[0] = 1;
-        _state_TSTENT = _state;
-        return _state;
+        _state_TSTENT = __state;
+        return __state;
     }
 
     // $Procedure  TSTENT ( Produce EK column entries for EK testing )
@@ -371,34 +371,34 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxstr = 1024;
         const int chr = 1;
         const int ifalse = -1;
-        byte* _state = _state_TSTENT;
-        if (_state == null)
+        byte* __state = _state_TSTENT;
+        if (__state == null)
         {
-            _state = _load_TSTENT();
+            __state = _load_TSTENT();
         }
-        byte* cnames = _state + 0;
-        byte* decls = _state + 3200;
-        byte* pad = _state + 23200;
-        int* colidx = (int*)(_state + 24224);
-        int* cclass = (int*)(_state + 24228);
-        int* dims = (int*)(_state + 24628);
-        int* dtypes = (int*)(_state + 25028);
-        int* i = (int*)(_state + 25428);
-        int* basval = (int*)(_state + 25432);
-        int* j = (int*)(_state + 25436);
-        int* ncols = (int*)(_state + 25440);
-        int* nrows = (int*)(_state + 25444);
-        int* r = (int*)(_state + 25448);
-        int* segtyp = (int*)(_state + 25452);
-        int* stlens = (int*)(_state + 25456);
-        int* first = (int*)(_state + 25856);
-        int* indexd = (int*)(_state + 25860);
-        int* nullok = (int*)(_state + 26260);
-        int _i1 = 0;
+        byte* cnames = __state + 0;
+        byte* decls = __state + 3200;
+        byte* pad = __state + 23200;
+        int* colidx = (int*)(__state + 24224);
+        int* cclass = (int*)(__state + 24228);
+        int* dims = (int*)(__state + 24628);
+        int* dtypes = (int*)(__state + 25028);
+        int* i = (int*)(__state + 25428);
+        int* basval = (int*)(__state + 25432);
+        int* j = (int*)(__state + 25436);
+        int* ncols = (int*)(__state + 25440);
+        int* nrows = (int*)(__state + 25444);
+        int* r = (int*)(__state + 25448);
+        int* segtyp = (int*)(__state + 25452);
+        int* stlens = (int*)(__state + 25456);
+        int* first = (int*)(__state + 25856);
+        int* indexd = (int*)(__state + 25860);
+        int* nullok = (int*)(__state + 26260);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nelts_value = *nelts;
         int isnull_value = *isnull;
@@ -425,7 +425,7 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 27752 /* "TSTENT" */, 6);
+            _SpiceLib.CHKIN(__text + 27752 /* "TSTENT" */, 6);
         }
 
         if (first_value != 0)
@@ -438,8 +438,8 @@ public unsafe partial class TestUtil
                 *(pad + *i - 1) = (byte)'X';
             }
 
-            Assign(pad + 95, 5, _text + 27760 /* " 100>" */, 5);
-            Assign(pad + 1017, 7, _text + 27768 /* " 1024>" */, 6);
+            Assign(pad + 95, 5, __text + 27760 /* " 100>" */, 5);
+            Assign(pad + 1017, 7, __text + 27768 /* " 1024>" */, 6);
 
             first_value = 0;
         }
@@ -449,7 +449,7 @@ public unsafe partial class TestUtil
         // dimension information.  The value of "MXROWS" is irrelevant;
         // set it to the minimum allowed value.
         //
-        TSTSCH(table, table_len, Arg(&_i1, 10), segtyp, nrows, ncols, cnames, 32, cclass, dtypes, stlens, dims, indexd, nullok, decls, 200);
+        TSTSCH(table, table_len, Arg(&__i1, 10), segtyp, nrows, ncols, cnames, 32, cclass, dtypes, stlens, dims, indexd, nullok, decls, 200);
 
         //
         // Get the index of the requested column within the CNAMES array.
@@ -458,11 +458,11 @@ public unsafe partial class TestUtil
 
         if (colidx_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 27776 /* "Column # does not exist in table #." */, 35);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, table, table_len);
-            _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-            _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+            _SpiceLib.SETMSG(__text + 27776 /* "Column # does not exist in table #." */, 35);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, table, table_len);
+            _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+            _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
             *nelts = nelts_value;
             *isnull = isnull_value;
             *colidx = colidx_value;
@@ -477,15 +477,15 @@ public unsafe partial class TestUtil
         // Factor out the boiler-plate responses.  Set values for
         // the TABLE_NAME, FILE_NO, SEGMENT_NO and ROW_NO columns right here.
         //
-        if ((IsEqual(table, table_len, _text + 27384 /* "SCALAR_1" */, 8)) || (IsEqual(table, table_len, _text + 27400 /* "SCALAR_2" */, 8)) || (IsEqual(table, table_len, _text + 27416 /* "SCALAR_3" */, 8)) || (IsEqual(table, table_len, _text + 27432 /* "SCALAR_4" */, 8)) || (IsEqual(table, table_len, _text + 27448 /* "VECTOR_1" */, 8)) || (IsEqual(table, table_len, _text + 27464 /* "VECTOR_2" */, 8)) || (IsEqual(table, table_len, _text + 27840 /* "EMPTY_1" */, 7)) || (IsEqual(table, table_len, _text + 27848 /* "EMPTY_2" */, 7)))
+        if ((IsEqual(table, table_len, __text + 27384 /* "SCALAR_1" */, 8)) || (IsEqual(table, table_len, __text + 27400 /* "SCALAR_2" */, 8)) || (IsEqual(table, table_len, __text + 27416 /* "SCALAR_3" */, 8)) || (IsEqual(table, table_len, __text + 27432 /* "SCALAR_4" */, 8)) || (IsEqual(table, table_len, __text + 27448 /* "VECTOR_1" */, 8)) || (IsEqual(table, table_len, __text + 27464 /* "VECTOR_2" */, 8)) || (IsEqual(table, table_len, __text + 27840 /* "EMPTY_1" */, 7)) || (IsEqual(table, table_len, __text + 27848 /* "EMPTY_2" */, 7)))
         {
-            if (IsEqual(column, column_len, _text + 27856 /* "TABLE_NAME" */, 10))
+            if (IsEqual(column, column_len, __text + 27856 /* "TABLE_NAME" */, 10))
             {
                 nelts_value = 1;
                 Assign(cvals, cvals_len, table, table_len);
                 isnull_value = 0;
 
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -495,13 +495,13 @@ public unsafe partial class TestUtil
                 *first = first_value;
                 return;
             }
-            else if (IsEqual(column, column_len, _text + 27872 /* "FILE_NO" */, 7))
+            else if (IsEqual(column, column_len, __text + 27872 /* "FILE_NO" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = *fileno;
                 isnull_value = 0;
 
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -511,13 +511,13 @@ public unsafe partial class TestUtil
                 *first = first_value;
                 return;
             }
-            else if (IsEqual(column, column_len, _text + 27880 /* "SEGMENT_NO" */, 10))
+            else if (IsEqual(column, column_len, __text + 27880 /* "SEGMENT_NO" */, 10))
             {
                 nelts_value = 1;
                 ivals[0] = *segno;
                 isnull_value = 0;
 
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -527,13 +527,13 @@ public unsafe partial class TestUtil
                 *first = first_value;
                 return;
             }
-            else if (IsEqual(column, column_len, _text + 27896 /* "ROW_NO" */, 6))
+            else if (IsEqual(column, column_len, __text + 27896 /* "ROW_NO" */, 6))
             {
                 nelts_value = 1;
                 ivals[0] = *rowno;
                 isnull_value = 0;
 
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -545,32 +545,32 @@ public unsafe partial class TestUtil
             }
         }
 
-        if (IsEqual(table, table_len, _text + 27384 /* "SCALAR_1" */, 8))
+        if (IsEqual(table, table_len, __text + 27384 /* "SCALAR_1" */, 8))
         {
             basval_value = 1000000 * *segno + *rowno;
 
-            if (IsEqual(column, column_len, _text + 27904 /* "C_COL_1" */, 7))
+            if (IsEqual(column, column_len, __text + 27904 /* "C_COL_1" */, 7))
             {
                 nelts_value = 1;
-                Assign(cvals, cvals_len, _text + 27912 /* "SEG_#_#_ROW_#" */, 13);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 27912 /* "SEG_#_#_ROW_#" */, 13);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27928 /* "D_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27928 /* "D_COL_1" */, 7))
             {
                 nelts_value = 1;
                 dvals[0] = (double)basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27936 /* "I_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27936 /* "I_COL_1" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27944 /* "T_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27944 /* "T_COL_1" */, 7))
             {
                 nelts_value = 1;
                 tvals[0] = (double)basval_value;
@@ -578,10 +578,10 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 27952 /* "Column # does not exist in table SCALAR_1." */, 42);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-                _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.SETMSG(__text + 27952 /* "Column # does not exist in table SCALAR_1." */, 42);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+                _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -592,36 +592,36 @@ public unsafe partial class TestUtil
                 return;
             }
         }
-        else if (IsEqual(table, table_len, _text + 27400 /* "SCALAR_2" */, 8))
+        else if (IsEqual(table, table_len, __text + 27400 /* "SCALAR_2" */, 8))
         {
             basval_value = 1000000 * *segno + *rowno;
 
-            if (IsEqual(column, column_len, _text + 27904 /* "C_COL_1" */, 7))
+            if (IsEqual(column, column_len, __text + 27904 /* "C_COL_1" */, 7))
             {
                 nelts_value = 1;
 
-                Assign(cvals, cvals_len, _text + 27912 /* "SEG_#_#_ROW_#" */, 13);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 27912 /* "SEG_#_#_ROW_#" */, 13);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28000 /* "C_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28000 /* "C_COL_2" */, 7))
             {
                 nelts_value = 1;
 
-                Assign(cvals, cvals_len, _text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 j_value = *rowno % 100;
 
-                int _last2 = j_value;
-                for (*i = 1; *i <= _last2; *i += 1)
+                int __last2 = j_value;
+                for (*i = 1; *i <= __last2; *i += 1)
                 {
-                    _SpiceLib.SUFFIX(_text + 28024 /* "X" */, 1, Arg(&_i1, 0), cvals, cvals_len);
+                    _SpiceLib.SUFFIX(__text + 28024 /* "X" */, 1, Arg(&__i1, 0), cvals, cvals_len);
                 }
 
                 //
@@ -632,108 +632,108 @@ public unsafe partial class TestUtil
                 {
                     for (*i = 1; *i <= 32; *i += 1)
                     {
-                        _SpiceLib.PREFIX(_text + 28024 /* "X" */, 1, Arg(&_i1, 0), cvals, cvals_len);
+                        _SpiceLib.PREFIX(__text + 28024 /* "X" */, 1, Arg(&__i1, 0), cvals, cvals_len);
                     }
                 }
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28032 /* "C_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28032 /* "C_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 28040 /* "C_COL_4" */, 7))
+            else if (IsEqual(column, column_len, __text + 28040 /* "C_COL_4" */, 7))
             {
                 nelts_value = 1;
 
-                Assign(cvals, cvals_len, _text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 j_value = *rowno % 100;
 
-                int _last4 = j_value;
-                for (*i = 1; *i <= _last4; *i += 1)
+                int __last4 = j_value;
+                for (*i = 1; *i <= __last4; *i += 1)
                 {
-                    _SpiceLib.SUFFIX(_text + 28024 /* "X" */, 1, Arg(&_i1, 0), cvals, cvals_len);
+                    _SpiceLib.SUFFIX(__text + 28024 /* "X" */, 1, Arg(&__i1, 0), cvals, cvals_len);
                 }
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28048 /* "C_COL_5" */, 7))
+            else if (IsEqual(column, column_len, __text + 28048 /* "C_COL_5" */, 7))
             {
                 nelts_value = 1;
-                Assign(cvals, cvals_len, _text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28056 /* "C_COL_6" */, 7))
+            else if (IsEqual(column, column_len, __text + 28056 /* "C_COL_6" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27928 /* "D_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27928 /* "D_COL_1" */, 7))
             {
                 nelts_value = 1;
                 dvals[0] = (double)-basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28064 /* "D_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28064 /* "D_COL_2" */, 7))
             {
                 nelts_value = 1;
                 dvals[0] = (double)-basval_value;
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28072 /* "D_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28072 /* "D_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27936 /* "I_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27936 /* "I_COL_1" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28080 /* "I_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28080 /* "I_COL_2" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = -basval_value;
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28088 /* "I_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28088 /* "I_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27944 /* "T_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27944 /* "T_COL_1" */, 7))
             {
                 nelts_value = 1;
                 tvals[0] = (double)-basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28096 /* "T_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28096 /* "T_COL_2" */, 7))
             {
                 nelts_value = 1;
                 tvals[0] = (double)-basval_value;
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28104 /* "T_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28104 /* "T_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 28112 /* "Column # does not exist in table SCALAR_2." */, 42);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-                _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.SETMSG(__text + 28112 /* "Column # does not exist in table SCALAR_2." */, 42);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+                _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -744,34 +744,34 @@ public unsafe partial class TestUtil
                 return;
             }
         }
-        else if (IsEqual(table, table_len, _text + 27416 /* "SCALAR_3" */, 8))
+        else if (IsEqual(table, table_len, __text + 27416 /* "SCALAR_3" */, 8))
         {
             basval_value = 1000000 * *segno + *rowno;
 
-            if (IsEqual(column, column_len, _text + 27904 /* "C_COL_1" */, 7))
+            if (IsEqual(column, column_len, __text + 27904 /* "C_COL_1" */, 7))
             {
                 nelts_value = 1;
 
-                Assign(cvals, cvals_len, _text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27928 /* "D_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27928 /* "D_COL_1" */, 7))
             {
                 nelts_value = 1;
                 dvals[0] = (double)basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27936 /* "I_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27936 /* "I_COL_1" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27944 /* "T_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27944 /* "T_COL_1" */, 7))
             {
                 nelts_value = 1;
                 tvals[0] = (double)basval_value;
@@ -779,10 +779,10 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 28160 /* "Column # does not exist in table SCALAR_3." */, 42);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-                _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.SETMSG(__text + 28160 /* "Column # does not exist in table SCALAR_3." */, 42);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+                _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -793,95 +793,95 @@ public unsafe partial class TestUtil
                 return;
             }
         }
-        else if (IsEqual(table, table_len, _text + 27432 /* "SCALAR_4" */, 8))
+        else if (IsEqual(table, table_len, __text + 27432 /* "SCALAR_4" */, 8))
         {
             basval_value = 1000000 * *segno + *rowno;
 
-            if (IsEqual(column, column_len, _text + 27904 /* "C_COL_1" */, 7))
+            if (IsEqual(column, column_len, __text + 27904 /* "C_COL_1" */, 7))
             {
                 nelts_value = 1;
 
-                Assign(cvals, cvals_len, _text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
+                Assign(cvals, cvals_len, __text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
 
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28000 /* "C_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28000 /* "C_COL_2" */, 7))
             {
                 nelts_value = 1;
 
-                Assign(cvals, cvals_len, _text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, segno, cvals, cvals_len);
-                _SpiceLib.REPMC(cvals, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
-                _SpiceLib.REPMI(cvals, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
+                Assign(cvals, cvals_len, __text + 28008 /* "SEG_#_#_ROW_#_" */, 14);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, segno, cvals, cvals_len);
+                _SpiceLib.REPMC(cvals, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals, cvals_len);
+                _SpiceLib.REPMI(cvals, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals, cvals_len);
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28032 /* "C_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28032 /* "C_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27928 /* "D_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27928 /* "D_COL_1" */, 7))
             {
                 nelts_value = 1;
                 dvals[0] = (double)basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28064 /* "D_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28064 /* "D_COL_2" */, 7))
             {
                 nelts_value = 1;
                 dvals[0] = (double)-basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28072 /* "D_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28072 /* "D_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27936 /* "I_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27936 /* "I_COL_1" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28080 /* "I_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28080 /* "I_COL_2" */, 7))
             {
                 nelts_value = 1;
                 ivals[0] = -basval_value;
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28088 /* "I_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28088 /* "I_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27944 /* "T_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27944 /* "T_COL_1" */, 7))
             {
                 nelts_value = 1;
                 tvals[0] = (double)basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28096 /* "T_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28096 /* "T_COL_2" */, 7))
             {
                 nelts_value = 1;
                 tvals[0] = (double)-basval_value;
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28104 /* "T_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28104 /* "T_COL_3" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 28208 /* "Column # does not exist in table SCALAR_4." */, 42);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-                _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.SETMSG(__text + 28208 /* "Column # does not exist in table SCALAR_4." */, 42);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+                _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -892,22 +892,22 @@ public unsafe partial class TestUtil
                 return;
             }
         }
-        else if (IsEqual(table, table_len, _text + 27448 /* "VECTOR_1" */, 8))
+        else if (IsEqual(table, table_len, __text + 27448 /* "VECTOR_1" */, 8))
         {
             basval_value = 1000000 * *segno + 100 * *rowno;
 
-            if (IsEqual(column, column_len, _text + 27904 /* "C_COL_1" */, 7))
+            if (IsEqual(column, column_len, __text + 27904 /* "C_COL_1" */, 7))
             {
                 nelts_value = 3;
 
-                int _last5 = nelts_value;
-                for (*i = 1; *i <= _last5; *i += 1)
+                int __last5 = nelts_value;
+                for (*i = 1; *i <= __last5; *i += 1)
                 {
-                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, _text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
+                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, __text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
 
                     r_value = _SpiceLib.RTRIM(cvals + (*i - 1) * cvals_len, cvals_len);
 
@@ -916,18 +916,18 @@ public unsafe partial class TestUtil
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28000 /* "C_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28000 /* "C_COL_2" */, 7))
             {
                 nelts_value = 1 + *rowno % 10;
 
-                int _last6 = nelts_value;
-                for (*i = 1; *i <= _last6; *i += 1)
+                int __last6 = nelts_value;
+                for (*i = 1; *i <= __last6; *i += 1)
                 {
-                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, _text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
+                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, __text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
 
                     r_value = _SpiceLib.RTRIM(cvals + (*i - 1) * cvals_len, cvals_len);
 
@@ -936,72 +936,72 @@ public unsafe partial class TestUtil
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27928 /* "D_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27928 /* "D_COL_1" */, 7))
             {
                 nelts_value = 4;
 
-                int _last7 = nelts_value;
-                for (*i = 1; *i <= _last7; *i += 1)
+                int __last7 = nelts_value;
+                for (*i = 1; *i <= __last7; *i += 1)
                 {
                     dvals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28064 /* "D_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28064 /* "D_COL_2" */, 7))
             {
                 nelts_value = 1 + *rowno % 11;
 
-                int _last8 = nelts_value;
-                for (*i = 1; *i <= _last8; *i += 1)
+                int __last8 = nelts_value;
+                for (*i = 1; *i <= __last8; *i += 1)
                 {
                     dvals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27936 /* "I_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27936 /* "I_COL_1" */, 7))
             {
                 nelts_value = 5;
 
-                int _last9 = nelts_value;
-                for (*i = 1; *i <= _last9; *i += 1)
+                int __last9 = nelts_value;
+                for (*i = 1; *i <= __last9; *i += 1)
                 {
                     ivals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28080 /* "I_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28080 /* "I_COL_2" */, 7))
             {
                 nelts_value = 1 + *rowno % 12;
 
-                int _last10 = nelts_value;
-                for (*i = 1; *i <= _last10; *i += 1)
+                int __last10 = nelts_value;
+                for (*i = 1; *i <= __last10; *i += 1)
                 {
                     ivals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 27944 /* "T_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27944 /* "T_COL_1" */, 7))
             {
                 nelts_value = 6;
 
-                int _last11 = nelts_value;
-                for (*i = 1; *i <= _last11; *i += 1)
+                int __last11 = nelts_value;
+                for (*i = 1; *i <= __last11; *i += 1)
                 {
                     tvals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = 0;
             }
-            else if (IsEqual(column, column_len, _text + 28096 /* "T_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28096 /* "T_COL_2" */, 7))
             {
                 nelts_value = 1 + *rowno % 11;
 
-                int _last12 = nelts_value;
-                for (*i = 1; *i <= _last12; *i += 1)
+                int __last12 = nelts_value;
+                for (*i = 1; *i <= __last12; *i += 1)
                 {
                     tvals[*i - 1] = basval_value + *i;
                 }
@@ -1010,10 +1010,10 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 28280 /* "Column # does not exist in table VECTOR_1." */, 42);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-                _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.SETMSG(__text + 28280 /* "Column # does not exist in table VECTOR_1." */, 42);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+                _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -1024,22 +1024,22 @@ public unsafe partial class TestUtil
                 return;
             }
         }
-        else if (IsEqual(table, table_len, _text + 27464 /* "VECTOR_2" */, 8))
+        else if (IsEqual(table, table_len, __text + 27464 /* "VECTOR_2" */, 8))
         {
             basval_value = 1000000 * *segno + 100 * *rowno;
 
-            if (IsEqual(column, column_len, _text + 27904 /* "C_COL_1" */, 7))
+            if (IsEqual(column, column_len, __text + 27904 /* "C_COL_1" */, 7))
             {
                 nelts_value = 3;
 
-                int _last13 = nelts_value;
-                for (*i = 1; *i <= _last13; *i += 1)
+                int __last13 = nelts_value;
+                for (*i = 1; *i <= __last13; *i += 1)
                 {
-                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, _text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
+                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, __text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
 
                     r_value = _SpiceLib.RTRIM(cvals + (*i - 1) * cvals_len, cvals_len);
 
@@ -1048,12 +1048,12 @@ public unsafe partial class TestUtil
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28000 /* "C_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28000 /* "C_COL_2" */, 7))
             {
                 nelts_value = 5;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 28032 /* "C_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28032 /* "C_COL_3" */, 7))
             {
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
 
@@ -1066,43 +1066,43 @@ public unsafe partial class TestUtil
                     nelts_value = 1 + *rowno % 10;
                 }
 
-                int _last14 = nelts_value;
-                for (*i = 1; *i <= _last14; *i += 1)
+                int __last14 = nelts_value;
+                for (*i = 1; *i <= __last14; *i += 1)
                 {
-                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, _text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
-                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, _text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
+                    Assign(cvals + (*i - 1) * cvals_len, cvals_len, __text + 28256 /* "SEG_#_#_ROW_#_ELT_#_" */, 20);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, segno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMC(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, column, column_len, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, rowno, cvals + (*i - 1) * cvals_len, cvals_len);
+                    _SpiceLib.REPMI(cvals + (*i - 1) * cvals_len, cvals_len, __text + 240 /* "#" */, 1, i, cvals + (*i - 1) * cvals_len, cvals_len);
 
                     r_value = _SpiceLib.RTRIM(cvals + (*i - 1) * cvals_len, cvals_len);
 
                     Assign(cvals + (*i - 1) * cvals_len + r_value + 3 - 1, cvals_len - (r_value + 3) + 1, pad + r_value + 3 - 1, 1024 - (r_value + 3) + 1);
                 }
             }
-            else if (IsEqual(column, column_len, _text + 28040 /* "C_COL_4" */, 7))
+            else if (IsEqual(column, column_len, __text + 28040 /* "C_COL_4" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27928 /* "D_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27928 /* "D_COL_1" */, 7))
             {
                 nelts_value = 4;
 
-                int _last15 = nelts_value;
-                for (*i = 1; *i <= _last15; *i += 1)
+                int __last15 = nelts_value;
+                for (*i = 1; *i <= __last15; *i += 1)
                 {
                     dvals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28064 /* "D_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28064 /* "D_COL_2" */, 7))
             {
                 nelts_value = 6;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 28072 /* "D_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28072 /* "D_COL_3" */, 7))
             {
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
 
@@ -1115,35 +1115,35 @@ public unsafe partial class TestUtil
                     nelts_value = 1 + *rowno % 11;
                 }
 
-                int _last16 = nelts_value;
-                for (*i = 1; *i <= _last16; *i += 1)
+                int __last16 = nelts_value;
+                for (*i = 1; *i <= __last16; *i += 1)
                 {
                     dvals[*i - 1] = basval_value + *i;
                 }
             }
-            else if (IsEqual(column, column_len, _text + 28328 /* "D_COL_4" */, 7))
+            else if (IsEqual(column, column_len, __text + 28328 /* "D_COL_4" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27936 /* "I_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27936 /* "I_COL_1" */, 7))
             {
                 nelts_value = 5;
 
-                int _last17 = nelts_value;
-                for (*i = 1; *i <= _last17; *i += 1)
+                int __last17 = nelts_value;
+                for (*i = 1; *i <= __last17; *i += 1)
                 {
                     ivals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28080 /* "I_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28080 /* "I_COL_2" */, 7))
             {
                 nelts_value = 7;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 28088 /* "I_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28088 /* "I_COL_3" */, 7))
             {
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
 
@@ -1156,35 +1156,35 @@ public unsafe partial class TestUtil
                     nelts_value = 1 + *rowno % 12;
                 }
 
-                int _last18 = nelts_value;
-                for (*i = 1; *i <= _last18; *i += 1)
+                int __last18 = nelts_value;
+                for (*i = 1; *i <= __last18; *i += 1)
                 {
                     ivals[*i - 1] = basval_value + *i;
                 }
             }
-            else if (IsEqual(column, column_len, _text + 28336 /* "I_COL_4" */, 7))
+            else if (IsEqual(column, column_len, __text + 28336 /* "I_COL_4" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 27944 /* "T_COL_1" */, 7))
+            else if (IsEqual(column, column_len, __text + 27944 /* "T_COL_1" */, 7))
             {
                 nelts_value = 6;
 
-                int _last19 = nelts_value;
-                for (*i = 1; *i <= _last19; *i += 1)
+                int __last19 = nelts_value;
+                for (*i = 1; *i <= __last19; *i += 1)
                 {
                     tvals[*i - 1] = basval_value + *i;
                 }
 
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
             }
-            else if (IsEqual(column, column_len, _text + 28096 /* "T_COL_2" */, 7))
+            else if (IsEqual(column, column_len, __text + 28096 /* "T_COL_2" */, 7))
             {
                 nelts_value = 8;
                 isnull_value = 1;
             }
-            else if (IsEqual(column, column_len, _text + 28104 /* "T_COL_3" */, 7))
+            else if (IsEqual(column, column_len, __text + 28104 /* "T_COL_3" */, 7))
             {
                 isnull_value = _SpiceLib.ODD(rowno) ? 1 : 0;
 
@@ -1197,23 +1197,23 @@ public unsafe partial class TestUtil
                     nelts_value = 1 + *rowno % 11;
                 }
 
-                int _last20 = nelts_value;
-                for (*i = 1; *i <= _last20; *i += 1)
+                int __last20 = nelts_value;
+                for (*i = 1; *i <= __last20; *i += 1)
                 {
                     tvals[*i - 1] = basval_value + *i;
                 }
             }
-            else if (IsEqual(column, column_len, _text + 28344 /* "T_COL_4" */, 7))
+            else if (IsEqual(column, column_len, __text + 28344 /* "T_COL_4" */, 7))
             {
                 nelts_value = 1;
                 isnull_value = 1;
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 28352 /* "Column # does not exist in table VECTOR_2." */, 42);
-                _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, column, column_len);
-                _SpiceLib.SIGERR(_text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
-                _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+                _SpiceLib.SETMSG(__text + 28352 /* "Column # does not exist in table VECTOR_2." */, 42);
+                _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, column, column_len);
+                _SpiceLib.SIGERR(__text + 27816 /* "SPICE(NOSUCHCOLUMN)" */, 19);
+                _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
                 *nelts = nelts_value;
                 *isnull = isnull_value;
                 *colidx = colidx_value;
@@ -1226,10 +1226,10 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 28400 /* "Table # does not exist." */, 23);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, table, table_len);
-            _SpiceLib.SIGERR(_text + 28424 /* "SPICE(NOSUCHTABLE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+            _SpiceLib.SETMSG(__text + 28400 /* "Table # does not exist." */, 23);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, table, table_len);
+            _SpiceLib.SIGERR(__text + 28424 /* "SPICE(NOSUCHTABLE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
             *nelts = nelts_value;
             *isnull = isnull_value;
             *colidx = colidx_value;
@@ -1253,10 +1253,10 @@ public unsafe partial class TestUtil
             {
                 if (cvals_len > 100)
                 {
-                    int _last21 = nelts_value;
-                    for (*i = 1; *i <= _last21; *i += 1)
+                    int __last21 = nelts_value;
+                    for (*i = 1; *i <= __last21; *i += 1)
                     {
-                        Assign(cvals + (*i - 1) * cvals_len + 100, cvals_len - 100, _text + 248 /* " " */, 1);
+                        Assign(cvals + (*i - 1) * cvals_len + 100, cvals_len - 100, __text + 248 /* " " */, 1);
                     }
                 }
             }
@@ -1264,16 +1264,16 @@ public unsafe partial class TestUtil
             {
                 if (cvals_len > r_value)
                 {
-                    int _last22 = nelts_value;
-                    for (*i = 1; *i <= _last22; *i += 1)
+                    int __last22 = nelts_value;
+                    for (*i = 1; *i <= __last22; *i += 1)
                     {
-                        Assign(cvals + (*i - 1) * cvals_len + r_value + 1 - 1, cvals_len - (r_value + 1) + 1, _text + 248 /* " " */, 1);
+                        Assign(cvals + (*i - 1) * cvals_len + r_value + 1 - 1, cvals_len - (r_value + 1) + 1, __text + 248 /* " " */, 1);
                     }
                 }
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 27752 /* "TSTENT" */, 6);
+        _SpiceLib.CHKOUT(__text + 27752 /* "TSTENT" */, 6);
         *nelts = nelts_value;
         *isnull = isnull_value;
         *colidx = colidx_value;

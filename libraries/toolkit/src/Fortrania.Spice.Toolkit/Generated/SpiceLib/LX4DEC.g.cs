@@ -212,7 +212,7 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int f = 0;
         int i = 0;
         int j = 0;
@@ -250,10 +250,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            j = (int)(_text + 488 /* " " */)[0];
+            j = (int)(__text + 488 /* " " */)[0];
         }
 
-        if (i == (int)(_text + 2680 /* "." */)[0])
+        if (i == (int)(__text + 2680 /* "." */)[0])
         {
             //
             // Case 1. The string begins with a decimal point.
@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
                 nchar_value = nchar_value + 1;
             }
         }
-        else if ((i == (int)(_text + 38184 /* "-" */)[0] || i == (int)(_text + 38176 /* "+" */)[0]) && j == (int)(_text + 2680 /* "." */)[0])
+        else if ((i == (int)(__text + 38184 /* "-" */)[0] || i == (int)(__text + 38176 /* "+" */)[0]) && j == (int)(__text + 2680 /* "." */)[0])
         {
             //
             // Case 2. The string begins with a sign followed by
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
                 nchar_value = nchar_value + 1;
             }
         }
-        else if (i == (int)(_text + 38176 /* "+" */)[0] && j == (int)(_text + 2680 /* "." */)[0])
+        else if (i == (int)(__text + 38176 /* "+" */)[0] && j == (int)(__text + 2680 /* "." */)[0])
         {
             //
             // Case 2. The string begins with a minus sign followed by
@@ -345,7 +345,7 @@ public unsafe partial class SpiceLib
                 f = last_value + 1;
                 i = (int)(@string + f - 1)[0];
 
-                if (i == (int)(_text + 2680 /* "." */)[0])
+                if (i == (int)(__text + 2680 /* "." */)[0])
                 {
                     last_value = f;
                     f = last_value + 1;

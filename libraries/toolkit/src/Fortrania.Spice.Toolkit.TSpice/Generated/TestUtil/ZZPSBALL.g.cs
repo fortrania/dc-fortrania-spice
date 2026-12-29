@@ -178,18 +178,18 @@ public unsafe partial class TestUtil
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int maxp = 0;
         int maxv = 0;
         int np = 0;
         int nv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 202528 /* "ZZPSBALL" */, 8);
+        _SpiceLib.CHKIN(__text + 202528 /* "ZZPSBALL" */, 8);
 
         maxv = _SpiceLib.SIZED(vout) / 3;
         maxp = _SpiceLib.SIZEI(pout) / 3;
@@ -218,14 +218,14 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 202528 /* "ZZPSBALL" */, 8);
+            _SpiceLib.CHKOUT(__text + 202528 /* "ZZPSBALL" */, 8);
             return;
         }
 
-        _SpiceLib.SCARDD(Arg(&_i1, 3 * nv), vout);
-        _SpiceLib.SCARDI(Arg(&_i1, 3 * np), pout);
+        _SpiceLib.SCARDD(Arg(&__i1, 3 * nv), vout);
+        _SpiceLib.SCARDI(Arg(&__i1, 3 * np), pout);
 
-        _SpiceLib.CHKOUT(_text + 202528 /* "ZZPSBALL" */, 8);
+        _SpiceLib.CHKOUT(__text + 202528 /* "ZZPSBALL" */, 8);
         return;
     }
 }

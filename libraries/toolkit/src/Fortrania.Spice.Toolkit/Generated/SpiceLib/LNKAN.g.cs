@@ -238,7 +238,7 @@ public unsafe partial class SpiceLib
         // Needless to say, FREE is a value that cannot be a valid pointer.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int @new_value = *@new;
 
@@ -248,10 +248,10 @@ public unsafe partial class SpiceLib
         //
         if (pool[11] == 0)
         {
-            CHKIN(_text + 82272 /* "LNKAN" */, 5);
-            SETMSG(_text + 82280 /* "There are no free nodes left for allocating in the supplied linked list pool. " */, 78);
-            SIGERR(_text + 82360 /* "SPICE(NOFREENODES)" */, 18);
-            CHKOUT(_text + 82272 /* "LNKAN" */, 5);
+            CHKIN(__text + 82272 /* "LNKAN" */, 5);
+            SETMSG(__text + 82280 /* "There are no free nodes left for allocating in the supplied linked list pool. " */, 78);
+            SIGERR(__text + 82360 /* "SPICE(NOFREENODES)" */, 18);
+            CHKOUT(__text + 82272 /* "LNKAN" */, 5);
             *@new = @new_value;
             return;
         }

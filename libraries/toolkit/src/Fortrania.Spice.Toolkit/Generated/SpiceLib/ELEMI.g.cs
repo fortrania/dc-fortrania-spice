@@ -256,9 +256,9 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int elemi = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard error handling:
@@ -270,15 +270,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 53240 /* "ELEMI" */, 5);
+            CHKIN(__text + 53240 /* "ELEMI" */, 5);
         }
 
         //
         // Just a binary search.
         //
-        elemi = (BSRCHI(item, Arg(&_i1, CARDI(a)), &a[6]) != 0) ? 1 : 0;
+        elemi = (BSRCHI(item, Arg(&__i1, CARDI(a)), &a[6]) != 0) ? 1 : 0;
 
-        CHKOUT(_text + 53240 /* "ELEMI" */, 5);
+        CHKOUT(__text + 53240 /* "ELEMI" */, 5);
         return elemi != 0;
     }
 }

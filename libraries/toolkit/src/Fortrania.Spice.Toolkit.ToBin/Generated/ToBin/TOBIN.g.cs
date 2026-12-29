@@ -33,28 +33,28 @@ public unsafe partial class ToBinMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TOBIN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1040);
-        byte* binext = _state + 9;
-        byte* xfrext = _state + 693;
-        Assign(binext, 3, _text /* "BSP" */, 3);
-        Assign(binext + 3, 3, _text + 8 /* "BC" */, 2);
-        Assign(binext + 6, 3, _text + 16 /* "BEE" */, 3);
-        Assign(binext + 9, 3, _text + 24 /* "BPC" */, 3);
-        Assign(binext + 12, 3, _text /* "BSP" */, 3);
-        Assign(binext + 15, 3, _text + 8 /* "BC" */, 2);
-        Assign(binext + 18, 3, _text + 16 /* "BEE" */, 3);
-        Assign(binext + 21, 3, _text + 24 /* "BPC" */, 3);
-        Assign(xfrext, 3, _text + 32 /* "TSP" */, 3);
-        Assign(xfrext + 3, 3, _text + 40 /* "TC" */, 2);
-        Assign(xfrext + 6, 3, _text + 48 /* "TEE" */, 3);
-        Assign(xfrext + 9, 3, _text + 56 /* "TPC" */, 3);
-        Assign(xfrext + 12, 3, _text + 64 /* "XSP" */, 3);
-        Assign(xfrext + 15, 3, _text + 72 /* "XC" */, 2);
-        Assign(xfrext + 18, 3, _text + 80 /* "XEE" */, 3);
-        Assign(xfrext + 21, 3, _text + 88 /* "XPC" */, 3);
-        _state_TOBIN = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1040);
+        byte* binext = __state + 9;
+        byte* xfrext = __state + 693;
+        Assign(binext, 3, __text /* "BSP" */, 3);
+        Assign(binext + 3, 3, __text + 8 /* "BC" */, 2);
+        Assign(binext + 6, 3, __text + 16 /* "BEE" */, 3);
+        Assign(binext + 9, 3, __text + 24 /* "BPC" */, 3);
+        Assign(binext + 12, 3, __text /* "BSP" */, 3);
+        Assign(binext + 15, 3, __text + 8 /* "BC" */, 2);
+        Assign(binext + 18, 3, __text + 16 /* "BEE" */, 3);
+        Assign(binext + 21, 3, __text + 24 /* "BPC" */, 3);
+        Assign(xfrext, 3, __text + 32 /* "TSP" */, 3);
+        Assign(xfrext + 3, 3, __text + 40 /* "TC" */, 2);
+        Assign(xfrext + 6, 3, __text + 48 /* "TEE" */, 3);
+        Assign(xfrext + 9, 3, __text + 56 /* "TPC" */, 3);
+        Assign(xfrext + 12, 3, __text + 64 /* "XSP" */, 3);
+        Assign(xfrext + 15, 3, __text + 72 /* "XC" */, 2);
+        Assign(xfrext + 18, 3, __text + 80 /* "XEE" */, 3);
+        Assign(xfrext + 21, 3, __text + 88 /* "XPC" */, 3);
+        _state_TOBIN = __state;
+        return __state;
     }
 
     // $Procedure   TOBIN (Create a binary kernel for use on this machine)
@@ -287,35 +287,35 @@ public unsafe partial class ToBinMain
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ibslsh = 92;
         const int maxtyp = 8;
         const int maxopn = 1;
-        byte* _state = _state_TOBIN;
-        if (_state == null)
+        byte* __state = _state_TOBIN;
+        if (__state == null)
         {
-            _state = _load_TOBIN();
+            __state = _load_TOBIN();
         }
-        byte* arch = _state + 0;
-        byte* type = _state + 4;
-        byte* binext = _state + 9;
-        byte* binfnm = _state + 40;
-        byte* bslash = _state + 168;
-        byte* extnsn = _state + 171;
-        byte* line = _state + 176;
-        byte* pthchr = _state + 690;
-        byte* xfrext = _state + 693;
-        byte* xfrfnm = _state + 720;
-        byte* termin = _state + 850;
-        byte* kerlin = _state + 856;
-        int* basbeg = (int*)(_state + 988);
-        int* dotpos = (int*)(_state + 992);
-        int* i = (int*)(_state + 996);
-        int* idxext = (int*)(_state + 1000);
-        int* number = (int*)(_state + 1004);
-        int* numopn = (int*)(_state + 1008);
-        int* opnset = (int*)(_state + 1012);
-        int _i1 = 0;
+        byte* arch = __state + 0;
+        byte* type = __state + 4;
+        byte* binext = __state + 9;
+        byte* binfnm = __state + 40;
+        byte* bslash = __state + 168;
+        byte* extnsn = __state + 171;
+        byte* line = __state + 176;
+        byte* pthchr = __state + 690;
+        byte* xfrext = __state + 693;
+        byte* xfrfnm = __state + 720;
+        byte* termin = __state + 850;
+        byte* kerlin = __state + 856;
+        int* basbeg = (int*)(__state + 988);
+        int* dotpos = (int*)(__state + 992);
+        int* i = (int*)(__state + 996);
+        int* idxext = (int*)(__state + 1000);
+        int* number = (int*)(__state + 1004);
+        int* numopn = (int*)(__state + 1008);
+        int* opnset = (int*)(__state + 1012);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int basbeg_value = *basbeg;
         int dotpos_value = *dotpos;
@@ -326,7 +326,7 @@ public unsafe partial class ToBinMain
         //
         // Check into the error handling.
         //
-        _SpiceLib.CHKIN(_text + 96 /* "TOBIN" */, 5);
+        _SpiceLib.CHKIN(__text + 96 /* "TOBIN" */, 5);
 
         //
         // Set the error action to ABORT mode. For the first part of the
@@ -334,12 +334,12 @@ public unsafe partial class ToBinMain
         // conversion, we set the error action to RETURN mode so that we can
         // clean up if the conversion failed.
         //
-        _SpiceLib.ERRACT(_text + 104 /* "SET" */, 3, _text + 112 /* "ABORT" */, 5);
+        _SpiceLib.ERRACT(__text + 104 /* "SET" */, 3, __text + 112 /* "ABORT" */, 5);
 
         //
         // Set the error messages that are printed.
         //
-        _SpiceLib.ERRPRT(_text + 104 /* "SET" */, 3, _text + 120 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 104 /* "SET" */, 3, __text + 120 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Set the value of the backslash character.
@@ -357,10 +357,10 @@ public unsafe partial class ToBinMain
         // extension for the output file from the extension of the input
         // file. If an output file name is provided that is used instead.
         //
-        if (IsEqual(line, 512, _text + 152 /* " " */, 1))
+        if (IsEqual(line, 512, __text + 152 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 160 /* "Usage: tobin file.x* [file.b*]" */, 30);
-            _SpiceLib.SIGERR(_text + 192 /* "SPICE(USAGEERROR)" */, 17);
+            _SpiceLib.SETMSG(__text + 160 /* "Usage: tobin file.x* [file.b*]" */, 30);
+            _SpiceLib.SIGERR(__text + 192 /* "SPICE(USAGEERROR)" */, 17);
         }
 
         //
@@ -377,20 +377,20 @@ public unsafe partial class ToBinMain
         // reverse. The base name is that part of the file name after
         // the last directory separator, a '/', '\', or ']'.
         //
-        if (IsEqual(binfnm, 128, _text + 152 /* " " */, 1))
+        if (IsEqual(binfnm, 128, __text + 152 /* " " */, 1))
         {
-            Concat(pthchr, 3).Add(_text + 216 /* "/]" */, 2).Add(bslash, 1).Pad();
+            Concat(pthchr, 3).Add(__text + 216 /* "/]" */, 2).Add(bslash, 1).Pad();
 
-            basbeg_value = _SpiceLib.CPOSR(xfrfnm, 128, pthchr, 3, Arg(&_i1, _SpiceLib.RTRIM(xfrfnm, 128))) + 1;
+            basbeg_value = _SpiceLib.CPOSR(xfrfnm, 128, pthchr, 3, Arg(&__i1, _SpiceLib.RTRIM(xfrfnm, 128))) + 1;
 
-            dotpos_value = _SpiceLib.CPOSR(xfrfnm + basbeg_value - 1, 128 - basbeg_value + 1, _text + 224 /* "." */, 1, Arg(&_i1, _SpiceLib.RTRIM(xfrfnm + basbeg_value - 1, 128 - basbeg_value + 1)));
+            dotpos_value = _SpiceLib.CPOSR(xfrfnm + basbeg_value - 1, 128 - basbeg_value + 1, __text + 224 /* "." */, 1, Arg(&__i1, _SpiceLib.RTRIM(xfrfnm + basbeg_value - 1, 128 - basbeg_value + 1)));
 
             if (dotpos_value > 0)
             {
                 dotpos_value = dotpos_value + basbeg_value - 1;
                 Assign(extnsn, 3, xfrfnm + dotpos_value + 1 - 1, dotpos_value + 3 - (dotpos_value + 1) + 1);
                 _SpiceLib.UCASE(extnsn, 3, extnsn, 3);
-                idxext_value = _SpiceLib.ISRCHC(extnsn, 3, Arg(&_i1, maxtyp), xfrext, 3);
+                idxext_value = _SpiceLib.ISRCHC(extnsn, 3, Arg(&__i1, maxtyp), xfrext, 3);
 
                 if (idxext_value > 0)
                 {
@@ -400,12 +400,12 @@ public unsafe partial class ToBinMain
                 }
                 else
                 {
-                    Concat(binfnm, 128).Add(xfrfnm, dotpos_value).Add(_text + 232 /* "bin" */, 3).Pad();
+                    Concat(binfnm, 128).Add(xfrfnm, dotpos_value).Add(__text + 232 /* "bin" */, 3).Pad();
                 }
             }
             else
             {
-                Concat(binfnm, 128).Add(xfrfnm, _SpiceLib.RTRIM(xfrfnm, 128)).Add(_text + 240 /* ".bin" */, 4).Pad();
+                Concat(binfnm, 128).Add(xfrfnm, _SpiceLib.RTRIM(xfrfnm, 128)).Add(__text + 240 /* ".bin" */, 4).Pad();
             }
         }
         else
@@ -419,26 +419,26 @@ public unsafe partial class ToBinMain
         //
         if (_SpiceLib.EXISTS(binfnm, 128))
         {
-            _SpiceLib.SETMSG(_text + 248 /* "The output file '#' already exists." */, 35);
-            _SpiceLib.ERRCH(_text + 288 /* "#" */, 1, binfnm, 128);
-            _SpiceLib.SIGERR(_text + 296 /* "SPICE(FILEALREADYEXISTS)" */, 24);
+            _SpiceLib.SETMSG(__text + 248 /* "The output file '#' already exists." */, 35);
+            _SpiceLib.ERRCH(__text + 288 /* "#" */, 1, binfnm, 128);
+            _SpiceLib.SIGERR(__text + 296 /* "SPICE(FILEALREADYEXISTS)" */, 24);
         }
 
-        _SpiceLib.REPMC(_text + 328 /* "Converting: #" */, 13, _text + 288 /* "#" */, 1, xfrfnm, 128, line, 512);
+        _SpiceLib.REPMC(__text + 328 /* "Converting: #" */, 13, __text + 288 /* "#" */, 1, xfrfnm, 128, line, 512);
         _SpiceLib.TOSTDO(line, 512);
-        _SpiceLib.REPMC(_text + 344 /* "        To: #" */, 13, _text + 288 /* "#" */, 1, binfnm, 128, line, 512);
+        _SpiceLib.REPMC(__text + 344 /* "        To: #" */, 13, __text + 288 /* "#" */, 1, binfnm, 128, line, 512);
         _SpiceLib.TOSTDO(line, 512);
 
         //
         // Set the error action to return mode so that we can clean up if
         // there is an error.
         //
-        _SpiceLib.ERRACT(_text + 104 /* "SET" */, 3, _text + 360 /* "RETURN" */, 6);
+        _SpiceLib.ERRACT(__text + 104 /* "SET" */, 3, __text + 360 /* "RETURN" */, 6);
 
         //
         // Check for line terminator compatibility with this platform.
         //
-        _SpiceLib.ZZASCII(xfrfnm, 128, kerlin, 132, Arg(&_i1, 1), termin, 5);
+        _SpiceLib.ZZASCII(xfrfnm, 128, kerlin, 132, Arg(&__i1, 1), termin, 5);
 
         //
         // Convert the file.
@@ -453,8 +453,8 @@ public unsafe partial class ToBinMain
             // that we were creating if it exists.
             //
             _SpiceLib.RESET();
-            _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-            _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+            _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
             //
             // Get the handles for any DAF files which may still be
@@ -465,8 +465,8 @@ public unsafe partial class ToBinMain
 
             if (numopn_value > 0)
             {
-                int _last1 = numopn_value;
-                for (i_value = 1; i_value <= _last1; i_value += 1)
+                int __last1 = numopn_value;
+                for (i_value = 1; i_value <= __last1; i_value += 1)
                 {
                     _SpiceLib.DAFCLS(&opnset[i_value + 5]);
                 }
@@ -476,8 +476,8 @@ public unsafe partial class ToBinMain
             // Clear out any binary file handles in the open set,
             // OPNSET.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, 0), opnset);
-            _SpiceLib.CLEARI(Arg(&_i1, maxopn), &opnset[6]);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), opnset);
+            _SpiceLib.CLEARI(Arg(&__i1, maxopn), &opnset[6]);
 
             //
             // Get the handles for any DAS files which may still be
@@ -488,8 +488,8 @@ public unsafe partial class ToBinMain
 
             if (numopn_value > 0)
             {
-                int _last2 = numopn_value;
-                for (i_value = 1; i_value <= _last2; i_value += 1)
+                int __last2 = numopn_value;
+                for (i_value = 1; i_value <= __last2; i_value += 1)
                 {
                     _SpiceLib.DASCLS(&opnset[i_value + 5]);
                 }
@@ -509,15 +509,15 @@ public unsafe partial class ToBinMain
             //
             // Stop with failure status.
             //
-            _SpiceLib.BYEBYE(_text + 368 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 368 /* "FAILURE" */, 7);
         }
 
-        _SpiceLib.CHKOUT(_text + 96 /* "TOBIN" */, 5);
+        _SpiceLib.CHKOUT(__text + 96 /* "TOBIN" */, 5);
 
         //
         // Stop with success status.
         //
-        _SpiceLib.BYEBYE(_text + 376 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 376 /* "SUCCESS" */, 7);
         *basbeg = basbeg_value;
         *dotpos = dotpos_value;
         *i = i_value;

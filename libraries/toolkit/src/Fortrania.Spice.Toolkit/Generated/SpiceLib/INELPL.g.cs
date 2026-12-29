@@ -325,33 +325,33 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double seplim = 1E-09;
         double alpha = 0;
         double angle1 = 0;
         double angle2 = 0;
         double beta = 0;
-        byte* _locals = _region.Start + 3176;
+        byte* __locals = _region.Start + 3176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double @const = 0;
         double inpcon = 0;
-        double* normal = (double*)(_locals + 24);
-        double* point = (double*)(_locals + 48);
+        double* normal = (double*)(__locals + 24);
+        double* point = (double*)(__locals + 48);
         double sep = 0;
-        double* smajor = (double*)(_locals + 72);
-        double* sminor = (double*)(_locals + 96);
-        double* tmpvec = (double*)(_locals + 120);
-        double* trans = (double*)(_locals + 144);
-        double* v = (double*)(_locals + 176);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* smajor = (double*)(__locals + 72);
+        double* sminor = (double*)(__locals + 96);
+        double* tmpvec = (double*)(__locals + 120);
+        double* trans = (double*)(__locals + 144);
+        double* v = (double*)(__locals + 176);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 73928 /* "INELPL" */, 6);
+        _CHKIN_core(__text + 73928 /* "INELPL" */, 6);
 
         //
         // Check the input plane.
@@ -370,17 +370,17 @@ public unsafe partial class SpiceLib
 
         if (VZERO(normal))
         {
-            SETMSG(_text + 73936 /* "Input SPICE plane has zero normal vector." */, 41);
-            SIGERR(_text + 73904 /* "SPICE(INVALIDPLANE)" */, 19);
-            _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+            SETMSG(__text + 73936 /* "Input SPICE plane has zero normal vector." */, 41);
+            SIGERR(__text + 73904 /* "SPICE(INVALIDPLANE)" */, 19);
+            _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
             return;
         }
         else if (inpcon < 0.0)
         {
-            SETMSG(_text + 73984 /* "Input SPICE plane has non-positive constant #. Properly constructed SPICE planes always have non-negative constants." */, 116);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &inpcon);
-            SIGERR(_text + 73904 /* "SPICE(INVALIDPLANE)" */, 19);
-            _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+            SETMSG(__text + 73984 /* "Input SPICE plane has non-positive constant #. Properly constructed SPICE planes always have non-negative constants." */, 116);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &inpcon);
+            SIGERR(__text + 73904 /* "SPICE(INVALIDPLANE)" */, 19);
+            _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
             return;
         }
 
@@ -398,16 +398,16 @@ public unsafe partial class SpiceLib
 
             if (Math.Abs(sep - HALFPI()) > seplim)
             {
-                SETMSG(_text + 74104 /* "Input SPICE ellipse has non-orthogonal semi-axes: (#,#,#) and (#,#,#). Angular separation of these vectors is # radians. Properly constructed SPICE ellipses always have orthogonal semi-axes." */, 190);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &smajor[0]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &smajor[1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &smajor[2]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sminor[0]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sminor[1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sminor[2]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sep);
-                SIGERR(_text + 74296 /* "SPICE(INVALIDELLIPSE)" */, 21);
-                _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+                SETMSG(__text + 74104 /* "Input SPICE ellipse has non-orthogonal semi-axes: (#,#,#) and (#,#,#). Angular separation of these vectors is # radians. Properly constructed SPICE ellipses always have orthogonal semi-axes." */, 190);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &smajor[0]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &smajor[1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &smajor[2]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sminor[0]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sminor[1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sminor[2]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sep);
+                SIGERR(__text + 74296 /* "SPICE(INVALIDELLIPSE)" */, 21);
+                _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
                 return;
             }
         }
@@ -446,7 +446,7 @@ public unsafe partial class SpiceLib
             //
             // Return now; this simplifies the logic to follow.
             //
-            _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+            _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
             return;
         }
 
@@ -497,7 +497,7 @@ public unsafe partial class SpiceLib
         //
         // Test whether the plane and ellipse are parallel:
         //
-        if (VZEROG(v, Arg(&_i1, 2)))
+        if (VZEROG(v, Arg(&__i1, 2)))
         {
             //
             // The ellipse lies in the plane if and only if CONST is zero.
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
                 *nxpts = 0;
             }
 
-            _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+            _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
             return;
         }
 
@@ -549,10 +549,10 @@ public unsafe partial class SpiceLib
         //
         // Let's return right now if there are no solutions.
         //
-        if (VNORMG(v, Arg(&_i1, 2)) < @const)
+        if (VNORMG(v, Arg(&__i1, 2)) < @const)
         {
             *nxpts = 0;
-            _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+            _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
             return;
         }
 
@@ -573,7 +573,7 @@ public unsafe partial class SpiceLib
         // The values of theta are the angles we seek.
         //
 
-        alpha = Math.Acos(@const / VNORMG(v, Arg(&_i1, 2)));
+        alpha = Math.Acos(@const / VNORMG(v, Arg(&__i1, 2)));
 
         beta = Math.Atan2(v[1], v[0]);
 
@@ -616,11 +616,11 @@ public unsafe partial class SpiceLib
         //
         // Compute the intersection points.
         //
-        VLCOM3(Arg(&_d1, 1.0), center, Arg(&_d2, Math.Cos(angle1)), smajor, Arg(&_d3, Math.Sin(angle1)), sminor, xpt1);
+        VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, Math.Cos(angle1)), smajor, Arg(&__d3, Math.Sin(angle1)), sminor, xpt1);
 
-        VLCOM3(Arg(&_d1, 1.0), center, Arg(&_d2, Math.Cos(angle2)), smajor, Arg(&_d3, Math.Sin(angle2)), sminor, xpt2);
+        VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, Math.Cos(angle2)), smajor, Arg(&__d3, Math.Sin(angle2)), sminor, xpt2);
 
-        _CHKOUT_core(_text + 73928 /* "INELPL" */, 6);
+        _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
         return;
     }
 
@@ -628,14 +628,14 @@ public unsafe partial class SpiceLib
     private void _INELPL_scoped(double* ellips, double* plane, int* nxpts, double* xpt1, double* xpt2)
     {
         // INELPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INELPL_core(ellips, plane, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

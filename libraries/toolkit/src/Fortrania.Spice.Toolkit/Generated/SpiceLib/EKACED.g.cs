@@ -760,20 +760,20 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dp = 2;
         const int time = 4;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        int* coldsc = (int*)_locals;
+        int* coldsc = (int*)__locals;
         int @class = 0;
         int dtype = 0;
         int recptr = 0;
-        int* segdsc = (int*)(_locals + 44);
+        int* segdsc = (int*)(__locals + 44);
 
         //
         // Use discovery check-in.
@@ -796,15 +796,15 @@ public unsafe partial class SpiceLib
 
         if ((dtype != dp) && (dtype != time))
         {
-            _CHKIN_core(_text + 48560 /* "EKACED" */, 6);
-            SETMSG(_text + 48568 /* "Column # is of type #; EKACED only works with d.p. or time columns.  RECNO = #; SEGNO = #; EK = #." */, 98);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 48560 /* "EKACED" */, 6);
+            _CHKIN_core(__text + 48560 /* "EKACED" */, 6);
+            SETMSG(__text + 48568 /* "Column # is of type #; EKACED only works with d.p. or time columns.  RECNO = #; SEGNO = #; EK = #." */, 98);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 48560 /* "EKACED" */, 6);
             return;
         }
 
@@ -839,15 +839,15 @@ public unsafe partial class SpiceLib
             //
             *segno = segdsc[1];
 
-            _CHKIN_core(_text + 48560 /* "EKACED" */, 6);
-            SETMSG(_text + 48672 /* "Class # from input column descriptor is not a supported d.p. class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 110);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, column_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-            _CHKOUT_core(_text + 48560 /* "EKACED" */, 6);
+            _CHKIN_core(__text + 48560 /* "EKACED" */, 6);
+            SETMSG(__text + 48672 /* "Class # from input column descriptor is not a supported d.p. class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 110);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, column_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+            _CHKOUT_core(__text + 48560 /* "EKACED" */, 6);
             return;
         }
 
@@ -858,14 +858,14 @@ public unsafe partial class SpiceLib
     private void _EKACED_scoped(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
     {
         // EKACED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKACED_core(handle, segno, recno, column, column_len, nvals, dvals, isnull);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

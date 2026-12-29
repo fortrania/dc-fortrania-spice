@@ -66,7 +66,7 @@ public unsafe partial class BriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int i = 0;
         int mtasiz = 0;
@@ -78,7 +78,7 @@ public unsafe partial class BriefMain
         // Perform some sanity checks on the OBJ. Note OBJCHK
         // does all the required checking in and checking out.
         //
-        OBJCHK(_text + 8016 /* "OBJNXT" */, 6, obj, objlis, &ok);
+        OBJCHK(__text + 8016 /* "OBJNXT" */, 6, obj, objlis, &ok);
 
         size = _SpiceLib.CARDI(objlis);
         mtasiz = objlis[3];

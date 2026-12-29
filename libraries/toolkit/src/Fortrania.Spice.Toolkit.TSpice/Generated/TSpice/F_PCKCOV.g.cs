@@ -33,17 +33,17 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PCKCOV()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* frame = (int*)(_state + 0);
-        int* nseg = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(24);
+        int* frame = (int*)(__state + 0);
+        int* nseg = (int*)(__state + 12);
         frame[0] = 4;
         frame[1] = 5;
         frame[2] = 6;
         nseg[0] = 10;
         nseg[1] = 20;
         nseg[2] = 30;
-        _state_F_PCKCOV = _state;
-        return _state;
+        _state_F_PCKCOV = __state;
+        return __state;
     }
 
     // $Procedure      F_PCKCOV ( PCKCOV tests )
@@ -94,77 +94,77 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nfrm = 3;
         const int maxcov = 1000;
-        byte* _state = _state_F_PCKCOV;
-        if (_state == null)
+        byte* __state = _state_F_PCKCOV;
+        if (__state == null)
         {
-            _state = _load_F_PCKCOV();
+            __state = _load_F_PCKCOV();
         }
-        int* frame = (int*)(_state + 0);
-        int* nseg = (int*)(_state + 12);
-        byte* _locals = _region.Start + 1024;
+        int* frame = (int*)(__state + 0);
+        int* nseg = (int*)(__state + 12);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[208];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[208];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1232;
+        byte* __large = _region.Start + 1232;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[32192];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[32192];
+            __large = __largeOnStack;
         }
-        byte* title = _locals + 128;
-        double* cover = (double*)_large;
+        byte* title = __locals + 128;
+        double* cover = (double*)__large;
         double first = 0;
         double intlen = 0;
         double last = 0;
-        double* coeffs = (double*)_locals;
-        double* xcover = (double*)(_large + 8048);
+        double* coeffs = (double*)__locals;
+        double* xcover = (double*)(__large + 8048);
         int handle = 0;
         int i = 0;
-        int* ids = (int*)(_locals + 48);
+        int* ids = (int*)(__locals + 48);
         int j = 0;
-        int* xids = (int*)(_locals + 88);
+        int* xids = (int*)(__locals + 88);
         int xunit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 269792 /* "F_PCKCOV" */, 8);
+        _TestUtil.TOPEN(__text + 269792 /* "F_PCKCOV" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 137136 /* "Setup:  create PCK file." */, 24);
+        _TestUtil.TCASE(__text + 137136 /* "Setup:  create PCK file." */, 24);
 
         //
         // Create an PCK file with data for three frames.
         //
-        _SpiceLib.PCKOPN(_text + 269808 /* PCK = "pckcov.bpc" */, 10, _text + 269808 /* PCK = "pckcov.bpc" */, 10, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCKOPN(__text + 269808 /* PCK = "pckcov.bpc" */, 10, __text + 269808 /* PCK = "pckcov.bpc" */, 10, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Initialize the expected coverage windows.
         //
         for (i = 1; i <= nfrm; i += 1)
         {
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), &xcover[i * 1006 - 1006]);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), &xcover[i * 1006 - 1006]);
         }
 
-        _SpiceLib.CLEARD(Arg(&_i1, 6), coeffs);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), coeffs);
 
         for (i = 1; i <= nfrm; i += 1)
         {
-            int _last3 = nseg[i - 1];
-            for (j = 1; j <= _last3; j += 1)
+            int __last3 = nseg[i - 1];
+            for (j = 1; j <= __last3; j += 1)
             {
                 //
                 // Create segments for frame I.
@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
                 // Add to the expected coverage window for this frame.
                 //
                 _SpiceLib.WNINSD(&first, &last, &xcover[i * 1006 - 1006]);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // There's no need for the data to be complicated. Create
@@ -220,13 +220,13 @@ public unsafe partial class TSpiceMain
 
                 intlen = last - first;
 
-                _SpiceLib.PCKW02(&handle, &frame[i - 1], _text /* "J2000" */, 5, &first, &last, _text + 6952 /* "TEST" */, 4, &intlen, Arg(&_i1, 1), Arg(&_i2, 1), coeffs, &first);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.PCKW02(&handle, &frame[i - 1], __text /* "J2000" */, 5, &first, &last, __text + 6952 /* "TEST" */, 4, &intlen, Arg(&__i1, 1), Arg(&__i2, 1), coeffs, &first);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             }
         }
 
         _SpiceLib.PCKCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Loop through the canned cases.
@@ -236,64 +236,64 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 80, _text + 269824 /* "Check coverage for frame #." */, 27);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 269824 /* "Check coverage for frame #." */, 27);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &i, title, 80);
 
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PCKCOV(_text + 269808 /* PCK = "pckcov.bpc" */, 10, &frame[i - 1], cover);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.PCKCOV(__text + 269808 /* PCK = "pckcov.bpc" */, 10, &frame[i - 1], cover);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Check cardinality of coverage window.
             //
-            _TestUtil._CHCKSI_core(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(&xcover[i * 1006 - 1006])), Arg(&_i3, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(&xcover[i * 1006 - 1006])), Arg(&__i3, 0), ok);
 
             //
             // Check coverage window.
             //
-            _TestUtil._CHCKAD_core(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &xcover[i * 1006 - 1000], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &xcover[i * 1006 - 1000], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
         }
 
         //
         // Loop through the canned cases.  This time, use a coverage
         // window that already contains data.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cover);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cover);
 
         for (i = 1; i <= nfrm; i += 1)
         {
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 80, _text + 269856 /* "Check coverage for frame #; COVER starts out non-empty." */, 55);
-            _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 269856 /* "Check coverage for frame #; COVER starts out non-empty." */, 55);
+            _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &i, title, 80);
 
             _TestUtil.TCASE(title, 80);
 
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PCKCOV(_text + 269808 /* PCK = "pckcov.bpc" */, 10, &frame[i - 1], cover);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.PCKCOV(__text + 269808 /* PCK = "pckcov.bpc" */, 10, &frame[i - 1], cover);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Check cardinality of coverage window.
             //
-            _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), &xcover[i * 1006 - 1006]);
+            _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), &xcover[i * 1006 - 1006]);
 
-            _TestUtil._CHCKSI_core(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(&xcover[i * 1006 - 1006])), Arg(&_i3, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(&xcover[i * 1006 - 1006])), Arg(&__i3, 0), ok);
 
             //
             // Check coverage window.
             //
-            _TestUtil._CHCKAD_core(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &xcover[i * 1006 - 1000], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &xcover[i * 1006 - 1000], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
         }
 
         //
@@ -303,51 +303,51 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 269912 /* "Try to find coverage for a transfer PCK." */, 40);
+        _TestUtil.TCASE(__text + 269912 /* "Try to find coverage for a transfer PCK." */, 40);
 
-        _SpiceLib.TXTOPN(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, &xunit);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.TXTOPN(__text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, &xunit);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DAFBT(_text + 269808 /* PCK = "pckcov.bpc" */, 10, &xunit);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DAFBT(__text + 269808 /* PCK = "pckcov.bpc" */, 10, &xunit);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _io.Require(_io.Close(ProgramUnits.F_PCKCOV.Value, xunit));
 
-        _SpiceLib.PCKCOV(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, &frame[0], cover);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
+        _SpiceLib.PCKCOV(__text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, &frame[0], cover);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 269976 /* "Try to find coverage for a CK." */, 30);
+        _TestUtil.TCASE(__text + 269976 /* "Try to find coverage for a CK." */, 30);
 
-        _TestUtil.TSTCK3(_text + 270008 /* CK = "pckcov.bc" */, 9, _text + 270024 /* SCLK = "pckcov.tsc" */, 10, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTCK3(__text + 270008 /* CK = "pckcov.bc" */, 9, __text + 270024 /* SCLK = "pckcov.tsc" */, 10, Arg(&__i1, 0), Arg(&__i2, 0), Arg(&__i3, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKCOV(_text + 270008 /* CK = "pckcov.bc" */, 9, &frame[0], cover);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 97248 /* "Try to find coverage for an SPK." */, 32);
-
-        _TestUtil._TSTSPK_core(_text + 270040 /* SPK = "pckcov.bsp" */, 10, Arg(&_i1, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.PCKCOV(_text + 270040 /* SPK = "pckcov.bsp" */, 10, &frame[0], cover);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _SpiceLib.PCKCOV(__text + 270008 /* CK = "pckcov.bc" */, 9, &frame[0], cover);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 97328 /* "Try to find coverage for an EK." */, 31);
+        _TestUtil.TCASE(__text + 97248 /* "Try to find coverage for an SPK." */, 32);
 
-        _TestUtil.TSTEK(_text + 270056 /* EK = "pckcov.bes" */, 10, Arg(&_i1, 1), Arg(&_i2, 20), Arg(&_i3, 0), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 270040 /* SPK = "pckcov.bsp" */, 10, Arg(&__i1, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKCOV(_text + 270056 /* EK = "pckcov.bes" */, 10, &frame[0], cover);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        _SpiceLib.PCKCOV(__text + 270040 /* SPK = "pckcov.bsp" */, 10, &frame[0], cover);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 97328 /* "Try to find coverage for an EK." */, 31);
+
+        _TestUtil.TSTEK(__text + 270056 /* EK = "pckcov.bes" */, 10, Arg(&__i1, 1), Arg(&__i2, 20), Arg(&__i3, 0), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.PCKCOV(__text + 270056 /* EK = "pckcov.bes" */, 10, &frame[0], cover);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
 
         // ******************************************************
         // ******************************************************
@@ -360,64 +360,64 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270072 /* "Find frames in our test PCK." */, 28);
+        _TestUtil.TCASE(__text + 270072 /* "Find frames in our test PCK." */, 28);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nfrm), ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, nfrm), ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nfrm), xids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, nfrm), xids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         for (i = 1; i <= nfrm; i += 1)
         {
             _SpiceLib.INSRTI(&frame[i - 1], xids);
         }
 
-        _SpiceLib.PCKFRM(_text + 269808 /* PCK = "pckcov.bpc" */, 10, ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCKFRM(__text + 269808 /* PCK = "pckcov.bpc" */, 10, ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check cardinality of frame set.
         //
-        _TestUtil._CHCKSI_core(_text + 97432 /* "CARDI(IDS)" */, 10, Arg(&_i1, _SpiceLib.CARDI(ids)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xids)), Arg(&_i3, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 97432 /* "CARDI(IDS)" */, 10, Arg(&__i1, _SpiceLib.CARDI(ids)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xids)), Arg(&__i3, 0), ok);
 
         //
         // Check frame set.
         //
-        _TestUtil._CHCKAI_core(_text + 97448 /* "IDS" */, 3, &ids[6], _text + 1192 /* "=" */, 1, &xids[6], Arg(&_i1, _SpiceLib.CARDI(xids)), ok);
+        _TestUtil._CHCKAI_core(__text + 97448 /* "IDS" */, 3, &ids[6], __text + 1192 /* "=" */, 1, &xids[6], Arg(&__i1, _SpiceLib.CARDI(xids)), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270104 /* "Find frames in our test PCK.  Start with non-empty ID set." */, 58);
+        _TestUtil.TCASE(__text + 270104 /* "Find frames in our test PCK.  Start with non-empty ID set." */, 58);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nfrm + 1), ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, nfrm + 1), ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nfrm + 1), xids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, nfrm + 1), xids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.INSRTI(Arg(&_i1, -1000000), xids);
+        _SpiceLib.INSRTI(Arg(&__i1, -1000000), xids);
 
         for (i = 1; i <= nfrm; i += 1)
         {
             _SpiceLib.INSRTI(&frame[i - 1], xids);
         }
 
-        _SpiceLib.INSRTI(Arg(&_i1, -1000000), ids);
+        _SpiceLib.INSRTI(Arg(&__i1, -1000000), ids);
 
-        _SpiceLib.PCKFRM(_text + 269808 /* PCK = "pckcov.bpc" */, 10, ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PCKFRM(__text + 269808 /* PCK = "pckcov.bpc" */, 10, ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check cardinality of frame set.
         //
-        _TestUtil._CHCKSI_core(_text + 97432 /* "CARDI(IDS)" */, 10, Arg(&_i1, _SpiceLib.CARDI(ids)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xids)), Arg(&_i3, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 97432 /* "CARDI(IDS)" */, 10, Arg(&__i1, _SpiceLib.CARDI(ids)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xids)), Arg(&__i3, 0), ok);
 
         //
         // Check frame set.
         //
-        _TestUtil._CHCKAI_core(_text + 97448 /* "IDS" */, 3, &ids[6], _text + 1192 /* "=" */, 1, &xids[6], Arg(&_i1, _SpiceLib.CARDI(xids)), ok);
+        _TestUtil._CHCKAI_core(__text + 97448 /* "IDS" */, 3, &ids[6], __text + 1192 /* "=" */, 1, &xids[6], Arg(&__i1, _SpiceLib.CARDI(xids)), ok);
 
         //
         // Error cases:
@@ -426,58 +426,58 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270168 /* "Try to find frames for a transfer PCK." */, 38);
+        _TestUtil.TCASE(__text + 270168 /* "Try to find frames for a transfer PCK." */, 38);
 
         //
         // Initialize the IDS set.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, nfrm), ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, nfrm), ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKFRM(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 270208 /* "Try to find frames for a CK." */, 28);
-
-        _SpiceLib.PCKFRM(_text + 270008 /* CK = "pckcov.bc" */, 9, ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _SpiceLib.PCKFRM(__text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270240 /* "Try to find frames for an EK." */, 29);
+        _TestUtil.TCASE(__text + 270208 /* "Try to find frames for a CK." */, 28);
 
-        _SpiceLib.PCKFRM(_text + 270056 /* EK = "pckcov.bes" */, 10, ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        _SpiceLib.PCKFRM(__text + 270008 /* CK = "pckcov.bc" */, 9, ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 270272 /* "Try to find frames for an SPK." */, 30);
+        _TestUtil.TCASE(__text + 270240 /* "Try to find frames for an EK." */, 29);
 
-        _SpiceLib.PCKFRM(_text + 270040 /* SPK = "pckcov.bsp" */, 10, ids);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _SpiceLib.PCKFRM(__text + 270056 /* EK = "pckcov.bes" */, 10, ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 270272 /* "Try to find frames for an SPK." */, 30);
+
+        _SpiceLib.PCKFRM(__text + 270040 /* SPK = "pckcov.bsp" */, 10, ids);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 269808 /* PCK = "pckcov.bpc" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 269808 /* PCK = "pckcov.bpc" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 269960 /* XFRPCK = "pckcov.xsp" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 270008 /* CK = "pckcov.bc" */, 9);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 270008 /* CK = "pckcov.bc" */, 9);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 270056 /* EK = "pckcov.bes" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 270056 /* EK = "pckcov.bes" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 270040 /* SPK = "pckcov.bsp" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 270040 /* SPK = "pckcov.bsp" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -487,14 +487,14 @@ public unsafe partial class TSpiceMain
     private void _F_PCKCOV_scoped(int* ok)
     {
         // F_PCKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_PCKCOV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

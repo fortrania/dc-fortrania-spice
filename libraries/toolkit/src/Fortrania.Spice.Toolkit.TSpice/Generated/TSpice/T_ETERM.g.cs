@@ -63,26 +63,26 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tol = 1E-15;
-        byte* _locals = _region.Start + 49520;
+        byte* __locals = _region.Start + 49520;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[184];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[184];
+            __locals = __onStack;
         }
-        byte* label = _locals + 104;
+        byte* label = __locals + 104;
         double d = 0;
         double h = 0;
-        double* n = (double*)_locals;
-        double* nearp = (double*)(_locals + 24);
-        double* offset = (double*)(_locals + 48);
-        double* plane = (double*)(_locals + 72);
+        double* n = (double*)__locals;
+        double* nearp = (double*)(__locals + 24);
+        double* offset = (double*)(__locals + 48);
+        double* plane = (double*)(__locals + 72);
         double scale = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double srcrad_value = *srcrad;
 
@@ -102,17 +102,17 @@ public unsafe partial class TSpiceMain
         // penumbral case.
         //
         Assign(label, 80, title, title_len);
-        _SpiceLib.SUFFIX(_text + 632864 /* "<N,SRCPOS>" */, 10, Arg(&_i1, 1), label, 80);
+        _SpiceLib.SUFFIX(__text + 632864 /* "<N,SRCPOS>" */, 10, Arg(&__i1, 1), label, 80);
 
         _SpiceLib.VSUB(srcpos, x, offset);
 
         if (*umbral != 0)
         {
-            _TestUtil._CHCKSD_core(label, 80, Arg(&_d1, _SpiceLib.VDOT(n, offset)), _text + 7688 /* "<" */, 1, Arg(&_d2, 0.0), Arg(&_d3, tol), ok);
+            _TestUtil._CHCKSD_core(label, 80, Arg(&__d1, _SpiceLib.VDOT(n, offset)), __text + 7688 /* "<" */, 1, Arg(&__d2, 0.0), Arg(&__d3, tol), ok);
         }
         else
         {
-            _TestUtil._CHCKSD_core(label, 80, Arg(&_d1, _SpiceLib.VDOT(n, offset)), _text + 7344 /* ">" */, 1, Arg(&_d2, 0.0), Arg(&_d3, tol), ok);
+            _TestUtil._CHCKSD_core(label, 80, Arg(&__d1, _SpiceLib.VDOT(n, offset)), __text + 7344 /* ">" */, 1, Arg(&__d2, 0.0), Arg(&__d3, tol), ok);
         }
 
         if (!(*ok != 0))
@@ -141,9 +141,9 @@ public unsafe partial class TSpiceMain
         scale = Math.Max(Math.Max(Math.Max(Math.Max(d, srcrad_value), *a), *b), *c);
 
         Assign(label, 80, title, title_len);
-        _SpiceLib.SUFFIX(_text + 632880 /* "ABS(H)/SCALE" */, 12, Arg(&_i1, 1), label, 80);
+        _SpiceLib.SUFFIX(__text + 632880 /* "ABS(H)/SCALE" */, 12, Arg(&__i1, 1), label, 80);
 
-        _TestUtil._CHCKSD_core(title, title_len, Arg(&_d1, Math.Abs(h) / scale), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, tol), ok);
+        _TestUtil._CHCKSD_core(title, title_len, Arg(&__d1, Math.Abs(h) / scale), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, tol), ok);
 
         return;
     }
@@ -152,14 +152,14 @@ public unsafe partial class TSpiceMain
     private void _T_ETERM_scoped(byte* title, int title_len, int* umbral, double* srcpos, double* srcrad, double* a, double* b, double* c, double* x, int* ok)
     {
         // T_ETERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ETERM_core(title, title_len, umbral, srcpos, srcrad, a, b, c, x, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

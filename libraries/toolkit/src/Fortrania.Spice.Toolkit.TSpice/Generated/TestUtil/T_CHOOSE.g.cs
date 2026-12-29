@@ -258,8 +258,8 @@ public unsafe partial class TestUtil
         r = n_value - k_value + 1;
         t_choose = 1;
 
-        int _last1 = r;
-        for (i = n_value; i >= _last1; i -= 1)
+        int __last1 = r;
+        for (i = n_value; i >= __last1; i -= 1)
         {
             t_choose = (t_choose * i) / (n_value + 1 - i);
         }

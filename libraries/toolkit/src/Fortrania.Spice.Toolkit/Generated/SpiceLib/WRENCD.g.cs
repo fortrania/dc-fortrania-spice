@@ -303,28 +303,28 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wrksiz = 64;
-        byte* _locals = _region.Start + 17632;
+        byte* __locals = _region.Start + 17632;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 17960;
+        byte* __large = _region.Start + 17960;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4096];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4096];
+            __large = __largeOnStack;
         }
-        byte* work = _large;
+        byte* work = __large;
         int i = 0;
         int iostat = 0;
         int itmbeg = 0;
         int nitms = 0;
-        int* length = (int*)_locals;
-        byte* _s1 = _locals + 256;
-        int _i1 = 0;
+        int* length = (int*)__locals;
+        byte* __s1 = __locals + 256;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         int n_value = *n;
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 149136 /* "WRENCD" */, 6);
+            _CHKIN_core(__text + 149136 /* "WRENCD" */, 6);
         }
 
         //
@@ -347,11 +347,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 1)
         {
-            SETMSG(_text + 149024 /* "The number of data items to be written was not positive: #." */, 59);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 149024 /* "The number of data items to be written was not positive: #." */, 59);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 149136 /* "WRENCD" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 149136 /* "WRENCD" */, 6);
             return;
         }
 
@@ -379,8 +379,8 @@ public unsafe partial class SpiceLib
             //
             // Encode each of the numbers into an equivalent character string.
             //
-            int _last1 = nitms;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = nitms;
+            for (i = 1; i <= __last1; i += 1)
             {
                 _DP2HX_core(&data[itmbeg + i - 1 - 1], work + (i - 1) * 64, 64, &length[i - 1]);
             }
@@ -391,24 +391,24 @@ public unsafe partial class SpiceLib
             // Fortran list directed read statements rather than the format
             // specifier FMT = '(A)'.
             //
-            int _last2 = nitms;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nitms;
+            for (i = 1; i <= __last2; i += 1)
             {
-                var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCD.Value, unit_value, "(A)"u8);
-                _writer1.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(work + (i - 1) * 64, length[i - 1]).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-                iostat = _writer1.End();
+                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCD.Value, unit_value, "(A)"u8);
+                __writer1.Write(Concat(__s1, 66).Add(__text + 480 /* "'" */, 1).Add(work + (i - 1) * 64, length[i - 1]).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+                iostat = __writer1.End();
 
                 //
                 // Check to see if we got a write error, IOSTAT .NE. 0.
                 //
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 149088 /* "Error writing to logical unit #, IOSTAT = #." */, 44);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, unit);
+                    SETMSG(__text + 149088 /* "Error writing to logical unit #, IOSTAT = #." */, 44);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, unit);
                     unit_value = *unit;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 149136 /* "WRENCD" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 149136 /* "WRENCD" */, 6);
                     return;
                 }
             }
@@ -421,7 +421,7 @@ public unsafe partial class SpiceLib
             itmbeg = itmbeg + nitms;
         }
 
-        _CHKOUT_core(_text + 149136 /* "WRENCD" */, 6);
+        _CHKOUT_core(__text + 149136 /* "WRENCD" */, 6);
         return;
     }
 
@@ -429,14 +429,14 @@ public unsafe partial class SpiceLib
     private void _WRENCD_scoped(int* unit, int* n, double* data)
     {
         // WRENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRENCD_core(unit, n, data);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

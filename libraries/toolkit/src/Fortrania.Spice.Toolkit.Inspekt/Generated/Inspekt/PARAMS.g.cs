@@ -33,9 +33,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PARAMS()
     {
-        byte* _state = _stateMemory.Allocate(464);
-        _state_PARAMS = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(464);
+        _state_PARAMS = __state;
+        return __state;
     }
 
     // $Procedure      PARAMS ( Manage SUBTeX parameters )
@@ -192,27 +192,27 @@ public unsafe partial class InspektMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxpar = 13;
-        byte* _state = _state_PARAMS;
-        if (_state == null)
+        byte* __state = _state_PARAMS;
+        if (__state == null)
         {
-            _state = _load_PARAMS();
+            __state = _load_PARAMS();
         }
-        byte* names = _state + 0;
-        int* ptrs = (int*)(_state + 304);
-        int* values = (int*)(_state + 380);
-        int* init = (int*)(_state + 456);
-        byte* _locals = _region.Start + 2944;
+        byte* names = __state + 0;
+        int* ptrs = (int*)(__state + 304);
+        int* values = (int*)(__state + 380);
+        int* init = (int*)(__state + 456);
+        byte* __locals = _region.Start + 2944;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        byte* what = _locals;
-        byte* who = _locals + 4;
+        byte* what = __locals;
+        byte* who = __locals + 4;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int init_value = *init;
 
@@ -226,7 +226,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 14784 /* "PARAMS" */, 6);
+            _SpiceLib.CHKIN(__text + 14784 /* "PARAMS" */, 6);
         }
 
         //
@@ -234,23 +234,23 @@ public unsafe partial class InspektMain
         //
         if (!(init_value != 0))
         {
-            _SpiceLib.SSIZEC(Arg(&_i1, maxpar), names, 16);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxpar), ptrs);
-            _SpiceLib.SSIZEI(Arg(&_i1, maxpar), values);
+            _SpiceLib.SSIZEC(Arg(&__i1, maxpar), names, 16);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxpar), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxpar), values);
 
-            _SpiceLib.SYSETI(_text + 14792 /* "PAGEWIDTH    " */, 13, Arg(&_i1, 80), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14808 /* "LEFTSKIP     " */, 13, Arg(&_i1, 8), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14824 /* "RIGHTSKIP    " */, 13, Arg(&_i1, 0), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 3824 /* "LITERALINDENT" */, 13, Arg(&_i1, 3), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14840 /* "ITEMINDENT   " */, 13, Arg(&_i1, 6), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14856 /* "ITEMSKIP     " */, 13, Arg(&_i1, 3), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14872 /* "VARNAMESIZE  " */, 13, Arg(&_i1, 10), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14888 /* "VARNAMESKIP  " */, 13, Arg(&_i1, 3), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14904 /* "VARTYPESIZE  " */, 13, Arg(&_i1, 5), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14920 /* "VARTYPESKIP  " */, 13, Arg(&_i1, 3), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 6360 /* "PARAMNAMESIZE" */, 13, Arg(&_i1, 10), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 6376 /* "PARAMNAMESKIP" */, 13, Arg(&_i1, 3), names, 16, ptrs, values);
-            _SpiceLib.SYSETI(_text + 14936 /* "LISTINDEX    " */, 13, Arg(&_i1, 1), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14792 /* "PAGEWIDTH    " */, 13, Arg(&__i1, 80), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14808 /* "LEFTSKIP     " */, 13, Arg(&__i1, 8), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14824 /* "RIGHTSKIP    " */, 13, Arg(&__i1, 0), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 3824 /* "LITERALINDENT" */, 13, Arg(&__i1, 3), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14840 /* "ITEMINDENT   " */, 13, Arg(&__i1, 6), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14856 /* "ITEMSKIP     " */, 13, Arg(&__i1, 3), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14872 /* "VARNAMESIZE  " */, 13, Arg(&__i1, 10), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14888 /* "VARNAMESKIP  " */, 13, Arg(&__i1, 3), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14904 /* "VARTYPESIZE  " */, 13, Arg(&__i1, 5), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14920 /* "VARTYPESKIP  " */, 13, Arg(&__i1, 3), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 6360 /* "PARAMNAMESIZE" */, 13, Arg(&__i1, 10), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 6376 /* "PARAMNAMESKIP" */, 13, Arg(&__i1, 3), names, 16, ptrs, values);
+            _SpiceLib.SYSETI(__text + 14936 /* "LISTINDEX    " */, 13, Arg(&__i1, 1), names, 16, ptrs, values);
 
             init_value = 1;
         }
@@ -261,31 +261,31 @@ public unsafe partial class InspektMain
         _SpiceLib.UCASE(action, action_len, what, 4);
         _SpiceLib.UCASE(name, name_len, who, 17);
 
-        if (IsEqual(what, 4, _text + 3872 /* "SET" */, 3))
+        if (IsEqual(what, 4, __text + 3872 /* "SET" */, 3))
         {
             _SpiceLib.SYSETI(who, 17, value, names, 16, ptrs, values);
         }
-        else if (IsEqual(what, 4, _text + 3800 /* "GET" */, 3))
+        else if (IsEqual(what, 4, __text + 3800 /* "GET" */, 3))
         {
-            _SpiceLib.SYNTHI(who, 17, Arg(&_i1, 1), names, 16, ptrs, values, value, &found);
+            _SpiceLib.SYNTHI(who, 17, Arg(&__i1, 1), names, 16, ptrs, values, value, &found);
 
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 14952 /* "Trying to retrieve #" */, 20);
-                _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, who, 17);
+                _SpiceLib.SETMSG(__text + 14952 /* "Trying to retrieve #" */, 20);
+                _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, who, 17);
 
-                _SpiceLib.SIGERR(_text + 14976 /* "SUBTeX(BADPARAMNAME)" */, 20);
+                _SpiceLib.SIGERR(__text + 14976 /* "SUBTeX(BADPARAMNAME)" */, 20);
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 15000 /* "Trying to #" */, 11);
-            _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, what, 4);
+            _SpiceLib.SETMSG(__text + 15000 /* "Trying to #" */, 11);
+            _SpiceLib.ERRCH(__text + 704 /* "#" */, 1, what, 4);
 
-            _SpiceLib.SIGERR(_text + 15016 /* "SUBTeX(BADPARAMACTION)" */, 22);
+            _SpiceLib.SIGERR(__text + 15016 /* "SUBTeX(BADPARAMACTION)" */, 22);
         }
 
-        _SpiceLib.CHKOUT(_text + 14784 /* "PARAMS" */, 6);
+        _SpiceLib.CHKOUT(__text + 14784 /* "PARAMS" */, 6);
         *init = init_value;
         return;
     }
@@ -294,14 +294,14 @@ public unsafe partial class InspektMain
     private void _PARAMS_scoped(byte* action, int action_len, byte* name, int name_len, int* value)
     {
         // PARAMS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARAMS_core(action, action_len, name, name_len, value);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

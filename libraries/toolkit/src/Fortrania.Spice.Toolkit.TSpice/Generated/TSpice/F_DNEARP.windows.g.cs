@@ -196,34 +196,34 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a = 0;
         double alt = 0;
         double b = 0;
         double c = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        double* dalt = (double*)_locals;
-        double* dnear = (double*)(_locals + 16);
-        double* ealt = (double*)(_locals + 64);
-        double* ednear = (double*)(_locals + 80);
-        double* npoint1 = (double*)(_locals + 128);
-        double* npoint2 = (double*)(_locals + 152);
-        double* state = (double*)(_locals + 176);
-        double* tmpsta = (double*)(_locals + 224);
+        double* dalt = (double*)__locals;
+        double* dnear = (double*)(__locals + 16);
+        double* ealt = (double*)(__locals + 64);
+        double* ednear = (double*)(__locals + 80);
+        double* npoint1 = (double*)(__locals + 128);
+        double* npoint2 = (double*)(__locals + 152);
+        double* state = (double*)(__locals + 176);
+        double* tmpsta = (double*)(__locals + 224);
         int found = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 123760 /* "F_DNEARP" */, 8);
+        _TestUtil.TOPEN(__text + 123760 /* "F_DNEARP" */, 8);
 
         //
         // *****************************************************************
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 123936 /* "Make sure that the found flag is set to FALSE for a point on the focal set of the ellipsoid. " */, 93);
+        _TestUtil.TCASE(__text + 123936 /* "Make sure that the found flag is set to FALSE for a point on the focal set of the ellipsoid. " */, 93);
 
         a = 10.0;
         b = 20.0;
@@ -250,13 +250,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DNEARP(state, &a, &b, &c, dnear, dalt, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 123776 /* "Check the results of DNEARP when the body in question is the unit sphere. " */, 74);
+        _TestUtil.TCASE(__text + 123776 /* "Check the results of DNEARP when the body in question is the unit sphere. " */, 74);
 
         a = 1.0;
         b = 1.0;
@@ -287,15 +287,15 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DNEARP(state, &a, &b, &c, dnear, dalt, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKAD_core(_text + 123856 /* "DNEAR" */, 5, dnear, _text + 3440 /* "~/" */, 2, ednear, Arg(&_i1, 6), Arg(&_d1, 1E-13), ok);
-        _TestUtil._CHCKAD_core(_text + 123864 /* "DALT" */, 4, dalt, _text + 3440 /* "~/" */, 2, ealt, Arg(&_i1, 2), Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKAD_core(__text + 123856 /* "DNEAR" */, 5, dnear, __text + 3440 /* "~/" */, 2, ednear, Arg(&__i1, 6), Arg(&__d1, 1E-13), ok);
+        _TestUtil._CHCKAD_core(__text + 123864 /* "DALT" */, 4, dalt, __text + 3440 /* "~/" */, 2, ealt, Arg(&__i1, 2), Arg(&__d1, 1E-13), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 123872 /* "Check state of near point over a vertex of an ellipsoid. " */, 57);
+        _TestUtil.TCASE(__text + 123872 /* "Check state of near point over a vertex of an ellipsoid. " */, 57);
 
         a = 4.0;
         b = 4.0;
@@ -319,11 +319,11 @@ public unsafe partial class TSpiceMain
         ealt[1] = 5.0;
 
         _SpiceLib.NEARPT(state, &a, &b, &c, npoint1, &alt);
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), state, Arg(&_d2, 1E-05), &state[3], tmpsta);
-        _SpiceLib.MOVED(tmpsta, Arg(&_i1, 6), state);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), state, Arg(&__d2, 1E-05), &state[3], tmpsta);
+        _SpiceLib.MOVED(tmpsta, Arg(&__i1, 6), state);
         _SpiceLib.NEARPT(state, &a, &b, &c, npoint2, &alt);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 100000.0), npoint2, Arg(&_d2, -100000.0), npoint1, &ednear[3]);
+        _SpiceLib.VLCOM(Arg(&__d1, 100000.0), npoint2, Arg(&__d2, -100000.0), npoint1, &ednear[3]);
 
         state[0] = 0.0;
         state[1] = 0.0;
@@ -334,10 +334,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DNEARP(state, &a, &b, &c, dnear, dalt, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKAD_core(_text + 123856 /* "DNEAR" */, 5, dnear, _text + 3432 /* "~" */, 1, ednear, Arg(&_i1, 6), Arg(&_d1, 1E-05), ok);
-        _TestUtil._CHCKAD_core(_text + 123864 /* "DALT" */, 4, dalt, _text + 3440 /* "~/" */, 2, ealt, Arg(&_i1, 2), Arg(&_d1, 1E-13), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKAD_core(__text + 123856 /* "DNEAR" */, 5, dnear, __text + 3432 /* "~" */, 1, ednear, Arg(&__i1, 6), Arg(&__d1, 1E-05), ok);
+        _TestUtil._CHCKAD_core(__text + 123864 /* "DALT" */, 4, dalt, __text + 3440 /* "~/" */, 2, ealt, Arg(&__i1, 2), Arg(&__d1, 1E-13), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -347,14 +347,14 @@ public unsafe partial class TSpiceMain
     private void _F_DNEARP_windows_scoped(int* ok)
     {
         // _F_DNEARP_windows called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DNEARP_windows_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

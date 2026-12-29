@@ -205,22 +205,22 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int last = 0;
-        byte* _locals = _region.Start + 3328;
+        byte* __locals = _region.Start + 3328;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[152];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[152];
+            __locals = __onStack;
         }
-        byte* mystr = _locals;
-        int _i1 = 0;
+        byte* mystr = __locals;
+        int __i1 = 0;
 
         //
         // First get the English equivalent of the cardinal N.
         //
-        Assign(mystr, 148, _text + 488 /* " " */, 1);
+        Assign(mystr, 148, __text + 488 /* " " */, 1);
 
         _INTTXT_core(n, mystr, 148);
 
@@ -243,41 +243,41 @@ public unsafe partial class SpiceLib
         //
         // Now convert the last cardinal to an ordinal.
         //
-        if (IsEqual(mystr + i - 1, last - i + 1, _text + 224 /* "ONE" */, 3))
+        if (IsEqual(mystr + i - 1, last - i + 1, __text + 224 /* "ONE" */, 3))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74776 /* "FIRST" */, 5);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74776 /* "FIRST" */, 5);
         }
-        else if (IsEqual(mystr + i - 1, last - i + 1, _text + 74784 /* "TWO" */, 3))
+        else if (IsEqual(mystr + i - 1, last - i + 1, __text + 74784 /* "TWO" */, 3))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74792 /* "SECOND" */, 6);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74792 /* "SECOND" */, 6);
         }
-        else if (IsEqual(mystr + i - 1, last - i + 1, _text + 74800 /* "THREE" */, 5))
+        else if (IsEqual(mystr + i - 1, last - i + 1, __text + 74800 /* "THREE" */, 5))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74808 /* "THIRD" */, 5);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74808 /* "THIRD" */, 5);
         }
-        else if (IsEqual(mystr + i - 1, last - i + 1, _text + 74816 /* "FIVE" */, 4))
+        else if (IsEqual(mystr + i - 1, last - i + 1, __text + 74816 /* "FIVE" */, 4))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74824 /* "FIFTH" */, 5);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74824 /* "FIFTH" */, 5);
         }
-        else if (IsEqual(mystr + i - 1, last - i + 1, _text + 74832 /* "EIGHT" */, 5))
+        else if (IsEqual(mystr + i - 1, last - i + 1, __text + 74832 /* "EIGHT" */, 5))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74840 /* "EIGHTH" */, 6);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74840 /* "EIGHTH" */, 6);
         }
-        else if (IsEqual(mystr + i - 1, last - i + 1, _text + 74848 /* "NINE" */, 4))
+        else if (IsEqual(mystr + i - 1, last - i + 1, __text + 74848 /* "NINE" */, 4))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74856 /* "NINTH" */, 5);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74856 /* "NINTH" */, 5);
         }
-        else if (IsEqual(mystr + i - 1, last - i + 1, _text + 74864 /* "TWELVE" */, 6))
+        else if (IsEqual(mystr + i - 1, last - i + 1, __text + 74864 /* "TWELVE" */, 6))
         {
-            Assign(mystr + i - 1, 148 - i + 1, _text + 74872 /* "TWELFTH" */, 7);
+            Assign(mystr + i - 1, 148 - i + 1, __text + 74872 /* "TWELFTH" */, 7);
         }
         else if (*(mystr + last - 1) == 'Y')
         {
-            Assign(mystr + last - 1, 148 - last + 1, _text + 74880 /* "IETH" */, 4);
+            Assign(mystr + last - 1, 148 - last + 1, __text + 74880 /* "IETH" */, 4);
         }
         else
         {
-            SUFFIX(_text + 74888 /* "TH" */, 2, Arg(&_i1, 0), mystr, 148);
+            SUFFIX(__text + 74888 /* "TH" */, 2, Arg(&__i1, 0), mystr, 148);
         }
 
         //
@@ -292,14 +292,14 @@ public unsafe partial class SpiceLib
     private void _INTORD_scoped(int* n, byte* @string, int string_len)
     {
         // INTORD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INTORD_core(n, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

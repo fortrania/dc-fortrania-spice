@@ -397,13 +397,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxcrec = 1000;
         const int nd = 2;
         const int ni = 6;
         int ncomr = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncomch_value = *ncomch;
 
@@ -415,7 +415,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 10248 /* "CKOPN" */, 5);
+        CHKIN(__text + 10248 /* "CKOPN" */, 5);
 
         //
         // Compute the number of comment records that we want to allocate, if
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
         //
         // Just do it. All of the error handling is taken care of for us.
         //
-        DAFONW(fname, fname_len, _text + 7928 /* TYPE = "CK" */, 2, Arg(&_i1, nd), Arg(&_i2, ni), ifname, ifname_len, &ncomr, handle);
+        DAFONW(fname, fname_len, __text + 7928 /* TYPE = "CK" */, 2, Arg(&__i1, nd), Arg(&__i2, ni), ifname, ifname_len, &ncomr, handle);
 
         if (FAILED())
         {
@@ -446,7 +446,7 @@ public unsafe partial class SpiceLib
             *handle = 0;
         }
 
-        CHKOUT(_text + 10248 /* "CKOPN" */, 5);
+        CHKOUT(__text + 10248 /* "CKOPN" */, 5);
         return;
     }
 }

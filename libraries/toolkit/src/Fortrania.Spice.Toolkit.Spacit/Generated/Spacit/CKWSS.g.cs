@@ -33,20 +33,20 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKWSS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1680);
-        byte* cktyp = _state + 32;
-        byte* pvstat = _state + 1488;
-        Assign(cktyp, 80, _text + 8 /* "Discrete Pointing" */, 17);
-        Assign(cktyp + 80, 80, _text + 32 /* "Continuous Pointing: Constant Angular Velocity" */, 46);
-        Assign(cktyp + 160, 80, _text + 80 /* "Continuous Pointing: Linear Interpolation" */, 41);
-        Assign(cktyp + 240, 80, _text + 128 /* "Continuous Pointing: Chebyshev, Variable Interval Length" */, 56);
-        Assign(cktyp + 320, 80, _text + 192 /* "Continuous Pointing: MEX/Rosetta Polynomial Interpolation" */, 57);
-        Assign(cktyp + 400, 80, _text + 256 /* "Continuous Pointing: ESOC/DDID Piecewise Interpolation" */, 54);
-        Assign(pvstat, 40, _text + 312 /* "Pointing Only" */, 13);
-        Assign(pvstat + 40, 40, _text + 328 /* "Pointing and Angular Velocity" */, 29);
-        _state_CKWSS = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1680);
+        byte* cktyp = __state + 32;
+        byte* pvstat = __state + 1488;
+        Assign(cktyp, 80, __text + 8 /* "Discrete Pointing" */, 17);
+        Assign(cktyp + 80, 80, __text + 32 /* "Continuous Pointing: Constant Angular Velocity" */, 46);
+        Assign(cktyp + 160, 80, __text + 80 /* "Continuous Pointing: Linear Interpolation" */, 41);
+        Assign(cktyp + 240, 80, __text + 128 /* "Continuous Pointing: Chebyshev, Variable Interval Length" */, 56);
+        Assign(cktyp + 320, 80, __text + 192 /* "Continuous Pointing: MEX/Rosetta Polynomial Interpolation" */, 57);
+        Assign(cktyp + 400, 80, __text + 256 /* "Continuous Pointing: ESOC/DDID Piecewise Interpolation" */, 54);
+        Assign(pvstat, 40, __text + 312 /* "Pointing Only" */, 13);
+        Assign(pvstat + 40, 40, __text + 328 /* "Pointing and Angular Velocity" */, 29);
+        _state_CKWSS = __state;
+        return __state;
     }
 
     // $Procedure      CKWSS ( CK write segment summary )
@@ -271,29 +271,29 @@ public unsafe partial class SpacitMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int utprec = 3;
         const int maxtyp = 6;
         const int numlin = 11;
-        byte* _state = _state_CKWSS;
-        if (_state == null)
+        byte* __state = _state_CKWSS;
+        if (__state == null)
         {
-            _state = _load_CKWSS();
+            __state = _load_CKWSS();
         }
-        byte* spname = _state + 0;
-        byte* cktyp = _state + 32;
-        byte* frame = _state + 512;
-        byte* lines = _state + 544;
-        byte* begtim = _state + 1424;
-        byte* endtim = _state + 1456;
-        byte* pvstat = _state + 1488;
-        byte* typdsc = _state + 1568;
-        double* beget = (double*)(_state + 1648);
-        double* endet = (double*)(_state + 1656);
-        int* spcrft = (int*)(_state + 1664);
-        int* sclk = (int*)(_state + 1668);
-        int* found = (int*)(_state + 1672);
-        int _i1 = 0;
+        byte* spname = __state + 0;
+        byte* cktyp = __state + 32;
+        byte* frame = __state + 512;
+        byte* lines = __state + 544;
+        byte* begtim = __state + 1424;
+        byte* endtim = __state + 1456;
+        byte* pvstat = __state + 1488;
+        byte* typdsc = __state + 1568;
+        double* beget = (double*)(__state + 1648);
+        double* endet = (double*)(__state + 1656);
+        int* spcrft = (int*)(__state + 1664);
+        int* sclk = (int*)(__state + 1668);
+        int* found = (int*)(__state + 1672);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segtyp_value = *segtyp;
 
@@ -306,35 +306,35 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 360 /* "CKWSS" */, 5);
+            _SpiceLib.CHKIN(__text + 360 /* "CKWSS" */, 5);
         }
 
         //
         // Set up the line labels.
         //
-        Assign(lines, 80, _text + 368 /* "   Segment ID     : #" */, 21);
-        Assign(lines + 2 * 80, 80, _text + 392 /* "   Spacecraft     : Body #" */, 26);
-        Assign(lines + 1 * 80, 80, _text + 424 /* "   Instrument Code: #" */, 21);
-        Assign(lines + 7 * 80, 80, _text + 448 /* "   UTC Start Time : #" */, 21);
-        Assign(lines + 8 * 80, 80, _text + 472 /* "   UTC Stop Time  : #" */, 21);
-        Assign(lines + 9 * 80, 80, _text + 496 /* "   SCLK Start Time: #" */, 21);
-        Assign(lines + 10 * 80, 80, _text + 520 /* "   SCLK Stop Time : #" */, 21);
-        Assign(lines + 3 * 80, 80, _text + 544 /* "   Reference Frame: Frame #" */, 27);
-        Assign(lines + 4 * 80, 80, _text + 576 /* "   CK Data Type   : Type #" */, 26);
-        Assign(lines + 5 * 80, 80, _text + 608 /* "      Description : #" */, 21);
-        Assign(lines + 6 * 80, 80, _text + 632 /* "   Available Data : #" */, 21);
+        Assign(lines, 80, __text + 368 /* "   Segment ID     : #" */, 21);
+        Assign(lines + 2 * 80, 80, __text + 392 /* "   Spacecraft     : Body #" */, 26);
+        Assign(lines + 1 * 80, 80, __text + 424 /* "   Instrument Code: #" */, 21);
+        Assign(lines + 7 * 80, 80, __text + 448 /* "   UTC Start Time : #" */, 21);
+        Assign(lines + 8 * 80, 80, __text + 472 /* "   UTC Stop Time  : #" */, 21);
+        Assign(lines + 9 * 80, 80, __text + 496 /* "   SCLK Start Time: #" */, 21);
+        Assign(lines + 10 * 80, 80, __text + 520 /* "   SCLK Stop Time : #" */, 21);
+        Assign(lines + 3 * 80, 80, __text + 544 /* "   Reference Frame: Frame #" */, 27);
+        Assign(lines + 4 * 80, 80, __text + 576 /* "   CK Data Type   : Type #" */, 26);
+        Assign(lines + 5 * 80, 80, __text + 608 /* "      Description : #" */, 21);
+        Assign(lines + 6 * 80, 80, __text + 632 /* "   Available Data : #" */, 21);
 
         //
         // Format the segment ID.
         //
-        _SpiceLib.REPMC(lines, 80, _text + 656 /* "#" */, 1, segid, segid_len, lines, 80);
+        _SpiceLib.REPMC(lines, 80, __text + 656 /* "#" */, 1, segid, segid_len, lines, 80);
 
         //
         // Get the spacecraft ID code from the instrument ID code by dividing
         // by 1000.
         //
-        _SpiceLib.CKMETA(segins, _text + 664 /* "SPK" */, 3, spcrft);
-        _SpiceLib.CKMETA(segins, _text + 672 /* "SCLK" */, 4, sclk);
+        _SpiceLib.CKMETA(segins, __text + 664 /* "SPK" */, 3, spcrft);
+        _SpiceLib.CKMETA(segins, __text + 672 /* "SCLK" */, 4, sclk);
 
         //
         // Format the spacecraft name and its name if we found it.
@@ -343,19 +343,19 @@ public unsafe partial class SpacitMain
 
         if (*found != 0)
         {
-            _SpiceLib.REPMC(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 2 * 80, 80);
-            _SpiceLib.REPMI(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, spcrft, lines + 2 * 80, 80);
-            _SpiceLib.REPMC(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, spname, 32, lines + 2 * 80, 80);
+            _SpiceLib.REPMC(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 2 * 80, 80);
+            _SpiceLib.REPMI(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, spcrft, lines + 2 * 80, 80);
+            _SpiceLib.REPMC(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, spname, 32, lines + 2 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, spcrft, lines + 2 * 80, 80);
+            _SpiceLib.REPMI(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, spcrft, lines + 2 * 80, 80);
         }
 
         //
         // Format the instrument name if we found it.
         //
-        _SpiceLib.REPMI(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, segins, lines + 1 * 80, 80);
+        _SpiceLib.REPMI(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, segins, lines + 1 * 80, 80);
 
         //
         // Convert the segment start and stop times from encoded SCLK
@@ -366,15 +366,15 @@ public unsafe partial class SpacitMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 360 /* "CKWSS" */, 5);
+            _SpiceLib.CHKOUT(__text + 360 /* "CKWSS" */, 5);
             return;
         }
 
         //
         // Format the UTC AND SCLK times.
         //
-        _SpiceLib.REPMC(lines + 9 * 80, 80, _text + 656 /* "#" */, 1, begtim, 32, lines + 9 * 80, 80);
-        _SpiceLib.REPMC(lines + 10 * 80, 80, _text + 656 /* "#" */, 1, endtim, 32, lines + 10 * 80, 80);
+        _SpiceLib.REPMC(lines + 9 * 80, 80, __text + 656 /* "#" */, 1, begtim, 32, lines + 9 * 80, 80);
+        _SpiceLib.REPMC(lines + 10 * 80, 80, __text + 656 /* "#" */, 1, endtim, 32, lines + 10 * 80, 80);
 
         //
         // Convert the segment start and stop times from encoded SCLK to ET
@@ -385,7 +385,7 @@ public unsafe partial class SpacitMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 360 /* "CKWSS" */, 5);
+            _SpiceLib.CHKOUT(__text + 360 /* "CKWSS" */, 5);
             return;
         }
 
@@ -393,35 +393,35 @@ public unsafe partial class SpacitMain
         // Convert the segment start and stop times from ET to UTC for
         // human readability.
         //
-        _SpiceLib.ET2UTC(beget, _text + 688 /* "C" */, 1, Arg(&_i1, utprec), begtim, 32);
-        _SpiceLib.ET2UTC(endet, _text + 688 /* "C" */, 1, Arg(&_i1, utprec), endtim, 32);
+        _SpiceLib.ET2UTC(beget, __text + 688 /* "C" */, 1, Arg(&__i1, utprec), begtim, 32);
+        _SpiceLib.ET2UTC(endet, __text + 688 /* "C" */, 1, Arg(&__i1, utprec), endtim, 32);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 360 /* "CKWSS" */, 5);
+            _SpiceLib.CHKOUT(__text + 360 /* "CKWSS" */, 5);
             return;
         }
 
         //
         // Format the UTC times.
         //
-        _SpiceLib.REPMC(lines + 7 * 80, 80, _text + 656 /* "#" */, 1, begtim, 32, lines + 7 * 80, 80);
-        _SpiceLib.REPMC(lines + 8 * 80, 80, _text + 656 /* "#" */, 1, endtim, 32, lines + 8 * 80, 80);
+        _SpiceLib.REPMC(lines + 7 * 80, 80, __text + 656 /* "#" */, 1, begtim, 32, lines + 7 * 80, 80);
+        _SpiceLib.REPMC(lines + 8 * 80, 80, __text + 656 /* "#" */, 1, endtim, 32, lines + 8 * 80, 80);
 
         //
         // Format the inertial reference frame and its name if we found it.
         //
         _SpiceLib.FRMNAM(segfrm, frame, 32);
 
-        if (!IsEqual(frame, 32, _text + 696 /* " " */, 1))
+        if (!IsEqual(frame, 32, __text + 696 /* " " */, 1))
         {
-            _SpiceLib.REPMC(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 3 * 80, 80);
-            _SpiceLib.REPMI(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
-            _SpiceLib.REPMC(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, frame, 32, lines + 3 * 80, 80);
+            _SpiceLib.REPMC(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 3 * 80, 80);
+            _SpiceLib.REPMI(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
+            _SpiceLib.REPMC(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, frame, 32, lines + 3 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
+            _SpiceLib.REPMI(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, segfrm, lines + 3 * 80, 80);
         }
 
         //
@@ -429,33 +429,33 @@ public unsafe partial class SpacitMain
         //
         if ((segtyp_value > maxtyp) || (segtyp_value < 1))
         {
-            Assign(typdsc, 80, _text + 704 /* "No description for this type. Do you need a new toolkit?" */, 56);
+            Assign(typdsc, 80, __text + 704 /* "No description for this type. Do you need a new toolkit?" */, 56);
         }
         else
         {
             Assign(typdsc, 80, cktyp + (segtyp_value - 1) * 80, 80);
         }
 
-        _SpiceLib.REPMI(lines + 4 * 80, 80, _text + 656 /* "#" */, 1, segtyp, lines + 4 * 80, 80);
+        _SpiceLib.REPMI(lines + 4 * 80, 80, __text + 656 /* "#" */, 1, segtyp, lines + 4 * 80, 80);
         segtyp_value = *segtyp;
-        _SpiceLib.REPMC(lines + 5 * 80, 80, _text + 656 /* "#" */, 1, typdsc, 80, lines + 5 * 80, 80);
+        _SpiceLib.REPMC(lines + 5 * 80, 80, __text + 656 /* "#" */, 1, typdsc, 80, lines + 5 * 80, 80);
 
         //
         // Format the pointing / pointing and angular velocity status
         //
-        _SpiceLib.REPMC(lines + 6 * 80, 80, _text + 656 /* "#" */, 1, pvstat + (*segrts + 1 - 1) * 40, 40, lines + 6 * 80, 80);
+        _SpiceLib.REPMC(lines + 6 * 80, 80, __text + 656 /* "#" */, 1, pvstat + (*segrts + 1 - 1) * 40, 40, lines + 6 * 80, 80);
 
         //
         // Display the summary.
         //
-        _SpiceLib.WRITLA(Arg(&_i1, numlin), lines, 80, unit);
+        _SpiceLib.WRITLA(Arg(&__i1, numlin), lines, 80, unit);
 
         //
         // We were either successful or not on the previous write. In either
         // event, we want to check out and return to the caller, so there is
         // no need to check FAILED() here.
         //
-        _SpiceLib.CHKOUT(_text + 360 /* "CKWSS" */, 5);
+        _SpiceLib.CHKOUT(__text + 360 /* "CKWSS" */, 5);
         return;
     }
 }

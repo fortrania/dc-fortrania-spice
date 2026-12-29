@@ -33,25 +33,25 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZTIME()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(7792);
-        int* first = (int*)(_state + 7784);
-        byte* months = _state + 5451;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(7792);
+        int* first = (int*)(__state + 7784);
+        byte* months = __state + 5451;
         first[0] = 1;
-        Assign(months, 3, _text + 55768 /* "JAN" */, 3);
-        Assign(months + 3, 3, _text + 55776 /* "FEB" */, 3);
-        Assign(months + 6, 3, _text + 55784 /* "MAR" */, 3);
-        Assign(months + 9, 3, _text + 55792 /* "APR" */, 3);
-        Assign(months + 12, 3, _text + 55800 /* "MAY" */, 3);
-        Assign(months + 15, 3, _text + 55808 /* "JUN" */, 3);
-        Assign(months + 18, 3, _text + 55816 /* "JUL" */, 3);
-        Assign(months + 21, 3, _text + 55824 /* "AUG" */, 3);
-        Assign(months + 24, 3, _text + 55832 /* "SEP" */, 3);
-        Assign(months + 27, 3, _text + 55840 /* "OCT" */, 3);
-        Assign(months + 30, 3, _text + 55848 /* "NOV" */, 3);
-        Assign(months + 33, 3, _text + 55856 /* "DEC" */, 3);
-        _state_ZZTIME = _state;
-        return _state;
+        Assign(months, 3, __text + 55768 /* "JAN" */, 3);
+        Assign(months + 3, 3, __text + 55776 /* "FEB" */, 3);
+        Assign(months + 6, 3, __text + 55784 /* "MAR" */, 3);
+        Assign(months + 9, 3, __text + 55792 /* "APR" */, 3);
+        Assign(months + 12, 3, __text + 55800 /* "MAY" */, 3);
+        Assign(months + 15, 3, __text + 55808 /* "JUN" */, 3);
+        Assign(months + 18, 3, __text + 55816 /* "JUL" */, 3);
+        Assign(months + 21, 3, __text + 55824 /* "AUG" */, 3);
+        Assign(months + 24, 3, __text + 55832 /* "SEP" */, 3);
+        Assign(months + 27, 3, __text + 55840 /* "OCT" */, 3);
+        Assign(months + 30, 3, __text + 55848 /* "NOV" */, 3);
+        Assign(months + 33, 3, __text + 55856 /* "DEC" */, 3);
+        _state_ZZTIME = __state;
+        return __state;
     }
 
     // $Procedure ZZTIME ( Private, Time --- time parsing utilities )
@@ -344,13 +344,13 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int zztime = 0;
         zztime = 0;
 
-        CHKIN(_text + 249688 /* "ZZTIME" */, 6);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 249688 /* "ZZTIME" */, 6);
+        CHKIN(__text + 249688 /* "ZZTIME" */, 6);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 249688 /* "ZZTIME" */, 6);
         return zztime != 0;
     }
 
@@ -359,25 +359,25 @@ public unsafe partial class SpiceLib
     {
         const bool no = false;
         const bool yes = true;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        int* pbegs = (int*)(_state + 580);
-        int* pends = (int*)(_state + 836);
-        int* from = (int*)(_state + 5516);
-        int* get = (int*)(_state + 5520);
-        int* next = (int*)(_state + 5548);
-        int* put = (int*)(_state + 5564);
-        int* to = (int*)(_state + 5572);
-        int* did = (int*)(_state + 7772);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        int* pbegs = (int*)(__state + 580);
+        int* pends = (int*)(__state + 836);
+        int* from = (int*)(__state + 5516);
+        int* get = (int*)(__state + 5520);
+        int* next = (int*)(__state + 5548);
+        int* put = (int*)(__state + 5564);
+        int* to = (int*)(__state + 5572);
+        int* did = (int*)(__state + 7772);
         int zzcmbt = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int from_value = *from;
         int get_value = *get;
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
         //
         if (*l2r != 0)
         {
-            from_value = POS(rep, *size, @string, string_len, Arg(&_i1, 1));
+            from_value = POS(rep, *size, @string, string_len, Arg(&__i1, 1));
         }
         else
         {
@@ -562,8 +562,8 @@ public unsafe partial class SpiceLib
             // Now update the begins and ends of tokens in the original
             // string.
             //
-            int _last1 = *size;
-            for (get_value = next_value; get_value <= _last1; get_value += 1)
+            int __last1 = *size;
+            for (get_value = next_value; get_value <= __last1; get_value += 1)
             {
                 begs[put_value - 1] = begs[get_value - 1];
                 ends[put_value - 1] = ends[get_value - 1];
@@ -589,13 +589,13 @@ public unsafe partial class SpiceLib
     // $Procedure ZZGREP ( Private, Time --- get representation )
     public bool ZZGREP(byte* @string, int string_len)
     {
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
         int zzgrep = 0;
 
         // $ Abstract
@@ -724,20 +724,20 @@ public unsafe partial class SpiceLib
     public bool ZZISPT(byte* @string, int string_len, int* b, int* e)
     {
         const bool no = false;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        int* from = (int*)(_state + 5516);
-        int* to = (int*)(_state + 5572);
-        int* did = (int*)(_state + 7772);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        int* from = (int*)(__state + 5516);
+        int* to = (int*)(__state + 5572);
+        int* did = (int*)(__state + 7772);
         int zzispt = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int size_value = *size;
         int from_value = *from;
@@ -876,7 +876,7 @@ public unsafe partial class SpiceLib
         // -&
 
         did_value = no ? 1 : 0;
-        from_value = CPOS(rep, 64, @string, string_len, Arg(&_i1, 1));
+        from_value = CPOS(rep, 64, @string, string_len, Arg(&__i1, 1));
 
         while (from_value > 0)
         {
@@ -925,13 +925,13 @@ public unsafe partial class SpiceLib
     // $Procedure ZZIST ( Private, Time --- is there a token )
     public bool ZZIST(byte* letter, int letter_len)
     {
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
         int zzist = 0;
 
         // $ Abstract
@@ -1063,24 +1063,24 @@ public unsafe partial class SpiceLib
     // $Procedure ZZNOTE ( Private, Time --- note the existence and remove )
     public bool ZZNOTE(byte* letter, int letter_len, int* b, int* e)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool yes = true;
         const bool no = false;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        int* pbegs = (int*)(_state + 580);
-        int* pends = (int*)(_state + 836);
-        int* get = (int*)(_state + 5520);
-        int* next = (int*)(_state + 5548);
-        int* put = (int*)(_state + 5564);
-        int* did = (int*)(_state + 7772);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        int* pbegs = (int*)(__state + 580);
+        int* pends = (int*)(__state + 836);
+        int* get = (int*)(__state + 5520);
+        int* next = (int*)(__state + 5548);
+        int* put = (int*)(__state + 5564);
+        int* did = (int*)(__state + 7772);
         int zznote = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int size_value = *size;
@@ -1234,8 +1234,8 @@ public unsafe partial class SpiceLib
 
             next_value = put_value + 1;
 
-            int _last1 = size_value;
-            for (get_value = next_value; get_value <= _last1; get_value += 1)
+            int __last1 = size_value;
+            for (get_value = next_value; get_value <= __last1; get_value += 1)
             {
                 begs[put_value - 1] = begs[get_value - 1];
                 ends[put_value - 1] = ends[get_value - 1];
@@ -1246,7 +1246,7 @@ public unsafe partial class SpiceLib
                 put_value = put_value + 1;
             }
 
-            Assign(rep + size_value - 1, 64 - size_value + 1, _text + 488 /* " " */, 1);
+            Assign(rep + size_value - 1, 64 - size_value + 1, __text + 488 /* " " */, 1);
             size_value = size_value - 1;
             did_value = yes ? 1 : 0;
         }
@@ -1269,23 +1269,23 @@ public unsafe partial class SpiceLib
     // $Procedure ZZREMT ( Private, Time --- remove token )
     public bool ZZREMT(byte* letter, int letter_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool no = false;
         const bool yes = true;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        int* pbegs = (int*)(_state + 580);
-        int* pends = (int*)(_state + 836);
-        int* i = (int*)(_state + 5524);
-        int* put = (int*)(_state + 5564);
-        int* did = (int*)(_state + 7772);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        int* pbegs = (int*)(__state + 580);
+        int* pends = (int*)(__state + 836);
+        int* i = (int*)(__state + 5524);
+        int* put = (int*)(__state + 5564);
+        int* did = (int*)(__state + 7772);
         int zzremt = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int size_value = *size;
@@ -1418,8 +1418,8 @@ public unsafe partial class SpiceLib
         put_value = 0;
         did_value = no ? 1 : 0;
 
-        int _last1 = size_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = size_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if ((int)(rep + i_value - 1)[0] != (int)letter[0])
             {
@@ -1440,11 +1440,11 @@ public unsafe partial class SpiceLib
 
         if (put_value == 0)
         {
-            Assign(rep, 64, _text + 488 /* " " */, 1);
+            Assign(rep, 64, __text + 488 /* " " */, 1);
         }
         else if (put_value < 64)
         {
-            Assign(rep + put_value + 1 - 1, 64 - (put_value + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(rep + put_value + 1 - 1, 64 - (put_value + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         zzremt = did_value != 0 ? 1 : 0;
@@ -1458,22 +1458,22 @@ public unsafe partial class SpiceLib
     // $Procedure ZZSUBT ( Private, Time --- substitute tokens )
     public bool ZZSUBT(byte* @string, int string_len, byte* transl, int transl_len, int* l2r)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool no = false;
         const bool yes = true;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* from = (int*)(_state + 5516);
-        int* k = (int*)(_state + 5536);
-        int* to = (int*)(_state + 5572);
-        int* did = (int*)(_state + 7772);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* from = (int*)(__state + 5516);
+        int* k = (int*)(__state + 5536);
+        int* to = (int*)(__state + 5572);
+        int* did = (int*)(__state + 7772);
         int zzsubt = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int size_value = *size;
         int from_value = *from;
@@ -1644,7 +1644,7 @@ public unsafe partial class SpiceLib
         //
         // We have two special cases to deal with.
         //
-        if ((int)@string[0] == (int)(_text + 1712 /* "<" */)[0] && k_value > 1)
+        if ((int)@string[0] == (int)(__text + 1712 /* "<" */)[0] && k_value > 1)
         {
             to_value = Math.Min(k_value - 1, size_value);
             from_value = 1;
@@ -1665,7 +1665,7 @@ public unsafe partial class SpiceLib
             *did = did_value;
             return zzsubt != 0;
         }
-        else if ((int)(@string + k_value - 1)[0] == (int)(_text + 1720 /* ">" */)[0] && k_value > 1)
+        else if ((int)(@string + k_value - 1)[0] == (int)(__text + 1720 /* ">" */)[0] && k_value > 1)
         {
             from_value = Math.Max(1, size_value - k_value + 2);
             to_value = size_value;
@@ -1693,7 +1693,7 @@ public unsafe partial class SpiceLib
         //
         if (*l2r != 0)
         {
-            from_value = POS(rep, 64, @string, string_len, Arg(&_i1, 1));
+            from_value = POS(rep, 64, @string, string_len, Arg(&__i1, 1));
         }
         else
         {
@@ -1720,7 +1720,7 @@ public unsafe partial class SpiceLib
     // $Procedure ZZTOKNS ( Private, Time --- Time Tokens )
     public bool ZZTOKNS(byte* @string, int string_len, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool no = false;
         const int maxtkn = 64;
         const int piclen = 320;
@@ -1730,55 +1730,55 @@ public unsafe partial class SpiceLib
         const int lower = 1;
         const int upper = 2;
         const int mixed = 3;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        int* pbegs = (int*)(_state + 580);
-        int* pends = (int*)(_state + 836);
-        byte* pictur = _state + 1096;
-        byte* names = _state + 1416;
-        byte* picerr = _state + 4808;
-        byte* tknerr = _state + 5128;
-        int* blank = (int*)(_state + 5512);
-        int* from = (int*)(_state + 5516);
-        int* i = (int*)(_state + 5524);
-        int* item = (int*)(_state + 5528);
-        int* last = (int*)(_state + 5540);
-        int* nchar = (int*)(_state + 5544);
-        int* next = (int*)(_state + 5548);
-        int* put = (int*)(_state + 5564);
-        int* r = (int*)(_state + 5568);
-        int* to = (int*)(_state + 5572);
-        int* w = (int*)(_state + 5576);
-        int* pfrom = (int*)(_state + 5584);
-        int* pto = (int*)(_state + 5588);
-        int* pnext = (int*)(_state + 5592);
-        int* @case = (int*)(_state + 5596);
-        int* kind = (int*)(_state + 5600);
-        int* mnsize = (int*)(_state + 5636);
-        int* wksize = (int*)(_state + 5644);
-        int* width = (int*)(_state + 5652);
-        byte* recog = _state + 5936;
-        byte* spcial = _state + 6776;
-        byte* mnmrk = _state + 6792;
-        byte* wkday = _state + 6864;
-        byte* @class = _state + 6936;
-        byte* @this = _state + 7006;
-        int* f = (int*)(_state + 7008);
-        int* l = (int*)(_state + 7388);
-        int* ampm = (int*)(_state + 7768);
-        int* did = (int*)(_state + 7772);
-        int* got = (int*)(_state + 7776);
-        int* check = (int*)(_state + 7780);
-        int* first = (int*)(_state + 7784);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        int* pbegs = (int*)(__state + 580);
+        int* pends = (int*)(__state + 836);
+        byte* pictur = __state + 1096;
+        byte* names = __state + 1416;
+        byte* picerr = __state + 4808;
+        byte* tknerr = __state + 5128;
+        int* blank = (int*)(__state + 5512);
+        int* from = (int*)(__state + 5516);
+        int* i = (int*)(__state + 5524);
+        int* item = (int*)(__state + 5528);
+        int* last = (int*)(__state + 5540);
+        int* nchar = (int*)(__state + 5544);
+        int* next = (int*)(__state + 5548);
+        int* put = (int*)(__state + 5564);
+        int* r = (int*)(__state + 5568);
+        int* to = (int*)(__state + 5572);
+        int* w = (int*)(__state + 5576);
+        int* pfrom = (int*)(__state + 5584);
+        int* pto = (int*)(__state + 5588);
+        int* pnext = (int*)(__state + 5592);
+        int* @case = (int*)(__state + 5596);
+        int* kind = (int*)(__state + 5600);
+        int* mnsize = (int*)(__state + 5636);
+        int* wksize = (int*)(__state + 5644);
+        int* width = (int*)(__state + 5652);
+        byte* recog = __state + 5936;
+        byte* spcial = __state + 6776;
+        byte* mnmrk = __state + 6792;
+        byte* wkday = __state + 6864;
+        byte* @class = __state + 6936;
+        byte* @this = __state + 7006;
+        int* f = (int*)(__state + 7008);
+        int* l = (int*)(__state + 7388);
+        int* ampm = (int*)(__state + 7768);
+        int* did = (int*)(__state + 7772);
+        int* got = (int*)(__state + 7776);
+        int* check = (int*)(__state + 7780);
+        int* first = (int*)(__state + 7784);
         int zztokns = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int blank_value = *blank;
         int from_value = *from;
@@ -1988,7 +1988,7 @@ public unsafe partial class SpiceLib
         if (first_value != 0)
         {
             first_value = no ? 1 : 0;
-            blank_value = (int)(_text + 488 /* " " */)[0];
+            blank_value = (int)(__text + 488 /* " " */)[0];
 
             //
             // These are the error message templates for errors generated
@@ -1996,11 +1996,11 @@ public unsafe partial class SpiceLib
             // or are too long for their pictures to fit in the internal
             // picture buffer.
             //
-            Assign(tknerr, 320, _text + 249696 /* "The input time string '#' cannot be processed because it contains more than @ recognizable tokens. The token that could not be processed was '#'." */, 145);
-            REPMI(tknerr, 320, _text + 76384 /* "@" */, 1, Arg(&_i1, maxtkn), tknerr, 320);
+            Assign(tknerr, 320, __text + 249696 /* "The input time string '#' cannot be processed because it contains more than @ recognizable tokens. The token that could not be processed was '#'." */, 145);
+            REPMI(tknerr, 320, __text + 76384 /* "@" */, 1, Arg(&__i1, maxtkn), tknerr, 320);
 
-            Assign(picerr, 320, _text + 249848 /* "The input time string '#' cannot be processed because the internal picture describing it requires more than @ characters. The token that could not be processed was '#'." */, 168);
-            REPMI(picerr, 320, _text + 76384 /* "@" */, 1, Arg(&_i1, piclen), picerr, 320);
+            Assign(picerr, 320, __text + 249848 /* "The input time string '#' cannot be processed because the internal picture describing it requires more than @ characters. The token that could not be processed was '#'." */, 168);
+            REPMI(picerr, 320, __text + 76384 /* "@" */, 1, Arg(&__i1, piclen), picerr, 320);
 
             //
             // Below is the list of recognized substrings. The basic
@@ -2024,51 +2024,51 @@ public unsafe partial class SpiceLib
             {
                 f[i_value - 32] = 0;
                 l[i_value - 32] = -1;
-                Assign(names + (i_value - 32) * 32, 32, _text + 250024 /* "substring" */, 9);
+                Assign(names + (i_value - 32) * 32, 32, __text + 250024 /* "substring" */, 9);
             }
 
-            Assign(names + ((int)(_text + 480 /* "'" */)[0] - 32) * 32, 32, _text + 250040 /* "\"Year Abbreviation Mark\"" */, 24);
-            Assign(names + ((int)(_text + 54792 /* "," */)[0] - 32) * 32, 32, _text + 250072 /* "comma" */, 5);
-            Assign(names + ((int)(_text + 38184 /* "-" */)[0] - 32) * 32, 32, _text + 250080 /* "dash" */, 4);
-            Assign(names + ((int)(_text + 2680 /* "." */)[0] - 32) * 32, 32, _text + 250088 /* "period" */, 6);
-            Assign(names + ((int)(_text + 72056 /* "/" */)[0] - 32) * 32, 32, _text + 250096 /* "slash" */, 5);
-            Assign(names + ((int)(_text + 55760 /* ":" */)[0] - 32) * 32, 32, _text + 250104 /* "colon" */, 5);
-            Assign(names + ((int)(_text + 53376 /* "D" */)[0] - 32) * 32, 32, _text + 250112 /* "Day of Month" */, 12);
-            Assign(names + ((int)(_text + 64 /* "H" */)[0] - 32) * 32, 32, _text + 250128 /* "Hour" */, 4);
-            Assign(names + ((int)(_text + 112 /* "M" */)[0] - 32) * 32, 32, _text + 250136 /* "Minute" */, 6);
-            Assign(names + ((int)(_text + 120 /* "N" */)[0] - 32) * 32, 32, _text + 250144 /* "AM/PM indicator" */, 15);
-            Assign(names + ((int)(_text + 53512 /* "O" */)[0] - 32) * 32, 32, _text + 250160 /* "UTC-Offset indicator" */, 20);
-            Assign(names + ((int)(_text + 136 /* "S" */)[0] - 32) * 32, 32, _text + 250184 /* "Second" */, 6);
-            Assign(names + ((int)(_text + 53640 /* "Y" */)[0] - 32) * 32, 32, _text + 250192 /* "Year" */, 4);
-            Assign(names + ((int)(_text + 53656 /* "Z" */)[0] - 32) * 32, 32, _text + 250200 /* "Time-Zone indicator" */, 19);
-            Assign(names + ((int)(_text + 86000 /* "[" */)[0] - 32) * 32, 32, _text + 250224 /* "Left Parenthesis" */, 16);
-            Assign(names + ((int)(_text + 85992 /* "]" */)[0] - 32) * 32, 32, _text + 250248 /* "Right Parenthesis" */, 17);
-            Assign(names + ((int)(_text + 53344 /* "b" */)[0] - 32) * 32, 32, _text + 250272 /* "White Space" */, 11);
-            Assign(names + ((int)(_text + 53368 /* "d" */)[0] - 32) * 32, 32, _text + 250288 /* "Day-of-Year indicator" */, 21);
-            Assign(names + ((int)(_text + 53384 /* "e" */)[0] - 32) * 32, 32, _text + 250312 /* "Era" */, 3);
-            Assign(names + ((int)(_text + 53432 /* "i" */)[0] - 32) * 32, 32, _text + 250320 /* "Integer" */, 7);
-            Assign(names + ((int)(_text + 53448 /* "j" */)[0] - 32) * 32, 32, _text + 250328 /* "Julian Date indicator" */, 21);
-            Assign(names + ((int)(_text + 53488 /* "m" */)[0] - 32) * 32, 32, _text + 140688 /* "Month" */, 5);
-            Assign(names + ((int)(_text + 53496 /* "n" */)[0] - 32) * 32, 32, _text + 250352 /* "Decimal Number" */, 14);
-            Assign(names + ((int)(_text + 53504 /* "o" */)[0] - 32) * 32, 32, _text + 250160 /* "UTC-Offset indicator" */, 20);
-            Assign(names + ((int)(_text + 53560 /* "s" */)[0] - 32) * 32, 32, _text + 250368 /* "Time System specification" */, 25);
-            Assign(names + ((int)(_text + 53568 /* "t" */)[0] - 32) * 32, 32, _text + 250400 /* "ISO Time Separator" */, 18);
-            Assign(names + ((int)(_text + 53608 /* "w" */)[0] - 32) * 32, 32, _text + 140744 /* "Weekday" */, 7);
-            Assign(names + ((int)(_text + 53632 /* "y" */)[0] - 32) * 32, 32, _text + 250424 /* "Day of Year" */, 11);
+            Assign(names + ((int)(__text + 480 /* "'" */)[0] - 32) * 32, 32, __text + 250040 /* "\"Year Abbreviation Mark\"" */, 24);
+            Assign(names + ((int)(__text + 54792 /* "," */)[0] - 32) * 32, 32, __text + 250072 /* "comma" */, 5);
+            Assign(names + ((int)(__text + 38184 /* "-" */)[0] - 32) * 32, 32, __text + 250080 /* "dash" */, 4);
+            Assign(names + ((int)(__text + 2680 /* "." */)[0] - 32) * 32, 32, __text + 250088 /* "period" */, 6);
+            Assign(names + ((int)(__text + 72056 /* "/" */)[0] - 32) * 32, 32, __text + 250096 /* "slash" */, 5);
+            Assign(names + ((int)(__text + 55760 /* ":" */)[0] - 32) * 32, 32, __text + 250104 /* "colon" */, 5);
+            Assign(names + ((int)(__text + 53376 /* "D" */)[0] - 32) * 32, 32, __text + 250112 /* "Day of Month" */, 12);
+            Assign(names + ((int)(__text + 64 /* "H" */)[0] - 32) * 32, 32, __text + 250128 /* "Hour" */, 4);
+            Assign(names + ((int)(__text + 112 /* "M" */)[0] - 32) * 32, 32, __text + 250136 /* "Minute" */, 6);
+            Assign(names + ((int)(__text + 120 /* "N" */)[0] - 32) * 32, 32, __text + 250144 /* "AM/PM indicator" */, 15);
+            Assign(names + ((int)(__text + 53512 /* "O" */)[0] - 32) * 32, 32, __text + 250160 /* "UTC-Offset indicator" */, 20);
+            Assign(names + ((int)(__text + 136 /* "S" */)[0] - 32) * 32, 32, __text + 250184 /* "Second" */, 6);
+            Assign(names + ((int)(__text + 53640 /* "Y" */)[0] - 32) * 32, 32, __text + 250192 /* "Year" */, 4);
+            Assign(names + ((int)(__text + 53656 /* "Z" */)[0] - 32) * 32, 32, __text + 250200 /* "Time-Zone indicator" */, 19);
+            Assign(names + ((int)(__text + 86000 /* "[" */)[0] - 32) * 32, 32, __text + 250224 /* "Left Parenthesis" */, 16);
+            Assign(names + ((int)(__text + 85992 /* "]" */)[0] - 32) * 32, 32, __text + 250248 /* "Right Parenthesis" */, 17);
+            Assign(names + ((int)(__text + 53344 /* "b" */)[0] - 32) * 32, 32, __text + 250272 /* "White Space" */, 11);
+            Assign(names + ((int)(__text + 53368 /* "d" */)[0] - 32) * 32, 32, __text + 250288 /* "Day-of-Year indicator" */, 21);
+            Assign(names + ((int)(__text + 53384 /* "e" */)[0] - 32) * 32, 32, __text + 250312 /* "Era" */, 3);
+            Assign(names + ((int)(__text + 53432 /* "i" */)[0] - 32) * 32, 32, __text + 250320 /* "Integer" */, 7);
+            Assign(names + ((int)(__text + 53448 /* "j" */)[0] - 32) * 32, 32, __text + 250328 /* "Julian Date indicator" */, 21);
+            Assign(names + ((int)(__text + 53488 /* "m" */)[0] - 32) * 32, 32, __text + 140688 /* "Month" */, 5);
+            Assign(names + ((int)(__text + 53496 /* "n" */)[0] - 32) * 32, 32, __text + 250352 /* "Decimal Number" */, 14);
+            Assign(names + ((int)(__text + 53504 /* "o" */)[0] - 32) * 32, 32, __text + 250160 /* "UTC-Offset indicator" */, 20);
+            Assign(names + ((int)(__text + 53560 /* "s" */)[0] - 32) * 32, 32, __text + 250368 /* "Time System specification" */, 25);
+            Assign(names + ((int)(__text + 53568 /* "t" */)[0] - 32) * 32, 32, __text + 250400 /* "ISO Time Separator" */, 18);
+            Assign(names + ((int)(__text + 53608 /* "w" */)[0] - 32) * 32, 32, __text + 140744 /* "Weekday" */, 7);
+            Assign(names + ((int)(__text + 53632 /* "y" */)[0] - 32) * 32, 32, __text + 250424 /* "Day of Year" */, 11);
 
-            Assign(mnmrk, 12, _text + 140696 /* "month" */, 5);
-            Assign(mnmrk + 1 * 12, 12, _text + 140680 /* "MONTH" */, 5);
-            Assign(mnmrk + 2 * 12, 12, _text + 140688 /* "Month" */, 5);
-            Assign(mnmrk + 3 * 12, 12, _text + 140672 /* "mon" */, 3);
-            Assign(mnmrk + 4 * 12, 12, _text + 140656 /* "MON" */, 3);
-            Assign(mnmrk + 5 * 12, 12, _text + 140664 /* "Mon" */, 3);
+            Assign(mnmrk, 12, __text + 140696 /* "month" */, 5);
+            Assign(mnmrk + 1 * 12, 12, __text + 140680 /* "MONTH" */, 5);
+            Assign(mnmrk + 2 * 12, 12, __text + 140688 /* "Month" */, 5);
+            Assign(mnmrk + 3 * 12, 12, __text + 140672 /* "mon" */, 3);
+            Assign(mnmrk + 4 * 12, 12, __text + 140656 /* "MON" */, 3);
+            Assign(mnmrk + 5 * 12, 12, __text + 140664 /* "Mon" */, 3);
 
-            Assign(wkday, 12, _text + 140752 /* "weekday" */, 7);
-            Assign(wkday + 1 * 12, 12, _text + 140736 /* "WEEKDAY" */, 7);
-            Assign(wkday + 2 * 12, 12, _text + 140744 /* "Weekday" */, 7);
-            Assign(wkday + 3 * 12, 12, _text + 140728 /* "wkd" */, 3);
-            Assign(wkday + 4 * 12, 12, _text + 140712 /* "WKD" */, 3);
-            Assign(wkday + 5 * 12, 12, _text + 140720 /* "Wkd" */, 3);
+            Assign(wkday, 12, __text + 140752 /* "weekday" */, 7);
+            Assign(wkday + 1 * 12, 12, __text + 140736 /* "WEEKDAY" */, 7);
+            Assign(wkday + 2 * 12, 12, __text + 140744 /* "Weekday" */, 7);
+            Assign(wkday + 3 * 12, 12, __text + 140728 /* "wkd" */, 3);
+            Assign(wkday + 4 * 12, 12, __text + 140712 /* "WKD" */, 3);
+            Assign(wkday + 5 * 12, 12, __text + 140720 /* "Wkd" */, 3);
 
             //
             // Length of the items Month, Mon, weekday, wkd
@@ -2084,469 +2084,469 @@ public unsafe partial class SpiceLib
             // Tokens beginning with ' '
             //
             i_value = i_value + 1;
-            f[(int)(_text + 488 /* " " */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 488 /* " " */, 1);
+            f[(int)(__text + 488 /* " " */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 488 /* " " */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'b';
-            l[(int)(_text + 488 /* " " */)[0] - 32] = i_value;
+            l[(int)(__text + 488 /* " " */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with '('
             //
             i_value = i_value + 1;
-            f[(int)(_text + 96640 /* "(" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 96640 /* "(" */, 1);
+            f[(int)(__text + 96640 /* "(" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 96640 /* "(" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'[';
-            l[(int)(_text + 96640 /* "(" */)[0] - 32] = i_value;
+            l[(int)(__text + 96640 /* "(" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with ')'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 96648 /* ")" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 96648 /* ")" */, 1);
+            f[(int)(__text + 96648 /* ")" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 96648 /* ")" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)']';
-            l[(int)(_text + 96648 /* ")" */)[0] - 32] = i_value;
+            l[(int)(__text + 96648 /* ")" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with ','
             //
             i_value = i_value + 1;
-            f[(int)(_text + 54792 /* "," */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 54792 /* "," */, 1);
+            f[(int)(__text + 54792 /* "," */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 54792 /* "," */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)',';
-            l[(int)(_text + 54792 /* "," */)[0] - 32] = i_value;
+            l[(int)(__text + 54792 /* "," */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with '-'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 38184 /* "-" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 38184 /* "-" */, 1);
+            f[(int)(__text + 38184 /* "-" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 38184 /* "-" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'-';
-            l[(int)(_text + 38184 /* "-" */)[0] - 32] = i_value;
+            l[(int)(__text + 38184 /* "-" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with '.'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 2680 /* "." */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 2680 /* "." */, 1);
+            f[(int)(__text + 2680 /* "." */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 2680 /* "." */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'.';
-            l[(int)(_text + 2680 /* "." */)[0] - 32] = i_value;
+            l[(int)(__text + 2680 /* "." */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with '/'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 72056 /* "/" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250440 /* "//" */, 2);
+            f[(int)(__text + 72056 /* "/" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250440 /* "//" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'d';
-            l[(int)(_text + 72056 /* "/" */)[0] - 32] = i_value;
+            l[(int)(__text + 72056 /* "/" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 72056 /* "/" */, 1);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 72056 /* "/" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'/';
-            l[(int)(_text + 72056 /* "/" */)[0] - 32] = i_value;
+            l[(int)(__text + 72056 /* "/" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with ':'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 55760 /* ":" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 128056 /* "::" */, 2);
+            f[(int)(__text + 55760 /* ":" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 128056 /* "::" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'d';
-            l[(int)(_text + 55760 /* ":" */)[0] - 32] = i_value;
+            l[(int)(__text + 55760 /* ":" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 55760 /* ":" */, 1);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 55760 /* ":" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)':';
-            l[(int)(_text + 55760 /* ":" */)[0] - 32] = i_value;
+            l[(int)(__text + 55760 /* ":" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'A'
             //
             i_value = i_value + 1;
-            f[(int)_text /* "A" */[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 56208 /* "A.D." */, 4);
+            f[(int)__text /* "A" */[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 56208 /* "A.D." */, 4);
             width[i_value - 1] = 4;
             *(@class + (i_value - 1)) = (byte)'e';
-            l[(int)_text /* "A" */[0] - 32] = i_value;
+            l[(int)__text /* "A" */[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250448 /* "AD" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250448 /* "AD" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'e';
-            l[(int)_text /* "A" */[0] - 32] = i_value;
+            l[(int)__text /* "A" */[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 55736 /* "A.M." */, 4);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 55736 /* "A.M." */, 4);
             width[i_value - 1] = 4;
             *(@class + (i_value - 1)) = (byte)'N';
-            l[(int)_text /* "A" */[0] - 32] = i_value;
+            l[(int)__text /* "A" */[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250456 /* "AM" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250456 /* "AM" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'N';
-            l[(int)_text /* "A" */[0] - 32] = i_value;
+            l[(int)__text /* "A" */[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250464 /* "APRIL" */, 5);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250464 /* "APRIL" */, 5);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)_text /* "A" */[0] - 32] = i_value;
+            l[(int)__text /* "A" */[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250472 /* "AUGUST" */, 6);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250472 /* "AUGUST" */, 6);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)_text /* "A" */[0] - 32] = i_value;
+            l[(int)__text /* "A" */[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'B'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53352 /* "B" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 56216 /* "B.C." */, 4);
+            f[(int)(__text + 53352 /* "B" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 56216 /* "B.C." */, 4);
             width[i_value - 1] = 4;
             *(@class + (i_value - 1)) = (byte)'e';
-            l[(int)(_text + 53352 /* "B" */)[0] - 32] = i_value;
+            l[(int)(__text + 53352 /* "B" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250480 /* "BC" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250480 /* "BC" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'e';
-            l[(int)(_text + 53352 /* "B" */)[0] - 32] = i_value;
+            l[(int)(__text + 53352 /* "B" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'C'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 2280 /* "C" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139640 /* "CDT" */, 3);
+            f[(int)(__text + 2280 /* "C" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139640 /* "CDT" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 2280 /* "C" */)[0] - 32] = i_value;
+            l[(int)(__text + 2280 /* "C" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139632 /* "CST" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139632 /* "CST" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 2280 /* "C" */)[0] - 32] = i_value;
+            l[(int)(__text + 2280 /* "C" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'D'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53376 /* "D" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250488 /* "DECEMBER" */, 8);
+            f[(int)(__text + 53376 /* "D" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250488 /* "DECEMBER" */, 8);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 53376 /* "D" */)[0] - 32] = i_value;
+            l[(int)(__text + 53376 /* "D" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250504 /* "D+" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250504 /* "D+" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'E';
-            l[(int)(_text + 53376 /* "D" */)[0] - 32] = i_value;
+            l[(int)(__text + 53376 /* "D" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250512 /* "D-" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250512 /* "D-" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'E';
-            l[(int)(_text + 53376 /* "D" */)[0] - 32] = i_value;
+            l[(int)(__text + 53376 /* "D" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 53376 /* "D" */, 1);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 53376 /* "D" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'E';
-            l[(int)(_text + 53376 /* "D" */)[0] - 32] = i_value;
+            l[(int)(__text + 53376 /* "D" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'E'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53392 /* "E" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139624 /* "EDT" */, 3);
+            f[(int)(__text + 53392 /* "E" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139624 /* "EDT" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 53392 /* "E" */)[0] - 32] = i_value;
+            l[(int)(__text + 53392 /* "E" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139616 /* "EST" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139616 /* "EST" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 53392 /* "E" */)[0] - 32] = i_value;
+            l[(int)(__text + 53392 /* "E" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 39464 /* "E+" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 39464 /* "E+" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'E';
-            l[(int)(_text + 53392 /* "E" */)[0] - 32] = i_value;
+            l[(int)(__text + 53392 /* "E" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 39472 /* "E-" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 39472 /* "E-" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'E';
-            l[(int)(_text + 53392 /* "E" */)[0] - 32] = i_value;
+            l[(int)(__text + 53392 /* "E" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 53392 /* "E" */, 1);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 53392 /* "E" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'E';
-            l[(int)(_text + 53392 /* "E" */)[0] - 32] = i_value;
+            l[(int)(__text + 53392 /* "E" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'F'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 96 /* "F" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250520 /* "FEBRUARY" */, 8);
+            f[(int)(__text + 96 /* "F" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250520 /* "FEBRUARY" */, 8);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 96 /* "F" */)[0] - 32] = i_value;
+            l[(int)(__text + 96 /* "F" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250536 /* "FRIDAY" */, 6);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250536 /* "FRIDAY" */, 6);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 96 /* "F" */)[0] - 32] = i_value;
+            l[(int)(__text + 96 /* "F" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'J'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53456 /* "J" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250544 /* "JANUARY" */, 7);
+            f[(int)(__text + 53456 /* "J" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250544 /* "JANUARY" */, 7);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 53456 /* "J" */)[0] - 32] = i_value;
+            l[(int)(__text + 53456 /* "J" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 56096 /* "JD" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 56096 /* "JD" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'j';
-            l[(int)(_text + 53456 /* "J" */)[0] - 32] = i_value;
+            l[(int)(__text + 53456 /* "J" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250552 /* "JULY" */, 4);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250552 /* "JULY" */, 4);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 53456 /* "J" */)[0] - 32] = i_value;
+            l[(int)(__text + 53456 /* "J" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250560 /* "JUNE" */, 4);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250560 /* "JUNE" */, 4);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 53456 /* "J" */)[0] - 32] = i_value;
+            l[(int)(__text + 53456 /* "J" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'M'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 112 /* "M" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250568 /* "MARCH" */, 5);
+            f[(int)(__text + 112 /* "M" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250568 /* "MARCH" */, 5);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 112 /* "M" */)[0] - 32] = i_value;
+            l[(int)(__text + 112 /* "M" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 55800 /* "MAY" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 55800 /* "MAY" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 112 /* "M" */)[0] - 32] = i_value;
+            l[(int)(__text + 112 /* "M" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139656 /* "MDT" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139656 /* "MDT" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 112 /* "M" */)[0] - 32] = i_value;
+            l[(int)(__text + 112 /* "M" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250576 /* "MONDAY" */, 6);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250576 /* "MONDAY" */, 6);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 112 /* "M" */)[0] - 32] = i_value;
+            l[(int)(__text + 112 /* "M" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139648 /* "MST" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139648 /* "MST" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 112 /* "M" */)[0] - 32] = i_value;
+            l[(int)(__text + 112 /* "M" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'N'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 120 /* "N" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250584 /* "NOVEMBER" */, 8);
+            f[(int)(__text + 120 /* "N" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250584 /* "NOVEMBER" */, 8);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 120 /* "N" */)[0] - 32] = i_value;
+            l[(int)(__text + 120 /* "N" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'O'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53512 /* "O" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250600 /* "OCTOBER" */, 7);
+            f[(int)(__text + 53512 /* "O" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250600 /* "OCTOBER" */, 7);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 53512 /* "O" */)[0] - 32] = i_value;
+            l[(int)(__text + 53512 /* "O" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'P'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53528 /* "P" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 55744 /* "P.M." */, 4);
+            f[(int)(__text + 53528 /* "P" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 55744 /* "P.M." */, 4);
             width[i_value - 1] = 4;
             *(@class + (i_value - 1)) = (byte)'N';
-            l[(int)(_text + 53528 /* "P" */)[0] - 32] = i_value;
+            l[(int)(__text + 53528 /* "P" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139672 /* "PDT" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139672 /* "PDT" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 53528 /* "P" */)[0] - 32] = i_value;
+            l[(int)(__text + 53528 /* "P" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 3296 /* "PM" */, 2);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 3296 /* "PM" */, 2);
             width[i_value - 1] = 2;
             *(@class + (i_value - 1)) = (byte)'N';
-            l[(int)(_text + 53528 /* "P" */)[0] - 32] = i_value;
+            l[(int)(__text + 53528 /* "P" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 139664 /* "PST" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 139664 /* "PST" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'Z';
-            l[(int)(_text + 53528 /* "P" */)[0] - 32] = i_value;
+            l[(int)(__text + 53528 /* "P" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'S'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 136 /* "S" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250608 /* "SATURDAY" */, 8);
+            f[(int)(__text + 136 /* "S" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250608 /* "SATURDAY" */, 8);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 136 /* "S" */)[0] - 32] = i_value;
+            l[(int)(__text + 136 /* "S" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250624 /* "SEPTEMBER" */, 9);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250624 /* "SEPTEMBER" */, 9);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'m';
-            l[(int)(_text + 136 /* "S" */)[0] - 32] = i_value;
+            l[(int)(__text + 136 /* "S" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250640 /* "SUNDAY" */, 6);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250640 /* "SUNDAY" */, 6);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 136 /* "S" */)[0] - 32] = i_value;
+            l[(int)(__text + 136 /* "S" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'T'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53576 /* "T" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 8264 /* "TDB" */, 3);
+            f[(int)(__text + 53576 /* "T" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 8264 /* "TDB" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'s';
-            l[(int)(_text + 53576 /* "T" */)[0] - 32] = i_value;
+            l[(int)(__text + 53576 /* "T" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 98432 /* "TDT" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 98432 /* "TDT" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'s';
-            l[(int)(_text + 53576 /* "T" */)[0] - 32] = i_value;
+            l[(int)(__text + 53576 /* "T" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250648 /* "THURSDAY" */, 8);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250648 /* "THURSDAY" */, 8);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 53576 /* "T" */)[0] - 32] = i_value;
+            l[(int)(__text + 53576 /* "T" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250664 /* "TUESDAY" */, 7);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250664 /* "TUESDAY" */, 7);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 53576 /* "T" */)[0] - 32] = i_value;
+            l[(int)(__text + 53576 /* "T" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 53576 /* "T" */, 1);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 53576 /* "T" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'t';
-            l[(int)(_text + 53576 /* "T" */)[0] - 32] = i_value;
+            l[(int)(__text + 53576 /* "T" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'U'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 472 /* "U" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250672 /* "UTC+" */, 4);
+            f[(int)(__text + 472 /* "U" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250672 /* "UTC+" */, 4);
             width[i_value - 1] = 4;
             *(@class + (i_value - 1)) = (byte)'O';
-            l[(int)(_text + 472 /* "U" */)[0] - 32] = i_value;
+            l[(int)(__text + 472 /* "U" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250680 /* "UTC-" */, 4);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250680 /* "UTC-" */, 4);
             width[i_value - 1] = 4;
             *(@class + (i_value - 1)) = (byte)'o';
-            l[(int)(_text + 472 /* "U" */)[0] - 32] = i_value;
+            l[(int)(__text + 472 /* "U" */)[0] - 32] = i_value;
 
             i_value = i_value + 1;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 37096 /* "UTC" */, 3);
+            Assign(recog + (i_value - 1) * 12, 12, __text + 37096 /* "UTC" */, 3);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'s';
-            l[(int)(_text + 472 /* "U" */)[0] - 32] = i_value;
+            l[(int)(__text + 472 /* "U" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with ''''
             //
             i_value = i_value + 1;
-            f[(int)(_text + 480 /* "'" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 480 /* "'" */, 1);
+            f[(int)(__text + 480 /* "'" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 480 /* "'" */, 1);
             width[i_value - 1] = 1;
-            *(@class + (i_value - 1)) = *(_text + 480 /* "'" */);
-            l[(int)(_text + 480 /* "'" */)[0] - 32] = i_value;
+            *(@class + (i_value - 1)) = *(__text + 480 /* "'" */);
+            l[(int)(__text + 480 /* "'" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'W'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53616 /* "W" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 250688 /* "WEDNESDAY" */, 9);
+            f[(int)(__text + 53616 /* "W" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 250688 /* "WEDNESDAY" */, 9);
             width[i_value - 1] = 3;
             *(@class + (i_value - 1)) = (byte)'w';
-            l[(int)(_text + 53616 /* "W" */)[0] - 32] = i_value;
+            l[(int)(__text + 53616 /* "W" */)[0] - 32] = i_value;
 
             //
             // Tokens beginning with 'Z'
             //
             i_value = i_value + 1;
-            f[(int)(_text + 53656 /* "Z" */)[0] - 32] = i_value;
-            Assign(recog + (i_value - 1) * 12, 12, _text + 53656 /* "Z" */, 1);
+            f[(int)(__text + 53656 /* "Z" */)[0] - 32] = i_value;
+            Assign(recog + (i_value - 1) * 12, 12, __text + 53656 /* "Z" */, 1);
             width[i_value - 1] = 1;
             *(@class + (i_value - 1)) = (byte)'x';
-            l[(int)(_text + 53656 /* "Z" */)[0] - 32] = i_value;
+            l[(int)(__text + 53656 /* "Z" */)[0] - 32] = i_value;
         }
 
         //
         // If the input string is blank, return with an error message.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
-            Assign(error, error_len, _text + 250704 /* "The input time string is blank." */, 31);
+            Assign(error, error_len, __text + 250704 /* "The input time string is blank." */, 31);
             zztokns = no ? 1 : 0;
             *blank = blank_value;
             *from = from_value;
@@ -2572,9 +2572,9 @@ public unsafe partial class SpiceLib
         // apart the string.
         //
         *did = no ? 1 : 0;
-        Assign(error, error_len, _text + 488 /* " " */, 1);
-        Assign(rep, 64, _text + 488 /* " " */, 1);
-        Assign(pictur, 320, _text + 488 /* " " */, 1);
+        Assign(error, error_len, __text + 488 /* " " */, 1);
+        Assign(rep, 64, __text + 488 /* " " */, 1);
+        Assign(pictur, 320, __text + 488 /* " " */, 1);
         *size = 0;
         next_value = 1;
         pnext_value = 1;
@@ -2675,7 +2675,7 @@ public unsafe partial class SpiceLib
 
                 if (put_value > maxtkn)
                 {
-                    ZZTKNERR(tknerr, 320, @string, string_len, _text + 488 /* " " */, 1, error, error_len, &zztokns);
+                    ZZTKNERR(tknerr, 320, @string, string_len, __text + 488 /* " " */, 1, error, error_len, &zztokns);
                     *blank = blank_value;
                     *from = from_value;
                     *i = i_value;
@@ -2716,7 +2716,7 @@ public unsafe partial class SpiceLib
 
                 if (pto_value > piclen)
                 {
-                    ZZTKNERR(picerr, 320, @string, string_len, _text + 488 /* " " */, 1, error, error_len, &zztokns);
+                    ZZTKNERR(picerr, 320, @string, string_len, __text + 488 /* " " */, 1, error, error_len, &zztokns);
                     *blank = blank_value;
                     *from = from_value;
                     *i = i_value;
@@ -2751,7 +2751,7 @@ public unsafe partial class SpiceLib
 
                 if (put_value > maxtkn)
                 {
-                    ZZTKNERR(tknerr, 320, @string, string_len, _text + 250736 /* "<TAB>" */, 5, error, error_len, &zztokns);
+                    ZZTKNERR(tknerr, 320, @string, string_len, __text + 250736 /* "<TAB>" */, 5, error, error_len, &zztokns);
                     *blank = blank_value;
                     *from = from_value;
                     *i = i_value;
@@ -2780,7 +2780,7 @@ public unsafe partial class SpiceLib
 
                 if (pto_value > piclen)
                 {
-                    ZZTKNERR(picerr, 320, @string, string_len, _text + 250736 /* "<TAB>" */, 5, error, error_len, &zztokns);
+                    ZZTKNERR(picerr, 320, @string, string_len, __text + 250736 /* "<TAB>" */, 5, error, error_len, &zztokns);
                     *blank = blank_value;
                     *from = from_value;
                     *i = i_value;
@@ -2801,7 +2801,7 @@ public unsafe partial class SpiceLib
                 }
 
                 pnext_value = pto_value + 1;
-                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, _text + 488 /* " " */, 1);
+                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, __text + 488 /* " " */, 1);
                 pbegs[put_value - 1] = pfrom_value;
                 pends[put_value - 1] = pfrom_value;
             }
@@ -2814,7 +2814,7 @@ public unsafe partial class SpiceLib
                 Assign(error, error_len, @string, string_len);
 
                 *next = next_value;
-                ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, next, error, error_len);
+                ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, next, error, error_len);
                 next_value = *next;
 
                 //
@@ -2826,13 +2826,13 @@ public unsafe partial class SpiceLib
                     *(error + next_value + 1 - 1) = (byte)'>';
                 }
 
-                PREFIX(_text + 250744 /* "There is a non-printing, non-tab character (ASCII #) at position # of the time string: " */, 87, Arg(&_i1, 1), error, error_len);
+                PREFIX(__text + 250744 /* "There is a non-printing, non-tab character (ASCII #) at position # of the time string: " */, 87, Arg(&__i1, 1), error, error_len);
 
                 *item = item_value;
-                REPMI(error, error_len, _text + 992 /* "#" */, 1, item, error, error_len);
+                REPMI(error, error_len, __text + 992 /* "#" */, 1, item, error, error_len);
                 item_value = *item;
                 *next = next_value;
-                REPMI(error, error_len, _text + 992 /* "#" */, 1, next, error, error_len);
+                REPMI(error, error_len, __text + 992 /* "#" */, 1, next, error, error_len);
                 next_value = *next;
 
                 zztokns = no ? 1 : 0;
@@ -2876,7 +2876,7 @@ public unsafe partial class SpiceLib
                     *to = from_value + *w - 1;
 
                     *from = from_value;
-                    got_value = SAMSBI(@string, string_len, from, to, recog + (i_value - 1) * 12, 12, Arg(&_i1, 1), w) ? 1 : 0;
+                    got_value = SAMSBI(@string, string_len, from, to, recog + (i_value - 1) * 12, 12, Arg(&__i1, 1), w) ? 1 : 0;
                     from_value = *from;
 
                     if (got_value != 0)
@@ -3012,11 +3012,11 @@ public unsafe partial class SpiceLib
 
                             if (*(@string + from_value - 1) == *@this)
                             {
-                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, _text + 140872 /* "ERA" */, 3);
+                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, __text + 140872 /* "ERA" */, 3);
                             }
                             else
                             {
-                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, _text + 140880 /* "era" */, 3);
+                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, __text + 140880 /* "era" */, 3);
                             }
                         }
                         else if (*(@class + (i_value - 1)) == 'N')
@@ -3048,11 +3048,11 @@ public unsafe partial class SpiceLib
                             pnext_value = pto_value + 1;
                             if (*(@string + from_value - 1) == *@this)
                             {
-                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, _text + 140888 /* "AMPM" */, 4);
+                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, __text + 140888 /* "AMPM" */, 4);
                             }
                             else
                             {
-                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, _text + 140896 /* "ampm" */, 4);
+                                Assign(pictur + pfrom_value - 1, pto_value - pfrom_value + 1, __text + 140896 /* "ampm" */, 4);
                             }
 
                             *ampm = 1;
@@ -3138,15 +3138,15 @@ public unsafe partial class SpiceLib
                 {
                     Assign(error, error_len, @string, string_len);
 
-                    ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, from_value + 1), error, error_len);
+                    ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, from_value + 1), error, error_len);
                     *from = from_value;
-                    ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, from, error, error_len);
+                    ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, from, error, error_len);
                     from_value = *from;
 
-                    PREFIX(_text + 250832 /* "The input string contains an unrecognizable substring beginning at the character marked by <#>: \"" */, 97, Arg(&_i1, 0), error, error_len);
-                    SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+                    PREFIX(__text + 250832 /* "The input string contains an unrecognizable substring beginning at the character marked by <#>: \"" */, 97, Arg(&__i1, 0), error, error_len);
+                    SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
 
-                    REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + from_value - 1, 1, error, error_len);
+                    REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + from_value - 1, 1, error, error_len);
                     zztokns = no ? 1 : 0;
                     *blank = blank_value;
                     *from = from_value;
@@ -3193,46 +3193,46 @@ public unsafe partial class SpiceLib
     // $Procedure ZZUNPCK ( Private, Time --- Unpack a time string )
     public bool ZZUNPCK(byte* @string, int string_len, int* yabbrv, double* tvec, int* e, byte* transl, int transl_len, byte* pic, int pic_len, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool no = false;
         const bool yes = true;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        int* pbegs = (int*)(_state + 580);
-        int* pends = (int*)(_state + 836);
-        byte* pictur = _state + 1096;
-        byte* names = _state + 1416;
-        byte* messge = _state + 4488;
-        byte* month = _state + 5448;
-        byte* months = _state + 5451;
-        double* hms = (double*)(_state + 5488);
-        int* i = (int*)(_state + 5524);
-        int* item = (int*)(_state + 5528);
-        int* j = (int*)(_state + 5532);
-        int* k = (int*)(_state + 5536);
-        int* p1 = (int*)(_state + 5552);
-        int* p2 = (int*)(_state + 5556);
-        int* ptr = (int*)(_state + 5560);
-        int* njd = (int*)(_state + 5580);
-        int* nyear = (int*)(_state + 5604);
-        int* nmon = (int*)(_state + 5608);
-        int* nday = (int*)(_state + 5612);
-        int* nhour = (int*)(_state + 5616);
-        int* nmin = (int*)(_state + 5620);
-        int* nsec = (int*)(_state + 5624);
-        int* ndoy = (int*)(_state + 5628);
-        int* value = (int*)(_state + 5632);
-        int* ampm = (int*)(_state + 7768);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        int* pbegs = (int*)(__state + 580);
+        int* pends = (int*)(__state + 836);
+        byte* pictur = __state + 1096;
+        byte* names = __state + 1416;
+        byte* messge = __state + 4488;
+        byte* month = __state + 5448;
+        byte* months = __state + 5451;
+        double* hms = (double*)(__state + 5488);
+        int* i = (int*)(__state + 5524);
+        int* item = (int*)(__state + 5528);
+        int* j = (int*)(__state + 5532);
+        int* k = (int*)(__state + 5536);
+        int* p1 = (int*)(__state + 5552);
+        int* p2 = (int*)(__state + 5556);
+        int* ptr = (int*)(__state + 5560);
+        int* njd = (int*)(__state + 5580);
+        int* nyear = (int*)(__state + 5604);
+        int* nmon = (int*)(__state + 5608);
+        int* nday = (int*)(__state + 5612);
+        int* nhour = (int*)(__state + 5616);
+        int* nmin = (int*)(__state + 5620);
+        int* nsec = (int*)(__state + 5624);
+        int* ndoy = (int*)(__state + 5628);
+        int* value = (int*)(__state + 5632);
+        int* ampm = (int*)(__state + 7768);
         int zzunpck = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int yabbrv_value = *yabbrv;
         int e_value = *e;
@@ -3440,7 +3440,7 @@ public unsafe partial class SpiceLib
         ndoy_value = 0;
         njd_value = 0;
         e_value = 0;
-        Assign(transl, transl_len, _text + 488 /* " " */, 1);
+        Assign(transl, transl_len, __text + 488 /* " " */, 1);
 
         hms[0] = 0.0;
         hms[1] = 0.0;
@@ -3459,10 +3459,10 @@ public unsafe partial class SpiceLib
                 // A non-printing character found in REP. This is
                 // an error.
                 //
-                Assign(error, error_len, _text + 250936 /* "A character at location #1 does not have ASCII value [32,126] for REP string." */, 77);
+                Assign(error, error_len, __text + 250936 /* "A character at location #1 does not have ASCII value [32,126] for REP string." */, 77);
 
                 *i = i_value;
-                REPMI(error, error_len, _text + 24184 /* "#1" */, 2, i, error, error_len);
+                REPMI(error, error_len, __text + 24184 /* "#1" */, 2, i, error, error_len);
                 i_value = *i;
 
                 //
@@ -3491,7 +3491,7 @@ public unsafe partial class SpiceLib
             j_value = begs[i_value - 1];
             k_value = ends[i_value - 1];
 
-            if (item_value == (int)(_text + 53640 /* "Y" */)[0])
+            if (item_value == (int)(__text + 53640 /* "Y" */)[0])
             {
                 nyear_value = nyear_value + 1;
                 e_value = e_value + 1;
@@ -3499,50 +3499,50 @@ public unsafe partial class SpiceLib
 
                 if (yabbrv_value != 0)
                 {
-                    ZZREPSUB(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140648 /* "YR" */, 2, pictur, 320);
+                    ZZREPSUB(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140648 /* "YR" */, 2, pictur, 320);
                 }
                 else
                 {
-                    ZZREPSUB(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140640 /* "YYYY" */, 4, pictur, 320);
+                    ZZREPSUB(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140640 /* "YYYY" */, 4, pictur, 320);
                 }
             }
-            else if (item_value == (int)(_text + 53488 /* "m" */)[0])
+            else if (item_value == (int)(__text + 53488 /* "m" */)[0])
             {
                 nmon_value = nmon_value + 1;
                 e_value = e_value + 1;
 
                 UCASE(@string + j_value - 1, k_value - j_value + 1, month, 3);
-                value_value = ISRCHC(month, 3, Arg(&_i1, 12), months, 3);
+                value_value = ISRCHC(month, 3, Arg(&__i1, 12), months, 3);
 
                 if (value_value == 0)
                 {
                     NPARSD(@string + j_value - 1, k_value - j_value + 1, &tvec[1], error, error_len, ptr);
-                    ZZREPSUB(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 18104 /* "MM" */, 2, pictur, 320);
+                    ZZREPSUB(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 18104 /* "MM" */, 2, pictur, 320);
                 }
                 else
                 {
                     tvec[1] = (double)value_value;
                 }
             }
-            else if (item_value == (int)(_text + 53376 /* "D" */)[0])
+            else if (item_value == (int)(__text + 53376 /* "D" */)[0])
             {
                 nday_value = nday_value + 1;
                 e_value = e_value + 1;
 
                 NPARSD(@string + j_value - 1, k_value - j_value + 1, &tvec[2], error, error_len, ptr);
 
-                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140760 /* "DD" */, 2, @string + j_value - 1, k_value - j_value + 1);
+                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140760 /* "DD" */, 2, @string + j_value - 1, k_value - j_value + 1);
             }
-            else if (item_value == (int)(_text + 53632 /* "y" */)[0])
+            else if (item_value == (int)(__text + 53632 /* "y" */)[0])
             {
                 ndoy_value = ndoy_value + 1;
                 e_value = e_value + 1;
 
                 NPARSD(@string + j_value - 1, k_value - j_value + 1, &tvec[1], error, error_len, ptr);
 
-                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140704 /* "DOY" */, 3, @string + j_value - 1, k_value - j_value + 1);
+                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140704 /* "DOY" */, 3, @string + j_value - 1, k_value - j_value + 1);
             }
-            else if (item_value == (int)(_text + 64 /* "H" */)[0])
+            else if (item_value == (int)(__text + 64 /* "H" */)[0])
             {
                 nhour_value = nhour_value + 1;
                 e_value = e_value + 1;
@@ -3556,56 +3556,56 @@ public unsafe partial class SpiceLib
                 //
                 if (ampm_value != 0)
                 {
-                    ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140944 /* "AP" */, 2, @string + j_value - 1, k_value - j_value + 1);
+                    ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140944 /* "AP" */, 2, @string + j_value - 1, k_value - j_value + 1);
                 }
                 else
                 {
-                    ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140776 /* "HR" */, 2, @string + j_value - 1, k_value - j_value + 1);
+                    ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140776 /* "HR" */, 2, @string + j_value - 1, k_value - j_value + 1);
                 }
             }
-            else if (item_value == (int)(_text + 112 /* "M" */)[0])
+            else if (item_value == (int)(__text + 112 /* "M" */)[0])
             {
                 nmin_value = nmin_value + 1;
                 e_value = e_value + 1;
 
                 NPARSD(@string + j_value - 1, k_value - j_value + 1, &hms[1], error, error_len, ptr);
 
-                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140768 /* "MN" */, 2, @string + j_value - 1, k_value - j_value + 1);
+                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140768 /* "MN" */, 2, @string + j_value - 1, k_value - j_value + 1);
             }
-            else if (item_value == (int)(_text + 136 /* "S" */)[0])
+            else if (item_value == (int)(__text + 136 /* "S" */)[0])
             {
                 nsec_value = nsec_value + 1;
                 e_value = e_value + 1;
 
                 NPARSD(@string + j_value - 1, k_value - j_value + 1, &hms[2], error, error_len, ptr);
 
-                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140784 /* "SC" */, 2, @string + j_value - 1, k_value - j_value + 1);
+                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140784 /* "SC" */, 2, @string + j_value - 1, k_value - j_value + 1);
             }
-            else if (item_value == (int)(_text + 53456 /* "J" */)[0])
+            else if (item_value == (int)(__text + 53456 /* "J" */)[0])
             {
                 njd_value = njd_value + 1;
                 e_value = e_value + 1;
 
                 NPARSD(@string + j_value - 1, k_value - j_value + 1, &tvec[0], error, error_len, ptr);
 
-                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], _text + 140800 /* "JULIAND" */, 7, @string + j_value - 1, k_value - j_value + 1);
+                ZZMKPC(pictur, 320, &pbegs[i_value - 1], &pends[i_value - 1], __text + 140800 /* "JULIAND" */, 7, @string + j_value - 1, k_value - j_value + 1);
             }
-            else if (item_value == (int)(_text + 53432 /* "i" */)[0])
+            else if (item_value == (int)(__text + 53432 /* "i" */)[0])
             {
                 Assign(error, error_len, @string, string_len);
 
-                ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+                ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
                 *j = j_value;
-                ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+                ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
                 j_value = *j;
 
-                PREFIX(_text + 251016 /* "The meaning of the integer <#> could not be determined: '" */, 57, Arg(&_i1, 1), error, error_len);
-                SUFFIX(_text + 480 /* "'" */, 1, Arg(&_i1, 0), error, error_len);
+                PREFIX(__text + 251016 /* "The meaning of the integer <#> could not be determined: '" */, 57, Arg(&__i1, 1), error, error_len);
+                SUFFIX(__text + 480 /* "'" */, 1, Arg(&__i1, 0), error, error_len);
 
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, error, error_len);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, error, error_len);
 
                 e_value = 0;
-                Assign(pic, pic_len, _text + 488 /* " " */, 1);
+                Assign(pic, pic_len, __text + 488 /* " " */, 1);
                 zzunpck = no ? 1 : 0;
                 *e = e_value;
                 *i = i_value;
@@ -3625,21 +3625,21 @@ public unsafe partial class SpiceLib
                 *value = value_value;
                 return zzunpck != 0;
             }
-            else if (item_value == (int)(_text + 53496 /* "n" */)[0])
+            else if (item_value == (int)(__text + 53496 /* "n" */)[0])
             {
                 Assign(error, error_len, @string, string_len);
 
-                ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+                ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
                 *j = j_value;
-                ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+                ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
                 j_value = *j;
 
-                PREFIX(_text + 251080 /* "The meaning of the decimal number <#> could not be determined: " */, 63, Arg(&_i1, 1), error, error_len);
+                PREFIX(__text + 251080 /* "The meaning of the decimal number <#> could not be determined: " */, 63, Arg(&__i1, 1), error, error_len);
 
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, error, error_len);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, error, error_len);
 
                 e_value = 0;
-                Assign(pic, pic_len, _text + 488 /* " " */, 1);
+                Assign(pic, pic_len, __text + 488 /* " " */, 1);
                 zzunpck = no ? 1 : 0;
                 *e = e_value;
                 *i = i_value;
@@ -3663,16 +3663,16 @@ public unsafe partial class SpiceLib
             {
                 Assign(error, error_len, @string, string_len);
 
-                ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+                ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
                 *j = j_value;
-                ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+                ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
                 j_value = *j;
 
-                PREFIX(_text + 251144 /* "An unexpected # (\"#\") was encountered in the time string: " */, 58, Arg(&_i1, 1), error, error_len);
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, names + (item_value - 32) * 32, 32, error, error_len);
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, error, error_len);
+                PREFIX(__text + 251144 /* "An unexpected # (\"#\") was encountered in the time string: " */, 58, Arg(&__i1, 1), error, error_len);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, names + (item_value - 32) * 32, 32, error, error_len);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, error, error_len);
 
-                Assign(pic, pic_len, _text + 488 /* " " */, 1);
+                Assign(pic, pic_len, __text + 488 /* " " */, 1);
                 e_value = 0;
                 zzunpck = no ? 1 : 0;
                 *e = e_value;
@@ -3710,7 +3710,7 @@ public unsafe partial class SpiceLib
             tvec[4] = hms[1];
             tvec[5] = hms[2];
 
-            Assign(transl, transl_len, _text + 56112 /* "YMD" */, 3);
+            Assign(transl, transl_len, __text + 56112 /* "YMD" */, 3);
             zzunpck = yes ? 1 : 0;
             *e = e_value;
             *i = i_value;
@@ -3736,7 +3736,7 @@ public unsafe partial class SpiceLib
             tvec[3] = hms[1];
             tvec[4] = hms[2];
 
-            Assign(transl, transl_len, _text + 56160 /* "YD" */, 2);
+            Assign(transl, transl_len, __text + 56160 /* "YD" */, 2);
             zzunpck = yes ? 1 : 0;
             *e = e_value;
             *i = i_value;
@@ -3758,7 +3758,7 @@ public unsafe partial class SpiceLib
         }
         else if (nyear_value == 0 && nmon_value == 0 && nday_value == 0 && njd_value == 1 && ndoy_value == 0 && nhour_value <= 0 && nmin_value <= 0 && nsec_value <= 0)
         {
-            Assign(transl, transl_len, _text + 56096 /* "JD" */, 2);
+            Assign(transl, transl_len, __text + 56096 /* "JD" */, 2);
             zzunpck = yes ? 1 : 0;
             *e = e_value;
             *i = i_value;
@@ -3788,282 +3788,282 @@ public unsafe partial class SpiceLib
 
         if (nyear_value == 0 && nday_value == 0 && njd_value == 0 && ndoy_value == 0 && nhour_value == 0 && nmin_value == 0 && nsec_value == 0)
         {
-            Assign(error, error_len, _text + 251208 /* "No numeric components were supplied in the time string. " */, 56);
+            Assign(error, error_len, __text + 251208 /* "No numeric components were supplied in the time string. " */, 56);
         }
         else if (njd_value == 1)
         {
-            Assign(error, error_len, _text + 251272 /* "The string possesses calendar components in addition to Julian Date specifier. " */, 79);
+            Assign(error, error_len, __text + 251272 /* "The string possesses calendar components in addition to Julian Date specifier. " */, 79);
         }
         else if (njd_value > 1)
         {
-            Assign(error, error_len, _text + 251352 /* "There is more than one Julian Date specified in the epoch string. " */, 66);
+            Assign(error, error_len, __text + 251352 /* "There is more than one Julian Date specified in the epoch string. " */, 66);
         }
         else if (nyear_value == 0)
         {
-            Assign(error, error_len, _text + 251424 /* "The year associated with the calendar string \"#\" could not be identified. " */, 74);
+            Assign(error, error_len, __text + 251424 /* "The year associated with the calendar string \"#\" could not be identified. " */, 74);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
         }
         else if (nyear_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 251504 /* "Two substrings indicating a calendar year were identified in the input time string <#> and <#>: \"" */, 97);
+            Assign(messge, 320, __text + 251504 /* "Two substrings indicating a calendar year were identified in the input time string <#> and <#>: \"" */, 97);
 
-            p1_value = POS(rep, 64, _text + 53640 /* "Y" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 53640 /* "Y" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 53640 /* "Y" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 53640 /* "Y" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (nmon_value > 0 && ndoy_value > 0)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 251608 /* "Both a day of year and month were identified in the input string. \"" */, 67);
+            Assign(messge, 320, __text + 251608 /* "Both a day of year and month were identified in the input string. \"" */, 67);
 
-            p2_value = Math.Max(POS(rep, 64, _text + 53488 /* "m" */, 1, Arg(&_i1, 1)), POS(rep, 64, _text + 53632 /* "y" */, 1, Arg(&_i2, 1)));
+            p2_value = Math.Max(POS(rep, 64, __text + 53488 /* "m" */, 1, Arg(&__i1, 1)), POS(rep, 64, __text + 53632 /* "y" */, 1, Arg(&__i2, 1)));
 
-            p1_value = Math.Min(POS(rep, 64, _text + 53488 /* "m" */, 1, Arg(&_i1, 1)), POS(rep, 64, _text + 53632 /* "y" */, 1, Arg(&_i2, 1)));
+            p1_value = Math.Min(POS(rep, 64, __text + 53488 /* "m" */, 1, Arg(&__i1, 1)), POS(rep, 64, __text + 53632 /* "y" */, 1, Arg(&__i2, 1)));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (nmon_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 251680 /* "Two substrings indicating a calendar month were identified in the input time string <#> and <#>: \"" */, 98);
+            Assign(messge, 320, __text + 251680 /* "Two substrings indicating a calendar month were identified in the input time string <#> and <#>: \"" */, 98);
 
-            p1_value = POS(rep, 64, _text + 53488 /* "m" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 53488 /* "m" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 53488 /* "m" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 53488 /* "m" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (ndoy_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 251784 /* "Two substrings indicating a day of year were identified in the input time string <#> and <#>: \"" */, 95);
+            Assign(messge, 320, __text + 251784 /* "Two substrings indicating a day of year were identified in the input time string <#> and <#>: \"" */, 95);
 
-            p1_value = POS(rep, 64, _text + 53632 /* "y" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 53632 /* "y" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 53632 /* "y" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 53632 /* "y" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (nday_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 251880 /* "Two substrings indicating a day of month were identified in the input time string <#> and <#>: \"" */, 96);
+            Assign(messge, 320, __text + 251880 /* "Two substrings indicating a day of month were identified in the input time string <#> and <#>: \"" */, 96);
 
-            p1_value = POS(rep, 64, _text + 53376 /* "D" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 53376 /* "D" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 53376 /* "D" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 53376 /* "D" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (nhour_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 251984 /* "Two substrings representing an hour of the day were identified in the input time string <#> and <#>: \"" */, 102);
+            Assign(messge, 320, __text + 251984 /* "Two substrings representing an hour of the day were identified in the input time string <#> and <#>: \"" */, 102);
 
-            p1_value = POS(rep, 64, _text + 64 /* "H" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 64 /* "H" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 64 /* "H" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 64 /* "H" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (nmin_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 252088 /* "Two substrings representing minutes of the hour were identified in the input time string <#> and <#>: \"" */, 103);
+            Assign(messge, 320, __text + 252088 /* "Two substrings representing minutes of the hour were identified in the input time string <#> and <#>: \"" */, 103);
 
-            p1_value = POS(rep, 64, _text + 112 /* "M" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 112 /* "M" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 112 /* "M" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 112 /* "M" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (nsec_value > 1)
         {
             Assign(error, error_len, @string, string_len);
-            Assign(messge, 320, _text + 252192 /* "Two substrings representing seconds were identified in the input time string <#> and <#>: \"" */, 91);
+            Assign(messge, 320, __text + 252192 /* "Two substrings representing seconds were identified in the input time string <#> and <#>: \"" */, 91);
 
-            p1_value = POS(rep, 64, _text + 136 /* "S" */, 1, Arg(&_i1, 1));
-            p2_value = POS(rep, 64, _text + 136 /* "S" */, 1, Arg(&_i1, p1_value + 1));
+            p1_value = POS(rep, 64, __text + 136 /* "S" */, 1, Arg(&__i1, 1));
+            p2_value = POS(rep, 64, __text + 136 /* "S" */, 1, Arg(&__i1, p1_value + 1));
 
             j_value = begs[p2_value - 1];
             k_value = ends[p2_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
             j_value = begs[p1_value - 1];
             k_value = ends[p1_value - 1];
 
-            ZZINSSUB(error, error_len, _text + 1720 /* ">" */, 1, Arg(&_i1, k_value + 1), error, error_len);
+            ZZINSSUB(error, error_len, __text + 1720 /* ">" */, 1, Arg(&__i1, k_value + 1), error, error_len);
             *j = j_value;
-            ZZINSSUB(error, error_len, _text + 1712 /* "<" */, 1, j, error, error_len);
+            ZZINSSUB(error, error_len, __text + 1712 /* "<" */, 1, j, error, error_len);
             j_value = *j;
-            REPMC(messge, 320, _text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
+            REPMC(messge, 320, __text + 992 /* "#" */, 1, @string + j_value - 1, k_value - j_value + 1, messge, 320);
 
-            PREFIX(messge, 320, Arg(&_i1, 1), error, error_len);
-            SUFFIX(_text + 496 /* "\"" */, 1, Arg(&_i1, 0), error, error_len);
+            PREFIX(messge, 320, Arg(&__i1, 1), error, error_len);
+            SUFFIX(__text + 496 /* "\"" */, 1, Arg(&__i1, 0), error, error_len);
         }
         else if (ndoy_value == 0 && nmon_value == 0)
         {
-            Assign(error, error_len, _text + 252288 /* "Neither a month nor day of year could be identified in the input time string: \"#\" " */, 82);
+            Assign(error, error_len, __text + 252288 /* "Neither a month nor day of year could be identified in the input time string: \"#\" " */, 82);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
         }
         else if (nmon_value == 1 && nday_value == 0)
         {
-            Assign(error, error_len, _text + 252376 /* "A month was identified in the time string \"#\", but a day of month could not be identified. " */, 91);
+            Assign(error, error_len, __text + 252376 /* "A month was identified in the time string \"#\", but a day of month could not be identified. " */, 91);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
         }
         else if (nmon_value == 0 && nday_value == 1)
         {
-            Assign(error, error_len, _text + 252472 /* "A day of month was identified in the time string \"#\", but the month it belongs to could not be identified. " */, 107);
+            Assign(error, error_len, __text + 252472 /* "A day of month was identified in the time string \"#\", but the month it belongs to could not be identified. " */, 107);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
         }
         else if (nmin_value > nhour_value)
         {
-            Assign(error, error_len, _text + 252584 /* "A minutes components of the time  was identified in the time string \"#\", but the hours component could not be identified. " */, 122);
+            Assign(error, error_len, __text + 252584 /* "A minutes components of the time  was identified in the time string \"#\", but the hours component could not be identified. " */, 122);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
         }
         else if (nsec_value > nmin_value)
         {
-            Assign(error, error_len, _text + 252712 /* "A seconds components of the time was identified in the time string \"#\", but the minutes component could not be identified. " */, 123);
+            Assign(error, error_len, __text + 252712 /* "A seconds components of the time was identified in the time string \"#\", but the minutes component could not be identified. " */, 123);
 
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, @string, string_len, error, error_len);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, @string, string_len, error, error_len);
         }
 
         zzunpck = no ? 1 : 0;
@@ -4089,26 +4089,26 @@ public unsafe partial class SpiceLib
     // $Procedure ZZVALT ( Private, Time --- Value Based Tokens )
     public bool ZZVALT(byte* @string, int string_len, int* b, int* e, byte* letter, int letter_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const bool no = false;
         const bool yes = true;
-        byte* _state = _state_ZZTIME;
-        if (_state == null)
+        byte* __state = _state_ZZTIME;
+        if (__state == null)
         {
-            _state = _load_ZZTIME();
+            __state = _load_ZZTIME();
         }
-        byte* rep = _state + 0;
-        int* size = (int*)(_state + 64);
-        int* begs = (int*)(_state + 68);
-        int* ends = (int*)(_state + 324);
-        byte* myerr = _state + 4456;
-        int* i = (int*)(_state + 5524);
-        int* item = (int*)(_state + 5528);
-        int* j = (int*)(_state + 5532);
-        int* k = (int*)(_state + 5536);
-        int* ptr = (int*)(_state + 5560);
-        int* value = (int*)(_state + 5632);
-        int* did = (int*)(_state + 7772);
+        byte* rep = __state + 0;
+        int* size = (int*)(__state + 64);
+        int* begs = (int*)(__state + 68);
+        int* ends = (int*)(__state + 324);
+        byte* myerr = __state + 4456;
+        int* i = (int*)(__state + 5524);
+        int* item = (int*)(__state + 5528);
+        int* j = (int*)(__state + 5532);
+        int* k = (int*)(__state + 5536);
+        int* ptr = (int*)(__state + 5560);
+        int* value = (int*)(__state + 5632);
+        int* did = (int*)(__state + 7772);
         int zzvalt = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int b_value = *b;
@@ -4265,12 +4265,12 @@ public unsafe partial class SpiceLib
         //
         // Examine each token to see if it is an integer.
         //
-        int _last1 = *size;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *size;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             item_value = (int)(rep + i_value - 1)[0];
 
-            if (item_value == (int)(_text + 53432 /* "i" */)[0])
+            if (item_value == (int)(__text + 53432 /* "i" */)[0])
             {
                 //
                 // We've got an integer. Parse it to see if it

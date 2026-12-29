@@ -157,39 +157,39 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
         const int nrandm = 1000;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[576];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[576];
+            __locals = __onStack;
         }
-        byte* title = _locals + 336;
+        byte* title = __locals + 336;
         double a = 0;
         double dist = 0;
-        double* linedr = (double*)_locals;
-        double* linept = (double*)(_locals + 24);
-        double* ltrans = (double*)(_locals + 48);
-        double* pnear = (double*)(_locals + 72);
-        double* point = (double*)(_locals + 96);
-        double* ptrans = (double*)(_locals + 120);
+        double* linedr = (double*)__locals;
+        double* linept = (double*)(__locals + 24);
+        double* ltrans = (double*)(__locals + 48);
+        double* pnear = (double*)(__locals + 72);
+        double* point = (double*)(__locals + 96);
+        double* ptrans = (double*)(__locals + 120);
         double sfactr = 0;
-        double* trans = (double*)(_locals + 144);
-        double* x = (double*)(_locals + 216);
-        double* y = (double*)(_locals + 240);
-        double* z = (double*)(_locals + 264);
+        double* trans = (double*)(__locals + 144);
+        double* x = (double*)(__locals + 216);
+        double* y = (double*)(__locals + 240);
+        double* z = (double*)(__locals + 264);
         double xdist = 0;
-        double* xpt = (double*)(_locals + 288);
-        double* xtrans = (double*)(_locals + 312);
+        double* xpt = (double*)(__locals + 288);
+        double* xtrans = (double*)(__locals + 312);
         int i = 0;
         int j = 0;
         int seed = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved values
@@ -202,7 +202,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 260816 /* "F_NPLNPT" */, 8);
+        _TestUtil.TOPEN(__text + 260816 /* "F_NPLNPT" */, 8);
 
         //
         //     Run some simple tests where the correct results can be
@@ -211,46 +211,46 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 260832 /* "NPLNPT simple case:  line is x = y; z = 0.  POINT is  (-1, 0, 0 )." */, 66);
+        Assign(title, 240, __text + 260832 /* "NPLNPT simple case:  line is x = y; z = 0.  POINT is  (-1, 0, 0 )." */, 66);
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), linedr);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), linept);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), linedr);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), linept);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), point);
 
         a = Math.Sqrt(2.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, -0.5), Arg(&_d2, -0.5), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, -0.5), Arg(&__d2, -0.5), Arg(&__d3, 0.0), xpt);
 
         _SpiceLib.NPLNPT(linept, linedr, point, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test the near point and distance.
         //
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3432 /* "~" */, 1, &a, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3432 /* "~" */, 1, &a, Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 260904 /* "NPLNPT non-error exception case:  POINT is on the line." */, 55);
+        Assign(title, 240, __text + 260904 /* "NPLNPT non-error exception case:  POINT is on the line." */, 55);
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), linedr);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), linept);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), linedr);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), linept);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), point);
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), xpt);
 
         _SpiceLib.NPLNPT(linept, linedr, point, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test the near point and distance.
         //
-        _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // Now for some more difficult cases.  We'll generate the points
@@ -271,38 +271,38 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 260960 /* "NPLNPT random case #" */, 20);
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
+            Assign(title, 240, __text + 260960 /* "NPLNPT random case #" */, 20);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil.TCASE(title, 240);
 
             //
             // Get a scale factor.
             //
-            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -306.0), Arg(&_d2, 306.0), &seed));
+            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -306.0), Arg(&__d2, 306.0), &seed));
 
             //
             // We gotta have a line direction vector.
             //
-            linedr[0] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linedr[1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linedr[2] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            linedr[0] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linedr[1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linedr[2] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             _SpiceLib.VHATIP(linedr);
 
             //
             // We need a point on the line.
             //
-            linept[0] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linept[1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linept[2] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            linept[0] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linept[1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linept[2] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             //
             // We also need a point off the line.  Scale the point up to
             // increase the likelihood of a non-intercept case.
             //
-            point[0] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            point[1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            point[2] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            point[0] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            point[1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            point[2] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             //
             // Find the expected near point.  First define a frame whose
@@ -312,7 +312,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VEQU(linedr, x);
 
             _SpiceLib.FRAME(x, y, z);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             for (j = 1; j <= 3; j += 1)
             {
@@ -346,13 +346,13 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NPLNPT(linept, linedr, point, pnear, &dist);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Test the near point and distance.
             //
-            _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-            _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 3440 /* "~/" */, 2, &xdist, Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+            _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 3440 /* "~/" */, 2, &xdist, Arg(&__d1, tight), ok);
         }
 
         //
@@ -361,15 +361,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 260984 /* "NPLNPT: zero direction vector," */, 30);
+        _TestUtil.TCASE(__text + 260984 /* "NPLNPT: zero direction vector," */, 30);
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 3), linept);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), linedr);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 3), linept);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), linedr);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), point);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), point);
 
         _SpiceLib.NPLNPT(linept, linedr, point, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // Close out the test family.
@@ -382,14 +382,14 @@ public unsafe partial class TSpiceMain
     private void _F_NPLNPT_scoped(int* ok)
     {
         // F_NPLNPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_NPLNPT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

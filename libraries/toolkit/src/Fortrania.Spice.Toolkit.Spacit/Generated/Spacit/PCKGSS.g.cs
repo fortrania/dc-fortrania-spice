@@ -203,21 +203,21 @@ public unsafe partial class SpacitMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dslen = 2;
         const int islen = 5;
-        byte* _locals = _region.Start + 480;
+        byte* __locals = _region.Start + 480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        byte* tmpid = _locals + 76;
-        double* dsum = (double*)_locals;
-        double* sumry = (double*)(_locals + 16);
-        int* isum = (int*)(_locals + 56);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* tmpid = __locals + 76;
+        double* dsum = (double*)__locals;
+        double* sumry = (double*)(__locals + 16);
+        int* isum = (int*)(__locals + 56);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -228,7 +228,7 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 896 /* "PCKGSS" */, 6);
+            _SpiceLib.CHKIN(__text + 896 /* "PCKGSS" */, 6);
         }
 
         //
@@ -241,11 +241,11 @@ public unsafe partial class SpacitMain
         //
         _SpiceLib.DAFGN(tmpid, 40);
         _SpiceLib.DAFGS(sumry);
-        _SpiceLib.DAFUS(sumry, Arg(&_i1, dslen), Arg(&_i2, islen), dsum, isum);
+        _SpiceLib.DAFUS(sumry, Arg(&__i1, dslen), Arg(&__i2, islen), dsum, isum);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 896 /* "PCKGSS" */, 6);
+            _SpiceLib.CHKOUT(__text + 896 /* "PCKGSS" */, 6);
             return;
         }
 
@@ -269,7 +269,7 @@ public unsafe partial class SpacitMain
         *segbad = isum[3];
         *segead = isum[4];
 
-        _SpiceLib.CHKOUT(_text + 896 /* "PCKGSS" */, 6);
+        _SpiceLib.CHKOUT(__text + 896 /* "PCKGSS" */, 6);
         return;
     }
 
@@ -277,14 +277,14 @@ public unsafe partial class SpacitMain
     private void _PCKGSS_scoped(byte* segid, int segid_len, int* segbod, int* segfrm, int* segtyp, double* segbtm, double* segetm, int* segbad, int* segead)
     {
         // PCKGSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKGSS_core(segid, segid_len, segbod, segfrm, segtyp, segbtm, segetm, segbad, segead);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

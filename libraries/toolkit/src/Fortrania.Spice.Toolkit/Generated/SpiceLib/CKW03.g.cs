@@ -811,32 +811,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dtype = 3;
         const int nd = 2;
         const int ni = 6;
         const int fprint = 32;
         const int lprint = 126;
         const int sidlen = 40;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         int i = 0;
-        int* icd = (int*)(_locals + 56);
+        int* icd = (int*)(__locals + 56);
         int index = 0;
         int nrdir = 0;
         int nidir = 0;
         int refcod = 0;
         int value = 0;
         int match = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int avflag_value = *avflag;
         int nrec_value = *nrec;
@@ -850,7 +850,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 13656 /* "CKW03" */, 5);
+        _CHKIN_core(__text + 13656 /* "CKW03" */, 5);
 
         //
         // The first thing that we will do is create the segment descriptor.
@@ -871,11 +871,11 @@ public unsafe partial class SpiceLib
         //
         if (nrec_value <= 0)
         {
-            SETMSG(_text + 13664 /* "# is an invalid number of pointing instances for type 3." */, 56);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nrec);
+            SETMSG(__text + 13664 /* "# is an invalid number of pointing instances for type 3." */, 56);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nrec);
             nrec_value = *nrec;
-            SIGERR(_text + 12216 /* "SPICE(INVALIDNUMREC)" */, 20);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            SIGERR(__text + 12216 /* "SPICE(INVALIDNUMREC)" */, 20);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
@@ -885,11 +885,11 @@ public unsafe partial class SpiceLib
         //
         if (nints_value <= 0)
         {
-            SETMSG(_text + 13728 /* "# is an invalid number of interpolation intervals for type 3." */, 61);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nints);
+            SETMSG(__text + 13728 /* "# is an invalid number of interpolation intervals for type 3." */, 61);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nints);
             nints_value = *nints;
-            SIGERR(_text + 13792 /* "SPICE(INVALIDNUMINT)" */, 20);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            SIGERR(__text + 13792 /* "SPICE(INVALIDNUMINT)" */, 20);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
@@ -898,25 +898,25 @@ public unsafe partial class SpiceLib
         //
         if (*begtim > sclkdp[0])
         {
-            SETMSG(_text + 13816 /* "The segment begin time is greater than the time associated with the first pointing instance in the segment. DCD(1) = # and SCLKDP(1) = # " */, 137);
+            SETMSG(__text + 13816 /* "The segment begin time is greater than the time associated with the first pointing instance in the segment. DCD(1) = # and SCLKDP(1) = # " */, 137);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, begtim);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[0]);
-            SIGERR(_text + 12328 /* "SPICE(INVALIDDESCRTIME)" */, 23);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            _ERRDP_core(__text + 992 /* "#" */, 1, begtim);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[0]);
+            SIGERR(__text + 12328 /* "SPICE(INVALIDDESCRTIME)" */, 23);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
         if (*endtim < sclkdp[nrec_value - 1])
         {
-            SETMSG(_text + 13960 /* "The segment end time is less than the time associated with the last pointing instance in the segment. DCD(2) = # and SCLKDP(#) = #" */, 130);
+            SETMSG(__text + 13960 /* "The segment end time is less than the time associated with the last pointing instance in the segment. DCD(2) = # and SCLKDP(#) = #" */, 130);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, endtim);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nrec);
+            _ERRDP_core(__text + 992 /* "#" */, 1, endtim);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nrec);
             nrec_value = *nrec;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[nrec_value - 1]);
-            SIGERR(_text + 12328 /* "SPICE(INVALIDDESCRTIME)" */, 23);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[nrec_value - 1]);
+            SIGERR(__text + 12328 /* "SPICE(INVALIDDESCRTIME)" */, 23);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
@@ -930,10 +930,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
@@ -956,21 +956,21 @@ public unsafe partial class SpiceLib
         //
         // Now pack the segment descriptor.
         //
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd, descr);
 
         //
         // Check that all the characters in the segid can be printed.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             value = (int)(segid + i - 1)[0];
 
             if ((value < fprint) || (value > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
                 return;
             }
         }
@@ -980,9 +980,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
@@ -994,28 +994,28 @@ public unsafe partial class SpiceLib
         //
         if (sclkdp[0] < 0.0)
         {
-            SETMSG(_text + 12648 /* "The first SCLKDP time: # is negative." */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[0]);
-            SIGERR(_text + 12688 /* "SPICE(INVALIDSCLKTIME)" */, 22);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            SETMSG(__text + 12648 /* "The first SCLKDP time: # is negative." */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[0]);
+            SIGERR(__text + 12688 /* "SPICE(INVALIDSCLKTIME)" */, 22);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
         //
         // Now check that the times are ordered properly.
         //
-        int _last2 = nrec_value;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = nrec_value;
+        for (i = 2; i <= __last2; i += 1)
         {
             if (sclkdp[i - 1] <= sclkdp[i - 1 - 1])
             {
-                SETMSG(_text + 12712 /* "The SCLKDP times are not strictly increasing. SCLKDP(#) = # and SCLKDP(#) = #." */, 78);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, i - 1));
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[i - 1 - 1]);
-                SIGERR(_text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-                _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+                SETMSG(__text + 12712 /* "The SCLKDP times are not strictly increasing. SCLKDP(#) = # and SCLKDP(#) = #." */, 78);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, i - 1));
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[i - 1 - 1]);
+                SIGERR(__text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+                _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
                 return;
             }
         }
@@ -1026,29 +1026,29 @@ public unsafe partial class SpiceLib
         //
         if (sclkdp[0] != starts[0])
         {
-            SETMSG(_text + 14096 /* "The start time of the first interval # and the time of the first pointing instance # are not the same." */, 102);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &starts[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[0]);
-            SIGERR(_text + 14200 /* "SPICE(TIMESDONTMATCH)" */, 21);
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            SETMSG(__text + 14096 /* "The start time of the first interval # and the time of the first pointing instance # are not the same." */, 102);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &starts[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[0]);
+            SIGERR(__text + 14200 /* "SPICE(TIMESDONTMATCH)" */, 21);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
         //
         // Now check that the interval start times are ordered properly.
         //
-        int _last3 = nints_value;
-        for (i = 2; i <= _last3; i += 1)
+        int __last3 = nints_value;
+        for (i = 2; i <= __last3; i += 1)
         {
             if (starts[i - 1] <= starts[i - 1 - 1])
             {
-                SETMSG(_text + 14224 /* "The interval start times are not strictly increasing. STARTS(#) = # and STARTS(#) = #." */, 86);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &starts[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, i - 1));
-                _ERRDP_core(_text + 992 /* "#" */, 1, &starts[i - 1 - 1]);
-                SIGERR(_text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-                _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+                SETMSG(__text + 14224 /* "The interval start times are not strictly increasing. STARTS(#) = # and STARTS(#) = #." */, 86);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &starts[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, i - 1));
+                _ERRDP_core(__text + 992 /* "#" */, 1, &starts[i - 1 - 1]);
+                SIGERR(__text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+                _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
                 return;
             }
         }
@@ -1060,8 +1060,8 @@ public unsafe partial class SpiceLib
 
         index = 0;
 
-        int _last4 = nints_value;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = nints_value;
+        for (i = 1; i <= __last4; i += 1)
         {
             match = 0;
 
@@ -1074,12 +1074,12 @@ public unsafe partial class SpiceLib
 
             if (!(match != 0))
             {
-                SETMSG(_text + 14312 /* "Interval start time number # is invalid. STARTS(#) = *" */, 54);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 600 /* "*" */, 1, &starts[i - 1]);
-                SIGERR(_text + 14368 /* "SPICE(INVALIDSTARTTIME)" */, 23);
-                _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+                SETMSG(__text + 14312 /* "Interval start time number # is invalid. STARTS(#) = *" */, 54);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 600 /* "*" */, 1, &starts[i - 1]);
+                SIGERR(__text + 14368 /* "SPICE(INVALIDSTARTTIME)" */, 23);
+                _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
                 return;
             }
         }
@@ -1088,15 +1088,15 @@ public unsafe partial class SpiceLib
         // Make sure that the quaternions are non-zero. This is just
         // a check for uninitialized data.
         //
-        int _last5 = nrec_value;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = nrec_value;
+        for (i = 1; i <= __last5; i += 1)
         {
-            if (VZEROG(&quats[i * 4 - 4], Arg(&_i1, 4)))
+            if (VZEROG(&quats[i * 4 - 4], Arg(&__i1, 4)))
             {
-                SETMSG(_text + 12816 /* "The quaternion at index # has magnitude zero." */, 45);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 12864 /* "SPICE(ZEROQUATERNION)" */, 21);
-                _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+                SETMSG(__text + 12816 /* "The quaternion at index # has magnitude zero." */, 45);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 12864 /* "SPICE(ZEROQUATERNION)" */, 21);
+                _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
                 return;
             }
         }
@@ -1109,7 +1109,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+            _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
             return;
         }
 
@@ -1119,16 +1119,16 @@ public unsafe partial class SpiceLib
         //
         if (avflag_value != 0)
         {
-            int _last6 = nrec_value;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = nrec_value;
+            for (i = 1; i <= __last6; i += 1)
             {
-                DAFADA(&quats[i * 4 - 4], Arg(&_i1, 4));
-                DAFADA(&avvs[i * 3 - 3], Arg(&_i1, 3));
+                DAFADA(&quats[i * 4 - 4], Arg(&__i1, 4));
+                DAFADA(&avvs[i * 3 - 3], Arg(&__i1, 3));
             }
         }
         else
         {
-            DAFADA(quats, Arg(&_i1, 4 * nrec_value));
+            DAFADA(quats, Arg(&__i1, 4 * nrec_value));
         }
 
         //
@@ -1145,10 +1145,10 @@ public unsafe partial class SpiceLib
 
         index = 100;
 
-        int _last7 = nrdir;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = nrdir;
+        for (i = 1; i <= __last7; i += 1)
         {
-            DAFADA(&sclkdp[index - 1], Arg(&_i1, 1));
+            DAFADA(&sclkdp[index - 1], Arg(&__i1, 1));
 
             index = index + 100;
         }
@@ -1167,10 +1167,10 @@ public unsafe partial class SpiceLib
 
         index = 100;
 
-        int _last8 = nidir;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = nidir;
+        for (i = 1; i <= __last8; i += 1)
         {
-            DAFADA(&starts[index - 1], Arg(&_i1, 1));
+            DAFADA(&starts[index - 1], Arg(&__i1, 1));
 
             index = index + 100;
         }
@@ -1178,15 +1178,15 @@ public unsafe partial class SpiceLib
         //
         // Finally, the number of intervals and records.
         //
-        DAFADA(Arg(&_d1, (double)nints_value), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)nrec_value), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)nints_value), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)nrec_value), Arg(&__i1, 1));
 
         //
         // End the segment.
         //
         DAFENA();
 
-        _CHKOUT_core(_text + 13656 /* "CKW03" */, 5);
+        _CHKOUT_core(__text + 13656 /* "CKW03" */, 5);
         return;
     }
 
@@ -1194,14 +1194,14 @@ public unsafe partial class SpiceLib
     private void _CKW03_scoped(int* handle, double* begtim, double* endtim, int* inst, byte* @ref, int ref_len, int* avflag, byte* segid, int segid_len, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts)
     {
         // CKW03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKW03_core(handle, begtim, endtim, inst, @ref, ref_len, avflag, segid, segid_len, nrec, sclkdp, quats, avvs, nints, starts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

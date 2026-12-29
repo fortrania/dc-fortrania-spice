@@ -246,21 +246,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
         const int mn1idx = 17;
         double zzdsksgr = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* bds = (double*)_locals;
+        double* bds = (double*)__locals;
         double f = 0;
-        double* mag = (double*)(_locals + 48);
+        double* mag = (double*)(__locals + 48);
         double minr = 0;
         double re = 0;
         double rp = 0;
@@ -268,7 +268,7 @@ public unsafe partial class SpiceLib
         int corsys = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
@@ -293,11 +293,11 @@ public unsafe partial class SpiceLib
 
             if (minr <= 0.0)
             {
-                _CHKIN_core(_text + 165880 /* "ZZDSKSGR" */, 8);
-                SETMSG(_text + 165896 /* "Minimum radius was *." */, 21);
-                _ERRDP_core(_text + 600 /* "*" */, 1, &minr);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 165880 /* "ZZDSKSGR" */, 8);
+                _CHKIN_core(__text + 165880 /* "ZZDSKSGR" */, 8);
+                SETMSG(__text + 165896 /* "Minimum radius was *." */, 21);
+                _ERRDP_core(__text + 600 /* "*" */, 1, &minr);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 165880 /* "ZZDSKSGR" */, 8);
                 return zzdsksgr;
             }
 
@@ -316,11 +316,11 @@ public unsafe partial class SpiceLib
 
             if (re <= 0.0)
             {
-                _CHKIN_core(_text + 165880 /* "ZZDSKSGR" */, 8);
-                SETMSG(_text + 61840 /* "Equatorial radius was *." */, 24);
-                _ERRDP_core(_text + 600 /* "*" */, 1, &re);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 165880 /* "ZZDSKSGR" */, 8);
+                _CHKIN_core(__text + 165880 /* "ZZDSKSGR" */, 8);
+                SETMSG(__text + 61840 /* "Equatorial radius was *." */, 24);
+                _ERRDP_core(__text + 600 /* "*" */, 1, &re);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 165880 /* "ZZDSKSGR" */, 8);
                 return zzdsksgr;
             }
 
@@ -361,11 +361,11 @@ public unsafe partial class SpiceLib
                 // one, the polar radius is zero. Either case is a problem, so
                 // signal an error and check out.
                 //
-                _CHKIN_core(_text + 165880 /* "ZZDSKSGR" */, 8);
-                SETMSG(_text + 37168 /* "Flattening coefficient was *." */, 29);
-                _ERRDP_core(_text + 600 /* "*" */, 1, &f);
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 165880 /* "ZZDSKSGR" */, 8);
+                _CHKIN_core(__text + 165880 /* "ZZDSKSGR" */, 8);
+                SETMSG(__text + 37168 /* "Flattening coefficient was *." */, 29);
+                _ERRDP_core(__text + 600 /* "*" */, 1, &f);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 165880 /* "ZZDSKSGR" */, 8);
                 return zzdsksgr;
             }
         }
@@ -378,7 +378,7 @@ public unsafe partial class SpiceLib
             // First copy the bounds into an appropriately dimensioned
             // array.
             //
-            MOVED(&dskdsc[16], Arg(&_i1, 6), bds);
+            MOVED(&dskdsc[16], Arg(&__i1, 6), bds);
 
             b = mn1idx - 1;
 
@@ -396,11 +396,11 @@ public unsafe partial class SpiceLib
             //
             // Never heard of this coordinate system.
             //
-            _CHKIN_core(_text + 165880 /* "ZZDSKSGR" */, 8);
-            SETMSG(_text + 165920 /* "The coordinate system code # is not recognized." */, 47);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &corsys);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 165880 /* "ZZDSKSGR" */, 8);
+            _CHKIN_core(__text + 165880 /* "ZZDSKSGR" */, 8);
+            SETMSG(__text + 165920 /* "The coordinate system code # is not recognized." */, 47);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &corsys);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 165880 /* "ZZDSKSGR" */, 8);
             return zzdsksgr;
         }
         return zzdsksgr;
@@ -410,14 +410,14 @@ public unsafe partial class SpiceLib
     private double _ZZDSKSGR_scoped(double* dskdsc)
     {
         // ZZDSKSGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZDSKSGR_core(dskdsc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

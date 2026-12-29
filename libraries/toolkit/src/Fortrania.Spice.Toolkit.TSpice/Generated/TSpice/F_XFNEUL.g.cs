@@ -96,41 +96,41 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2632];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2632];
+            __locals = __onStack;
         }
-        double* av = (double*)_locals;
-        double* axis = (double*)(_locals + 24);
-        double* ceuler = (double*)(_locals + 240);
-        double* diag = (double*)(_locals + 288);
-        double* euler = (double*)(_locals + 504);
-        double* omega = (double*)(_locals + 552);
-        double* rot = (double*)(_locals + 768);
-        double* xeuler = (double*)(_locals + 840);
-        double* xf = (double*)(_locals + 888);
-        double* xform = (double*)(_locals + 1752);
-        double* xpect = (double*)(_locals + 2040);
-        double* xtemp = (double*)(_locals + 2328);
-        int* a = (int*)(_locals + 2616);
+        double* av = (double*)__locals;
+        double* axis = (double*)(__locals + 24);
+        double* ceuler = (double*)(__locals + 240);
+        double* diag = (double*)(__locals + 288);
+        double* euler = (double*)(__locals + 504);
+        double* omega = (double*)(__locals + 552);
+        double* rot = (double*)(__locals + 768);
+        double* xeuler = (double*)(__locals + 840);
+        double* xf = (double*)(__locals + 888);
+        double* xform = (double*)(__locals + 1752);
+        double* xpect = (double*)(__locals + 2040);
+        double* xtemp = (double*)(__locals + 2328);
+        int* a = (int*)(__locals + 2616);
         int i = 0;
         int j = 0;
         int k = 0;
         int m = 0;
         int unique = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         static int d(int i, int j) => Math.Abs((Math.Abs(i - j) - 1) / (Math.Abs(i - j) + 1));
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 468200 /* "F_XFNEUL" */, 8);
+        _TestUtil.TOPEN(__text + 468200 /* "F_XFNEUL" */, 8);
 
         // Validate the computation of state transformation from
         // Euler angles and derivatives.
@@ -166,7 +166,7 @@ public unsafe partial class TSpiceMain
         omega[19] = -1.0;
         omega[15] = -1.0;
 
-        _TestUtil.TCASE(_text + 468216 /* "Validate the computation of state transformation from Euler angles and derivatives. Every possible combination of axes is tested. " */, 130);
+        _TestUtil.TCASE(__text + 468216 /* "Validate the computation of state transformation from Euler angles and derivatives. Every possible combination of axes is tested. " */, 130);
 
         euler[0] = 0.33;
         euler[1] = -0.2;
@@ -194,7 +194,7 @@ public unsafe partial class TSpiceMain
                     // Set the expected state transformation to the identity
                     // to begin with.
                     //
-                    _SpiceLib.CLEARD(Arg(&_i1, 36), xpect);
+                    _SpiceLib.CLEARD(Arg(&__i1, 36), xpect);
 
                     for (m = 1; m <= 6; m += 1)
                     {
@@ -215,30 +215,30 @@ public unsafe partial class TSpiceMain
                         // corresponding to axis M is the Mth rate; the other
                         // components are zero.
                         //
-                        _SpiceLib.CLEARD(Arg(&_i1, 3), av);
+                        _SpiceLib.CLEARD(Arg(&__i1, 3), av);
 
                         av[a[m - 1] - 1] = euler[m + 3 - 1];
 
                         _SpiceLib.RAV2XF(rot, av, &xf[m * 36 - 36]);
 
-                        _SpiceLib.MXMG(xpect, &xf[m * 36 - 36], Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xtemp);
-                        _SpiceLib.MOVED(xtemp, Arg(&_i1, 36), xpect);
+                        _SpiceLib.MXMG(xpect, &xf[m * 36 - 36], Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xtemp);
+                        _SpiceLib.MOVED(xtemp, Arg(&__i1, 36), xpect);
                     }
 
                     _SpiceLib.EUL2XF(euler, &i, &j, &k, xform);
 
-                    _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 468352 /* "Rotation is a #-#-# " */, 20);
+                    _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 468352 /* "Rotation is a #-#-# " */, 20);
                     _TestUtil.TSTMSI(&i);
                     _TestUtil.TSTMSI(&j);
                     _TestUtil.TSTMSI(&k);
 
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, xpect, Arg(&_i1, 36), Arg(&_d1, 2E-14), ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, xpect, Arg(&__i1, 36), Arg(&__d1, 2E-14), ok);
                 }
             }
         }
 
-        _TestUtil.TCASE(_text + 468376 /* "Validate the computation of euler angles and derivatives from the state transformation matrix. Every combination of rotation axes is exercised. " */, 144);
+        _TestUtil.TCASE(__text + 468376 /* "Validate the computation of euler angles and derivatives from the state transformation matrix. Every combination of rotation axes is exercised. " */, 144);
 
         euler[0] = 0.33;
         euler[1] = 0.2;
@@ -260,21 +260,21 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.EUL2XF(euler, &i, &j, &k, xform);
                             _SpiceLib.XF2EUL(xform, &i, &j, &k, ceuler, &unique);
 
-                            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 468352 /* "Rotation is a #-#-# " */, 20);
+                            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 468352 /* "Rotation is a #-#-# " */, 20);
                             _TestUtil.TSTMSI(&i);
                             _TestUtil.TSTMSI(&j);
                             _TestUtil.TSTMSI(&k);
 
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                            _TestUtil._CHCKSL_core(_text + 468528 /* "UNIQUE" */, 6, &unique, Arg(&_i1, 1), ok);
-                            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, ceuler, _text + 3432 /* "~" */, 1, euler, Arg(&_i1, 6), Arg(&_d1, 2E-14), ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKSL_core(__text + 468528 /* "UNIQUE" */, 6, &unique, Arg(&__i1, 1), ok);
+                            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, ceuler, __text + 3432 /* "~" */, 1, euler, Arg(&__i1, 6), Arg(&__d1, 2E-14), ok);
                         }
                     }
                 }
             }
         }
 
-        _TestUtil.TCASE(_text + 468536 /* "Exercise the degenerate cases where the second angle is nearly zero. " */, 69);
+        _TestUtil.TCASE(__text + 468536 /* "Exercise the degenerate cases where the second angle is nearly zero. " */, 69);
 
         euler[0] = 0.0;
         euler[1] = 1E-10;
@@ -303,14 +303,14 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.EUL2XF(euler, &i, &j, &k, xform);
                             _SpiceLib.XF2EUL(xform, &i, &j, &k, ceuler, &unique);
 
-                            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 468352 /* "Rotation is a #-#-# " */, 20);
+                            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 468352 /* "Rotation is a #-#-# " */, 20);
                             _TestUtil.TSTMSI(&i);
                             _TestUtil.TSTMSI(&j);
                             _TestUtil.TSTMSI(&k);
 
-                            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                            _TestUtil._CHCKSL_core(_text + 468528 /* "UNIQUE" */, 6, &unique, Arg(&_i1, 0), ok);
-                            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, ceuler, _text + 3432 /* "~" */, 1, xeuler, Arg(&_i1, 6), Arg(&_d1, 2E-14), ok);
+                            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                            _TestUtil._CHCKSL_core(__text + 468528 /* "UNIQUE" */, 6, &unique, Arg(&__i1, 0), ok);
+                            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, ceuler, __text + 3432 /* "~" */, 1, xeuler, Arg(&__i1, 6), Arg(&__d1, 2E-14), ok);
                         }
                     }
                 }
@@ -325,14 +325,14 @@ public unsafe partial class TSpiceMain
     private void _F_XFNEUL_scoped(int* ok)
     {
         // F_XFNEUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_XFNEUL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

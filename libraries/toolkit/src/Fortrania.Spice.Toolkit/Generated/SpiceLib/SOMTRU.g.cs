@@ -175,8 +175,8 @@ public unsafe partial class SpiceLib
         //
         // Just do it.
         //
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (logcls[i - 1] != 0)
             {

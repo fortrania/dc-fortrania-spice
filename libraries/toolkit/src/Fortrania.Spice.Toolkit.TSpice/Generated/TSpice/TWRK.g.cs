@@ -143,23 +143,23 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxitr = 50000000;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* begin = _locals;
-        byte* end = _locals + 80;
+        byte* begin = __locals;
+        byte* end = __locals + 80;
         double incr = 0;
         double total = 0;
         double freq = 0;
         int i = 0;
         int tcheck = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Set measurement of total "work" to be performed.
@@ -186,8 +186,8 @@ public unsafe partial class TSpiceMain
         //
         // Here are some progress report prefix and suffix strings.
         //
-        Assign(begin, 80, _text + 627688 /* "This is the beginning:" */, 22);
-        Assign(end, 80, _text + 627712 /* "That was it." */, 12);
+        Assign(begin, 80, __text + 627688 /* "This is the beginning:" */, 22);
+        Assign(end, 80, __text + 627712 /* "That was it." */, 12);
 
         //
         // Initialize the progress report.
@@ -211,21 +211,21 @@ public unsafe partial class TSpiceMain
         // Display two blank lines. The distribution of leading
         // and trailing lines (1 and 1) is arbitrary.
         //
-        _SpiceLib.ZZGFDSPS(Arg(&_i1, 1), _text + 1072 /* " " */, 1, _text + 1832 /* "A" */, 1, Arg(&_i2, 1));
+        _SpiceLib.ZZGFDSPS(Arg(&__i1, 1), __text + 1072 /* " " */, 1, __text + 1832 /* "A" */, 1, Arg(&__i2, 1));
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TWRK_scoped()
     {
         // TWRK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TWRK_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

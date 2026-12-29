@@ -204,20 +204,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 140392;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 140392;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[288];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[288];
+            __locals = __onStack;
         }
-        byte* fname = _locals;
-        byte* numstr = _locals + 255;
+        byte* fname = __locals;
+        byte* numstr = __locals + 255;
         int intarc = 0;
         int intbff = 0;
         int intamh = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Get the name of the file designated by the input handle.
@@ -228,9 +228,9 @@ public unsafe partial class SpiceLib
         {
             _INTSTR_core(handle, numstr, 32);
 
-            Assign(fname, 255, _text + 54656 /* "<No name found for handle " */, 26);
-            SUFFIX(numstr, 32, Arg(&_i1, 1), fname, 255);
-            SUFFIX(_text + 1720 /* ">" */, 1, Arg(&_i1, 0), fname, 255);
+            Assign(fname, 255, __text + 54656 /* "<No name found for handle " */, 26);
+            SUFFIX(numstr, 32, Arg(&__i1, 1), fname, 255);
+            SUFFIX(__text + 1720 /* ">" */, 1, Arg(&__i1, 0), fname, 255);
         }
 
         //
@@ -245,14 +245,14 @@ public unsafe partial class SpiceLib
     private void _ERRHAN_scoped(byte* marker, int marker_len, int* handle)
     {
         // ERRHAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRHAN_core(marker, marker_len, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

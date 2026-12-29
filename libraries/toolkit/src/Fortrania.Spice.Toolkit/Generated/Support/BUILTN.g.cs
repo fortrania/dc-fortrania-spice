@@ -33,31 +33,31 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BUILTN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(4096);
-        int* first = (int*)(_state + 4056);
-        int* dosav = (int*)(_state + 4072);
-        int* dodisc = (int*)(_state + 4076);
-        int* doedit = (int*)(_state + 4080);
-        int* dosym = (int*)(_state + 4084);
-        int* doenv = (int*)(_state + 4088);
-        byte* synval = _state + 400;
-        byte* spcial = _state + 1280;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(4096);
+        int* first = (int*)(__state + 4056);
+        int* dosav = (int*)(__state + 4072);
+        int* dodisc = (int*)(__state + 4076);
+        int* doedit = (int*)(__state + 4080);
+        int* dosym = (int*)(__state + 4084);
+        int* doenv = (int*)(__state + 4088);
+        byte* synval = __state + 400;
+        byte* spcial = __state + 1280;
         first[0] = 1;
         dosav[0] = 1;
         dodisc[0] = 1;
         doedit[0] = 1;
         dosym[0] = 1;
         doenv[0] = 1;
-        Assign(synval + 480, 80, _text + 1128 /* "SET[set]   EDITOR[editor] (1:)@word[rest]" */, 41);
-        Assign(synval + 560, 80, _text + 1176 /* "SHOW[show] SYMBOL[symbol] @word[def]" */, 36);
-        Assign(synval + 640, 80, _text + 1216 /* "SHOW[show] ENVIRONMENT[env]" */, 27);
-        Assign(synval + 720, 80, _text + 1248 /* "SAVE[save] TO  @word[rest]" */, 26);
-        Assign(synval + 800, 80, _text + 1280 /* "DISCARD[discard]" */, 16);
-        Assign(spcial, 8, _text + 48 /* " " */, 1);
-        Assign(spcial + 8, 8, _text + 1304 /* "?" */, 1);
-        _state_BUILTN = _state;
-        return _state;
+        Assign(synval + 480, 80, __text + 1128 /* "SET[set]   EDITOR[editor] (1:)@word[rest]" */, 41);
+        Assign(synval + 560, 80, __text + 1176 /* "SHOW[show] SYMBOL[symbol] @word[def]" */, 36);
+        Assign(synval + 640, 80, __text + 1216 /* "SHOW[show] ENVIRONMENT[env]" */, 27);
+        Assign(synval + 720, 80, __text + 1248 /* "SAVE[save] TO  @word[rest]" */, 26);
+        Assign(synval + 800, 80, __text + 1280 /* "DISCARD[discard]" */, 16);
+        Assign(spcial, 8, __text + 48 /* " " */, 1);
+        Assign(spcial + 8, 8, __text + 1304 /* "?" */, 1);
+        _state_BUILTN = __state;
+        return __state;
     }
 
     private static void _BUILTN_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -204,54 +204,54 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsyn = 5;
         const int nsp = 2;
-        byte* _state = _state_BUILTN;
-        if (_state == null)
+        byte* __state = _state_BUILTN;
+        if (__state == null)
         {
-            _state = _load_BUILTN();
+            __state = _load_BUILTN();
         }
-        byte* synkey = _state + 0;
-        int* synptr = (int*)(_state + 352);
-        byte* synval = _state + 400;
-        byte* spcial = _state + 1280;
-        byte* myerr = _state + 1296;
-        byte* templt = _state + 2320;
-        byte* values = _state + 2400;
-        byte* names = _state + 3936;
-        int* e = (int*)(_state + 4032);
-        int* i = (int*)(_state + 4036);
-        int* l = (int*)(_state + 4040);
-        int* nitems = (int*)(_state + 4044);
-        int* rest = (int*)(_state + 4048);
-        int* found = (int*)(_state + 4052);
-        int* first = (int*)(_state + 4056);
-        int* status = (int*)(_state + 4060);
-        int* dosav = (int*)(_state + 4072);
-        int* dodisc = (int*)(_state + 4076);
-        int* doedit = (int*)(_state + 4080);
-        int* dosym = (int*)(_state + 4084);
-        int* doenv = (int*)(_state + 4088);
-        int _i1 = 0;
+        byte* synkey = __state + 0;
+        int* synptr = (int*)(__state + 352);
+        byte* synval = __state + 400;
+        byte* spcial = __state + 1280;
+        byte* myerr = __state + 1296;
+        byte* templt = __state + 2320;
+        byte* values = __state + 2400;
+        byte* names = __state + 3936;
+        int* e = (int*)(__state + 4032);
+        int* i = (int*)(__state + 4036);
+        int* l = (int*)(__state + 4040);
+        int* nitems = (int*)(__state + 4044);
+        int* rest = (int*)(__state + 4048);
+        int* found = (int*)(__state + 4052);
+        int* first = (int*)(__state + 4056);
+        int* status = (int*)(__state + 4060);
+        int* dosav = (int*)(__state + 4072);
+        int* dodisc = (int*)(__state + 4076);
+        int* doedit = (int*)(__state + 4080);
+        int* dosym = (int*)(__state + 4084);
+        int* doenv = (int*)(__state + 4088);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int rest_value = *rest;
-        _SpiceLib.CHKIN(_text + 1312 /* "BUILTN" */, 6);
+        _SpiceLib.CHKIN(__text + 1312 /* "BUILTN" */, 6);
 
         if (*first != 0)
         {
             *first = 0;
             *i = 0;
             *i = _SpiceLib.TOUCHI(i);
-            M2INTS(Arg(&_i1, nsyn), synkey, 32, synptr, synval, 80);
+            M2INTS(Arg(&__i1, nsyn), synkey, 32, synptr, synval, 80);
         }
 
         *l = _SpiceLib.LTRIM(commnd, commnd_len);
         rest_value = _SpiceLib.RTRIM(commnd, commnd_len) + 1;
 
-        if (_SpiceLib.ISRCHC(commnd + *l - 1, rest_value - *l + 1, Arg(&_i1, nsp), spcial, 8) > 0)
+        if (_SpiceLib.ISRCHC(commnd + *l - 1, rest_value - *l + 1, Arg(&__i1, nsp), spcial, 8) > 0)
         {
-            _SpiceLib.CHKOUT(_text + 1312 /* "BUILTN" */, 6);
+            _SpiceLib.CHKOUT(__text + 1312 /* "BUILTN" */, 6);
             *rest = rest_value;
             return;
         }
@@ -259,8 +259,8 @@ public unsafe partial class Support
         //
         // There are no errors yet.
         //
-        Assign(error, error_len, _text + 48 /* " " */, 1);
-        Assign(error + 1 * error_len, error_len, _text + 48 /* " " */, 1);
+        Assign(error, error_len, __text + 48 /* " " */, 1);
+        Assign(error + 1 * error_len, error_len, __text + 48 /* " " */, 1);
         *hit = 0;
 
         //
@@ -268,75 +268,75 @@ public unsafe partial class Support
         //
         M2CHCK(commnd, commnd_len, synkey, 32, synptr, synval, 80, myerr, 512);
 
-        if (!IsEqual(myerr, 512, _text + 48 /* " " */, 1))
+        if (!IsEqual(myerr, 512, __text + 48 /* " " */, 1))
         {
-            _SpiceLib.CHKOUT(_text + 1312 /* "BUILTN" */, 6);
+            _SpiceLib.CHKOUT(__text + 1312 /* "BUILTN" */, 6);
             *rest = rest_value;
             return;
         }
 
-        if (M2XIST(_text + 1320 /* "set" */, 3) && *doedit != 0)
+        if (M2XIST(__text + 1320 /* "set" */, 3) && *doedit != 0)
         {
             *rest = rest_value;
-            M2VGET(_text + 1328 /* "rest" */, 4, Arg(&_i1, 1), found, rest, e);
+            M2VGET(__text + 1328 /* "rest" */, 4, Arg(&__i1, 1), found, rest, e);
             rest_value = *rest;
             SETEDT(commnd + rest_value - 1, commnd_len - rest_value + 1);
             *hit = 1;
         }
-        else if (M2XIST(_text + 1336 /* "symbol" */, 6) && *dosym != 0)
+        else if (M2XIST(__text + 1336 /* "symbol" */, 6) && *dosym != 0)
         {
-            M2GETC(_text + 1344 /* "def" */, 3, commnd, commnd_len, found, templt, 80);
+            M2GETC(__text + 1344 /* "def" */, 3, commnd, commnd_len, found, templt, 80);
             *rest = rest_value;
             SHOSYM(templt, 80);
             rest_value = *rest;
             *hit = 1;
         }
-        else if (M2XIST(_text + 1352 /* "env" */, 3) && *doenv != 0)
+        else if (M2XIST(__text + 1352 /* "env" */, 3) && *doenv != 0)
         {
             *nitems = 3;
-            Assign(names, 32, _text + 1360 /* "Editor" */, 6);
-            Assign(names + 1 * 32, 32, _text + 1368 /* "Echoing Commands" */, 16);
-            Assign(names + 2 * 32, 32, _text + 1392 /* "Screen Output File" */, 18);
+            Assign(names, 32, __text + 1360 /* "Editor" */, 6);
+            Assign(names + 1 * 32, 32, __text + 1368 /* "Echoing Commands" */, 16);
+            Assign(names + 2 * 32, 32, __text + 1392 /* "Screen Output File" */, 18);
 
             GETEDT(values, 512);
             GTECHO(values + 1 * 512, 512);
 
-            NSPGST(_text + 1416 /* "SAVE" */, 4, status);
+            NSPGST(__text + 1416 /* "SAVE" */, 4, status);
 
             if (status[0] != 0 && status[1] != 0 && !(status[2] != 0))
             {
-                NSPPFL(_text + 1416 /* "SAVE" */, 4, values + 2 * 512, 512);
+                NSPPFL(__text + 1416 /* "SAVE" */, 4, values + 2 * 512, 512);
             }
             else
             {
-                Assign(values + 2 * 512, 512, _text + 1424 /* "No Current Screen Save File" */, 27);
+                Assign(values + 2 * 512, 512, __text + 1424 /* "No Current Screen Save File" */, 27);
             }
 
-            NSPWLN(_text + 48 /* " " */, 1);
-            NSPWLN(_text + 1456 /* "Current Environment" */, 19);
-            NSPWLN(_text + 48 /* " " */, 1);
+            NSPWLN(__text + 48 /* " " */, 1);
+            NSPWLN(__text + 1456 /* "Current Environment" */, 19);
+            NSPWLN(__text + 48 /* " " */, 1);
             *rest = rest_value;
             FLGRPT(nitems, names, 32, values, 512, (void*)(delegate*<object, byte*, int, void>)&_BUILTN_passes_NSPWLN, this);
             rest_value = *rest;
-            NSPWLN(_text + 48 /* " " */, 1);
+            NSPWLN(__text + 48 /* " " */, 1);
             *hit = 1;
         }
-        else if (M2XIST(_text + 1480 /* "save" */, 4) && *dosav != 0)
+        else if (M2XIST(__text + 1480 /* "save" */, 4) && *dosav != 0)
         {
             *rest = rest_value;
-            M2VGET(_text + 1328 /* "rest" */, 4, Arg(&_i1, 1), found, rest, e);
+            M2VGET(__text + 1328 /* "rest" */, 4, Arg(&__i1, 1), found, rest, e);
             rest_value = *rest;
             NSPSAV(commnd + rest_value - 1, commnd_len - rest_value + 1, error, error_len);
             *hit = 1;
         }
-        else if (M2XIST(_text + 1488 /* "discard" */, 7) && *dodisc != 0)
+        else if (M2XIST(__text + 1488 /* "discard" */, 7) && *dodisc != 0)
         {
-            NSPIOC(_text + 1416 /* "SAVE" */, 4);
+            NSPIOC(__text + 1416 /* "SAVE" */, 4);
             *hit = 1;
         }
 
         *found = HAVE(error, error_len) ? 1 : 0;
-        _SpiceLib.CHKOUT(_text + 1312 /* "BUILTN" */, 6);
+        _SpiceLib.CHKOUT(__text + 1312 /* "BUILTN" */, 6);
         *rest = rest_value;
         return;
     }
@@ -344,17 +344,17 @@ public unsafe partial class Support
     // $Procedure      BUILTO ( Built in commands off )
     public void BUILTO(byte* commnd, int commnd_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_BUILTN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BUILTN;
+        if (__state == null)
         {
-            _state = _load_BUILTN();
+            __state = _load_BUILTN();
         }
-        int* dosav = (int*)(_state + 4072);
-        int* dodisc = (int*)(_state + 4076);
-        int* doedit = (int*)(_state + 4080);
-        int* dosym = (int*)(_state + 4084);
-        int* doenv = (int*)(_state + 4088);
+        int* dosav = (int*)(__state + 4072);
+        int* dodisc = (int*)(__state + 4076);
+        int* doedit = (int*)(__state + 4080);
+        int* dosym = (int*)(__state + 4084);
+        int* doenv = (int*)(__state + 4088);
 
         // $ Abstract
         //
@@ -471,11 +471,11 @@ public unsafe partial class Support
         //      We just look at command to see which of the built in
         //      command should be disabled.
         //
-        *dosav = Index(commnd, commnd_len, _text + 1416 /* "SAVE" */, 4) == 0 ? 1 : 0;
-        *doenv = Index(commnd, commnd_len, _text + 1496 /* "ENVIRONMENT" */, 11) == 0 ? 1 : 0;
-        *doedit = Index(commnd, commnd_len, _text + 1512 /* "EDITOR" */, 6) == 0 ? 1 : 0;
-        *dosym = Index(commnd, commnd_len, _text + 1520 /* "SYMBOL" */, 6) == 0 ? 1 : 0;
-        *dodisc = Index(commnd, commnd_len, _text + 1528 /* "DISCARD" */, 7) == 0 ? 1 : 0;
+        *dosav = Index(commnd, commnd_len, __text + 1416 /* "SAVE" */, 4) == 0 ? 1 : 0;
+        *doenv = Index(commnd, commnd_len, __text + 1496 /* "ENVIRONMENT" */, 11) == 0 ? 1 : 0;
+        *doedit = Index(commnd, commnd_len, __text + 1512 /* "EDITOR" */, 6) == 0 ? 1 : 0;
+        *dosym = Index(commnd, commnd_len, __text + 1520 /* "SYMBOL" */, 6) == 0 ? 1 : 0;
+        *dodisc = Index(commnd, commnd_len, __text + 1528 /* "DISCARD" */, 7) == 0 ? 1 : 0;
 
         return;
     }

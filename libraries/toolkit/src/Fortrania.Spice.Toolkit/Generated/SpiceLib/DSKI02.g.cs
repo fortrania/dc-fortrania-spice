@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKI02()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* first = (int*)(_state + 36);
+        byte* __state = _stateMemory.Allocate(40);
+        int* first = (int*)(__state + 36);
         first[0] = 1;
-        _state_DSKI02 = _state;
-        return _state;
+        _state_DSKI02 = __state;
+        return __state;
     }
 
     // $Procedure DSKI02 ( DSK, fetch integer type 2 data )
@@ -574,7 +574,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ibfsiz = 10;
         const int kwnv = 1;
         const int kwnp = 2;
@@ -592,35 +592,35 @@ public unsafe partial class SpiceLib
         const int kwvtpt = 12;
         const int kwvtpl = 13;
         const int kwcgpt = 14;
-        byte* _state = _state_DSKI02;
-        if (_state == null)
+        byte* __state = _state_DSKI02;
+        if (__state == null)
         {
-            _state = _load_DSKI02();
+            __state = _load_DSKI02();
         }
-        int* cgscal = (int*)(_state + 0);
-        int* np = (int*)(_state + 4);
-        int* nv = (int*)(_state + 8);
-        int* nvxtot = (int*)(_state + 12);
-        int* prvbas = (int*)(_state + 16);
-        int* prvhan = (int*)(_state + 20);
-        int* voxnpl = (int*)(_state + 24);
-        int* voxnpt = (int*)(_state + 28);
-        int* vtxnpl = (int*)(_state + 32);
-        int* first = (int*)(_state + 36);
+        int* cgscal = (int*)(__state + 0);
+        int* np = (int*)(__state + 4);
+        int* nv = (int*)(__state + 8);
+        int* nvxtot = (int*)(__state + 12);
+        int* prvbas = (int*)(__state + 16);
+        int* prvhan = (int*)(__state + 20);
+        int* voxnpl = (int*)(__state + 24);
+        int* voxnpt = (int*)(__state + 28);
+        int* vtxnpl = (int*)(__state + 32);
+        int* first = (int*)(__state + 36);
         int b = 0;
         int e = 0;
         int ibase = 0;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* ibuff = (int*)_locals;
+        int* ibuff = (int*)__locals;
         int ncgr = 0;
         int size = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int item_value = *item;
         int start_value = *start;
@@ -661,11 +661,11 @@ public unsafe partial class SpiceLib
 
         if (*room <= 0)
         {
-            _CHKIN_core(_text + 40032 /* "DSKI02" */, 6);
-            SETMSG(_text + 39664 /* "ROOM was #; must be positive." */, 29);
-            _ERRINT_core(_text + 992 /* "#" */, 1, room);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 40032 /* "DSKI02" */, 6);
+            _CHKIN_core(__text + 40032 /* "DSKI02" */, 6);
+            SETMSG(__text + 39664 /* "ROOM was #; must be positive." */, 29);
+            _ERRINT_core(__text + 992 /* "#" */, 1, room);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 40032 /* "DSKI02" */, 6);
             *n = n_value;
             *cgscal = cgscal_value;
             *np = np_value;
@@ -703,7 +703,7 @@ public unsafe partial class SpiceLib
             // Read the integer parameters first.  These are located at the
             // beginning of the integer component of the segment.
             //
-            DASRDI(handle, Arg(&_i1, ibase + 1), Arg(&_i2, ibase + ibfsiz), ibuff);
+            DASRDI(handle, Arg(&__i1, ibase + 1), Arg(&__i2, ibase + ibfsiz), ibuff);
 
             if (FAILED())
             {
@@ -726,13 +726,13 @@ public unsafe partial class SpiceLib
             //
             if (ibuff[6] < 1)
             {
-                _CHKIN_core(_text + 40032 /* "DSKI02" */, 6);
-                SETMSG(_text + 40040 /* "Coarse voxel grid scale is #; this scale should be an integer > 1" */, 65);
+                _CHKIN_core(__text + 40032 /* "DSKI02" */, 6);
+                SETMSG(__text + 40040 /* "Coarse voxel grid scale is #; this scale should be an integer > 1" */, 65);
                 *cgscal = cgscal_value;
-                _ERRINT_core(_text + 992 /* "#" */, 1, cgscal);
+                _ERRINT_core(__text + 992 /* "#" */, 1, cgscal);
                 cgscal_value = *cgscal;
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 40032 /* "DSKI02" */, 6);
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 40032 /* "DSKI02" */, 6);
                 *n = n_value;
                 *cgscal = cgscal_value;
                 *np = np_value;
@@ -1023,12 +1023,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 40032 /* "DSKI02" */, 6);
-            SETMSG(_text + 39696 /* "Keyword parameter # was not recognized." */, 39);
-            _ERRINT_core(_text + 992 /* "#" */, 1, item);
+            _CHKIN_core(__text + 40032 /* "DSKI02" */, 6);
+            SETMSG(__text + 39696 /* "Keyword parameter # was not recognized." */, 39);
+            _ERRINT_core(__text + 992 /* "#" */, 1, item);
             item_value = *item;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 40032 /* "DSKI02" */, 6);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 40032 /* "DSKI02" */, 6);
             *n = n_value;
             *cgscal = cgscal_value;
             *np = np_value;
@@ -1048,15 +1048,15 @@ public unsafe partial class SpiceLib
         //
         if ((start_value < 1) || (start_value > size))
         {
-            _CHKIN_core(_text + 40032 /* "DSKI02" */, 6);
-            SETMSG(_text + 39736 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
-            _ERRINT_core(_text + 992 /* "#" */, 1, item);
+            _CHKIN_core(__text + 40032 /* "DSKI02" */, 6);
+            SETMSG(__text + 39736 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
+            _ERRINT_core(__text + 992 /* "#" */, 1, item);
             item_value = *item;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &size);
-            _ERRINT_core(_text + 992 /* "#" */, 1, start);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &size);
+            _ERRINT_core(__text + 992 /* "#" */, 1, start);
             start_value = *start;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 40032 /* "DSKI02" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 40032 /* "DSKI02" */, 6);
             *n = n_value;
             *cgscal = cgscal_value;
             *np = np_value;
@@ -1097,14 +1097,14 @@ public unsafe partial class SpiceLib
     private void _DSKI02_scoped(int* handle, int* dladsc, int* item, int* start, int* room, int* n, int* values)
     {
         // DSKI02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKI02_core(handle, dladsc, item, start, room, n, values);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKAD06()
     {
-        byte* _state = _stateMemory.Allocate(216);
-        int* first = (int*)(_state + 204);
+        byte* __state = _stateMemory.Allocate(216);
+        int* first = (int*)(__state + 204);
         first[0] = 1;
-        _state_ZZEKAD06 = _state;
-        return _state;
+        _state_ZZEKAD06 = __state;
+        return __state;
     }
 
     // $Procedure     ZZEKAD06 ( EK, add data to class 6 column )
@@ -239,7 +239,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int itrue = 1;
         const int ifalse = -1;
         const int dptbas = 2;
@@ -249,44 +249,44 @@ public unsafe partial class SpiceLib
         const int encsiz = 5;
         const int maxpad = 100;
         const int sdscsz = 24;
-        byte* _state = _state_ZZEKAD06;
-        if (_state == null)
+        byte* __state = _state_ZZEKAD06;
+        if (__state == null)
         {
-            _state = _load_ZZEKAD06();
+            __state = _load_ZZEKAD06();
         }
-        byte* padbuf = _state + 0;
-        int* colidx = (int*)(_state + 100);
-        int* cvlen = (int*)(_state + 104);
-        int* datptr = (int*)(_state + 108);
-        int* eltidx = (int*)(_state + 112);
-        int* lastw = (int*)(_state + 116);
-        int* mbase = (int*)(_state + 120);
-        int* mnroom = (int*)(_state + 124);
-        int* n = (int*)(_state + 128);
-        int* nchrs = (int*)(_state + 132);
-        int* ncols = (int*)(_state + 136);
-        int* nlinks = (int*)(_state + 140);
-        int* np = (int*)(_state + 144);
-        int* npad = (int*)(_state + 148);
-        int* nrec = (int*)(_state + 152);
-        int* nwrite = (int*)(_state + 156);
-        int* p = (int*)(_state + 160);
-        int* p2 = (int*)(_state + 164);
-        int* padlen = (int*)(_state + 168);
-        int* pbase = (int*)(_state + 172);
-        int* pos = (int*)(_state + 176);
-        int* ptrloc = (int*)(_state + 180);
-        int* recno = (int*)(_state + 184);
-        int* remain = (int*)(_state + 188);
-        int* room = (int*)(_state + 192);
-        int* strlen = (int*)(_state + 196);
-        int* wp = (int*)(_state + 200);
-        int* first = (int*)(_state + 204);
-        int* fstpag = (int*)(_state + 208);
-        int* pad = (int*)(_state + 212);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* padbuf = __state + 0;
+        int* colidx = (int*)(__state + 100);
+        int* cvlen = (int*)(__state + 104);
+        int* datptr = (int*)(__state + 108);
+        int* eltidx = (int*)(__state + 112);
+        int* lastw = (int*)(__state + 116);
+        int* mbase = (int*)(__state + 120);
+        int* mnroom = (int*)(__state + 124);
+        int* n = (int*)(__state + 128);
+        int* nchrs = (int*)(__state + 132);
+        int* ncols = (int*)(__state + 136);
+        int* nlinks = (int*)(__state + 140);
+        int* np = (int*)(__state + 144);
+        int* npad = (int*)(__state + 148);
+        int* nrec = (int*)(__state + 152);
+        int* nwrite = (int*)(__state + 156);
+        int* p = (int*)(__state + 160);
+        int* p2 = (int*)(__state + 164);
+        int* padlen = (int*)(__state + 168);
+        int* pbase = (int*)(__state + 172);
+        int* pos = (int*)(__state + 176);
+        int* ptrloc = (int*)(__state + 180);
+        int* recno = (int*)(__state + 184);
+        int* remain = (int*)(__state + 188);
+        int* room = (int*)(__state + 192);
+        int* strlen = (int*)(__state + 196);
+        int* wp = (int*)(__state + 200);
+        int* first = (int*)(__state + 204);
+        int* fstpag = (int*)(__state + 208);
+        int* pad = (int*)(__state + 212);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nvals_value = *nvals;
         int isnull_value = *isnull;
@@ -320,7 +320,7 @@ public unsafe partial class SpiceLib
         //
         if (first_value != 0)
         {
-            Assign(padbuf, 100, _text + 488 /* " " */, 1);
+            Assign(padbuf, 100, __text + 488 /* " " */, 1);
             first_value = 0;
         }
 
@@ -337,12 +337,12 @@ public unsafe partial class SpiceLib
 
         if ((*colidx < 1) || (*colidx > ncols_value))
         {
-            CHKIN(_text + 179656 /* "ZZEKAD06" */, 8);
-            SETMSG(_text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, colidx);
-            ERRINT(_text + 992 /* "#" */, 1, nrec);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 179656 /* "ZZEKAD06" */, 8);
+            CHKIN(__text + 179656 /* "ZZEKAD06" */, 8);
+            SETMSG(__text + 179104 /* "Column index = #; valid range is 1:#." */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, colidx);
+            ERRINT(__text + 992 /* "#" */, 1, nrec);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 179656 /* "ZZEKAD06" */, 8);
             *cvlen = cvlen_value;
             *eltidx = eltidx_value;
             *lastw = lastw_value;
@@ -375,13 +375,13 @@ public unsafe partial class SpiceLib
         {
             *recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            CHKIN(_text + 179656 /* "ZZEKAD06" */, 8);
-            SETMSG(_text + 179144 /* "Column having index # in segment # does not allow nulls, but a null value was supplied for the element in record #." */, 115);
-            ERRINT(_text + 992 /* "#" */, 1, colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, recno);
-            SIGERR(_text + 179264 /* "SPICE(BADATTRIBUTE)" */, 19);
-            CHKOUT(_text + 179656 /* "ZZEKAD06" */, 8);
+            CHKIN(__text + 179656 /* "ZZEKAD06" */, 8);
+            SETMSG(__text + 179144 /* "Column having index # in segment # does not allow nulls, but a null value was supplied for the element in record #." */, 115);
+            ERRINT(__text + 992 /* "#" */, 1, colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
+            SIGERR(__text + 179264 /* "SPICE(BADATTRIBUTE)" */, 19);
+            CHKOUT(__text + 179656 /* "ZZEKAD06" */, 8);
             *cvlen = cvlen_value;
             *eltidx = eltidx_value;
             *lastw = lastw_value;
@@ -413,14 +413,14 @@ public unsafe partial class SpiceLib
         //
         if (nvals_value < 1)
         {
-            CHKIN(_text + 179656 /* "ZZEKAD06" */, 8);
-            SETMSG(_text + 179488 /* "COLIDX = #;  segment = #; NVALS = #;  NVALS must be positive " */, 61);
-            ERRINT(_text + 992 /* "#" */, 1, colidx);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, nvals);
+            CHKIN(__text + 179656 /* "ZZEKAD06" */, 8);
+            SETMSG(__text + 179488 /* "COLIDX = #;  segment = #; NVALS = #;  NVALS must be positive " */, 61);
+            ERRINT(__text + 992 /* "#" */, 1, colidx);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, nvals);
             nvals_value = *nvals;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 179656 /* "ZZEKAD06" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 179656 /* "ZZEKAD06" */, 8);
             *cvlen = cvlen_value;
             *eltidx = eltidx_value;
             *lastw = lastw_value;
@@ -449,15 +449,15 @@ public unsafe partial class SpiceLib
         {
             if (nvals_value != coldsc[3])
             {
-                CHKIN(_text + 179656 /* "ZZEKAD06" */, 8);
-                SETMSG(_text + 179552 /* "COLIDX = #;  segment = #; NVALS = #; declared entry size = #.  Sizes must match." */, 80);
-                ERRINT(_text + 992 /* "#" */, 1, colidx);
-                ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-                ERRINT(_text + 992 /* "#" */, 1, nvals);
+                CHKIN(__text + 179656 /* "ZZEKAD06" */, 8);
+                SETMSG(__text + 179552 /* "COLIDX = #;  segment = #; NVALS = #; declared entry size = #.  Sizes must match." */, 80);
+                ERRINT(__text + 992 /* "#" */, 1, colidx);
+                ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+                ERRINT(__text + 992 /* "#" */, 1, nvals);
                 nvals_value = *nvals;
-                ERRINT(_text + 992 /* "#" */, 1, &coldsc[3]);
-                SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                CHKOUT(_text + 179656 /* "ZZEKAD06" */, 8);
+                ERRINT(__text + 992 /* "#" */, 1, &coldsc[3]);
+                SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                CHKOUT(__text + 179656 /* "ZZEKAD06" */, 8);
                 *cvlen = cvlen_value;
                 *eltidx = eltidx_value;
                 *lastw = lastw_value;
@@ -494,7 +494,7 @@ public unsafe partial class SpiceLib
             // All we need do is set the data pointer.  The segment's
             // metadata are not affected.
             //
-            DASUDI(handle, ptrloc, ptrloc, Arg(&_i1, @null));
+            DASUDI(handle, ptrloc, ptrloc, Arg(&__i1, @null));
         }
         else
         {
@@ -526,7 +526,7 @@ public unsafe partial class SpiceLib
                 p_value = segdsc[15];
 
                 *p = p_value;
-                ZZEKPGBS(Arg(&_i1, chr), p, pbase);
+                ZZEKPGBS(Arg(&__i1, chr), p, pbase);
                 p_value = *p;
                 pbase_value = *pbase;
 
@@ -582,11 +582,11 @@ public unsafe partial class SpiceLib
                             //
                             *nlinks = nlinks_value;
                             *p = p_value;
-                            ZZEKGLNK(handle, Arg(&_i1, chr), p, nlinks);
+                            ZZEKGLNK(handle, Arg(&__i1, chr), p, nlinks);
                             nlinks_value = *nlinks;
                             p_value = *p;
                             *p = p_value;
-                            ZZEKSLNK(handle, Arg(&_i1, chr), p, Arg(&_i2, nlinks_value + 1));
+                            ZZEKSLNK(handle, Arg(&__i1, chr), p, Arg(&__i2, nlinks_value + 1));
                             p_value = *p;
                         }
 
@@ -605,7 +605,7 @@ public unsafe partial class SpiceLib
                                 //
                                 nchrs_value = Math.Min(n_value, cvlen_value - pos_value);
 
-                                DASUDC(handle, datptr, Arg(&_i1, *datptr + nchrs_value - 1), Arg(&_i2, pos_value + 1), Arg(&_i3, pos_value + nchrs_value), cvals + (eltidx_value - 1) * cvals_len, cvals_len);
+                                DASUDC(handle, datptr, Arg(&__i1, *datptr + nchrs_value - 1), Arg(&__i2, pos_value + 1), Arg(&__i3, pos_value + nchrs_value), cvals + (eltidx_value - 1) * cvals_len, cvals_len);
 
                                 n_value = n_value - nchrs_value;
                                 pos_value = pos_value + nchrs_value;
@@ -624,7 +624,7 @@ public unsafe partial class SpiceLib
                                 {
                                     *wp = Math.Min(np_value, maxpad);
 
-                                    DASUDC(handle, datptr, Arg(&_i1, *datptr + *wp - 1), Arg(&_i2, 1), wp, padbuf, 100);
+                                    DASUDC(handle, datptr, Arg(&__i1, *datptr + *wp - 1), Arg(&__i2, 1), wp, padbuf, 100);
 
                                     np_value = np_value - *wp;
                                     *datptr = *datptr + *wp;
@@ -665,14 +665,14 @@ public unsafe partial class SpiceLib
                         // first data page written to, link the previous page to
                         // the current one.
                         //
-                        ZZEKAPS(handle, segdsc, Arg(&_i1, chr), Arg(&_i2, 0), p2, pbase);
+                        ZZEKAPS(handle, segdsc, Arg(&__i1, chr), Arg(&__i2, 0), p2, pbase);
                         p2_value = *p2;
                         pbase_value = *pbase;
 
                         if (!(fstpag_value != 0))
                         {
                             *p = p_value;
-                            ZZEKSFWD(handle, Arg(&_i1, chr), p, p2);
+                            ZZEKSFWD(handle, Arg(&__i1, chr), p, p2);
                             p_value = *p;
                             p2_value = *p2;
                         }
@@ -702,7 +702,7 @@ public unsafe partial class SpiceLib
 
                         *nlinks = nlinks_value;
                         *p = p_value;
-                        ZZEKSLNK(handle, Arg(&_i1, chr), p, nlinks);
+                        ZZEKSLNK(handle, Arg(&__i1, chr), p, nlinks);
                         nlinks_value = *nlinks;
                         p_value = *p;
                     }
@@ -721,7 +721,7 @@ public unsafe partial class SpiceLib
         //
         mbase_value = segdsc[2];
 
-        DASUDI(handle, Arg(&_i1, mbase_value + 1), Arg(&_i2, mbase_value + sdscsz), segdsc);
+        DASUDI(handle, Arg(&__i1, mbase_value + 1), Arg(&__i2, mbase_value + sdscsz), segdsc);
 
         //
         // Class 6 columns are not indexed, so we need not update any

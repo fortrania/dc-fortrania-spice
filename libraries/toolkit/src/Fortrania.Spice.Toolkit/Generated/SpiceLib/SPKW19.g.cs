@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKW19()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* pktszs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* pktszs = (int*)(__state + 0);
         pktszs[0] = 12;
         pktszs[1] = 6;
         pktszs[2] = 6;
-        _state_SPKW19 = _state;
-        return _state;
+        _state_SPKW19 = __state;
+        return __state;
     }
 
     // $Procedure SPKW19 ( Write SPK segment, type 19 )
@@ -448,7 +448,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxrec = 198;
         const int maxrsz = 198;
         const int sidlen = 40;
@@ -465,25 +465,25 @@ public unsafe partial class SpiceLib
         const int dirsiz = 100;
         const int itrue = 1;
         const int ifalse = -1;
-        byte* _state = _state_SPKW19;
-        if (_state == null)
+        byte* __state = _state_SPKW19;
+        if (__state == null)
         {
-            _state = _load_SPKW19();
+            __state = _load_SPKW19();
         }
-        int* pktszs = (int*)(_state + 0);
-        byte* _locals = _region.Start;
+        int* pktszs = (int*)(__state + 0);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         int bepix = 0;
         int chrcod = 0;
         int eepix = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 56);
+        int* ic = (int*)(__locals + 56);
         int isel = 0;
         int j = 0;
         int k = 0;
@@ -498,9 +498,9 @@ public unsafe partial class SpiceLib
         int segend = 0;
         int subtyp = 0;
         int winsiz = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nintvl_value = *nintvl;
 
@@ -512,18 +512,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 123656 /* "SPKW19" */, 6);
+        _CHKIN_core(__text + 123656 /* "SPKW19" */, 6);
 
         //
         // Start with a parameter compatibility check.
         //
         if (maxrec < maxrsz)
         {
-            SETMSG(_text + 123664 /* "SPK type 19 record size may be as large as #, but SPKPVN record size is #." */, 74);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrsz));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrec));
-            SIGERR(_text + 123744 /* "SPICE(BUG0)" */, 11);
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            SETMSG(__text + 123664 /* "SPK type 19 record size may be as large as #, but SPKPVN record size is #." */, 74);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrsz));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrec));
+            SIGERR(__text + 123744 /* "SPICE(BUG0)" */, 11);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -533,11 +533,11 @@ public unsafe partial class SpiceLib
         //
         if (*last < *first)
         {
-            SETMSG(_text + 15712 /* "Segment start time is #; stop time is #; bounds must be in nondecreasing order." */, 79);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            SETMSG(__text + 15712 /* "Segment start time is #; stop time is #; bounds must be in nondecreasing order." */, 79);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -548,10 +548,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -560,9 +560,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -570,16 +570,16 @@ public unsafe partial class SpiceLib
         // Now check that all the characters in the segment identifier
         // can be printed.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             chrcod = (int)(segid + i - 1)[0];
 
             if ((chrcod < fprint) || (chrcod > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
         }
@@ -589,11 +589,11 @@ public unsafe partial class SpiceLib
         //
         if (nintvl_value < 1)
         {
-            SETMSG(_text + 123760 /* "Mini-segment/interval count was #; this count must be positive." */, 63);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nintvl);
+            SETMSG(__text + 123760 /* "Mini-segment/interval count was #; this count must be positive." */, 63);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nintvl);
             nintvl_value = *nintvl;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -603,19 +603,19 @@ public unsafe partial class SpiceLib
         //
         // Note that there are NINTVL+1 bounds.
         //
-        int _last2 = nintvl_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nintvl_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             if (ivlbds[i - 1] >= ivlbds[i + 1 - 1])
             {
-                SETMSG(_text + 123824 /* "Interval bounds at indices # and # are # and # respectively. The difference is #. The bounds are required to be strictly increasing." */, 132);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, i + 1));
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i + 1 - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, ivlbds[i + 1 - 1] - ivlbds[i - 1]));
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 123824 /* "Interval bounds at indices # and # are # and # respectively. The difference is #. The bounds are required to be strictly increasing." */, 132);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, i + 1));
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i + 1 - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, ivlbds[i + 1 - 1] - ivlbds[i - 1]));
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
         }
@@ -626,13 +626,13 @@ public unsafe partial class SpiceLib
         //
         if ((*first < ivlbds[0]) || (*last > ivlbds[nintvl_value + 1 - 1]))
         {
-            SETMSG(_text + 123960 /* "First interval start time is #; segment start time is #; segment stop time is #; last interval stop time is #. This sequence of times is required to be non-decreasing: segment coverage must be contained within the union of the interpolation intervals." */, 251);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[nintvl_value + 1 - 1]);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            SETMSG(__text + 123960 /* "First interval start time is #; segment start time is #; segment stop time is #; last interval stop time is #. This sequence of times is required to be non-decreasing: segment coverage must be contained within the union of the interpolation intervals." */, 251);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[nintvl_value + 1 - 1]);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -652,8 +652,8 @@ public unsafe partial class SpiceLib
         bepix = 0;
         eepix = 0;
 
-        int _last3 = nintvl_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nintvl_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // First, just make sure the packet count for the current
@@ -664,11 +664,11 @@ public unsafe partial class SpiceLib
             //
             if (npkts[i - 1] < 2)
             {
-                SETMSG(_text + 124216 /* "At least 2 packets are required for SPK type 19. Number of packets supplied was # in mini-segment at index #." */, 109);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &npkts[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 14976 /* "SPICE(TOOFEWPACKETS)" */, 20);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 124216 /* "At least 2 packets are required for SPK type 19. Number of packets supplied was # in mini-segment at index #." */, 109);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &npkts[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 14976 /* "SPICE(TOOFEWPACKETS)" */, 20);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
 
@@ -681,11 +681,11 @@ public unsafe partial class SpiceLib
 
             if ((subtyp < 0) || (subtyp > s19nst - 1))
             {
-                SETMSG(_text + 124328 /* "Unexpected SPK type 19 subtype # found in mini-segment #." */, 57);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 124328 /* "Unexpected SPK type 19 subtype # found in mini-segment #." */, 57);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
 
@@ -705,9 +705,9 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 124392 /* "Subtype = #; not expected." */, 26);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                SIGERR(_text + 124424 /* "SPICE(BUG1)" */, 11);
+                SETMSG(__text + 124392 /* "Subtype = #; not expected." */, 26);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                SIGERR(__text + 124424 /* "SPICE(BUG1)" */, 11);
             }
 
             //
@@ -716,12 +716,12 @@ public unsafe partial class SpiceLib
             //
             if ((degres[i - 1] < 1) || (degres[i - 1] > maxdeg))
             {
-                SETMSG(_text + 16520 /* "The interpolating polynomials of mini-segment # have degree #; the valid degree range is [1, #]" */, 95);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &degres[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxdeg));
-                SIGERR(_text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 16520 /* "The interpolating polynomials of mini-segment # have degree #; the valid degree range is [1, #]" */, 95);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &degres[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxdeg));
+                SIGERR(__text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
 
@@ -730,13 +730,13 @@ public unsafe partial class SpiceLib
             //
             if (ODD(&winsiz))
             {
-                SETMSG(_text + 124440 /* "The interpolating polynomials of mini-segment # have window size # and degree # for SPK type 19. The mini-segment subtype is #. The degree must be equivalent to 3 mod 4 for subtype 0 (Hermite interpolation) and be odd for subtype 1 (Lagrange interpolation)." */, 257);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &winsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &degres[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtps[i - 1]);
-                SIGERR(_text + 16888 /* "SPICE(BADWINDOWSIZE)" */, 20);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 124440 /* "The interpolating polynomials of mini-segment # have window size # and degree # for SPK type 19. The mini-segment subtype is #. The degree must be equivalent to 3 mod 4 for subtype 0 (Hermite interpolation) and be odd for subtype 1 (Lagrange interpolation)." */, 257);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &winsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &degres[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtps[i - 1]);
+                SIGERR(__text + 16888 /* "SPICE(BADWINDOWSIZE)" */, 20);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
 
@@ -751,21 +751,21 @@ public unsafe partial class SpiceLib
             bepix = eepix + 1;
             eepix = bepix - 1 + npkts[i - 1];
 
-            int _last4 = npkts[i - 1] - 1;
-            for (j = 1; j <= _last4; j += 1)
+            int __last4 = npkts[i - 1] - 1;
+            for (j = 1; j <= __last4; j += 1)
             {
                 k = bepix + j - 1;
 
                 if (epochs[k - 1] >= epochs[k + 1 - 1])
                 {
-                    SETMSG(_text + 124704 /* "In mini-segment #, epoch # having index # in array EPOCHS and index # in the mini-segment is greater than or equal to its successor #." */, 134);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[k - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &k);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[k + 1 - 1]);
-                    SIGERR(_text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-                    _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                    SETMSG(__text + 124704 /* "In mini-segment #, epoch # having index # in array EPOCHS and index # in the mini-segment is greater than or equal to its successor #." */, 134);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[k - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &k);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[k + 1 - 1]);
+                    SIGERR(__text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+                    _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                     return;
                 }
             }
@@ -776,22 +776,22 @@ public unsafe partial class SpiceLib
             //
             if (epochs[bepix - 1] > ivlbds[i - 1])
             {
-                SETMSG(_text + 124840 /* "Interpolation interval # start time # precedes mini-segment's first epoch #." */, 76);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[bepix - 1]);
-                SIGERR(_text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 124840 /* "Interpolation interval # start time # precedes mini-segment's first epoch #." */, 76);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[bepix - 1]);
+                SIGERR(__text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
             else if (epochs[eepix - 1] < ivlbds[i + 1 - 1])
             {
-                SETMSG(_text + 124920 /* "Interpolation interval # end time # exceeds mini-segment's last epoch #." */, 72);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i + 1 - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &epochs[eepix - 1]);
-                SIGERR(_text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                SETMSG(__text + 124920 /* "Interpolation interval # end time # exceeds mini-segment's last epoch #." */, 72);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i + 1 - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &epochs[eepix - 1]);
+                SIGERR(__text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
         }
@@ -891,7 +891,7 @@ public unsafe partial class SpiceLib
         dc[0] = *first;
         dc[1] = *last;
 
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, descr);
 
         //
         // Begin a new segment.
@@ -900,7 +900,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+            _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
             return;
         }
 
@@ -917,8 +917,8 @@ public unsafe partial class SpiceLib
         //
         // Write data for each mini-segment to the file.
         //
-        int _last5 = nintvl_value;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = nintvl_value;
+        for (i = 1; i <= __last5; i += 1)
         {
             //
             // Set the packet size, which is a function of the subtype.
@@ -941,9 +941,9 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 124392 /* "Subtype = #; not expected." */, 26);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                SIGERR(_text + 125000 /* "SPICE(BUG2)" */, 11);
+                SETMSG(__text + 124392 /* "Subtype = #; not expected." */, 26);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                SIGERR(__text + 125000 /* "SPICE(BUG2)" */, 11);
             }
 
             //
@@ -981,25 +981,25 @@ public unsafe partial class SpiceLib
             //
             // Write the epoch directories to the segment.
             //
-            int _last6 = ndir;
-            for (j = 1; j <= _last6; j += 1)
+            int __last6 = ndir;
+            for (j = 1; j <= __last6; j += 1)
             {
                 k = bepix - 1 + (j * dirsiz);
 
-                DAFADA(&epochs[k - 1], Arg(&_i1, 1));
+                DAFADA(&epochs[k - 1], Arg(&__i1, 1));
             }
 
             //
             // Write the mini-segment's subtype, window size, and packet
             // count to the segment.
             //
-            DAFADA(Arg(&_d1, (double)subtps[i - 1]), Arg(&_i1, 1));
-            DAFADA(Arg(&_d1, (double)winsiz), Arg(&_i1, 1));
-            DAFADA(Arg(&_d1, (double)npkts[i - 1]), Arg(&_i1, 1));
+            DAFADA(Arg(&__d1, (double)subtps[i - 1]), Arg(&__i1, 1));
+            DAFADA(Arg(&__d1, (double)winsiz), Arg(&__i1, 1));
+            DAFADA(Arg(&__d1, (double)npkts[i - 1]), Arg(&__i1, 1));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+                _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
                 return;
             }
         }
@@ -1009,7 +1009,7 @@ public unsafe partial class SpiceLib
         //
         // Next write the interpolation interval bounds.
         //
-        DAFADA(ivlbds, Arg(&_i1, nintvl_value + 1));
+        DAFADA(ivlbds, Arg(&__i1, nintvl_value + 1));
 
         //
         // Create and write directories for the interval
@@ -1020,10 +1020,10 @@ public unsafe partial class SpiceLib
         //
         ndir = nintvl_value / dirsiz;
 
-        int _last7 = ndir;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = ndir;
+        for (i = 1; i <= __last7; i += 1)
         {
-            DAFADA(&ivlbds[dirsiz * i - 1], Arg(&_i1, 1));
+            DAFADA(&ivlbds[dirsiz * i - 1], Arg(&__i1, 1));
         }
 
         //
@@ -1037,8 +1037,8 @@ public unsafe partial class SpiceLib
         //
         segend = 0;
 
-        int _last8 = nintvl_value;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = nintvl_value;
+        for (i = 1; i <= __last8; i += 1)
         {
             //
             // Set the packet size, which is a function of the subtype.
@@ -1071,14 +1071,14 @@ public unsafe partial class SpiceLib
             // After the loop terminates, the final end pointer, incremented
             // by 1, will be written.
             //
-            DAFADA(Arg(&_d1, (double)segbeg), Arg(&_i1, 1));
+            DAFADA(Arg(&__d1, (double)segbeg), Arg(&__i1, 1));
         }
 
         //
         // Write the last mini-segment end pointer, incremented by one.
         // SEGEND was computed on the last iteration of the above loop.
         //
-        DAFADA(Arg(&_d1, (double)(segend + 1)), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)(segend + 1)), Arg(&__i1, 1));
 
         //
         // Write out the interval selection flag. The input
@@ -1093,19 +1093,19 @@ public unsafe partial class SpiceLib
             isel = ifalse;
         }
 
-        DAFADA(Arg(&_d1, (double)isel), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)isel), Arg(&__i1, 1));
 
         //
         // Write the mini-segment/interpolation interval count.
         //
-        DAFADA(Arg(&_d1, (double)nintvl_value), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)nintvl_value), Arg(&__i1, 1));
 
         //
         // End the segment.
         //
         DAFENA();
 
-        _CHKOUT_core(_text + 123656 /* "SPKW19" */, 6);
+        _CHKOUT_core(__text + 123656 /* "SPKW19" */, 6);
         return;
     }
 
@@ -1113,14 +1113,14 @@ public unsafe partial class SpiceLib
     private void _SPKW19_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* epochs, double* ivlbds, int* sellst)
     {
         // SPKW19 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW19_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

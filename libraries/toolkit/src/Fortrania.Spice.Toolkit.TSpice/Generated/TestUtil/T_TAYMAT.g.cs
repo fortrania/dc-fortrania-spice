@@ -234,19 +234,19 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxn = 50;
-        byte* _large = _region.Start + 727568;
+        byte* __large = _region.Start + 727568;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[20000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[20000];
+            __large = __largeOnStack;
         }
-        double* m = (double*)_large;
+        double* m = (double*)__large;
         int deg = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         double x_value = *x;
@@ -255,16 +255,16 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 197536 /* "T_TAYMAT" */, 8);
+        _SpiceLib.CHKIN(__text + 197536 /* "T_TAYMAT" */, 8);
 
         if (n_value > maxn / 2)
         {
-            _SpiceLib.SETMSG(_text + 197552 /* "Grid size # exceeds maximum allowed value #." */, 44);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, n);
+            _SpiceLib.SETMSG(__text + 197552 /* "Grid size # exceeds maximum allowed value #." */, 44);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, n);
             n_value = *n;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxn / 2));
-            _SpiceLib.SIGERR(_text + 54816 /* "SPICE(OVERFLOW)" */, 15);
-            _SpiceLib.CHKOUT(_text + 197536 /* "T_TAYMAT" */, 8);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxn / 2));
+            _SpiceLib.SIGERR(__text + 54816 /* "SPICE(OVERFLOW)" */, 15);
+            _SpiceLib.CHKOUT(__text + 197536 /* "T_TAYMAT" */, 8);
             return;
         }
 
@@ -276,13 +276,13 @@ public unsafe partial class TestUtil
         //
         // Fill in the top half of M.
         //
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             m[i - 1] = 1.0;
 
-            int _last2 = deg;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = deg;
+            for (j = 1; j <= __last2; j += 1)
             {
                 m[i + j * 50 - 1] = (xvals[i - 1] - x_value) * m[i + (j - 1) * 50 - 1];
             }
@@ -291,14 +291,14 @@ public unsafe partial class TestUtil
         //
         // Fill in the bottom half of M.
         //
-        int _last3 = 2 * n_value;
-        for (i = n_value + 1; i <= _last3; i += 1)
+        int __last3 = 2 * n_value;
+        for (i = n_value + 1; i <= __last3; i += 1)
         {
             m[i - 1] = 0.0;
             m[i + 49] = 1.0;
 
-            int _last4 = deg;
-            for (j = 2; j <= _last4; j += 1)
+            int __last4 = deg;
+            for (j = 2; j <= __last4; j += 1)
             {
                 m[i + j * 50 - 1] = m[i - n_value + (j - 1) * 50 - 1] * j;
             }
@@ -310,14 +310,14 @@ public unsafe partial class TestUtil
         //
         j = 1;
 
-        int _last5 = deg;
-        for (i = 0; i <= _last5; i += 1)
+        int __last5 = deg;
+        for (i = 0; i <= __last5; i += 1)
         {
-            _SpiceLib.MOVED(&m[i * 50], Arg(&_i1, 2 * n_value), &mbuff[j - 1]);
+            _SpiceLib.MOVED(&m[i * 50], Arg(&__i1, 2 * n_value), &mbuff[j - 1]);
             j = j + 2 * n_value;
         }
 
-        _SpiceLib.CHKOUT(_text + 197536 /* "T_TAYMAT" */, 8);
+        _SpiceLib.CHKOUT(__text + 197536 /* "T_TAYMAT" */, 8);
         return;
     }
 
@@ -325,14 +325,14 @@ public unsafe partial class TestUtil
     private void _T_TAYMAT_scoped(int* n, double* xvals, double* x, double* mbuff)
     {
         // T_TAYMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TAYMAT_core(n, xvals, x, mbuff);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

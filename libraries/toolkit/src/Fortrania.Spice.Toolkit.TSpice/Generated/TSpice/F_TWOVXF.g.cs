@@ -33,17 +33,17 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TWOVXF()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* next = (int*)(_state + 0);
-        int* prev = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(24);
+        int* next = (int*)(__state + 0);
+        int* prev = (int*)(__state + 12);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
         prev[0] = 3;
         prev[1] = 1;
         prev[2] = 2;
-        _state_F_TWOVXF = _state;
-        return _state;
+        _state_F_TWOVXF = __state;
+        return __state;
     }
 
     // $Procedure F_TWOVXF ( TWOVXF tests )
@@ -198,41 +198,41 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         const double septol = 0.001;
-        byte* _state = _state_F_TWOVXF;
-        if (_state == null)
+        byte* __state = _state_F_TWOVXF;
+        if (__state == null)
         {
-            _state = _load_F_TWOVXF();
+            __state = _load_F_TWOVXF();
         }
-        int* next = (int*)(_state + 0);
-        int* prev = (int*)(_state + 12);
-        byte* _locals = _region.Start + 1024;
+        int* next = (int*)(__state + 0);
+        int* prev = (int*)(__state + 12);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1560];
+            __locals = __onStack;
         }
-        byte* title = _locals + 1320;
-        double* av = (double*)_locals;
-        double* dr = (double*)(_locals + 24);
+        byte* title = __locals + 1320;
+        double* av = (double*)__locals;
+        double* dr = (double*)(__locals + 24);
         double lb = 0;
         double pscal1 = 0;
         double pscal2 = 0;
-        double* r = (double*)(_locals + 96);
-        double* state1 = (double*)(_locals + 168);
-        double* state2 = (double*)(_locals + 216);
+        double* r = (double*)(__locals + 96);
+        double* state1 = (double*)(__locals + 168);
+        double* state2 = (double*)(__locals + 216);
         double ub = 0;
-        double* uxsta2 = (double*)(_locals + 264);
-        double* uxstat = (double*)(_locals + 312);
+        double* uxsta2 = (double*)(__locals + 264);
+        double* uxstat = (double*)(__locals + 312);
         double vscal1 = 0;
         double vscal2 = 0;
-        double* xav = (double*)(_locals + 360);
-        double* xform = (double*)(_locals + 384);
-        double* xformi = (double*)(_locals + 672);
-        double* xr = (double*)(_locals + 960);
-        double* xxform = (double*)(_locals + 1032);
+        double* xav = (double*)(__locals + 360);
+        double* xform = (double*)(__locals + 384);
+        double* xformi = (double*)(__locals + 672);
+        double* xr = (double*)(__locals + 960);
+        double* xxform = (double*)(__locals + 1032);
         int caseno = 0;
         int i = 0;
         int index1 = 0;
@@ -240,15 +240,15 @@ public unsafe partial class TSpiceMain
         int j = 0;
         int ncase = 0;
         int seed = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 459104 /* "F_TWOVXF" */, 8);
+        _TestUtil.TOPEN(__text + 459104 /* "F_TWOVXF" */, 8);
 
         //
         // *****************************************************************
@@ -259,134 +259,134 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459120 /* "TWOVXF: Bad index" */, 17);
+        _TestUtil.TCASE(__text + 459120 /* "TWOVXF: Bad index" */, 17);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[3]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state2[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), &state2[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state2[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), &state2[3]);
 
         index1 = 0;
         index2 = 2;
 
         _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         index1 = 4;
         index2 = 2;
 
         _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         index1 = 1;
         index2 = 0;
 
         _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         index1 = 1;
         index2 = 4;
 
         _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459160 /* "TWOVXF: indices match" */, 21);
+        _TestUtil.TCASE(__text + 459160 /* "TWOVXF: indices match" */, 21);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[3]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state2[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), &state2[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state2[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), &state2[3]);
 
         index1 = 1;
         index2 = 1;
 
         _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459184 /* "SPICE(UNDEFINEDFRAME)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459184 /* "SPICE(UNDEFINEDFRAME)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459208 /* "TWOVXF: linearly dependent positions" */, 36);
+        _TestUtil.TCASE(__text + 459208 /* "TWOVXF: linearly dependent positions" */, 36);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[3]);
 
         index1 = 1;
         index2 = 2;
 
         _SpiceLib.TWOVXF(state1, &index1, state1, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459248 /* "SPICE(DEPENDENTVECTORS)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459248 /* "SPICE(DEPENDENTVECTORS)" */, 23, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459272 /* "ZZTWOVXF: Bad index" */, 19);
+        _TestUtil.TCASE(__text + 459272 /* "ZZTWOVXF: Bad index" */, 19);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[3]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state2[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), &state2[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state2[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), &state2[3]);
 
         index1 = 0;
         index2 = 2;
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         index1 = 4;
         index2 = 2;
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         index1 = 1;
         index2 = 0;
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         index1 = 1;
         index2 = 4;
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459144 /* "SPICE(BADINDEX)" */, 15, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459296 /* "ZZTWOVXF: indices match" */, 23);
+        _TestUtil.TCASE(__text + 459296 /* "ZZTWOVXF: indices match" */, 23);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[3]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state2[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), &state2[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state2[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), &state2[3]);
 
         index1 = 1;
         index2 = 1;
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459184 /* "SPICE(UNDEFINEDFRAME)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459184 /* "SPICE(UNDEFINEDFRAME)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459320 /* "ZZTWOVXF: linearly dependent positions" */, 38);
+        _TestUtil.TCASE(__text + 459320 /* "ZZTWOVXF: linearly dependent positions" */, 38);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[3]);
 
         index1 = 1;
         index2 = 2;
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state1, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459248 /* "SPICE(DEPENDENTVECTORS)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459248 /* "SPICE(DEPENDENTVECTORS)" */, 23, ok);
 
         //
         // *****************************************************************
@@ -397,59 +397,59 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459360 /* "TWOVXF: identity orientation, rotation about Z" */, 46);
+        _TestUtil.TCASE(__text + 459360 /* "TWOVXF: identity orientation, rotation about Z" */, 46);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state1[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &state1[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state1[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &state1[3]);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &state2[0]);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state2[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &state2[0]);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &state2[3]);
 
         index1 = 1;
         index2 = 2;
 
         _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.IDENT(xr);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.XF2RAV(xform, r, av);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 102304 /* "R" */, 1, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 102304 /* "R" */, 1, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
         //
         // Construct the expected angular velocity vector of
         // the reference frame constructed by TWOVXF. Units
         // are radians/s.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xav);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), xav);
 
-        _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 3432 /* "~" */, 1, xav, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 3432 /* "~" */, 1, xav, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 459408 /* "ZZTWOVXF: identity orientation, rotation about Z" */, 48);
+        _TestUtil.TCASE(__text + 459408 /* "ZZTWOVXF: identity orientation, rotation about Z" */, 48);
 
         //
         // Compare against results from TWOVXF. The matrix constructed
         // by ZZTWOVXF should be the inverse of that produced by TWOVXF.
         //
         _SpiceLib.INVSTM(xform, xxform);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xform);
 
-        _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, xxform, Arg(&__i1, 36), Arg(&__d1, vtight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
         // Normal cases using pseudo-random vectors
         //
-        _TestUtil.TCASE(_text + 459464 /* "Random setup" */, 12);
+        _TestUtil.TCASE(__text + 459464 /* "Random setup" */, 12);
 
         //
         // Initialize the pseudo-random number generator.
@@ -465,8 +465,8 @@ public unsafe partial class TSpiceMain
         ncase = 1000;
         caseno = 0;
 
-        int _last1 = ncase;
-        for (j = 1; j <= _last1; j += 1)
+        int __last1 = ncase;
+        for (j = 1; j <= __last1; j += 1)
         {
             //
             // Loop over the index of the primary vector.
@@ -481,15 +481,15 @@ public unsafe partial class TSpiceMain
                 //
                 index2 = next[index1 - 1];
 
-                Assign(title, 240, _text + 459480 /* "Random case #: TWOVXF/ZZTWOVXF random: primary = #, secondary = #." */, 66);
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &caseno, title, 240);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(title, 240, __text + 459480 /* "Random case #: TWOVXF/ZZTWOVXF random: primary = #, secondary = #." */, 66);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &caseno, title, 240);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &index1, title, 240);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &index1, title, 240);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &index2, title, 240);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &index2, title, 240);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _TestUtil.TCASE(title, 240);
 
@@ -498,20 +498,20 @@ public unsafe partial class TSpiceMain
                 // state vector.
                 //
                 pscal1 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
-                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * pscal1;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * pscal1;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 vscal1 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
 
                 for (i = 4; i <= 6; i += 1)
                 {
-                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * vscal1;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * vscal1;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 //
@@ -519,21 +519,21 @@ public unsafe partial class TSpiceMain
                 // state vector.
                 //
                 pscal2 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
-                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * pscal2;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * pscal2;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 vscal2 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 4; i <= 6; i += 1)
                 {
-                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * vscal2;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * vscal2;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 //
@@ -552,50 +552,50 @@ public unsafe partial class TSpiceMain
                 // Compute the state transformation matrix.
                 //
                 _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Compare results to those from ZZTWOVXF.
                 //
                 _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xformi);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.INVSTM(xformi, xxform);
 
-                _TestUtil._CHCKAD_core(_text + 459552 /* "XFORM (vs ZZ)" */, 13, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459552 /* "XFORM (vs ZZ)" */, 13, xform, __text + 3432 /* "~" */, 1, xxform, Arg(&__i1, 36), Arg(&__d1, vtight), ok);
 
                 //
                 // Check the rotation portions of the transformation.
                 // Check both rotation blocks.
                 //
                 _SpiceLib.TWOVEC(state1, &index1, state2, &index2, xr);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     _SpiceLib.VEQU(&xform[i * 6 - 6], &r[i * 3 - 3]);
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459568 /* "R (UL)" */, 6, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459568 /* "R (UL)" */, 6, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     _SpiceLib.VEQU(&xform[(3 + i) * 6 - 3], &r[i * 3 - 3]);
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459576 /* "R (LR)" */, 6, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459576 /* "R (LR)" */, 6, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 //
                 // Check the upper right block.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, 9), xr);
+                _SpiceLib.CLEARD(Arg(&__i1, 9), xr);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     _SpiceLib.VEQU(&xform[(3 + i) * 6 - 6], &r[i * 3 - 3]);
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459584 /* "R (UR)" */, 6, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459584 /* "R (UR)" */, 6, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 //
                 // Check the derivative block.
@@ -629,7 +629,7 @@ public unsafe partial class TSpiceMain
                 // of the primary and secondary axes.
                 //
                 _SpiceLib.DUCRSS(state1, state2, uxstat);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
@@ -641,14 +641,14 @@ public unsafe partial class TSpiceMain
                 // of the third axis and the primary vector.
                 //
                 _SpiceLib.DUCRSS(uxstat, state1, uxsta2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     xr[index2 + i * 3 - 4] = uxsta2[3 + i - 1];
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459592 /* "(d/dt)R" */, 7, dr, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459592 /* "(d/dt)R" */, 7, dr, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 //
                 // --- Case: -------------------------------------------------------
@@ -658,15 +658,15 @@ public unsafe partial class TSpiceMain
                 //
                 index2 = prev[index1 - 1];
 
-                Assign(title, 240, _text + 459480 /* "Random case #: TWOVXF/ZZTWOVXF random: primary = #, secondary = #." */, 66);
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &caseno, title, 240);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                Assign(title, 240, __text + 459480 /* "Random case #: TWOVXF/ZZTWOVXF random: primary = #, secondary = #." */, 66);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &caseno, title, 240);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &index1, title, 240);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &index1, title, 240);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &index2, title, 240);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &index2, title, 240);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _TestUtil.TCASE(title, 240);
 
@@ -675,20 +675,20 @@ public unsafe partial class TSpiceMain
                 // state vector.
                 //
                 pscal1 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
-                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * pscal1;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * pscal1;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 vscal1 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
 
                 for (i = 4; i <= 6; i += 1)
                 {
-                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * vscal1;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state1[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * vscal1;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 //
@@ -696,21 +696,21 @@ public unsafe partial class TSpiceMain
                 // state vector.
                 //
                 pscal2 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
-                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * pscal2;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * pscal2;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 vscal2 = Math.Pow(10.0, _TestUtil.T_RANDD(&lb, &ub, &seed));
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 4; i <= 6; i += 1)
                 {
-                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed) * vscal2;
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    state2[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed) * vscal2;
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 }
 
                 //
@@ -729,50 +729,50 @@ public unsafe partial class TSpiceMain
                 // Compute the state transformation matrix.
                 //
                 _SpiceLib.TWOVXF(state1, &index1, state2, &index2, xform);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Compare results to those from ZZTWOVXF.
                 //
                 _SpiceLib.ZZTWOVXF(state1, &index1, state2, &index2, xformi);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.INVSTM(xformi, xxform);
 
-                _TestUtil._CHCKAD_core(_text + 459552 /* "XFORM (vs ZZ)" */, 13, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459552 /* "XFORM (vs ZZ)" */, 13, xform, __text + 3432 /* "~" */, 1, xxform, Arg(&__i1, 36), Arg(&__d1, vtight), ok);
 
                 //
                 // Check the rotation portions of the transformation.
                 // Check both rotation blocks.
                 //
                 _SpiceLib.TWOVEC(state1, &index1, state2, &index2, xr);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     _SpiceLib.VEQU(&xform[i * 6 - 6], &r[i * 3 - 3]);
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459568 /* "R (UL)" */, 6, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459568 /* "R (UL)" */, 6, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     _SpiceLib.VEQU(&xform[(3 + i) * 6 - 3], &r[i * 3 - 3]);
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459576 /* "R (LR)" */, 6, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459576 /* "R (LR)" */, 6, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 //
                 // Check the upper right block.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, 9), xr);
+                _SpiceLib.CLEARD(Arg(&__i1, 9), xr);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     _SpiceLib.VEQU(&xform[(3 + i) * 6 - 6], &r[i * 3 - 3]);
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459584 /* "R (UR)" */, 6, r, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459584 /* "R (UR)" */, 6, r, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
 
                 //
                 // Check the derivative block.
@@ -806,7 +806,7 @@ public unsafe partial class TSpiceMain
                 // of the secondary and primary axes.
                 //
                 _SpiceLib.DUCRSS(state2, state1, uxstat);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
@@ -818,14 +818,14 @@ public unsafe partial class TSpiceMain
                 // primary vector and the third axis.
                 //
                 _SpiceLib.DUCRSS(state1, uxstat, uxsta2);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 for (i = 1; i <= 3; i += 1)
                 {
                     xr[index2 + i * 3 - 4] = uxsta2[3 + i - 1];
                 }
 
-                _TestUtil._CHCKAD_core(_text + 459592 /* "(d/dt)R" */, 7, dr, _text + 3432 /* "~" */, 1, xr, Arg(&_i1, 9), Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKAD_core(__text + 459592 /* "(d/dt)R" */, 7, dr, __text + 3432 /* "~" */, 1, xr, Arg(&__i1, 9), Arg(&__d1, vtight), ok);
             }
         }
 
@@ -840,14 +840,14 @@ public unsafe partial class TSpiceMain
     private void _F_TWOVXF_scoped(int* ok)
     {
         // F_TWOVXF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TWOVXF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

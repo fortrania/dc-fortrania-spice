@@ -59,22 +59,22 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double dtol = 1E-12;
         const double nptol = 1E-12;
         int t_isnpln = 0;
-        byte* _locals = _region.Start + 1544;
+        byte* __locals = _region.Start + 1544;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* approx = (double*)_locals;
-        double* normal = (double*)(_locals + 24);
-        double* linmin = (double*)(_locals + 48);
+        double* approx = (double*)__locals;
+        double* normal = (double*)(__locals + 24);
+        double* linmin = (double*)(__locals + 48);
         double dist2 = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Executable code.
@@ -88,7 +88,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the distance.  This is pretty easy to get right.
         //
-        _TestUtil._CHCKSD_core(_text + 176192 /* "D" */, 1, d, _text + 3440 /* "~/" */, 2, &dist2, Arg(&_d1, dtol), ok);
+        _TestUtil._CHCKSD_core(__text + 176192 /* "D" */, 1, d, __text + 3440 /* "~/" */, 2, &dist2, Arg(&__d1, dtol), ok);
 
         if (!(*ok != 0))
         {
@@ -110,7 +110,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the relative error in the approximation to LINMIN.
         //
-        _TestUtil._CHCKAD_core(_text + 633296 /* "APPROX" */, 6, approx, _text + 3584 /* "~~/" */, 3, linmin, Arg(&_i1, 3), Arg(&_d1, nptol), ok);
+        _TestUtil._CHCKAD_core(__text + 633296 /* "APPROX" */, 6, approx, __text + 3584 /* "~~/" */, 3, linmin, Arg(&__i1, 3), Arg(&__d1, nptol), ok);
 
         t_isnpln = *ok != 0 ? 1 : 0;
 
@@ -121,14 +121,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISNPLN_scoped(double* a, double* b, double* c, double* linept, double* linedr, double* x, double* d, int* ok)
     {
         // T_ISNPLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISNPLN_core(a, b, c, linept, linedr, x, d, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

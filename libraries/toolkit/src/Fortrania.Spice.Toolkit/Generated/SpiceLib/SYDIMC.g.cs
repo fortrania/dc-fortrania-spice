@@ -202,7 +202,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int sydimc = 0;
         int nsym = 0;
         int locsym = 0;
@@ -217,7 +217,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 132288 /* "SYDIMC" */, 6);
+            CHKIN(__text + 132288 /* "SYDIMC" */, 6);
         }
 
         //
@@ -243,7 +243,7 @@ public unsafe partial class SpiceLib
             sydimc = tabptr[locsym + 5];
         }
 
-        CHKOUT(_text + 132288 /* "SYDIMC" */, 6);
+        CHKOUT(__text + 132288 /* "SYDIMC" */, 6);
         return sydimc;
     }
 }

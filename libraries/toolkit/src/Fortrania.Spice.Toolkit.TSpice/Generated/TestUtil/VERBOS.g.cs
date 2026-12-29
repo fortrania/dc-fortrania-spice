@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_VERBOS()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_VERBOS = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_VERBOS = __state;
+        return __state;
     }
 
     // $Procedure      VERBOS ( Display detailed information to the screen)
@@ -161,12 +161,12 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _state = _state_VERBOS;
-        if (_state == null)
+        byte* __state = _state_VERBOS;
+        if (__state == null)
         {
-            _state = _load_VERBOS();
+            __state = _load_VERBOS();
         }
-        int* disply = (int*)(_state + 0);
+        int* disply = (int*)(__state + 0);
         int verbos = 0;
         verbos = *disply != 0 ? 1 : 0;
         return verbos != 0;
@@ -174,12 +174,12 @@ public unsafe partial class TestUtil
 
     public bool VERBON()
     {
-        byte* _state = _state_VERBOS;
-        if (_state == null)
+        byte* __state = _state_VERBOS;
+        if (__state == null)
         {
-            _state = _load_VERBOS();
+            __state = _load_VERBOS();
         }
-        int* disply = (int*)(_state + 0);
+        int* disply = (int*)(__state + 0);
         int verbon = 0;
         *disply = 1;
         verbon = 1;
@@ -188,12 +188,12 @@ public unsafe partial class TestUtil
 
     public bool VERBOFF()
     {
-        byte* _state = _state_VERBOS;
-        if (_state == null)
+        byte* __state = _state_VERBOS;
+        if (__state == null)
         {
-            _state = _load_VERBOS();
+            __state = _load_VERBOS();
         }
-        int* disply = (int*)(_state + 0);
+        int* disply = (int*)(__state + 0);
         int verboff = 0;
         *disply = 0;
         verboff = 0;

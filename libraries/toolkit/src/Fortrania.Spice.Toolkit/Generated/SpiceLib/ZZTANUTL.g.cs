@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZTANUTL()
     {
-        byte* _state = _stateMemory.Allocate(96);
-        _state_ZZTANUTL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(96);
+        _state_ZZTANUTL = __state;
+        return __state;
     }
 
     // $Procedure ZZTANUTL ( DSK, tangent ray utilities )
@@ -208,33 +208,33 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
-        CHKIN(_text + 249224 /* "ZZTANUTL" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 249224 /* "ZZTANUTL" */, 8);
+        byte* __text = _textBlock;
+        CHKIN(__text + 249224 /* "ZZTANUTL" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 249224 /* "ZZTANUTL" */, 8);
         return;
     }
 
     // $Procedure ZZTANINI ( DSK, tangent utility initialization )
     public void ZZTANINI(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lmbcrv = 0;
         const int umbral = 1;
         const int pnmbrl = 2;
         const int ellshp = 1;
         const int dskshp = 2;
-        byte* _state = _state_ZZTANUTL;
-        if (_state == null)
+        byte* __state = _state_ZZTANUTL;
+        if (__state == null)
         {
-            _state = _load_ZZTANUTL();
+            __state = _load_ZZTANUTL();
         }
-        double* svaxis = (double*)(_state + 0);
-        double* svet = (double*)(_state + 24);
-        double* svirad = (double*)(_state + 32);
-        double* svnrml = (double*)(_state + 40);
-        double* svvrtx = (double*)(_state + 64);
-        int* svcurv = (int*)(_state + 88);
+        double* svaxis = (double*)(__state + 0);
+        double* svet = (double*)(__state + 24);
+        double* svirad = (double*)(__state + 32);
+        double* svnrml = (double*)(__state + 40);
+        double* svvrtx = (double*)(__state + 64);
+        int* svcurv = (int*)(__state + 88);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int curve_value = *curve;
 
@@ -513,24 +513,24 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 249240 /* "ZZTANINI" */, 8);
+        CHKIN(__text + 249240 /* "ZZTANINI" */, 8);
 
         //
         // Check for zero vectors on input.
         //
         if (VZERO(axis))
         {
-            SETMSG(_text + 249256 /* "Input axis vector is the zero vector." */, 37);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+            SETMSG(__text + 249256 /* "Input axis vector is the zero vector." */, 37);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
             return;
         }
 
         if (VZERO(plnvec))
         {
-            SETMSG(_text + 249296 /* "Input reference vector is the zero vector." */, 42);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+            SETMSG(__text + 249296 /* "Input reference vector is the zero vector." */, 42);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
             return;
         }
 
@@ -539,11 +539,11 @@ public unsafe partial class SpiceLib
         //
         if ((curve_value != lmbcrv) && (curve_value != umbral) && (curve_value != pnmbrl))
         {
-            SETMSG(_text + 249344 /* "Curve type code # was not recognized." */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, curve);
+            SETMSG(__text + 249344 /* "Curve type code # was not recognized." */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, curve);
             curve_value = *curve;
-            SIGERR(_text + 249384 /* "SPICE(BADCURVETYPE)" */, 19);
-            CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+            SIGERR(__text + 249384 /* "SPICE(BADCURVETYPE)" */, 19);
+            CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
             return;
         }
 
@@ -556,10 +556,10 @@ public unsafe partial class SpiceLib
         {
             if (*srcrad <= 0.0)
             {
-                SETMSG(_text + 249408 /* "The source radius was #. The radius must be positive for a terminator computation." */, 82);
-                ERRDP(_text + 992 /* "#" */, 1, srcrad);
-                SIGERR(_text + 249496 /* "SPICE(BADSOURCERADIUS)" */, 22);
-                CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+                SETMSG(__text + 249408 /* "The source radius was #. The radius must be positive for a terminator computation." */, 82);
+                ERRDP(__text + 992 /* "#" */, 1, srcrad);
+                SIGERR(__text + 249496 /* "SPICE(BADSOURCERADIUS)" */, 22);
+                CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
                 return;
             }
         }
@@ -575,9 +575,9 @@ public unsafe partial class SpiceLib
 
         if (VZERO(svnrml))
         {
-            SETMSG(_text + 249520 /* "Input reference vector and axis vector are linearly dependent." */, 62);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+            SETMSG(__text + 249520 /* "Input reference vector and axis vector are linearly dependent." */, 62);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
             return;
         }
 
@@ -618,14 +618,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 249584 /* "Target shape code # was not recognized." */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, shape);
-            SIGERR(_text + 249624 /* "SPICE(BADSHAPE)" */, 15);
-            CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+            SETMSG(__text + 249584 /* "Target shape code # was not recognized." */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, shape);
+            SIGERR(__text + 249624 /* "SPICE(BADSHAPE)" */, 15);
+            CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
             return;
         }
 
-        CHKOUT(_text + 249240 /* "ZZTANINI" */, 8);
+        CHKOUT(__text + 249240 /* "ZZTANINI" */, 8);
         return;
     }
 
@@ -644,31 +644,31 @@ public unsafe partial class SpiceLib
     // What ZZTANSTA does, reached from its entry and from the cores of the project that call it.
     internal void _ZZTANSTA_core(double* angle, int* ocultd, double* point)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lmbcrv = 0;
         const int umbral = 1;
         const int pnmbrl = 2;
-        byte* _state = _state_ZZTANUTL;
-        if (_state == null)
+        byte* __state = _state_ZZTANUTL;
+        if (__state == null)
         {
-            _state = _load_ZZTANUTL();
+            __state = _load_ZZTANUTL();
         }
-        double* svaxis = (double*)(_state + 0);
-        double* svet = (double*)(_state + 24);
-        double* svirad = (double*)(_state + 32);
-        double* svnrml = (double*)(_state + 40);
-        double* svvrtx = (double*)(_state + 64);
-        int* svcurv = (int*)(_state + 88);
-        byte* _locals = _region.Start;
+        double* svaxis = (double*)(__state + 0);
+        double* svet = (double*)(__state + 24);
+        double* svirad = (double*)(__state + 32);
+        double* svnrml = (double*)(__state + 40);
+        double* svvrtx = (double*)(__state + 64);
+        int* svcurv = (int*)(__state + 88);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* apex = (double*)_locals;
-        double* raydir = (double*)(_locals + 24);
-        double* vrtoff = (double*)(_locals + 48);
-        double _d1 = 0;
+        double* apex = (double*)__locals;
+        double* raydir = (double*)(__locals + 24);
+        double* vrtoff = (double*)(__locals + 48);
+        double __d1 = 0;
 
         // $ Abstract
         //
@@ -857,7 +857,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 249640 /* "ZZTANSTA" */, 8);
+        _CHKIN_core(__text + 249640 /* "ZZTANSTA" */, 8);
 
         if (*svcurv == lmbcrv)
         {
@@ -888,7 +888,7 @@ public unsafe partial class SpiceLib
             // of the vector must be SVIRAD. The saved axis
             // has unit length.
             //
-            _VROTV_core(svaxis, svnrml, Arg(&_d1, *angle - (PI() / 2)), vrtoff);
+            _VROTV_core(svaxis, svnrml, Arg(&__d1, *angle - (PI() / 2)), vrtoff);
             VSCLIP(svirad, vrtoff);
             VADD(svvrtx, vrtoff, apex);
 
@@ -903,7 +903,7 @@ public unsafe partial class SpiceLib
             // the axis about the cutting half-plane normal by
             // the *negative* of the input angle.
             //
-            _VROTV_core(svaxis, svnrml, Arg(&_d1, -*angle), raydir);
+            _VROTV_core(svaxis, svnrml, Arg(&__d1, -*angle), raydir);
 
             //
             // Produce the ray's vertex by rotating the axis
@@ -911,7 +911,7 @@ public unsafe partial class SpiceLib
             // by 3*pi/2 - ANGLE radians. The length of the vector
             // must be SRCRAD. The saved axis has unit length.
             //
-            _VROTV_core(svaxis, svnrml, Arg(&_d1, (1.5 * PI()) - *angle), vrtoff);
+            _VROTV_core(svaxis, svnrml, Arg(&__d1, (1.5 * PI()) - *angle), vrtoff);
 
             VSCLIP(svirad, vrtoff);
 
@@ -925,14 +925,14 @@ public unsafe partial class SpiceLib
             // This case should have been ruled out by a check in
             // ZZTANINI. Check again anyway.
             //
-            SETMSG(_text + 249656 /* "Bad curve type code #." */, 22);
-            _ERRINT_core(_text + 992 /* "#" */, 1, svcurv);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 249640 /* "ZZTANSTA" */, 8);
+            SETMSG(__text + 249656 /* "Bad curve type code #." */, 22);
+            _ERRINT_core(__text + 992 /* "#" */, 1, svcurv);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 249640 /* "ZZTANSTA" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 249640 /* "ZZTANSTA" */, 8);
+        _CHKOUT_core(__text + 249640 /* "ZZTANSTA" */, 8);
         return;
     }
 
@@ -940,14 +940,14 @@ public unsafe partial class SpiceLib
     private void _ZZTANSTA_scoped(double* angle, int* ocultd, double* point)
     {
         // ZZTANSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTANSTA_core(angle, ocultd, point);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

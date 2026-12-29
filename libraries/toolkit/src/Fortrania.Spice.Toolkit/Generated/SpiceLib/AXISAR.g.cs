@@ -410,13 +410,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 153016;
+        byte* __locals = _region.Start + 153016;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* vtemp = (double*)_locals;
+        double* vtemp = (double*)__locals;
         int i = 0;
 
         //
@@ -442,14 +442,14 @@ public unsafe partial class SpiceLib
     private void _AXISAR_scoped(double* axis, double* angle, double* r)
     {
         // AXISAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _AXISAR_core(axis, angle, r);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

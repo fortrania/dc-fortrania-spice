@@ -274,21 +274,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[280];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* varnam = _locals + 80;
-        byte* dirctv = _locals + 160;
-        byte* status = _locals + 163;
-        byte* cvalue = _locals + 169;
+        byte* line = __locals;
+        byte* varnam = __locals + 80;
+        byte* dirctv = __locals + 160;
+        byte* status = __locals + 163;
+        byte* cvalue = __locals + 169;
         double dvalue = 0;
         int i = 0;
-        byte* error = _locals + 199;
+        byte* error = __locals + 199;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eof_value = *eof;
 
@@ -301,18 +301,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 96624 /* "RDKVAR" */, 6);
+            _CHKIN_core(__text + 96624 /* "RDKVAR" */, 6);
         }
 
         //
         // No variable yet.
         //
-        Assign(name, name_len, _text + 488 /* " " */, 1);
+        Assign(name, name_len, __text + 488 /* " " */, 1);
 
         //
         // No parsing error has occurred yet.
         //
-        Assign(error, 80, _text + 488 /* " " */, 1);
+        Assign(error, 80, __text + 488 /* " " */, 1);
 
         //
         // Get the next data line. Unless something is terribly wrong,
@@ -320,16 +320,16 @@ public unsafe partial class SpiceLib
         // the whole variable, unless we luck out and get an error, in
         // which case we can quit.
         //
-        Assign(status, 6, _text + 96632 /* "BEGIN" */, 5);
+        Assign(status, 6, __text + 96632 /* "BEGIN" */, 5);
 
-        while ((!IsEqual(status, 6, _text + 50448 /* "DONE" */, 4)) && (!FAILED()))
+        while ((!IsEqual(status, 6, __text + 50448 /* "DONE" */, 4)) && (!FAILED()))
         {
             RDKDAT(line, 80, eof);
             eof_value = *eof;
 
             if (eof_value != 0)
             {
-                _CHKOUT_core(_text + 96624 /* "RDKVAR" */, 6);
+                _CHKOUT_core(__text + 96624 /* "RDKVAR" */, 6);
                 return;
             }
 
@@ -337,13 +337,13 @@ public unsafe partial class SpiceLib
             // Replace commas with blanks. We make no distinctions between
             // the two.
             //
-            REPLCH(line, 80, _text + 54792 /* COMMA = "," */, 1, _text + 488 /* BLANK = " " */, 1, line, 80);
+            REPLCH(line, 80, __text + 54792 /* COMMA = "," */, 1, __text + 488 /* BLANK = " " */, 1, line, 80);
 
             //
             // The first word on the first line should be the name of a
             // variable. The second word should be a directive: = or +=.
             //
-            if (IsEqual(status, 6, _text + 96632 /* "BEGIN" */, 5))
+            if (IsEqual(status, 6, __text + 96632 /* "BEGIN" */, 5))
             {
                 NEXTWD(line, 80, varnam, 80, line, 80);
                 NEXTWD(line, 80, dirctv, 3, line, 80);
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
                 // delete the values currently associated with the variable.
                 // They will be replaced later.
                 //
-                if (IsEqual(dirctv, 3, _text + 1704 /* "=" */, 1))
+                if (IsEqual(dirctv, 3, __text + 1704 /* "=" */, 1))
                 {
                     SYDELD(varnam, 80, tabsym, tabsym_len, tabptr, tabval);
                 }
@@ -367,13 +367,13 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 80, cvalue, 30, line, 80);
 
-                if (IsEqual(cvalue, 30, _text + 96640 /* LPAREN = "(" */, 1))
+                if (IsEqual(cvalue, 30, __text + 96640 /* LPAREN = "(" */, 1))
                 {
                     NEXTWD(line, 80, cvalue, 30, line, 80);
                 }
                 else
                 {
-                    Assign(line, 80, _text + 96648 /* RPAREN = ")" */, 1);
+                    Assign(line, 80, __text + 96648 /* RPAREN = ")" */, 1);
                 }
             }
             else
@@ -393,18 +393,18 @@ public unsafe partial class SpiceLib
             //
             // Dates begin with @; anything else is presumed to be a number.
             //
-            while (!IsEqual(cvalue, 30, _text + 96648 /* RPAREN = ")" */, 1) && !IsEqual(cvalue, 30, _text + 488 /* BLANK = " " */, 1))
+            while (!IsEqual(cvalue, 30, __text + 96648 /* RPAREN = ")" */, 1) && !IsEqual(cvalue, 30, __text + 488 /* BLANK = " " */, 1))
             {
                 if (*cvalue == '@')
                 {
                     _TPARSE_core(cvalue + 1, 29, &dvalue, error, 80);
 
-                    if (!IsEqual(error, 80, _text + 488 /* " " */, 1))
+                    if (!IsEqual(error, 80, __text + 488 /* " " */, 1))
                     {
-                        Concat(error, 80).Add(_text + 96656 /* "Encountered : " */, 14).Add(cvalue + 1, 29).Pad();
+                        Concat(error, 80).Add(__text + 96656 /* "Encountered : " */, 14).Add(cvalue + 1, 29).Pad();
                         SETMSG(error, 80);
-                        SIGERR(_text + 57184 /* "SPICE(DATEEXPECTED)" */, 19);
-                        _CHKOUT_core(_text + 96624 /* "RDKVAR" */, 6);
+                        SIGERR(__text + 57184 /* "SPICE(DATEEXPECTED)" */, 19);
+                        _CHKOUT_core(__text + 96624 /* "RDKVAR" */, 6);
                         return;
                     }
                 }
@@ -412,12 +412,12 @@ public unsafe partial class SpiceLib
                 {
                     NPARSD(cvalue, 30, &dvalue, error, 80, &i);
 
-                    if (!IsEqual(error, 80, _text + 488 /* " " */, 1))
+                    if (!IsEqual(error, 80, __text + 488 /* " " */, 1))
                     {
-                        Concat(error, 80).Add(_text + 96656 /* "Encountered : " */, 14).Add(cvalue, 30).Pad();
+                        Concat(error, 80).Add(__text + 96656 /* "Encountered : " */, 14).Add(cvalue, 30).Pad();
                         SETMSG(error, 80);
-                        SIGERR(_text + 58848 /* "SPICE(NUMBEREXPECTED)" */, 21);
-                        _CHKOUT_core(_text + 96624 /* "RDKVAR" */, 6);
+                        SIGERR(__text + 58848 /* "SPICE(NUMBEREXPECTED)" */, 21);
+                        _CHKOUT_core(__text + 96624 /* "RDKVAR" */, 6);
                         return;
                     }
                 }
@@ -427,13 +427,13 @@ public unsafe partial class SpiceLib
                 NEXTWD(line, 80, cvalue, 30, line, 80);
             }
 
-            if (IsEqual(cvalue, 30, _text + 96648 /* RPAREN = ")" */, 1))
+            if (IsEqual(cvalue, 30, __text + 96648 /* RPAREN = ")" */, 1))
             {
-                Assign(status, 6, _text + 50448 /* "DONE" */, 4);
+                Assign(status, 6, __text + 50448 /* "DONE" */, 4);
             }
             else
             {
-                Assign(status, 6, _text + 96672 /* "INVAR" */, 5);
+                Assign(status, 6, __text + 96672 /* "INVAR" */, 5);
             }
         }
 
@@ -442,7 +442,7 @@ public unsafe partial class SpiceLib
         //
         Assign(name, name_len, varnam, 80);
 
-        _CHKOUT_core(_text + 96624 /* "RDKVAR" */, 6);
+        _CHKOUT_core(__text + 96624 /* "RDKVAR" */, 6);
         return;
     }
 
@@ -450,14 +450,14 @@ public unsafe partial class SpiceLib
     private void _RDKVAR_scoped(byte* tabsym, int tabsym_len, int* tabptr, double* tabval, byte* name, int name_len, int* eof)
     {
         // RDKVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RDKVAR_core(tabsym, tabsym_len, tabptr, tabval, name, name_len, eof);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

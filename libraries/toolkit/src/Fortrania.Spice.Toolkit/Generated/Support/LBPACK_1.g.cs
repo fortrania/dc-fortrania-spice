@@ -144,7 +144,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int maxln = 0;
         int nline = 0;
         int ncom = 0;
@@ -155,7 +155,7 @@ public unsafe partial class Support
         int intlen = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard error handling.
@@ -166,7 +166,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 38024 /* "LBPACK_1" */, 8);
+            _SpiceLib.CHKIN(__text + 38024 /* "LBPACK_1" */, 8);
         }
 
         //
@@ -179,8 +179,8 @@ public unsafe partial class Support
         //
         offset = nline * 2;
 
-        int _last1 = pcard;
-        for (i = offset + 1; i <= _last1; i += 2)
+        int __last1 = pcard;
+        for (i = offset + 1; i <= __last1; i += 2)
         {
             //
             // Remove the contents of the interval from the CB, pulling
@@ -198,8 +198,8 @@ public unsafe partial class Support
                 // Adjust the pointers for both the lines and the complement
                 // intervals that followed the purged interval.
                 //
-                int _last2 = pcard;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = pcard;
+                for (j = 1; j <= __last2; j += 1)
                 {
                     if (ptrs[j + 5] > end)
                     {
@@ -218,9 +218,9 @@ public unsafe partial class Support
         ptrs[offset + 1 + 5] = end + 1;
         ptrs[offset + 2 + 5] = SIZECB_1(buffer, buffer_len);
 
-        LBUPD_1(&nline, Arg(&_i1, 1), ptrs);
+        LBUPD_1(&nline, Arg(&__i1, 1), ptrs);
 
-        _SpiceLib.CHKOUT(_text + 38024 /* "LBPACK_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 38024 /* "LBPACK_1" */, 8);
         return;
     }
 }

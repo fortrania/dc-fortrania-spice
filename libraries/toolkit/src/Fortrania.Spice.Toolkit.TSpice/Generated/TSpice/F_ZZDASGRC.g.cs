@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZDASGRC()
     {
-        byte* _state = _stateMemory.Allocate(4456);
-        _state_F_ZZDASGRC = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(4456);
+        _state_F_ZZDASGRC = __state;
+        return __state;
     }
 
     // $Procedure F_ZZDASGRC ( DAS record fetch tests )
@@ -166,61 +166,61 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ltli3e = 2;
         const int bigi3e = 1;
         const int nwd = 128;
         const int dpix = 2;
         const int nwi = 256;
         const int intix = 3;
-        byte* _state = _state_F_ZZDASGRC;
-        if (_state == null)
+        byte* __state = _state_F_ZZDASGRC;
+        if (__state == null)
         {
-            _state = _load_F_ZZDASGRC();
+            __state = _load_F_ZZDASGRC();
         }
-        byte* frname = _state + 0;
-        byte* idword = _state + 32;
-        byte* ifname = _state + 40;
-        byte* label = _state + 104;
-        byte* xidw = _state + 144;
-        byte* xifnam = _state + 152;
-        double* drec = (double*)(_state + 216);
-        double* xdrec = (double*)(_state + 1240);
-        int* b = (int*)(_state + 2264);
-        int* bodyid = (int*)(_state + 2268);
-        int* clbase = (int*)(_state + 2272);
-        int* clsize = (int*)(_state + 2276);
-        int* e = (int*)(_state + 2280);
-        int* free = (int*)(_state + 2284);
-        int* handle = (int*)(_state + 2288);
-        int* nnhan = (int*)(_state + 2292);
-        int* irec = (int*)(_state + 2296);
-        int* lastla = (int*)(_state + 3320);
-        int* lastrc = (int*)(_state + 3332);
-        int* lastwd = (int*)(_state + 3344);
-        int* natbff = (int*)(_state + 3356);
-        int* ncomc = (int*)(_state + 3360);
-        int* ncomr = (int*)(_state + 3364);
-        int* nlat = (int*)(_state + 3368);
-        int* nlon = (int*)(_state + 3372);
-        int* nread = (int*)(_state + 3376);
-        int* nresvc = (int*)(_state + 3380);
-        int* nresvr = (int*)(_state + 3384);
-        int* nw = (int*)(_state + 3388);
-        int* obff = (int*)(_state + 3392);
-        int* recno = (int*)(_state + 3396);
-        int* remain = (int*)(_state + 3400);
-        int* surfid = (int*)(_state + 3404);
-        int* unit = (int*)(_state + 3408);
-        int* wordno = (int*)(_state + 3412);
-        int* xirec = (int*)(_state + 3416);
-        int* xncomc = (int*)(_state + 4440);
-        int* xncomr = (int*)(_state + 4444);
-        int* xnrsvc = (int*)(_state + 4448);
-        int* xnrsvr = (int*)(_state + 4452);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* frname = __state + 0;
+        byte* idword = __state + 32;
+        byte* ifname = __state + 40;
+        byte* label = __state + 104;
+        byte* xidw = __state + 144;
+        byte* xifnam = __state + 152;
+        double* drec = (double*)(__state + 216);
+        double* xdrec = (double*)(__state + 1240);
+        int* b = (int*)(__state + 2264);
+        int* bodyid = (int*)(__state + 2268);
+        int* clbase = (int*)(__state + 2272);
+        int* clsize = (int*)(__state + 2276);
+        int* e = (int*)(__state + 2280);
+        int* free = (int*)(__state + 2284);
+        int* handle = (int*)(__state + 2288);
+        int* nnhan = (int*)(__state + 2292);
+        int* irec = (int*)(__state + 2296);
+        int* lastla = (int*)(__state + 3320);
+        int* lastrc = (int*)(__state + 3332);
+        int* lastwd = (int*)(__state + 3344);
+        int* natbff = (int*)(__state + 3356);
+        int* ncomc = (int*)(__state + 3360);
+        int* ncomr = (int*)(__state + 3364);
+        int* nlat = (int*)(__state + 3368);
+        int* nlon = (int*)(__state + 3372);
+        int* nread = (int*)(__state + 3376);
+        int* nresvc = (int*)(__state + 3380);
+        int* nresvr = (int*)(__state + 3384);
+        int* nw = (int*)(__state + 3388);
+        int* obff = (int*)(__state + 3392);
+        int* recno = (int*)(__state + 3396);
+        int* remain = (int*)(__state + 3400);
+        int* surfid = (int*)(__state + 3404);
+        int* unit = (int*)(__state + 3408);
+        int* wordno = (int*)(__state + 3412);
+        int* xirec = (int*)(__state + 3416);
+        int* xncomc = (int*)(__state + 4440);
+        int* xncomr = (int*)(__state + 4444);
+        int* xnrsvc = (int*)(__state + 4448);
+        int* xnrsvr = (int*)(__state + 4452);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int b_value = *b;
         int nread_value = *nread;
@@ -236,7 +236,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TOPEN(_text + 492384 /* "F_ZZDASGRC" */, 10);
+        _TestUtil.TOPEN(__text + 492384 /* "F_ZZDASGRC" */, 10);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -253,28 +253,28 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492400 /* "Setup: create supporting kernels." */, 33);
+        _TestUtil.TCASE(__text + 492400 /* "Setup: create supporting kernels." */, 33);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        if (_SpiceLib.EXISTS(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17))
+        if (_SpiceLib.EXISTS(__text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17);
+            _SpiceLib.DELFIL(__text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
         }
 
-        _TestUtil.TSTPCK(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17, Arg(&__i1, 1), Arg(&__i2, 0));
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -285,35 +285,35 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492464 /* "Setup: create tessellated ellipsoid DSK." */, 40);
+        _TestUtil.TCASE(__text + 492464 /* "Setup: create tessellated ellipsoid DSK." */, 40);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
         *bodyid = 499;
         *surfid = 1;
-        Assign(frname, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frname, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17))
+        if (_SpiceLib.EXISTS(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
+            _SpiceLib.DELFIL(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, __text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -321,20 +321,20 @@ public unsafe partial class TSpiceMain
         //
         // Add a few comments to the DSK.
         //
-        _SpiceLib.DASOPW(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPW(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASAC(handle, Arg(&_i1, 1), _text + 492536 /* "Comment line number one out of one." */, 35);
+        _SpiceLib.DASAC(handle, Arg(&__i1, 1), __text + 492536 /* "Comment line number one out of one." */, 35);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -343,7 +343,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -354,7 +354,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492576 /* "Setup: create non-native version of DSK." */, 40);
+        _TestUtil.TCASE(__text + 492576 /* "Setup: create non-native version of DSK." */, 40);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -368,7 +368,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -383,36 +383,36 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 492624 /* "Found unexpected native BFF code #." */, 35);
-            _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, natbff);
-            _SpiceLib.SIGERR(_text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+            _SpiceLib.SETMSG(__text + 492624 /* "Found unexpected native BFF code #." */, 35);
+            _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, natbff);
+            _SpiceLib.SIGERR(__text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
 
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
         }
 
-        if (_SpiceLib.EXISTS(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20))
+        if (_SpiceLib.EXISTS(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20))
         {
-            _SpiceLib.DELFIL(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
+            _SpiceLib.DELFIL(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
         }
 
-        T_BINGO(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, _text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, obff);
+        T_BINGO(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, __text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, obff);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -435,16 +435,16 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492688 /* "Open native DSK for read access; read file record." */, 50);
+        _TestUtil.TCASE(__text + 492688 /* "Open native DSK for read access; read file record." */, 50);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -453,13 +453,13 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        Assign(xidw, 8, _text + 492744 /* "DAS/DSK" */, 7);
-        Assign(xifnam, 60, _text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
+        Assign(xidw, 8, __text + 492744 /* "DAS/DSK" */, 7);
+        Assign(xifnam, 60, __text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *xnrsvr = 0;
         *xnrsvc = 0;
         *xncomr = 1;
@@ -468,42 +468,42 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSC(_text + 114592 /* "IDWORD" */, 6, idword, 8, _text + 1192 /* "=" */, 1, xidw, 8, ok);
+        _TestUtil.CHCKSC(__text + 114592 /* "IDWORD" */, 6, idword, 8, __text + 1192 /* "=" */, 1, xidw, 8, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSC(_text + 114600 /* "IFNAME" */, 6, ifname, 60, _text + 1192 /* "=" */, 1, xifnam, 60, ok);
+        _TestUtil.CHCKSC(__text + 114600 /* "IFNAME" */, 6, ifname, 60, __text + 1192 /* "=" */, 1, xifnam, 60, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1368 /* "NRESVR" */, 6, nresvr, _text + 1192 /* "=" */, 1, xnrsvr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1368 /* "NRESVR" */, 6, nresvr, __text + 1192 /* "=" */, 1, xnrsvr, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1376 /* "NRESVC" */, 6, nresvc, _text + 1192 /* "=" */, 1, xnrsvc, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1376 /* "NRESVC" */, 6, nresvc, __text + 1192 /* "=" */, 1, xnrsvc, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1384 /* "NCOMR" */, 5, ncomr, _text + 1192 /* "=" */, 1, xncomr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1384 /* "NCOMR" */, 5, ncomr, __text + 1192 /* "=" */, 1, xncomr, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1392 /* "NCOMC" */, 5, ncomc, _text + 1192 /* "=" */, 1, xncomc, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1392 /* "NCOMC" */, 5, ncomc, __text + 1192 /* "=" */, 1, xncomc, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -522,16 +522,16 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492752 /* "Open NON-native DSK for read access; read file record." */, 54);
+        _TestUtil.TCASE(__text + 492752 /* "Open NON-native DSK for read access; read file record." */, 54);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -540,7 +540,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -551,42 +551,42 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSC(_text + 114592 /* "IDWORD" */, 6, idword, 8, _text + 1192 /* "=" */, 1, xidw, 8, ok);
+        _TestUtil.CHCKSC(__text + 114592 /* "IDWORD" */, 6, idword, 8, __text + 1192 /* "=" */, 1, xidw, 8, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSC(_text + 114600 /* "IFNAME" */, 6, ifname, 60, _text + 1192 /* "=" */, 1, xifnam, 60, ok);
+        _TestUtil.CHCKSC(__text + 114600 /* "IFNAME" */, 6, ifname, 60, __text + 1192 /* "=" */, 1, xifnam, 60, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1368 /* "NRESVR" */, 6, nresvr, _text + 1192 /* "=" */, 1, xnrsvr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1368 /* "NRESVR" */, 6, nresvr, __text + 1192 /* "=" */, 1, xnrsvr, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1376 /* "NRESVC" */, 6, nresvc, _text + 1192 /* "=" */, 1, xnrsvc, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1376 /* "NRESVC" */, 6, nresvc, __text + 1192 /* "=" */, 1, xnrsvc, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1384 /* "NCOMR" */, 5, ncomr, _text + 1192 /* "=" */, 1, xncomr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1384 /* "NCOMR" */, 5, ncomr, __text + 1192 /* "=" */, 1, xncomr, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 1392 /* "NCOMC" */, 5, ncomc, _text + 1192 /* "=" */, 1, xncomc, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 1392 /* "NCOMC" */, 5, ncomc, __text + 1192 /* "=" */, 1, xncomc, Arg(&__i1, 0), ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -617,16 +617,16 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492808 /* "ZZDASRFR: Invalid file handle" */, 29);
+        _TestUtil.TCASE(__text + 492808 /* "ZZDASRFR: Invalid file handle" */, 29);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.ZZDASRFR(Arg(&_i1, -10000), idword, 8, ifname, 60, nresvr, nresvc, ncomr, ncomc);
+        _SpiceLib.ZZDASRFR(Arg(&__i1, -10000), idword, 8, ifname, 60, nresvr, nresvc, ncomr, ncomc);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 117968 /* "SPICE(NOSUCHHANDLE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 117968 /* "SPICE(NOSUCHHANDLE)" */, 19, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -673,7 +673,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492840 /* "Check d.p. records read from native DSK." */, 40);
+        _TestUtil.TCASE(__text + 492840 /* "Check d.p. records read from native DSK." */, 40);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -686,11 +686,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -721,7 +721,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -730,12 +730,12 @@ public unsafe partial class TSpiceMain
             // Get the number of the record containing address B.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, dpix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, dpix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -747,7 +747,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -755,12 +755,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 492888 /* "DREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -768,7 +768,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAD(label, 40, drec, _text + 1192 /* "=" */, 1, xdrec, nread, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 40, drec, __text + 1192 /* "=" */, 1, xdrec, nread, Arg(&__d1, 0.0), ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -784,7 +784,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -795,7 +795,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492904 /* "Check d.p. records read from native DSK. Use unit-oriented record reader to fetch expected record." */, 98);
+        _TestUtil.TCASE(__text + 492904 /* "Check d.p. records read from native DSK. Use unit-oriented record reader to fetch expected record." */, 98);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -803,11 +803,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -836,12 +836,12 @@ public unsafe partial class TSpiceMain
             // Get the number of the record containing address B.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, dpix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, dpix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -850,13 +850,13 @@ public unsafe partial class TSpiceMain
             // Get an unlocked logical unit for the DSK file.
             // Read the expected record.
             //
-            _SpiceLib.ZZDDHHLU(handle, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 0), unit);
+            _SpiceLib.ZZDDHHLU(handle, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 0), unit);
 
-            _SpiceLib.DASIOD(_text + 103688 /* "READ" */, 4, unit, recno, xdrec);
+            _SpiceLib.DASIOD(__text + 103688 /* "READ" */, 4, unit, recno, xdrec);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -868,7 +868,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -876,12 +876,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 492888 /* "DREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -889,7 +889,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAD(label, 40, drec, _text + 1192 /* "=" */, 1, xdrec, nread, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 40, drec, __text + 1192 /* "=" */, 1, xdrec, nread, Arg(&__d1, 0.0), ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -905,7 +905,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -916,7 +916,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493008 /* "Check d.p. records read from non-native DSK." */, 44);
+        _TestUtil.TCASE(__text + 493008 /* "Check d.p. records read from non-native DSK." */, 44);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -924,11 +924,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -959,7 +959,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -968,12 +968,12 @@ public unsafe partial class TSpiceMain
             // Get the number of the record containing address B.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, dpix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, dpix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -985,7 +985,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -993,12 +993,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 492888 /* "DREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1006,7 +1006,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAD(label, 40, drec, _text + 1192 /* "=" */, 1, xdrec, nread, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 40, drec, __text + 1192 /* "=" */, 1, xdrec, nread, Arg(&__d1, 0.0), ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1022,7 +1022,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1033,7 +1033,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493056 /* "Check d.p. records read from non-native DSK, comparing directly to native data." */, 79);
+        _TestUtil.TCASE(__text + 493056 /* "Check d.p. records read from non-native DSK, comparing directly to native data." */, 79);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1041,11 +1041,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the native DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1055,11 +1055,11 @@ public unsafe partial class TSpiceMain
         //
         // Open the non-native DSK for read access as well.
         //
-        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
+        _SpiceLib.DASOPR(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1088,7 +1088,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1098,12 +1098,12 @@ public unsafe partial class TSpiceMain
             // this record number to be invariant across BFFs.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, dpix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, dpix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1115,7 +1115,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1123,12 +1123,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 492888 /* "DREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1136,7 +1136,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAD(label, 40, drec, _text + 1192 /* "=" */, 1, xdrec, nread, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(label, 40, drec, __text + 1192 /* "=" */, 1, xdrec, nread, Arg(&__d1, 0.0), ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1152,7 +1152,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1161,7 +1161,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1183,16 +1183,16 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493136 /* "ZZDASGRD: Invalid file handle" */, 29);
+        _TestUtil.TCASE(__text + 493136 /* "ZZDASGRD: Invalid file handle" */, 29);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.ZZDASGRD(Arg(&_i1, -10000), recno, drec);
+        _SpiceLib.ZZDASGRD(Arg(&__i1, -10000), recno, drec);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 117968 /* "SPICE(NOSUCHHANDLE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 117968 /* "SPICE(NOSUCHHANDLE)" */, 19, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1215,7 +1215,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493168 /* "Check integer records read from native DSK." */, 43);
+        _TestUtil.TCASE(__text + 493168 /* "Check integer records read from native DSK." */, 43);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1228,11 +1228,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1263,7 +1263,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1272,12 +1272,12 @@ public unsafe partial class TSpiceMain
             // Get the number of the record containing address B.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, intix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, intix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1289,7 +1289,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1297,12 +1297,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 493216 /* "IREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1310,7 +1310,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAI(label, 40, irec, _text + 1192 /* "=" */, 1, xirec, nread, ok);
+            _TestUtil.CHCKAI(label, 40, irec, __text + 1192 /* "=" */, 1, xirec, nread, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1326,7 +1326,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493232 /* "Check integer records read from native DSK.Use unit-oriented record reader to fetch expected record." */, 100);
+        _TestUtil.TCASE(__text + 493232 /* "Check integer records read from native DSK.Use unit-oriented record reader to fetch expected record." */, 100);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1345,11 +1345,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1378,12 +1378,12 @@ public unsafe partial class TSpiceMain
             // Get the number of the record containing address B.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, intix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, intix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1391,20 +1391,20 @@ public unsafe partial class TSpiceMain
             //
             // Get an unlocked unit and read the expected record.
             //
-            _SpiceLib.ZZDDHHLU(handle, _text + 103696 /* "DAS" */, 3, Arg(&_i1, 0), unit);
+            _SpiceLib.ZZDDHHLU(handle, __text + 103696 /* "DAS" */, 3, Arg(&__i1, 0), unit);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
 
-            _SpiceLib.DASIOI(_text + 103688 /* "READ" */, 4, unit, recno, xirec);
+            _SpiceLib.DASIOI(__text + 103688 /* "READ" */, 4, unit, recno, xirec);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1416,7 +1416,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1424,12 +1424,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 493216 /* "IREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1437,7 +1437,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAI(label, 40, irec, _text + 1192 /* "=" */, 1, xirec, nread, ok);
+            _TestUtil.CHCKAI(label, 40, irec, __text + 1192 /* "=" */, 1, xirec, nread, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1453,7 +1453,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1464,7 +1464,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493336 /* "Check integer records read from non-native DSK." */, 47);
+        _TestUtil.TCASE(__text + 493336 /* "Check integer records read from non-native DSK." */, 47);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1472,11 +1472,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1507,7 +1507,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1516,12 +1516,12 @@ public unsafe partial class TSpiceMain
             // Get the number of the record containing address B.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, intix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, intix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1533,7 +1533,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1541,12 +1541,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 493216 /* "IREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1554,7 +1554,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAI(label, 40, irec, _text + 1192 /* "=" */, 1, xirec, nread, ok);
+            _TestUtil.CHCKAI(label, 40, irec, __text + 1192 /* "=" */, 1, xirec, nread, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1570,7 +1570,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1581,7 +1581,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493384 /* "Check integer records read from non-native DSK, comparing directly to native data." */, 82);
+        _TestUtil.TCASE(__text + 493384 /* "Check integer records read from non-native DSK, comparing directly to native data." */, 82);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1589,11 +1589,11 @@ public unsafe partial class TSpiceMain
         //
         // Get the native DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1603,11 +1603,11 @@ public unsafe partial class TSpiceMain
         //
         // Open the non-native DSK for read access as well.
         //
-        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
+        _SpiceLib.DASOPR(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1646,12 +1646,12 @@ public unsafe partial class TSpiceMain
             // this record number to be invariant across BFFs.
             //
             *b = b_value;
-            _SpiceLib.DASA2L(handle, Arg(&_i1, intix), b, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(handle, Arg(&__i1, intix), b, clbase, clsize, recno, wordno);
             b_value = *b;
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1663,7 +1663,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1671,12 +1671,12 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
-            _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
+            Assign(label, 40, __text + 493216 /* "IREC@ record #" */, 14);
+            _SpiceLib.REPMI(label, 40, __text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1684,7 +1684,7 @@ public unsafe partial class TSpiceMain
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKAI(label, 40, irec, _text + 1192 /* "=" */, 1, xirec, nread, ok);
+            _TestUtil.CHCKAI(label, 40, irec, __text + 1192 /* "=" */, 1, xirec, nread, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
@@ -1700,7 +1700,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1709,7 +1709,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1731,16 +1731,16 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493472 /* "ZZDASGRI: Invalid file handle" */, 29);
+        _TestUtil.TCASE(__text + 493472 /* "ZZDASGRI: Invalid file handle" */, 29);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.ZZDASGRI(Arg(&_i1, -10000), recno, irec);
+        _SpiceLib.ZZDASGRI(Arg(&__i1, -10000), recno, irec);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 117968 /* "SPICE(NOSUCHHANDLE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 117968 /* "SPICE(NOSUCHHANDLE)" */, 19, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1751,55 +1751,55 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 132280 /* "Clean up: delete kernels." */, 25);
+        _TestUtil.TCASE(__text + 132280 /* "Clean up: delete kernels." */, 25);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        if (_SpiceLib.EXISTS(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17))
+        if (_SpiceLib.EXISTS(__text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17);
+            _SpiceLib.DELFIL(__text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             b_value = *b;
             nread_value = *nread;
             remain_value = *remain;
         }
 
-        _SpiceLib.UNLOAD(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
+        _SpiceLib.UNLOAD(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DELFIL(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
+        _SpiceLib.DELFIL(__text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.UNLOAD(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
+        _SpiceLib.UNLOAD(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DELFIL(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
+        _SpiceLib.DELFIL(__text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;

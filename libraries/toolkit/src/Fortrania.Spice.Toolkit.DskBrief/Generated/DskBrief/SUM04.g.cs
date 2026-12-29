@@ -179,7 +179,7 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int kwfmtv = 2;
         const int maxdsz = 7;
         const int kwnumf = 12;
@@ -208,37 +208,37 @@ public unsafe partial class DskBriefMain
         const int accbig = 2;
         const double nv1par = 2.0;
         const double nvbcpt = 1.0;
-        byte* _locals = _region.Start + 272;
+        byte* __locals = _region.Start + 272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1280];
+            __locals = __onStack;
         }
-        byte* accstr = _locals + 616;
-        byte* fmt1 = _locals + 748;
-        byte* itpstr = _locals + 880;
-        byte* outlin = _locals + 1012;
-        byte* xstr = _locals + 1144;
-        double* accdsc = (double*)_locals;
+        byte* accstr = __locals + 616;
+        byte* fmt1 = __locals + 748;
+        byte* itpstr = __locals + 880;
+        byte* outlin = __locals + 1012;
+        byte* xstr = __locals + 1144;
+        double* accdsc = (double*)__locals;
         double cent1 = 0;
         double cent2 = 0;
         double co1psz = 0;
         double co2psz = 0;
-        double* dpbuff = (double*)(_locals + 56);
+        double* dpbuff = (double*)(__locals + 56);
         double dpnfmt = 0;
-        double* dskdsc = (double*)(_locals + 64);
+        double* dskdsc = (double*)(__locals + 64);
         double hscale = 0;
-        double* itpdsc = (double*)(_locals + 256);
+        double* itpdsc = (double*)(__locals + 256);
         double nulval = 0;
-        double* nvdsc = (double*)(_locals + 312);
-        double* prjdsc = (double*)(_locals + 368);
-        double* refdsc = (double*)(_locals + 424);
-        double* xdsc = (double*)(_locals + 480);
+        double* nvdsc = (double*)(__locals + 312);
+        double* prjdsc = (double*)(__locals + 368);
+        double* refdsc = (double*)(__locals + 424);
+        double* xdsc = (double*)(__locals + 480);
         int b = 0;
         int corsys = 0;
         int dskfmt = 0;
         int e = 0;
-        int* grdims = (int*)(_locals + 536);
+        int* grdims = (int*)(__locals + 536);
         int i = 0;
         int ibase = 0;
         int n = 0;
@@ -249,10 +249,10 @@ public unsafe partial class DskBriefMain
         int numfmt = 0;
         int nw = 0;
         int nullok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Saved variables
@@ -262,7 +262,7 @@ public unsafe partial class DskBriefMain
         // Initial values
         //
 
-        _SpiceLib.CHKIN(_text + 8408 /* "SUM04" */, 5);
+        _SpiceLib.CHKIN(__text + 8408 /* "SUM04" */, 5);
 
         //
         // Create d.p. format string.
@@ -270,108 +270,108 @@ public unsafe partial class DskBriefMain
         nw = *nsig + 7;
         nf = *nsig - 1;
 
-        Assign(fmt1, 132, _text + 48 /* "(1PE@W.@F)" */, 10);
+        Assign(fmt1, 132, __text + 48 /* "(1PE@W.@F)" */, 10);
 
-        _SpiceLib.REPMI(fmt1, 132, _text + 32 /* "@W" */, 2, &nw, fmt1, 132);
-        _SpiceLib.REPMI(fmt1, 132, _text + 40 /* "@F" */, 2, &nf, fmt1, 132);
+        _SpiceLib.REPMI(fmt1, 132, __text + 32 /* "@W" */, 2, &nw, fmt1, 132);
+        _SpiceLib.REPMI(fmt1, 132, __text + 40 /* "@F" */, 2, &nf, fmt1, 132);
 
         //
         // Display type 4 parameters.
         //
-        _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
 
-        _SpiceLib.TOSTDO(_text + 8416 /* "Type 4 parameters" */, 17);
-        _SpiceLib.TOSTDO(_text + 8440 /* "-----------------" */, 17);
+        _SpiceLib.TOSTDO(__text + 8416 /* "Type 4 parameters" */, 17);
+        _SpiceLib.TOSTDO(__text + 8440 /* "-----------------" */, 17);
 
         //
         // Check the DSK format version.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwfmtv), Arg(&_i2, 1), Arg(&_i3, 1), &n, dpbuff);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwfmtv), Arg(&__i2, 1), Arg(&__i3, 1), &n, dpbuff);
 
         dskfmt = Nint(dpbuff[0]);
 
         if (dskfmt != 3)
         {
-            _SpiceLib.SETMSG(_text + 208 /* "DSK format version was expected to be 3 but was #. Only version 3 is supported by this software version." */, 104);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &dskfmt);
-            _SpiceLib.SIGERR(_text + 320 /* "SPICE(VERSIONMISMATCH)" */, 22);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 208 /* "DSK format version was expected to be 3 but was #. Only version 3 is supported by this software version." */, 104);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &dskfmt);
+            _SpiceLib.SIGERR(__text + 320 /* "SPICE(VERSIONMISMATCH)" */, 22);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
-        _DSKB04_core(handle, dladsc, Arg(&_i1, maxdsz), Arg(&_i2, maxdsz), Arg(&_i3, maxdsz), &nr, &nc, &co1psz, &co2psz, &cent1, &cent2, &nullok, &nulval, itpdsc, xdsc, nvdsc);
+        _DSKB04_core(handle, dladsc, Arg(&__i1, maxdsz), Arg(&__i2, maxdsz), Arg(&__i3, maxdsz), &nr, &nc, &co1psz, &co2psz, &cent1, &cent2, &nullok, &nulval, itpdsc, xdsc, nvdsc);
 
         //
         // Get and display the numeric data format.
         //
-        Assign(outlin, 132, _text + 8464 /* "   Height data numeric format:         #" */, 40);
+        Assign(outlin, 132, __text + 8464 /* "   Height data numeric format:         #" */, 40);
 
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwnumf), Arg(&_i2, 1), Arg(&_i3, 1), &n, &dpnfmt);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwnumf), Arg(&__i2, 1), Arg(&__i3, 1), &n, &dpnfmt);
 
         numfmt = Nint(dpnfmt);
 
         if (numfmt == numi16)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8512 /* "16-bit integer" */, 14, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8512 /* "16-bit integer" */, 14, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else if (numfmt == numi32)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8528 /* "32-bit integer" */, 14, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8528 /* "32-bit integer" */, 14, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8544 /* "Not supported" */, 13, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8544 /* "Not supported" */, 13, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
 
         //
         // Get the map projection descriptor; display the projection.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwprjd), Arg(&_i2, 1), Arg(&_i3, maxdsz), &n, prjdsc);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwprjd), Arg(&__i2, 1), Arg(&__i3, maxdsz), &n, prjdsc);
 
-        Assign(outlin, 132, _text + 8560 /* "   Map projection:                     #" */, 40);
+        Assign(outlin, 132, __text + 8560 /* "   Map projection:                     #" */, 40);
 
         if (prjdsc[0] == prjeqr)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8608 /* "Equirectangular" */, 15, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8608 /* "Equirectangular" */, 15, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else if (prjdsc[0] == prjste)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8624 /* "Stereographic" */, 13, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8624 /* "Stereographic" */, 13, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8544 /* "Not supported" */, 13, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8544 /* "Not supported" */, 13, outlin, 132);
         }
 
         //
         // Get the reference surface; display the surface parameters.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwrefd), Arg(&_i2, 1), Arg(&_i3, maxdsz), &n, refdsc);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwrefd), Arg(&__i2, 1), Arg(&__i3, maxdsz), &n, refdsc);
 
-        Assign(outlin, 132, _text + 8640 /* "   Reference surface:                  #" */, 40);
+        Assign(outlin, 132, __text + 8640 /* "   Reference surface:                  #" */, 40);
 
         if (refdsc[0] == refinh)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8688 /* "From coordinate system (above)" */, 30, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8688 /* "From coordinate system (above)" */, 30, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else if (refdsc[0] == refsph)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8720 /* "Sphere" */, 6, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8720 /* "Sphere" */, 6, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
 
-            Assign(outlin, 132, _text + 8728 /* "   Radius (km):                        #" */, 40);
-            _SpiceLib.REPMD(outlin, 132, _text + 168 /* "#" */, 1, &refdsc[3], Arg(&_i1, 9), outlin, 132);
+            Assign(outlin, 132, __text + 8728 /* "   Radius (km):                        #" */, 40);
+            _SpiceLib.REPMD(outlin, 132, __text + 168 /* "#" */, 1, &refdsc[3], Arg(&__i1, 9), outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 8544 /* "Not supported" */, 13, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 8544 /* "Not supported" */, 13, outlin, 132);
         }
 
         //
@@ -387,12 +387,12 @@ public unsafe partial class DskBriefMain
         //
         // Show row and column counts.
         //
-        Assign(outlin, 132, _text + 8776 /* "   Number of pixel grid rows:          #" */, 40);
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &nr, outlin, 132);
+        Assign(outlin, 132, __text + 8776 /* "   Number of pixel grid rows:          #" */, 40);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &nr, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
-        Assign(outlin, 132, _text + 8824 /* "   Number of pixel grid columns:       #" */, 40);
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &nc, outlin, 132);
+        Assign(outlin, 132, __text + 8824 /* "   Number of pixel grid columns:       #" */, 40);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &nc, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         //
@@ -408,9 +408,9 @@ public unsafe partial class DskBriefMain
 
         _SpiceLib.DASRDI(handle, &b, &b, &ngdim);
 
-        Assign(outlin, 132, _text + 8872 /* "   Integer grid nesting levels:        #" */, 40);
+        Assign(outlin, 132, __text + 8872 /* "   Integer grid nesting levels:        #" */, 40);
 
-        _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &ngdim, outlin, 132);
+        _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &ngdim, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         if (ngdim >= 2)
@@ -420,14 +420,14 @@ public unsafe partial class DskBriefMain
 
             _SpiceLib.DASRDI(handle, &b, &e, grdims);
 
-            int _last1 = ngdim;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = ngdim;
+            for (i = 1; i <= __last1; i += 1)
             {
-                Assign(outlin, 132, _text + 8920 /* "      Grid dimensions at level #:      # rows x # columns" */, 57);
+                Assign(outlin, 132, __text + 8920 /* "      Grid dimensions at level #:      # rows x # columns" */, 57);
 
-                _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &i, outlin, 132);
-                _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &grdims[i * 2 - 2], outlin, 132);
-                _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, &grdims[i * 2 - 1], outlin, 132);
+                _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &i, outlin, 132);
+                _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &grdims[i * 2 - 2], outlin, 132);
+                _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, &grdims[i * 2 - 1], outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
         }
@@ -445,27 +445,27 @@ public unsafe partial class DskBriefMain
                 //
                 // Show coordinate 1 pixel dimension.
                 //
-                Assign(outlin, 132, _text + 8984 /* "   Longitude pixel dimension (deg):    #" */, 40);
+                Assign(outlin, 132, __text + 8984 /* "   Longitude pixel dimension (deg):    #" */, 40);
 
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, co1psz * _SpiceLib.DPR()), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, co1psz * _SpiceLib.DPR()), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 //
                 // Show coordinate 2 pixel dimension.
                 //
-                Assign(outlin, 132, _text + 9032 /* "   Latitude pixel dimension (deg):     #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, co2psz * _SpiceLib.DPR()), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9032 /* "   Latitude pixel dimension (deg):     #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, co2psz * _SpiceLib.DPR()), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 //
                 // Show grid center coordinates.
                 //
-                Assign(outlin, 132, _text + 9080 /* "   Pixel grid center longitude (deg):  #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, cent1 * _SpiceLib.DPR()), nsig, _text + 9128 /* "F" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9080 /* "   Pixel grid center longitude (deg):  #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, cent1 * _SpiceLib.DPR()), nsig, __text + 9128 /* "F" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                Assign(outlin, 132, _text + 9136 /* "   Pixel grid center latitude (deg):   #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, cent2 * _SpiceLib.DPR()), nsig, _text + 9128 /* "F" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9136 /* "   Pixel grid center latitude (deg):   #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, cent2 * _SpiceLib.DPR()), nsig, __text + 9128 /* "F" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
             else if (corsys == pdtsys)
@@ -473,33 +473,33 @@ public unsafe partial class DskBriefMain
                 //
                 // Show coordinate 1 pixel dimension.
                 //
-                Assign(outlin, 132, _text + 9184 /* "   Longitude pixel dimension   (deg):  #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, co1psz * _SpiceLib.DPR()), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9184 /* "   Longitude pixel dimension   (deg):  #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, co1psz * _SpiceLib.DPR()), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 //
                 // Show coordinate 2 pixel dimension.
                 //
-                Assign(outlin, 132, _text + 9232 /* "   Latitude pixel dimension    (deg):  #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, co2psz * _SpiceLib.DPR()), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9232 /* "   Latitude pixel dimension    (deg):  #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, co2psz * _SpiceLib.DPR()), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 //
                 // Show grid center coordinates.
                 //
-                Assign(outlin, 132, _text + 9080 /* "   Pixel grid center longitude (deg):  #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, cent1 * _SpiceLib.DPR()), nsig, _text + 9128 /* "F" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9080 /* "   Pixel grid center longitude (deg):  #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, cent1 * _SpiceLib.DPR()), nsig, __text + 9128 /* "F" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                Assign(outlin, 132, _text + 9280 /* "   Pixel grid center latitude  (deg):  #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, cent2 * _SpiceLib.DPR()), nsig, _text + 9128 /* "F" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9280 /* "   Pixel grid center latitude  (deg):  #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, cent2 * _SpiceLib.DPR()), nsig, __text + 9128 /* "F" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 9328 /* "This coordinate system is not supported for the equirectangular projection. Coordinate system code: #" */, 101);
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &corsys);
-                _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.SETMSG(__text + 9328 /* "This coordinate system is not supported for the equirectangular projection. Coordinate system code: #" */, 101);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &corsys);
+                _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
             }
         }
         else if (prjdsc[0] == prjste)
@@ -509,232 +509,232 @@ public unsafe partial class DskBriefMain
                 //
                 // Show coordinate 1 pixel dimension.
                 //
-                Assign(outlin, 132, _text + 9432 /* "   X pixel dimension (km):             #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, &co1psz, nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9432 /* "   X pixel dimension (km):             #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, &co1psz, nsig, __text + 8096 /* "E" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 //
                 // Show coordinate 2 pixel dimension.
                 //
-                Assign(outlin, 132, _text + 9480 /* "   Y pixel dimension (km):             #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, &co2psz, nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9480 /* "   Y pixel dimension (km):             #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, &co2psz, nsig, __text + 8096 /* "E" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 //
                 // Show grid center coordinates.
                 //
-                Assign(outlin, 132, _text + 9528 /* "   Pixel grid center X (km):           #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, &cent1, nsig, _text + 9128 /* "F" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9528 /* "   Pixel grid center X (km):           #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, &cent1, nsig, __text + 9128 /* "F" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                Assign(outlin, 132, _text + 9576 /* "   Pixel grid center Y (km):           #" */, 40);
-                _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, &cent2, nsig, _text + 9128 /* "F" */, 1, outlin, 132);
+                Assign(outlin, 132, __text + 9576 /* "   Pixel grid center Y (km):           #" */, 40);
+                _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, &cent2, nsig, __text + 9128 /* "F" */, 1, outlin, 132);
                 _SpiceLib.TOSTDO(outlin, 132);
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 9624 /* "This coordinate system is not supported for the projection having code #. Coordinate system code: #" */, 99);
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, Nint(prjdsc[0])));
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &corsys);
-                _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+                _SpiceLib.SETMSG(__text + 9624 /* "This coordinate system is not supported for the projection having code #. Coordinate system code: #" */, 99);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, Nint(prjdsc[0])));
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &corsys);
+                _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
                 return;
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 9728 /* "Unrecognized coordinate system code: #" */, 38);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &corsys);
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 9728 /* "Unrecognized coordinate system code: #" */, 38);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &corsys);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
-        Assign(outlin, 132, _text + 9768 /* "   Null values allowed:                #" */, 40);
+        Assign(outlin, 132, __text + 9768 /* "   Null values allowed:                #" */, 40);
         if (nullok != 0)
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 9816 /* "Yes" */, 3, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 9816 /* "Yes" */, 3, outlin, 132);
         }
         else
         {
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, _text + 9824 /* "No" */, 2, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, __text + 9824 /* "No" */, 2, outlin, 132);
         }
         _SpiceLib.TOSTDO(outlin, 132);
 
         if (nullok != 0)
         {
-            Assign(outlin, 132, _text + 9832 /* "   Null value parameter:               #" */, 40);
-            _SpiceLib.REPMI(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_i1, Nint(nulval)), outlin, 132);
+            Assign(outlin, 132, __text + 9832 /* "   Null value parameter:               #" */, 40);
+            _SpiceLib.REPMI(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__i1, Nint(nulval)), outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
 
         //
         // Show the height scale.
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwhscl), Arg(&_i2, 1), Arg(&_i3, 1), &n, &hscale);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwhscl), Arg(&__i2, 1), Arg(&__i3, 1), &n, &hscale);
 
-        Assign(outlin, 132, _text + 9880 /* "   Height units in km:                 #" */, 40);
+        Assign(outlin, 132, __text + 9880 /* "   Height units in km:                 #" */, 40);
 
-        _SpiceLib.REPMD(outlin, 132, _text + 168 /* "#" */, 1, &hscale, nsig, outlin, 132);
+        _SpiceLib.REPMD(outlin, 132, __text + 168 /* "#" */, 1, &hscale, nsig, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
-        Assign(outlin, 132, _text + 9928 /* "   Interpolation method:               #" */, 40);
+        Assign(outlin, 132, __text + 9928 /* "   Interpolation method:               #" */, 40);
 
         if (itpdsc[0] == itpno)
         {
-            Assign(itpstr, 132, _text + 9976 /* "None: return raw height data" */, 28);
+            Assign(itpstr, 132, __text + 9976 /* "None: return raw height data" */, 28);
         }
         else if (itpdsc[0] == itpbil)
         {
-            Assign(itpstr, 132, _text + 10008 /* "Bilinear" */, 8);
+            Assign(itpstr, 132, __text + 10008 /* "Bilinear" */, 8);
         }
         else if (itpdsc[0] == itpnn3)
         {
-            Assign(itpstr, 132, _text + 10024 /* "3 nearest neighbor linear" */, 25);
+            Assign(itpstr, 132, __text + 10024 /* "3 nearest neighbor linear" */, 25);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 10056 /* "Bad interpolation code: #" */, 25);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, Nint(itpdsc[0])));
-            _SpiceLib.SIGERR(_text + 10088 /* "BUG" */, 3);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 10056 /* "Bad interpolation code: #" */, 25);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, Nint(itpdsc[0])));
+            _SpiceLib.SIGERR(__text + 10088 /* "BUG" */, 3);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
-        _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, itpstr, 132, outlin, 132);
+        _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, itpstr, 132, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
-        Assign(outlin, 132, _text + 10096 /* "   Surface intercept method:           #" */, 40);
+        Assign(outlin, 132, __text + 10096 /* "   Surface intercept method:           #" */, 40);
 
         if (xdsc[0] == xcastp)
         {
-            Assign(xstr, 132, _text + 10144 /* "Constant angular step" */, 21);
+            Assign(xstr, 132, __text + 10144 /* "Constant angular step" */, 21);
         }
         else if (xdsc[0] == xcpstp)
         {
-            Assign(xstr, 132, _text + 10168 /* "Constant projected step" */, 23);
+            Assign(xstr, 132, __text + 10168 /* "Constant projected step" */, 23);
         }
         else if (xdsc[0] == xcelbd)
         {
-            Assign(xstr, 132, _text + 10192 /* "Cell boundary step" */, 18);
+            Assign(xstr, 132, __text + 10192 /* "Cell boundary step" */, 18);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 10216 /* "Bad intercept code: #" */, 21);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, Nint(xdsc[0])));
-            _SpiceLib.SIGERR(_text + 10088 /* "BUG" */, 3);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 10216 /* "Bad intercept code: #" */, 21);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, Nint(xdsc[0])));
+            _SpiceLib.SIGERR(__text + 10088 /* "BUG" */, 3);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
-        _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, xstr, 132, outlin, 132);
+        _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, xstr, 132, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
         if (xdsc[0] == xcastp)
         {
-            Assign(outlin, 132, _text + 10240 /* "      Step size                (deg):  #" */, 40);
-            _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, xdsc[2] * _SpiceLib.DPR()), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+            Assign(outlin, 132, __text + 10240 /* "      Step size                (deg):  #" */, 40);
+            _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, xdsc[2] * _SpiceLib.DPR()), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
 
-            Assign(outlin, 132, _text + 10288 /* "      Convergence tolerance      (m):  #" */, 40);
-            _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, xdsc[3] * 1000.0), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+            Assign(outlin, 132, __text + 10288 /* "      Convergence tolerance      (m):  #" */, 40);
+            _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, xdsc[3] * 1000.0), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else if (xdsc[0] == xcpstp)
         {
-            Assign(outlin, 132, _text + 10336 /* "      Step size(km):                #" */, 37);
-            _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, xdsc[2] * _SpiceLib.DPR()), nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+            Assign(outlin, 132, __text + 10336 /* "      Step size(km):                #" */, 37);
+            _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, xdsc[2] * _SpiceLib.DPR()), nsig, __text + 8096 /* "E" */, 1, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
 
-            Assign(outlin, 132, _text + 10376 /* "      Convergence tolerance (km):   #" */, 37);
-            _SpiceLib.REPMF(outlin, 132, _text + 168 /* "#" */, 1, &xdsc[3], nsig, _text + 8096 /* "E" */, 1, outlin, 132);
+            Assign(outlin, 132, __text + 10376 /* "      Convergence tolerance (km):   #" */, 37);
+            _SpiceLib.REPMF(outlin, 132, __text + 168 /* "#" */, 1, &xdsc[3], nsig, __text + 8096 /* "E" */, 1, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 10216 /* "Bad intercept code: #" */, 21);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, Nint(xdsc[0])));
-            _SpiceLib.SIGERR(_text + 10088 /* "BUG" */, 3);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 10216 /* "Bad intercept code: #" */, 21);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, Nint(xdsc[0])));
+            _SpiceLib.SIGERR(__text + 10088 /* "BUG" */, 3);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
         //
         // Display surface intercept acceleration information:
         //
-        _DSKD04_core(handle, dladsc, Arg(&_i1, kwaccd), Arg(&_i2, 1), Arg(&_i3, maxdsz), &n, accdsc);
+        _DSKD04_core(handle, dladsc, Arg(&__i1, kwaccd), Arg(&__i2, 1), Arg(&__i3, maxdsz), &n, accdsc);
 
-        Assign(outlin, 132, _text + 10416 /* "      Acceleration algorithm:          #" */, 40);
+        Assign(outlin, 132, __text + 10416 /* "      Acceleration algorithm:          #" */, 40);
 
         if (accdsc[0] == accno)
         {
-            Assign(accstr, 132, _text + 10464 /* "Not enabled" */, 11);
+            Assign(accstr, 132, __text + 10464 /* "Not enabled" */, 11);
 
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, accstr, 132, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, accstr, 132, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else if (accdsc[0] == accbig)
         {
-            Assign(accstr, 132, _text + 10480 /* "Large initial step" */, 18);
+            Assign(accstr, 132, __text + 10480 /* "Large initial step" */, 18);
 
-            _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, accstr, 132, outlin, 132);
+            _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, accstr, 132, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
 
-            Assign(outlin, 132, _text + 10504 /* "         Maximum magnitude of height" */, 36);
+            Assign(outlin, 132, __text + 10504 /* "         Maximum magnitude of height" */, 36);
 
             _SpiceLib.TOSTDO(outlin, 132);
-            Assign(outlin, 132, _text + 10544 /* "         deltas between adjacent pixels:" */, 40);
+            Assign(outlin, 132, __text + 10544 /* "         deltas between adjacent pixels:" */, 40);
             _SpiceLib.TOSTDO(outlin, 132);
 
-            Assign(outlin, 132, _text + 10592 /* "            In COORD1 direction (km):  #" */, 40);
+            Assign(outlin, 132, __text + 10592 /* "            In COORD1 direction (km):  #" */, 40);
 
             if (corsys == pdtsys)
             {
-                _SpiceLib.REPMC(outlin, 132, _text + 10640 /* "COORD1" */, 6, _text + 10648 /* "longitude" */, 9, outlin, 132);
+                _SpiceLib.REPMC(outlin, 132, __text + 10640 /* "COORD1" */, 6, __text + 10648 /* "longitude" */, 9, outlin, 132);
             }
-            _SpiceLib.REPMD(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, accdsc[2] * hscale), nsig, outlin, 132);
+            _SpiceLib.REPMD(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, accdsc[2] * hscale), nsig, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
 
-            Assign(outlin, 132, _text + 10664 /* "            In COORD2 direction  (km):  #" */, 41);
+            Assign(outlin, 132, __text + 10664 /* "            In COORD2 direction  (km):  #" */, 41);
             if (corsys == pdtsys)
             {
-                _SpiceLib.REPMC(outlin, 132, _text + 10712 /* "COORD2" */, 6, _text + 10720 /* "latitude" */, 8, outlin, 132);
+                _SpiceLib.REPMC(outlin, 132, __text + 10712 /* "COORD2" */, 6, __text + 10720 /* "latitude" */, 8, outlin, 132);
             }
-            _SpiceLib.REPMD(outlin, 132, _text + 168 /* "#" */, 1, Arg(&_d1, accdsc[3] * hscale), nsig, outlin, 132);
+            _SpiceLib.REPMD(outlin, 132, __text + 168 /* "#" */, 1, Arg(&__d1, accdsc[3] * hscale), nsig, outlin, 132);
             _SpiceLib.TOSTDO(outlin, 132);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 10736 /* "Bad accleration code: #" */, 23);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, Nint(accdsc[0])));
-            _SpiceLib.SIGERR(_text + 10088 /* "BUG" */, 3);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 10736 /* "Bad accleration code: #" */, 23);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, Nint(accdsc[0])));
+            _SpiceLib.SIGERR(__text + 10088 /* "BUG" */, 3);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
-        Assign(outlin, 132, _text + 10760 /* "   Normal vector calculation method:   #" */, 40);
+        Assign(outlin, 132, __text + 10760 /* "   Normal vector calculation method:   #" */, 40);
 
         if (nvdsc[0] == nv1par)
         {
-            Assign(xstr, 132, _text + 10808 /* "Defined by partial derivatives" */, 30);
+            Assign(xstr, 132, __text + 10808 /* "Defined by partial derivatives" */, 30);
         }
         else if (nvdsc[0] == nvbcpt)
         {
-            Assign(xstr, 132, _text + 10840 /* "Bilinear compatible" */, 19);
+            Assign(xstr, 132, __text + 10840 /* "Bilinear compatible" */, 19);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 10864 /* "Bad normal vector code: #" */, 25);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, Nint(nvdsc[0])));
-            _SpiceLib.SIGERR(_text + 10088 /* "BUG" */, 3);
-            _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+            _SpiceLib.SETMSG(__text + 10864 /* "Bad normal vector code: #" */, 25);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, Nint(nvdsc[0])));
+            _SpiceLib.SIGERR(__text + 10088 /* "BUG" */, 3);
+            _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
             return;
         }
 
-        _SpiceLib.REPMC(outlin, 132, _text + 168 /* "#" */, 1, xstr, 132, outlin, 132);
+        _SpiceLib.REPMC(outlin, 132, __text + 168 /* "#" */, 1, xstr, 132, outlin, 132);
         _SpiceLib.TOSTDO(outlin, 132);
 
-        _SpiceLib.CHKOUT(_text + 8408 /* "SUM04" */, 5);
+        _SpiceLib.CHKOUT(__text + 8408 /* "SUM04" */, 5);
         return;
     }
 
@@ -742,14 +742,14 @@ public unsafe partial class DskBriefMain
     private void _SUM04_scoped(int* handle, int* dladsc, int* nsig)
     {
         // SUM04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUM04_core(handle, dladsc, nsig);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

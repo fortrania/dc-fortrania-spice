@@ -267,8 +267,8 @@ public unsafe partial class MkSpkMain
             // that we can "tag" the elements of the order vector to
             // indicate we've touched them.
             //
-            int _last1 = bsize_value - 1;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = bsize_value - 1;
+            for (i = 1; i <= __last1; i += 1)
             {
                 index = start;
                 temp = data[bsize_value * (index - 1) + i - 1];
@@ -334,8 +334,8 @@ public unsafe partial class MkSpkMain
         // Restore the original signs of the elements of the order vector,
         // in case the vector is to be used again with another array.
         //
-        int _last2 = n_value;
-        for (index = 1; index <= _last2; index += 1)
+        int __last2 = n_value;
+        for (index = 1; index <= __last2; index += 1)
         {
             ordvec[index - 1] = Math.Abs(ordvec[index - 1]);
         }

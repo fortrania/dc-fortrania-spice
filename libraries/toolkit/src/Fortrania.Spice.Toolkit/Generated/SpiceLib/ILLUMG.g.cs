@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ILLUMG()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(688);
-        int* first = (int*)(_state + 504);
-        byte* prvcor = _state + 80;
-        byte* prvmth = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(688);
+        int* first = (int*)(__state + 504);
+        byte* prvcor = __state + 80;
+        byte* prvmth = __state + 0;
         first[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        Assign(prvmth, 80, _text + 488 /* " " */, 1);
-        _state_ILLUMG = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        Assign(prvmth, 80, __text + 488 /* " " */, 1);
+        _state_ILLUMG = __state;
+        return __state;
     }
 
     // $Procedure ILLUMG ( Illumination angles, general source )
@@ -1267,64 +1267,64 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsrf = 100;
         const int ellshp = 1;
         const int dskshp = 2;
-        byte* _state = _state_ILLUMG;
-        if (_state == null)
+        byte* __state = _state_ILLUMG;
+        if (__state == null)
         {
-            _state = _load_ILLUMG();
+            __state = _load_ILLUMG();
         }
-        byte* prvmth = _state + 0;
-        byte* prvcor = _state + 80;
-        int* center = (int*)(_state + 88);
-        int* nsurf = (int*)(_state + 92);
-        int* shape = (int*)(_state + 96);
-        int* trgcde = (int*)(_state + 100);
-        int* srflst = (int*)(_state + 104);
-        int* first = (int*)(_state + 504);
-        int* pri = (int*)(_state + 508);
-        int* uselt = (int*)(_state + 512);
-        int* xmit = (int*)(_state + 516);
-        int* svctr1 = (int*)(_state + 520);
-        byte* svtarg = _state + 528;
-        int* svtcde = (int*)(_state + 564);
-        int* svfnd1 = (int*)(_state + 568);
-        int* svctr2 = (int*)(_state + 572);
-        byte* svobsr = _state + 584;
-        int* svobsc = (int*)(_state + 620);
-        int* svfnd2 = (int*)(_state + 624);
-        int* svctr3 = (int*)(_state + 628);
-        byte* svfref = _state + 640;
-        int* svrefc = (int*)(_state + 672);
-        int* svctr4 = (int*)(_state + 676);
-        byte* _locals = _region.Start + 48;
+        byte* prvmth = __state + 0;
+        byte* prvcor = __state + 80;
+        int* center = (int*)(__state + 88);
+        int* nsurf = (int*)(__state + 92);
+        int* shape = (int*)(__state + 96);
+        int* trgcde = (int*)(__state + 100);
+        int* srflst = (int*)(__state + 104);
+        int* first = (int*)(__state + 504);
+        int* pri = (int*)(__state + 508);
+        int* uselt = (int*)(__state + 512);
+        int* xmit = (int*)(__state + 516);
+        int* svctr1 = (int*)(__state + 520);
+        byte* svtarg = __state + 528;
+        int* svtcde = (int*)(__state + 564);
+        int* svfnd1 = (int*)(__state + 568);
+        int* svctr2 = (int*)(__state + 572);
+        byte* svobsr = __state + 584;
+        int* svobsc = (int*)(__state + 620);
+        int* svfnd2 = (int*)(__state + 624);
+        int* svctr3 = (int*)(__state + 628);
+        byte* svfref = __state + 640;
+        int* svrefc = (int*)(__state + 672);
+        int* svctr4 = (int*)(__state + 676);
+        byte* __locals = _region.Start + 48;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[304];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[304];
+            __locals = __onStack;
         }
-        byte* pntdef = _locals + 228;
-        byte* shpstr = _locals + 248;
-        byte* subtyp = _locals + 257;
-        byte* trmstr = _locals + 277;
+        byte* pntdef = __locals + 228;
+        byte* shpstr = __locals + 248;
+        byte* subtyp = __locals + 257;
+        byte* trmstr = __locals + 277;
         double lt = 0;
         double lti = 0;
-        double* normal = (double*)_locals;
-        double* obspos = (double*)(_locals + 24);
-        double* opstat = (double*)(_locals + 48);
-        double* radii = (double*)(_locals + 96);
+        double* normal = (double*)__locals;
+        double* obspos = (double*)(__locals + 24);
+        double* opstat = (double*)(__locals + 48);
+        double* radii = (double*)(__locals + 96);
         double s = 0;
-        double* tistat = (double*)(_locals + 120);
+        double* tistat = (double*)(__locals + 120);
         int fxfcde = 0;
         int obscde = 0;
         int type = 0;
         int typeid = 0;
-        int* attblk = (int*)(_locals + 168);
+        int* attblk = (int*)(__locals + 168);
         int fnd = 0;
         int surfup = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1334,7 +1334,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+        _CHKIN_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -1362,7 +1362,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+                _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
                 return;
             }
 
@@ -1404,10 +1404,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            SETMSG(__text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1431,7 +1431,7 @@ public unsafe partial class SpiceLib
             // failure occurs in this branch. Once success is assured, we can
             // record the current method in the previous method string.
             //
-            Assign(prvmth, 80, _text + 488 /* " " */, 1);
+            Assign(prvmth, 80, __text + 488 /* " " */, 1);
 
             //
             // Parse the method string. If the string is valid, the
@@ -1441,19 +1441,19 @@ public unsafe partial class SpiceLib
             // For DSK shapes, the surface list array and count will be set
             // if the method string contains a surface list.
             //
-            _ZZPRSMET_core(trgcde, method, method_len, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
+            _ZZPRSMET_core(trgcde, method, method_len, Arg(&__i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+                _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
                 return;
             }
 
-            if (EQSTR(shpstr, 9, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (EQSTR(shpstr, 9, __text + 1320 /* "ELLIPSOID" */, 9))
             {
                 *shape = ellshp;
             }
-            else if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
+            else if (EQSTR(shpstr, 9, __text + 41848 /* "DSK" */, 3))
             {
                 *shape = dskshp;
             }
@@ -1462,10 +1462,10 @@ public unsafe partial class SpiceLib
                 //
                 // This is a backstop check.
                 //
-                SETMSG(_text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
-                _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+                SETMSG(__text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
+                _ERRCH_core(__text + 992 /* "#" */, 1, shpstr, 9);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
                 return;
             }
 
@@ -1473,13 +1473,13 @@ public unsafe partial class SpiceLib
             // There should be no subtype specification in the method
             // string.
             //
-            if (!IsEqual(subtyp, 20, _text + 488 /* " " */, 1))
+            if (!IsEqual(subtyp, 20, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 73312 /* "Spurious sub-observer point type <#> was present in the method string #. The sub-observer type is valid in the method strings for SUBPNT and SUBSLR, but is not applicable for ILLUMG." */, 182);
-                _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
-                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+                SETMSG(__text + 73312 /* "Spurious sub-observer point type <#> was present in the method string #. The sub-observer type is valid in the method strings for SUBPNT and SUBSLR, but is not applicable for ILLUMG." */, 182);
+                _ERRCH_core(__text + 992 /* "#" */, 1, subtyp, 20);
+                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+                _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
                 return;
             }
 
@@ -1499,10 +1499,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            SETMSG(__text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1512,10 +1512,10 @@ public unsafe partial class SpiceLib
         //
         if (obscde == *trgcde)
         {
-            SETMSG(_text + 73152 /* "In computing illumination angles, the observing body and target body are the same. Both are #." */, 94);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            SETMSG(__text + 73152 /* "In computing illumination angles, the observing body and target body are the same. Both are #." */, 94);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1528,16 +1528,16 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1546,12 +1546,12 @@ public unsafe partial class SpiceLib
         //
         if (*center != *trgcde)
         {
-            SETMSG(_text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, center);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            SETMSG(__text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, center);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1586,11 +1586,11 @@ public unsafe partial class SpiceLib
         // center of the frame; we indicate this by setting the input
         // argument EVLREF to 'TARGET'.
         //
-        _SPKCPT_core(spoint, target, target_len, fixref, fixref_len, et, fixref, fixref_len, _text + 68680 /* "TARGET" */, 6, abcorr, abcorr_len, obsrvr, obsrvr_len, opstat, &lt);
+        _SPKCPT_core(spoint, target, target_len, fixref, fixref_len, et, fixref, fixref_len, __text + 68680 /* "TARGET" */, 6, abcorr, abcorr_len, obsrvr, obsrvr_len, opstat, &lt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1609,11 +1609,11 @@ public unsafe partial class SpiceLib
         // with the frame's center;  we indicate this by setting the input
         // argument EVLREF to 'OBSERVER'.
         //
-        _SPKCPO_core(ilusrc, ilusrc_len, trgepc, fixref, fixref_len, _text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, spoint, target, target_len, fixref, fixref_len, tistat, &lti);
+        _SPKCPO_core(ilusrc, ilusrc_len, trgepc, fixref, fixref_len, __text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, spoint, target, target_len, fixref, fixref_len, tistat, &lti);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1651,10 +1651,10 @@ public unsafe partial class SpiceLib
             // so we don't expect to arrive here. This code is present for
             // safety.
             //
-            SETMSG(_text + 1336 /* "The computation method # was not recognized. " */, 45);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            SETMSG(__text + 1336 /* "The computation method # was not recognized. " */, 45);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1663,7 +1663,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+            _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
             return;
         }
 
@@ -1686,7 +1686,7 @@ public unsafe partial class SpiceLib
         //
         // TRGEPC has already been set.
         //
-        _CHKOUT_core(_text + 73248 /* RNAME = "ILLUMG" */, 6);
+        _CHKOUT_core(__text + 73248 /* RNAME = "ILLUMG" */, 6);
         return;
     }
 
@@ -1694,14 +1694,14 @@ public unsafe partial class SpiceLib
     private void _ILLUMG_scoped(byte* method, int method_len, byte* target, int target_len, byte* ilusrc, int ilusrc_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* incdnc, double* emissn)
     {
         // ILLUMG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ILLUMG_core(method, method_len, target, target_len, ilusrc, ilusrc_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

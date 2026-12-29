@@ -33,9 +33,9 @@ public unsafe partial class SpkDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETSTA()
     {
-        byte* _state = _stateMemory.Allocate(2064);
-        _state_GETSTA = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2064);
+        _state_GETSTA = __state;
+        return __state;
     }
 
     // $Procedure      GETSTA ( Compute/not-compute states )
@@ -203,19 +203,19 @@ public unsafe partial class SpkDiffMain
         // SPICELIB functions.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_GETSTA;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GETSTA;
+        if (__state == null)
         {
-            _state = _load_GETSTA();
+            __state = _load_GETSTA();
         }
-        byte* savact = _state + 0;
-        byte* savrpt = _state + 80;
-        byte* longms = _state + 160;
-        double* hstate = (double*)(_state + 2000);
-        double* lt = (double*)(_state + 2048);
-        int* i = (int*)(_state + 2056);
-        int _i1 = 0;
+        byte* savact = __state + 0;
+        byte* savrpt = __state + 80;
+        byte* longms = __state + 160;
+        double* hstate = (double*)(__state + 2000);
+        double* lt = (double*)(__state + 2048);
+        int* i = (int*)(__state + 2056);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int check_value = *check;
         int n_value = *n;
@@ -234,24 +234,24 @@ public unsafe partial class SpkDiffMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 9768 /* "GETSTA" */, 6);
+            _SpiceLib.CHKIN(__text + 9768 /* "GETSTA" */, 6);
         }
 
         //
         // Save previous error and report modes and reset them to RETURN and
         // NONE.
         //
-        _SpiceLib.ERRACT(_text + 9776 /* "GET" */, 3, savact, 80);
-        _SpiceLib.ERRACT(_text + 9784 /* "SET" */, 3, _text + 9792 /* "RETURN" */, 6);
+        _SpiceLib.ERRACT(__text + 9776 /* "GET" */, 3, savact, 80);
+        _SpiceLib.ERRACT(__text + 9784 /* "SET" */, 3, __text + 9792 /* "RETURN" */, 6);
 
-        _SpiceLib.ERRPRT(_text + 9776 /* "GET" */, 3, savrpt, 80);
-        _SpiceLib.ERRPRT(_text + 9784 /* "SET" */, 3, _text + 9800 /* "NONE" */, 4);
+        _SpiceLib.ERRPRT(__text + 9776 /* "GET" */, 3, savrpt, 80);
+        _SpiceLib.ERRPRT(__text + 9784 /* "SET" */, 3, __text + 9800 /* "NONE" */, 4);
 
         //
         // Loop over epochs and compute rotation for each of them.
         //
         ok_value = 1;
-        Assign(error, error_len, _text + 184 /* " " */, 1);
+        Assign(error, error_len, __text + 184 /* " " */, 1);
         *erridx = 0;
         i_value = 1;
 
@@ -274,11 +274,11 @@ public unsafe partial class SpkDiffMain
                 //
                 ok_value = 0;
 
-                Assign(error, error_len, _text + 9808 /* "Geometric state of # relative to # in '#' frame could be computed at ET #" */, 73);
-                _SpiceLib.REPMI(error, error_len, _text + 1592 /* "#" */, 1, bodid, error, error_len);
-                _SpiceLib.REPMI(error, error_len, _text + 1592 /* "#" */, 1, cenid, error, error_len);
-                _SpiceLib.REPMC(error, error_len, _text + 1592 /* "#" */, 1, frame, frame_len, error, error_len);
-                _SpiceLib.REPMF(error, error_len, _text + 1592 /* "#" */, 1, &epoch[i_value - 1], Arg(&_i1, 14), _text + 9888 /* "E" */, 1, error, error_len);
+                Assign(error, error_len, __text + 9808 /* "Geometric state of # relative to # in '#' frame could be computed at ET #" */, 73);
+                _SpiceLib.REPMI(error, error_len, __text + 1592 /* "#" */, 1, bodid, error, error_len);
+                _SpiceLib.REPMI(error, error_len, __text + 1592 /* "#" */, 1, cenid, error, error_len);
+                _SpiceLib.REPMC(error, error_len, __text + 1592 /* "#" */, 1, frame, frame_len, error, error_len);
+                _SpiceLib.REPMF(error, error_len, __text + 1592 /* "#" */, 1, &epoch[i_value - 1], Arg(&__i1, 14), __text + 9888 /* "E" */, 1, error, error_len);
 
                 *erridx = i_value;
             }
@@ -290,13 +290,13 @@ public unsafe partial class SpkDiffMain
                 //
                 ok_value = 0;
 
-                Assign(error, error_len, _text + 9896 /* "Geometric state of # relative to # in '#' frame could not be computed at ET #. SPKGEO error was: #" */, 98);
-                _SpiceLib.REPMI(error, error_len, _text + 1592 /* "#" */, 1, bodid, error, error_len);
-                _SpiceLib.REPMI(error, error_len, _text + 1592 /* "#" */, 1, cenid, error, error_len);
-                _SpiceLib.REPMC(error, error_len, _text + 1592 /* "#" */, 1, frame, frame_len, error, error_len);
-                _SpiceLib.REPMF(error, error_len, _text + 1592 /* "#" */, 1, &epoch[i_value - 1], Arg(&_i1, 14), _text + 9888 /* "E" */, 1, error, error_len);
-                _SpiceLib.GETMSG(_text + 10000 /* "LONG" */, 4, longms, 1840);
-                _SpiceLib.REPMC(error, error_len, _text + 1592 /* "#" */, 1, longms, 1840, error, error_len);
+                Assign(error, error_len, __text + 9896 /* "Geometric state of # relative to # in '#' frame could not be computed at ET #. SPKGEO error was: #" */, 98);
+                _SpiceLib.REPMI(error, error_len, __text + 1592 /* "#" */, 1, bodid, error, error_len);
+                _SpiceLib.REPMI(error, error_len, __text + 1592 /* "#" */, 1, cenid, error, error_len);
+                _SpiceLib.REPMC(error, error_len, __text + 1592 /* "#" */, 1, frame, frame_len, error, error_len);
+                _SpiceLib.REPMF(error, error_len, __text + 1592 /* "#" */, 1, &epoch[i_value - 1], Arg(&__i1, 14), __text + 9888 /* "E" */, 1, error, error_len);
+                _SpiceLib.GETMSG(__text + 10000 /* "LONG" */, 4, longms, 1840);
+                _SpiceLib.REPMC(error, error_len, __text + 1592 /* "#" */, 1, longms, 1840, error, error_len);
 
                 *erridx = i_value;
 
@@ -316,7 +316,7 @@ public unsafe partial class SpkDiffMain
                 // Good: we are computing and it did not fail. Buffer this
                 // state and move on to the next epoch.
                 //
-                _SpiceLib.MOVED(hstate, Arg(&_i1, 6), &state[i_value * 6 - 6]);
+                _SpiceLib.MOVED(hstate, Arg(&__i1, 6), &state[i_value * 6 - 6]);
             }
 
             //
@@ -328,13 +328,13 @@ public unsafe partial class SpkDiffMain
         //
         // Restore original error and report modes.
         //
-        _SpiceLib.ERRACT(_text + 9784 /* "SET" */, 3, savact, 80);
-        _SpiceLib.ERRPRT(_text + 9784 /* "SET" */, 3, savrpt, 80);
+        _SpiceLib.ERRACT(__text + 9784 /* "SET" */, 3, savact, 80);
+        _SpiceLib.ERRPRT(__text + 9784 /* "SET" */, 3, savrpt, 80);
 
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 9768 /* "GETSTA" */, 6);
+        _SpiceLib.CHKOUT(__text + 9768 /* "GETSTA" */, 6);
         *ok = ok_value;
         *i = i_value;
         return;

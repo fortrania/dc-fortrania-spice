@@ -33,17 +33,17 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDNPT()
     {
-        byte* _state = _stateMemory.Allocate(144);
-        double* gradm = (double*)(_state + 0);
-        double* m = (double*)(_state + 72);
+        byte* __state = _stateMemory.Allocate(144);
+        double* gradm = (double*)(__state + 0);
+        double* m = (double*)(__state + 72);
         gradm[0] = 1.0;
         gradm[4] = 1.0;
         gradm[8] = 1.0;
         m[0] = 1.0;
         m[4] = 1.0;
         m[8] = 1.0;
-        _state_ZZDNPT = _state;
-        return _state;
+        _state_ZZDNPT = __state;
+        return __state;
     }
 
     // $Procedure ZZDNPT ( Derivative of ellipsoid near point )
@@ -258,32 +258,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDNPT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDNPT;
+        if (__state == null)
         {
-            _state = _load_ZZDNPT();
+            __state = _load_ZZDNPT();
         }
-        double* gradm = (double*)(_state + 0);
-        double* m = (double*)(_state + 72);
+        double* gradm = (double*)(__state + 0);
+        double* m = (double*)(__state + 72);
         double denom = 0;
-        byte* _locals = _region.Start + 139464;
+        byte* __locals = _region.Start + 139464;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[120];
+            __locals = __onStack;
         }
-        double* dterm = (double*)_locals;
-        double* grad = (double*)(_locals + 24);
+        double* dterm = (double*)__locals;
+        double* grad = (double*)(__locals + 24);
         double l = 0;
         double length = 0;
         double lprime = 0;
-        double* norml = (double*)(_locals + 48);
-        double* temp = (double*)(_locals + 72);
-        double* zenith = (double*)(_locals + 96);
+        double* norml = (double*)(__locals + 48);
+        double* temp = (double*)(__locals + 72);
+        double* zenith = (double*)(__locals + 96);
         int i = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -297,7 +297,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 163296 /* "ZZDNPT" */, 6);
+        _CHKIN_core(__text + 163296 /* "ZZDNPT" */, 6);
 
         //
         // Until we have reason to believe otherwise, we set FOUND to TRUE.
@@ -451,7 +451,7 @@ public unsafe partial class SpiceLib
             else
             {
                 *found = 0;
-                _CHKOUT_core(_text + 163296 /* "ZZDNPT" */, 6);
+                _CHKOUT_core(__text + 163296 /* "ZZDNPT" */, 6);
                 return;
             }
         }
@@ -461,7 +461,7 @@ public unsafe partial class SpiceLib
         if (denom == 0.0)
         {
             *found = 0;
-            _CHKOUT_core(_text + 163296 /* "ZZDNPT" */, 6);
+            _CHKOUT_core(__text + 163296 /* "ZZDNPT" */, 6);
             return;
         }
 
@@ -473,7 +473,7 @@ public unsafe partial class SpiceLib
         //
         //    N'  = M * ( P' - L'*GRAD )
         //
-        VLCOM(Arg(&_d1, 1.0), &state[3], Arg(&_d2, -lprime), grad, temp);
+        VLCOM(Arg(&__d1, 1.0), &state[3], Arg(&__d2, -lprime), grad, temp);
         _MXV_core(m, temp, dnear);
 
         //
@@ -504,7 +504,7 @@ public unsafe partial class SpiceLib
         //
         *dalt = VDOT(norml, &state[3]);
 
-        _CHKOUT_core(_text + 163296 /* "ZZDNPT" */, 6);
+        _CHKOUT_core(__text + 163296 /* "ZZDNPT" */, 6);
 
         return;
     }
@@ -513,14 +513,14 @@ public unsafe partial class SpiceLib
     private void _ZZDNPT_scoped(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
         // ZZDNPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDNPT_core(state, nearp, a, b, c, dnear, dalt, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

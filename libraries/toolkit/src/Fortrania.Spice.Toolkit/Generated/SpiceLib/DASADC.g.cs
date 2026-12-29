@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASADC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1024);
-        byte* record = _state + 0;
-        Assign(record, 1024, _text + 488 /* " " */, 1);
-        _state_DASADC = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1024);
+        byte* record = __state + 0;
+        Assign(record, 1024, __text + 488 /* " " */, 1);
+        _state_DASADC = __state;
+        return __state;
     }
 
     // $Procedure DASADC ( DAS, add data, character )
@@ -504,30 +504,30 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @char = 1;
         const int nwc = 1024;
-        byte* _state = _state_DASADC;
-        if (_state == null)
+        byte* __state = _state_DASADC;
+        if (__state == null)
         {
-            _state = _load_DASADC();
+            __state = _load_DASADC();
         }
-        byte* record = _state + 0;
+        byte* record = __state + 0;
         int chr = 0;
         int clbase = 0;
         int clsize = 0;
         int elt = 0;
         int free = 0;
         int lastc = 0;
-        byte* _locals = _region.Start + 18848;
+        byte* __locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* lastla = (int*)_locals;
-        int* lastrc = (int*)(_locals + 12);
-        int* lastwd = (int*)(_locals + 24);
+        int* lastla = (int*)__locals;
+        int* lastrc = (int*)(__locals + 12);
+        int* lastwd = (int*)(__locals + 24);
         int ncomc = 0;
         int ncomr = 0;
         int nmove = 0;
@@ -539,8 +539,8 @@ public unsafe partial class SpiceLib
         int rcpos = 0;
         int recno = 0;
         int wordno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int bpos_value = *bpos;
@@ -553,32 +553,32 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        _CHKIN_core(_text + 27336 /* "DASADC" */, 6);
+        _CHKIN_core(__text + 27336 /* "DASADC" */, 6);
 
         //
         // Make sure BPOS and EPOS are OK; stop here if not.
         //
         if ((bpos_value < 1) || (epos_value < 1) || (bpos_value > data_len) || (epos_value > data_len))
         {
-            SETMSG(_text + 27344 /* "Substring bounds must be in range [1,#]. Actual range [BPOS,EPOS] was [#,#]." */, 76);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, data_len));
-            _ERRINT_core(_text + 992 /* "#" */, 1, bpos);
+            SETMSG(__text + 27344 /* "Substring bounds must be in range [1,#]. Actual range [BPOS,EPOS] was [#,#]." */, 76);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, data_len));
+            _ERRINT_core(__text + 992 /* "#" */, 1, bpos);
             bpos_value = *bpos;
-            _ERRINT_core(_text + 992 /* "#" */, 1, epos);
+            _ERRINT_core(__text + 992 /* "#" */, 1, epos);
             epos_value = *epos;
-            SIGERR(_text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
-            _CHKOUT_core(_text + 27336 /* "DASADC" */, 6);
+            SIGERR(__text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
+            _CHKOUT_core(__text + 27336 /* "DASADC" */, 6);
             return;
         }
         else if (epos_value < bpos_value)
         {
-            SETMSG(_text + 27456 /* "Substring upper bound must not be less than lower bound.  Actual range [BPOS,EPOS] was [#,#]." */, 93);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bpos);
+            SETMSG(__text + 27456 /* "Substring upper bound must not be less than lower bound.  Actual range [BPOS,EPOS] was [#,#]." */, 93);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bpos);
             bpos_value = *bpos;
-            _ERRINT_core(_text + 992 /* "#" */, 1, epos);
+            _ERRINT_core(__text + 992 /* "#" */, 1, epos);
             epos_value = *epos;
-            SIGERR(_text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
-            _CHKOUT_core(_text + 27336 /* "DASADC" */, 6);
+            SIGERR(__text + 27424 /* "SPICE(BADSUBSTRINGBOUNDS)" */, 25);
+            _CHKOUT_core(__text + 27336 /* "DASADC" */, 6);
             return;
         }
 
@@ -589,7 +589,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 27336 /* "DASADC" */, 6);
+            _CHKOUT_core(__text + 27336 /* "DASADC" */, 6);
             return;
         }
 
@@ -612,7 +612,7 @@ public unsafe partial class SpiceLib
         //
         if (lastc >= 1)
         {
-            DASA2L(handle, Arg(&_i1, @char), &lastc, &clbase, &clsize, &recno, &wordno);
+            DASA2L(handle, Arg(&__i1, @char), &lastc, &clbase, &clsize, &recno, &wordno);
         }
         else
         {
@@ -700,7 +700,7 @@ public unsafe partial class SpiceLib
                     //
                     // Update elements WORDNO+1 through WORDNO+NUMCHR.
                     //
-                    DASURC(handle, &recno, Arg(&_i1, wordno + 1), Arg(&_i2, wordno + numchr), record + wordno + 1 - 1, wordno + numchr - (wordno + 1) + 1);
+                    DASURC(handle, &recno, Arg(&__i1, wordno + 1), Arg(&__i2, wordno + numchr), record + wordno + 1 - 1, wordno + numchr - (wordno + 1) + 1);
                 }
 
                 nwritn = nwritn + numchr;
@@ -738,9 +738,9 @@ public unsafe partial class SpiceLib
         // character words.  DASCUD will also update the file summary
         // accordingly.
         //
-        _DASCUD_core(handle, Arg(&_i1, @char), &nwritn);
+        _DASCUD_core(handle, Arg(&__i1, @char), &nwritn);
 
-        _CHKOUT_core(_text + 27336 /* "DASADC" */, 6);
+        _CHKOUT_core(__text + 27336 /* "DASADC" */, 6);
         return;
     }
 
@@ -748,14 +748,14 @@ public unsafe partial class SpiceLib
     private void _DASADC_scoped(int* handle, int* n, int* bpos, int* epos, byte* data, int data_len)
     {
         // DASADC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASADC_core(handle, n, bpos, epos, data, data_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

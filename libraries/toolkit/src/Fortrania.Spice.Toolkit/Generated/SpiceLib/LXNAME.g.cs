@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -336,12 +336,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 84192 /* "LXNAME" */, 6);
+            CHKIN(__text + 84192 /* "LXNAME" */, 6);
         }
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 84192 /* "LXNAME" */, 6);
+        CHKOUT(__text + 84192 /* "LXNAME" */, 6);
         return;
     }
 
@@ -617,20 +617,20 @@ public unsafe partial class SpiceLib
     // What LXDFID does, reached from its entry and from the cores of the project that call it.
     internal void _LXDFID_core(int* idspec)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxchr = 255;
-        byte* _locals = _region.Start + 4496;
+        byte* __locals = _region.Start + 4496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2088];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2088];
+            __locals = __onStack;
         }
-        int* headc = (int*)_locals;
+        int* headc = (int*)__locals;
         int i = 0;
         int nhead = 0;
         int ntail = 0;
-        int* tailc = (int*)(_locals + 1044);
-        int _i1 = 0;
+        int* tailc = (int*)(__locals + 1044);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -788,14 +788,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 84200 /* "LXDFID" */, 6);
+            _CHKIN_core(__text + 84200 /* "LXDFID" */, 6);
         }
 
         //
         // Initialize our head and tail character sets.
         //
-        SSIZEI(Arg(&_i1, maxchr), headc);
-        SSIZEI(Arg(&_i1, maxchr), tailc);
+        SSIZEI(Arg(&__i1, maxchr), headc);
+        SSIZEI(Arg(&__i1, maxchr), tailc);
 
         //
         // Fill in the head and tail character arrays with their default
@@ -803,19 +803,19 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 26; i += 1)
         {
-            headc[i + 5] = (int)_text /* "A" */[0] + i - 1;
-            headc[i + 26 + 5] = (int)(_text + 8 /* "a" */)[0] + i - 1;
+            headc[i + 5] = (int)__text /* "A" */[0] + i - 1;
+            headc[i + 26 + 5] = (int)(__text + 8 /* "a" */)[0] + i - 1;
             tailc[i + 5] = headc[i + 5];
             tailc[i + 26 + 5] = headc[i + 26 + 5];
         }
 
         for (i = 1; i <= 10; i += 1)
         {
-            tailc[52 + i + 5] = (int)(_text + 22080 /* "0" */)[0] + i - 1;
+            tailc[52 + i + 5] = (int)(__text + 22080 /* "0" */)[0] + i - 1;
         }
 
-        tailc[68] = (int)(_text + 77264 /* "$" */)[0];
-        tailc[69] = (int)(_text + 3616 /* "_" */)[0];
+        tailc[68] = (int)(__text + 77264 /* "$" */)[0];
+        tailc[69] = (int)(__text + 3616 /* "_" */)[0];
 
         nhead = 52;
         ntail = 64;
@@ -823,8 +823,8 @@ public unsafe partial class SpiceLib
         //
         // Turn the arrays into integer sets.
         //
-        VALIDI(Arg(&_i1, maxchr), &nhead, headc);
-        VALIDI(Arg(&_i1, maxchr), &ntail, tailc);
+        VALIDI(Arg(&__i1, maxchr), &nhead, headc);
+        VALIDI(Arg(&__i1, maxchr), &ntail, tailc);
 
         //
         // Create the output specification IDSPEC.  This is a cell
@@ -838,24 +838,24 @@ public unsafe partial class SpiceLib
         // IDSPEC is assumed to be initialized.
         //
         //
-        SCARDI(Arg(&_i1, 0), idspec);
+        SCARDI(Arg(&__i1, 0), idspec);
 
         APPNDI(&nhead, idspec);
         APPNDI(&ntail, idspec);
 
-        int _last3 = nhead;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nhead;
+        for (i = 1; i <= __last3; i += 1)
         {
             APPNDI(&headc[i + 5], idspec);
         }
 
-        int _last4 = ntail;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = ntail;
+        for (i = 1; i <= __last4; i += 1)
         {
             APPNDI(&tailc[i + 5], idspec);
         }
 
-        _CHKOUT_core(_text + 84200 /* "LXDFID" */, 6);
+        _CHKOUT_core(__text + 84200 /* "LXDFID" */, 6);
         return;
     }
 
@@ -863,14 +863,14 @@ public unsafe partial class SpiceLib
     private void _LXDFID_scoped(int* idspec)
     {
         // LXDFID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LXDFID_core(idspec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -889,26 +889,26 @@ public unsafe partial class SpiceLib
     // What LXCSID does, reached from its entry and from the cores of the project that call it.
     internal void _LXCSID_core(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxchr = 255;
         const int minprt = 32;
         const int maxprt = 126;
         const int blank = 32;
         int c = 0;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2088];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2088];
+            __locals = __onStack;
         }
-        int* headc = (int*)_locals;
+        int* headc = (int*)__locals;
         int hl = 0;
         int i = 0;
         int nhead = 0;
         int ntail = 0;
-        int* tailc = (int*)(_locals + 1044);
+        int* tailc = (int*)(__locals + 1044);
         int tl = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -1085,14 +1085,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 84208 /* "LXCSID" */, 6);
+            _CHKIN_core(__text + 84208 /* "LXCSID" */, 6);
         }
 
         //
         // Initialize our head and tail character sets, every time.
         //
-        SSIZEI(Arg(&_i1, maxchr), headc);
-        SSIZEI(Arg(&_i1, maxchr), tailc);
+        SSIZEI(Arg(&__i1, maxchr), headc);
+        SSIZEI(Arg(&__i1, maxchr), tailc);
 
         //
         // Check the inputs before proceeding.
@@ -1100,34 +1100,34 @@ public unsafe partial class SpiceLib
         hl = RTRIM(hdchrs, hdchrs_len);
         tl = RTRIM(tlchrs, tlchrs_len);
 
-        int _last1 = hl;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = hl;
+        for (i = 1; i <= __last1; i += 1)
         {
             c = (int)(hdchrs + i - 1)[0];
 
             if ((c < minprt) || (c > maxprt))
             {
-                SETMSG(_text + 84216 /* "The character having integer code # in position # of the head character string HDCHRS is a non-printing character." */, 114);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &c);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
-                _CHKOUT_core(_text + 84208 /* "LXCSID" */, 6);
+                SETMSG(__text + 84216 /* "The character having integer code # in position # of the head character string HDCHRS is a non-printing character." */, 114);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &c);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
+                _CHKOUT_core(__text + 84208 /* "LXCSID" */, 6);
                 return;
             }
         }
 
-        int _last2 = tl;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = tl;
+        for (i = 1; i <= __last2; i += 1)
         {
             c = (int)(tlchrs + i - 1)[0];
 
             if ((c < minprt) || (c > maxprt))
             {
-                SETMSG(_text + 84360 /* "The character having integer code # in position # of the tail character string TLCHRS is a non-printing character." */, 114);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &c);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
-                _CHKOUT_core(_text + 84208 /* "LXCSID" */, 6);
+                SETMSG(__text + 84360 /* "The character having integer code # in position # of the tail character string TLCHRS is a non-printing character." */, 114);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &c);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 84336 /* "SPICE(NONPRINTINGCHARS)" */, 23);
+                _CHKOUT_core(__text + 84208 /* "LXCSID" */, 6);
                 return;
             }
         }
@@ -1137,8 +1137,8 @@ public unsafe partial class SpiceLib
         // characters for the head identifier character---all except
         // the blanks.  Same deal goes for the tail characters.
         //
-        int _last3 = hl;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = hl;
+        for (i = 1; i <= __last3; i += 1)
         {
             c = (int)(hdchrs + i - 1)[0];
 
@@ -1150,8 +1150,8 @@ public unsafe partial class SpiceLib
 
         nhead = CARDI(headc);
 
-        int _last4 = tl;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = tl;
+        for (i = 1; i <= __last4; i += 1)
         {
             c = (int)(tlchrs + i - 1)[0];
 
@@ -1175,24 +1175,24 @@ public unsafe partial class SpiceLib
         // IDSPEC is assumed to be initialized.
         //
         //
-        SCARDI(Arg(&_i1, 0), idspec);
+        SCARDI(Arg(&__i1, 0), idspec);
 
         APPNDI(&nhead, idspec);
         APPNDI(&ntail, idspec);
 
-        int _last5 = nhead;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = nhead;
+        for (i = 1; i <= __last5; i += 1)
         {
             APPNDI(&headc[i + 5], idspec);
         }
 
-        int _last6 = ntail;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = ntail;
+        for (i = 1; i <= __last6; i += 1)
         {
             APPNDI(&tailc[i + 5], idspec);
         }
 
-        _CHKOUT_core(_text + 84208 /* "LXCSID" */, 6);
+        _CHKOUT_core(__text + 84208 /* "LXCSID" */, 6);
         return;
     }
 
@@ -1200,14 +1200,14 @@ public unsafe partial class SpiceLib
     private void _LXCSID_scoped(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
         // LXCSID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LXCSID_core(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

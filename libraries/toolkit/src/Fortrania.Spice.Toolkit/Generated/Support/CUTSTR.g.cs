@@ -327,7 +327,7 @@ public unsafe partial class Support
         // the character in strings.)
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int space = 1;
         const int fail = 6;
         const int finsh = 7;
@@ -341,26 +341,26 @@ public unsafe partial class Support
         int p = 0;
         int length = 0;
         int @long = 0;
-        byte* _locals = _region.Start + 5544;
+        byte* __locals = _region.Start + 5544;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* punct = _locals;
-        byte* quote = _locals + 15;
-        byte* other = _locals + 30;
-        byte* def = _locals + 45;
-        byte* qtype = _locals + 60;
-        byte* ptype = _locals + 75;
-        byte* otype = _locals + 90;
-        byte* dtype = _locals + 105;
+        byte* punct = __locals;
+        byte* quote = __locals + 15;
+        byte* other = __locals + 30;
+        byte* def = __locals + 45;
+        byte* qtype = __locals + 60;
+        byte* ptype = __locals + 75;
+        byte* otype = __locals + 90;
+        byte* dtype = __locals + 105;
         int pass = 0;
-        byte* @this = _locals + 120;
-        byte* next = _locals + 121;
+        byte* @this = __locals + 120;
+        byte* next = __locals + 121;
         int here = 0;
         int there = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int start_value = *start;
         int width_value = *width;
@@ -392,9 +392,9 @@ public unsafe partial class Support
         }
         else if (start_value < 1)
         {
-            _SpiceLib._CHKIN_core(_text + 4992 /* "CUTSTR" */, 6);
-            _SpiceLib.SIGERR(_text + 5000 /* "SPICE(BEFOREBEGSTR)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 4992 /* "CUTSTR" */, 6);
+            _SpiceLib._CHKIN_core(__text + 4992 /* "CUTSTR" */, 6);
+            _SpiceLib.SIGERR(__text + 5000 /* "SPICE(BEFOREBEGSTR)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 4992 /* "CUTSTR" */, 6);
             *beg = beg_value;
             *end = end_value;
             return;
@@ -405,9 +405,9 @@ public unsafe partial class Support
         //
         if (width_value < 1)
         {
-            _SpiceLib._CHKIN_core(_text + 4992 /* "CUTSTR" */, 6);
-            _SpiceLib.SIGERR(_text + 5024 /* "SPICE(WIDTHTOOSMALL)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 4992 /* "CUTSTR" */, 6);
+            _SpiceLib._CHKIN_core(__text + 4992 /* "CUTSTR" */, 6);
+            _SpiceLib.SIGERR(__text + 5024 /* "SPICE(WIDTHTOOSMALL)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 4992 /* "CUTSTR" */, 6);
             *beg = beg_value;
             *end = end_value;
             return;
@@ -416,7 +416,7 @@ public unsafe partial class Support
         //
         // Does the remainder of the string contain anything besides blanks?
         //
-        if (IsEqual(@string + start_value - 1, string_len - start_value + 1, _text + 48 /* " " */, 1))
+        if (IsEqual(@string + start_value - 1, string_len - start_value + 1, __text + 48 /* " " */, 1))
         {
             beg_value = 0;
             end_value = 0;
@@ -430,7 +430,7 @@ public unsafe partial class Support
         //
         //
         beg_value = start_value;
-        blank = (int)(_text + 48 /* " " */)[0];
+        blank = (int)(__text + 48 /* " " */)[0];
 
         while ((int)(@string + beg_value - 1)[0] == blank)
         {
@@ -471,14 +471,14 @@ public unsafe partial class Support
         //                 Before an ODD occurrence.
         //
         //
-        Assign(punct, 15, _text + 5048 /* ",.;:-)]}>([{<" */, 13);
-        Assign(ptype, 15, _text + 5064 /* "AAAAAAAAABBBB" */, 13);
+        Assign(punct, 15, __text + 5048 /* ",.;:-)]}>([{<" */, 13);
+        Assign(ptype, 15, __text + 5064 /* "AAAAAAAAABBBB" */, 13);
 
-        Assign(quote, 15, _text + 5080 /* "\"'" */, 2);
-        Assign(qtype, 15, _text + 5088 /* "PP" */, 2);
+        Assign(quote, 15, __text + 5080 /* "\"'" */, 2);
+        Assign(qtype, 15, __text + 5088 /* "PP" */, 2);
 
-        Assign(other, 15, _text + 5096 /* "?!~$@^=_%* /|&+\\" */, 15);
-        Assign(otype, 15, _text + 5112 /* "AABBBBAAABBBBBB" */, 15);
+        Assign(other, 15, __text + 5096 /* "?!~$@^=_%* /|&+\\" */, 15);
+        Assign(otype, 15, __text + 5112 /* "AABBBBAAABBBBBB" */, 15);
 
         //
         // We will do this in five passes. During the first pass, we will
@@ -488,9 +488,9 @@ public unsafe partial class Support
         // of the quotation, punctuation, or other default characters.
         //
         pass = space;
-        a = (int)(_text + 5128 /* "A" */)[0];
-        p = (int)(_text + 5136 /* "P" */)[0];
-        b = (int)(_text + 5144 /* "B" */)[0];
+        a = (int)(__text + 5128 /* "A" */)[0];
+        p = (int)(__text + 5136 /* "P" */)[0];
+        b = (int)(__text + 5144 /* "B" */)[0];
 
         while (pass != fail)
         {
@@ -540,7 +540,7 @@ public unsafe partial class Support
                         }
                         else if ((int)(dtype + here - 1)[0] == p)
                         {
-                            if (_SpiceLib.EVEN(Arg(&_i1, OCCURS(@string, end_value, @this, 1))))
+                            if (_SpiceLib.EVEN(Arg(&__i1, OCCURS(@string, end_value, @this, 1))))
                             {
                                 pass = finsh;
                             }
@@ -555,7 +555,7 @@ public unsafe partial class Support
                         }
                         else if ((int)(dtype + there - 1)[0] == p)
                         {
-                            if (_SpiceLib.EVEN(Arg(&_i1, OCCURS(@string, end_value, next, 1))))
+                            if (_SpiceLib.EVEN(Arg(&__i1, OCCURS(@string, end_value, next, 1))))
                             {
                                 pass = finsh;
                             }
@@ -623,14 +623,14 @@ public unsafe partial class Support
     private void _CUTSTR_scoped(byte* @string, int string_len, int* start, int* width, byte* breaks, int breaks_len, int* beg, int* end)
     {
         // CUTSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CUTSTR_core(@string, string_len, start, width, breaks, breaks_len, beg, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

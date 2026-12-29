@@ -106,20 +106,20 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ask = 1;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* leaps = _locals;
-        byte* sclk = _locals + 127;
-        byte* leapnm = _locals + 254;
-        byte* sclknm = _locals + 286;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* leaps = __locals;
+        byte* sclk = __locals + 127;
+        byte* leapnm = __locals + 254;
+        byte* sclknm = __locals + 286;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // The first thing we need to do is clear the bulletin board
@@ -131,35 +131,35 @@ public unsafe partial class InspektMain
         //
         // Set up the default formats, page size etc.
         //
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 3768 /* "PAGEHEIGHT" */, 10, Arg(&_i1, 1), Arg(&_i2, 20));
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 3752 /* "PAGEWIDTH" */, 9, Arg(&_i1, 1), Arg(&_i2, 80));
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&_i1, 1), Arg(&_i2, 0));
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 5408 /* "HEADERFREQUENCY" */, 15, Arg(&_i1, 1), Arg(&_i2, 0));
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 8352 /* "REPORTLIMIT" */, 11, Arg(&_i1, 1), Arg(&_i2, 100));
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 9224 /* "AUTOADJUST" */, 10, Arg(&_i1, 1), Arg(&_i2, ask));
-        _Support.BBPUTI_1(_text + 5088 /* "POST" */, 4, _text + 3784 /* "HELPPROMPT" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 3768 /* "PAGEHEIGHT" */, 10, Arg(&__i1, 1), Arg(&__i2, 20));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 3752 /* "PAGEWIDTH" */, 9, Arg(&__i1, 1), Arg(&__i2, 80));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 3896 /* "TITLEFREQUENCY" */, 14, Arg(&__i1, 1), Arg(&__i2, 0));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 5408 /* "HEADERFREQUENCY" */, 15, Arg(&__i1, 1), Arg(&__i2, 0));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 8352 /* "REPORTLIMIT" */, 11, Arg(&__i1, 1), Arg(&__i2, 100));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 9224 /* "AUTOADJUST" */, 10, Arg(&__i1, 1), Arg(&__i2, ask));
+        _Support.BBPUTI_1(__text + 5088 /* "POST" */, 4, __text + 3784 /* "HELPPROMPT" */, 10, Arg(&__i1, 1), Arg(&__i2, 0));
 
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 816 /* "FORMAT" */, 6, Arg(&_i1, 1), _text + 8704 /* "FLAGGED PRESERVED" */, 17);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 9240 /* "FMTMARK" */, 7, Arg(&_i1, 1), _text + 9248 /* ">" */, 1);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 6920 /* "PAGETITLE" */, 9, Arg(&_i1, 1), _text + 9256 /* "Inspekt Report" */, 14);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 6936 /* "TITLEJUSTIFICATION" */, 18, Arg(&_i1, 1), _text + 1376 /* "LEFT" */, 4);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 832 /* "TIMEFMT" */, 7, Arg(&_i1, 1), _text + 9272 /* "YYYY MON DD HR:MN:SC::UTC::RND" */, 30);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 840 /* "INTFMT" */, 6, Arg(&_i1, 1), _text + 9304 /* "###########" */, 11);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 848 /* "DPFMT" */, 5, Arg(&_i1, 1), _text + 9320 /* "#########.####" */, 14);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 856 /* "CHFMT" */, 5, Arg(&_i1, 1), _text + 9336 /* "............." */, 13);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 6864 /* "QUOTE" */, 5, Arg(&_i1, 1), _text + 2432 /* "\"" */, 1);
-        _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 6848 /* "DELIMITER" */, 9, Arg(&_i1, 1), _text + 6888 /* "TAB" */, 3);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 816 /* "FORMAT" */, 6, Arg(&__i1, 1), __text + 8704 /* "FLAGGED PRESERVED" */, 17);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 9240 /* "FMTMARK" */, 7, Arg(&__i1, 1), __text + 9248 /* ">" */, 1);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 6920 /* "PAGETITLE" */, 9, Arg(&__i1, 1), __text + 9256 /* "Inspekt Report" */, 14);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 6936 /* "TITLEJUSTIFICATION" */, 18, Arg(&__i1, 1), __text + 1376 /* "LEFT" */, 4);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 832 /* "TIMEFMT" */, 7, Arg(&__i1, 1), __text + 9272 /* "YYYY MON DD HR:MN:SC::UTC::RND" */, 30);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 840 /* "INTFMT" */, 6, Arg(&__i1, 1), __text + 9304 /* "###########" */, 11);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 848 /* "DPFMT" */, 5, Arg(&__i1, 1), __text + 9320 /* "#########.####" */, 14);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 856 /* "CHFMT" */, 5, Arg(&__i1, 1), __text + 9336 /* "............." */, 13);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 6864 /* "QUOTE" */, 5, Arg(&__i1, 1), __text + 2432 /* "\"" */, 1);
+        _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 6848 /* "DELIMITER" */, 9, Arg(&__i1, 1), __text + 6888 /* "TAB" */, 3);
 
         //
         // Override the default SHOW ENVIRONMENT command that is
         // available from the command loop code.
         //
-        _Support.BUILTO(_text + 9352 /* "ENVIRONMENT" */, 11);
+        _Support.BUILTO(__text + 9352 /* "ENVIRONMENT" */, 11);
 
         //
         // Initialize the error reporting style used by META/2
         //
-        _Support.M2SERR(_text + 9368 /* " /cr(3:3)/cr " */, 13, _text + 9384 /* "/vt..." */, 6, _text + 9392 /* ".../vt" */, 6);
+        _Support.M2SERR(__text + 9368 /* " /cr(3:3)/cr " */, 13, __text + 9384 /* "/vt..." */, 6, __text + 9392 /* ".../vt" */, 6);
 
         //
         // Set up the help system.
@@ -170,30 +170,30 @@ public unsafe partial class InspektMain
         // Now look for any environment variables that might be around
         // such as LEAPSECONDS, SCLK, etc.
         //
-        Assign(leapnm, 32, _text + 5096 /* "LEAPSECONDS" */, 11);
-        Assign(sclknm, 32, _text + 5136 /* "SCLK" */, 4);
+        Assign(leapnm, 32, __text + 5096 /* "LEAPSECONDS" */, 11);
+        Assign(sclknm, 32, __text + 5136 /* "SCLK" */, 4);
 
-        Assign(leaps, 127, _text + 16 /* " " */, 1);
-        Assign(sclk, 127, _text + 16 /* " " */, 1);
+        Assign(leaps, 127, __text + 16 /* " " */, 1);
+        Assign(sclk, 127, __text + 16 /* " " */, 1);
 
         _Support.EXPFNM_1(leapnm, 32, leaps, 127);
         _Support.EXPFNM_1(sclknm, 32, sclk, 127);
 
-        if (!IsEqual(leaps, 127, _text + 16 /* " " */, 1))
+        if (!IsEqual(leaps, 127, __text + 16 /* " " */, 1))
         {
             if (_SpiceLib.EXISTS(leaps, 127))
             {
                 _SpiceLib.LDPOOL(leaps, 127);
-                _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 5096 /* "LEAPSECONDS" */, 11, Arg(&_i1, 1), leaps, 127);
+                _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 5096 /* "LEAPSECONDS" */, 11, Arg(&__i1, 1), leaps, 127);
             }
         }
 
-        if (!IsEqual(sclk, 127, _text + 16 /* " " */, 1))
+        if (!IsEqual(sclk, 127, __text + 16 /* " " */, 1))
         {
             if (_SpiceLib.EXISTS(sclk, 127))
             {
                 _SpiceLib.LDPOOL(sclk, 127);
-                _Support.BBPUTC_1(_text + 5088 /* "POST" */, 4, _text + 5136 /* "SCLK" */, 4, Arg(&_i1, 1), sclk, 127);
+                _Support.BBPUTC_1(__text + 5088 /* "POST" */, 4, __text + 5136 /* "SCLK" */, 4, Arg(&__i1, 1), sclk, 127);
             }
         }
 
@@ -209,14 +209,14 @@ public unsafe partial class InspektMain
     private void _NSPINT_scoped(byte* versn, int versn_len)
     {
         // NSPINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPINT_core(versn, versn_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

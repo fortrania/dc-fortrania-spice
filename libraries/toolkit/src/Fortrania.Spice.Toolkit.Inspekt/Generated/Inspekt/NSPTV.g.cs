@@ -71,18 +71,18 @@ public unsafe partial class InspektMain
     // What NSPTV does, reached from its entry and from the cores of the project that call it.
     internal void _NSPTV_core(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int n = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* fmtmrk = _locals;
+        byte* fmtmrk = __locals;
         if (*id == 0)
         {
-            _Support.BBGETC_1(_text + 864 /* "COPY" */, 4, _text + 9240 /* "FMTMARK" */, 7, &n, fmtmrk, 1);
+            _Support.BBGETC_1(__text + 864 /* "COPY" */, 4, __text + 9240 /* "FMTMARK" */, 7, &n, fmtmrk, 1);
 
             if (*compnt == 1)
             {
@@ -91,7 +91,7 @@ public unsafe partial class InspektMain
             }
             else
             {
-                Assign(@string, string_len, _text + 16 /* " " */, 1);
+                Assign(@string, string_len, __text + 16 /* " " */, 1);
                 *width = 1;
             }
         }
@@ -107,14 +107,14 @@ public unsafe partial class InspektMain
     private void _NSPTV_scoped(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
         // NSPTV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPTV_core(id, compnt, @string, string_len, width);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

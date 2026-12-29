@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FNDUCV()
     {
-        byte* _state = _stateMemory.Allocate(4320);
-        int* first = (int*)(_state + 4312);
+        byte* __state = _stateMemory.Allocate(4320);
+        int* first = (int*)(__state + 4312);
         first[0] = 1;
-        _state_FNDUCV = _state;
-        return _state;
+        _state_FNDUCV = __state;
+        return __state;
     }
 
     // $Procedure      FNDUCV ( Find unit, class and value. )
@@ -249,7 +249,7 @@ public unsafe partial class Support
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double second = 1.0;
         const double minute = 60.0;
         const double hour = 3600.0;
@@ -285,47 +285,47 @@ public unsafe partial class Support
         const double echarg = 1.6020608911303502E-19;
         const double statcl = 2997930000.0;
         const int number = 0;
-        byte* _state = _state_FNDUCV;
-        if (_state == null)
+        byte* __state = _state_FNDUCV;
+        if (__state == null)
         {
-            _state = _load_FNDUCV();
+            __state = _load_FNDUCV();
         }
-        double* au = (double*)(_state + 0);
-        double* scale = (double*)(_state + 8);
-        double* parsec = (double*)(_state + 16);
-        byte* cands = _state + 24;
-        byte* candp = _state + 56;
-        byte* error = _state + 96;
-        double* degree = (double*)(_state + 128);
-        double* arcmin = (double*)(_state + 136);
-        double* arcsec = (double*)(_state + 144);
-        double* hrang = (double*)(_state + 152);
-        double* light = (double*)(_state + 160);
-        double* lsec = (double*)(_state + 168);
-        double* lmin = (double*)(_state + 176);
-        double* lhour = (double*)(_state + 184);
-        double* lday = (double*)(_state + 192);
-        double* lyear = (double*)(_state + 200);
-        double* minang = (double*)(_state + 208);
-        double* rev = (double*)(_state + 216);
-        double* secang = (double*)(_state + 224);
-        int* count = (int*)(_state + 232);
-        int* i = (int*)(_state + 236);
-        int* j = (int*)(_state + 240);
-        int* ptr = (int*)(_state + 244);
-        byte* names = _state + 248;
-        int* update = (int*)(_state + 256);
-        int* found = (int*)(_state + 260);
-        int* iau = (int*)(_state + 264);
-        int* iaus = (int*)(_state + 268);
-        int* iparsc = (int*)(_state + 272);
-        int* nnames = (int*)(_state + 276);
-        byte* units = _state + 280;
-        int* uclass = (int*)(_state + 2968);
-        double* uvalue = (double*)(_state + 3304);
-        int* ordvec = (int*)(_state + 3976);
-        int* first = (int*)(_state + 4312);
-        int _i1 = 0;
+        double* au = (double*)(__state + 0);
+        double* scale = (double*)(__state + 8);
+        double* parsec = (double*)(__state + 16);
+        byte* cands = __state + 24;
+        byte* candp = __state + 56;
+        byte* error = __state + 96;
+        double* degree = (double*)(__state + 128);
+        double* arcmin = (double*)(__state + 136);
+        double* arcsec = (double*)(__state + 144);
+        double* hrang = (double*)(__state + 152);
+        double* light = (double*)(__state + 160);
+        double* lsec = (double*)(__state + 168);
+        double* lmin = (double*)(__state + 176);
+        double* lhour = (double*)(__state + 184);
+        double* lday = (double*)(__state + 192);
+        double* lyear = (double*)(__state + 200);
+        double* minang = (double*)(__state + 208);
+        double* rev = (double*)(__state + 216);
+        double* secang = (double*)(__state + 224);
+        int* count = (int*)(__state + 232);
+        int* i = (int*)(__state + 236);
+        int* j = (int*)(__state + 240);
+        int* ptr = (int*)(__state + 244);
+        byte* names = __state + 248;
+        int* update = (int*)(__state + 256);
+        int* found = (int*)(__state + 260);
+        int* iau = (int*)(__state + 264);
+        int* iaus = (int*)(__state + 268);
+        int* iparsc = (int*)(__state + 272);
+        int* nnames = (int*)(__state + 276);
+        byte* units = __state + 280;
+        int* uclass = (int*)(__state + 2968);
+        double* uvalue = (double*)(__state + 3304);
+        int* ordvec = (int*)(__state + 3976);
+        int* first = (int*)(__state + 4312);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double au_value = *au;
         double scale_value = *scale;
@@ -379,18 +379,18 @@ public unsafe partial class Support
             lyear_value = jyear * light_value;
 
             *nnames = 1;
-            Assign(names, 8, _text + 35432 /* "AU" */, 2);
+            Assign(names, 8, __text + 35432 /* "AU" */, 2);
 
             //
             // If available and the value of the AU is reasonable, we fetch
             // it from the kernel pool.  Otherwise we use the value in
             // DE200.
             //
-            _SpiceLib.SWPOOL(_text + 35440 /* "FNDUCV" */, 6, nnames, names, 8);
-            _SpiceLib.CVPOOL(_text + 35440 /* "FNDUCV" */, 6, update);
+            _SpiceLib.SWPOOL(__text + 35440 /* "FNDUCV" */, 6, nnames, names, 8);
+            _SpiceLib.CVPOOL(__text + 35440 /* "FNDUCV" */, 6, update);
             *au = au_value;
             *i = i_value;
-            _SpiceLib.RTPOOL(_text + 35432 /* "AU" */, 2, i, au, found);
+            _SpiceLib.RTPOOL(__text + 35432 /* "AU" */, 2, i, au, found);
             au_value = *au;
             i_value = *i;
 
@@ -408,342 +408,342 @@ public unsafe partial class Support
             i_value = 0;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35448 /* "METERS" */, 6);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35448 /* "METERS" */, 6);
             uvalue[i_value - 1] = meter;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35456 /* "CM" */, 2);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35456 /* "CM" */, 2);
             uvalue[i_value - 1] = cm;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35464 /* "KM" */, 2);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35464 /* "KM" */, 2);
             uvalue[i_value - 1] = km;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35472 /* "KMS" */, 3);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35472 /* "KMS" */, 3);
             uvalue[i_value - 1] = km;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35480 /* "CENTIMETERS" */, 11);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35480 /* "CENTIMETERS" */, 11);
             uvalue[i_value - 1] = cm;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35496 /* "KILOMETERS" */, 10);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35496 /* "KILOMETERS" */, 10);
             uvalue[i_value - 1] = km;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35512 /* "INCH" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35512 /* "INCH" */, 4);
             uvalue[i_value - 1] = inch;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35520 /* "INCHES" */, 6);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35520 /* "INCHES" */, 6);
             uvalue[i_value - 1] = inch;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35528 /* "FOOT" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35528 /* "FOOT" */, 4);
             uvalue[i_value - 1] = foot;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35536 /* "FEET" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35536 /* "FEET" */, 4);
             uvalue[i_value - 1] = foot;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35544 /* "YARDS" */, 5);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35544 /* "YARDS" */, 5);
             uvalue[i_value - 1] = yard;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35432 /* "AU" */, 2);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35432 /* "AU" */, 2);
             uvalue[i_value - 1] = au_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35552 /* "AUS" */, 3);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35552 /* "AUS" */, 3);
             uvalue[i_value - 1] = au_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35560 /* "MILES" */, 5);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35560 /* "MILES" */, 5);
             uvalue[i_value - 1] = milest;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35568 /* "STATUTE_MILES" */, 13);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35568 /* "STATUTE_MILES" */, 13);
             uvalue[i_value - 1] = milest;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35584 /* "LIGHTSECONDS" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35584 /* "LIGHTSECONDS" */, 12);
             uvalue[i_value - 1] = lsec_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35600 /* "LIGHTYEAR" */, 9);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35600 /* "LIGHTYEAR" */, 9);
             uvalue[i_value - 1] = lyear_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35616 /* "SECS" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35616 /* "SECS" */, 4);
             uvalue[i_value - 1] = second;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35624 /* "SECONDS" */, 7);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35624 /* "SECONDS" */, 7);
             uvalue[i_value - 1] = second;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35632 /* "MINS" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35632 /* "MINS" */, 4);
             uvalue[i_value - 1] = minute;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35640 /* "MINUTES" */, 7);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35640 /* "MINUTES" */, 7);
             uvalue[i_value - 1] = minute;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35648 /* "HRS" */, 3);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35648 /* "HRS" */, 3);
             uvalue[i_value - 1] = hour;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35656 /* "HOURS" */, 5);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35656 /* "HOURS" */, 5);
             uvalue[i_value - 1] = hour;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35664 /* "DAYS" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35664 /* "DAYS" */, 4);
             uvalue[i_value - 1] = day;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35672 /* "WEEKS" */, 5);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35672 /* "WEEKS" */, 5);
             uvalue[i_value - 1] = week;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35680 /* "JYEARS" */, 6);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35680 /* "JYEARS" */, 6);
             uvalue[i_value - 1] = jyear;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35688 /* "JULIAN_YEARS" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35688 /* "JULIAN_YEARS" */, 12);
             uvalue[i_value - 1] = jyear;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35704 /* "CENTURY" */, 7);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35704 /* "CENTURY" */, 7);
             uvalue[i_value - 1] = jcent;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35712 /* "CENTURIES" */, 9);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35712 /* "CENTURIES" */, 9);
             uvalue[i_value - 1] = jcent;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35728 /* "JULIAN_CENTURIES" */, 16);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35728 /* "JULIAN_CENTURIES" */, 16);
             uvalue[i_value - 1] = jcent;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35752 /* "JULIAN_CENTURY" */, 14);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35752 /* "JULIAN_CENTURY" */, 14);
             uvalue[i_value - 1] = jcent;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35768 /* "LIGHTDAYS" */, 9);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35768 /* "LIGHTDAYS" */, 9);
             uvalue[i_value - 1] = lday_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35784 /* "LIGHTYEARS" */, 10);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35784 /* "LIGHTYEARS" */, 10);
             uvalue[i_value - 1] = lyear_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35800 /* "RADIANS" */, 7);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35800 /* "RADIANS" */, 7);
             uvalue[i_value - 1] = radian;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35808 /* "MILLIRADIANS" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35808 /* "MILLIRADIANS" */, 12);
             uvalue[i_value - 1] = milrad;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35824 /* "MICRORADIANS" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35824 /* "MICRORADIANS" */, 12);
             uvalue[i_value - 1] = micrad;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35840 /* "NANORADIANS" */, 11);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35840 /* "NANORADIANS" */, 11);
             uvalue[i_value - 1] = nanrad;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35856 /* "DEGREES" */, 7);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35856 /* "DEGREES" */, 7);
             uvalue[i_value - 1] = degree_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35864 /* "DEGS" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35864 /* "DEGS" */, 4);
             uvalue[i_value - 1] = degree_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35872 /* "ARCSECONDS" */, 10);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35872 /* "ARCSECONDS" */, 10);
             uvalue[i_value - 1] = arcsec_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35888 /* "ARCMINUTES" */, 10);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35888 /* "ARCMINUTES" */, 10);
             uvalue[i_value - 1] = arcmin_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35904 /* "SECONDANGLES" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35904 /* "SECONDANGLES" */, 12);
             uvalue[i_value - 1] = secang_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35920 /* "MINUTEANGLES" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35920 /* "MINUTEANGLES" */, 12);
             uvalue[i_value - 1] = minang_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35936 /* "HOURANGLES" */, 10);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35936 /* "HOURANGLES" */, 10);
             uvalue[i_value - 1] = hrang_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35952 /* "KILOGRAMS" */, 9);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35952 /* "KILOGRAMS" */, 9);
             uvalue[i_value - 1] = kg;
             uclass[i_value - 1] = mass;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35968 /* "KGS" */, 3);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35968 /* "KGS" */, 3);
             uvalue[i_value - 1] = kg;
             uclass[i_value - 1] = mass;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35976 /* "GRAMS" */, 5);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35976 /* "GRAMS" */, 5);
             uvalue[i_value - 1] = gram;
             uclass[i_value - 1] = mass;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35984 /* "POUNDS" */, 6);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35984 /* "POUNDS" */, 6);
             uvalue[i_value - 1] = pound;
             uclass[i_value - 1] = mass;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 35992 /* "OUNCES" */, 6);
+            Assign(units + (i_value - 1) * 32, 32, __text + 35992 /* "OUNCES" */, 6);
             uvalue[i_value - 1] = ounce;
             uclass[i_value - 1] = mass;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36000 /* "PARSECS" */, 7);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36000 /* "PARSECS" */, 7);
             uvalue[i_value - 1] = parsec_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36008 /* "YEARS" */, 5);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36008 /* "YEARS" */, 5);
             uvalue[i_value - 1] = jyear;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36016 /* "JULIANYEARS" */, 11);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36016 /* "JULIANYEARS" */, 11);
             uvalue[i_value - 1] = jyear;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36032 /* "TROPICALYEARS" */, 13);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36032 /* "TROPICALYEARS" */, 13);
             uvalue[i_value - 1] = tyear;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36048 /* "TROPICAL_YEARS" */, 14);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36048 /* "TROPICAL_YEARS" */, 14);
             uvalue[i_value - 1] = tyear;
             uclass[i_value - 1] = time;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36064 /* "STATUTEMILES" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36064 /* "STATUTEMILES" */, 12);
             uvalue[i_value - 1] = milest;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36080 /* "NAUTICALMILES" */, 13);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36080 /* "NAUTICALMILES" */, 13);
             uvalue[i_value - 1] = milent;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36096 /* "NAUTICAL_MILES" */, 14);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36096 /* "NAUTICAL_MILES" */, 14);
             uvalue[i_value - 1] = milent;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36112 /* "MMS" */, 3);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36112 /* "MMS" */, 3);
             uvalue[i_value - 1] = mm;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36120 /* "MILLIMETERS" */, 11);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36120 /* "MILLIMETERS" */, 11);
             uvalue[i_value - 1] = mm;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36136 /* "REVOLUTIONS" */, 11);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36136 /* "REVOLUTIONS" */, 11);
             uvalue[i_value - 1] = rev_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36152 /* "REVS" */, 4);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36152 /* "REVS" */, 4);
             uvalue[i_value - 1] = rev_value;
             uclass[i_value - 1] = angle;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36160 /* "LIGHTHOURS" */, 10);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36160 /* "LIGHTHOURS" */, 10);
             uvalue[i_value - 1] = lhour_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36176 /* "LIGHTMINUTES" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36176 /* "LIGHTMINUTES" */, 12);
             uvalue[i_value - 1] = lmin_value;
             uclass[i_value - 1] = length;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36192 /* "COULOMBS" */, 8);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36192 /* "COULOMBS" */, 8);
             uvalue[i_value - 1] = coulom;
             uclass[i_value - 1] = charge;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36208 /* "ELECTRON_CHARGES" */, 16);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36208 /* "ELECTRON_CHARGES" */, 16);
             uvalue[i_value - 1] = echarg;
             uclass[i_value - 1] = charge;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36232 /* "STATCOULOMBS" */, 12);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36232 /* "STATCOULOMBS" */, 12);
             uvalue[i_value - 1] = statcl;
             uclass[i_value - 1] = charge;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36248 /* "PI" */, 2);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36248 /* "PI" */, 2);
             uvalue[i_value - 1] = _SpiceLib.PI();
             uclass[i_value - 1] = number;
 
             i_value = i_value + 1;
-            Assign(units + (i_value - 1) * 32, 32, _text + 36256 /* "-PI" */, 3);
+            Assign(units + (i_value - 1) * 32, 32, __text + 36256 /* "-PI" */, 3);
             uvalue[i_value - 1] = -_SpiceLib.PI();
             uclass[i_value - 1] = number;
 
@@ -764,17 +764,17 @@ public unsafe partial class Support
             _SpiceLib.REORDI(ordvec, count, uclass);
         }
 
-        _SpiceLib.CVPOOL(_text + 35440 /* "FNDUCV" */, 6, update);
+        _SpiceLib.CVPOOL(__text + 35440 /* "FNDUCV" */, 6, update);
 
         if (*update != 0)
         {
-            iau_value = _SpiceLib.BSRCHC(_text + 35432 /* "AU" */, 2, count, units, 32);
-            iaus_value = _SpiceLib.BSRCHC(_text + 35552 /* "AUS" */, 3, count, units, 32);
-            iparsc_value = _SpiceLib.BSRCHC(_text + 36000 /* "PARSECS" */, 7, count, units, 32);
+            iau_value = _SpiceLib.BSRCHC(__text + 35432 /* "AU" */, 2, count, units, 32);
+            iaus_value = _SpiceLib.BSRCHC(__text + 35552 /* "AUS" */, 3, count, units, 32);
+            iparsc_value = _SpiceLib.BSRCHC(__text + 36000 /* "PARSECS" */, 7, count, units, 32);
 
             *au = au_value;
             *i = i_value;
-            _SpiceLib.RTPOOL(_text + 35432 /* "AU" */, 2, i, au, found);
+            _SpiceLib.RTPOOL(__text + 35432 /* "AU" */, 2, i, au, found);
             au_value = *au;
             i_value = *i;
 
@@ -794,7 +794,7 @@ public unsafe partial class Support
         _SpiceLib.UCASE(cands, 32, cands, 32);
 
         Assign(candp, 33, cands, 32);
-        _SpiceLib.SUFFIX(_text + 36264 /* "S" */, 1, Arg(&_i1, 0), candp, 33);
+        _SpiceLib.SUFFIX(__text + 36264 /* "S" */, 1, Arg(&__i1, 0), candp, 33);
 
         //
         // Look for the "singular" version first.
@@ -835,7 +835,7 @@ public unsafe partial class Support
             {
                 _SpiceLib.NPARSD(cands, 32, value, error, 32, ptr);
 
-                if (IsEqual(error, 32, _text + 48 /* " " */, 1))
+                if (IsEqual(error, 32, __text + 48 /* " " */, 1))
                 {
                     *known = 1;
                     *@class = number;
@@ -851,13 +851,13 @@ public unsafe partial class Support
         //
         if (Math.Abs(au_value - de200v) > 10.0)
         {
-            _SpiceLib.CHKIN(_text + 35440 /* "FNDUCV" */, 6);
-            _SpiceLib.SETMSG(_text + 36272 /* "The value of the astronomical unit extracted from the kernel pool varies from the well trusted value used in DE200 (149,597,870.660 km) by more than 10 km. The value in DE200 is believed to be good to 60 meters or so.  The value in the kernel pool was #. " */, 255);
+            _SpiceLib.CHKIN(__text + 35440 /* "FNDUCV" */, 6);
+            _SpiceLib.SETMSG(__text + 36272 /* "The value of the astronomical unit extracted from the kernel pool varies from the well trusted value used in DE200 (149,597,870.660 km) by more than 10 km. The value in DE200 is believed to be good to 60 meters or so.  The value in the kernel pool was #. " */, 255);
             *au = au_value;
-            _SpiceLib.ERRDP(_text + 112 /* "#" */, 1, au);
+            _SpiceLib.ERRDP(__text + 112 /* "#" */, 1, au);
             au_value = *au;
-            _SpiceLib.SIGERR(_text + 36528 /* "SPICE(BADAUVALUE)" */, 17);
-            _SpiceLib.CHKOUT(_text + 35440 /* "FNDUCV" */, 6);
+            _SpiceLib.SIGERR(__text + 36528 /* "SPICE(BADAUVALUE)" */, 17);
+            _SpiceLib.CHKOUT(__text + 35440 /* "FNDUCV" */, 6);
 
             //
             // Reset the value of the AU back to the DE200 value so that

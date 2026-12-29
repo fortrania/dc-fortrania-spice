@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int dptbas = 2;
         const int ipsize = 254;
@@ -335,13 +335,13 @@ public unsafe partial class SpiceLib
         const int @int = 3;
         const int ilcidx = 256;
         int @base = 0;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1160];
+            __locals = __onStack;
         }
-        int* coldsc = (int*)_locals;
+        int* coldsc = (int*)__locals;
         int lastp = 0;
         int lastw = 0;
         int mbase = 0;
@@ -351,14 +351,14 @@ public unsafe partial class SpiceLib
         int nrec = 0;
         int p = 0;
         int recbas = 0;
-        int* recptr = (int*)(_locals + 44);
+        int* recptr = (int*)(__locals + 44);
         int room = 0;
-        int* segdsc = (int*)(_locals + 1060);
+        int* segdsc = (int*)(__locals + 1060);
         int size = 0;
         int isshad = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -369,7 +369,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49792 /* "EKINSR" */, 6);
+            _CHKIN_core(__text + 49792 /* "EKINSR" */, 6);
         }
 
         //
@@ -379,11 +379,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49792 /* "EKINSR" */, 6);
+            _CHKOUT_core(__text + 49792 /* "EKINSR" */, 6);
             return;
         }
 
@@ -396,11 +396,11 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49792 /* "EKINSR" */, 6);
+            _CHKOUT_core(__text + 49792 /* "EKINSR" */, 6);
             return;
         }
 
-        DASRDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
         //
         // We'll need to know how many columns the segment has in order to
@@ -416,11 +416,11 @@ public unsafe partial class SpiceLib
         //
         if (size > ipsize)
         {
-            SETMSG(_text + 49800 /* "Record pointer requires # integer words; EK software assumes size is <= #.  This is an EK software bug.  Contact NAIF." */, 118);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &size);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, ipsize));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 49792 /* "EKINSR" */, 6);
+            SETMSG(__text + 49800 /* "Record pointer requires # integer words; EK software assumes size is <= #.  This is an EK software bug.  Contact NAIF." */, 118);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &size);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, ipsize));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 49792 /* "EKINSR" */, 6);
             return;
         }
 
@@ -432,11 +432,11 @@ public unsafe partial class SpiceLib
 
         if ((*recno < 1) || (*recno > nrec + 1))
         {
-            SETMSG(_text + 49584 /* "Record number = #; valid range is 1:#." */, 38);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nrec + 1));
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 49792 /* "EKINSR" */, 6);
+            SETMSG(__text + 49584 /* "Record number = #; valid range is 1:#." */, 38);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nrec + 1));
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 49792 /* "EKINSR" */, 6);
             return;
         }
 
@@ -455,8 +455,8 @@ public unsafe partial class SpiceLib
         // determine the status, we must know whether the parent file is
         // shadowed.
         //
-        CLEARI(Arg(&_i1, ipsize), recptr);
-        FILLI(Arg(&_i1, uninit), Arg(&_i2, ipsize - dptbas), recptr);
+        CLEARI(Arg(&__i1, ipsize), recptr);
+        FILLI(Arg(&__i1, uninit), Arg(&__i2, ipsize - dptbas), recptr);
 
         EKSHDW(handle, &isshad);
 
@@ -477,18 +477,18 @@ public unsafe partial class SpiceLib
             //
             // Just write the record pointer into the current integer page.
             //
-            ZZEKPGBS(Arg(&_i1, @int), &lastp, &@base);
+            ZZEKPGBS(Arg(&__i1, @int), &lastp, &@base);
 
             recbas = @base + lastw;
 
-            DASUDI(handle, Arg(&_i1, recbas + 1), Arg(&_i2, recbas + size), recptr);
+            DASUDI(handle, Arg(&__i1, recbas + 1), Arg(&__i2, recbas + size), recptr);
 
             //
             // Update the page's metadata to reflect the addition.  The
             // page gains a link.
             //
-            DASRDI(handle, Arg(&_i1, @base + ilcidx), Arg(&_i2, @base + ilcidx), &nlinks);
-            DASUDI(handle, Arg(&_i1, @base + ilcidx), Arg(&_i2, @base + ilcidx), Arg(&_i3, nlinks + 1));
+            DASRDI(handle, Arg(&__i1, @base + ilcidx), Arg(&__i2, @base + ilcidx), &nlinks);
+            DASUDI(handle, Arg(&__i1, @base + ilcidx), Arg(&__i2, @base + ilcidx), Arg(&__i3, nlinks + 1));
 
             //
             // The last integer word in use has changed too.
@@ -500,18 +500,18 @@ public unsafe partial class SpiceLib
             //
             // Allocate an integer page.
             //
-            ZZEKAPS(handle, segdsc, Arg(&_i1, @int), Arg(&_i2, 0), &p, &recbas);
+            ZZEKAPS(handle, segdsc, Arg(&__i1, @int), Arg(&__i2, 0), &p, &recbas);
 
             //
             // Write out the record pointer.
             //
-            DASUDI(handle, Arg(&_i1, recbas + 1), Arg(&_i2, recbas + size), recptr);
+            DASUDI(handle, Arg(&__i1, recbas + 1), Arg(&__i2, recbas + size), recptr);
 
             //
             // Update the page's metadata to reflect the addition.  The
             // page starts out with one link.
             //
-            DASUDI(handle, Arg(&_i1, recbas + ilcidx), Arg(&_i2, recbas + ilcidx), Arg(&_i3, 1));
+            DASUDI(handle, Arg(&__i1, recbas + ilcidx), Arg(&__i2, recbas + ilcidx), Arg(&__i3, 1));
 
             //
             // Update the segment's metadata to reflect the addition of a
@@ -538,14 +538,14 @@ public unsafe partial class SpiceLib
         // Note that for data additions, the input argument COLDSC is
         // ignored.
         //
-        _ZZEKRBCK_core(_text + 49920 /* "ADD" */, 3, handle, segdsc, coldsc, recno);
+        _ZZEKRBCK_core(__text + 49920 /* "ADD" */, 3, handle, segdsc, coldsc, recno);
 
         //
         // Write out the updated segment descriptor.
         //
-        DASUDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASUDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
-        _CHKOUT_core(_text + 49792 /* "EKINSR" */, 6);
+        _CHKOUT_core(__text + 49792 /* "EKINSR" */, 6);
         return;
     }
 
@@ -553,14 +553,14 @@ public unsafe partial class SpiceLib
     private void _EKINSR_scoped(int* handle, int* segno, int* recno)
     {
         // EKINSR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKINSR_core(handle, segno, recno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

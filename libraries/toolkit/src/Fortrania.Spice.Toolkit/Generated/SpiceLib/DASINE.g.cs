@@ -79,7 +79,7 @@ public unsafe partial class SpiceLib
         // $ Declarations
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double dasine = 0;
 
         // $ Brief_I/O
@@ -185,11 +185,11 @@ public unsafe partial class SpiceLib
 
         if (*tol < 0.0)
         {
-            CHKIN(_text + 30112 /* "DASINE" */, 6);
-            SETMSG(_text + 19488 /* "TOL was #; must be non-negative." */, 32);
-            ERRDP(_text + 992 /* "#" */, 1, tol);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 30112 /* "DASINE" */, 6);
+            CHKIN(__text + 30112 /* "DASINE" */, 6);
+            SETMSG(__text + 19488 /* "TOL was #; must be non-negative." */, 32);
+            ERRDP(__text + 992 /* "#" */, 1, tol);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 30112 /* "DASINE" */, 6);
             return dasine;
         }
 
@@ -200,12 +200,12 @@ public unsafe partial class SpiceLib
 
         if ((Math.Abs(*arg) - *tol) > 1.0)
         {
-            CHKIN(_text + 30112 /* "DASINE" */, 6);
-            SETMSG(_text + 19528 /* "The |argument| specified was greater than 1.D0 by more than #. The value of the argument is #. " */, 95);
-            ERRDP(_text + 992 /* "#" */, 1, tol);
-            ERRDP(_text + 992 /* "#" */, 1, arg);
-            SIGERR(_text + 19624 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23);
-            CHKOUT(_text + 30112 /* "DASINE" */, 6);
+            CHKIN(__text + 30112 /* "DASINE" */, 6);
+            SETMSG(__text + 19528 /* "The |argument| specified was greater than 1.D0 by more than #. The value of the argument is #. " */, 95);
+            ERRDP(__text + 992 /* "#" */, 1, tol);
+            ERRDP(__text + 992 /* "#" */, 1, arg);
+            SIGERR(__text + 19624 /* "SPICE(INPUTOUTOFBOUNDS)" */, 23);
+            CHKOUT(__text + 30112 /* "DASINE" */, 6);
             return dasine;
         }
 

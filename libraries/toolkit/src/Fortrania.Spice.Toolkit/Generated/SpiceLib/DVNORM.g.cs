@@ -295,13 +295,13 @@ public unsafe partial class SpiceLib
         //
 
         double dvnorm = 0;
-        byte* _locals = _region.Start + 56;
+        byte* __locals = _region.Start + 56;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* xhat = (double*)_locals;
+        double* xhat = (double*)__locals;
 
         //
         // If "x" describes the zero vector, return zero as the derivative
@@ -336,14 +336,14 @@ public unsafe partial class SpiceLib
     private double _DVNORM_scoped(double* state)
     {
         // DVNORM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _DVNORM_core(state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -179,7 +179,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numfil = 28;
         const int recl = 1024;
         const int read = 1;
@@ -187,60 +187,60 @@ public unsafe partial class TSpiceMain
         const int bigi3e = 1;
         const int utsize = 23;
         int nft = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1104];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2128;
+        byte* __large = _region.Start + 2128;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[1435000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[1435000];
+            __large = __largeOnStack;
         }
-        int* ftabs = (int*)(_large + 40000);
-        int* ftamh = (int*)(_large + 60000);
-        int* ftarc = (int*)(_large + 80000);
-        int* ftbff = (int*)(_large + 100000);
-        int* fthan = (int*)(_large + 120000);
-        byte* ftnam = _large + 160000;
-        int* ftrtm = (int*)(_large + 140000);
-        double* ftmnm = (double*)_large;
+        int* ftabs = (int*)(__large + 40000);
+        int* ftamh = (int*)(__large + 60000);
+        int* ftarc = (int*)(__large + 80000);
+        int* ftbff = (int*)(__large + 100000);
+        int* fthan = (int*)(__large + 120000);
+        byte* ftnam = __large + 160000;
+        int* ftrtm = (int*)(__large + 140000);
+        double* ftmnm = (double*)__large;
         int nut = 0;
-        int* utcst = (int*)(_locals + 224);
-        int* uthan = (int*)(_locals + 316);
-        int* utlck = (int*)(_locals + 408);
-        int* utlun = (int*)(_locals + 500);
-        byte* fname = _locals + 592;
-        byte* fnmtmp = _locals + 847;
+        int* utcst = (int*)(__locals + 224);
+        int* uthan = (int*)(__locals + 316);
+        int* utlck = (int*)(__locals + 408);
+        int* utlun = (int*)(__locals + 500);
+        byte* fname = __locals + 592;
+        byte* fnmtmp = __locals + 847;
         int handle = 0;
         int i = 0;
         int index = 0;
         int iostat = 0;
         int lun = 0;
         double mnm = 0;
-        double* filmnm = (double*)_locals;
+        double* filmnm = (double*)__locals;
         int exists = 0;
         int found = 0;
         int opened = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 115488 /* "F_DDHF2H" */, 8);
+        _TestUtil.TOPEN(__text + 115488 /* "F_DDHF2H" */, 8);
 
-        Assign(fnmtmp, 255, _text + 115504 /* "spk#.bsp" */, 8);
+        Assign(fnmtmp, 255, __text + 115504 /* "spk#.bsp" */, 8);
 
         //
         // Start by creating NUMFIL files for testing purposes.
         //
         for (i = 1; i <= numfil; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
-            _TestUtil._TSTSPK_core(fname, 255, Arg(&_i1, 0), &handle);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
+            _TestUtil._TSTSPK_core(fname, 255, Arg(&__i1, 0), &handle);
 
             //
             // Save the magic number for each test file. Open file first.
@@ -255,8 +255,8 @@ public unsafe partial class TSpiceMain
             if (iostat != 0)
             {
                 _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, lun));
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 115520 /* "This IOSTAT error should never occur." */, 37);
-                _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 115520 /* "This IOSTAT error should never occur." */, 37);
+                _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             }
 
             //
@@ -273,13 +273,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115560 /* "File does not exist exceptional case." */, 37);
+        _TestUtil.TCASE(__text + 115560 /* "File does not exist exceptional case." */, 37);
 
         //
         // First, kill the file name we are about to check against, since
         // it should not exist.
         //
-        _TestUtil.KILFIL(_text + 115600 /* "spk0.bsp" */, 8);
+        _TestUtil.KILFIL(__text + 115600 /* "spk0.bsp" */, 8);
 
         //
         // Prepare the inputs and output default values.
@@ -295,25 +295,25 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHF2H(_text + 115600 /* "spk0.bsp" */, 8, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
+        _SpiceLib.ZZDDHF2H(__text + 115600 /* "spk0.bsp" */, 8, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115344 /* "EXISTS" */, 6, &exists, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115344 /* "EXISTS" */, 6, &exists, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115624 /* "File exists and is opened externally exceptional case." */, 54);
+        _TestUtil.TCASE(__text + 115624 /* "File exists and is opened externally exceptional case." */, 54);
 
         //
         // Open the first test file we created.
@@ -328,8 +328,8 @@ public unsafe partial class TSpiceMain
         if (iostat != 0)
         {
             _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, lun));
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 115520 /* "This IOSTAT error should never occur." */, 37);
-            _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 115520 /* "This IOSTAT error should never occur." */, 37);
+            _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
@@ -346,20 +346,20 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHF2H(_text + 115680 /* "spk1.bsp" */, 8, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
+        _SpiceLib.ZZDDHF2H(__text + 115680 /* "spk1.bsp" */, 8, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 115344 /* "EXISTS" */, 6, &exists, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 115344 /* "EXISTS" */, 6, &exists, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close the test file.
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115696 /* "File exists and is opened internally and is in the unit table case." */, 67);
+        _TestUtil.TCASE(__text + 115696 /* "File exists and is opened internally and is in the unit table case." */, 67);
 
         //
         // Open the first test file we created.
@@ -384,8 +384,8 @@ public unsafe partial class TSpiceMain
         if (iostat != 0)
         {
             _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, lun));
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 115520 /* "This IOSTAT error should never occur." */, 37);
-            _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 115520 /* "This IOSTAT error should never occur." */, 37);
+            _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
@@ -398,7 +398,7 @@ public unsafe partial class TSpiceMain
         ftarc[nft - 1] = daf;
         ftbff[nft - 1] = bigi3e;
         fthan[nft - 1] = nft;
-        Assign(ftnam + (nft - 1) * 255, 255, _text + 115680 /* "spk1.bsp" */, 8);
+        Assign(ftnam + (nft - 1) * 255, 255, __text + 115680 /* "spk1.bsp" */, 8);
         ftrtm[nft - 1] = _SpiceLib.RTRIM(ftnam + (nft - 1) * 255, 255);
         ftmnm[nft - 1] = filmnm[0];
 
@@ -416,20 +416,20 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHF2H(_text + 115680 /* "spk1.bsp" */, 8, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
+        _SpiceLib.ZZDDHF2H(__text + 115680 /* "spk1.bsp" */, 8, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 115344 /* "EXISTS" */, 6, &exists, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 115344 /* "EXISTS" */, 6, &exists, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Close the test file.
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115768 /* "File exists and is opened internally and is not in the unit table case." */, 71);
+        _TestUtil.TCASE(__text + 115768 /* "File exists and is opened internally and is not in the unit table case." */, 71);
 
         //
         // Open the files we want to put in the unit table.
@@ -457,7 +457,7 @@ public unsafe partial class TSpiceMain
             //
             // Compute the filename.
             //
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
 
             iostat = _io.Open(ProgramUnits.F_DDHF2H.Value, lun, file: new(fname, 255), status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -467,8 +467,8 @@ public unsafe partial class TSpiceMain
             if (iostat != 0)
             {
                 _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, lun));
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 115520 /* "This IOSTAT error should never occur." */, 37);
-                _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 115520 /* "This IOSTAT error should never occur." */, 37);
+                _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             }
 
             //
@@ -497,7 +497,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 5; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, i + 10), fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, i + 10), fname, 255);
 
             nft = nft + 1;
             ftabs[nft - 1] = Math.Abs(nft);
@@ -518,26 +518,26 @@ public unsafe partial class TSpiceMain
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHF2H(_text + 115840 /* "spk13.bsp" */, 9, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
+        _SpiceLib.ZZDDHF2H(__text + 115840 /* "spk13.bsp" */, 9, ftabs, ftamh, ftarc, ftbff, fthan, ftnam, 255, ftrtm, ftmnm, &nft, utcst, uthan, utlck, utlun, &nut, &exists, &opened, &handle, &found, &mnm);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115344 /* "EXISTS" */, 6, &exists, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, 13), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115344 /* "EXISTS" */, 6, &exists, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, 13), Arg(&__i2, 0), ok);
 
         //
         // Close the test files.
         //
-        int _last4 = nut;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = nut;
+        for (i = 1; i <= __last4; i += 1)
         {
             _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, utlun[i - 1]));
         }
@@ -546,7 +546,7 @@ public unsafe partial class TSpiceMain
         // We need to free the logical unit reserved implicitly by ZZDDHF2H's
         // use of ZZDDHRMU.
         //
-        index = _SpiceLib.ISRCHI(Arg(&_i1, 0), &nut, uthan);
+        index = _SpiceLib.ISRCHI(Arg(&__i1, 0), &nut, uthan);
 
         if (index > 0)
         {
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115856 /* "Unit table full, file not found, but in file table case." */, 56);
+        _TestUtil.TCASE(__text + 115856 /* "Unit table full, file not found, but in file table case." */, 56);
 
         //
         // Open the files we want to put in the unit table.
@@ -574,7 +574,7 @@ public unsafe partial class TSpiceMain
             //
             // Compute the filename.
             //
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
 
             iostat = _io.Open(ProgramUnits.F_DDHF2H.Value, lun, file: new(fname, 255), status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -584,8 +584,8 @@ public unsafe partial class TSpiceMain
             if (iostat != 0)
             {
                 _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, lun));
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 115520 /* "This IOSTAT error should never occur." */, 37);
-                _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 115520 /* "This IOSTAT error should never occur." */, 37);
+                _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             }
 
             //
@@ -614,7 +614,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 5; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, i + utsize), fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, i + utsize), fname, 255);
 
             nft = nft + 1;
             ftabs[nft - 1] = Math.Abs(nft);
@@ -632,7 +632,7 @@ public unsafe partial class TSpiceMain
         handle = -1;
         found = 0;
 
-        _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, numfil), fname, 255);
+        _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, numfil), fname, 255);
 
         //
         // Invoke the module.
@@ -642,15 +642,15 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115344 /* "EXISTS" */, 6, &exists, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, numfil), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115344 /* "EXISTS" */, 6, &exists, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, numfil), Arg(&__i2, 0), ok);
 
         //
         // Close the test files.
@@ -664,7 +664,7 @@ public unsafe partial class TSpiceMain
         // We need to free the logical unit reserved implicitly by ZZDDHF2H's
         // use of ZZDDHRMU.
         //
-        index = _SpiceLib.ISRCHI(Arg(&_i1, 0), &nut, uthan);
+        index = _SpiceLib.ISRCHI(Arg(&__i1, 0), &nut, uthan);
 
         if (index > 0)
         {
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 115920 /* "Unit table full, file not found case." */, 37);
+        _TestUtil.TCASE(__text + 115920 /* "Unit table full, file not found case." */, 37);
 
         //
         // Open the files we want to put in the unit table.
@@ -692,7 +692,7 @@ public unsafe partial class TSpiceMain
             //
             // Compute the filename.
             //
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, &i, fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, &i, fname, 255);
 
             iostat = _io.Open(ProgramUnits.F_DDHF2H.Value, lun, file: new(fname, 255), status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -702,8 +702,8 @@ public unsafe partial class TSpiceMain
             if (iostat != 0)
             {
                 _io.Require(_io.Close(ProgramUnits.F_DDHF2H.Value, lun));
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 115520 /* "This IOSTAT error should never occur." */, 37);
-                _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 115520 /* "This IOSTAT error should never occur." */, 37);
+                _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
             }
 
             //
@@ -732,7 +732,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 1; i <= 4; i += 1)
         {
-            _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, i + utsize), fname, 255);
+            _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, i + utsize), fname, 255);
 
             nft = nft + 1;
             ftabs[nft - 1] = Math.Abs(nft);
@@ -750,7 +750,7 @@ public unsafe partial class TSpiceMain
         handle = -1;
         found = 0;
 
-        _SpiceLib.REPMI(fnmtmp, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, numfil), fname, 255);
+        _SpiceLib.REPMI(fnmtmp, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, numfil), fname, 255);
 
         //
         // Invoke the module.
@@ -760,15 +760,15 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 115344 /* "EXISTS" */, 6, &exists, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 88968 /* "HANDLE" */, 6, &handle, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115344 /* "EXISTS" */, 6, &exists, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 88968 /* "HANDLE" */, 6, &handle, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Close the test files.
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
         // We need to free the logical unit reserved implicitly by ZZDDHF2H's
         // use of ZZDDHRMU.
         //
-        index = _SpiceLib.ISRCHI(Arg(&_i1, 0), &nut, uthan);
+        index = _SpiceLib.ISRCHI(Arg(&__i1, 0), &nut, uthan);
 
         if (index > 0)
         {
@@ -800,14 +800,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHF2H_scoped(int* ok)
     {
         // F_DDHF2H called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHF2H_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

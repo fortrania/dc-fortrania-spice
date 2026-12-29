@@ -173,37 +173,37 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[624];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[624];
+            __locals = __onStack;
         }
-        byte* frame = _locals + 536;
-        byte* segid = _locals + 544;
+        byte* frame = __locals + 536;
+        byte* segid = __locals + 544;
         double et = 0;
         double first = 0;
         double last = 0;
         double j2flg = 0;
         double epoch = 0;
-        double* tp = (double*)_locals;
-        double* pa = (double*)(_locals + 24);
-        double* pv = (double*)(_locals + 48);
+        double* tp = (double*)__locals;
+        double* pa = (double*)(__locals + 24);
+        double* pv = (double*)(__locals + 48);
         double gm = 0;
         double p = 0;
         double ecc = 0;
         double j2 = 0;
         double radius = 0;
-        double* record = (double*)(_locals + 72);
-        double* myrec = (double*)(_locals + 232);
-        double* descr = (double*)(_locals + 360);
-        double* dps = (double*)(_locals + 400);
-        double* state = (double*)(_locals + 416);
-        double* state2 = (double*)(_locals + 464);
-        int* nums = (int*)(_locals + 512);
+        double* record = (double*)(__locals + 72);
+        double* myrec = (double*)(__locals + 232);
+        double* descr = (double*)(__locals + 360);
+        double* dps = (double*)(__locals + 400);
+        double* state = (double*)(__locals + 416);
+        double* state2 = (double*)(__locals + 464);
+        int* nums = (int*)(__locals + 512);
         int handle = 0;
         int oldh = 0;
         int newh = 0;
@@ -211,10 +211,10 @@ public unsafe partial class TSpiceMain
         int center = 0;
         int i = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        _TestUtil.TOPEN(_text + 368552 /* "F_SPKSPV" */, 8);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        _TestUtil.TOPEN(__text + 368552 /* "F_SPKSPV" */, 8);
 
         //
         // Set up a bunch of initial values.
@@ -222,10 +222,10 @@ public unsafe partial class TSpiceMain
 
         body = -1000;
         center = 399;
-        Assign(frame, 8, _text /* "J2000" */, 5);
+        Assign(frame, 8, __text /* "J2000" */, 5);
         first = 0.0;
         last = 100000.0;
-        Assign(segid, 80, _text + 1072 /* " " */, 1);
+        Assign(segid, 80, __text + 1072 /* " " */, 1);
         epoch = 1000.0;
         j2flg = 0.0;
         j2 = 0.001082616;
@@ -239,12 +239,12 @@ public unsafe partial class TSpiceMain
         body = -1000;
         center = 399;
 
-        Assign(frame, 8, _text /* "J2000" */, 5);
+        Assign(frame, 8, __text /* "J2000" */, 5);
 
         first = 0.0;
         last = 100000.0;
 
-        Assign(segid, 80, _text + 1072 /* " " */, 1);
+        Assign(segid, 80, __text + 1072 /* " " */, 1);
 
         epoch = 1000.0;
         j2flg = 0.0;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         pv[2] = 1.0;
         radius = 6378.184;
 
-        Assign(segid, 80, _text + 359528 /* "Test segment" */, 12);
+        Assign(segid, 80, __text + 359528 /* "Test segment" */, 12);
 
         //
         // Copy the record we expect to be in the SPK file.
@@ -293,13 +293,13 @@ public unsafe partial class TSpiceMain
         myrec[14] = j2;
         myrec[15] = radius;
 
-        _TestUtil.TCASE(_text + 368568 /* "Bad Time range exception." */, 25);
+        _TestUtil.TCASE(__text + 368568 /* "Bad Time range exception." */, 25);
 
         //
         // delete any existing test SPK file.
         //
-        _TestUtil.KILFIL(_text + 368600 /* "t_spks15.bsp" */, 12);
-        _SpiceLib.SPCOPN(_text + 368600 /* "t_spks15.bsp" */, 12, _text + 359368 /* "testSPK" */, 7, &handle);
+        _TestUtil.KILFIL(__text + 368600 /* "t_spks15.bsp" */, 12);
+        _SpiceLib.SPCOPN(__text + 368600 /* "t_spks15.bsp" */, 12, __text + 359368 /* "testSPK" */, 7, &handle);
 
         first = 1000.0;
         last = 100000.0;
@@ -308,21 +308,21 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
 
         _SpiceLib.DAFCLS(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKLEF(_text + 368600 /* "t_spks15.bsp" */, 12, &oldh);
+        _SpiceLib.SPKLEF(__text + 368600 /* "t_spks15.bsp" */, 12, &oldh);
         _SpiceLib.SPKSFS(&body, &et, &oldh, descr, segid, 80, &found);
 
-        _TestUtil.KILFIL(_text + 368616 /* "spksub15.bsp" */, 12);
-        _SpiceLib.SPCOPN(_text + 368616 /* "spksub15.bsp" */, 12, _text + 359368 /* "testSPK" */, 7, &newh);
+        _TestUtil.KILFIL(__text + 368616 /* "spksub15.bsp" */, 12);
+        _SpiceLib.SPCOPN(__text + 368616 /* "spksub15.bsp" */, 12, __text + 359368 /* "testSPK" */, 7, &newh);
 
         first = first - 1000.0;
         last = last + 1000.0;
 
         _SpiceLib.SPKSUB(&oldh, descr, segid, 80, &first, &last, &newh);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 368632 /* "SPICE(SPKNOTASUBSET)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 368632 /* "SPICE(SPKNOTASUBSET)" */, 20, ok);
 
-        _TestUtil.TCASE(_text + 368656 /* "Extracting a subsegment" */, 23);
+        _TestUtil.TCASE(__text + 368656 /* "Extracting a subsegment" */, 23);
 
         first = first + 2000.0;
         last = last - 2000.0;
@@ -333,13 +333,13 @@ public unsafe partial class TSpiceMain
         //
         // No errors should have been signaled so far.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Load the subsetted ephemeris.
         //
         _SpiceLib.SPKUEF(&oldh);
-        _SpiceLib.SPKLEF(_text + 368616 /* "spksub15.bsp" */, 12, &newh);
+        _SpiceLib.SPKLEF(__text + 368616 /* "spksub15.bsp" */, 12, &newh);
 
         //
         // Look for data for this item.
@@ -352,29 +352,29 @@ public unsafe partial class TSpiceMain
         // The data in the record should be identical to the one we
         // stored earlier.
         //
-        _TestUtil._CHCKAD_core(_text + 359728 /* "RECORD" */, 6, record, _text + 1192 /* "=" */, 1, myrec, Arg(&_i1, 16), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 359728 /* "RECORD" */, 6, record, __text + 1192 /* "=" */, 1, myrec, Arg(&__i1, 16), Arg(&__d1, 0.0), ok);
 
         //
         // The stop and end times should be what we set them to earlier.
         //
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dps, nums);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dps, nums);
 
-        _TestUtil._CHCKSD_core(_text + 127952 /* "FIRST" */, 5, &first, _text + 1192 /* "=" */, 1, &dps[0], Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &dps[1], Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 127952 /* "FIRST" */, 5, &first, __text + 1192 /* "=" */, 1, &dps[0], Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 127960 /* "LAST" */, 4, &last, __text + 1192 /* "=" */, 1, &dps[1], Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 368680 /* "State Evaluation using SPKPV" */, 28);
+        _TestUtil.TCASE(__text + 368680 /* "State Evaluation using SPKPV" */, 28);
 
-        _SpiceLib.SPKPV(&handle, descr, &et, _text /* "J2000" */, 5, state, &center);
+        _SpiceLib.SPKPV(&handle, descr, &et, __text /* "J2000" */, 5, state, &center);
         _SpiceLib.SPKE15(&et, record, state2);
 
-        _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 1192 /* "=" */, 1, state2, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 1192 /* "=" */, 1, state2, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // When we've finished all tests, delete the .bsp files we created.
         //
         _SpiceLib.SPKUEF(&newh);
-        _TestUtil.KILFIL(_text + 368600 /* "t_spks15.bsp" */, 12);
-        _TestUtil.KILFIL(_text + 368616 /* "spksub15.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 368600 /* "t_spks15.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 368616 /* "spksub15.bsp" */, 12);
         _TestUtil.T_SUCCESS(ok);
 
         return;
@@ -384,14 +384,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKSPV_scoped(int* ok)
     {
         // F_SPKSPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKSPV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

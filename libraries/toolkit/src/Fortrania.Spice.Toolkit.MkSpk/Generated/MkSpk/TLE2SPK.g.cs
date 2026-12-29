@@ -33,9 +33,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TLE2SPK()
     {
-        byte* _state = _stateMemory.Allocate(5003176);
-        _state_TLE2SPK = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(5003176);
+        _state_TLE2SPK = __state;
+        return __state;
     }
 
     // $Procedure TLE2SPK ( Read two-line element set and create type 10 SPK )
@@ -431,56 +431,56 @@ public unsafe partial class MkSpkMain
         // Save all.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxepc = 50000;
         const int center = 399;
         const int nelems = 10;
-        byte* _state = _state_TLE2SPK;
-        if (_state == null)
+        byte* __state = _state_TLE2SPK;
+        if (__state == null)
         {
-            _state = _load_TLE2SPK();
+            __state = _load_TLE2SPK();
         }
-        byte* hword = _state + 0;
-        byte* code = _state + 32;
-        byte* chose1 = _state + 64;
-        byte* chose2 = _state + 96;
-        byte* lines = _state + 128;
-        byte* error = _state + 1152;
-        byte* outfn = _state + 2176;
-        int* frcode = (int*)(_state + 2432);
-        int* framid = (int*)(_state + 2436);
-        int* ok = (int*)(_state + 2440);
-        double* dupchk = (double*)(_state + 2448);
-        double* elems = (double*)(_state + 402496);
-        double* epochs = (double*)(_state + 4402576);
-        double* geophs = (double*)(_state + 4802584);
-        double* begint = (double*)(_state + 4802648);
-        double* begpad = (double*)(_state + 4802656);
-        double* endpad = (double*)(_state + 4802664);
-        double* endint = (double*)(_state + 4802672);
-        double* svepch = (double*)(_state + 4802680);
-        double* bsavep = (double*)(_state + 4802688);
-        double* bsavel = (double*)(_state + 4802696);
-        double* esavep = (double*)(_state + 4802776);
-        double* esavel = (double*)(_state + 4802784);
-        int* i = (int*)(_state + 4802864);
-        int* j = (int*)(_state + 4802868);
-        int* n = (int*)(_state + 4802872);
-        int* total = (int*)(_state + 4802876);
-        int* eof = (int*)(_state + 4802880);
-        int* fmodel = (int*)(_state + 4802884);
-        int* found = (int*)(_state + 4802888);
-        int* priors = (int*)(_state + 4802892);
-        int* begbol = (int*)(_state + 4802896);
-        int* endbol = (int*)(_state + 4802900);
-        int* iorder = (int*)(_state + 4802904);
-        byte* geolst = _state + 5002904;
-        byte* type = _state + 5003159;
-        int* done = (int*)(_state + 5003160);
-        int* bsavfl = (int*)(_state + 5003164);
-        int* esavfl = (int*)(_state + 5003168);
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* hword = __state + 0;
+        byte* code = __state + 32;
+        byte* chose1 = __state + 64;
+        byte* chose2 = __state + 96;
+        byte* lines = __state + 128;
+        byte* error = __state + 1152;
+        byte* outfn = __state + 2176;
+        int* frcode = (int*)(__state + 2432);
+        int* framid = (int*)(__state + 2436);
+        int* ok = (int*)(__state + 2440);
+        double* dupchk = (double*)(__state + 2448);
+        double* elems = (double*)(__state + 402496);
+        double* epochs = (double*)(__state + 4402576);
+        double* geophs = (double*)(__state + 4802584);
+        double* begint = (double*)(__state + 4802648);
+        double* begpad = (double*)(__state + 4802656);
+        double* endpad = (double*)(__state + 4802664);
+        double* endint = (double*)(__state + 4802672);
+        double* svepch = (double*)(__state + 4802680);
+        double* bsavep = (double*)(__state + 4802688);
+        double* bsavel = (double*)(__state + 4802696);
+        double* esavep = (double*)(__state + 4802776);
+        double* esavel = (double*)(__state + 4802784);
+        int* i = (int*)(__state + 4802864);
+        int* j = (int*)(__state + 4802868);
+        int* n = (int*)(__state + 4802872);
+        int* total = (int*)(__state + 4802876);
+        int* eof = (int*)(__state + 4802880);
+        int* fmodel = (int*)(__state + 4802884);
+        int* found = (int*)(__state + 4802888);
+        int* priors = (int*)(__state + 4802892);
+        int* begbol = (int*)(__state + 4802896);
+        int* endbol = (int*)(__state + 4802900);
+        int* iorder = (int*)(__state + 4802904);
+        byte* geolst = __state + 5002904;
+        byte* type = __state + 5003159;
+        int* done = (int*)(__state + 5003160);
+        int* bsavfl = (int*)(__state + 5003164);
+        int* esavfl = (int*)(__state + 5003168);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ok_value = *ok;
         double begint_value = *begint;
@@ -527,14 +527,14 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 19984 /* "TLE2SPK" */, 7);
+            _SpiceLib.CHKIN(__text + 19984 /* "TLE2SPK" */, 7);
         }
 
         //
         // Assign the size for the set used to check for duplicate records.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxepc), dupchk);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), dupchk);
+        _SpiceLib.SSIZED(Arg(&__i1, maxepc), dupchk);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), dupchk);
 
         //
         // Initialize the Boolean set to true when processing a record set
@@ -560,50 +560,50 @@ public unsafe partial class MkSpkMain
         begbol_value = 0;
         endbol_value = 0;
 
-        if (_SpiceLib.EQSTR(covtyp, covtyp_len, _text + 8560 /* "TIME" */, 4))
+        if (_SpiceLib.EQSTR(covtyp, covtyp_len, __text + 8560 /* "TIME" */, 4))
         {
             begbol_value = 1;
             begpad_value = 0.0;
         }
-        else if (_SpiceLib.EQSTR(covtyp, covtyp_len, _text + 8568 /* "PAD" */, 3))
+        else if (_SpiceLib.EQSTR(covtyp, covtyp_len, __text + 8568 /* "PAD" */, 3))
         {
             if (covval[0] < 0.0)
             {
-                _SpiceLib.SETMSG(_text + 19992 /* "Time pads must have positive definite value. Begin time pad has value #." */, 72);
-                _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, &covval[0]);
-                _SpiceLib.SIGERR(_text + 20072 /* "SPICE(INVALIDVALUE1)" */, 20);
+                _SpiceLib.SETMSG(__text + 19992 /* "Time pads must have positive definite value. Begin time pad has value #." */, 72);
+                _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, &covval[0]);
+                _SpiceLib.SIGERR(__text + 20072 /* "SPICE(INVALIDVALUE1)" */, 20);
             }
 
             begpad_value = covval[0];
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 20096 /* "COVTYP(1) must be set to either 'TIME' or 'PAD'. It was set to '#'." */, 67);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, covtyp, covtyp_len);
-            _SpiceLib.SIGERR(_text + 20168 /* "SPICE(INVALIDINPUT1)" */, 20);
+            _SpiceLib.SETMSG(__text + 20096 /* "COVTYP(1) must be set to either 'TIME' or 'PAD'. It was set to '#'." */, 67);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, covtyp, covtyp_len);
+            _SpiceLib.SIGERR(__text + 20168 /* "SPICE(INVALIDINPUT1)" */, 20);
         }
 
-        if (_SpiceLib.EQSTR(covtyp + 1 * covtyp_len, covtyp_len, _text + 8560 /* "TIME" */, 4))
+        if (_SpiceLib.EQSTR(covtyp + 1 * covtyp_len, covtyp_len, __text + 8560 /* "TIME" */, 4))
         {
             endbol_value = 1;
             endpad_value = 0.0;
         }
-        else if (_SpiceLib.EQSTR(covtyp + 1 * covtyp_len, covtyp_len, _text + 8568 /* "PAD" */, 3))
+        else if (_SpiceLib.EQSTR(covtyp + 1 * covtyp_len, covtyp_len, __text + 8568 /* "PAD" */, 3))
         {
             if (covval[1] < 0.0)
             {
-                _SpiceLib.SETMSG(_text + 20192 /* "Time pads must have positive definite value. End time pad has value #." */, 70);
-                _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, &covval[1]);
-                _SpiceLib.SIGERR(_text + 20264 /* "SPICE(INVALIDVALUE2)" */, 20);
+                _SpiceLib.SETMSG(__text + 20192 /* "Time pads must have positive definite value. End time pad has value #." */, 70);
+                _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, &covval[1]);
+                _SpiceLib.SIGERR(__text + 20264 /* "SPICE(INVALIDVALUE2)" */, 20);
             }
 
             endpad_value = covval[1];
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 20288 /* "COVTYP(2) must be set to either 'TIME' or 'PAD'. It was set to '#'." */, 67);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, covtyp + 1 * covtyp_len, covtyp_len);
-            _SpiceLib.SIGERR(_text + 20360 /* "SPICE(INVALIDINPUT2)" */, 20);
+            _SpiceLib.SETMSG(__text + 20288 /* "COVTYP(2) must be set to either 'TIME' or 'PAD'. It was set to '#'." */, 67);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, covtyp + 1 * covtyp_len, covtyp_len);
+            _SpiceLib.SIGERR(__text + 20360 /* "SPICE(INVALIDINPUT2)" */, 20);
         }
 
         //
@@ -623,17 +623,17 @@ public unsafe partial class MkSpkMain
             //
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
-            _SpiceLib.SETMSG(_text + 20384 /* "Processing of two-line element data requires the setup file keyword '#' to be set to #." */, 87);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17520 /* KCENID = "CENTER_ID" */, 9);
-            _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, center));
-            _SpiceLib.SIGERR(_text + 20472 /* "SPICE(INCONSISTCENTERID)" */, 24);
+            _SpiceLib.SETMSG(__text + 20384 /* "Processing of two-line element data requires the setup file keyword '#' to be set to #." */, 87);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 17520 /* KCENID = "CENTER_ID" */, 9);
+            _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, Arg(&__i1, center));
+            _SpiceLib.SIGERR(__text + 20472 /* "SPICE(INCONSISTCENTERID)" */, 24);
         }
 
         //
         // Check reference frame.
         //
         _SpiceLib.NAMFRM(frnmvl, frnmvl_len, frcode);
-        _SpiceLib.NAMFRM(_text + 12120 /* FRAME = "J2000" */, 5, framid);
+        _SpiceLib.NAMFRM(__text + 12120 /* FRAME = "J2000" */, 5, framid);
 
         if (*frcode != *framid)
         {
@@ -643,10 +643,10 @@ public unsafe partial class MkSpkMain
             //
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
-            _SpiceLib.SETMSG(_text + 20504 /* "Processing of two-line element data requires the setup file keyword '#' to be set to '#'." */, 89);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 12120 /* FRAME = "J2000" */, 5);
-            _SpiceLib.SIGERR(_text + 20600 /* "SPICE(INCONSISTFRAME)" */, 21);
+            _SpiceLib.SETMSG(__text + 20504 /* "Processing of two-line element data requires the setup file keyword '#' to be set to '#'." */, 89);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 12120 /* FRAME = "J2000" */, 5);
+            _SpiceLib.SIGERR(__text + 20600 /* "SPICE(INCONSISTFRAME)" */, 21);
         }
 
         //
@@ -659,7 +659,7 @@ public unsafe partial class MkSpkMain
         // Initialize CHOSE1 to seven characters, with the TLE line ID as
         // the first character.
         //
-        Assign(chose1, 32, _text + 20624 /* "1" */, 1);
+        Assign(chose1, 32, __text + 20624 /* "1" */, 1);
 
         //
         // Write the ID string CODE to CHOSE1 so that the last RTRIM(CODE)
@@ -679,7 +679,7 @@ public unsafe partial class MkSpkMain
         // (Note that Ed says that it's not always the case.)
         //
         Assign(chose2, 32, chose1, 32);
-        _SpiceLib.REPLCH(chose2 + 2, 5, _text + 784 /* " " */, 1, _text + 20632 /* "0" */, 1, chose2 + 2, 5);
+        _SpiceLib.REPLCH(chose2 + 2, 5, __text + 784 /* " " */, 1, __text + 20632 /* "0" */, 1, chose2 + 2, 5);
 
         //
         // Read first line from TLE data file
@@ -703,66 +703,66 @@ public unsafe partial class MkSpkMain
             //
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
-            _SpiceLib.SETMSG(_text + 20640 /* "No data for the object with NORAD ID # were found in the input two-line element file." */, 85);
-            _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, &obidvl[0]);
-            _SpiceLib.SIGERR(_text + 20728 /* "SPICE(NOTLEDATAFOROBJECT)" */, 25);
+            _SpiceLib.SETMSG(__text + 20640 /* "No data for the object with NORAD ID # were found in the input two-line element file." */, 85);
+            _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, &obidvl[0]);
+            _SpiceLib.SIGERR(__text + 20728 /* "SPICE(NOTLEDATAFOROBJECT)" */, 25);
         }
 
         //
         // Check whether all geophysical constants needed for the SGP4
         // propagation model are present in the kernel pool.
         //
-        Assign(geolst, 255, _text + 784 /* " " */, 1);
+        Assign(geolst, 255, __text + 784 /* " " */, 1);
 
-        _SpiceLib.DTPOOL(_text + 20760 /* "BODY399_J2" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20760 /* "BODY399_J2" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20776 /* " BODY399_J2," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20776 /* " BODY399_J2," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20792 /* "BODY399_J3" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20792 /* "BODY399_J3" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20808 /* " BODY399_J3," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20808 /* " BODY399_J3," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20824 /* "BODY399_J4" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20824 /* "BODY399_J4" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20840 /* " BODY399_J4," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20840 /* " BODY399_J4," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20856 /* "BODY399_KE" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20856 /* "BODY399_KE" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20872 /* " BODY399_KE," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20872 /* " BODY399_KE," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20888 /* "BODY399_QO" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20888 /* "BODY399_QO" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20904 /* " BODY399_QO," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20904 /* " BODY399_QO," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20920 /* "BODY399_SO" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20920 /* "BODY399_SO" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20936 /* " BODY399_SO," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20936 /* " BODY399_SO," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20952 /* "BODY399_ER" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20952 /* "BODY399_ER" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 20968 /* " BODY399_ER," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 20968 /* " BODY399_ER," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        _SpiceLib.DTPOOL(_text + 20984 /* "BODY399_AE" */, 10, found, n, type, 1);
+        _SpiceLib.DTPOOL(__text + 20984 /* "BODY399_AE" */, 10, found, n, type, 1);
         if ((!(*found != 0)) || (*n != 1) || (*type != 'N'))
         {
-            _SpiceLib.SUFFIX(_text + 21000 /* " BODY399_AE," */, 12, Arg(&_i1, 0), geolst, 255);
+            _SpiceLib.SUFFIX(__text + 21000 /* " BODY399_AE," */, 12, Arg(&__i1, 0), geolst, 255);
         }
 
-        if (!IsEqual(geolst, 255, _text + 784 /* " " */, 1))
+        if (!IsEqual(geolst, 255, __text + 784 /* " " */, 1))
         {
             //
             // One of the geophysical constants was not found or wasn't of
@@ -770,24 +770,24 @@ public unsafe partial class MkSpkMain
             //
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
-            _SpiceLib.SETMSG(_text + 21016 /* "The following geophysical constants were not provided to the program or their values were not scalar DP numbers: #. Check whether the name of a geophysical constants PCK file was provided in the setup file keyword '#', and if so, whether the file contains appropriate values for the keywords listed above. " */, 306);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, geolst, _SpiceLib.RTRIM(geolst, 255) - 1);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 19808 /* PCKFIL = "PCK_FILE" */, 8);
-            _SpiceLib.SIGERR(_text + 21328 /* "SPICE(MISSINGGEOCONSTS)" */, 23);
+            _SpiceLib.SETMSG(__text + 21016 /* "The following geophysical constants were not provided to the program or their values were not scalar DP numbers: #. Check whether the name of a geophysical constants PCK file was provided in the setup file keyword '#', and if so, whether the file contains appropriate values for the keywords listed above. " */, 306);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, geolst, _SpiceLib.RTRIM(geolst, 255) - 1);
+            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 19808 /* PCKFIL = "PCK_FILE" */, 8);
+            _SpiceLib.SIGERR(__text + 21328 /* "SPICE(MISSINGGEOCONSTS)" */, 23);
         }
 
         //
         // Fetch the geophysical constants needed for the SGP4 propagation
         // model from the kernel pool.
         //
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 10264 /* "J2" */, 2, n, &geophs[0]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21352 /* "J3" */, 2, n, &geophs[1]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21360 /* "J4" */, 2, n, &geophs[2]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21368 /* "KE" */, 2, n, &geophs[3]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21376 /* "QO" */, 2, n, &geophs[4]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21384 /* "SO" */, 2, n, &geophs[5]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21392 /* "ER" */, 2, n, &geophs[6]);
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 21400 /* "AE" */, 2, n, &geophs[7]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 10264 /* "J2" */, 2, n, &geophs[0]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21352 /* "J3" */, 2, n, &geophs[1]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21360 /* "J4" */, 2, n, &geophs[2]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21368 /* "KE" */, 2, n, &geophs[3]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21376 /* "QO" */, 2, n, &geophs[4]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21384 /* "SO" */, 2, n, &geophs[5]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21392 /* "ER" */, 2, n, &geophs[6]);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 21400 /* "AE" */, 2, n, &geophs[7]);
 
         //
         // Read the next line of the file. It must the second line of
@@ -803,9 +803,9 @@ public unsafe partial class MkSpkMain
             //
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
-            _SpiceLib.SETMSG(_text + 21408 /* "Second line of the first two-line element set for object # does not exist" */, 73);
-            _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, &obidvl[0]);
-            _SpiceLib.SIGERR(_text + 21488 /* "SPICE(NOSECONDLINE)" */, 19);
+            _SpiceLib.SETMSG(__text + 21408 /* "Second line of the first two-line element set for object # does not exist" */, 73);
+            _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, &obidvl[0]);
+            _SpiceLib.SIGERR(__text + 21488 /* "SPICE(NOSECONDLINE)" */, 19);
         }
 
         //
@@ -835,7 +835,7 @@ public unsafe partial class MkSpkMain
             // a description of the error.
             //
             *ok = ok_value;
-            _SpiceLib.ZZGETELM(Arg(&_i1, 1950), lines, 512, &epochs[i_value - 1], &elems[j_value - 1], ok, error + 1 * 512, 512);
+            _SpiceLib.ZZGETELM(Arg(&__i1, 1950), lines, 512, &epochs[i_value - 1], &elems[j_value - 1], ok, error + 1 * 512, 512);
             ok_value = *ok;
 
             //
@@ -846,12 +846,12 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.DAFCLS(handle);
                 _SpiceLib.DELFIL(outfn, 255);
 
-                _SpiceLib.SETMSG(_text + 21512 /* "Error in TLE set #1. The error reads: #2" */, 40);
+                _SpiceLib.SETMSG(__text + 21512 /* "Error in TLE set #1. The error reads: #2" */, 40);
                 *i = i_value;
-                _SpiceLib.ERRINT(_text + 21560 /* "#1" */, 2, i);
+                _SpiceLib.ERRINT(__text + 21560 /* "#1" */, 2, i);
                 i_value = *i;
-                _SpiceLib.ERRCH(_text + 21568 /* "#2" */, 2, error + 1 * 512, 512);
-                _SpiceLib.SIGERR(_text + 21576 /* "SPICE(BADTLE)" */, 13);
+                _SpiceLib.ERRCH(__text + 21568 /* "#2" */, 2, error + 1 * 512, 512);
+                _SpiceLib.SIGERR(__text + 21576 /* "SPICE(BADTLE)" */, 13);
             }
 
             //
@@ -922,7 +922,7 @@ public unsafe partial class MkSpkMain
 
                             bsavfl_value = 1;
                             bsavep_value = epochs[i_value - 1];
-                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&_i1, nelems), bsavel);
+                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&__i1, nelems), bsavel);
                         }
 
                         //
@@ -965,7 +965,7 @@ public unsafe partial class MkSpkMain
 
                             esavfl_value = 1;
                             esavep_value = epochs[i_value - 1];
-                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&_i1, nelems), esavel);
+                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&__i1, nelems), esavel);
                         }
 
                         //
@@ -1024,7 +1024,7 @@ public unsafe partial class MkSpkMain
 
                             bsavfl_value = 1;
                             bsavep_value = epochs[i_value - 1];
-                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&_i1, nelems), bsavel);
+                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&__i1, nelems), bsavel);
                         }
 
                         //
@@ -1083,7 +1083,7 @@ public unsafe partial class MkSpkMain
 
                             esavfl_value = 1;
                             esavep_value = epochs[i_value - 1];
-                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&_i1, nelems), esavel);
+                            _SpiceLib.MOVED(&elems[j_value - 1], Arg(&__i1, nelems), esavel);
                         }
 
                         //
@@ -1137,7 +1137,7 @@ public unsafe partial class MkSpkMain
                     i_value = i_value + 1;
                     j_value = j_value + nelems;
                     epochs[i_value - 1] = bsavep_value;
-                    _SpiceLib.MOVED(bsavel, Arg(&_i1, nelems), &elems[j_value - 1]);
+                    _SpiceLib.MOVED(bsavel, Arg(&__i1, nelems), &elems[j_value - 1]);
                 }
 
                 if (esavfl_value != 0)
@@ -1145,7 +1145,7 @@ public unsafe partial class MkSpkMain
                     i_value = i_value + 1;
                     j_value = j_value + nelems;
                     epochs[i_value - 1] = esavep_value;
-                    _SpiceLib.MOVED(esavel, Arg(&_i1, nelems), &elems[j_value - 1]);
+                    _SpiceLib.MOVED(esavel, Arg(&__i1, nelems), &elems[j_value - 1]);
                 }
 
                 //
@@ -1153,9 +1153,9 @@ public unsafe partial class MkSpkMain
                 // it to sort the EPOCHS vector to ascending order. Apply the
                 // same ordering operation to the ELEMS vector.
                 //
-                _SpiceLib.ORDERD(epochs, Arg(&_i1, maxepc), iorder);
-                _SpiceLib.REORDD(iorder, Arg(&_i1, maxepc), epochs);
-                REORBD(iorder, Arg(&_i1, maxepc), Arg(&_i2, nelems), elems);
+                _SpiceLib.ORDERD(epochs, Arg(&__i1, maxepc), iorder);
+                _SpiceLib.REORDD(iorder, Arg(&__i1, maxepc), epochs);
+                REORBD(iorder, Arg(&__i1, maxepc), Arg(&__i2, nelems), elems);
 
                 //
                 // Sorting complete, check for S_i > S_i+1 issue.
@@ -1170,9 +1170,9 @@ public unsafe partial class MkSpkMain
                         _SpiceLib.DAFCLS(handle);
                         _SpiceLib.DELFIL(outfn, 255);
 
-                        _SpiceLib.SETMSG(_text + 21592 /* "Current segment ordering indicates a TLE ordering with the property the final epoch of the previous segment's data represents a date-time after the initial date-time of the current segment's data. This may occur if the TLE data set has an ordering in descending order of epochs and the number of TLE sets exceeds #." */, 315);
-                        _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, maxepc));
-                        _SpiceLib.SIGERR(_text + 21912 /* "SPICE(INVALIDTLEORDER)" */, 22);
+                        _SpiceLib.SETMSG(__text + 21592 /* "Current segment ordering indicates a TLE ordering with the property the final epoch of the previous segment's data represents a date-time after the initial date-time of the current segment's data. This may occur if the TLE data set has an ordering in descending order of epochs and the number of TLE sets exceeds #." */, 315);
+                        _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, Arg(&__i1, maxepc));
+                        _SpiceLib.SIGERR(__text + 21912 /* "SPICE(INVALIDTLEORDER)" */, 22);
                     }
                 }
 
@@ -1235,18 +1235,18 @@ public unsafe partial class MkSpkMain
                 //
                 // Report that we write next (or final) SPK segment.
                 //
-                _SpiceLib.TOSTDO(_text + 784 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 784 /* " " */, 1);
                 if (done_value != 0)
                 {
-                    _SpiceLib.TOSTDO(_text + 21936 /* "Writing final SPK segment ..." */, 29);
+                    _SpiceLib.TOSTDO(__text + 21936 /* "Writing final SPK segment ..." */, 29);
                 }
                 else
                 {
-                    _SpiceLib.TOSTDO(_text + 12768 /* "Writing next SPK segment ..." */, 28);
+                    _SpiceLib.TOSTDO(__text + 12768 /* "Writing next SPK segment ..." */, 28);
                 }
 
                 *begint = begint_value;
-                _SpiceLib.SPKW10(handle, &obidvl[1], cnidvl, frnmvl, frnmvl_len, begint, endint, sgidvl, sgidvl_len, geophs, Arg(&_i1, maxepc), elems, epochs);
+                _SpiceLib.SPKW10(handle, &obidvl[1], cnidvl, frnmvl, frnmvl_len, begint, endint, sgidvl, sgidvl_len, geophs, Arg(&__i1, maxepc), elems, epochs);
                 begint_value = *begint;
 
                 //
@@ -1269,7 +1269,7 @@ public unsafe partial class MkSpkMain
                 //
                 // Reset duplicate check set and pad records.
                 //
-                _SpiceLib.SCARDD(Arg(&_i1, 0), dupchk);
+                _SpiceLib.SCARDD(Arg(&__i1, 0), dupchk);
                 _SpiceLib.INSRTD(&epochs[0], dupchk);
 
                 //
@@ -1318,9 +1318,9 @@ public unsafe partial class MkSpkMain
                         //
                         _SpiceLib.DAFCLS(handle);
                         _SpiceLib.DELFIL(outfn, 255);
-                        _SpiceLib.SETMSG(_text + 21968 /* "Second line of the last two-line element set for object # does not exist" */, 72);
-                        _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, &obidvl[0]);
-                        _SpiceLib.SIGERR(_text + 22048 /* "SPICE(NOSECONDLINE2)" */, 20);
+                        _SpiceLib.SETMSG(__text + 21968 /* "Second line of the last two-line element set for object # does not exist" */, 72);
+                        _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, &obidvl[0]);
+                        _SpiceLib.SIGERR(__text + 22048 /* "SPICE(NOSECONDLINE2)" */, 20);
                     }
                 }
             }
@@ -1341,7 +1341,7 @@ public unsafe partial class MkSpkMain
                 i_value = i_value + 1;
                 j_value = j_value + nelems;
                 epochs[i_value - 1] = bsavep_value;
-                _SpiceLib.MOVED(bsavel, Arg(&_i1, nelems), &elems[j_value - 1]);
+                _SpiceLib.MOVED(bsavel, Arg(&__i1, nelems), &elems[j_value - 1]);
             }
 
             if (esavfl_value != 0)
@@ -1349,7 +1349,7 @@ public unsafe partial class MkSpkMain
                 i_value = i_value + 1;
                 j_value = j_value + nelems;
                 epochs[i_value - 1] = esavep_value;
-                _SpiceLib.MOVED(esavel, Arg(&_i1, nelems), &elems[j_value - 1]);
+                _SpiceLib.MOVED(esavel, Arg(&__i1, nelems), &elems[j_value - 1]);
             }
 
             //
@@ -1372,7 +1372,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.REORDD(iorder, i, epochs);
                 i_value = *i;
                 *i = i_value;
-                REORBD(iorder, i, Arg(&_i1, nelems), elems);
+                REORBD(iorder, i, Arg(&__i1, nelems), elems);
                 i_value = *i;
 
                 //
@@ -1388,9 +1388,9 @@ public unsafe partial class MkSpkMain
                         _SpiceLib.DAFCLS(handle);
                         _SpiceLib.DELFIL(outfn, 255);
 
-                        _SpiceLib.SETMSG(_text + 22072 /* "Final segment ordering indicates a TLE ordering with the property the final epoch of the previous segment's data represents a date-time after the initial date-time of the final segment's data. This may occur if the TLE data set has an ordering in descending order of epochs and the number of TLE sets exceeds #." */, 311);
-                        _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, maxepc));
-                        _SpiceLib.SIGERR(_text + 21912 /* "SPICE(INVALIDTLEORDER)" */, 22);
+                        _SpiceLib.SETMSG(__text + 22072 /* "Final segment ordering indicates a TLE ordering with the property the final epoch of the previous segment's data represents a date-time after the initial date-time of the final segment's data. This may occur if the TLE data set has an ordering in descending order of epochs and the number of TLE sets exceeds #." */, 311);
+                        _SpiceLib.ERRINT(__text + 160 /* "#" */, 1, Arg(&__i1, maxepc));
+                        _SpiceLib.SIGERR(__text + 21912 /* "SPICE(INVALIDTLEORDER)" */, 22);
                     }
                 }
             }
@@ -1470,8 +1470,8 @@ public unsafe partial class MkSpkMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
-                        _SpiceLib.SIGERR(_text + 22440 /* "SPICE(MKSPKTLE2SPKBUG0)" */, 23);
+                        _SpiceLib.SETMSG(__text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
+                        _SpiceLib.SIGERR(__text + 22440 /* "SPICE(MKSPKTLE2SPKBUG0)" */, 23);
                     }
                 }
                 else
@@ -1496,13 +1496,13 @@ public unsafe partial class MkSpkMain
                         //
                         if (i_value == 1 && begpad_value == 0.0 && endpad_value == 0.0)
                         {
-                            _SpiceLib.SETMSG(_text + 22464 /* "Both TLE pads cannot be zero when input TLE file contains only one distinct record for the specified object." */, 108);
-                            _SpiceLib.SIGERR(_text + 22576 /* "SPICE(BADTLEPADS)" */, 17);
+                            _SpiceLib.SETMSG(__text + 22464 /* "Both TLE pads cannot be zero when input TLE file contains only one distinct record for the specified object." */, 108);
+                            _SpiceLib.SIGERR(__text + 22576 /* "SPICE(BADTLEPADS)" */, 17);
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
-                            _SpiceLib.SIGERR(_text + 22600 /* "SPICE(MKSPKTLE2SPKBUG1)" */, 23);
+                            _SpiceLib.SETMSG(__text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
+                            _SpiceLib.SIGERR(__text + 22600 /* "SPICE(MKSPKTLE2SPKBUG1)" */, 23);
                         }
                     }
                     else if (!(begbol_value != 0))
@@ -1518,29 +1518,29 @@ public unsafe partial class MkSpkMain
                         //
                         if (i_value <= 2)
                         {
-                            _SpiceLib.SETMSG(_text + 22624 /* "Stop time, # (#) TDB, specified in the setup file is earlier than or equal to the the start time, # (#) TDB, computed from the time, # (#) TDB, of the first applicable TLE record for the specified object and default or specified pad, # seconds." */, 244);
+                            _SpiceLib.SETMSG(__text + 22624 /* "Stop time, # (#) TDB, specified in the setup file is earlier than or equal to the the start time, # (#) TDB, computed from the time, # (#) TDB, of the first applicable TLE record for the specified object and default or specified pad, # seconds." */, 244);
                             _SpiceLib.ETCAL(endint, hword, 32);
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, endint);
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, hword, 32);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, endint);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, hword, 32);
                             *begint = begint_value;
                             _SpiceLib.ETCAL(begint, hword, 32);
                             begint_value = *begint;
                             *begint = begint_value;
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, begint);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, begint);
                             begint_value = *begint;
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, hword, 32);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, hword, 32);
                             _SpiceLib.ETCAL(&epochs[0], hword, 32);
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, &epochs[0]);
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, hword, 32);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, &epochs[0]);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, hword, 32);
                             *begpad = begpad_value;
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, begpad);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, begpad);
                             begpad_value = *begpad;
-                            _SpiceLib.SIGERR(_text + 22872 /* "SPICE(BADSTOPTIME)" */, 18);
+                            _SpiceLib.SIGERR(__text + 22872 /* "SPICE(BADSTOPTIME)" */, 18);
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
-                            _SpiceLib.SIGERR(_text + 22896 /* "SPICE(MKSPKTLE2SPKBUG2)" */, 23);
+                            _SpiceLib.SETMSG(__text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
+                            _SpiceLib.SIGERR(__text + 22896 /* "SPICE(MKSPKTLE2SPKBUG2)" */, 23);
                         }
                     }
                     else if (!(endbol_value != 0))
@@ -1556,29 +1556,29 @@ public unsafe partial class MkSpkMain
                         //
                         if (i_value <= 2)
                         {
-                            _SpiceLib.SETMSG(_text + 22920 /* "Start time, # (#) TDB, specified in the setup file is later than or equal to the the stop time, # (#) TDB, computed from the time, # (#) TDB, of the last applicable TLE record for the specified object and default or specified pad, # seconds." */, 241);
+                            _SpiceLib.SETMSG(__text + 22920 /* "Start time, # (#) TDB, specified in the setup file is later than or equal to the the stop time, # (#) TDB, computed from the time, # (#) TDB, of the last applicable TLE record for the specified object and default or specified pad, # seconds." */, 241);
                             *begint = begint_value;
                             _SpiceLib.ETCAL(begint, hword, 32);
                             begint_value = *begint;
                             *begint = begint_value;
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, begint);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, begint);
                             begint_value = *begint;
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, hword, 32);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, hword, 32);
                             _SpiceLib.ETCAL(endint, hword, 32);
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, endint);
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, hword, 32);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, endint);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, hword, 32);
                             _SpiceLib.ETCAL(&epochs[0], hword, 32);
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, &epochs[0]);
-                            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, hword, 32);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, &epochs[0]);
+                            _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, hword, 32);
                             *endpad = endpad_value;
-                            _SpiceLib.ERRDP(_text + 160 /* "#" */, 1, endpad);
+                            _SpiceLib.ERRDP(__text + 160 /* "#" */, 1, endpad);
                             endpad_value = *endpad;
-                            _SpiceLib.SIGERR(_text + 23168 /* "SPICE(BADSTARTTIME)" */, 19);
+                            _SpiceLib.SIGERR(__text + 23168 /* "SPICE(BADSTARTTIME)" */, 19);
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
-                            _SpiceLib.SIGERR(_text + 23192 /* "SPICE(MKSPKTLE2SPKBUG3)" */, 23);
+                            _SpiceLib.SETMSG(__text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
+                            _SpiceLib.SIGERR(__text + 23192 /* "SPICE(MKSPKTLE2SPKBUG3)" */, 23);
                         }
                     }
                     else
@@ -1589,8 +1589,8 @@ public unsafe partial class MkSpkMain
                         // been checked them to be OK before calling this
                         // routine. So if we got here, it is a bug.
                         //
-                        _SpiceLib.SETMSG(_text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
-                        _SpiceLib.SIGERR(_text + 23216 /* "SPICE(MKSPKTLE2SPKBUG4)" */, 23);
+                        _SpiceLib.SETMSG(__text + 22384 /* "There is a bug in the program. Please contact NAIF." */, 51);
+                        _SpiceLib.SIGERR(__text + 23216 /* "SPICE(MKSPKTLE2SPKBUG4)" */, 23);
                     }
                 }
             }
@@ -1603,8 +1603,8 @@ public unsafe partial class MkSpkMain
                 //
                 // Write final SPK segment.
                 //
-                _SpiceLib.TOSTDO(_text + 784 /* " " */, 1);
-                _SpiceLib.TOSTDO(_text + 21936 /* "Writing final SPK segment ..." */, 29);
+                _SpiceLib.TOSTDO(__text + 784 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 21936 /* "Writing final SPK segment ..." */, 29);
 
                 *begint = begint_value;
                 *i = i_value;
@@ -1622,7 +1622,7 @@ public unsafe partial class MkSpkMain
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 19984 /* "TLE2SPK" */, 7);
+        _SpiceLib.CHKOUT(__text + 19984 /* "TLE2SPK" */, 7);
         *ok = ok_value;
         *begint = begint_value;
         *begpad = begpad_value;

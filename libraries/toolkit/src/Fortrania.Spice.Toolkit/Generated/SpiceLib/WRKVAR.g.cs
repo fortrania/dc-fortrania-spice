@@ -218,17 +218,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int varlen = 0;
         int margin = 0;
         int vardim = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[136];
+            __locals = __onStack;
         }
-        byte* line = _locals;
+        byte* line = __locals;
         double dvalue = 0;
         int found = 0;
         int iostat = 0;
@@ -245,7 +245,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 149272 /* "WRKVAR" */, 6);
+            _CHKIN_core(__text + 149272 /* "WRKVAR" */, 6);
         }
 
         //
@@ -258,8 +258,8 @@ public unsafe partial class SpiceLib
         //
         // One value per line.
         //
-        int _last1 = vardim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = vardim;
+        for (i = 1; i <= __last1; i += 1)
         {
             SYNTHD(name, name_len, &i, tabsym, tabsym_len, tabptr, tabval, &dvalue, &found);
 
@@ -276,18 +276,18 @@ public unsafe partial class SpiceLib
                 if (vardim > 1)
                 {
                     *(line + margin - 1 - 1) = (byte)'(';
-                    var _writer1 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
-                    _writer1.Write(line, margin);
-                    _writer1.Write(dvalue);
-                    _writer1.Write(_text + 92424 /* COMMA = ", " */, 2);
-                    iostat = _writer1.End();
+                    var __writer1 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                    __writer1.Write(line, margin);
+                    __writer1.Write(dvalue);
+                    __writer1.Write(__text + 92424 /* COMMA = ", " */, 2);
+                    iostat = __writer1.End();
                 }
                 else
                 {
-                    var _writer2 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
-                    _writer2.Write(line, margin);
-                    _writer2.Write(dvalue);
-                    iostat = _writer2.End();
+                    var __writer2 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                    __writer2.Write(line, margin);
+                    __writer2.Write(dvalue);
+                    iostat = __writer2.End();
                 }
             }
             else if (i > 1 && i == vardim)
@@ -297,32 +297,32 @@ public unsafe partial class SpiceLib
                 // right parenthesis.
                 //
 
-                Assign(line, 132, _text + 488 /* " " */, 1);
-                var _writer3 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
-                _writer3.Write(line, margin);
-                _writer3.Write(dvalue);
-                _writer3.Write(_text + 149280 /* RPAREN = "  )" */, 3);
-                iostat = _writer3.End();
+                Assign(line, 132, __text + 488 /* " " */, 1);
+                var __writer3 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                __writer3.Write(line, margin);
+                __writer3.Write(dvalue);
+                __writer3.Write(__text + 149280 /* RPAREN = "  )" */, 3);
+                iostat = __writer3.End();
             }
             else
             {
-                Assign(line, 132, _text + 488 /* " " */, 1);
-                var _writer4 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
-                _writer4.Write(line, margin);
-                _writer4.Write(dvalue);
-                _writer4.Write(_text + 92424 /* COMMA = ", " */, 2);
-                iostat = _writer4.End();
+                Assign(line, 132, __text + 488 /* " " */, 1);
+                var __writer4 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                __writer4.Write(line, margin);
+                __writer4.Write(dvalue);
+                __writer4.Write(__text + 92424 /* COMMA = ", " */, 2);
+                iostat = __writer4.End();
             }
         }
 
         if (iostat != 0)
         {
-            _IOERR_core(_text + 149288 /* "writing a variable to the output kernel file" */, 44, _text + 488 /* " " */, 1, &iostat);
+            _IOERR_core(__text + 149288 /* "writing a variable to the output kernel file" */, 44, __text + 488 /* " " */, 1, &iostat);
 
-            SIGERR(_text + 59768 /* "SPICE(WRITEERROR)" */, 17);
+            SIGERR(__text + 59768 /* "SPICE(WRITEERROR)" */, 17);
         }
 
-        _CHKOUT_core(_text + 149272 /* "WRKVAR" */, 6);
+        _CHKOUT_core(__text + 149272 /* "WRKVAR" */, 6);
         return;
     }
 
@@ -330,14 +330,14 @@ public unsafe partial class SpiceLib
     private void _WRKVAR_scoped(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
         // WRKVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRKVAR_core(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

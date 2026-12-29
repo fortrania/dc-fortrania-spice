@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASEC()
     {
-        byte* _state = _stateMemory.Allocate(101040);
-        int* first = (int*)(_state + 101032);
+        byte* __state = _stateMemory.Allocate(101040);
+        int* first = (int*)(__state + 101032);
         first[0] = 1;
-        _state_DASEC = _state;
-        return _state;
+        _state_DASEC = __state;
+        return __state;
     }
 
     // $Procedure DASEC  ( DAS extract comments )
@@ -454,33 +454,33 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int inteol = 0;
         const int mxcrec = 1024;
-        byte* _state = _state_DASEC;
-        if (_state == null)
+        byte* __state = _state_DASEC;
+        if (__state == null)
         {
-            _state = _load_DASEC();
+            __state = _load_DASEC();
         }
-        byte* crecrd = _state + 0;
-        int* filcnt = (int*)(_state + 1024);
-        int* filchr = (int*)(_state + 21024);
-        int* filhan = (int*)(_state + 41024);
-        int* lsthan = (int*)(_state + 61024);
-        int* lstpos = (int*)(_state + 61028);
-        int* lstrec = (int*)(_state + 81028);
-        int* nfiles = (int*)(_state + 101028);
-        int* first = (int*)(_state + 101032);
-        byte* _locals = _region.Start + 5616;
+        byte* crecrd = __state + 0;
+        int* filcnt = (int*)(__state + 1024);
+        int* filchr = (int*)(__state + 21024);
+        int* filhan = (int*)(__state + 41024);
+        int* lsthan = (int*)(__state + 61024);
+        int* lstpos = (int*)(__state + 61028);
+        int* lstrec = (int*)(__state + 81028);
+        int* nfiles = (int*)(__state + 101028);
+        int* first = (int*)(__state + 101032);
+        byte* __locals = _region.Start + 5616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        byte* ch = _locals;
-        byte* idword = _locals + 1;
-        byte* ifname = _locals + 9;
+        byte* ch = __locals;
+        byte* idword = __locals + 1;
+        byte* ifname = __locals + 9;
         int curpos = 0;
         int daslun = 0;
         int i = 0;
@@ -496,7 +496,7 @@ public unsafe partial class SpiceLib
         int numcom = 0;
         int recno = 0;
         int eol = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bufsiz_value = *bufsiz;
         int done_value = *done;
@@ -518,7 +518,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 28528 /* "DASEC" */, 5);
+            _CHKIN_core(__text + 28528 /* "DASEC" */, 5);
         }
 
         //
@@ -547,11 +547,11 @@ public unsafe partial class SpiceLib
         // by calling the routine to signal an invalid access mode on a
         // handle.
         //
-        DASSIH(handle, _text + 6952 /* "READ" */, 4);
+        DASSIH(handle, __text + 6952 /* "READ" */, 4);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+            _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
             *done = done_value;
             *lsthan = lsthan_value;
             *nfiles = nfiles_value;
@@ -564,11 +564,11 @@ public unsafe partial class SpiceLib
         //
         if (bufsiz_value <= 0)
         {
-            SETMSG(_text + 22392 /* "The output buffer size was not positive: #." */, 43);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bufsiz);
+            SETMSG(__text + 22392 /* "The output buffer size was not positive: #." */, 43);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bufsiz);
             bufsiz_value = *bufsiz;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
             *done = done_value;
             *lsthan = lsthan_value;
             *nfiles = nfiles_value;
@@ -580,11 +580,11 @@ public unsafe partial class SpiceLib
         // Convert the DAS file handle to its corresponding Fortran logical
         // unit number for reading the comment records.
         //
-        _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &daslun);
+        _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &daslun);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+            _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
             *done = done_value;
             *lsthan = lsthan_value;
             *nfiles = nfiles_value;
@@ -644,7 +644,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+                _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
                 *done = done_value;
                 *lsthan = lsthan_value;
                 *nfiles = nfiles_value;
@@ -661,7 +661,7 @@ public unsafe partial class SpiceLib
             {
                 *n = 0;
                 done_value = 1;
-                _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+                _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
                 *done = done_value;
                 *lsthan = lsthan_value;
                 *nfiles = nfiles_value;
@@ -685,7 +685,7 @@ public unsafe partial class SpiceLib
             // from the DAS file comment area. Otherwise the record was saved,
             // so we don't need to read it in.
             //
-            DASIOC(_text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
+            DASIOC(__text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
         }
 
         //
@@ -710,7 +710,7 @@ public unsafe partial class SpiceLib
 
                     if (j <= linlen)
                     {
-                        Assign(buffer + (i - 1) * buffer_len + j - 1, buffer_len - j + 1, _text + 488 /* " " */, 1);
+                        Assign(buffer + (i - 1) * buffer_len + j - 1, buffer_len - j + 1, __text + 488 /* " " */, 1);
                     }
                 }
                 else
@@ -722,11 +722,11 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 28536 /* "The output buffer line length (#) was not long enough to contain a comment line with length #." */, 94);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &linlen);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                        SIGERR(_text + 22672 /* "SPICE(COMMENTTOOLONG)" */, 21);
-                        _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+                        SETMSG(__text + 28536 /* "The output buffer line length (#) was not long enough to contain a comment line with length #." */, 94);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &linlen);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                        SIGERR(__text + 22672 /* "SPICE(COMMENTTOOLONG)" */, 21);
+                        _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
                         *done = done_value;
                         *lsthan = lsthan_value;
                         *nfiles = nfiles_value;
@@ -743,7 +743,7 @@ public unsafe partial class SpiceLib
                 if (curpos == mxcrec)
                 {
                     recno = recno + 1;
-                    DASIOC(_text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
+                    DASIOC(__text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
                     curpos = 1;
                 }
                 else
@@ -759,12 +759,12 @@ public unsafe partial class SpiceLib
                 //
                 if (nchars > ncomc)
                 {
-                    SETMSG(_text + 28632 /* "Count of comment characters (#) exceeds the number of comment characters (#) in the DAS file #." */, 95);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &nchars);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &ncomc);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, &daslun);
-                    SIGERR(_text + 28728 /* "SPICE(BADDASCOMMENTAREA)" */, 24);
-                    _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+                    SETMSG(__text + 28632 /* "Count of comment characters (#) exceeds the number of comment characters (#) in the DAS file #." */, 95);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &nchars);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &ncomc);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, &daslun);
+                    SIGERR(__text + 28728 /* "SPICE(BADDASCOMMENTAREA)" */, 24);
+                    _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
                     *done = done_value;
                     *lsthan = lsthan_value;
                     *nfiles = nfiles_value;
@@ -809,8 +809,8 @@ public unsafe partial class SpiceLib
                 //
                 if (index > 0)
                 {
-                    int _last2 = nfiles_value - 1;
-                    for (k = index; k <= _last2; k += 1)
+                    int __last2 = nfiles_value - 1;
+                    for (k = index; k <= __last2; k += 1)
                     {
                         filcnt[k - 1] = filcnt[k + 1 - 1];
                         filchr[k - 1] = filchr[k + 1 - 1];
@@ -850,10 +850,10 @@ public unsafe partial class SpiceLib
                 //
                 if (nfiles_value >= ftsize)
                 {
-                    SETMSG(_text + 22856 /* "The file table is full with # files, and another file could not be added." */, 73);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, ftsize));
-                    SIGERR(_text + 22936 /* "SPICE(FILETABLEFULL)" */, 20);
-                    _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+                    SETMSG(__text + 22856 /* "The file table is full with # files, and another file could not be added." */, 73);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, ftsize));
+                    SIGERR(__text + 22936 /* "SPICE(FILETABLEFULL)" */, 20);
+                    _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
                     *done = done_value;
                     *lsthan = lsthan_value;
                     *nfiles = nfiles_value;
@@ -882,7 +882,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 28528 /* "DASEC" */, 5);
+        _CHKOUT_core(__text + 28528 /* "DASEC" */, 5);
         *done = done_value;
         *lsthan = lsthan_value;
         *nfiles = nfiles_value;
@@ -894,14 +894,14 @@ public unsafe partial class SpiceLib
     private void _DASEC_scoped(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
         // DASEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASEC_core(handle, bufsiz, n, buffer, buffer_len, done);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASCUD()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* next = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* next = (int*)(__state + 0);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_DASCUD = _state;
-        return _state;
+        _state_DASCUD = __state;
+        return __state;
     }
 
     // $Procedure DASCUD ( DAS, create or update directories )
@@ -356,7 +356,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dp = 2;
         const int nwd = 128;
         const int dprng = 5;
@@ -368,27 +368,27 @@ public unsafe partial class SpiceLib
         const int chrrng = 3;
         const int begdsc = 9;
         const int fwdloc = 2;
-        byte* _state = _state_DASCUD;
-        if (_state == null)
+        byte* __state = _state_DASCUD;
+        if (__state == null)
         {
-            _state = _load_DASCUD();
+            __state = _load_DASCUD();
         }
-        int* next = (int*)(_state + 0);
+        int* next = (int*)(__state + 0);
         int descr = 0;
-        byte* _locals = _region.Start + 131536;
+        byte* __locals = _region.Start + 131536;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1064];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1064];
+            __locals = __onStack;
         }
-        int* dirrec = (int*)_locals;
+        int* dirrec = (int*)__locals;
         int dscrec = 0;
         int free = 0;
         int i = 0;
         int last = 0;
-        int* lastla = (int*)(_locals + 1024);
-        int* lastrc = (int*)(_locals + 1036);
-        int* lastwd = (int*)(_locals + 1048);
+        int* lastla = (int*)(__locals + 1024);
+        int* lastrc = (int*)(__locals + 1036);
+        int* lastwd = (int*)(__locals + 1048);
         int lrec = 0;
         int loc = 0;
         int ltype = 0;
@@ -404,8 +404,8 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int rngloc = 0;
         int room = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int type_value = *type;
         int nwords_value = *nwords;
@@ -419,7 +419,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 28448 /* "DASCUD" */, 6);
+            _CHKIN_core(__text + 28448 /* "DASCUD" */, 6);
         }
 
         //
@@ -569,11 +569,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 28456 /* "Invalid data type: #. " */, 22);
-            _ERRINT_core(_text + 992 /* "#" */, 1, type);
+            SETMSG(__text + 28456 /* "Invalid data type: #. " */, 22);
+            _ERRINT_core(__text + 992 /* "#" */, 1, type);
             type_value = *type;
-            SIGERR(_text + 26448 /* "SPICE(DASINVALIDTYPE)" */, 21);
-            _CHKOUT_core(_text + 28448 /* "DASCUD" */, 6);
+            SIGERR(__text + 26448 /* "SPICE(DASINVALIDTYPE)" */, 21);
+            _CHKOUT_core(__text + 28448 /* "DASCUD" */, 6);
             return;
         }
 
@@ -582,11 +582,11 @@ public unsafe partial class SpiceLib
         //
         if (nwords_value < 0)
         {
-            SETMSG(_text + 28480 /* "NWORDS was #; should be non-negative." */, 37);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nwords);
+            SETMSG(__text + 28480 /* "NWORDS was #; should be non-negative." */, 37);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nwords);
             nwords_value = *nwords;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 28448 /* "DASCUD" */, 6);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 28448 /* "DASCUD" */, 6);
             return;
         }
 
@@ -595,7 +595,7 @@ public unsafe partial class SpiceLib
         // descriptor in the file, and also find the type of the descriptor
         // LTYPE.
         //
-        MAXAI(lastrc, Arg(&_i1, 3), &lrec, &loc);
+        MAXAI(lastrc, Arg(&__i1, 3), &lrec, &loc);
         lword = 0;
         ltype = 0;
 
@@ -652,7 +652,7 @@ public unsafe partial class SpiceLib
             //
             maxadr = last + nwords_value;
 
-            DASURI(handle, &dscrec, Arg(&_i1, rngloc + 1), Arg(&_i2, rngloc + 1), &maxadr);
+            DASURI(handle, &dscrec, Arg(&__i1, rngloc + 1), Arg(&__i2, rngloc + 1), &maxadr);
 
             //
             // The last logical address of TYPE is now MAXADR.
@@ -700,7 +700,7 @@ public unsafe partial class SpiceLib
             //
             maxadr = last + nwords_value;
 
-            DASURI(handle, &dscrec, Arg(&_i1, rngloc + 1), Arg(&_i2, rngloc + 1), &maxadr);
+            DASURI(handle, &dscrec, Arg(&__i1, rngloc + 1), Arg(&__i2, rngloc + 1), &maxadr);
 
             //
             // The last logical address of TYPE is now MAXADR.  The first
@@ -731,7 +731,7 @@ public unsafe partial class SpiceLib
                 //
                 // Start with an empty directory record.
                 //
-                CLEARI(Arg(&_i1, nwi), dirrec);
+                CLEARI(Arg(&__i1, nwi), dirrec);
 
                 //
                 // Add a new descriptor to the directory.  The record
@@ -791,7 +791,7 @@ public unsafe partial class SpiceLib
                     //
                     maxadr = last + room;
 
-                    DASURI(handle, &dscrec, Arg(&_i1, rngloc + 1), Arg(&_i2, rngloc + 1), &maxadr);
+                    DASURI(handle, &dscrec, Arg(&__i1, rngloc + 1), Arg(&__i2, rngloc + 1), &maxadr);
                 }
 
                 //
@@ -813,7 +813,7 @@ public unsafe partial class SpiceLib
                     descr = -needed;
                 }
 
-                DASURI(handle, &lrec, Arg(&_i1, lword + 1), Arg(&_i2, lword + 1), &descr);
+                DASURI(handle, &lrec, Arg(&__i1, lword + 1), Arg(&__i2, lword + 1), &descr);
 
                 //
                 // Update the address range for this type.  Some care is needed
@@ -830,7 +830,7 @@ public unsafe partial class SpiceLib
 
                 maxadr = last + nwords_value;
 
-                DASURI(handle, &lrec, Arg(&_i1, rngloc + 1), Arg(&_i2, rngloc + 1), &maxadr);
+                DASURI(handle, &lrec, Arg(&__i1, rngloc + 1), Arg(&__i2, rngloc + 1), &maxadr);
 
                 //
                 // Update the file summary:  the location of the descriptor
@@ -862,13 +862,13 @@ public unsafe partial class SpiceLib
                     // Update the previous directory to point forward to the
                     // next one.
                     //
-                    DASURI(handle, &lrec, Arg(&_i1, fwdloc), Arg(&_i2, fwdloc), &free);
+                    DASURI(handle, &lrec, Arg(&__i1, fwdloc), Arg(&__i2, fwdloc), &free);
 
                     //
                     // Prepare the new directory record: clear it, set the
                     // backward pointer, and write the record.
                     //
-                    CLEARI(Arg(&_i1, nwi), dirrec);
+                    CLEARI(Arg(&__i1, nwi), dirrec);
 
                     dirrec[0] = lrec;
 
@@ -907,19 +907,19 @@ public unsafe partial class SpiceLib
                     //
                     maxadr = last + room;
 
-                    DASURI(handle, &dscrec, Arg(&_i1, rngloc + 1), Arg(&_i2, rngloc + 1), &maxadr);
+                    DASURI(handle, &dscrec, Arg(&__i1, rngloc + 1), Arg(&__i2, rngloc + 1), &maxadr);
                 }
 
                 //
                 // Obtain the record number for this directory.
                 //
-                DASRRI(handle, &lrec, Arg(&_i1, fwdloc), Arg(&_i2, fwdloc), &recno);
+                DASRRI(handle, &lrec, Arg(&__i1, fwdloc), Arg(&__i2, fwdloc), &recno);
 
                 //
                 // Now fill in the new directory record.  Start with a clean
                 // record.
                 //
-                CLEARI(Arg(&_i1, nwi), dirrec);
+                CLEARI(Arg(&__i1, nwi), dirrec);
 
                 //
                 // Set the backward pointer, the address range for TYPE,
@@ -951,7 +951,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 28448 /* "DASCUD" */, 6);
+        _CHKOUT_core(__text + 28448 /* "DASCUD" */, 6);
         return;
     }
 
@@ -959,14 +959,14 @@ public unsafe partial class SpiceLib
     private void _DASCUD_scoped(int* handle, int* type, int* nwords)
     {
         // DASCUD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASCUD_core(handle, type, nwords);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

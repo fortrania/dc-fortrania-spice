@@ -33,34 +33,34 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TIMDEF()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(384);
-        byte* defsys = _state + 16;
-        byte* defzon = _state + 0;
-        byte* defcal = _state + 32;
-        byte* zones = _state + 48;
-        byte* trnslt = _state + 176;
-        Assign(defsys, 16, _text + 37096 /* "UTC" */, 3);
-        Assign(defzon, 16, _text + 488 /* " " */, 1);
-        Assign(defcal, 16, _text + 127872 /* "GREGORIAN" */, 9);
-        Assign(zones, 16, _text + 139616 /* "EST" */, 3);
-        Assign(zones + 16, 16, _text + 139624 /* "EDT" */, 3);
-        Assign(zones + 32, 16, _text + 139632 /* "CST" */, 3);
-        Assign(zones + 48, 16, _text + 139640 /* "CDT" */, 3);
-        Assign(zones + 64, 16, _text + 139648 /* "MST" */, 3);
-        Assign(zones + 80, 16, _text + 139656 /* "MDT" */, 3);
-        Assign(zones + 96, 16, _text + 139664 /* "PST" */, 3);
-        Assign(zones + 112, 16, _text + 139672 /* "PDT" */, 3);
-        Assign(trnslt, 16, _text + 139680 /* "UTC-5" */, 5);
-        Assign(trnslt + 16, 16, _text + 139688 /* "UTC-4" */, 5);
-        Assign(trnslt + 32, 16, _text + 139696 /* "UTC-6" */, 5);
-        Assign(trnslt + 48, 16, _text + 139680 /* "UTC-5" */, 5);
-        Assign(trnslt + 64, 16, _text + 139704 /* "UTC-7" */, 5);
-        Assign(trnslt + 80, 16, _text + 139696 /* "UTC-6" */, 5);
-        Assign(trnslt + 96, 16, _text + 139712 /* "UTC-8" */, 5);
-        Assign(trnslt + 112, 16, _text + 139704 /* "UTC-7" */, 5);
-        _state_TIMDEF = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(384);
+        byte* defsys = __state + 16;
+        byte* defzon = __state + 0;
+        byte* defcal = __state + 32;
+        byte* zones = __state + 48;
+        byte* trnslt = __state + 176;
+        Assign(defsys, 16, __text + 37096 /* "UTC" */, 3);
+        Assign(defzon, 16, __text + 488 /* " " */, 1);
+        Assign(defcal, 16, __text + 127872 /* "GREGORIAN" */, 9);
+        Assign(zones, 16, __text + 139616 /* "EST" */, 3);
+        Assign(zones + 16, 16, __text + 139624 /* "EDT" */, 3);
+        Assign(zones + 32, 16, __text + 139632 /* "CST" */, 3);
+        Assign(zones + 48, 16, __text + 139640 /* "CDT" */, 3);
+        Assign(zones + 64, 16, __text + 139648 /* "MST" */, 3);
+        Assign(zones + 80, 16, __text + 139656 /* "MDT" */, 3);
+        Assign(zones + 96, 16, __text + 139664 /* "PST" */, 3);
+        Assign(zones + 112, 16, __text + 139672 /* "PDT" */, 3);
+        Assign(trnslt, 16, __text + 139680 /* "UTC-5" */, 5);
+        Assign(trnslt + 16, 16, __text + 139688 /* "UTC-4" */, 5);
+        Assign(trnslt + 32, 16, __text + 139696 /* "UTC-6" */, 5);
+        Assign(trnslt + 48, 16, __text + 139680 /* "UTC-5" */, 5);
+        Assign(trnslt + 64, 16, __text + 139704 /* "UTC-7" */, 5);
+        Assign(trnslt + 80, 16, __text + 139696 /* "UTC-6" */, 5);
+        Assign(trnslt + 96, 16, __text + 139712 /* "UTC-8" */, 5);
+        Assign(trnslt + 112, 16, __text + 139704 /* "UTC-7" */, 5);
+        _state_TIMDEF = __state;
+        return __state;
     }
 
     // $Procedure TIMDEF ( Time Software Defaults )
@@ -352,27 +352,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nzones = 8;
-        byte* _state = _state_TIMDEF;
-        if (_state == null)
+        byte* __state = _state_TIMDEF;
+        if (__state == null)
         {
-            _state = _load_TIMDEF();
+            __state = _load_TIMDEF();
         }
-        byte* defzon = _state + 0;
-        byte* defsys = _state + 16;
-        byte* defcal = _state + 32;
-        byte* zones = _state + 48;
-        byte* trnslt = _state + 176;
-        byte* myactn = _state + 304;
-        byte* myitem = _state + 320;
-        byte* myval = _state + 336;
-        int* last = (int*)(_state + 352);
-        int* zone = (int*)(_state + 356);
-        double* hoff = (double*)(_state + 360);
-        double* moff = (double*)(_state + 368);
-        int* succes = (int*)(_state + 376);
-        int _i1 = 0;
+        byte* defzon = __state + 0;
+        byte* defsys = __state + 16;
+        byte* defcal = __state + 32;
+        byte* zones = __state + 48;
+        byte* trnslt = __state + 176;
+        byte* myactn = __state + 304;
+        byte* myitem = __state + 320;
+        byte* myval = __state + 336;
+        int* last = (int*)(__state + 352);
+        int* zone = (int*)(__state + 356);
+        double* hoff = (double*)(__state + 360);
+        double* moff = (double*)(__state + 368);
+        int* succes = (int*)(__state + 376);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int zone_value = *zone;
         if (RETURN())
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 139720 /* "TIMDEF" */, 6);
+        CHKIN(__text + 139720 /* "TIMDEF" */, 6);
 
         //
         // Normalize the input.
@@ -398,36 +398,36 @@ public unsafe partial class SpiceLib
         // to mind at the moment and allows us to give quite specific
         // diagnostic messages easily.
         //
-        if (IsEqual(myactn, 16, _text + 54184 /* "SET" */, 3))
+        if (IsEqual(myactn, 16, __text + 54184 /* "SET" */, 3))
         {
             LJUST(value, value_len, myval, 16);
             UCASE(myval, 16, myval, 16);
 
-            if (IsEqual(myitem, 16, _text + 128024 /* "SYSTEM" */, 6))
+            if (IsEqual(myitem, 16, __text + 128024 /* "SYSTEM" */, 6))
             {
                 //
                 // Recognize only the know time systems. Note, 'UTC' not
                 // actually a time system, more a time representation.
                 //
-                if ((IsEqual(myval, 16, _text + 8264 /* "TDB" */, 3)) || (IsEqual(myval, 16, _text + 98432 /* "TDT" */, 3)) || (IsEqual(myval, 16, _text + 139728 /* "TT" */, 2)) || (IsEqual(myval, 16, _text + 37096 /* "UTC" */, 3)))
+                if ((IsEqual(myval, 16, __text + 8264 /* "TDB" */, 3)) || (IsEqual(myval, 16, __text + 98432 /* "TDT" */, 3)) || (IsEqual(myval, 16, __text + 139728 /* "TT" */, 2)) || (IsEqual(myval, 16, __text + 37096 /* "UTC" */, 3)))
                 {
-                    Assign(defzon, 16, _text + 488 /* " " */, 1);
+                    Assign(defzon, 16, __text + 488 /* " " */, 1);
                     Assign(defsys, 16, myval, 16);
                 }
                 else
                 {
-                    SETMSG(_text + 139736 /* "The default value assigned to the time system must be one of 'UTC', 'TDT', 'TT', or 'TDB'. The value supplied was '#'. " */, 119);
+                    SETMSG(__text + 139736 /* "The default value assigned to the time system must be one of 'UTC', 'TDT', 'TT', or 'TDB'. The value supplied was '#'. " */, 119);
 
-                    ERRCH(_text + 992 /* "#" */, 1, value, value_len);
-                    SIGERR(_text + 139856 /* "SPICE(BADDEFAULTVALUE)" */, 22);
-                    CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+                    ERRCH(__text + 992 /* "#" */, 1, value, value_len);
+                    SIGERR(__text + 139856 /* "SPICE(BADDEFAULTVALUE)" */, 22);
+                    CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
                     *zone = zone_value;
                     return;
                 }
             }
-            else if (IsEqual(myitem, 16, _text + 128032 /* "ZONE" */, 4))
+            else if (IsEqual(myitem, 16, __text + 128032 /* "ZONE" */, 4))
             {
-                zone_value = ISRCHC(myval, 16, Arg(&_i1, nzones), zones, 16);
+                zone_value = ISRCHC(myval, 16, Arg(&__i1, nzones), zones, 16);
 
                 //
                 // If MYVAL was one of the recognized time zones, we
@@ -438,90 +438,90 @@ public unsafe partial class SpiceLib
                     Assign(myval, 16, trnslt + (zone_value - 1) * 16, 16);
                 }
 
-                PREFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 0), myval, 16);
-                ZZUTCPM(myval, 16, Arg(&_i1, 1), hoff, moff, last, succes);
+                PREFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 0), myval, 16);
+                ZZUTCPM(myval, 16, Arg(&__i1, 1), hoff, moff, last, succes);
 
                 if (!(*succes != 0))
                 {
-                    SETMSG(_text + 139880 /* "The input value for a time zone \"#\" was not recognized as known time zone and could not be parsed according to the pattern UTC(+/-)HR[:MN]. Known time zones are: 'EST', 'EDT', 'CST', 'CDT', 'MST', 'MDT', 'PST', and 'PDT'. " */, 222);
+                    SETMSG(__text + 139880 /* "The input value for a time zone \"#\" was not recognized as known time zone and could not be parsed according to the pattern UTC(+/-)HR[:MN]. Known time zones are: 'EST', 'EDT', 'CST', 'CDT', 'MST', 'MDT', 'PST', and 'PDT'. " */, 222);
 
-                    ERRCH(_text + 992 /* "#" */, 1, value, value_len);
-                    SIGERR(_text + 139856 /* "SPICE(BADDEFAULTVALUE)" */, 22);
-                    CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+                    ERRCH(__text + 992 /* "#" */, 1, value, value_len);
+                    SIGERR(__text + 139856 /* "SPICE(BADDEFAULTVALUE)" */, 22);
+                    CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
                     *zone = zone_value;
                     return;
                 }
 
                 Assign(defzon, 16, myval + 2, 14);
-                Assign(defsys, 16, _text + 488 /* " " */, 1);
+                Assign(defsys, 16, __text + 488 /* " " */, 1);
             }
-            else if (IsEqual(myitem, 16, _text + 128040 /* "CALENDAR" */, 8))
+            else if (IsEqual(myitem, 16, __text + 128040 /* "CALENDAR" */, 8))
             {
-                if (IsEqual(myval, 16, _text + 127864 /* "JULIAN" */, 6) || IsEqual(myval, 16, _text + 127872 /* "GREGORIAN" */, 9) || IsEqual(myval, 16, _text + 127856 /* "MIXED" */, 5))
+                if (IsEqual(myval, 16, __text + 127864 /* "JULIAN" */, 6) || IsEqual(myval, 16, __text + 127872 /* "GREGORIAN" */, 9) || IsEqual(myval, 16, __text + 127856 /* "MIXED" */, 5))
                 {
                     Assign(defcal, 16, myval, 16);
                 }
                 else
                 {
-                    SETMSG(_text + 140104 /* "The input value for '#' is not a recognized calendar type.  The recognized calendars are 'GREGORIAN', 'JULIAN', and 'MIXED'. " */, 125);
-                    ERRCH(_text + 992 /* "#" */, 1, value, value_len);
-                    SIGERR(_text + 139856 /* "SPICE(BADDEFAULTVALUE)" */, 22);
-                    CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+                    SETMSG(__text + 140104 /* "The input value for '#' is not a recognized calendar type.  The recognized calendars are 'GREGORIAN', 'JULIAN', and 'MIXED'. " */, 125);
+                    ERRCH(__text + 992 /* "#" */, 1, value, value_len);
+                    SIGERR(__text + 139856 /* "SPICE(BADDEFAULTVALUE)" */, 22);
+                    CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
                     *zone = zone_value;
                     return;
                 }
             }
             else
             {
-                SETMSG(_text + 140232 /* "The specified item '#' is not a recognized time default item.  The items that you may \"SET\" via the routine TIMDEF are 'CALENDAR', 'SYSTEM', or 'ZONE' " */, 151);
+                SETMSG(__text + 140232 /* "The specified item '#' is not a recognized time default item.  The items that you may \"SET\" via the routine TIMDEF are 'CALENDAR', 'SYSTEM', or 'ZONE' " */, 151);
 
-                ERRCH(_text + 992 /* "#" */, 1, item, item_len);
-                SIGERR(_text + 140384 /* "SPICE(BADTIMEITEM)" */, 18);
-                CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+                ERRCH(__text + 992 /* "#" */, 1, item, item_len);
+                SIGERR(__text + 140384 /* "SPICE(BADTIMEITEM)" */, 18);
+                CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
                 *zone = zone_value;
                 return;
             }
 
-            CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+            CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
             *zone = zone_value;
             return;
         }
-        else if (IsEqual(myactn, 16, _text + 54176 /* "GET" */, 3))
+        else if (IsEqual(myactn, 16, __text + 54176 /* "GET" */, 3))
         {
-            if (IsEqual(myitem, 16, _text + 128040 /* "CALENDAR" */, 8))
+            if (IsEqual(myitem, 16, __text + 128040 /* "CALENDAR" */, 8))
             {
                 Assign(value, value_len, defcal, 16);
             }
-            else if (IsEqual(myitem, 16, _text + 128024 /* "SYSTEM" */, 6))
+            else if (IsEqual(myitem, 16, __text + 128024 /* "SYSTEM" */, 6))
             {
                 Assign(value, value_len, defsys, 16);
             }
-            else if (IsEqual(myitem, 16, _text + 128032 /* "ZONE" */, 4))
+            else if (IsEqual(myitem, 16, __text + 128032 /* "ZONE" */, 4))
             {
                 Assign(value, value_len, defzon, 16);
             }
             else
             {
-                SETMSG(_text + 140232 /* "The specified item '#' is not a recognized time default item.  The items that you may \"SET\" via the routine TIMDEF are 'CALENDAR', 'SYSTEM', or 'ZONE' " */, 151);
-                ERRCH(_text + 992 /* "#" */, 1, item, item_len);
-                SIGERR(_text + 140384 /* "SPICE(BADTIMEITEM)" */, 18);
-                CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+                SETMSG(__text + 140232 /* "The specified item '#' is not a recognized time default item.  The items that you may \"SET\" via the routine TIMDEF are 'CALENDAR', 'SYSTEM', or 'ZONE' " */, 151);
+                ERRCH(__text + 992 /* "#" */, 1, item, item_len);
+                SIGERR(__text + 140384 /* "SPICE(BADTIMEITEM)" */, 18);
+                CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
                 *zone = zone_value;
                 return;
             }
         }
         else
         {
-            SETMSG(_text + 140408 /* "The action specified to TIMDEF was '#'.  This is not a recognized action. The recognized actions are 'SET' and 'GET'. " */, 118);
+            SETMSG(__text + 140408 /* "The action specified to TIMDEF was '#'.  This is not a recognized action. The recognized actions are 'SET' and 'GET'. " */, 118);
 
-            ERRCH(_text + 992 /* "#" */, 1, action, action_len);
-            SIGERR(_text + 140528 /* "SPICE(BADACTION)" */, 16);
-            CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, action, action_len);
+            SIGERR(__text + 140528 /* "SPICE(BADACTION)" */, 16);
+            CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
             *zone = zone_value;
             return;
         }
 
-        CHKOUT(_text + 139720 /* "TIMDEF" */, 6);
+        CHKOUT(__text + 139720 /* "TIMDEF" */, 6);
         *zone = zone_value;
         return;
     }

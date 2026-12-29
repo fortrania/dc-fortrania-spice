@@ -33,40 +33,40 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INTTXT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(264);
-        byte* tens = _state + 176;
-        byte* number = _state + 0;
-        Assign(tens, 9, _text + 74896 /* "TEN" */, 3);
-        Assign(tens + 9, 9, _text + 74904 /* "TWENTY" */, 6);
-        Assign(tens + 18, 9, _text + 74912 /* "THIRTY" */, 6);
-        Assign(tens + 27, 9, _text + 74920 /* "FORTY" */, 5);
-        Assign(tens + 36, 9, _text + 74928 /* "FIFTY" */, 5);
-        Assign(tens + 45, 9, _text + 74936 /* "SIXTY" */, 5);
-        Assign(tens + 54, 9, _text + 74944 /* "SEVENTY" */, 7);
-        Assign(tens + 63, 9, _text + 74952 /* "EIGHTY" */, 6);
-        Assign(tens + 72, 9, _text + 74960 /* "NINETY" */, 6);
-        Assign(number, 9, _text + 224 /* "ONE" */, 3);
-        Assign(number + 9, 9, _text + 74784 /* "TWO" */, 3);
-        Assign(number + 18, 9, _text + 74800 /* "THREE" */, 5);
-        Assign(number + 27, 9, _text + 74968 /* "FOUR" */, 4);
-        Assign(number + 36, 9, _text + 74816 /* "FIVE" */, 4);
-        Assign(number + 45, 9, _text + 74976 /* "SIX" */, 3);
-        Assign(number + 54, 9, _text + 74984 /* "SEVEN" */, 5);
-        Assign(number + 63, 9, _text + 74832 /* "EIGHT" */, 5);
-        Assign(number + 72, 9, _text + 74848 /* "NINE" */, 4);
-        Assign(number + 81, 9, _text + 74896 /* "TEN" */, 3);
-        Assign(number + 90, 9, _text + 74992 /* "ELEVEN" */, 6);
-        Assign(number + 99, 9, _text + 74864 /* "TWELVE" */, 6);
-        Assign(number + 108, 9, _text + 75000 /* "THIRTEEN" */, 8);
-        Assign(number + 117, 9, _text + 75016 /* "FOURTEEN" */, 8);
-        Assign(number + 126, 9, _text + 75032 /* "FIFTEEN" */, 7);
-        Assign(number + 135, 9, _text + 75040 /* "SIXTEEN" */, 7);
-        Assign(number + 144, 9, _text + 75048 /* "SEVENTEEN" */, 9);
-        Assign(number + 153, 9, _text + 75064 /* "EIGHTEEN" */, 8);
-        Assign(number + 162, 9, _text + 75080 /* "NINETEEN" */, 8);
-        _state_INTTXT = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(264);
+        byte* tens = __state + 176;
+        byte* number = __state + 0;
+        Assign(tens, 9, __text + 74896 /* "TEN" */, 3);
+        Assign(tens + 9, 9, __text + 74904 /* "TWENTY" */, 6);
+        Assign(tens + 18, 9, __text + 74912 /* "THIRTY" */, 6);
+        Assign(tens + 27, 9, __text + 74920 /* "FORTY" */, 5);
+        Assign(tens + 36, 9, __text + 74928 /* "FIFTY" */, 5);
+        Assign(tens + 45, 9, __text + 74936 /* "SIXTY" */, 5);
+        Assign(tens + 54, 9, __text + 74944 /* "SEVENTY" */, 7);
+        Assign(tens + 63, 9, __text + 74952 /* "EIGHTY" */, 6);
+        Assign(tens + 72, 9, __text + 74960 /* "NINETY" */, 6);
+        Assign(number, 9, __text + 224 /* "ONE" */, 3);
+        Assign(number + 9, 9, __text + 74784 /* "TWO" */, 3);
+        Assign(number + 18, 9, __text + 74800 /* "THREE" */, 5);
+        Assign(number + 27, 9, __text + 74968 /* "FOUR" */, 4);
+        Assign(number + 36, 9, __text + 74816 /* "FIVE" */, 4);
+        Assign(number + 45, 9, __text + 74976 /* "SIX" */, 3);
+        Assign(number + 54, 9, __text + 74984 /* "SEVEN" */, 5);
+        Assign(number + 63, 9, __text + 74832 /* "EIGHT" */, 5);
+        Assign(number + 72, 9, __text + 74848 /* "NINE" */, 4);
+        Assign(number + 81, 9, __text + 74896 /* "TEN" */, 3);
+        Assign(number + 90, 9, __text + 74992 /* "ELEVEN" */, 6);
+        Assign(number + 99, 9, __text + 74864 /* "TWELVE" */, 6);
+        Assign(number + 108, 9, __text + 75000 /* "THIRTEEN" */, 8);
+        Assign(number + 117, 9, __text + 75016 /* "FOURTEEN" */, 8);
+        Assign(number + 126, 9, __text + 75032 /* "FIFTEEN" */, 7);
+        Assign(number + 135, 9, __text + 75040 /* "SIXTEEN" */, 7);
+        Assign(number + 144, 9, __text + 75048 /* "SEVENTEEN" */, 9);
+        Assign(number + 153, 9, __text + 75064 /* "EIGHTEEN" */, 8);
+        Assign(number + 162, 9, __text + 75080 /* "NINETEEN" */, 8);
+        _state_INTTXT = __state;
+        return __state;
     }
 
     // $Procedure INTTXT ( Convert an integer to text )
@@ -256,27 +256,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_INTTXT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_INTTXT;
+        if (__state == null)
         {
-            _state = _load_INTTXT();
+            __state = _load_INTTXT();
         }
-        byte* number = _state + 0;
-        byte* tens = _state + 176;
-        byte* _locals = _region.Start + 3480;
+        byte* number = __state + 0;
+        byte* tens = __state + 176;
+        byte* __locals = _region.Start + 3480;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* suff = _locals;
+        byte* suff = __locals;
         int num = 0;
         int pad = 0;
         int space = 0;
         int x = 0;
         int y = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -285,7 +285,7 @@ public unsafe partial class SpiceLib
         //
         if (n_value == 0)
         {
-            Assign(@string, string_len, _text + 75096 /* "ZERO" */, 4);
+            Assign(@string, string_len, __text + 75096 /* "ZERO" */, 4);
             return;
         }
 
@@ -297,12 +297,12 @@ public unsafe partial class SpiceLib
         if (n_value < 0)
         {
             num = -n_value;
-            Assign(@string, string_len, _text + 75104 /* "NEGATIVE" */, 8);
+            Assign(@string, string_len, __text + 75104 /* "NEGATIVE" */, 8);
         }
         else
         {
             num = n_value;
-            Assign(@string, string_len, _text + 488 /* " " */, 1);
+            Assign(@string, string_len, __text + 488 /* " " */, 1);
         }
 
         //
@@ -321,25 +321,25 @@ public unsafe partial class SpiceLib
             if (num >= 1000000000)
             {
                 x = num / 1000000000;
-                Assign(suff, 9, _text + 75120 /* "BILLION" */, 7);
+                Assign(suff, 9, __text + 75120 /* "BILLION" */, 7);
                 num = num - x * 1000000000;
             }
             else if (num >= 1000000)
             {
                 x = num / 1000000;
-                Assign(suff, 9, _text + 75128 /* "MILLION" */, 7);
+                Assign(suff, 9, __text + 75128 /* "MILLION" */, 7);
                 num = num - x * 1000000;
             }
             else if (num >= 1000)
             {
                 x = num / 1000;
-                Assign(suff, 9, _text + 75136 /* "THOUSAND" */, 8);
+                Assign(suff, 9, __text + 75136 /* "THOUSAND" */, 8);
                 num = num - x * 1000;
             }
             else
             {
                 x = num;
-                Assign(suff, 9, _text + 488 /* " " */, 1);
+                Assign(suff, 9, __text + 488 /* " " */, 1);
                 num = 0;
             }
 
@@ -350,7 +350,7 @@ public unsafe partial class SpiceLib
 
             while (x > 0)
             {
-                if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+                if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
                 {
                     pad = 0;
                 }
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
                     x = x - y * 100;
 
                     SUFFIX(number + (y - 1) * 9, 9, &pad, @string, string_len);
-                    SUFFIX(_text + 75152 /* "HUNDRED" */, 7, Arg(&_i1, 1), @string, string_len);
+                    SUFFIX(__text + 75152 /* "HUNDRED" */, 7, Arg(&__i1, 1), @string, string_len);
                 }
                 else if (x >= 20)
                 {
@@ -376,7 +376,7 @@ public unsafe partial class SpiceLib
 
                     if (x != 0)
                     {
-                        SUFFIX(_text + 38184 /* "-" */, 1, Arg(&_i1, 0), @string, string_len);
+                        SUFFIX(__text + 38184 /* "-" */, 1, Arg(&__i1, 0), @string, string_len);
                         space = 0;
                     }
                 }
@@ -385,7 +385,7 @@ public unsafe partial class SpiceLib
                     y = x;
                     x = 0;
 
-                    if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+                    if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
                     {
                         space = 0;
                     }
@@ -397,7 +397,7 @@ public unsafe partial class SpiceLib
             //
             // ... then add the units. Repeat as necessary.
             //
-            SUFFIX(suff, 9, Arg(&_i1, 1), @string, string_len);
+            SUFFIX(suff, 9, Arg(&__i1, 1), @string, string_len);
         }
 
         return;
@@ -407,14 +407,14 @@ public unsafe partial class SpiceLib
     private void _INTTXT_scoped(int* n, byte* @string, int string_len)
     {
         // INTTXT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INTTXT_core(n, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

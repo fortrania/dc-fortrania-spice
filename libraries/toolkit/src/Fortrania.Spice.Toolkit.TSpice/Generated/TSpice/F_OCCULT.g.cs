@@ -33,21 +33,21 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_OCCULT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(120);
-        byte* times = _state + 0;
-        int* result = (int*)(_state + 100);
-        Assign(times, 20, _text + 261528 /* "2011-JAN-02 19:00:00" */, 20);
-        Assign(times + 20, 20, _text + 261552 /* "2011-JAN-02 21:00:00" */, 20);
-        Assign(times + 40, 20, _text + 261576 /* "2011-JAN-03 00:00:00" */, 20);
-        Assign(times + 60, 20, _text + 261600 /* "2011-JAN-03 09:00:00" */, 20);
-        Assign(times + 80, 20, _text + 261624 /* "2011-JAN-03 11:00:00" */, 20);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(120);
+        byte* times = __state + 0;
+        int* result = (int*)(__state + 100);
+        Assign(times, 20, __text + 261528 /* "2011-JAN-02 19:00:00" */, 20);
+        Assign(times + 20, 20, __text + 261552 /* "2011-JAN-02 21:00:00" */, 20);
+        Assign(times + 40, 20, __text + 261576 /* "2011-JAN-03 00:00:00" */, 20);
+        Assign(times + 60, 20, __text + 261600 /* "2011-JAN-03 09:00:00" */, 20);
+        Assign(times + 80, 20, __text + 261624 /* "2011-JAN-03 11:00:00" */, 20);
         result[1] = -1;
         result[2] = -3;
         result[3] = 1;
         result[4] = 2;
-        _state_F_OCCULT = _state;
-        return _state;
+        _state_F_OCCULT = __state;
+        return __state;
     }
 
     // $Procedure      F_OCCULT ( OCCULT family tests )
@@ -190,7 +190,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numtim = 5;
         const int latsys = 1;
         const int nsypar = 10;
@@ -199,38 +199,38 @@ public unsafe partial class TSpiceMain
         const int annlr1 = -2;
         const int total2 = 3;
         const int total1 = -3;
-        byte* _state = _state_F_OCCULT;
-        if (_state == null)
+        byte* __state = _state_F_OCCULT;
+        if (__state == null)
         {
-            _state = _load_F_OCCULT();
+            __state = _load_F_OCCULT();
         }
-        byte* times = _state + 0;
-        int* result = (int*)(_state + 100);
-        byte* _locals = _region.Start + 1024;
+        byte* times = __state + 0;
+        int* result = (int*)(__state + 100);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[408];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals + 184;
-        byte* aframe = _locals + 204;
-        byte* bframe = _locals + 224;
-        byte* frame = _locals + 244;
-        byte* frame1 = _locals + 264;
-        byte* frame2 = _locals + 284;
-        byte* obsrvr = _locals + 304;
-        byte* shape1 = _locals + 324;
-        byte* shape2 = _locals + 344;
-        byte* targ1 = _locals + 364;
-        byte* targ2 = _locals + 384;
-        double* arad = (double*)_locals;
+        byte* abcorr = __locals + 184;
+        byte* aframe = __locals + 204;
+        byte* bframe = __locals + 224;
+        byte* frame = __locals + 244;
+        byte* frame1 = __locals + 264;
+        byte* frame2 = __locals + 284;
+        byte* obsrvr = __locals + 304;
+        byte* shape1 = __locals + 324;
+        byte* shape2 = __locals + 344;
+        byte* targ1 = __locals + 364;
+        byte* targ2 = __locals + 384;
+        double* arad = (double*)__locals;
         double c = 0;
-        double* corpar = (double*)(_locals + 24);
-        double* bounds = (double*)(_locals + 104);
+        double* corpar = (double*)(__locals + 24);
+        double* bounds = (double*)(__locals + 104);
         double et = 0;
         double first = 0;
-        double* pmcoef = (double*)(_locals + 136);
-        double* pos = (double*)(_locals + 160);
+        double* pmcoef = (double*)(__locals + 136);
+        double* pos = (double*)(__locals + 160);
         double last = 0;
         double lt = 0;
         int bodyid = 0;
@@ -248,34 +248,34 @@ public unsafe partial class TSpiceMain
         int found = 0;
         int makvtl = 0;
         int usepad = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 261648 /* "F_OCCULT" */, 8);
+        _TestUtil.TOPEN(__text + 261648 /* "F_OCCULT" */, 8);
 
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
-        _TestUtil._NATSPK_core(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), &han1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATSPK_core(__text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&__i1, 1), &han1);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&_i1, 1), &han2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&__i1, 1), &han2);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATPCK_core(__text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.STR2ET(_text + 261664 /* "2000-JAN-01 00:00:00 (TDB)" */, 26, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 261664 /* "2000-JAN-01 00:00:00 (TDB)" */, 26, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
         // *
@@ -286,70 +286,70 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 261696 /* "Invalid first shape" */, 19);
+        _TestUtil.TCASE(__text + 261696 /* "Invalid first shape" */, 19);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 261720 /* "PNT" */, 3, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 261720 /* "PNT" */, 3, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
-
-        //
-        // Missing "unprioritized" keyword:
-        //
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 114856 /* "DSK" */, 3, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 261728 /* "Invalid second shape" */, 20);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 261720 /* "PNT" */, 3, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
 
         //
         // Missing "unprioritized" keyword:
         //
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 114856 /* "DSK" */, 3, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 114856 /* "DSK" */, 3, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 261752 /* "Verify both targets cannot be points" */, 36);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 261792 /* "Verify both targets cannot be identical" */, 39);
+        _TestUtil.TCASE(__text + 261728 /* "Invalid second shape" */, 20);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 261720 /* "PNT" */, 3, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+
+        //
+        // Missing "unprioritized" keyword:
+        //
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 114856 /* "DSK" */, 3, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 261832 /* "Verify the first target and observer cannot be identical." */, 57);
+        _TestUtil.TCASE(__text + 261752 /* "Verify both targets cannot be points" */, 36);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 219176 /* "ALPHA" */, 5, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 261896 /* "Verify the second target and observer cannot be identical." */, 58);
+        _TestUtil.TCASE(__text + 261792 /* "Verify both targets cannot be identical" */, 39);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 179448 /* "BETA" */, 4, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 261832 /* "Verify the first target and observer cannot be identical." */, 57);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 219176 /* "ALPHA" */, 5, &et, &ocltid);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 261896 /* "Verify the second target and observer cannot be identical." */, 58);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 179448 /* "BETA" */, 4, &et, &ocltid);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -361,113 +361,113 @@ public unsafe partial class TSpiceMain
         //          not found in the call tree of ZZGFOCIN.
         //      3)  If an observer is unrecognized.
         //
-        _TestUtil.TCASE(_text + 261960 /* "Verify an error if the targets or observer are unrecognized" */, 59);
+        _TestUtil.TCASE(__text + 261960 /* "Verify an error if the targets or observer are unrecognized" */, 59);
 
-        _SpiceLib.OCCULT(_text + 224032 /* "ALPH" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 224032 /* "ALPH" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 262024 /* "BTA" */, 3, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 262024 /* "BTA" */, 3, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 5248 /* "NONE" */, 4, _text + 262032 /* "SUNN" */, 4, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 5248 /* "NONE" */, 4, __text + 262032 /* "SUNN" */, 4, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-
-        //
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-
-        _TestUtil.TCASE(_text + 262040 /* "Verify aberration correction inputs" */, 35);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141688 /* "S" */, 1, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141696 /* "XS" */, 2, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 215920 /* "RLT" */, 3, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 215928 /* "XRLT" */, 4, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 215936 /* "z" */, 1, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 218912 /* "No SPK data for observer" */, 24);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 179256 /* "GASPRA" */, 6, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.TCASE(__text + 262040 /* "Verify aberration correction inputs" */, 35);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141688 /* "S" */, 1, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141696 /* "XS" */, 2, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 215920 /* "RLT" */, 3, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 215928 /* "XRLT" */, 4, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 215936 /* "z" */, 1, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+
+        //
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 218912 /* "No SPK data for observer" */, 24);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 179256 /* "GASPRA" */, 6, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 262080 /* "No SPK data for first target" */, 28);
+        _TestUtil.TCASE(__text + 262080 /* "No SPK data for first target" */, 28);
 
-        _SpiceLib.OCCULT(_text + 179256 /* "GASPRA" */, 6, _text + 179872 /* "POINT" */, 5, _text + 180072 /* "IAU_GASPRA" */, 10, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 262112 /* "No SPK data for second target" */, 29);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179256 /* "GASPRA" */, 6, _text + 179872 /* "POINT" */, 5, _text + 180072 /* "IAU_GASPRA" */, 10, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _SpiceLib.OCCULT(__text + 179256 /* "GASPRA" */, 6, __text + 179872 /* "POINT" */, 5, __text + 180072 /* "IAU_GASPRA" */, 10, __text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 262144 /* "No PCK orientation data for first target; both targets are ellipsoids." */, 70);
+        _TestUtil.TCASE(__text + 262112 /* "No SPK data for second target" */, 29);
 
-        _SpiceLib.OCCULT(_text + 5064 /* "EARTH" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 179304 /* "ITRF93" */, 6, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 262216 /* "No PCK orientation data for second target; both targets are ellipsoids." */, 71);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5064 /* "EARTH" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 179304 /* "ITRF93" */, 6, _text + 141624 /* "LT" */, 2, _text + 138264 /* "SUN" */, 3, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 179256 /* "GASPRA" */, 6, __text + 179872 /* "POINT" */, 5, __text + 180072 /* "IAU_GASPRA" */, 10, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 224272 /* "No PCK orientation data for front target; front target is ellipsoid; back is point." */, 83);
+        _TestUtil.TCASE(__text + 262144 /* "No PCK orientation data for first target; both targets are ellipsoids." */, 70);
+
+        _SpiceLib.OCCULT(__text + 5064 /* "EARTH" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 179304 /* "ITRF93" */, 6, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 262216 /* "No PCK orientation data for second target; both targets are ellipsoids." */, 71);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5064 /* "EARTH" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 179304 /* "ITRF93" */, 6, __text + 141624 /* "LT" */, 2, __text + 138264 /* "SUN" */, 3, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 224272 /* "No PCK orientation data for front target; front target is ellipsoid; back is point." */, 83);
 
         //
         // Capture Beta's prime meridian data; delete it from
         // the kernel pool.
         //
-        _SpiceLib.GDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 1), Arg(&_i2, 3), &n, pmcoef, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 1), Arg(&__i2, 3), &n, pmcoef, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.DVPOOL(_text + 224360 /* "BODY2000_PM" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 224360 /* "BODY2000_PM" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.OCCULT(_text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, Arg(&_d1, 250.0), &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.OCCULT(__text + 179448 /* "BETA" */, 4, __text + 5024 /* "ELLIPSOID" */, 9, __text + 178760 /* "BETAFIXED" */, 9, __text + 219176 /* "ALPHA" */, 5, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, Arg(&__d1, 250.0), &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         //
         // Restore the PM data.
         //
-        _SpiceLib.PDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 3), pmcoef);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 3), pmcoef);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 224384 /* "No PCK orientation data for back target; front target is point; back is ellipsoid." */, 82);
+        _TestUtil.TCASE(__text + 224384 /* "No PCK orientation data for back target; front target is point; back is ellipsoid." */, 82);
 
         //
         // Because the frame ALPHAFIXED is a TK frame defined
@@ -481,22 +481,22 @@ public unsafe partial class TSpiceMain
         // Capture Beta's prime meridian data; delete it from
         // the kernel pool.
         //
-        _SpiceLib.GDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 1), Arg(&_i2, 3), &n, pmcoef, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 1), Arg(&__i2, 3), &n, pmcoef, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        _SpiceLib.DVPOOL(_text + 224360 /* "BODY2000_PM" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 224360 /* "BODY2000_PM" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.OCCULT(_text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 219176 /* "ALPHA" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 214480 /* "alphafixed" */, 10, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, Arg(&_d1, 62.0), &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _SpiceLib.OCCULT(__text + 179448 /* "BETA" */, 4, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 219176 /* "ALPHA" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 214480 /* "alphafixed" */, 10, __text + 5248 /* "NONE" */, 4, __text + 138264 /* "SUN" */, 3, Arg(&__d1, 62.0), &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         //
         // Restore the PM data.
         //
-        _SpiceLib.PDPOOL(_text + 224360 /* "BODY2000_PM" */, 11, Arg(&_i1, 3), pmcoef);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 224360 /* "BODY2000_PM" */, 11, Arg(&__i1, 3), pmcoef);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
         // *
@@ -644,7 +644,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 262288 /* "Verify the occultation types for specific times are correct." */, 60);
+        _TestUtil.TCASE(__text + 262288 /* "Verify the occultation types for specific times are correct." */, 60);
 
         //
         // In order to test all occultation ID codes, first make GAMMA the
@@ -658,22 +658,22 @@ public unsafe partial class TSpiceMain
         {
             if (i == 1)
             {
-                Assign(targ1, 20, _text + 227632 /* "GAMMA" */, 5);
-                Assign(shape1, 20, _text + 5024 /* "ELLIPSOID" */, 9);
-                Assign(frame1, 20, _text + 262352 /* "GAMMAFIXED" */, 10);
-                Assign(targ2, 20, _text + 219176 /* "ALPHA" */, 5);
-                Assign(shape2, 20, _text + 5024 /* "ELLIPSOID" */, 9);
-                Assign(frame2, 20, _text + 223632 /* "ALPHAFIXED" */, 10);
-                Assign(obsrvr, 20, _text + 138264 /* "SUN" */, 3);
-                Assign(abcorr, 20, _text + 5248 /* "NONE" */, 4);
+                Assign(targ1, 20, __text + 227632 /* "GAMMA" */, 5);
+                Assign(shape1, 20, __text + 5024 /* "ELLIPSOID" */, 9);
+                Assign(frame1, 20, __text + 262352 /* "GAMMAFIXED" */, 10);
+                Assign(targ2, 20, __text + 219176 /* "ALPHA" */, 5);
+                Assign(shape2, 20, __text + 5024 /* "ELLIPSOID" */, 9);
+                Assign(frame2, 20, __text + 223632 /* "ALPHAFIXED" */, 10);
+                Assign(obsrvr, 20, __text + 138264 /* "SUN" */, 3);
+                Assign(abcorr, 20, __text + 5248 /* "NONE" */, 4);
                 mltfac = 1;
             }
             else
             {
-                Assign(targ1, 20, _text + 219176 /* "ALPHA" */, 5);
-                Assign(frame1, 20, _text + 223632 /* "ALPHAFIXED" */, 10);
-                Assign(targ2, 20, _text + 227632 /* "GAMMA" */, 5);
-                Assign(frame2, 20, _text + 262352 /* "GAMMAFIXED" */, 10);
+                Assign(targ1, 20, __text + 219176 /* "ALPHA" */, 5);
+                Assign(frame1, 20, __text + 223632 /* "ALPHAFIXED" */, 10);
+                Assign(targ2, 20, __text + 227632 /* "GAMMA" */, 5);
+                Assign(frame2, 20, __text + 262352 /* "GAMMAFIXED" */, 10);
                 mltfac = -1;
             }
 
@@ -684,14 +684,14 @@ public unsafe partial class TSpiceMain
             for (j = 1; j <= numtim; j += 1)
             {
                 _SpiceLib.STR2ET(times + (j - 1) * 20, 20, &et);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.OCCULT(targ1, 20, shape1, 20, frame1, 20, targ2, 20, shape2, 20, frame2, 20, abcorr, 20, obsrvr, 20, &et, &ocltid);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, mltfac * result[j - 1]), Arg(&_i2, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, mltfac * result[j - 1]), Arg(&_i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, mltfac * result[j - 1]), Arg(&__i2, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, mltfac * result[j - 1]), Arg(&__i2, 0), ok);
             }
         }
 
@@ -702,19 +702,19 @@ public unsafe partial class TSpiceMain
         //      occultation ID should be -3, representing that Gamma is completely
         //      occulted by Alpha.
         //
-        _TestUtil.TCASE(_text + 262376 /* "Point case:  Point totally occulted by ellipsoid" */, 48);
+        _TestUtil.TCASE(__text + 262376 /* "Point case:  Point totally occulted by ellipsoid" */, 48);
 
         _SpiceLib.STR2ET(times + 2 * 20, 20, &et);
 
-        _SpiceLib.OCCULT(_text + 262432 /* "gamma" */, 5, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 214472 /* "alpha" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 262432 /* "gamma" */, 5, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 214472 /* "alpha" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, &result[2], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, &result[2], Arg(&__i1, 0), ok);
 
-        _SpiceLib.OCCULT(_text + 214472 /* "alpha" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 262432 /* "gamma" */, 5, _text + 223448 /* "point" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 214472 /* "alpha" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 262432 /* "gamma" */, 5, __text + 223448 /* "point" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, -(1 * result[2])), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, -(1 * result[2])), Arg(&__i2, 0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -722,19 +722,19 @@ public unsafe partial class TSpiceMain
         //      At TIMES(5) with Gamma as the first target (point), the
         //      occultation ID should be 2 (alpha transited by gamma).
         //
-        _TestUtil.TCASE(_text + 262440 /* "Point case: Point transiting ellipsoid" */, 38);
+        _TestUtil.TCASE(__text + 262440 /* "Point case: Point transiting ellipsoid" */, 38);
 
         _SpiceLib.STR2ET(times + 4 * 20, 20, &et);
 
-        _SpiceLib.OCCULT(_text + 227632 /* "GAMMA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 227632 /* "GAMMA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, &result[4], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, &result[4], Arg(&__i1, 0), ok);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 227632 /* "GAMMA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 227632 /* "GAMMA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, -(1 * result[4])), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, -(1 * result[4])), Arg(&__i2, 0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -744,26 +744,26 @@ public unsafe partial class TSpiceMain
         //      is reported.  The time and occultation types were calculated
         //      using GFOCLT.
         //
-        _TestUtil.TCASE(_text + 262480 /* "Verify results with different abcorr" */, 36);
+        _TestUtil.TCASE(__text + 262480 /* "Verify results with different abcorr" */, 36);
 
-        _SpiceLib.STR2ET(_text + 262520 /* "2000-JAN-03 09:58:02 (TDB)" */, 26, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 262520 /* "2000-JAN-03 09:58:02 (TDB)" */, 26, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Calculate the occultation type with no aberration correction.
         // Check that the result is 'partial'.
         //
-        _SpiceLib.OCCULT(_text + 227632 /* "GAMMA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 262352 /* "GAMMAFIXED" */, 10, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _SpiceLib.OCCULT(__text + 227632 /* "GAMMA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 262352 /* "GAMMAFIXED" */, 10, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Calculate the occultation type with the aberration correction set
         // to 'xcn'.  Check that the result is 'annular'.
         //
-        _SpiceLib.OCCULT(_text + 227632 /* "GAMMA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 262352 /* "GAMMAFIXED" */, 10, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 141672 /* "XCN" */, 3, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _SpiceLib.OCCULT(__text + 227632 /* "GAMMA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 262352 /* "GAMMAFIXED" */, 10, __text + 219176 /* "ALPHA" */, 5, __text + 5024 /* "ELLIPSOID" */, 9, __text + 223632 /* "ALPHAFIXED" */, 10, __text + 141672 /* "XCN" */, 3, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         // ***********************************************************************
         //
@@ -774,14 +774,14 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 225552 /* "Create a DSK containing shape models for bodies Alpha and Beta." */, 63);
+        _TestUtil.TCASE(__text + 225552 /* "Create a DSK containing shape models for bodies Alpha and Beta." */, 63);
 
         //
         // Make sure the generic SPK is unloaded! We need the sun ephemeris
         // from Nat's SPK.
         //
         _SpiceLib.SPKUEF(&han2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         //
@@ -797,11 +797,11 @@ public unsafe partial class TSpiceMain
         //
         // Start by creating the basic DSK.
         //
-        if (_SpiceLib.EXISTS(_text + 262552 /* DSK = "occult_nat.bds" */, 14))
+        if (_SpiceLib.EXISTS(__text + 262552 /* DSK = "occult_nat.bds" */, 14))
         {
-            _SpiceLib.UNLOAD(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
-            _SpiceLib.DELFIL(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.UNLOAD(__text + 262552 /* DSK = "occult_nat.bds" */, 14);
+            _SpiceLib.DELFIL(__text + 262552 /* DSK = "occult_nat.bds" */, 14);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         //
@@ -810,11 +810,11 @@ public unsafe partial class TSpiceMain
         nlon = 20;
         nlat = 10;
 
-        Assign(aframe, 20, _text + 223632 /* "ALPHAFIXED" */, 10);
-        Assign(bframe, 20, _text + 178760 /* "BETAFIXED" */, 9);
+        Assign(aframe, 20, __text + 223632 /* "ALPHAFIXED" */, 10);
+        Assign(bframe, 20, __text + 178760 /* "BETAFIXED" */, 9);
 
-        _TestUtil._NATDSK_core(_text + 262552 /* DSK = "occult_nat.bds" */, 14, aframe, 20, &nlon, &nlat, bframe, 20, &nlon, &nlat);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATDSK_core(__text + 262552 /* DSK = "occult_nat.bds" */, 14, aframe, 20, &nlon, &nlat, bframe, 20, &nlon, &nlat);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the -Y patch for body Alpha. The patch covers
@@ -832,8 +832,8 @@ public unsafe partial class TSpiceMain
         first = -(100 * _SpiceLib.JYEAR());
         last = 100 * _SpiceLib.JYEAR();
 
-        _SpiceLib.BODVCD(&bodyid, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, arad);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVCD(&bodyid, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, arad);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make the patch spherical, using the ellipsoid's Z
@@ -842,7 +842,7 @@ public unsafe partial class TSpiceMain
         c = arad[2];
 
         corsys = latsys;
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         makvtl = 0;
 
@@ -859,8 +859,8 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, _text + 262552 /* DSK = "occult_nat.bds" */, 14);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, __text + 262552 /* DSK = "occult_nat.bds" */, 14);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the +Y patch for body Alpha. The patch covers
@@ -885,72 +885,72 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, _text + 262552 /* DSK = "occult_nat.bds" */, 14);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, __text + 262552 /* DSK = "occult_nat.bds" */, 14);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 262568 /* "Check for non-occultation just prior to transit start, for point BETA and DSK ALPHA. BETA is body 1." */, 100);
+        _TestUtil.TCASE(__text + 262568 /* "Check for non-occultation just prior to transit start, for point BETA and DSK ALPHA. BETA is body 1." */, 100);
 
-        _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._NATPCK_core(__text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 262552 /* DSK = "occult_nat.bds" */, 14);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, Arg(&_d1, 0.0), _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, pos, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKPOS(__text + 219176 /* "ALPHA" */, 5, Arg(&__d1, 0.0), __text /* "J2000" */, 5, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, pos, &lt);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Use a time 2 microseconds before the nominal start of occultation.
         //
-        _SpiceLib.STR2ET(_text + 262672 /* "2000 JAN 1 12:00:59.999998 TDB" */, 30, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 262672 /* "2000 JAN 1 12:00:59.999998 TDB" */, 30, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.OCCULT(_text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 219176 /* "ALPHA" */, 5, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.OCCULT(__text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 219176 /* "ALPHA" */, 5, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, noocc), Arg(&_i2, 0), ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 262704 /* "Check for non-occultation just prior to transit start, for point BETA and DSK ALPHA. BETA is body 2." */, 100);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, noocc), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, noocc), Arg(&__i2, 0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 262808 /* "Check for annular transit just after transit start, for point BETA and DSK ALPHA. BETA is body 1." */, 97);
+        _TestUtil.TCASE(__text + 262704 /* "Check for non-occultation just prior to transit start, for point BETA and DSK ALPHA. BETA is body 2." */, 100);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, noocc), Arg(&__i2, 0), ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 262808 /* "Check for annular transit just after transit start, for point BETA and DSK ALPHA. BETA is body 1." */, 97);
 
         //
         // Use a time 2 microseconds after the nominal start of occultation.
         //
-        _SpiceLib.STR2ET(_text + 262912 /* "2000 JAN 1 12:01:00.000002 TDB" */, 30, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 262912 /* "2000 JAN 1 12:01:00.000002 TDB" */, 30, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.OCCULT(_text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 219176 /* "ALPHA" */, 5, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.OCCULT(__text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 219176 /* "ALPHA" */, 5, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr2), Arg(&__i2, 0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 262944 /* "Check for annular transit just after transit start, for point BETA and DSK ALPHA. BETA is body 2." */, 97);
+        _TestUtil.TCASE(__text + 262944 /* "Check for annular transit just after transit start, for point BETA and DSK ALPHA. BETA is body 2." */, 97);
 
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, _text + 179448 /* "BETA" */, 4, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17, frame, 20, __text + 179448 /* "BETA" */, 4, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, annlr1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, annlr1), Arg(&__i2, 0), ok);
 
         //
         // In the tests below, BETA is modeled by a DSK and ALPHA is
@@ -960,54 +960,54 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 263048 /* "Check for full occultation at the midpoint of the occultation interval, for DSK BETA and point ALPHA. BETA is body 1." */, 117);
+        _TestUtil.TCASE(__text + 263048 /* "Check for full occultation at the midpoint of the occultation interval, for DSK BETA and point ALPHA. BETA is body 1." */, 117);
 
-        _SpiceLib.STR2ET(_text + 263168 /* "2000 JAN 1 12:05:00 TDB" */, 23, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.STR2ET(__text + 263168 /* "2000 JAN 1 12:05:00 TDB" */, 23, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.OCCULT(_text + 179448 /* "BETA" */, 4, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17, bframe, 20, _text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.OCCULT(__text + 179448 /* "BETA" */, 4, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17, bframe, 20, __text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, total2), Arg(&_i2, 0), ok);
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 263192 /* "Check for full occultation at the midpoint of the occultation interval, for DSK BETA and point ALPHA. BETA is body 2." */, 117);
-
-        _SpiceLib.STR2ET(_text + 263168 /* "2000 JAN 1 12:05:00 TDB" */, 23, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _SpiceLib.OCCULT(_text + 219176 /* "ALPHA" */, 5, _text + 179872 /* "POINT" */, 5, _text + 1072 /* " " */, 1, _text + 179448 /* "BETA" */, 4, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17, bframe, 20, _text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._CHCKSI_core(_text + 262368 /* "OCLTID" */, 6, &ocltid, _text + 1192 /* "=" */, 1, Arg(&_i1, total1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, total2), Arg(&__i2, 0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
+        _TestUtil.TCASE(__text + 263192 /* "Check for full occultation at the midpoint of the occultation interval, for DSK BETA and point ALPHA. BETA is body 2." */, 117);
+
+        _SpiceLib.STR2ET(__text + 263168 /* "2000 JAN 1 12:05:00 TDB" */, 23, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.OCCULT(__text + 219176 /* "ALPHA" */, 5, __text + 179872 /* "POINT" */, 5, __text + 1072 /* " " */, 1, __text + 179448 /* "BETA" */, 4, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17, bframe, 20, __text + 5248 /* "NONE" */, 4, obsrvr, 20, &et, &ocltid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._CHCKSI_core(__text + 262368 /* "OCLTID" */, 6, &ocltid, __text + 1192 /* "=" */, 1, Arg(&__i1, total1), Arg(&__i2, 0), ok);
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 180184 /* "Clean up. Unload and delete kernels." */, 36);
 
         //
         // Clean up SPK and DSK files.
         //
         _SpiceLib.SPKUEF(&han1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 178720 /* SPK1 = "nat.bsp" */, 7);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKUEF(&han2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 218232 /* SPK2 = "generic.bsp" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 218232 /* SPK2 = "generic.bsp" */, 11);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 262552 /* DSK = "occult_nat.bds" */, 14);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 262552 /* DSK = "occult_nat.bds" */, 14);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -1018,14 +1018,14 @@ public unsafe partial class TSpiceMain
     private void _F_OCCULT_scoped(int* ok)
     {
         // F_OCCULT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_OCCULT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

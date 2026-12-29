@@ -190,7 +190,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int cdscsz = 11;
         const int pgsizi = 256;
@@ -205,15 +205,15 @@ public unsafe partial class SpiceLib
         const int dpsize = 126;
         const int ipsize = 254;
         const int sgtidx = 1;
-        byte* _locals = _region.Start + 4496;
+        byte* __locals = _region.Start + 4496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2144];
+            __locals = __onStack;
         }
-        byte* cpage = _locals + 1024;
-        byte* tmpcnm = _locals + 2048;
-        byte* tmptnm = _locals + 2080;
+        byte* cpage = __locals + 1024;
+        byte* tmpcnm = __locals + 2048;
+        byte* tmptnm = __locals + 2080;
         int @base = 0;
         int cbase = 0;
         int cp1 = 0;
@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
         int dpt = 0;
         int dscbas = 0;
         int i = 0;
-        int* ipage = (int*)_locals;
+        int* ipage = (int*)__locals;
         int ipagno = 0;
         int ipt = 0;
         int metasz = 0;
@@ -235,8 +235,8 @@ public unsafe partial class SpiceLib
         int p1base = 0;
         int room = 0;
         int sgtree = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncols_value = *ncols;
 
@@ -249,7 +249,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 179688 /* "ZZEKBS02" */, 8);
+            _CHKIN_core(__text + 179688 /* "ZZEKBS02" */, 8);
         }
 
         //
@@ -259,11 +259,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 179688 /* "ZZEKBS02" */, 8);
+            _CHKOUT_core(__text + 179688 /* "ZZEKBS02" */, 8);
             return;
         }
 
@@ -305,12 +305,12 @@ public unsafe partial class SpiceLib
         // enforces contiguity.  Also allocate one character page, which
         // need not be new.
         //
-        ZZEKPGAN(handle, Arg(&_i1, @int), &p1, &p1base);
+        ZZEKPGAN(handle, Arg(&__i1, @int), &p1, &p1base);
 
-        int _last1 = nipage;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = nipage;
+        for (i = 2; i <= __last1; i += 1)
         {
-            ZZEKPGAN(handle, Arg(&_i1, @int), &p, &@base);
+            ZZEKPGAN(handle, Arg(&__i1, @int), &p, &@base);
         }
 
         //
@@ -318,12 +318,12 @@ public unsafe partial class SpiceLib
         //
         ncpage = (tnamsz + ncols_value * cnamsz + pgsizc - 1) / pgsizc;
 
-        ZZEKPGAN(handle, Arg(&_i1, chr), &cp1, &cbase);
+        ZZEKPGAN(handle, Arg(&__i1, chr), &cp1, &cbase);
 
-        int _last2 = ncpage;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = ncpage;
+        for (i = 2; i <= __last2; i += 1)
         {
-            ZZEKPGAN(handle, Arg(&_i1, chr), &p, &@base);
+            ZZEKPGAN(handle, Arg(&__i1, chr), &p, &@base);
         }
 
         //
@@ -344,7 +344,7 @@ public unsafe partial class SpiceLib
         // `last word' counts of each type for both the data and modified
         // record trees are initialized in this fashion.
         //
-        CLEARI(Arg(&_i1, pgsizi), ipage);
+        CLEARI(Arg(&__i1, pgsizi), ipage);
 
         //
         // The value at index EKTIDX is the segment type.
@@ -376,7 +376,7 @@ public unsafe partial class SpiceLib
         // Initialize the character metadata page:  fill in the table name.
         // The table name gets converted to upper case and is left justified.
         //
-        Assign(cpage, 1024, _text + 488 /* " " */, 1);
+        Assign(cpage, 1024, __text + 488 /* " " */, 1);
 
         LJUST(tabnam, tabnam_len, tmptnm, 64);
         UCASE(tmptnm, 64, tmptnm, 64);
@@ -392,8 +392,8 @@ public unsafe partial class SpiceLib
         p = p1;
         cp = cp1;
 
-        int _last3 = ncols_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = ncols_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Insert the column's ordinal position in the segment into
@@ -466,7 +466,7 @@ public unsafe partial class SpiceLib
                 //
                 // The whole descriptor fits in the current page.
                 //
-                MOVEI(&cdscrs[i * 11 - 11], Arg(&_i1, cdscsz), &ipage[dscbas + 1 - 1]);
+                MOVEI(&cdscrs[i * 11 - 11], Arg(&__i1, cdscsz), &ipage[dscbas + 1 - 1]);
             }
             else
             {
@@ -492,8 +492,8 @@ public unsafe partial class SpiceLib
                 p = p + 1;
                 ipagno = ipagno + 1;
 
-                CLEARI(Arg(&_i1, pgsizi), ipage);
-                MOVEI(&cdscrs[room + 1 + i * 11 - 12], Arg(&_i1, cdscsz - room), ipage);
+                CLEARI(Arg(&__i1, pgsizi), ipage);
+                MOVEI(&cdscrs[room + 1 + i * 11 - 12], Arg(&__i1, cdscsz - room), ipage);
             }
 
             //
@@ -501,7 +501,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 179688 /* "ZZEKBS02" */, 8);
+                _CHKOUT_core(__text + 179688 /* "ZZEKBS02" */, 8);
                 return;
             }
         }
@@ -519,9 +519,9 @@ public unsafe partial class SpiceLib
         // segment.  All we need do is add a new entry to the file's
         // segment pointer tree.  First, look up the tree.
         //
-        ZZEKPGBS(Arg(&_i1, @int), Arg(&_i2, 1), &@base);
+        ZZEKPGBS(Arg(&__i1, @int), Arg(&__i2, 1), &@base);
 
-        DASRDI(handle, Arg(&_i1, @base + sgtidx), Arg(&_i2, @base + sgtidx), &sgtree);
+        DASRDI(handle, Arg(&__i1, @base + sgtidx), Arg(&__i2, @base + sgtidx), &sgtree);
 
         //
         // Append the head node of this segment at the end of the segment
@@ -530,7 +530,7 @@ public unsafe partial class SpiceLib
         //
         ZZEKTRAP(handle, &sgtree, &p1, segno);
 
-        _CHKOUT_core(_text + 179688 /* "ZZEKBS02" */, 8);
+        _CHKOUT_core(__text + 179688 /* "ZZEKBS02" */, 8);
         return;
     }
 
@@ -538,14 +538,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKBS02_scoped(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, int* cdscrs, int* segno)
     {
         // ZZEKBS02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKBS02_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, cdscrs, segno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

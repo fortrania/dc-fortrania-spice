@@ -259,14 +259,14 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* dir = (double*)_locals;
+        double* dir = (double*)__locals;
         double dlat = 0;
         double dlon = 0;
         double lat = 0;
@@ -281,12 +281,12 @@ public unsafe partial class Support
         int nsp = 0;
         int pix = 0;
         int vix = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -302,22 +302,22 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib._CHKIN_core(_text + 60080 /* "ZZELLPLT" */, 8);
+        _SpiceLib._CHKIN_core(__text + 60080 /* "ZZELLPLT" */, 8);
 
         //
         // The semi-axes must have positive length.
         //
         if ((a_value <= 0.0) || (b_value <= 0.0) || (c_value <= 0.0))
         {
-            _SpiceLib.SETMSG(_text + 60096 /* "Semi-axis lengths:  A = #, B = #, C = #. " */, 41);
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, a);
+            _SpiceLib.SETMSG(__text + 60096 /* "Semi-axis lengths:  A = #, B = #, C = #. " */, 41);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, a);
             a_value = *a;
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, b);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, b);
             b_value = *b;
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, c);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, c);
             c_value = *c;
-            _SpiceLib.SIGERR(_text + 60144 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
-            _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+            _SpiceLib.SIGERR(__text + 60144 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
+            _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
             *nv = nv_value;
             *np = np_value;
             return;
@@ -328,11 +328,11 @@ public unsafe partial class Support
         //
         if (nlat_value < 2)
         {
-            _SpiceLib.SETMSG(_text + 60176 /* "The latitude band count must be at least 2 but was #." */, 53);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nlat);
+            _SpiceLib.SETMSG(__text + 60176 /* "The latitude band count must be at least 2 but was #." */, 53);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nlat);
             nlat_value = *nlat;
-            _SpiceLib.SIGERR(_text + 60232 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+            _SpiceLib.SIGERR(__text + 60232 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
             *nv = nv_value;
             *np = np_value;
             return;
@@ -340,11 +340,11 @@ public unsafe partial class Support
 
         if (nlon_value < 3)
         {
-            _SpiceLib.SETMSG(_text + 60256 /* "The longitude band count must be at least 3 but was #." */, 54);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nlon);
+            _SpiceLib.SETMSG(__text + 60256 /* "The longitude band count must be at least 3 but was #." */, 54);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nlon);
             nlon_value = *nlon;
-            _SpiceLib.SIGERR(_text + 60232 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+            _SpiceLib.SIGERR(__text + 60232 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
             *nv = nv_value;
             *np = np_value;
             return;
@@ -370,13 +370,13 @@ public unsafe partial class Support
 
         if (nv_value > *maxv)
         {
-            _SpiceLib.SETMSG(_text + 60312 /* "The requested plate model requires # vertices but the maximum vertex count is #." */, 80);
+            _SpiceLib.SETMSG(__text + 60312 /* "The requested plate model requires # vertices but the maximum vertex count is #." */, 80);
             *nv = nv_value;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nv);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nv);
             nv_value = *nv;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, maxv);
-            _SpiceLib.SIGERR(_text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, maxv);
+            _SpiceLib.SIGERR(__text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
             *nv = nv_value;
             *np = np_value;
             return;
@@ -384,13 +384,13 @@ public unsafe partial class Support
 
         if (np_value > *maxp)
         {
-            _SpiceLib.SETMSG(_text + 60400 /* "The requested plate model requires # plates but the maximum plate count is #." */, 77);
+            _SpiceLib.SETMSG(__text + 60400 /* "The requested plate model requires # plates but the maximum plate count is #." */, 77);
             *np = np_value;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, np);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, np);
             np_value = *np;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, maxp);
-            _SpiceLib.SIGERR(_text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, maxp);
+            _SpiceLib.SIGERR(__text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
             *nv = nv_value;
             *np = np_value;
             return;
@@ -401,9 +401,9 @@ public unsafe partial class Support
         // at index 1; the south vertex is at index NV. It will
         // be convenient to make these the last two vertices.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), c, &verts[(nv_value - 1) * 3 - 3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), c, &verts[(nv_value - 1) * 3 - 3]);
         c_value = *c;
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -c_value), &verts[nv_value * 3 - 3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -c_value), &verts[nv_value * 3 - 3]);
 
         //
         // The latitude bands are equally spaced in planetocentric
@@ -414,13 +414,13 @@ public unsafe partial class Support
 
         vix = 1;
 
-        int _last1 = nlat_value - 1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nlat_value - 1;
+        for (i = 1; i <= __last1; i += 1)
         {
             lat = (_SpiceLib.PI() / 2) - (i * dlat);
 
-            int _last2 = nlon_value;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = nlon_value;
+            for (j = 1; j <= __last2; j += 1)
             {
                 lon = (j - 1) * dlon;
 
@@ -430,7 +430,7 @@ public unsafe partial class Support
                 // ellipsoid's surface; the scaled vector is the
                 // current vertex.
                 //
-                _SpiceLib.LATREC(Arg(&_d1, 1.0), &lon, &lat, dir);
+                _SpiceLib.LATREC(Arg(&__d1, 1.0), &lon, &lat, dir);
 
                 level = Pow((dir[0] / a_value), 2) + Pow((dir[1] / b_value), 2) + Pow((dir[2] / c_value), 2);
 
@@ -455,12 +455,12 @@ public unsafe partial class Support
         //
         if (nlat_value > 2)
         {
-            ZZGRDPLT(Arg(&_i1, nlat_value - 1), nlon, Arg(&_i2, 1), &n, plates);
+            ZZGRDPLT(Arg(&__i1, nlat_value - 1), nlon, Arg(&__i2, 1), &n, plates);
             nlon_value = *nlon;
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+                _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
                 *nv = nv_value;
                 *np = np_value;
                 return;
@@ -474,12 +474,12 @@ public unsafe partial class Support
         pix = (np_value - 2 * nlon_value) + 1;
         bix = 0;
 
-        ZZCAPPLT(nlon, Arg(&_i1, 1), Arg(&_i2, 1), &bix, Arg(&_i3, nv_value - 1), &nnp, &plates[pix * 3 - 3]);
+        ZZCAPPLT(nlon, Arg(&__i1, 1), Arg(&__i2, 1), &bix, Arg(&__i3, nv_value - 1), &nnp, &plates[pix * 3 - 3]);
         nlon_value = *nlon;
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+            _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
             *nv = nv_value;
             *np = np_value;
             return;
@@ -492,11 +492,11 @@ public unsafe partial class Support
         bix = nv_value - (nlon_value + 2);
 
         *nv = nv_value;
-        ZZCAPPLT(nlon, Arg(&_i1, 0), Arg(&_i2, 1), &bix, nv, &nsp, &plates[pix * 3 - 3]);
+        ZZCAPPLT(nlon, Arg(&__i1, 0), Arg(&__i2, 1), &bix, nv, &nsp, &plates[pix * 3 - 3]);
         nlon_value = *nlon;
         nv_value = *nv;
 
-        _SpiceLib._CHKOUT_core(_text + 60080 /* "ZZELLPLT" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 60080 /* "ZZELLPLT" */, 8);
         *nv = nv_value;
         *np = np_value;
         return;
@@ -506,14 +506,14 @@ public unsafe partial class Support
     private void _ZZELLPLT_scoped(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
         // ZZELLPLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZELLPLT_core(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

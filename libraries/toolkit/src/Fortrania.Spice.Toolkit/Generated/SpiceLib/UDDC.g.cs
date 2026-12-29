@@ -206,14 +206,14 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double deriv = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 146472 /* "UDDC" */, 4);
+        CHKIN(__text + 146472 /* "UDDC" */, 4);
 
         *isdecr = 0;
 
@@ -224,13 +224,13 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 146472 /* "UDDC" */, 4);
+            CHKOUT(__text + 146472 /* "UDDC" */, 4);
             return;
         }
 
         *isdecr = deriv < 0.0 ? 1 : 0;
 
-        CHKOUT(_text + 146472 /* "UDDC" */, 4);
+        CHKOUT(__text + 146472 /* "UDDC" */, 4);
         return;
     }
 }

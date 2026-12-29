@@ -173,7 +173,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         const int ipsize = 254;
         const int @int = 3;
@@ -190,16 +190,16 @@ public unsafe partial class SpiceLib
         int recno = 0;
         int remain = 0;
         int rpsize = 0;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* segdsc = (int*)_locals;
+        int* segdsc = (int*)__locals;
         int top = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -210,7 +210,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 181496 /* "ZZEKIF01" */, 8);
+            _CHKIN_core(__text + 181496 /* "ZZEKIF01" */, 8);
         }
 
         //
@@ -230,8 +230,8 @@ public unsafe partial class SpiceLib
         //
         // Push the handle and segment number onto the stack.
         //
-        ZZEKSPSH(Arg(&_i1, 1), handle);
-        ZZEKSPSH(Arg(&_i1, 1), segno);
+        ZZEKSPSH(Arg(&__i1, 1), handle);
+        ZZEKSPSH(Arg(&__i1, 1), segno);
 
         //
         // The segment will require a record pointer structure for each row
@@ -253,15 +253,15 @@ public unsafe partial class SpiceLib
         remain = nrows;
         recno = 0;
 
-        int _last1 = npage;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = npage;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Allocate a page to hold the record pointers.  A page from
             // the free list is acceptable, hence the argument .FALSE.
             // passed to ZZEKAPS.
             //
-            ZZEKAPS(handle, segdsc, Arg(&_i1, @int), Arg(&_i2, 0), &p, &pbase);
+            ZZEKAPS(handle, segdsc, Arg(&__i1, @int), Arg(&__i2, 0), &p, &pbase);
 
             //
             // NR is the number of record pointers we'll eventually write to
@@ -269,8 +269,8 @@ public unsafe partial class SpiceLib
             //
             nr = Math.Min(nrp, remain);
 
-            int _last2 = nr;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = nr;
+            for (j = 1; j <= __last2; j += 1)
             {
                 //
                 // Record the base address of the current record pointer
@@ -284,7 +284,7 @@ public unsafe partial class SpiceLib
             remain = remain - nr;
         }
 
-        _CHKOUT_core(_text + 181496 /* "ZZEKIF01" */, 8);
+        _CHKOUT_core(__text + 181496 /* "ZZEKIF01" */, 8);
         return;
     }
 
@@ -292,14 +292,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKIF01_scoped(int* handle, int* segno, int* rcptrs)
     {
         // ZZEKIF01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKIF01_core(handle, segno, rcptrs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

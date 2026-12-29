@@ -330,12 +330,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int size = 0;
         int card = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double left_value = *left;
         double right_value = *right;
@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 148688 /* "WNINSD" */, 6);
+        CHKIN(__text + 148688 /* "WNINSD" */, 6);
 
         //
         // Get the size and cardinality of the window.
@@ -362,13 +362,13 @@ public unsafe partial class SpiceLib
         //
         if (left_value > right_value)
         {
-            SETMSG(_text + 148696 /* "Left endpoint was *. Right endpoint was *." */, 42);
-            ERRDP(_text + 600 /* "*" */, 1, left);
+            SETMSG(__text + 148696 /* "Left endpoint was *. Right endpoint was *." */, 42);
+            ERRDP(__text + 600 /* "*" */, 1, left);
             left_value = *left;
-            ERRDP(_text + 600 /* "*" */, 1, right);
+            ERRDP(__text + 600 /* "*" */, 1, right);
             right_value = *right;
-            SIGERR(_text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
-            CHKOUT(_text + 148688 /* "WNINSD" */, 6);
+            SIGERR(__text + 56728 /* "SPICE(BADENDPOINTS)" */, 19);
+            CHKOUT(__text + 148688 /* "WNINSD" */, 6);
             return;
         }
         else if (card == 0 || left_value > window[card + 5])
@@ -380,17 +380,17 @@ public unsafe partial class SpiceLib
 
             if (size >= card + 2)
             {
-                SCARDD(Arg(&_i1, card + 2), window);
+                SCARDD(Arg(&__i1, card + 2), window);
                 window[card + 1 + 5] = left_value;
                 window[card + 2 + 5] = right_value;
             }
             else
             {
-                EXCESS(Arg(&_i1, 2), _text + 148744 /* "window" */, 6);
-                SIGERR(_text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
+                EXCESS(Arg(&__i1, 2), __text + 148744 /* "window" */, 6);
+                SIGERR(__text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
             }
 
-            CHKOUT(_text + 148688 /* "WNINSD" */, 6);
+            CHKOUT(__text + 148688 /* "WNINSD" */, 6);
             return;
         }
 
@@ -429,21 +429,21 @@ public unsafe partial class SpiceLib
         {
             if (size >= card + 2)
             {
-                int _last1 = i - 1;
-                for (j = card; j >= _last1; j -= 1)
+                int __last1 = i - 1;
+                for (j = card; j >= __last1; j -= 1)
                 {
                     window[j + 2 + 5] = window[j + 5];
                 }
 
-                SCARDD(Arg(&_i1, card + 2), window);
+                SCARDD(Arg(&__i1, card + 2), window);
                 window[i - 1 + 5] = left_value;
                 window[i + 5] = right_value;
             }
             else
             {
-                EXCESS(Arg(&_i1, 2), _text + 148744 /* "window" */, 6);
-                SIGERR(_text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
-                CHKOUT(_text + 148688 /* "WNINSD" */, 6);
+                EXCESS(Arg(&__i1, 2), __text + 148744 /* "window" */, 6);
+                SIGERR(__text + 59592 /* "SPICE(WINDOWEXCESS)" */, 19);
+                CHKOUT(__text + 148688 /* "WNINSD" */, 6);
                 return;
             }
         }
@@ -498,7 +498,7 @@ public unsafe partial class SpiceLib
             SCARDD(&i, window);
         }
 
-        CHKOUT(_text + 148688 /* "WNINSD" */, 6);
+        CHKOUT(__text + 148688 /* "WNINSD" */, 6);
         return;
     }
 }

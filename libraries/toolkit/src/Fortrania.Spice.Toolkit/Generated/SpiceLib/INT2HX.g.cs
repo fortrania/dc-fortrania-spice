@@ -33,8 +33,8 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INT2HX()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        byte* digits = _state + 0;
+        byte* __state = _stateMemory.Allocate(16);
+        byte* digits = __state + 0;
         *digits = (byte)'0';
         *(digits + 1) = (byte)'1';
         *(digits + 2) = (byte)'2';
@@ -51,8 +51,8 @@ public unsafe partial class SpiceLib
         *(digits + 13) = (byte)'D';
         *(digits + 14) = (byte)'E';
         *(digits + 15) = (byte)'F';
-        _state_INT2HX = _state;
-        return _state;
+        _state_INT2HX = __state;
+        return __state;
     }
 
     // $Procedure INT2HX  ( Integer to signed hexadecimal string )
@@ -301,19 +301,19 @@ public unsafe partial class SpiceLib
 
         const int strlen = 255;
         const int @base = 16;
-        byte* _state = _state_INT2HX;
-        if (_state == null)
+        byte* __state = _state_INT2HX;
+        if (__state == null)
         {
-            _state = _load_INT2HX();
+            __state = _load_INT2HX();
         }
-        byte* digits = _state + 0;
-        byte* _locals = _region.Start + 22568;
+        byte* digits = __state + 0;
+        byte* __locals = _region.Start + 22568;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int begin = 0;
         int itemp = 0;
         int remndr = 0;
@@ -423,14 +423,14 @@ public unsafe partial class SpiceLib
     private void _INT2HX_scoped(int* number, byte* @string, int string_len, int* length)
     {
         // INT2HX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INT2HX_core(number, @string, string_len, length);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

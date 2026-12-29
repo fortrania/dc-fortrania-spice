@@ -355,14 +355,14 @@ public unsafe partial class SpiceLib
         //
 
         int j = 0;
-        byte* _locals = _region.Start + 150872;
+        byte* __locals = _region.Start + 150872;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* w = (double*)_locals;
-        double* dw = (double*)(_locals + 24);
+        double* w = (double*)__locals;
+        double* dw = (double*)(__locals + 24);
         double s = 0;
         double s2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -415,14 +415,14 @@ public unsafe partial class SpiceLib
     private void _CHBINT_scoped(double* cp, int* degp, double* x2s, double* x, double* p, double* dpdx)
     {
         // CHBINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHBINT_core(cp, degp, x2s, x, p, dpdx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

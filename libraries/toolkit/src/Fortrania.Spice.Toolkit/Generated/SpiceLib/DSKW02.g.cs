@@ -957,7 +957,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const double angmrg = 1E-12;
@@ -972,18 +972,18 @@ public unsafe partial class SpiceLib
         double a = 0;
         double altlim = 0;
         double b = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[312];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[312];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
+        double* descr = (double*)__locals;
         double r = 0;
-        double* segbds = (double*)(_locals + 192);
-        double* voxori = (double*)(_locals + 224);
+        double* segbds = (double*)(__locals + 192);
+        double* voxori = (double*)(__locals + 224);
         double voxsiz = 0;
-        double* vtxbds = (double*)(_locals + 248);
+        double* vtxbds = (double*)(__locals + 248);
         int cgrscl = 0;
         int frmcde = 0;
         int i = 0;
@@ -996,12 +996,12 @@ public unsafe partial class SpiceLib
         int pvtxpl = 0;
         int pvtxpt = 0;
         int q = 0;
-        int* vgrext = (int*)(_locals + 296);
+        int* vgrext = (int*)(__locals + 296);
         int voxnpt = 0;
         int voxnpl = 0;
         int vtxnpl = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int dclass_value = *dclass;
         int corsys_value = *corsys;
@@ -1016,7 +1016,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 42888 /* "DSKW02" */, 6);
+        _CHKIN_core(__text + 42888 /* "DSKW02" */, 6);
 
         //
         // Map the input reference frame name to an ID code.
@@ -1025,10 +1025,10 @@ public unsafe partial class SpiceLib
 
         if (frmcde == 0)
         {
-            SETMSG(_text + 42896 /* "Input reference frame # could not be mapped to an ID code. The frame name might be misspelled, or possibly a required frame kernel was not loaded. " */, 147);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 43048 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SETMSG(__text + 42896 /* "Input reference frame # could not be mapped to an ID code. The frame name might be misspelled, or possibly a required frame kernel was not loaded. " */, 147);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 43048 /* "SPICE(FRAMEIDNOTFOUND)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1037,11 +1037,11 @@ public unsafe partial class SpiceLib
         //
         if (*last <= *first)
         {
-            SETMSG(_text + 43072 /* "Segment time bounds must be increasing; bounds were #:#." */, 56);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SETMSG(__text + 43072 /* "Segment time bounds must be increasing; bounds were #:#." */, 56);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1059,12 +1059,12 @@ public unsafe partial class SpiceLib
             //
             if (mncor1_value == mxcor1_value)
             {
-                SETMSG(_text + 43136 /* "Minimum longitude # radians (# degrees) was equal to maximum longitude. Longitude bounds must be distinct." */, 106);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor1);
+                SETMSG(__text + 43136 /* "Minimum longitude # radians (# degrees) was equal to maximum longitude. Longitude bounds must be distinct." */, 106);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor1);
                 mncor1_value = *mncor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mncor1_value * DPR()));
-                SIGERR(_text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mncor1_value * DPR()));
+                SIGERR(__text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1073,12 +1073,12 @@ public unsafe partial class SpiceLib
             //
             if ((mncor1_value < -TWOPI() - angmrg) || (mncor1_value > TWOPI() - angmrg))
             {
-                SETMSG(_text + 43272 /* "Minimum longitude # radians (# degrees) was outside of valid range [-2*pi, 2*pi - ANGMRG]" */, 89);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor1);
+                SETMSG(__text + 43272 /* "Minimum longitude # radians (# degrees) was outside of valid range [-2*pi, 2*pi - ANGMRG]" */, 89);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor1);
                 mncor1_value = *mncor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mncor1_value * DPR()));
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mncor1_value * DPR()));
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1093,12 +1093,12 @@ public unsafe partial class SpiceLib
             //
             if ((mxcor1_value < -TWOPI() + angmrg) || (mxcor1_value > TWOPI() + angmrg))
             {
-                SETMSG(_text + 43368 /* "Maximum longitude # radians (# degrees) was outside of valid range [-2*pi+ANGMRG, 2*pi]" */, 87);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor1);
+                SETMSG(__text + 43368 /* "Maximum longitude # radians (# degrees) was outside of valid range [-2*pi+ANGMRG, 2*pi]" */, 87);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor1);
                 mxcor1_value = *mxcor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mxcor1_value * DPR()));
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mxcor1_value * DPR()));
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1113,29 +1113,29 @@ public unsafe partial class SpiceLib
             //
             if (mxcor1_value > (mncor1_value + TWOPI() + angmrg))
             {
-                SETMSG(_text + 43456 /* "Longitude bounds #:# radians (#:# degrees) are too far apart." */, 61);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor1);
+                SETMSG(__text + 43456 /* "Longitude bounds #:# radians (#:# degrees) are too far apart." */, 61);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor1);
                 mxcor1_value = *mxcor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor2);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor2);
                 mxcor2_value = *mxcor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mxcor1_value * DPR()));
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mxcor2_value * DPR()));
-                SIGERR(_text + 43520 /* "SPICE(INVALIDLONEXTENT)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mxcor1_value * DPR()));
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mxcor2_value * DPR()));
+                SIGERR(__text + 43520 /* "SPICE(INVALIDLONEXTENT)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
             if (mxcor1_value < (mncor1_value - TWOPI() - angmrg))
             {
-                SETMSG(_text + 43456 /* "Longitude bounds #:# radians (#:# degrees) are too far apart." */, 61);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor1);
+                SETMSG(__text + 43456 /* "Longitude bounds #:# radians (#:# degrees) are too far apart." */, 61);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor1);
                 mxcor1_value = *mxcor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor2);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor2);
                 mxcor2_value = *mxcor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mxcor1_value * DPR()));
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mxcor2_value * DPR()));
-                SIGERR(_text + 43520 /* "SPICE(INVALIDLONEXTENT)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mxcor1_value * DPR()));
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mxcor2_value * DPR()));
+                SIGERR(__text + 43520 /* "SPICE(INVALIDLONEXTENT)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1167,11 +1167,11 @@ public unsafe partial class SpiceLib
             //
             if ((segbds[1] == segbds[0]) || (segbds[1] == segbds[0] - TWOPI()))
             {
-                SETMSG(_text + 43544 /* "After adjustment, minimum longitude # radians (# degrees) was equal to maximum longitude. Longitude bounds must be distinct." */, 124);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &segbds[0]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mncor1_value * DPR()));
-                SIGERR(_text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                SETMSG(__text + 43544 /* "After adjustment, minimum longitude # radians (# degrees) was equal to maximum longitude. Longitude bounds must be distinct." */, 124);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &segbds[0]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mncor1_value * DPR()));
+                SIGERR(__text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1180,12 +1180,12 @@ public unsafe partial class SpiceLib
             //
             if ((mncor2_value < -HALFPI() - angmrg) || (mncor2_value > HALFPI() - angmrg))
             {
-                SETMSG(_text + 43672 /* "Minimum latitude # radians (# degrees) was outside of valid range [-pi/2, pi/2 - ANGMRG]" */, 88);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor2);
+                SETMSG(__text + 43672 /* "Minimum latitude # radians (# degrees) was outside of valid range [-pi/2, pi/2 - ANGMRG]" */, 88);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor2);
                 mncor2_value = *mncor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mncor2_value * DPR()));
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mncor2_value * DPR()));
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1199,12 +1199,12 @@ public unsafe partial class SpiceLib
             //
             if ((mxcor2_value < -HALFPI() + angmrg) || (mxcor2_value > HALFPI() + angmrg))
             {
-                SETMSG(_text + 43768 /* "Maximum latitude # radians (# degrees) was outside of valid range [-pi/2+ANGMRG, pi/2]" */, 86);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor2);
+                SETMSG(__text + 43768 /* "Maximum latitude # radians (# degrees) was outside of valid range [-pi/2+ANGMRG, pi/2]" */, 86);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor2);
                 mxcor2_value = *mxcor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, mxcor2_value * DPR()));
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, mxcor2_value * DPR()));
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1219,13 +1219,13 @@ public unsafe partial class SpiceLib
             //
             if (mxcor2_value < mncor2_value)
             {
-                SETMSG(_text + 43856 /* "Latitude bounds # and # are out of order." */, 41);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor2);
+                SETMSG(__text + 43856 /* "Latitude bounds # and # are out of order." */, 41);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor2);
                 mncor2_value = *mncor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor2);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor2);
                 mxcor2_value = *mxcor2;
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1237,19 +1237,19 @@ public unsafe partial class SpiceLib
                 //
                 if (*mncor3 < 0.0)
                 {
-                    SETMSG(_text + 43904 /* "Radius lower bound must be non-negative but was #." */, 50);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, mncor3);
-                    SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                    SETMSG(__text + 43904 /* "Radius lower bound must be non-negative but was #." */, 50);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, mncor3);
+                    SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                     return;
                 }
 
                 if (*mxcor3 <= 0.0)
                 {
-                    SETMSG(_text + 43960 /* "Radius upper bound must be strictly positive but was #." */, 55);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, mxcor3);
-                    SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                    SETMSG(__text + 43960 /* "Radius upper bound must be strictly positive but was #." */, 55);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, mxcor3);
+                    SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                     return;
                 }
             }
@@ -1262,19 +1262,19 @@ public unsafe partial class SpiceLib
                 //
                 if (corpar[0] <= 0.0)
                 {
-                    SETMSG(_text + 44016 /* "Equatorial radius was #; this radius must be strictly positive." */, 63);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &corpar[0]);
-                    SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                    SETMSG(__text + 44016 /* "Equatorial radius was #; this radius must be strictly positive." */, 63);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &corpar[0]);
+                    SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                     return;
                 }
 
                 if (corpar[1] >= 1.0)
                 {
-                    SETMSG(_text + 44080 /* "Flattening coefficient was #; this value must be strictly less than 1." */, 70);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &corpar[1]);
-                    SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                    _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                    SETMSG(__text + 44080 /* "Flattening coefficient was #; this value must be strictly less than 1." */, 70);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &corpar[1]);
+                    SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                    _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                     return;
                 }
 
@@ -1289,13 +1289,13 @@ public unsafe partial class SpiceLib
 
                 if (*mncor3 <= altlim)
                 {
-                    SETMSG(_text + 44152 /* "Reference ellipsoid has semi-axis lengths # and #. The minimum altitude was #. The minimum altitude is required to be greater than the maximum of {-(A**2)/B, -(B**2)/A}, which is #." */, 181);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &a);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &b);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, mncor3);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &altlim);
-                    SIGERR(_text + 44336 /* "SPICE(DEGENERATESURFACE)" */, 24);
-                    _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                    SETMSG(__text + 44152 /* "Reference ellipsoid has semi-axis lengths # and #. The minimum altitude was #. The minimum altitude is required to be greater than the maximum of {-(A**2)/B, -(B**2)/A}, which is #." */, 181);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &a);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &b);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, mncor3);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &altlim);
+                    SIGERR(__text + 44336 /* "SPICE(DEGENERATESURFACE)" */, 24);
+                    _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                     return;
                 }
             }
@@ -1308,17 +1308,17 @@ public unsafe partial class SpiceLib
             {
                 if (corsys_value == latsys)
                 {
-                    SETMSG(_text + 44368 /* "Radius bounds # and # are out of order" */, 38);
+                    SETMSG(__text + 44368 /* "Radius bounds # and # are out of order" */, 38);
                 }
                 else
                 {
-                    SETMSG(_text + 44408 /* "Altitude bounds # and # are out of order." */, 41);
+                    SETMSG(__text + 44408 /* "Altitude bounds # and # are out of order." */, 41);
                 }
 
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor3);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor3);
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor3);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor3);
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1326,17 +1326,17 @@ public unsafe partial class SpiceLib
             {
                 if (corsys_value == latsys)
                 {
-                    SETMSG(_text + 44456 /* "Radius bounds # and # must have positive extent but are equal." */, 62);
+                    SETMSG(__text + 44456 /* "Radius bounds # and # must have positive extent but are equal." */, 62);
                 }
                 else
                 {
-                    SETMSG(_text + 44520 /* "Altitude bounds # and # must have positive extent but are equal." */, 64);
+                    SETMSG(__text + 44520 /* "Altitude bounds # and # must have positive extent but are equal." */, 64);
                 }
 
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor3);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor3);
-                SIGERR(_text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor3);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor3);
+                SIGERR(__text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
         }
@@ -1347,19 +1347,19 @@ public unsafe partial class SpiceLib
             //
             if ((mxcor1_value <= mncor1_value) || (mxcor2_value <= mncor2_value) || (*mxcor3 <= *mncor3))
             {
-                SETMSG(_text + 44592 /* "Rectangular coordinate bounds must be strictly increasing in each dimension. The bounds were:  X = #:#; Y = #:#; Z = #:#." */, 121);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor1);
+                SETMSG(__text + 44592 /* "Rectangular coordinate bounds must be strictly increasing in each dimension. The bounds were:  X = #:#; Y = #:#; Z = #:#." */, 121);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor1);
                 mncor1_value = *mncor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor1);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor1);
                 mxcor1_value = *mxcor1;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor2);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor2);
                 mncor2_value = *mncor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor2);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor2);
                 mxcor2_value = *mxcor2;
-                _ERRDP_core(_text + 992 /* "#" */, 1, mncor3);
-                _ERRDP_core(_text + 992 /* "#" */, 1, mxcor3);
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mncor3);
+                _ERRDP_core(__text + 992 /* "#" */, 1, mxcor3);
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
 
@@ -1370,11 +1370,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 44720 /* "Coordinate system code # is not recognized." */, 43);
-            _ERRINT_core(_text + 992 /* "#" */, 1, corsys);
+            SETMSG(__text + 44720 /* "Coordinate system code # is not recognized." */, 43);
+            _ERRINT_core(__text + 992 /* "#" */, 1, corsys);
             corsys_value = *corsys;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1383,11 +1383,11 @@ public unsafe partial class SpiceLib
         //
         if ((dclass_value < 1) || (dclass_value > 2))
         {
-            SETMSG(_text + 44768 /* "Data class # is not recognized." */, 31);
-            _ERRINT_core(_text + 992 /* "#" */, 1, dclass);
+            SETMSG(__text + 44768 /* "Data class # is not recognized." */, 31);
+            _ERRINT_core(__text + 992 /* "#" */, 1, dclass);
             dclass_value = *dclass;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1399,31 +1399,31 @@ public unsafe partial class SpiceLib
         //
         if ((nv_value < 1) || (nv_value > maxvrt))
         {
-            SETMSG(_text + 44800 /* "Vertex count NV = #; count must be in the range 1:#." */, 52);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nv);
+            SETMSG(__text + 44800 /* "Vertex count NV = #; count must be in the range 1:#." */, 52);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nv);
             nv_value = *nv;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxvrt));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxvrt));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
         if ((np_value < 1) || (np_value > maxplt))
         {
-            SETMSG(_text + 40392 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
-            _ERRINT_core(_text + 992 /* "#" */, 1, np);
+            SETMSG(__text + 40392 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
+            _ERRINT_core(__text + 992 /* "#" */, 1, np);
             np_value = *np;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxplt));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxplt));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
         //
         // Check the vertex indices in the plates.
         //
-        int _last1 = np_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = np_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             for (j = 1; j <= 3; j += 1)
             {
@@ -1431,14 +1431,14 @@ public unsafe partial class SpiceLib
 
                 if ((k < 1) || (k > nv_value))
                 {
-                    SETMSG(_text + 44856 /* "Vertex index # of plate # was #; vertex indices must be in the range 1:NV. The input NV = #." */, 92);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &k);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, nv);
+                    SETMSG(__text + 44856 /* "Vertex index # of plate # was #; vertex indices must be in the range 1:NV. The input NV = #." */, 92);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &k);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, nv);
                     nv_value = *nv;
-                    SIGERR(_text + 44952 /* "SPICE(BADVERTEXINDEX)" */, 21);
-                    _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                    SIGERR(__text + 44952 /* "SPICE(BADVERTEXINDEX)" */, 21);
+                    _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                     return;
                 }
             }
@@ -1506,7 +1506,7 @@ public unsafe partial class SpiceLib
         //
         // Extract double precision elements of the spatial index.
         //
-        MOVED(&spaixd[0], Arg(&_i1, 6), vtxbds);
+        MOVED(&spaixd[0], Arg(&__i1, 6), vtxbds);
         VEQU(&spaixd[6], voxori);
 
         voxsiz = spaixd[9];
@@ -1517,7 +1517,7 @@ public unsafe partial class SpiceLib
         //
         // Fetch grid extents (in units of whole voxels):
         //
-        MOVEI(&spaixi[0], Arg(&_i1, 3), vgrext);
+        MOVEI(&spaixi[0], Arg(&__i1, 3), vgrext);
 
         //
         // Fetch coarse grid scale, voxel pointer count, and voxel-plate
@@ -1563,13 +1563,13 @@ public unsafe partial class SpiceLib
         {
             if ((vgrext[i - 1] < 1) || (vgrext[i - 1] > maxvox))
             {
-                SETMSG(_text + 44976 /* "Voxel grid extents are = (#, #, #); all be in the range 1:#." */, 60);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &vgrext[0]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &vgrext[1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &vgrext[2]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxvox));
-                SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+                SETMSG(__text + 44976 /* "Voxel grid extents are = (#, #, #); all be in the range 1:#." */, 60);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &vgrext[0]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &vgrext[1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &vgrext[2]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxvox));
+                SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+                _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
                 return;
             }
         }
@@ -1581,11 +1581,11 @@ public unsafe partial class SpiceLib
 
         if (nvxtot > maxvox)
         {
-            SETMSG(_text + 45040 /* "Fine voxel count NVXTOT = #; count must be in the range 1:#." */, 60);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nvxtot);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxvox));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SETMSG(__text + 45040 /* "Fine voxel count NVXTOT = #; count must be in the range 1:#." */, 60);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nvxtot);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxvox));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1595,11 +1595,11 @@ public unsafe partial class SpiceLib
         //
         if ((cgrscl < 1) || (cgrscl > Math.Pow(nvxtot, (1.0 / 3))))
         {
-            SETMSG(_text + 45104 /* "Coarse voxel scale = #; scale must be in the range 1:NVXTOT**3, where NVXTOT is the total fine voxel count. In this case, NVXTOT = #." */, 133);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &cgrscl);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nvxtot);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SETMSG(__text + 45104 /* "Coarse voxel scale = #; scale must be in the range 1:NVXTOT**3, where NVXTOT is the total fine voxel count. In this case, NVXTOT = #." */, 133);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &cgrscl);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nvxtot);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1612,11 +1612,11 @@ public unsafe partial class SpiceLib
 
         if (r != 0)
         {
-            SETMSG(_text + 45240 /* "Coarse voxel scale = #; the cube of the scale must divide NVXTOT evenly, where NVXTOT is the total  fine voxel count. In this case, NVXTOT = #." */, 143);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &cgrscl);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nvxtot);
-            SIGERR(_text + 45384 /* "SPICE(INCOMPATIBLESCALE)" */, 24);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SETMSG(__text + 45240 /* "Coarse voxel scale = #; the cube of the scale must divide NVXTOT evenly, where NVXTOT is the total  fine voxel count. In this case, NVXTOT = #." */, 143);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &cgrscl);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nvxtot);
+            SIGERR(__text + 45384 /* "SPICE(INCOMPATIBLESCALE)" */, 24);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1634,11 +1634,11 @@ public unsafe partial class SpiceLib
         //
         if ((ncgr < 1) || (ncgr > maxcgr))
         {
-            SETMSG(_text + 45416 /* "Coarse voxel count = #; count must be in the range 1:#." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ncgr);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxcgr));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            SETMSG(__text + 45416 /* "Coarse voxel count = #; count must be in the range 1:#." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ncgr);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxcgr));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1649,7 +1649,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+            _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
             return;
         }
 
@@ -1661,7 +1661,7 @@ public unsafe partial class SpiceLib
         //
         // First, fill in the DSK segment descriptor.
         //
-        CLEARD(Arg(&_i1, dskdsz), descr);
+        CLEARD(Arg(&__i1, dskdsz), descr);
 
         descr[0] = *surfid;
         descr[1] = *center;
@@ -1670,7 +1670,7 @@ public unsafe partial class SpiceLib
         descr[4] = frmcde;
         descr[5] = corsys_value;
 
-        MOVED(corpar, Arg(&_i1, nsypar), &descr[6]);
+        MOVED(corpar, Arg(&__i1, nsypar), &descr[6]);
 
         descr[16] = segbds[0];
         descr[17] = segbds[1];
@@ -1684,16 +1684,16 @@ public unsafe partial class SpiceLib
         //
         // Now write the descriptor into the segment.
         //
-        _DASADD_core(handle, Arg(&_i1, dskdsz), descr);
+        _DASADD_core(handle, Arg(&__i1, dskdsz), descr);
 
         //
         // Add the voxel grid origin and voxel size.
         // Finish with the vertex data.
         //
-        _DASADD_core(handle, Arg(&_i1, 6), vtxbds);
-        _DASADD_core(handle, Arg(&_i1, 3), voxori);
-        _DASADD_core(handle, Arg(&_i1, 1), &voxsiz);
-        _DASADD_core(handle, Arg(&_i1, 3 * nv_value), vrtces);
+        _DASADD_core(handle, Arg(&__i1, 6), vtxbds);
+        _DASADD_core(handle, Arg(&__i1, 3), voxori);
+        _DASADD_core(handle, Arg(&__i1, 1), &voxsiz);
+        _DASADD_core(handle, Arg(&__i1, 3 * nv_value), vrtces);
 
         //
         // Next add the integer data to the segment.
@@ -1702,17 +1702,17 @@ public unsafe partial class SpiceLib
         // NP is the number of plates.
         // NVXTOT is the number of voxels in the spatial index.
         //
-        _DASADI_core(handle, Arg(&_i1, 1), nv);
+        _DASADI_core(handle, Arg(&__i1, 1), nv);
         nv_value = *nv;
-        _DASADI_core(handle, Arg(&_i1, 1), np);
+        _DASADI_core(handle, Arg(&__i1, 1), np);
         np_value = *np;
-        _DASADI_core(handle, Arg(&_i1, 1), &nvxtot);
-        _DASADI_core(handle, Arg(&_i1, 3), vgrext);
-        _DASADI_core(handle, Arg(&_i1, 1), &cgrscl);
-        _DASADI_core(handle, Arg(&_i1, 1), &voxnpt);
-        _DASADI_core(handle, Arg(&_i1, 1), &voxnpl);
-        _DASADI_core(handle, Arg(&_i1, 1), &vtxnpl);
-        _DASADI_core(handle, Arg(&_i1, 3 * np_value), plates);
+        _DASADI_core(handle, Arg(&__i1, 1), &nvxtot);
+        _DASADI_core(handle, Arg(&__i1, 3), vgrext);
+        _DASADI_core(handle, Arg(&__i1, 1), &cgrscl);
+        _DASADI_core(handle, Arg(&__i1, 1), &voxnpt);
+        _DASADI_core(handle, Arg(&__i1, 1), &voxnpl);
+        _DASADI_core(handle, Arg(&__i1, 1), &vtxnpl);
+        _DASADI_core(handle, Arg(&__i1, 3 * np_value), plates);
         _DASADI_core(handle, &voxnpt, &spaixi[pvoxpt - 1]);
         _DASADI_core(handle, &voxnpl, &spaixi[pvoxpl - 1]);
         _DASADI_core(handle, nv, &spaixi[pvtxpt - 1]);
@@ -1725,7 +1725,7 @@ public unsafe partial class SpiceLib
         //
         _DLAENS_core(handle);
 
-        _CHKOUT_core(_text + 42888 /* "DSKW02" */, 6);
+        _CHKOUT_core(__text + 42888 /* "DSKW02" */, 6);
         return;
     }
 
@@ -1733,14 +1733,14 @@ public unsafe partial class SpiceLib
     private void _DSKW02_scoped(int* handle, int* center, int* surfid, int* dclass, byte* frame, int frame_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, double* mncor3, double* mxcor3, double* first, double* last, int* nv, double* vrtces, int* np, int* plates, double* spaixd, int* spaixi)
     {
         // DSKW02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKW02_core(handle, center, surfid, dclass, frame, frame_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

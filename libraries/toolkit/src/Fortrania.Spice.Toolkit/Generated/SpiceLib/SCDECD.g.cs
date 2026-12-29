@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SCDECD()
     {
-        byte* _state = _stateMemory.Allocate(239976);
-        _state_SCDECD = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(239976);
+        _state_SCDECD = __state;
+        return __state;
     }
 
     // $Procedure SCDECD ( Decode spacecraft clock )
@@ -560,30 +560,30 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxpart = 9999;
-        byte* _state = _state_SCDECD;
-        if (_state == null)
+        byte* __state = _state_SCDECD;
+        if (__state == null)
         {
-            _state = _load_SCDECD();
+            __state = _load_SCDECD();
         }
-        double* pstart = (double*)(_state + 0);
-        double* pstop = (double*)(_state + 79992);
-        double* ptotls = (double*)(_state + 159984);
-        byte* _locals = _region.Start;
+        double* pstart = (double*)(__state + 0);
+        double* pstop = (double*)(__state + 79992);
+        double* ptotls = (double*)(__state + 159984);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* prtstr = _locals;
+        byte* prtstr = __locals;
         int nparts = 0;
         int part = 0;
         int prelen = 0;
         int suflen = 0;
         int i = 0;
         double ticks = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -593,14 +593,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 98840 /* "SCDECD" */, 6);
+        _CHKIN_core(__text + 98840 /* "SCDECD" */, 6);
 
         //
         // Use a working copy of the input.
         //
         ticks = Math.Round(*sclkdp, MidpointRounding.AwayFromZero);
 
-        Assign(sclkch, sclkch_len, _text + 488 /* " " */, 1);
+        Assign(sclkch, sclkch_len, __text + 488 /* " " */, 1);
 
         //
         // Read the partition start and stop times (in ticks) for this
@@ -612,7 +612,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 98840 /* "SCDECD" */, 6);
+            _CHKOUT_core(__text + 98840 /* "SCDECD" */, 6);
             return;
         }
 
@@ -621,12 +621,12 @@ public unsafe partial class SpiceLib
             //
             // This code should be unreachable. It is included for safety.
             //
-            SETMSG(_text + 98848 /* "The number of partitions, #, for spacecraft # exceeds the value for parameter MXPART, #." */, 88);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nparts);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxpart));
-            SIGERR(_text + 98944 /* "SPICE(TOOMANYPARTS)" */, 19);
-            _CHKOUT_core(_text + 98840 /* "SCDECD" */, 6);
+            SETMSG(__text + 98848 /* "The number of partitions, #, for spacecraft # exceeds the value for parameter MXPART, #." */, 88);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nparts);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxpart));
+            SIGERR(__text + 98944 /* "SPICE(TOOMANYPARTS)" */, 19);
+            _CHKOUT_core(__text + 98840 /* "SCDECD" */, 6);
             return;
         }
 
@@ -636,8 +636,8 @@ public unsafe partial class SpiceLib
         //
         ptotls[0] = Math.Round(pstop[0] - pstart[0], MidpointRounding.AwayFromZero);
 
-        int _last1 = nparts;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = nparts;
+        for (i = 2; i <= __last1; i += 1)
         {
             ptotls[i - 1] = Math.Round(ptotls[i - 1 - 1] + pstop[i - 1] - pstart[i - 1], MidpointRounding.AwayFromZero);
         }
@@ -663,11 +663,11 @@ public unsafe partial class SpiceLib
 
         if ((ticks < 0.0) || (part > nparts))
         {
-            SETMSG(_text + 98968 /* "Value for ticks, #, does not fall in any partition for spacecraft #." */, 68);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ticks);
-            _ERRINT_core(_text + 992 /* "#" */, 1, sc);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 98840 /* "SCDECD" */, 6);
+            SETMSG(__text + 98968 /* "Value for ticks, #, does not fall in any partition for spacecraft #." */, 68);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ticks);
+            _ERRINT_core(__text + 992 /* "#" */, 1, sc);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 98840 /* "SCDECD" */, 6);
             return;
         }
 
@@ -694,7 +694,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 98840 /* "SCDECD" */, 6);
+            _CHKOUT_core(__text + 98840 /* "SCDECD" */, 6);
             return;
         }
 
@@ -704,25 +704,25 @@ public unsafe partial class SpiceLib
         //
         _INTSTR_core(&part, prtstr, 5);
 
-        SUFFIX(_text + 72056 /* "/" */, 1, Arg(&_i1, 0), prtstr, 5);
+        SUFFIX(__text + 72056 /* "/" */, 1, Arg(&__i1, 0), prtstr, 5);
 
         prelen = LASTNB(prtstr, 5);
         suflen = LASTNB(sclkch, sclkch_len);
 
         if (sclkch_len - suflen < prelen)
         {
-            SETMSG(_text + 99040 /* "Output string too short to contain clock string. Input tick value: #, requires string of length #, but declared length is #." */, 124);
-            _ERRDP_core(_text + 992 /* "#" */, 1, sclkdp);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, prelen + suflen));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, sclkch_len));
-            SIGERR(_text + 98328 /* "SPICE(SCLKTRUNCATED)" */, 20);
-            _CHKOUT_core(_text + 98840 /* "SCDECD" */, 6);
+            SETMSG(__text + 99040 /* "Output string too short to contain clock string. Input tick value: #, requires string of length #, but declared length is #." */, 124);
+            _ERRDP_core(__text + 992 /* "#" */, 1, sclkdp);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, prelen + suflen));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, sclkch_len));
+            SIGERR(__text + 98328 /* "SPICE(SCLKTRUNCATED)" */, 20);
+            _CHKOUT_core(__text + 98840 /* "SCDECD" */, 6);
             return;
         }
 
-        PREFIX(prtstr, 5, Arg(&_i1, 0), sclkch, sclkch_len);
+        PREFIX(prtstr, 5, Arg(&__i1, 0), sclkch, sclkch_len);
 
-        _CHKOUT_core(_text + 98840 /* "SCDECD" */, 6);
+        _CHKOUT_core(__text + 98840 /* "SCDECD" */, 6);
         return;
     }
 
@@ -730,14 +730,14 @@ public unsafe partial class SpiceLib
     private void _SCDECD_scoped(int* sc, double* sclkdp, byte* sclkch, int sclkch_len)
     {
         // SCDECD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCDECD_core(sc, sclkdp, sclkch, sclkch_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -250,8 +250,8 @@ public unsafe partial class SpiceLib
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             sum[i - 1] = a_value * v1[i - 1] + b_value * v2[i - 1];
         }

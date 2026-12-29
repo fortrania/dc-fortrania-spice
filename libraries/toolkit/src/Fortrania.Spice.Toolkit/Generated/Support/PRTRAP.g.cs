@@ -167,14 +167,14 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 264;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        byte* word = _locals;
+        byte* word = __locals;
         int loc = 0;
         int i = 0;
 
@@ -190,14 +190,14 @@ public unsafe partial class Support
         //
         // Is this a SHOW SYMBOL command?
         //
-        if (IsEqual(word, 33, _text + 53496 /* "SHOW" */, 4) && IsEqual(word + 1 * 33, 33, _text + 1520 /* "SYMBOL" */, 6))
+        if (IsEqual(word, 33, __text + 53496 /* "SHOW" */, 4) && IsEqual(word + 1 * 33, 33, __text + 1520 /* "SYMBOL" */, 6))
         {
             //
             // The third word must not be blank, and must not end with '?'.
             // (WORD is longer than any allowable symbol or query, so there
             // should always be a blank at the end.)
             //
-            if (!IsEqual(word + 2 * 33, 33, _text + 48 /* " " */, 1))
+            if (!IsEqual(word + 2 * 33, 33, __text + 48 /* " " */, 1))
             {
                 loc = _SpiceLib.RTRIM(word + 2 * 33, 33);
 
@@ -208,7 +208,7 @@ public unsafe partial class Support
                 }
             }
         }
-        else if (IsEqual(word, 33, _text + 53504 /* "INQUIRE" */, 7))
+        else if (IsEqual(word, 33, __text + 53504 /* "INQUIRE" */, 7))
         {
             //
             // Is this an INQUIRE command?
@@ -217,7 +217,7 @@ public unsafe partial class Support
             //
             // The second word must not be blank, and must not end with '?'.
             //
-            if (!IsEqual(word + 1 * 33, 33, _text + 48 /* " " */, 1))
+            if (!IsEqual(word + 1 * 33, 33, __text + 48 /* " " */, 1))
             {
                 loc = _SpiceLib.RTRIM(word + 1 * 33, 33);
 
@@ -225,11 +225,11 @@ public unsafe partial class Support
                 {
                     *tran = 0;
 
-                    _SpiceLib._CHKIN_core(_text + 53512 /* "PRTRAP" */, 6);
-                    _SpiceLib.SETMSG(_text + 53520 /* "INQUIRE commands must be of the form INQUIRE <symbol_name>,  You have INQUIRE # which is inquiring for the value of a query. This kind of INQUIRE is not supported. " */, 164);
-                    _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, word + 1 * 33, 33);
-                    _SpiceLib.SIGERR(_text + 53688 /* "INVALID_INQUIRE" */, 15);
-                    _SpiceLib._CHKOUT_core(_text + 53512 /* "PRTRAP" */, 6);
+                    _SpiceLib._CHKIN_core(__text + 53512 /* "PRTRAP" */, 6);
+                    _SpiceLib.SETMSG(__text + 53520 /* "INQUIRE commands must be of the form INQUIRE <symbol_name>,  You have INQUIRE # which is inquiring for the value of a query. This kind of INQUIRE is not supported. " */, 164);
+                    _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, word + 1 * 33, 33);
+                    _SpiceLib.SIGERR(__text + 53688 /* "INVALID_INQUIRE" */, 15);
+                    _SpiceLib._CHKOUT_core(__text + 53512 /* "PRTRAP" */, 6);
                     return;
                 }
             }
@@ -247,14 +247,14 @@ public unsafe partial class Support
     private void _PRTRAP_scoped(byte* command, int command_len, int* tran)
     {
         // PRTRAP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRTRAP_core(command, command_len, tran);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

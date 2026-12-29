@@ -181,8 +181,8 @@ public unsafe partial class SpiceLib
         {
             reqcnt_value = INTMAX() / 2 + 1;
 
-            int _last1 = *nut;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *nut;
+            for (i = 1; i <= __last1; i += 1)
             {
                 utcst[i - 1] = Math.Max(1, utcst[i - 1] / 2);
             }

@@ -173,13 +173,13 @@ public unsafe partial class SpiceLib
         int get = 0;
         int put = 0;
         int incr = 0;
-        byte* _locals = _region.Start + 144248;
+        byte* __locals = _region.Start + 144248;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* temp = (double*)_locals;
+        double* temp = (double*)__locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
 
@@ -240,8 +240,8 @@ public unsafe partial class SpiceLib
             put = 2;
             get = 1;
 
-            int _last5 = n_value - 1;
-            for (i = 3; i <= _last5; i += 1)
+            int __last5 = n_value - 1;
+            for (i = 3; i <= __last5; i += 1)
             {
                 //
                 // First the upper left hand portion of the product.
@@ -303,14 +303,14 @@ public unsafe partial class SpiceLib
     private void _ZZRXR_scoped(double* matrix, int* n, double* output)
     {
         // ZZRXR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRXR_core(matrix, n, output);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

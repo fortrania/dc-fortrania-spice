@@ -88,211 +88,211 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int nlines = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3808];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3808];
+            __locals = __onStack;
         }
-        byte* tstrng = _locals + 176;
-        byte* kernel = _locals + 1936;
-        double* expdet = (double*)_locals;
+        byte* tstrng = __locals + 176;
+        byte* kernel = __locals + 1936;
+        double* expdet = (double*)__locals;
         double et = 0;
-        byte* _s1 = _locals + 3776;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 3776;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 459720 /* "F_UTC2ET" */, 8);
+        _TestUtil.TOPEN(__text + 459720 /* "F_UTC2ET" */, 8);
 
-        Assign(kernel, 80, _TestUtil.BEGDAT(_s1, 32), 32);
-        Assign(kernel + 1 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kernel + 2 * 80, 80, _text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
-        Assign(kernel + 3 * 80, 80, _text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
-        Assign(kernel + 4 * 80, 80, _text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
-        Assign(kernel + 5 * 80, 80, _text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
-        Assign(kernel + 6 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kernel + 7 * 80, 80, _text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
-        Assign(kernel + 8 * 80, 80, _text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
-        Assign(kernel + 9 * 80, 80, _text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
-        Assign(kernel + 10 * 80, 80, _text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
-        Assign(kernel + 11 * 80, 80, _text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
-        Assign(kernel + 12 * 80, 80, _text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
-        Assign(kernel + 13 * 80, 80, _text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
-        Assign(kernel + 14 * 80, 80, _text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
-        Assign(kernel + 15 * 80, 80, _text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
-        Assign(kernel + 16 * 80, 80, _text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
-        Assign(kernel + 17 * 80, 80, _text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
-        Assign(kernel + 18 * 80, 80, _text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
-        Assign(kernel + 19 * 80, 80, _text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
-        Assign(kernel + 20 * 80, 80, _text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
-        Assign(kernel + 21 * 80, 80, _text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
-        Assign(kernel + 22 * 80, 80, _text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
+        Assign(kernel, 80, _TestUtil.BEGDAT(__s1, 32), 32);
+        Assign(kernel + 1 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(kernel + 2 * 80, 80, __text + 174976 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
+        Assign(kernel + 3 * 80, 80, __text + 175016 /* "DELTET/K               =    1.657D-3" */, 36);
+        Assign(kernel + 4 * 80, 80, __text + 175056 /* "DELTET/EB              =    1.671D-2" */, 36);
+        Assign(kernel + 5 * 80, 80, __text + 175096 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
+        Assign(kernel + 6 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(kernel + 7 * 80, 80, __text + 175160 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
+        Assign(kernel + 8 * 80, 80, __text + 175208 /* "                           11,   @1972-JUL-1" */, 44);
+        Assign(kernel + 9 * 80, 80, __text + 175256 /* "                           12,   @1973-JAN-1" */, 44);
+        Assign(kernel + 10 * 80, 80, __text + 175304 /* "                           13,   @1974-JAN-1" */, 44);
+        Assign(kernel + 11 * 80, 80, __text + 175352 /* "                           14,   @1975-JAN-1" */, 44);
+        Assign(kernel + 12 * 80, 80, __text + 175400 /* "                           15,   @1976-JAN-1" */, 44);
+        Assign(kernel + 13 * 80, 80, __text + 175448 /* "                           16,   @1977-JAN-1" */, 44);
+        Assign(kernel + 14 * 80, 80, __text + 175496 /* "                           17,   @1978-JAN-1" */, 44);
+        Assign(kernel + 15 * 80, 80, __text + 175544 /* "                           18,   @1979-JAN-1" */, 44);
+        Assign(kernel + 16 * 80, 80, __text + 175592 /* "                           19,   @1980-JAN-1" */, 44);
+        Assign(kernel + 17 * 80, 80, __text + 175640 /* "                           20,   @1981-JUL-1" */, 44);
+        Assign(kernel + 18 * 80, 80, __text + 175688 /* "                           21,   @1982-JUL-1" */, 44);
+        Assign(kernel + 19 * 80, 80, __text + 175736 /* "                           22,   @1983-JUL-1" */, 44);
+        Assign(kernel + 20 * 80, 80, __text + 175784 /* "                           23,   @1985-JUL-1" */, 44);
+        Assign(kernel + 21 * 80, 80, __text + 175832 /* "                           24,   @1988-JAN-1" */, 44);
+        Assign(kernel + 22 * 80, 80, __text + 175880 /* "                           25,   @1990-JAN-1 )" */, 46);
 
         nlines = 23;
 
         _SpiceLib.CLPOOL();
-        _TestUtil.TSTTXT(_text + 175928 /* "testleap.ker" */, 12, kernel, 80, &nlines, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTTXT(__text + 175928 /* "testleap.ker" */, 12, kernel, 80, &nlines, Arg(&__i1, 1), Arg(&__i2, 0));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 459736 /* "Check that an exception is generated if an A.M. or P.M. is specified in the time string. " */, 89);
+        _TestUtil.TCASE(__text + 459736 /* "Check that an exception is generated if an A.M. or P.M. is specified in the time string. " */, 89);
 
-        Assign(tstrng, 80, _text + 459832 /* "1994 JAN 12 8:43 A.M." */, 21);
-
-        _SpiceLib.UTC2ET(tstrng, 80, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
-
-        _TestUtil.TCASE(_text + 459888 /* "Check that an exception is generated if a time zone is included as part of the string. " */, 87);
-
-        Assign(tstrng, 80, _text + 459976 /* "1994 JAN 12 8:43 PDT" */, 20);
+        Assign(tstrng, 80, __text + 459832 /* "1994 JAN 12 8:43 A.M." */, 21);
 
         _SpiceLib.UTC2ET(tstrng, 80, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 460000 /* "Check that an exception is generated if a time system is included in the time string. " */, 86);
+        _TestUtil.TCASE(__text + 459888 /* "Check that an exception is generated if a time zone is included as part of the string. " */, 87);
 
-        Assign(tstrng, 80, _text + 460088 /* "1994 JAN 12 8:43 TDT" */, 20);
+        Assign(tstrng, 80, __text + 459976 /* "1994 JAN 12 8:43 PDT" */, 20);
 
         _SpiceLib.UTC2ET(tstrng, 80, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 460112 /* "Make sure that when checking is enabled that an exception is generated when a component of the time string is out of range. " */, 124);
+        _TestUtil.TCASE(__text + 460000 /* "Check that an exception is generated if a time system is included in the time string. " */, 86);
 
-        Assign(tstrng, 80, _text + 373504 /* "1994 JAN 32 08:43:12" */, 20);
+        Assign(tstrng, 80, __text + 460088 /* "1994 JAN 12 8:43 TDT" */, 20);
 
-        _SpiceLib.TPARCH(_text + 399784 /* "YES" */, 3);
         _SpiceLib.UTC2ET(tstrng, 80, &et);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 460240 /* "Check UTC2ET against a collection of times for which the outcome has been computed and hardcoded in advance. " */, 109);
+        _TestUtil.TCASE(__text + 460112 /* "Make sure that when checking is enabled that an exception is generated when a component of the time string is out of range. " */, 124);
 
-        Assign(tstrng, 80, _text + 373664 /* " 1/9/1986 3:12:59.2" */, 19);
+        Assign(tstrng, 80, __text + 373504 /* "1994 JAN 32 08:43:12" */, 20);
+
+        _SpiceLib.TPARCH(__text + 399784 /* "YES" */, 3);
+        _SpiceLib.UTC2ET(tstrng, 80, &et);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 459856 /* "SPICE(INVALIDTIMESTRING)" */, 24, ok);
+
+        _TestUtil.TCASE(__text + 460240 /* "Check UTC2ET against a collection of times for which the outcome has been computed and hardcoded in advance. " */, 109);
+
+        Assign(tstrng, 80, __text + 373664 /* " 1/9/1986 3:12:59.2" */, 19);
         expdet[0] = -441103565.6158334;
 
-        Assign(tstrng + 1 * 80, 80, _text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
+        Assign(tstrng + 1 * 80, 80, __text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
         expdet[1] = -441103565.6158334;
 
-        Assign(tstrng + 2 * 80, 80, _text + 373712 /* "1 9 1986 3:12:59.2" */, 18);
+        Assign(tstrng + 2 * 80, 80, __text + 373712 /* "1 9 1986 3:12:59.2" */, 18);
         expdet[2] = -441103565.6158334;
 
-        Assign(tstrng + 3 * 80, 80, _text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
+        Assign(tstrng + 3 * 80, 80, __text + 373688 /* "9 JAN 1986 03:12:59.2" */, 21);
         expdet[3] = -441103565.6158334;
 
-        Assign(tstrng + 4 * 80, 80, _text + 373736 /* "2 jan 1991 3:00:12.2" */, 20);
+        Assign(tstrng + 4 * 80, 80, __text + 373736 /* "2 jan 1991 3:00:12.2" */, 20);
         expdet[4] = -283942730.6160449;
 
-        Assign(tstrng + 5 * 80, 80, _text + 373760 /* "2 JAN 1991 03:00:12.2" */, 21);
+        Assign(tstrng + 5 * 80, 80, __text + 373760 /* "2 JAN 1991 03:00:12.2" */, 21);
         expdet[5] = -283942730.6160449;
 
-        Assign(tstrng + 6 * 80, 80, _text + 373784 /* "1991 MAR 10 12:00:00" */, 20);
+        Assign(tstrng + 6 * 80, 80, __text + 373784 /* "1991 MAR 10 12:00:00" */, 20);
         expdet[6] = -278121542.81448925;
 
-        Assign(tstrng + 7 * 80, 80, _text + 373808 /* "10 MAR 1991 12:00:00" */, 20);
+        Assign(tstrng + 7 * 80, 80, __text + 373808 /* "10 MAR 1991 12:00:00" */, 20);
         expdet[7] = -278121542.81448925;
 
-        Assign(tstrng + 8 * 80, 80, _text + 373832 /* "1 March 1975 3:00" */, 17);
+        Assign(tstrng + 8 * 80, 80, __text + 373832 /* "1 March 1975 3:00" */, 17);
         expdet[8] = -783853153.8146169;
 
-        Assign(tstrng + 9 * 80, 80, _text + 373856 /* "1 MAR 1975 03:00:00" */, 19);
+        Assign(tstrng + 9 * 80, 80, __text + 373856 /* "1 MAR 1975 03:00:00" */, 19);
         expdet[9] = -783853153.8146169;
 
-        Assign(tstrng + 10 * 80, 80, _text + 373880 /* "2010 October 29 3:58" */, 20);
+        Assign(tstrng + 10 * 80, 80, __text + 373880 /* "2010 October 29 3:58" */, 20);
         expdet[10] = 341596737.18247914;
 
-        Assign(tstrng + 11 * 80, 80, _text + 373904 /* "29 OCT 2010 03:58:00" */, 20);
+        Assign(tstrng + 11 * 80, 80, __text + 373904 /* "29 OCT 2010 03:58:00" */, 20);
         expdet[11] = 341596737.18247914;
 
-        Assign(tstrng + 12 * 80, 80, _text + 453816 /* "dec 31 86 12" */, 12);
+        Assign(tstrng + 12 * 80, 80, __text + 453816 /* "dec 31 86 12" */, 12);
         expdet[12] = -410313544.8160908;
 
-        Assign(tstrng + 13 * 80, 80, _text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
+        Assign(tstrng + 13 * 80, 80, __text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
         expdet[13] = -410313544.8160908;
 
-        Assign(tstrng + 14 * 80, 80, _text + 373968 /* "86-365 // 12:00" */, 15);
+        Assign(tstrng + 14 * 80, 80, __text + 373968 /* "86-365 // 12:00" */, 15);
         expdet[14] = -410313544.8160908;
 
-        Assign(tstrng + 15 * 80, 80, _text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
+        Assign(tstrng + 15 * 80, 80, __text + 373944 /* "31 DEC 1986 12:00:00" */, 20);
         expdet[15] = -410313544.8160908;
 
-        Assign(tstrng + 16 * 80, 80, _text + 374056 /* "JD 2451545." */, 11);
+        Assign(tstrng + 16 * 80, 80, __text + 374056 /* "JD 2451545." */, 11);
         expdet[16] = 57.1839272823238;
 
-        Assign(tstrng + 17 * 80, 80, _text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
+        Assign(tstrng + 17 * 80, 80, __text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
         expdet[17] = 57.1839272823238;
 
-        Assign(tstrng + 18 * 80, 80, _text + 374096 /* "jd 2451545." */, 11);
+        Assign(tstrng + 18 * 80, 80, __text + 374096 /* "jd 2451545." */, 11);
         expdet[18] = 57.1839272823238;
 
-        Assign(tstrng + 19 * 80, 80, _text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
+        Assign(tstrng + 19 * 80, 80, __text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
         expdet[19] = 57.1839272823238;
 
-        Assign(tstrng + 20 * 80, 80, _text + 374112 /* "JD2451545." */, 10);
+        Assign(tstrng + 20 * 80, 80, __text + 374112 /* "JD2451545." */, 10);
         expdet[20] = 57.1839272823238;
 
-        Assign(tstrng + 21 * 80, 80, _text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
+        Assign(tstrng + 21 * 80, 80, __text + 374072 /* "1 JAN 2000 12:00:00" */, 19);
         expdet[21] = 57.1839272823238;
 
         for (i = 1; i <= 22; i += 1)
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 375000 /* "Test subcase #." */, 15);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 375000 /* "Test subcase #." */, 15);
             _TestUtil.TSTMSI(&i);
 
             _SpiceLib.UTC2ET(tstrng + (i - 1) * 80, 80, &et);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             if (i < 17)
             {
-                _TestUtil._CHCKSD_core(_text + 170712 /* "ET" */, 2, &et, _text + 3440 /* "~/" */, 2, &expdet[i - 1], Arg(&_d1, 1E-13), ok);
+                _TestUtil._CHCKSD_core(__text + 170712 /* "ET" */, 2, &et, __text + 3440 /* "~/" */, 2, &expdet[i - 1], Arg(&__d1, 1E-13), ok);
             }
             else
             {
-                _TestUtil._CHCKSD_core(_text + 170712 /* "ET" */, 2, &et, _text + 3440 /* "~/" */, 2, &expdet[i - 1], Arg(&_d1, 1E-11), ok);
+                _TestUtil._CHCKSD_core(__text + 170712 /* "ET" */, 2, &et, __text + 3440 /* "~/" */, 2, &expdet[i - 1], Arg(&__d1, 1E-11), ok);
             }
         }
 
-        _TestUtil.TCASE(_text + 460352 /* "Step accross a leapsecond making sure that ET has the expected behavior. " */, 73);
+        _TestUtil.TCASE(__text + 460352 /* "Step accross a leapsecond making sure that ET has the expected behavior. " */, 73);
 
-        Assign(tstrng, 80, _text + 374808 /* "31 DEC 1989 23:59:55.01" */, 23);
+        Assign(tstrng, 80, __text + 374808 /* "31 DEC 1989 23:59:55.01" */, 23);
         expdet[0] = -315575948.8060699;
 
-        Assign(tstrng + 1 * 80, 80, _text + 374832 /* "31 DEC 1989 23:59:56.02" */, 23);
+        Assign(tstrng + 1 * 80, 80, __text + 374832 /* "31 DEC 1989 23:59:56.02" */, 23);
         expdet[1] = -315575947.7960699;
 
-        Assign(tstrng + 2 * 80, 80, _text + 374856 /* "31 DEC 1989 23:59:57.03" */, 23);
+        Assign(tstrng + 2 * 80, 80, __text + 374856 /* "31 DEC 1989 23:59:57.03" */, 23);
         expdet[2] = -315575946.7860699;
 
-        Assign(tstrng + 3 * 80, 80, _text + 374880 /* "31 DEC 1989 23:59:58.04" */, 23);
+        Assign(tstrng + 3 * 80, 80, __text + 374880 /* "31 DEC 1989 23:59:58.04" */, 23);
         expdet[3] = -315575945.7760699;
 
-        Assign(tstrng + 4 * 80, 80, _text + 374904 /* "31 DEC 1989 23:59:59.05" */, 23);
+        Assign(tstrng + 4 * 80, 80, __text + 374904 /* "31 DEC 1989 23:59:59.05" */, 23);
         expdet[4] = -315575944.7660699;
 
-        Assign(tstrng + 5 * 80, 80, _text + 374928 /* "31 DEC 1989 23:59:60.06" */, 23);
+        Assign(tstrng + 5 * 80, 80, __text + 374928 /* "31 DEC 1989 23:59:60.06" */, 23);
         expdet[5] = -315575943.7560699;
 
-        Assign(tstrng + 6 * 80, 80, _text + 374952 /* "1  JAN 1990 00:00:00.07" */, 23);
+        Assign(tstrng + 6 * 80, 80, __text + 374952 /* "1  JAN 1990 00:00:00.07" */, 23);
         expdet[6] = -315575942.7460699;
 
-        Assign(tstrng + 7 * 80, 80, _text + 374976 /* "1  JAN 1990 00:00:01.08" */, 23);
+        Assign(tstrng + 7 * 80, 80, __text + 374976 /* "1  JAN 1990 00:00:01.08" */, 23);
         expdet[7] = -315575941.7360699;
 
         for (i = 1; i <= 8; i += 1)
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 375000 /* "Test subcase #." */, 15);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 375000 /* "Test subcase #." */, 15);
             _TestUtil.TSTMSI(&i);
 
             _SpiceLib.UTC2ET(tstrng + (i - 1) * 80, 80, &et);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 170712 /* "ET" */, 2, &et, _text + 3440 /* "~/" */, 2, &expdet[i - 1], Arg(&_d1, 1E-13), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 170712 /* "ET" */, 2, &et, __text + 3440 /* "~/" */, 2, &expdet[i - 1], Arg(&__d1, 1E-13), ok);
         }
 
-        _SpiceLib.TPARCH(_text + 378088 /* "NO" */, 2);
+        _SpiceLib.TPARCH(__text + 378088 /* "NO" */, 2);
         _TestUtil.T_SUCCESS(ok);
         return;
     }
@@ -301,14 +301,14 @@ public unsafe partial class TSpiceMain
     private void _F_UTC2ET_scoped(int* ok)
     {
         // F_UTC2ET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_UTC2ET_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

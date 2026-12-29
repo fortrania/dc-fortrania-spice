@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PUTDEV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(256);
-        byte* savdev = _state + 0;
-        Assign(savdev, 255, _text + 54544 /* "SCREEN" */, 6);
-        _state_PUTDEV = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(256);
+        byte* savdev = __state + 0;
+        Assign(savdev, 255, __text + 54544 /* "SCREEN" */, 6);
+        _state_PUTDEV = __state;
+        return __state;
     }
 
     // $Procedure PUTDEV ( Store Error Output Device Specification )
@@ -368,12 +368,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _state = _state_PUTDEV;
-        if (_state == null)
+        byte* __state = _state_PUTDEV;
+        if (__state == null)
         {
-            _state = _load_PUTDEV();
+            __state = _load_PUTDEV();
         }
-        byte* savdev = _state + 0;
+        byte* savdev = __state + 0;
 
         //
         // Executable Code:
@@ -387,12 +387,12 @@ public unsafe partial class SpiceLib
     // $Procedure GETDEV ( Get Error Output Device Specification )
     public void GETDEV(byte* device, int device_len)
     {
-        byte* _state = _state_PUTDEV;
-        if (_state == null)
+        byte* __state = _state_PUTDEV;
+        if (__state == null)
         {
-            _state = _load_PUTDEV();
+            __state = _load_PUTDEV();
         }
-        byte* savdev = _state + 0;
+        byte* savdev = __state + 0;
 
         // $ Abstract
         //

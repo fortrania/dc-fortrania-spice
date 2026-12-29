@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKVADR()
     {
-        byte* _state = _stateMemory.Allocate(2440);
-        _state_ZZEKVADR = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2440);
+        _state_ZZEKVADR = __state;
+        return __state;
     }
 
     // $Procedure  ZZEKVADR  ( Compute row vector address )
@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -321,44 +321,44 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 196456 /* "ZZEKVADR" */, 8);
+            CHKIN(__text + 196456 /* "ZZEKVADR" */, 8);
         }
 
         //
         // Never come here.
         //
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 196456 /* "ZZEKVADR" */, 8);
+        CHKOUT(__text + 196456 /* "ZZEKVADR" */, 8);
         return;
     }
 
     // $Procedure  ZZEKVSET  ( Row vector address calculation set-up )
     public void ZZEKVSET(int* njrs, int* bases)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxjrs = 200;
         const int jtcidx = 3;
         const int mxjoin = 10;
         const int jrcidx = 2;
         const int jscidx = 4;
-        byte* _state = _state_ZZEKVADR;
-        if (_state == null)
+        byte* __state = _state_ZZEKVADR;
+        if (__state == null)
         {
-            _state = _load_ZZEKVADR();
+            __state = _load_ZZEKVADR();
         }
-        int* addrss = (int*)(_state + 0);
-        int* begidx = (int*)(_state + 4);
-        int* i = (int*)(_state + 804);
-        int* j = (int*)(_state + 808);
-        int* maxrwv = (int*)(_state + 816);
-        int* nsv = (int*)(_state + 820);
-        int* ntabs = (int*)(_state + 824);
-        int* rbas = (int*)(_state + 832);
-        int* svbas = (int*)(_state + 1632);
-        int* svnjrs = (int*)(_state + 2432);
-        int* top = (int*)(_state + 2436);
-        int _i1 = 0;
+        int* addrss = (int*)(__state + 0);
+        int* begidx = (int*)(__state + 4);
+        int* i = (int*)(__state + 804);
+        int* j = (int*)(__state + 808);
+        int* maxrwv = (int*)(__state + 816);
+        int* nsv = (int*)(__state + 820);
+        int* ntabs = (int*)(__state + 824);
+        int* rbas = (int*)(__state + 832);
+        int* svbas = (int*)(__state + 1632);
+        int* svnjrs = (int*)(__state + 2432);
+        int* top = (int*)(__state + 2436);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int njrs_value = *njrs;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -522,7 +522,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 196472 /* "ZZEKVSET" */, 8);
+            CHKIN(__text + 196472 /* "ZZEKVSET" */, 8);
         }
 
         //
@@ -530,12 +530,12 @@ public unsafe partial class SpiceLib
         //
         if ((njrs_value < 1) || (njrs_value > mxjrs))
         {
-            SETMSG(_text + 196488 /* "Number of join row sets was #; valid range is 1:#" */, 49);
-            ERRINT(_text + 992 /* "#" */, 1, njrs);
+            SETMSG(__text + 196488 /* "Number of join row sets was #; valid range is 1:#" */, 49);
+            ERRINT(__text + 992 /* "#" */, 1, njrs);
             njrs_value = *njrs;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, mxjrs));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, mxjrs));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
             *addrss = addrss_value;
             *i = i_value;
             return;
@@ -547,20 +547,20 @@ public unsafe partial class SpiceLib
         ZZEKSTOP(top);
         top_value = *top;
 
-        int _last1 = njrs_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = njrs_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if ((bases[i_value - 1] < 0) || (bases[i_value - 1] > top_value))
             {
-                SETMSG(_text + 196544 /* "Base address # was #; valid range is 1:#" */, 40);
+                SETMSG(__text + 196544 /* "Base address # was #; valid range is 1:#" */, 40);
                 *i = i_value;
-                ERRINT(_text + 992 /* "#" */, 1, i);
+                ERRINT(__text + 992 /* "#" */, 1, i);
                 i_value = *i;
-                ERRINT(_text + 992 /* "#" */, 1, &bases[i_value - 1]);
-                ERRINT(_text + 992 /* "#" */, 1, top);
+                ERRINT(__text + 992 /* "#" */, 1, &bases[i_value - 1]);
+                ERRINT(__text + 992 /* "#" */, 1, top);
                 top_value = *top;
-                SIGERR(_text + 196592 /* "SPICE(BADADDRESS)" */, 17);
-                CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+                SIGERR(__text + 196592 /* "SPICE(BADADDRESS)" */, 17);
+                CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
                 *addrss = addrss_value;
                 *i = i_value;
                 return;
@@ -582,19 +582,19 @@ public unsafe partial class SpiceLib
 
         if ((ntabs_value < 1) || (ntabs_value > mxjoin))
         {
-            SETMSG(_text + 196616 /* "Table count for first join row set was #; valid range is 1:#" */, 60);
-            ERRINT(_text + 992 /* "#" */, 1, ntabs);
+            SETMSG(__text + 196616 /* "Table count for first join row set was #; valid range is 1:#" */, 60);
+            ERRINT(__text + 992 /* "#" */, 1, ntabs);
             ntabs_value = *ntabs;
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, mxjoin));
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, mxjoin));
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
             *addrss = addrss_value;
             *i = i_value;
             return;
         }
 
-        int _last2 = njrs_value;
-        for (i_value = 2; i_value <= _last2; i_value += 1)
+        int __last2 = njrs_value;
+        for (i_value = 2; i_value <= __last2; i_value += 1)
         {
             addrss_value = bases[i_value - 1] + jtcidx;
             *addrss = addrss_value;
@@ -604,16 +604,16 @@ public unsafe partial class SpiceLib
 
             if (j_value != ntabs_value)
             {
-                SETMSG(_text + 196680 /* "Join row set # contains # tables; first join row set contains # tables.  These counts are supposed to match." */, 108);
+                SETMSG(__text + 196680 /* "Join row set # contains # tables; first join row set contains # tables.  These counts are supposed to match." */, 108);
                 *i = i_value;
-                ERRINT(_text + 992 /* "#" */, 1, i);
+                ERRINT(__text + 992 /* "#" */, 1, i);
                 i_value = *i;
-                ERRINT(_text + 992 /* "#" */, 1, j);
+                ERRINT(__text + 992 /* "#" */, 1, j);
                 j_value = *j;
-                ERRINT(_text + 992 /* "#" */, 1, ntabs);
+                ERRINT(__text + 992 /* "#" */, 1, ntabs);
                 ntabs_value = *ntabs;
-                SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+                SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
                 *addrss = addrss_value;
                 *i = i_value;
                 return;
@@ -625,11 +625,11 @@ public unsafe partial class SpiceLib
         // These counts must be in range.  Save the start indices of
         // the row vectors in each join row set.
         //
-        CLEARI(Arg(&_i1, mxjrs), begidx);
+        CLEARI(Arg(&__i1, mxjrs), begidx);
         begidx[0] = 1;
 
-        int _last3 = njrs_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = njrs_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             addrss_value = bases[i_value - 1] + jrcidx;
             *addrss = addrss_value;
@@ -639,16 +639,16 @@ public unsafe partial class SpiceLib
 
             if ((j_value < 0) || (j_value > top_value))
             {
-                SETMSG(_text + 196792 /* "Join row set # has row count #; valid range is 0:#" */, 50);
+                SETMSG(__text + 196792 /* "Join row set # has row count #; valid range is 0:#" */, 50);
                 *i = i_value;
-                ERRINT(_text + 992 /* "#" */, 1, i);
+                ERRINT(__text + 992 /* "#" */, 1, i);
                 i_value = *i;
-                ERRINT(_text + 992 /* "#" */, 1, j);
+                ERRINT(__text + 992 /* "#" */, 1, j);
                 j_value = *j;
-                ERRINT(_text + 992 /* "#" */, 1, top);
+                ERRINT(__text + 992 /* "#" */, 1, top);
                 top_value = *top;
-                SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+                SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
                 *addrss = addrss_value;
                 *i = i_value;
                 return;
@@ -669,8 +669,8 @@ public unsafe partial class SpiceLib
         // Save the base addresses of the row vectors in each join row set.
         // Validate the segment vector counts while we're at it.
         //
-        int _last4 = njrs_value;
-        for (i_value = 1; i_value <= _last4; i_value += 1)
+        int __last4 = njrs_value;
+        for (i_value = 1; i_value <= __last4; i_value += 1)
         {
             addrss_value = bases[i_value - 1] + jscidx;
             *addrss = addrss_value;
@@ -680,16 +680,16 @@ public unsafe partial class SpiceLib
 
             if (nsv_value < 0)
             {
-                SETMSG(_text + 196848 /* "Join row set # has segment vector count #; count must be non-negative." */, 70);
+                SETMSG(__text + 196848 /* "Join row set # has segment vector count #; count must be non-negative." */, 70);
                 *i = i_value;
-                ERRINT(_text + 992 /* "#" */, 1, i);
+                ERRINT(__text + 992 /* "#" */, 1, i);
                 i_value = *i;
-                ERRINT(_text + 992 /* "#" */, 1, nsv);
+                ERRINT(__text + 992 /* "#" */, 1, nsv);
                 nsv_value = *nsv;
-                ERRINT(_text + 992 /* "#" */, 1, top);
+                ERRINT(__text + 992 /* "#" */, 1, top);
                 top_value = *top;
-                SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-                CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+                SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+                CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
                 *addrss = addrss_value;
                 *i = i_value;
                 return;
@@ -703,7 +703,7 @@ public unsafe partial class SpiceLib
         //
         *svnjrs = njrs_value;
 
-        CHKOUT(_text + 196472 /* "ZZEKVSET" */, 8);
+        CHKOUT(__text + 196472 /* "ZZEKVSET" */, 8);
         *addrss = addrss_value;
         *i = i_value;
         return;
@@ -712,22 +712,22 @@ public unsafe partial class SpiceLib
     // $Procedure  ZZEKVCAL  ( Row vector address calculation  )
     public void ZZEKVCAL(int* rwvidx, int* rwvbas, int* sgvbas)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZEKVADR;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZEKVADR;
+        if (__state == null)
         {
-            _state = _load_ZZEKVADR();
+            __state = _load_ZZEKVADR();
         }
-        int* begidx = (int*)(_state + 4);
-        int* jrsidx = (int*)(_state + 812);
-        int* maxrwv = (int*)(_state + 816);
-        int* ntabs = (int*)(_state + 824);
-        int* reloff = (int*)(_state + 828);
-        int* rbas = (int*)(_state + 832);
-        int* svbas = (int*)(_state + 1632);
-        int* svnjrs = (int*)(_state + 2432);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* begidx = (int*)(__state + 4);
+        int* jrsidx = (int*)(__state + 812);
+        int* maxrwv = (int*)(__state + 816);
+        int* ntabs = (int*)(__state + 824);
+        int* reloff = (int*)(__state + 828);
+        int* rbas = (int*)(__state + 832);
+        int* svbas = (int*)(__state + 1632);
+        int* svnjrs = (int*)(__state + 2432);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int rwvbas_value = *rwvbas;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -871,12 +871,12 @@ public unsafe partial class SpiceLib
         //
         if ((*rwvidx < 1) || (*rwvidx > *maxrwv))
         {
-            CHKIN(_text + 196920 /* "ZZEKVCAL" */, 8);
-            SETMSG(_text + 196936 /* "Row vector index was #; valid range is 0:#" */, 42);
-            ERRINT(_text + 992 /* "#" */, 1, rwvidx);
-            ERRINT(_text + 992 /* "#" */, 1, maxrwv);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 196920 /* "ZZEKVCAL" */, 8);
+            CHKIN(__text + 196920 /* "ZZEKVCAL" */, 8);
+            SETMSG(__text + 196936 /* "Row vector index was #; valid range is 0:#" */, 42);
+            ERRINT(__text + 992 /* "#" */, 1, rwvidx);
+            ERRINT(__text + 992 /* "#" */, 1, maxrwv);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 196920 /* "ZZEKVCAL" */, 8);
             *rwvbas = rwvbas_value;
             *jrsidx = jrsidx_value;
             *reloff = reloff_value;
@@ -907,7 +907,7 @@ public unsafe partial class SpiceLib
         // relative address of the segment vector is stored at the end of the
         // row vector.
         //
-        ZZEKSRD(Arg(&_i1, rwvbas_value + ntabs_value + 1), Arg(&_i2, rwvbas_value + ntabs_value + 1), sgvbas);
+        ZZEKSRD(Arg(&__i1, rwvbas_value + ntabs_value + 1), Arg(&__i2, rwvbas_value + ntabs_value + 1), sgvbas);
 
         *sgvbas = svbas[jrsidx_value - 1] + *sgvbas;
 

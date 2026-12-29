@@ -271,20 +271,20 @@ public unsafe partial class Support
         // SPICELIB functions.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double angtol = 0.001;
         double frac = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* qintrp = (double*)_locals;
-        double* qkeepf = (double*)(_locals + 32);
-        double* qkeepl = (double*)(_locals + 64);
-        double* qlneg = (double*)(_locals + 96);
-        double* qlinpt = (double*)(_locals + 128);
+        double* qintrp = (double*)__locals;
+        double* qkeepf = (double*)(__locals + 32);
+        double* qkeepl = (double*)(__locals + 64);
+        double* qlneg = (double*)(__locals + 96);
+        double* qlinpt = (double*)(__locals + 128);
         double angle = 0;
         double dist2 = 0;
         double dist2a = 0;
@@ -304,9 +304,9 @@ public unsafe partial class Support
         int right = 0;
         int skipit = 0;
         int fitok = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double sdntol_value = *sdntol;
         int nrec_value = *nrec;
@@ -322,7 +322,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 2064 /* "CK3SDN" */, 6);
+            _SpiceLib._CHKIN_core(__text + 2064 /* "CK3SDN" */, 6);
         }
 
         //
@@ -332,12 +332,12 @@ public unsafe partial class Support
         //
         if (nrec_value <= 0)
         {
-            _SpiceLib.SETMSG(_text + 2072 /* "The number of pointing records must be greater than zero. It was #." */, 67);
+            _SpiceLib.SETMSG(__text + 2072 /* "The number of pointing records must be greater than zero. It was #." */, 67);
             *nrec = nrec_value;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nrec);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nrec);
             nrec_value = *nrec;
-            _SpiceLib.SIGERR(_text + 2144 /* "SPICE(INVALIDNUMBEROFRECORDS)" */, 29);
-            _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+            _SpiceLib.SIGERR(__text + 2144 /* "SPICE(INVALIDNUMBEROFRECORDS)" */, 29);
+            _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -347,11 +347,11 @@ public unsafe partial class Support
         //
         if (nints_value <= 0)
         {
-            _SpiceLib.SETMSG(_text + 2176 /* "The number of interval starts must be greater than zero. It was #." */, 66);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nints);
+            _SpiceLib.SETMSG(__text + 2176 /* "The number of interval starts must be greater than zero. It was #." */, 66);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nints);
             nints_value = *nints;
-            _SpiceLib.SIGERR(_text + 2248 /* "SPICE(INVALIDNUMBEROFINTERVALS)" */, 31);
-            _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+            _SpiceLib.SIGERR(__text + 2248 /* "SPICE(INVALIDNUMBEROFINTERVALS)" */, 31);
+            _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -362,14 +362,14 @@ public unsafe partial class Support
         //
         if (nints_value > nrec_value)
         {
-            _SpiceLib.SETMSG(_text + 2280 /* "The number of interval starts, #, is not less than or equal to the number of records, #." */, 88);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nints);
+            _SpiceLib.SETMSG(__text + 2280 /* "The number of interval starts, #, is not less than or equal to the number of records, #." */, 88);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nints);
             nints_value = *nints;
             *nrec = nrec_value;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nrec);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nrec);
             nrec_value = *nrec;
-            _SpiceLib.SIGERR(_text + 2376 /* "SPICE(BUFFERSIZESMISMATCH)" */, 26);
-            _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+            _SpiceLib.SIGERR(__text + 2376 /* "SPICE(BUFFERSIZESMISMATCH)" */, 26);
+            _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -380,11 +380,11 @@ public unsafe partial class Support
         //
         if (sclkdp[0] != starts[0])
         {
-            _SpiceLib.SETMSG(_text + 2408 /* "The first interval start time, #, is not the same as the first record time, #." */, 78);
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &sclkdp[0]);
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &starts[0]);
-            _SpiceLib.SIGERR(_text + 2488 /* "SPICE(FIRSTRECORDMISMATCH)" */, 26);
-            _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+            _SpiceLib.SETMSG(__text + 2408 /* "The first interval start time, #, is not the same as the first record time, #." */, 78);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &sclkdp[0]);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &starts[0]);
+            _SpiceLib.SIGERR(__text + 2488 /* "SPICE(FIRSTRECORDMISMATCH)" */, 26);
+            _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -395,11 +395,11 @@ public unsafe partial class Support
         //
         if (sdntol_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 2520 /* "The down sampling tolerance must be a non-negative number. It was #." */, 68);
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, sdntol);
+            _SpiceLib.SETMSG(__text + 2520 /* "The down sampling tolerance must be a non-negative number. It was #." */, 68);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, sdntol);
             sdntol_value = *sdntol;
-            _SpiceLib.SIGERR(_text + 2592 /* "SPICE(BADDOWNSAMPLINGTOL)" */, 25);
-            _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+            _SpiceLib.SIGERR(__text + 2592 /* "SPICE(BADDOWNSAMPLINGTOL)" */, 25);
+            _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -419,8 +419,8 @@ public unsafe partial class Support
         //
         // Loop through interpolation intervals.
         //
-        int _last1 = nints_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nints_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Assign the index of the pointing record that matches the
@@ -447,7 +447,7 @@ public unsafe partial class Support
                 // First we find index of the pointing record that corresponds
                 // to the start of the next interval.
                 //
-                intnrf = _SpiceLib.BSRCHD(&starts[i + 1 - 1], Arg(&_i1, nrec_value - intcrf + 1), &sclkdp[intcrf - 1]);
+                intnrf = _SpiceLib.BSRCHD(&starts[i + 1 - 1], Arg(&__i1, nrec_value - intcrf + 1), &sclkdp[intcrf - 1]);
 
                 if (intnrf != 0)
                 {
@@ -471,11 +471,11 @@ public unsafe partial class Support
                     // been formed improperly for this to happen. Signal an
                     // error.
                     //
-                    _SpiceLib.SETMSG(_text + 2624 /* "Cannot find pointing record with time that matches the start time # (encoded SCLK ticks) of the interpolation interval number #." */, 128);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &starts[i + 1 - 1]);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, Arg(&_i1, i + 1));
-                    _SpiceLib.SIGERR(_text + 2760 /* "SPICE(INTERVALSTARTNOTFOUND)" */, 28);
-                    _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+                    _SpiceLib.SETMSG(__text + 2624 /* "Cannot find pointing record with time that matches the start time # (encoded SCLK ticks) of the interpolation interval number #." */, 128);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &starts[i + 1 - 1]);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, Arg(&__i1, i + 1));
+                    _SpiceLib.SIGERR(__text + 2760 /* "SPICE(INTERVALSTARTNOTFOUND)" */, 28);
+                    _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
                     *nrec = nrec_value;
                     return;
                 }
@@ -510,26 +510,26 @@ public unsafe partial class Support
                 // Unitize bracketing quaternions as QMINI seems to be
                 // very sensitive to that. :)
                 //
-                _SpiceLib.VHATG(&quats[keepf * 4 - 4], Arg(&_i1, 4), qkeepf);
-                _SpiceLib.VHATG(&quats[keepl * 4 - 4], Arg(&_i1, 4), qkeepl);
+                _SpiceLib.VHATG(&quats[keepf * 4 - 4], Arg(&__i1, 4), qkeepf);
+                _SpiceLib.VHATG(&quats[keepl * 4 - 4], Arg(&__i1, 4), qkeepl);
 
                 //
                 // Pick the closer of the right quaternion or its negative to
                 // QKEEPF for input into QMINI to ensure that QMINI does
                 // interpolation in the "shortest arc" direction.
                 //
-                _SpiceLib.VMINUG(qkeepl, Arg(&_i1, 4), qlneg);
+                _SpiceLib.VMINUG(qkeepl, Arg(&__i1, 4), qlneg);
 
-                dpos = _SpiceLib.VDISTG(qkeepl, qkeepf, Arg(&_i1, 4));
-                dneg = _SpiceLib.VDISTG(qlneg, qkeepf, Arg(&_i1, 4));
+                dpos = _SpiceLib.VDISTG(qkeepl, qkeepf, Arg(&__i1, 4));
+                dneg = _SpiceLib.VDISTG(qlneg, qkeepf, Arg(&__i1, 4));
 
                 if (dneg < dpos)
                 {
-                    _SpiceLib.MOVED(qlneg, Arg(&_i1, 4), qlinpt);
+                    _SpiceLib.MOVED(qlneg, Arg(&__i1, 4), qlinpt);
                 }
                 else
                 {
-                    _SpiceLib.MOVED(qkeepl, Arg(&_i1, 4), qlinpt);
+                    _SpiceLib.MOVED(qkeepl, Arg(&__i1, 4), qlinpt);
                 }
 
                 //
@@ -541,7 +541,7 @@ public unsafe partial class Support
                 //
                 cosval = qkeepf[0] * qlinpt[0] + _SpiceLib.VDOT(&qkeepf[1], &qlinpt[1]);
 
-                angle = Math.Acos(_SpiceLib.BRCKTD(&cosval, Arg(&_d1, -1.0), Arg(&_d2, 1.0))) * 2.0;
+                angle = Math.Acos(_SpiceLib.BRCKTD(&cosval, Arg(&__d1, -1.0), Arg(&__d2, 1.0))) * 2.0;
 
                 fitok = Math.Abs(_SpiceLib.PI() - angle) > angtol ? 1 : 0;
 
@@ -571,8 +571,8 @@ public unsafe partial class Support
                     }
                     else
                     {
-                        _SpiceLib.SIGERR(_text + 2792 /* "SPICE(CK3SDNBUG)" */, 16);
-                        _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+                        _SpiceLib.SIGERR(__text + 2792 /* "SPICE(CK3SDNBUG)" */, 16);
+                        _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
                         *nrec = nrec_value;
                         return;
                     }
@@ -626,8 +626,8 @@ public unsafe partial class Support
                         //
                         // Mark all records between fist and last with DPMAX.
                         //
-                        int _last2 = keepl - 1;
-                        for (j = keepf + 1; j <= _last2; j += 1)
+                        int __last2 = keepl - 1;
+                        for (j = keepf + 1; j <= __last2; j += 1)
                         {
                             sclkdp[j - 1] = _SpiceLib.DPMAX();
                             ndropd = ndropd + 1;
@@ -703,16 +703,16 @@ public unsafe partial class Support
             //
             for (i = 0; i <= 3; i += 1)
             {
-                int _last4 = nrec_value;
-                for (j = 1; j <= _last4; j += 1)
+                int __last4 = nrec_value;
+                for (j = 1; j <= __last4; j += 1)
                 {
                     dparr[j - 1] = quats[i + j * 4 - 4];
                 }
                 *nrec = nrec_value;
                 _SpiceLib.REORDD(intarr, nrec, dparr);
                 nrec_value = *nrec;
-                int _last5 = nrec_value;
-                for (j = 1; j <= _last5; j += 1)
+                int __last5 = nrec_value;
+                for (j = 1; j <= __last5; j += 1)
                 {
                     quats[i + j * 4 - 4] = dparr[j - 1];
                 }
@@ -726,16 +726,16 @@ public unsafe partial class Support
             {
                 for (i = 1; i <= 3; i += 1)
                 {
-                    int _last7 = nrec_value;
-                    for (j = 1; j <= _last7; j += 1)
+                    int __last7 = nrec_value;
+                    for (j = 1; j <= __last7; j += 1)
                     {
                         dparr[j - 1] = avvs[i + j * 3 - 4];
                     }
                     *nrec = nrec_value;
                     _SpiceLib.REORDD(intarr, nrec, dparr);
                     nrec_value = *nrec;
-                    int _last8 = nrec_value;
-                    for (j = 1; j <= _last8; j += 1)
+                    int __last8 = nrec_value;
+                    for (j = 1; j <= __last8; j += 1)
                     {
                         avvs[i + j * 3 - 4] = dparr[j - 1];
                     }
@@ -751,7 +751,7 @@ public unsafe partial class Support
         //
         // All done. Check out.
         //
-        _SpiceLib._CHKOUT_core(_text + 2064 /* "CK3SDN" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 2064 /* "CK3SDN" */, 6);
 
         *nrec = nrec_value;
         return;
@@ -761,14 +761,14 @@ public unsafe partial class Support
     private void _CK3SDN_scoped(double* sdntol, int* avflag, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts, double* dparr, int* intarr)
     {
         // CK3SDN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CK3SDN_core(sdntol, avflag, nrec, sclkdp, quats, avvs, nints, starts, dparr, intarr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

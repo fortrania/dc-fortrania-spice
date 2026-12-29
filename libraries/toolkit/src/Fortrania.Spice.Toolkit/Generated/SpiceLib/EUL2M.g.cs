@@ -480,14 +480,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 151232;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 151232;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* r1 = (double*)_locals;
+        double* r1 = (double*)__locals;
         int badax = 0;
 
         //
@@ -499,7 +499,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 56400 /* "EUL2M" */, 5);
+            _CHKIN_core(__text + 56400 /* "EUL2M" */, 5);
         }
 
         //
@@ -510,12 +510,12 @@ public unsafe partial class SpiceLib
 
         if (badax != 0)
         {
-            SETMSG(_text + 56408 /* "Axis numbers are #,  #,  #. " */, 28);
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis3);
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis2);
-            _ERRINT_core(_text + 992 /* "#" */, 1, axis1);
-            SIGERR(_text + 56440 /* "SPICE(BADAXISNUMBERS)" */, 21);
-            _CHKOUT_core(_text + 56400 /* "EUL2M" */, 5);
+            SETMSG(__text + 56408 /* "Axis numbers are #,  #,  #. " */, 28);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis3);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis2);
+            _ERRINT_core(__text + 992 /* "#" */, 1, axis1);
+            SIGERR(__text + 56440 /* "SPICE(BADAXISNUMBERS)" */, 21);
+            _CHKOUT_core(__text + 56400 /* "EUL2M" */, 5);
             return;
         }
 
@@ -526,7 +526,7 @@ public unsafe partial class SpiceLib
         _ROTMAT_core(r, angle2, axis2, r1);
         _ROTMAT_core(r1, angle3, axis3, r);
 
-        _CHKOUT_core(_text + 56400 /* "EUL2M" */, 5);
+        _CHKOUT_core(__text + 56400 /* "EUL2M" */, 5);
         return;
     }
 
@@ -534,14 +534,14 @@ public unsafe partial class SpiceLib
     private void _EUL2M_scoped(double* angle3, double* angle2, double* angle1, int* axis3, int* axis2, int* axis1, double* r)
     {
         // EUL2M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EUL2M_core(angle3, angle2, angle1, axis3, axis2, axis1, r);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

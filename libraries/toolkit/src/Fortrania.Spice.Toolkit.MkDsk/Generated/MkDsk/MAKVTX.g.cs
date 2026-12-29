@@ -176,7 +176,7 @@ public unsafe partial class MkDskMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
@@ -193,15 +193,15 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 416 /* "MAKVTX" */, 6);
+        _SpiceLib.CHKIN(__text + 416 /* "MAKVTX" */, 6);
 
         if (refval_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 424 /* "Reference value # must be non-negative." */, 39);
-            _SpiceLib.ERRDP(_text + 464 /* "#" */, 1, refval);
+            _SpiceLib.SETMSG(__text + 424 /* "Reference value # must be non-negative." */, 39);
+            _SpiceLib.ERRDP(__text + 464 /* "#" */, 1, refval);
             refval_value = *refval;
-            _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 416 /* "MAKVTX" */, 6);
+            _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 416 /* "MAKVTX" */, 6);
             return;
         }
 
@@ -240,15 +240,15 @@ public unsafe partial class MkDskMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 496 /* "Coordinate system code # is not recognized." */, 43);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, corsys);
+            _SpiceLib.SETMSG(__text + 496 /* "Coordinate system code # is not recognized." */, 43);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, corsys);
             corsys_value = *corsys;
-            _SpiceLib.SIGERR(_text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 416 /* "MAKVTX" */, 6);
+            _SpiceLib.SIGERR(__text + 544 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 416 /* "MAKVTX" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 416 /* "MAKVTX" */, 6);
+        _SpiceLib.CHKOUT(__text + 416 /* "MAKVTX" */, 6);
         return;
     }
 }

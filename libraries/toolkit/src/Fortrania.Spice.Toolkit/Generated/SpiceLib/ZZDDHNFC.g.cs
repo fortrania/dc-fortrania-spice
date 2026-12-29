@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDDHNFC()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        int* first = (int*)(_state + 36);
+        byte* __state = _stateMemory.Allocate(40);
+        int* first = (int*)(__state + 36);
         first[0] = 1;
-        _state_ZZDDHNFC = _state;
-        return _state;
+        _state_ZZDDHNFC = __state;
+        return __state;
     }
 
     // $Procedure ZZDDHNFC ( DDH, return native BFF format code )
@@ -184,25 +184,25 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numbff = 4;
-        byte* _state = _state_ZZDDHNFC;
-        if (_state == null)
+        byte* __state = _state_ZZDDHNFC;
+        if (__state == null)
         {
-            _state = _load_ZZDDHNFC();
+            __state = _load_ZZDDHNFC();
         }
-        byte* strbff = _state + 0;
-        int* savbff = (int*)(_state + 32);
-        int* first = (int*)(_state + 36);
-        byte* _locals = _region.Start + 141672;
+        byte* strbff = __state + 0;
+        int* savbff = (int*)(__state + 32);
+        int* first = (int*)(__state + 36);
+        byte* __locals = _region.Start + 141672;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int savbff_value = *savbff;
         int first_value = *first;
@@ -219,7 +219,7 @@ public unsafe partial class SpiceLib
 
         if (first_value != 0)
         {
-            _CHKIN_core(_text + 161768 /* "ZZDDHNFC" */, 8);
+            _CHKIN_core(__text + 161768 /* "ZZDDHNFC" */, 8);
 
             //
             // Populate STRBFF, the buffer that contains the labels
@@ -227,24 +227,24 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= numbff; i += 1)
             {
-                _ZZDDHGSD_core(_text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
+                _ZZDDHGSD_core(__text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
             }
 
             //
             // Fetch the native binary file format and determine its
             // integer code.
             //
-            ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
+            ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
             UCASE(tmpstr, 8, tmpstr, 8);
 
-            savbff_value = ISRCHC(tmpstr, 8, Arg(&_i1, numbff), strbff, 8);
+            savbff_value = ISRCHC(tmpstr, 8, Arg(&__i1, numbff), strbff, 8);
 
             if (savbff_value == 0)
             {
-                SETMSG(_text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
-                _ERRCH_core(_text + 992 /* "#" */, 1, tmpstr, 8);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 161768 /* "ZZDDHNFC" */, 8);
+                SETMSG(__text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
+                _ERRCH_core(__text + 992 /* "#" */, 1, tmpstr, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 161768 /* "ZZDDHNFC" */, 8);
                 *savbff = savbff_value;
                 *first = first_value;
                 return;
@@ -255,7 +255,7 @@ public unsafe partial class SpiceLib
             //
             first_value = 0;
 
-            _CHKOUT_core(_text + 161768 /* "ZZDDHNFC" */, 8);
+            _CHKOUT_core(__text + 161768 /* "ZZDDHNFC" */, 8);
         }
 
         *natbff = savbff_value;
@@ -269,14 +269,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHNFC_scoped(int* natbff)
     {
         // ZZDDHNFC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHNFC_core(natbff);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

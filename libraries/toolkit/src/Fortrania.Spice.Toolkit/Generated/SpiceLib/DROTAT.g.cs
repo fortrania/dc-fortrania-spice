@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DROTAT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* indexs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* indexs = (int*)(__state + 0);
         indexs[0] = 1;
         indexs[1] = 2;
         indexs[2] = 3;
         indexs[3] = 1;
         indexs[4] = 2;
-        _state_DROTAT = _state;
-        return _state;
+        _state_DROTAT = __state;
+        return __state;
     }
 
     // $Procedure DROTAT ( Derivative of a rotation matrix )
@@ -230,13 +230,13 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_DROTAT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_DROTAT;
+        if (__state == null)
         {
-            _state = _load_DROTAT();
+            __state = _load_DROTAT();
         }
-        int* indexs = (int*)(_state + 0);
+        int* indexs = (int*)(__state + 0);
         double s = 0;
         double c = 0;
         int i1 = 0;
@@ -251,12 +251,12 @@ public unsafe partial class SpiceLib
         //
         if ((iaxis_value > 3) || (iaxis_value < 1))
         {
-            CHKIN(_text + 39560 /* "DROTAT" */, 6);
-            SETMSG(_text + 39568 /* "The input axis is out of range.  Its value is #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, iaxis);
+            CHKIN(__text + 39560 /* "DROTAT" */, 6);
+            SETMSG(__text + 39568 /* "The input axis is out of range.  Its value is #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, iaxis);
             iaxis_value = *iaxis;
-            SIGERR(_text + 39624 /* "SPICE(BADAXIS)" */, 14);
-            CHKOUT(_text + 39560 /* "DROTAT" */, 6);
+            SIGERR(__text + 39624 /* "SPICE(BADAXIS)" */, 14);
+            CHKOUT(__text + 39560 /* "DROTAT" */, 6);
             return;
         }
 

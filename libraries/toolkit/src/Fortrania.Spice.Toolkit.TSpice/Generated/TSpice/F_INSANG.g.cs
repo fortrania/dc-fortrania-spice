@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_INSANG()
     {
-        byte* _state = _stateMemory.Allocate(1328);
-        double* zvec = (double*)(_state + 1256);
+        byte* __state = _stateMemory.Allocate(1328);
+        double* zvec = (double*)(__state + 1256);
         zvec[2] = 1.0;
-        _state_F_INSANG = _state;
-        return _state;
+        _state_F_INSANG = __state;
+        return __state;
     }
 
     // $Procedure F_INSANG ( INSANG tests )
@@ -159,60 +159,60 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         const double tight = 1E-09;
-        byte* _state = _state_F_INSANG;
-        if (_state == null)
+        byte* __state = _state_F_INSANG;
+        if (__state == null)
         {
-            _state = _load_F_INSANG();
+            __state = _load_F_INSANG();
         }
-        byte* title = _state + 0;
-        double* alpha = (double*)(_state + 320);
-        double* beta = (double*)(_state + 328);
-        double* gamma = (double*)(_state + 336);
-        double* dlat = (double*)(_state + 344);
-        double* dlon = (double*)(_state + 352);
-        double* e1 = (double*)(_state + 360);
-        double* e2 = (double*)(_state + 384);
-        double* e3 = (double*)(_state + 408);
-        double* lat = (double*)(_state + 432);
-        double* lon = (double*)(_state + 440);
-        double* origin = (double*)(_state + 448);
-        double* plane = (double*)(_state + 472);
-        double* plates = (double*)(_state + 504);
-        double* r = (double*)(_state + 720);
-        double* s = (double*)(_state + 728);
-        double* scale = (double*)(_state + 736);
-        double* sclplt = (double*)(_state + 744);
-        double* sclvtx = (double*)(_state + 960);
-        double* sides = (double*)(_state + 984);
-        double* tol = (double*)(_state + 1056);
-        double* v = (double*)(_state + 1064);
-        double* vertex = (double*)(_state + 1088);
-        double* vtemp = (double*)(_state + 1112);
-        double* xform = (double*)(_state + 1136);
-        double* xpt = (double*)(_state + 1208);
-        double* xxpt = (double*)(_state + 1232);
-        double* zvec = (double*)(_state + 1256);
-        int* i = (int*)(_state + 1280);
-        int* j = (int*)(_state + 1284);
-        int* k = (int*)(_state + 1288);
-        int* l = (int*)(_state + 1292);
-        int* m = (int*)(_state + 1296);
-        int* n = (int*)(_state + 1300);
-        int* nlat = (int*)(_state + 1304);
-        int* nlon = (int*)(_state + 1308);
-        int* nrad = (int*)(_state + 1312);
-        int* nscale = (int*)(_state + 1316);
-        int* nxpts = (int*)(_state + 1320);
-        int* found = (int*)(_state + 1324);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* title = __state + 0;
+        double* alpha = (double*)(__state + 320);
+        double* beta = (double*)(__state + 328);
+        double* gamma = (double*)(__state + 336);
+        double* dlat = (double*)(__state + 344);
+        double* dlon = (double*)(__state + 352);
+        double* e1 = (double*)(__state + 360);
+        double* e2 = (double*)(__state + 384);
+        double* e3 = (double*)(__state + 408);
+        double* lat = (double*)(__state + 432);
+        double* lon = (double*)(__state + 440);
+        double* origin = (double*)(__state + 448);
+        double* plane = (double*)(__state + 472);
+        double* plates = (double*)(__state + 504);
+        double* r = (double*)(__state + 720);
+        double* s = (double*)(__state + 728);
+        double* scale = (double*)(__state + 736);
+        double* sclplt = (double*)(__state + 744);
+        double* sclvtx = (double*)(__state + 960);
+        double* sides = (double*)(__state + 984);
+        double* tol = (double*)(__state + 1056);
+        double* v = (double*)(__state + 1064);
+        double* vertex = (double*)(__state + 1088);
+        double* vtemp = (double*)(__state + 1112);
+        double* xform = (double*)(__state + 1136);
+        double* xpt = (double*)(__state + 1208);
+        double* xxpt = (double*)(__state + 1232);
+        double* zvec = (double*)(__state + 1256);
+        int* i = (int*)(__state + 1280);
+        int* j = (int*)(__state + 1284);
+        int* k = (int*)(__state + 1288);
+        int* l = (int*)(__state + 1292);
+        int* m = (int*)(__state + 1296);
+        int* n = (int*)(__state + 1300);
+        int* nlat = (int*)(__state + 1304);
+        int* nlon = (int*)(__state + 1308);
+        int* nrad = (int*)(__state + 1312);
+        int* nscale = (int*)(__state + 1316);
+        int* nxpts = (int*)(__state + 1320);
+        int* found = (int*)(__state + 1324);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -242,7 +242,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.TOPEN(_text + 242448 /* "F_INSANG" */, 8);
+        _TestUtil.TOPEN(__text + 242448 /* "F_INSANG" */, 8);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -275,7 +275,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.TCASE(_text + 242464 /* "Simple intersection case." */, 25);
+        _TestUtil.TCASE(__text + 242464 /* "Simple intersection case." */, 25);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -288,10 +288,10 @@ public unsafe partial class TSpiceMain
         nrad_value = *nrad;
         nscale_value = *nscale;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), e1);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), e2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 4.0), Arg(&_d3, 10.0), e3);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 10.0), v);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), e1);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), e2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 4.0), Arg(&__d3, 10.0), e3);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 10.0), v);
 
         _SpiceLib.INSANG(v, e1, e2, e3, found, scale);
         *dlat = dlat_value;
@@ -305,7 +305,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -332,7 +332,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -350,7 +350,7 @@ public unsafe partial class TSpiceMain
         // Create a SPICELIB plane containing the plate defined
         // by E1, E2, E3.
         //
-        _SpiceLib.NVC2PL(zvec, Arg(&_d1, 10.0), plane);
+        _SpiceLib.NVC2PL(zvec, Arg(&__d1, 10.0), plane);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *i = i_value;
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -391,7 +391,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -416,7 +416,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -471,7 +471,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.TCASE(_text + 242496 /* "Simple non-intersection case." */, 29);
+        _TestUtil.TCASE(__text + 242496 /* "Simple non-intersection case." */, 29);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -487,7 +487,7 @@ public unsafe partial class TSpiceMain
         //
         // Use the edge vectors from the previous case. Update V.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 5.0), Arg(&_d3, 10.0), v);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 5.0), Arg(&__d3, 10.0), v);
 
         _SpiceLib.INSANG(v, e1, e2, e3, found, scale);
         *dlat = dlat_value;
@@ -501,7 +501,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -526,7 +526,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -558,7 +558,7 @@ public unsafe partial class TSpiceMain
         *beta = -(10.0 * _SpiceLib.RPD());
         *gamma = 70.0 * _SpiceLib.RPD();
 
-        _SpiceLib.EUL2M(gamma, beta, alpha, Arg(&_i1, 3), Arg(&_i2, 2), Arg(&_i3, 3), xform);
+        _SpiceLib.EUL2M(gamma, beta, alpha, Arg(&__i1, 3), Arg(&__i2, 2), Arg(&__i3, 3), xform);
 
         _SpiceLib.IDENT(xform);
 
@@ -568,23 +568,23 @@ public unsafe partial class TSpiceMain
         //
         //    Plate 1 is an acute triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plates[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plates[3]);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 4.0), Arg(&_d3, 0.0), &plates[6]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plates[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plates[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 4.0), Arg(&__d3, 0.0), &plates[6]);
 
         //
         // Plate 2 is a right triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plates[9]);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plates[12]);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 3.0), Arg(&_d3, 0.0), &plates[15]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plates[9]);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plates[12]);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 3.0), Arg(&__d3, 0.0), &plates[15]);
 
         //
         // Plate 3 is an obtuse triangle.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plates[18]);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &plates[21]);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &plates[24]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plates[18]);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), &plates[21]);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &plates[24]);
 
         //
         // Set parameters used for vertex placement.
@@ -602,23 +602,23 @@ public unsafe partial class TSpiceMain
         //
         nscale_value = 7;
 
-        int _last1 = *nlon;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nlon;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             *lon = (i_value - 1) * dlon_value;
 
-            int _last2 = nlat_value;
-            for (j_value = 0; j_value <= _last2; j_value += 1)
+            int __last2 = nlat_value;
+            for (j_value = 0; j_value <= __last2; j_value += 1)
             {
                 *lat = _SpiceLib.HALFPI() - (j_value * dlat_value);
 
-                int _last3 = nrad_value;
-                for (k_value = 1; k_value <= _last3; k_value += 1)
+                int __last3 = nrad_value;
+                for (k_value = 1; k_value <= __last3; k_value += 1)
                 {
                     *r = Pow(10.0, (k_value - 2));
 
-                    int _last4 = nscale_value;
-                    for (l_value = 1; l_value <= _last4; l_value += 1)
+                    int __last4 = nscale_value;
+                    for (l_value = 1; l_value <= __last4; l_value += 1)
                     {
                         *scale = Math.Pow(10.0, (20.0 * (double)(l_value - (nscale_value / 2))));
 
@@ -667,21 +667,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 242528 /* "I = #; J = #, K = #, L = #, M = #. Aim at plate's centroid." */, 59);
+                            Assign(title, 320, __text + 242528 /* "I = #; J = #, K = #, L = #, M = #. Aim at plate's centroid." */, 59);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -694,7 +694,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -732,7 +732,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 1.0), e1, Arg(&_d2, 1.0), e2, Arg(&_d3, 1.0), e3, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 1.0), e1, Arg(&__d2, 1.0), e2, Arg(&__d3, 1.0), e3, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -747,7 +747,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -811,7 +811,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -836,7 +836,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -863,7 +863,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -880,21 +880,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 242592 /* "I = #; J = #, K = #, L = #, M = #. Aim at interior point close to the E1-E2 side." */, 81);
+                            Assign(title, 320, __text + 242592 /* "I = #; J = #, K = #, L = #, M = #. Aim at interior point close to the E1-E2 side." */, 81);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -907,7 +907,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -945,7 +945,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), e1, Arg(&_d2, 0.5), e2, Arg(&_d3, 0.001), e3, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), e1, Arg(&__d2, 0.5), e2, Arg(&__d3, 0.001), e3, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -995,7 +995,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1024,7 +1024,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1049,7 +1049,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1092,7 +1092,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1109,21 +1109,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 242680 /* "I = #; J = #, K = #, L = #, M = #. Aim at exterior point close to the E1-E2 side." */, 81);
+                            Assign(title, 320, __text + 242680 /* "I = #; J = #, K = #, L = #, M = #. Aim at exterior point close to the E1-E2 side." */, 81);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -1136,7 +1136,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), e1, Arg(&_d2, 0.5), e2, Arg(&_d3, -0.001), e3, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), e1, Arg(&__d2, 0.5), e2, Arg(&__d3, -0.001), e3, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -1189,7 +1189,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1206,21 +1206,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 242768 /* "I = #; J = #, K = #, L = #, M = #. Aim at interior point close to the E1-E3 side." */, 81);
+                            Assign(title, 320, __text + 242768 /* "I = #; J = #, K = #, L = #, M = #. Aim at interior point close to the E1-E3 side." */, 81);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -1233,7 +1233,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1271,7 +1271,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), e1, Arg(&_d2, 0.5), e3, Arg(&_d3, 0.001), e2, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), e1, Arg(&__d2, 0.5), e3, Arg(&__d3, 0.001), e2, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -1286,7 +1286,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1321,7 +1321,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1350,7 +1350,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1375,7 +1375,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1418,7 +1418,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1435,21 +1435,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 242856 /* "I = #; J = #, K = #, L = #, M = #. Aim at exterior point close to the E1-E3 side." */, 81);
+                            Assign(title, 320, __text + 242856 /* "I = #; J = #, K = #, L = #, M = #. Aim at exterior point close to the E1-E3 side." */, 81);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -1462,7 +1462,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1500,7 +1500,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), e1, Arg(&_d2, 0.5), e3, Arg(&_d3, -0.001), e2, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), e1, Arg(&__d2, 0.5), e3, Arg(&__d3, -0.001), e2, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -1515,7 +1515,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1532,21 +1532,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 242944 /* "I = #; J = #, K = #, L = #, M = #. Aim at interior point close to the E2-E3 side." */, 81);
+                            Assign(title, 320, __text + 242944 /* "I = #; J = #, K = #, L = #, M = #. Aim at interior point close to the E2-E3 side." */, 81);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -1559,7 +1559,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1597,7 +1597,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), e2, Arg(&_d2, 0.5), e3, Arg(&_d3, 0.001), e1, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), e2, Arg(&__d2, 0.5), e3, Arg(&__d3, 0.001), e1, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -1612,7 +1612,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1647,7 +1647,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1676,7 +1676,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1701,7 +1701,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1744,7 +1744,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1761,21 +1761,21 @@ public unsafe partial class TSpiceMain
                             //
                             // --- Case: ------------------------------------------------------
                             //
-                            Assign(title, 320, _text + 243032 /* "I = #; J = #, K = #, L = #, M = #. Aim at exterior point close to the E2-E3 side." */, 81);
+                            Assign(title, 320, __text + 243032 /* "I = #; J = #, K = #, L = #, M = #. Aim at exterior point close to the E2-E3 side." */, 81);
                             *i = i_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                             j_value = *j;
                             *k = k_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                             k_value = *k;
                             *l = l_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, l, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, l, title, 320);
                             l_value = *l;
                             *m = m_value;
-                            _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                            _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                             m_value = *m;
                             *dlat = dlat_value;
                             *dlon = dlon_value;
@@ -1788,7 +1788,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1826,7 +1826,7 @@ public unsafe partial class TSpiceMain
                             nrad_value = *nrad;
                             nscale_value = *nscale;
 
-                            _SpiceLib.VLCOM3(Arg(&_d1, 0.5), e2, Arg(&_d2, 0.5), e3, Arg(&_d3, -0.001), e1, v);
+                            _SpiceLib.VLCOM3(Arg(&__d1, 0.5), e2, Arg(&__d2, 0.5), e3, Arg(&__d3, -0.001), e1, v);
 
                             _SpiceLib.INSANG(v, e1, e2, e3, found, s);
 
@@ -1841,7 +1841,7 @@ public unsafe partial class TSpiceMain
                             *nlat = nlat_value;
                             *nrad = nrad_value;
                             *nscale = nscale_value;
-                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1884,7 +1884,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.TCASE(_text + 243120 /* "Ray direction is zero vector." */, 29);
+        _TestUtil.TCASE(__text + 243120 /* "Ray direction is zero vector." */, 29);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -1897,10 +1897,10 @@ public unsafe partial class TSpiceMain
         nrad_value = *nrad;
         nscale_value = *nscale;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), e1);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), e2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 4.0), Arg(&_d3, 10.0), e3);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), v);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), e1);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), e2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 4.0), Arg(&__d3, 10.0), e3);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), v);
 
         _SpiceLib.INSANG(v, e1, e2, e3, found, scale);
         *dlat = dlat_value;
@@ -1914,7 +1914,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1939,7 +1939,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1967,7 +1967,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.TCASE(_text + 243152 /* "Edge vectors are linearly dependent." */, 36);
+        _TestUtil.TCASE(__text + 243152 /* "Edge vectors are linearly dependent." */, 36);
         dlat_value = *dlat;
         dlon_value = *dlon;
         i_value = *i;
@@ -1984,10 +1984,10 @@ public unsafe partial class TSpiceMain
         // Create independent edge vectors, but pass dependent
         // selections of the them to INSANG.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), e1);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), e2);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 4.0), Arg(&_d3, 10.0), e3);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 10.0), v);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), e1);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), e2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 4.0), Arg(&__d3, 10.0), e3);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 10.0), v);
 
         //
         // E2 = E1:
@@ -2004,7 +2004,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2029,7 +2029,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2053,7 +2053,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSD(_text + 243192 /* "SCALE" */, 5, scale, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 243192 /* "SCALE" */, 5, scale, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2082,7 +2082,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2107,7 +2107,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2131,7 +2131,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSD(_text + 243192 /* "SCALE" */, 5, scale, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 243192 /* "SCALE" */, 5, scale, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2160,7 +2160,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2185,7 +2185,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2209,7 +2209,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nrad = nrad_value;
         *nscale = nscale_value;
-        _TestUtil.CHCKSD(_text + 243192 /* "SCALE" */, 5, scale, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 243192 /* "SCALE" */, 5, scale, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;

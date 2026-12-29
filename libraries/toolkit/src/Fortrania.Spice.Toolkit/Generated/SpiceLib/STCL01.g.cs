@@ -236,17 +236,17 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int istyp1 = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[552];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[552];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
-        byte* _s1 = _locals + 256;
-        int _i1 = 0;
+        byte* errmsg = __locals;
+        byte* __s1 = __locals + 256;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -257,7 +257,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 127472 /* "STCL01" */, 6);
+            _CHKIN_core(__text + 127472 /* "STCL01" */, 6);
         }
 
         //
@@ -268,10 +268,10 @@ public unsafe partial class SpiceLib
 
         if (!(istyp1 != 0))
         {
-            SETMSG(Concat(_s1, 295).Add(_text + 127480 /* "File # is not type 1 star catalog file." */, 39).Add(errmsg, 256).End(&_i1), _i1);
-            _ERRCH_core(_text + 992 /* "#" */, 1, catfnm, catfnm_len);
-            SIGERR(_text + 127520 /* "SPICE(BADCATALOGFILE)" */, 21);
-            _CHKOUT_core(_text + 127472 /* "STCL01" */, 6);
+            SETMSG(Concat(__s1, 295).Add(__text + 127480 /* "File # is not type 1 star catalog file." */, 39).Add(errmsg, 256).End(&__i1), __i1);
+            _ERRCH_core(__text + 992 /* "#" */, 1, catfnm, catfnm_len);
+            SIGERR(__text + 127520 /* "SPICE(BADCATALOGFILE)" */, 21);
+            _CHKOUT_core(__text + 127472 /* "STCL01" */, 6);
             return;
         }
 
@@ -280,7 +280,7 @@ public unsafe partial class SpiceLib
         //
         EKLEF(catfnm, catfnm_len, handle);
 
-        _CHKOUT_core(_text + 127472 /* "STCL01" */, 6);
+        _CHKOUT_core(__text + 127472 /* "STCL01" */, 6);
         return;
     }
 
@@ -288,14 +288,14 @@ public unsafe partial class SpiceLib
     private void _STCL01_scoped(byte* catfnm, int catfnm_len, byte* tabnam, int tabnam_len, int* handle)
     {
         // STCL01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STCL01_core(catfnm, catfnm_len, tabnam, tabnam_len, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

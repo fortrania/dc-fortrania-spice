@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PHASEQ()
     {
-        byte* _state = _stateMemory.Allocate(168);
-        int* first = (int*)(_state + 164);
+        byte* __state = _stateMemory.Allocate(168);
+        int* first = (int*)(__state + 164);
         first[0] = 1;
-        _state_PHASEQ = _state;
-        return _state;
+        _state_PHASEQ = __state;
+        return __state;
     }
 
     // $Procedure PHASEQ ( Phase angle quantity between bodies centers )
@@ -593,39 +593,39 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_PHASEQ;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PHASEQ;
+        if (__state == null)
         {
-            _state = _load_PHASEQ();
+            __state = _load_PHASEQ();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svtarg = _state + 8;
-        int* svtgid = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* svctr2 = (int*)(_state + 52);
-        byte* svilmn = _state + 64;
-        int* svicde = (int*)(_state + 100);
-        int* svfnd2 = (int*)(_state + 104);
-        int* svctr3 = (int*)(_state + 108);
-        byte* svobsr = _state + 120;
-        int* svobsn = (int*)(_state + 156);
-        int* svfnd3 = (int*)(_state + 160);
-        int* first = (int*)(_state + 164);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svtarg = __state + 8;
+        int* svtgid = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* svctr2 = (int*)(__state + 52);
+        byte* svilmn = __state + 64;
+        int* svicde = (int*)(__state + 100);
+        int* svfnd2 = (int*)(__state + 104);
+        int* svctr3 = (int*)(__state + 108);
+        byte* svobsr = __state + 120;
+        int* svobsn = (int*)(__state + 156);
+        int* svfnd3 = (int*)(__state + 160);
+        int* first = (int*)(__state + 164);
         double phaseq = 0;
         int targ = 0;
         int illum = 0;
         int obs = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        int* attblk = (int*)_locals;
+        int* attblk = (int*)__locals;
         int fnd = 0;
-        byte* xbcorr = _locals + 60;
-        int _i1 = 0;
+        byte* xbcorr = __locals + 60;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         phaseq = 0.0;
@@ -639,7 +639,7 @@ public unsafe partial class SpiceLib
             return phaseq;
         }
 
-        _CHKIN_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+        _CHKIN_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
 
         //
         // Initialization.
@@ -663,10 +663,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+            SETMSG(__text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -675,10 +675,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 91192 /* "The illuminator, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 160);
-            _ERRCH_core(_text + 992 /* "#" */, 1, illmn, illmn_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+            SETMSG(__text + 91192 /* "The illuminator, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 160);
+            _ERRCH_core(__text + 992 /* "#" */, 1, illmn, illmn_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -687,10 +687,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+            SETMSG(__text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -699,7 +699,7 @@ public unsafe partial class SpiceLib
         // Squeeze all blanks out of the aberration correction
         // string; ensure the string is in upper case.
         //
-        LJUCRS(Arg(&_i1, 0), abcorr, abcorr_len, xbcorr, 32);
+        LJUCRS(Arg(&__i1, 0), abcorr, abcorr_len, xbcorr, 32);
 
         //
         // Check the aberration correction. If SPKEZR can't handle it,
@@ -709,7 +709,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+            _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -720,10 +720,10 @@ public unsafe partial class SpiceLib
         //
         if (attblk[4] != 0)
         {
-            SETMSG(_text + 91360 /* "Invalid aberration correction '#'. Phase angle geometry calculations currently restricted to reception cases." */, 109);
-            _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+            SETMSG(__text + 91360 /* "Invalid aberration correction '#'. Phase angle geometry calculations currently restricted to reception cases." */, 109);
+            _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -733,12 +733,12 @@ public unsafe partial class SpiceLib
         //
         if ((targ == obs) || (targ == illum) || (obs == illum))
         {
-            SETMSG(_text + 91472 /* "The observer, illuminator, and target must be distinct objects, but are not: OBSRVR = #, TARGET = #, are not: ILLMN= #." */, 119);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, illmn, illmn_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+            SETMSG(__text + 91472 /* "The observer, illuminator, and target must be distinct objects, but are not: OBSRVR = #, TARGET = #, are not: ILLMN= #." */, 119);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, illmn, illmn_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -751,7 +751,7 @@ public unsafe partial class SpiceLib
         //
         // All done.
         //
-        _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
+        _CHKOUT_core(__text + 91184 /* RNAME = "PHASEQ" */, 6);
         *first = first_value;
         return phaseq;
     }
@@ -760,14 +760,14 @@ public unsafe partial class SpiceLib
     private double _PHASEQ_scoped(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
         // PHASEQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PHASEQ_core(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

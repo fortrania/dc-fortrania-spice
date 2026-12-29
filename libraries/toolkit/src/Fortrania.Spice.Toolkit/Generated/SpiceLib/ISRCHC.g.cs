@@ -177,8 +177,8 @@ public unsafe partial class SpiceLib
         int i = 0;
         isrchc = 0;
 
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (IsEqual(array + (i - 1) * array_len, array_len, value, value_len))
             {

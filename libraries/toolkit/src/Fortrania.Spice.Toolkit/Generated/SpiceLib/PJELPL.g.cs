@@ -317,21 +317,21 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1160;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double @const = 0;
-        double* normal = (double*)(_locals + 24);
-        double* prjctr = (double*)(_locals + 48);
-        double* prjvc1 = (double*)(_locals + 72);
-        double* prjvc2 = (double*)(_locals + 96);
-        double* smajor = (double*)(_locals + 120);
-        double* sminor = (double*)(_locals + 144);
+        double* normal = (double*)(__locals + 24);
+        double* prjctr = (double*)(__locals + 48);
+        double* prjvc1 = (double*)(__locals + 72);
+        double* prjvc2 = (double*)(__locals + 96);
+        double* smajor = (double*)(__locals + 120);
+        double* sminor = (double*)(__locals + 144);
 
         //
         // Standard SPICE error handling.
@@ -342,7 +342,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 91592 /* "PJELPL" */, 6);
+            _CHKIN_core(__text + 91592 /* "PJELPL" */, 6);
         }
 
         //
@@ -420,7 +420,7 @@ public unsafe partial class SpiceLib
         //
         CGV2EL(prjctr, prjvc1, prjvc2, elout);
 
-        _CHKOUT_core(_text + 91592 /* "PJELPL" */, 6);
+        _CHKOUT_core(__text + 91592 /* "PJELPL" */, 6);
         return;
     }
 
@@ -428,14 +428,14 @@ public unsafe partial class SpiceLib
     private void _PJELPL_scoped(double* elin, double* plane, double* elout)
     {
         // PJELPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PJELPL_core(elin, plane, elout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

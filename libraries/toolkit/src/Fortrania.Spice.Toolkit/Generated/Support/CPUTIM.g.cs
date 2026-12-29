@@ -281,7 +281,7 @@ public unsafe partial class Support
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -292,7 +292,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 4696 /* "CPUTIM" */, 6);
+            _SpiceLib.CHKIN(__text + 4696 /* "CPUTIM" */, 6);
         }
 
         //
@@ -303,7 +303,7 @@ public unsafe partial class Support
         //
         // That's it.
         //
-        _SpiceLib.CHKOUT(_text + 4696 /* "CPUTIM" */, 6);
+        _SpiceLib.CHKOUT(__text + 4696 /* "CPUTIM" */, 6);
         return;
     }
 }

@@ -33,25 +33,25 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_META_2()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1856);
-        int* pass1 = (int*)(_state + 1848);
-        byte* margns = _state + 1512;
-        byte* keynam = _state + 1404;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1856);
+        int* pass1 = (int*)(__state + 1848);
+        byte* margns = __state + 1512;
+        byte* keynam = __state + 1404;
         pass1[0] = 1;
-        Assign(margns, 128, _text + 49744 /* "LEFT 1 RIGHT 75 " */, 16);
-        Assign(keynam, 6, _text + 1768 /* "1" */, 1);
-        Assign(keynam + 6, 6, _text + 38152 /* "2" */, 1);
-        Assign(keynam + 12, 6, _text + 38160 /* "3" */, 1);
-        Assign(keynam + 18, 6, _text + 38168 /* "4" */, 1);
-        Assign(keynam + 24, 6, _text + 38176 /* "5" */, 1);
-        Assign(keynam + 30, 6, _text + 38184 /* "6" */, 1);
-        Assign(keynam + 36, 6, _text + 38192 /* "7" */, 1);
-        Assign(keynam + 42, 6, _text + 38200 /* "8" */, 1);
-        Assign(keynam + 48, 6, _text + 37296 /* "9" */, 1);
-        Assign(keynam + 54, 6, _text + 49768 /* "10" */, 2);
-        _state_META_2 = _state;
-        return _state;
+        Assign(margns, 128, __text + 49744 /* "LEFT 1 RIGHT 75 " */, 16);
+        Assign(keynam, 6, __text + 1768 /* "1" */, 1);
+        Assign(keynam + 6, 6, __text + 38152 /* "2" */, 1);
+        Assign(keynam + 12, 6, __text + 38160 /* "3" */, 1);
+        Assign(keynam + 18, 6, __text + 38168 /* "4" */, 1);
+        Assign(keynam + 24, 6, __text + 38176 /* "5" */, 1);
+        Assign(keynam + 30, 6, __text + 38184 /* "6" */, 1);
+        Assign(keynam + 36, 6, __text + 38192 /* "7" */, 1);
+        Assign(keynam + 42, 6, __text + 38200 /* "8" */, 1);
+        Assign(keynam + 48, 6, __text + 37296 /* "9" */, 1);
+        Assign(keynam + 54, 6, __text + 49768 /* "10" */, 2);
+        _state_META_2 = __state;
+        return __state;
     }
 
     // $Procedure      META_2 ( Percy's interface to META_0 )
@@ -219,41 +219,41 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numkey = 10;
         const int namlen = 6;
         const int keylen = 32;
-        byte* _state = _state_META_2;
-        if (_state == null)
+        byte* __state = _state_META_2;
+        if (__state == null)
         {
-            _state = _load_META_2();
+            __state = _load_META_2();
         }
-        int* i = (int*)(_state + 0);
-        int* j = (int*)(_state + 4);
-        int* bscore = (int*)(_state + 8);
-        byte* thnwds = _state + 16;
-        int* sbeg = (int*)(_state + 240);
-        int* reason = (int*)(_state + 244);
-        int* cutoff = (int*)(_state + 248);
-        int* pssthn = (int*)(_state + 252);
-        int* m2code = (int*)(_state + 256);
-        int* score = (int*)(_state + 260);
-        byte* mode = _state + 264;
-        int* intrct = (int*)(_state + 280);
-        byte* tryit = _state + 288;
-        byte* kwords = _state + 888;
-        byte* keynam = _state + 1404;
-        int* b = (int*)(_state + 1464);
-        int* e = (int*)(_state + 1468);
-        byte* pick = _state + 1472;
-        int* fixit = (int*)(_state + 1504);
-        byte* margns = _state + 1512;
-        byte* style = _state + 1640;
-        byte* questn = _state + 1768;
-        int* pass1 = (int*)(_state + 1848);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int* i = (int*)(__state + 0);
+        int* j = (int*)(__state + 4);
+        int* bscore = (int*)(__state + 8);
+        byte* thnwds = __state + 16;
+        int* sbeg = (int*)(__state + 240);
+        int* reason = (int*)(__state + 244);
+        int* cutoff = (int*)(__state + 248);
+        int* pssthn = (int*)(__state + 252);
+        int* m2code = (int*)(__state + 256);
+        int* score = (int*)(__state + 260);
+        byte* mode = __state + 264;
+        int* intrct = (int*)(__state + 280);
+        byte* tryit = __state + 288;
+        byte* kwords = __state + 888;
+        byte* keynam = __state + 1404;
+        int* b = (int*)(__state + 1464);
+        int* e = (int*)(__state + 1468);
+        byte* pick = __state + 1472;
+        int* fixit = (int*)(__state + 1504);
+        byte* margns = __state + 1512;
+        byte* style = __state + 1640;
+        byte* questn = __state + 1768;
+        int* pass1 = (int*)(__state + 1848);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ntemps_value = *ntemps;
         int btemp_value = *btemp;
@@ -278,28 +278,28 @@ public unsafe partial class Support
         {
             pass1_value = 0;
 
-            _SpiceLib.SSIZEC(Arg(&_i1, 1), thnwds, 32);
-            _SpiceLib.SCARDC(Arg(&_i1, 0), thnwds, 32);
+            _SpiceLib.SSIZEC(Arg(&__i1, 1), thnwds, 32);
+            _SpiceLib.SCARDC(Arg(&__i1, 0), thnwds, 32);
 
-            _SpiceLib.SSIZEC(Arg(&_i1, numkey), kwords, 32);
-            _SpiceLib.SCARDC(Arg(&_i1, 0), kwords, 32);
+            _SpiceLib.SSIZEC(Arg(&__i1, numkey), kwords, 32);
+            _SpiceLib.SCARDC(Arg(&__i1, 0), kwords, 32);
 
             //
             // Determine if were in batch or interactive mode.
             //
             if (BATCH())
             {
-                Assign(mode, 16, _text + 49776 /* "BATCH" */, 5);
+                Assign(mode, 16, __text + 49776 /* "BATCH" */, 5);
             }
             else
             {
-                Assign(mode, 16, _text + 49784 /* "INTERACTIVE" */, 11);
+                Assign(mode, 16, __text + 49784 /* "INTERACTIVE" */, 11);
             }
         }
 
-        intrct_value = !IsEqual(mode, 16, _text + 49776 /* "BATCH" */, 5) ? 1 : 0;
+        intrct_value = !IsEqual(mode, 16, __text + 49776 /* "BATCH" */, 5) ? 1 : 0;
         Assign(style, 128, margns, 128);
-        _SpiceLib.SUFFIX(_text + 49800 /* "NEWLINE /cr VTAB /vt HARDSPACE , " */, 33, Arg(&_i1, 1), style, 128);
+        _SpiceLib.SUFFIX(__text + 49800 /* "NEWLINE /cr VTAB /vt HARDSPACE , " */, 33, Arg(&__i1, 1), style, 128);
 
         i_value = 0;
         bscore_value = -1;
@@ -311,8 +311,8 @@ public unsafe partial class Support
         // Look through the templates until we get a match or we
         // run out of templates to try.
         //
-        int _last1 = ntemps_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = ntemps_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             score_value = 0;
             Assign(temp, temp_len, temps + (i_value - 1) * temps_len, temps_len);
@@ -364,7 +364,7 @@ public unsafe partial class Support
 
         *m2code = m2code_value;
         *score = score_value;
-        M2GMCH(temp, temp_len, thnwds, 32, command, command_len, sbeg, Arg(&_i1, 1), cutoff, pssthn, m2code, score, error, error_len);
+        M2GMCH(temp, temp_len, thnwds, 32, command, command_len, sbeg, Arg(&__i1, 1), cutoff, pssthn, m2code, score, error, error_len);
         m2code_value = *m2code;
         score_value = *score;
 
@@ -383,20 +383,20 @@ public unsafe partial class Support
 
             Assign(tryit, 600, error, error_len);
 
-            _SpiceLib.PREFIX(_text + 49840 /* "Hmmmm.,,," */, 9, Arg(&_i1, 1), tryit, 600);
-            _SpiceLib.SUFFIX(_text + 49856 /* "/cr/cr I can repair this if you like." */, 37, Arg(&_i1, 0), tryit, 600);
+            _SpiceLib.PREFIX(__text + 49840 /* "Hmmmm.,,," */, 9, Arg(&__i1, 1), tryit, 600);
+            _SpiceLib.SUFFIX(__text + 49856 /* "/cr/cr I can repair this if you like." */, 37, Arg(&__i1, 0), tryit, 600);
 
-            var _writer1 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-            _io.Require(_writer1.End());
-            NICEIO_3(tryit, 600, Arg(&_i1, 6), style, 128);
-            var _writer2 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-            _io.Require(_writer2.End());
-            var _writer3 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-            _io.Require(_writer3.End());
-            var _writer4 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-            _io.Require(_writer4.End());
-            var _writer5 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-            _io.Require(_writer5.End());
+            var __writer1 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(__writer1.End());
+            NICEIO_3(tryit, 600, Arg(&__i1, 6), style, 128);
+            var __writer2 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(__writer2.End());
+            var __writer3 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(__writer3.End());
+            var __writer4 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(__writer4.End());
+            var __writer5 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(__writer5.End());
 
             M2RCVR(b, e, kwords, 32);
             b_value = *b;
@@ -404,7 +404,7 @@ public unsafe partial class Support
 
             if (_SpiceLib.CARDC(kwords, 32) == 1)
             {
-                Concat(questn, 80).Add(_text + 49896 /* "Should I change \"" */, 17).Add(command + b_value - 1, e_value - b_value + 1).Add(_text + 49920 /* "\" to \"" */, 6).Add(kwords + 6 * 32, _SpiceLib.RTRIM(kwords + 6 * 32, 32)).Add(_text + 49928 /* "\" ?" */, 3).Pad();
+                Concat(questn, 80).Add(__text + 49896 /* "Should I change \"" */, 17).Add(command + b_value - 1, e_value - b_value + 1).Add(__text + 49920 /* "\" to \"" */, 6).Add(kwords + 6 * 32, _SpiceLib.RTRIM(kwords + 6 * 32, 32)).Add(__text + 49928 /* "\" ?" */, 3).Pad();
                 *fixit = fixit_value;
                 CNFIRM_1(questn, _SpiceLib.RTRIM(questn, 80), fixit);
                 fixit_value = *fixit;
@@ -412,7 +412,7 @@ public unsafe partial class Support
             else
             {
                 *fixit = fixit_value;
-                CNFIRM_1(_text + 49936 /* "Should I fix it?" */, 16, fixit);
+                CNFIRM_1(__text + 49936 /* "Should I fix it?" */, 16, fixit);
                 fixit_value = *fixit;
             }
 
@@ -433,14 +433,14 @@ public unsafe partial class Support
 
                 if (_SpiceLib.CARDC(kwords, 32) > 1)
                 {
-                    int _last2 = _SpiceLib.CARDC(kwords, 32) - 4;
-                    for (i_value = 1; i_value <= _last2; i_value += 1)
+                    int __last2 = _SpiceLib.CARDC(kwords, 32) - 4;
+                    for (i_value = 1; i_value <= __last2; i_value += 1)
                     {
-                        var _writer6 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-                        _io.Require(_writer6.End());
+                        var __writer6 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                        _io.Require(__writer6.End());
                     }
 
-                    GETOPT_1(_text + 49960 /* "Which word did you mean?" */, 24, Arg(&_i1, _SpiceLib.CARDC(kwords, 32)), keynam, 6, Arg(&_i2, namlen), kwords + 6 * 32, 32, Arg(&_i3, keylen), kwords + 6 * 32, 32, pick, 32);
+                    GETOPT_1(__text + 49960 /* "Which word did you mean?" */, 24, Arg(&__i1, _SpiceLib.CARDC(kwords, 32)), keynam, 6, Arg(&__i2, namlen), kwords + 6 * 32, 32, Arg(&__i3, keylen), kwords + 6 * 32, 32, pick, 32);
                 }
                 else
                 {
@@ -454,16 +454,16 @@ public unsafe partial class Support
                 _SpiceLib.REPSUB(command, command_len, b, e, pick, 32, command, command_len);
                 b_value = *b;
                 e_value = *e;
-                _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), command, command_len, command, command_len);
-                var _writer7 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-                _writer7.Write(_text + 48 /* " " */, 1);
-                _io.Require(_writer7.End());
-                var _writer8 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-                _writer8.Write(_text + 48 /* " " */, 1);
-                _io.Require(_writer8.End());
-                NICEIO_3(command, command_len, Arg(&_i1, 6), style, 128);
-                var _writer9 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
-                _io.Require(_writer9.End());
+                _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), command, command_len, command, command_len);
+                var __writer7 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                __writer7.Write(__text + 48 /* " " */, 1);
+                _io.Require(__writer7.End());
+                var __writer8 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                __writer8.Write(__text + 48 /* " " */, 1);
+                _io.Require(__writer8.End());
+                NICEIO_3(command, command_len, Arg(&__i1, 6), style, 128);
+                var __writer9 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                _io.Require(__writer9.End());
 
                 //
                 // Look through the templates again until we get a match or we
@@ -473,16 +473,16 @@ public unsafe partial class Support
                 // there and simulate a circular list of templates so that
                 // we can examine all of them if necessary.
                 //
-                Assign(error, error_len, _text + 48 /* " " */, 1);
-                Assign(error + 1 * error_len, error_len, _text + 48 /* " " */, 1);
+                Assign(error, error_len, __text + 48 /* " " */, 1);
+                Assign(error + 1 * error_len, error_len, __text + 48 /* " " */, 1);
                 bscore_value = -1;
                 m2code_value = -1;
                 *cutoff = 72;
                 *reason = 1;
                 j_value = btemp_value - 1;
 
-                int _last3 = ntemps_value;
-                for (i_value = 1; i_value <= _last3; i_value += 1)
+                int __last3 = ntemps_value;
+                for (i_value = 1; i_value <= __last3; i_value += 1)
                 {
                     //
                     // Get the index of the next template to examine.
@@ -564,15 +564,15 @@ public unsafe partial class Support
         //
         Assign(temp, temp_len, temps + (btemp_value - 1) * temps_len, temps_len);
 
-        _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), temp, temp_len, temp, temp_len);
+        _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), temp, temp_len, temp, temp_len);
         PREPSN(temp, temp_len);
         PREPSN(error + 1 * error_len, error_len);
-        _SpiceLib.PREFIX(_text + 49992 /* "/cr/cr(-3:-3) " */, 14, Arg(&_i1, 1), error + 1 * error_len, error_len);
-        _SpiceLib.PREFIX(temp, temp_len, Arg(&_i1, 1), error + 1 * error_len, error_len);
-        _SpiceLib.PREFIX(_text + 50008 /* "/cr/cr(3:3) " */, 12, Arg(&_i1, 1), error + 1 * error_len, error_len);
-        _SpiceLib.PREFIX(_text + 50024 /* "a command with the following syntax:" */, 36, Arg(&_i1, 3), error + 1 * error_len, error_len);
-        _SpiceLib.PREFIX(_text + 50064 /* "I Believe you were trying to enter" */, 34, Arg(&_i1, 1), error + 1 * error_len, error_len);
-        _SpiceLib.PREFIX(_text + 50104 /* "META/2:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
+        _SpiceLib.PREFIX(__text + 49992 /* "/cr/cr(-3:-3) " */, 14, Arg(&__i1, 1), error + 1 * error_len, error_len);
+        _SpiceLib.PREFIX(temp, temp_len, Arg(&__i1, 1), error + 1 * error_len, error_len);
+        _SpiceLib.PREFIX(__text + 50008 /* "/cr/cr(3:3) " */, 12, Arg(&__i1, 1), error + 1 * error_len, error_len);
+        _SpiceLib.PREFIX(__text + 50024 /* "a command with the following syntax:" */, 36, Arg(&__i1, 3), error + 1 * error_len, error_len);
+        _SpiceLib.PREFIX(__text + 50064 /* "I Believe you were trying to enter" */, 34, Arg(&__i1, 1), error + 1 * error_len, error_len);
+        _SpiceLib.PREFIX(__text + 50104 /* "META/2:" */, 7, Arg(&__i1, 1), error + 1 * error_len, error_len);
 
         *btemp = btemp_value;
         *i = i_value;
@@ -590,14 +590,14 @@ public unsafe partial class Support
     private void _META_2_scoped(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
     {
         // META_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _META_2_core(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -607,12 +607,12 @@ public unsafe partial class Support
     //
     public void M2MARG(byte* temp, int temp_len)
     {
-        byte* _state = _state_META_2;
-        if (_state == null)
+        byte* __state = _state_META_2;
+        if (__state == null)
         {
-            _state = _load_META_2();
+            __state = _load_META_2();
         }
-        byte* margns = _state + 1512;
+        byte* margns = __state + 1512;
         Assign(margns, 128, temp, temp_len);
         return;
     }

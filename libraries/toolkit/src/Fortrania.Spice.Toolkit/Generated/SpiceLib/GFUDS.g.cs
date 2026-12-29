@@ -1115,7 +1115,7 @@ public unsafe partial class SpiceLib
         // Dummy variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwuds = 5;
         const int zzget = -1;
         const int gf_tol = 3;
@@ -1124,16 +1124,16 @@ public unsafe partial class SpiceLib
         const bool nobail = false;
         double tol = 0;
         int ok = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* rptpre = _locals;
-        byte* rptsuf = _locals + 2;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* rptpre = __locals;
+        byte* rptsuf = __locals + 2;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1143,18 +1143,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 71528 /* "GFUDS" */, 5);
+        _CHKIN_core(__text + 71528 /* "GFUDS" */, 5);
 
         //
         // Confirm minimum number of windows.
         //
         if (*nw < nwuds)
         {
-            SETMSG(_text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwuds));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 71528 /* "GFUDS" */, 5);
+            SETMSG(__text + 68568 /* "Workspace window count was #; count must be at least #." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwuds));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 71528 /* "GFUDS" */, 5);
             return;
         }
 
@@ -1163,22 +1163,22 @@ public unsafe partial class SpiceLib
         //
         if ((*mw < 2) || ODD(mw))
         {
-            SETMSG(_text + 70456 /* "Workspace window size was #; size must be at least 2 and an even value." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mw);
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 71528 /* "GFUDS" */, 5);
+            SETMSG(__text + 70456 /* "Workspace window size was #; size must be at least 2 and an even value." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mw);
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 71528 /* "GFUDS" */, 5);
             return;
         }
 
         //
         // Check the result window size.
         //
-        if ((SIZED(result) < 2) || ODD(Arg(&_i1, SIZED(result))))
+        if ((SIZED(result) < 2) || ODD(Arg(&__i1, SIZED(result))))
         {
-            SETMSG(_text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _CHKOUT_core(_text + 71528 /* "GFUDS" */, 5);
+            SETMSG(__text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _CHKOUT_core(__text + 71528 /* "GFUDS" */, 5);
             return;
         }
 
@@ -1190,7 +1190,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if no stored tolerance value.
@@ -1203,28 +1203,28 @@ public unsafe partial class SpiceLib
         //
         // Initialize the RESULT window to empty.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Call ZZGFRELX to do the event detection work.
         //
-        _ZZGFRELX_core((void*)(delegate*<object, double*, double*, void>)&_GFUDS_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFUDS_passes_GFREFN, this, udqdec, udqdec_target, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_GFUDS_passes_ZZGFUDLT, this, (delegate*<object, double*, double*, void>)udfuns, udfuns_target, relate, relate_len, refval, &tol, adjust, cnfine, mw, nw, work, Arg(&_i1, norpt ? 1 : 0), &_GFUDS_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFUDS_passes_GFREPU, this, &_GFUDS_passes_GFREPF, this, rptpre, 1, rptsuf, 1, Arg(&_i2, nobail ? 1 : 0), &_GFUDS_passes_GFBAIL, this, result);
+        _ZZGFRELX_core((void*)(delegate*<object, double*, double*, void>)&_GFUDS_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFUDS_passes_GFREFN, this, udqdec, udqdec_target, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_GFUDS_passes_ZZGFUDLT, this, (delegate*<object, double*, double*, void>)udfuns, udfuns_target, relate, relate_len, refval, &tol, adjust, cnfine, mw, nw, work, Arg(&__i1, norpt ? 1 : 0), &_GFUDS_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFUDS_passes_GFREPU, this, &_GFUDS_passes_GFREPF, this, rptpre, 1, rptsuf, 1, Arg(&__i2, nobail ? 1 : 0), &_GFUDS_passes_GFBAIL, this, result);
 
-        _CHKOUT_core(_text + 71528 /* "GFUDS" */, 5);
+        _CHKOUT_core(__text + 71528 /* "GFUDS" */, 5);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFUDS_scoped(void* udfuns, object udfuns_target, void* udqdec, object udqdec_target, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFUDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFUDS_core(udfuns, udfuns_target, udqdec, udqdec_target, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

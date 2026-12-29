@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HYPTOF()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
         first[0] = 1;
-        _state_HYPTOF = _state;
-        return _state;
+        _state_HYPTOF = __state;
+        return __state;
     }
 
     // $Procedure HYPTOF ( Hyperbolic time of flight )
@@ -221,14 +221,14 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_HYPTOF;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_HYPTOF;
+        if (__state == null)
         {
-            _state = _load_HYPTOF();
+            __state = _load_HYPTOF();
         }
-        double* maxlog = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
+        double* maxlog = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
         int count = 0;
         int mcount = 0;
         double m = 0;
@@ -238,7 +238,7 @@ public unsafe partial class SpiceLib
         double upper = 0;
         double diff = 0;
         double lastdf = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double ma_value = *ma;
         double ecc_value = *ecc;
@@ -257,7 +257,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 72040 /* "HYPTOF" */, 6);
+            CHKIN(__text + 72040 /* "HYPTOF" */, 6);
         }
 
         if (first_value != 0)
@@ -268,8 +268,8 @@ public unsafe partial class SpiceLib
 
         if (ecc_value < 1.0)
         {
-            SIGERR(_text + 53256 /* "SPICE(WRONGCONIC)" */, 17);
-            CHKOUT(_text + 72040 /* "HYPTOF" */, 6);
+            SIGERR(__text + 53256 /* "SPICE(WRONGCONIC)" */, 17);
+            CHKOUT(__text + 72040 /* "HYPTOF" */, 6);
             *maxlog = maxlog_value;
             *first = first_value;
             return;
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         if (ma_value == 0.0)
         {
             *f = 0.0;
-            CHKOUT(_text + 72040 /* "HYPTOF" */, 6);
+            CHKOUT(__text + 72040 /* "HYPTOF" */, 6);
             *maxlog = maxlog_value;
             *first = first_value;
             return;
@@ -388,7 +388,7 @@ public unsafe partial class SpiceLib
         //
         //
         lower = Math.Log((m / ecc_value) + Math.Sqrt(1.0 + Pow((m / ecc_value), 2)));
-        upper = Math.Min(DCBRT(Arg(&_d1, 6.0 * m / ecc_value)), maxlog_value - Math.Log(ecc_value));
+        upper = Math.Min(DCBRT(Arg(&__d1, 6.0 * m / ecc_value)), maxlog_value - Math.Log(ecc_value));
         upper = Math.Max(lower, upper);
 
         //
@@ -465,7 +465,7 @@ public unsafe partial class SpiceLib
             *f = middle;
         }
 
-        CHKOUT(_text + 72040 /* "HYPTOF" */, 6);
+        CHKOUT(__text + 72040 /* "HYPTOF" */, 6);
         *maxlog = maxlog_value;
         *first = first_value;
         return;

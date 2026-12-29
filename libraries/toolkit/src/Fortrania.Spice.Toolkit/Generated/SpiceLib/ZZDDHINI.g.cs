@@ -188,21 +188,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numamh = 4;
         const int numarc = 2;
         const int numbff = 4;
-        byte* _locals = _region.Start + 156624;
+        byte* __locals = _region.Start + 156624;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        byte* linstr = _locals;
-        byte* tmpstr = _locals + 36;
+        byte* linstr = __locals;
+        byte* tmpstr = __locals + 36;
         int i = 0;
         int done = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int natbff_value = *natbff;
 
@@ -220,34 +220,34 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= numamh; i += 1)
         {
-            _ZZDDHGSD_core(_text + 68936 /* "METHOD" */, 6, &i, stramh + (i - 1) * stramh_len, stramh_len);
+            _ZZDDHGSD_core(__text + 68936 /* "METHOD" */, 6, &i, stramh + (i - 1) * stramh_len, stramh_len);
         }
 
         for (i = 1; i <= numarc; i += 1)
         {
-            _ZZDDHGSD_core(_text + 61928 /* "ARCH" */, 4, &i, strarc + (i - 1) * strarc_len, strarc_len);
+            _ZZDDHGSD_core(__text + 61928 /* "ARCH" */, 4, &i, strarc + (i - 1) * strarc_len, strarc_len);
         }
 
         for (i = 1; i <= numbff; i += 1)
         {
-            _ZZDDHGSD_core(_text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * strbff_len, strbff_len);
+            _ZZDDHGSD_core(__text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * strbff_len, strbff_len);
         }
 
         //
         // Get the native binary file format.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, tmpstr, 8);
         UCASE(tmpstr, 8, tmpstr, 8);
 
-        natbff_value = ISRCHC(tmpstr, 8, Arg(&_i1, numbff), strbff, strbff_len);
+        natbff_value = ISRCHC(tmpstr, 8, Arg(&__i1, numbff), strbff, strbff_len);
 
         if (natbff_value == 0)
         {
-            _CHKIN_core(_text + 158376 /* "ZZDDHINI" */, 8);
-            SETMSG(_text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
-            _ERRCH_core(_text + 992 /* "#" */, 1, tmpstr, 8);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 158376 /* "ZZDDHINI" */, 8);
+            _CHKIN_core(__text + 158376 /* "ZZDDHINI" */, 8);
+            SETMSG(__text + 157024 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
+            _ERRCH_core(__text + 992 /* "#" */, 1, tmpstr, 8);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 158376 /* "ZZDDHINI" */, 8);
             *natbff = natbff_value;
             return;
         }
@@ -255,7 +255,7 @@ public unsafe partial class SpiceLib
         //
         // Now fetch the list of supported binary file formats.
         //
-        ZZPLATFM(_text + 158392 /* "READS_BFF" */, 9, linstr, 36);
+        ZZPLATFM(__text + 158392 /* "READS_BFF" */, 9, linstr, 36);
 
         //
         // Parse the wordlist that is sitting in LINSTR.
@@ -275,7 +275,7 @@ public unsafe partial class SpiceLib
             //
             // See if we're done.
             //
-            done = (i > numbff) || (IsEqual(tmpstr, 8, _text + 488 /* " " */, 1)) ? 1 : 0;
+            done = (i > numbff) || (IsEqual(tmpstr, 8, __text + 488 /* " " */, 1)) ? 1 : 0;
 
             //
             // If we're not done, then convert this string to the
@@ -283,7 +283,7 @@ public unsafe partial class SpiceLib
             //
             if (!(done != 0))
             {
-                supbff[i - 1] = ISRCHC(tmpstr, 8, Arg(&_i1, numbff), strbff, strbff_len);
+                supbff[i - 1] = ISRCHC(tmpstr, 8, Arg(&__i1, numbff), strbff, strbff_len);
 
                 //
                 // Check to see if the binary file format listed
@@ -291,11 +291,11 @@ public unsafe partial class SpiceLib
                 //
                 if (supbff[i - 1] == 0)
                 {
-                    _CHKIN_core(_text + 158376 /* "ZZDDHINI" */, 8);
-                    SETMSG(_text + 158408 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF.            " */, 130);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, tmpstr, 8);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 158376 /* "ZZDDHINI" */, 8);
+                    _CHKIN_core(__text + 158376 /* "ZZDDHINI" */, 8);
+                    SETMSG(__text + 158408 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF.            " */, 130);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, tmpstr, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 158376 /* "ZZDDHINI" */, 8);
                     *natbff = natbff_value;
                     return;
                 }
@@ -317,14 +317,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHINI_scoped(int* natbff, int* supbff, int* numsup, byte* stramh, int stramh_len, byte* strarc, int strarc_len, byte* strbff, int strbff_len)
     {
         // ZZDDHINI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHINI_core(natbff, supbff, numsup, stramh, stramh_len, strarc, strarc_len, strbff, strbff_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

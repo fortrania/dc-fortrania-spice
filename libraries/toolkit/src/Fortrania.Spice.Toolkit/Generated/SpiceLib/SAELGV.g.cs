@@ -272,23 +272,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 17280;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 17280;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* c = (double*)_locals;
-        double* eigval = (double*)(_locals + 32);
-        double* s = (double*)(_locals + 64);
+        double* c = (double*)__locals;
+        double* eigval = (double*)(__locals + 32);
+        double* s = (double*)(__locals + 64);
         double scale = 0;
-        double* tmpvc1 = (double*)(_locals + 96);
-        double* tmpvc2 = (double*)(_locals + 120);
+        double* tmpvc1 = (double*)(__locals + 96);
+        double* tmpvc2 = (double*)(__locals + 120);
         int i = 0;
         int major = 0;
         int minor = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 97888 /* "SAELGV" */, 6);
+            _CHKIN_core(__text + 97888 /* "SAELGV" */, 6);
         }
 
         //
@@ -450,8 +450,8 @@ public unsafe partial class SpiceLib
         //
         // Copy the input vectors.
         //
-        MOVED(vec1, Arg(&_i1, 3), tmpvc1);
-        MOVED(vec2, Arg(&_i1, 3), tmpvc2);
+        MOVED(vec1, Arg(&__i1, 3), tmpvc1);
+        MOVED(vec2, Arg(&__i1, 3), tmpvc2);
 
         //
         // Scale the vectors to try to prevent arithmetic unpleasantness.
@@ -462,10 +462,10 @@ public unsafe partial class SpiceLib
 
         if (scale == 0.0)
         {
-            CLEARD(Arg(&_i1, 3), smajor);
-            CLEARD(Arg(&_i1, 3), sminor);
+            CLEARD(Arg(&__i1, 3), smajor);
+            CLEARD(Arg(&__i1, 3), sminor);
 
-            _CHKOUT_core(_text + 97888 /* "SAELGV" */, 6);
+            _CHKOUT_core(__text + 97888 /* "SAELGV" */, 6);
             return;
         }
 
@@ -515,7 +515,7 @@ public unsafe partial class SpiceLib
         VSCLIP(&scale, smajor);
         VSCLIP(&scale, sminor);
 
-        _CHKOUT_core(_text + 97888 /* "SAELGV" */, 6);
+        _CHKOUT_core(__text + 97888 /* "SAELGV" */, 6);
         return;
     }
 
@@ -523,14 +523,14 @@ public unsafe partial class SpiceLib
     private void _SAELGV_scoped(double* vec1, double* vec2, double* smajor, double* sminor)
     {
         // SAELGV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SAELGV_core(vec1, vec2, smajor, sminor);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

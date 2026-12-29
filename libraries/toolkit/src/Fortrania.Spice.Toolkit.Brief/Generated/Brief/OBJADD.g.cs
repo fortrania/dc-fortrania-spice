@@ -66,7 +66,7 @@ public unsafe partial class BriefMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int allctd = 0;
         int count = 0;
@@ -76,7 +76,7 @@ public unsafe partial class BriefMain
         int next = 0;
         int size = 0;
         int used = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         size = _SpiceLib.SIZEI(objlis);
         allctd = _SpiceLib.CARDI(objlis);
         count = objlis[2];
@@ -89,11 +89,11 @@ public unsafe partial class BriefMain
         //
         if (used >= size)
         {
-            _SpiceLib.CHKIN(_text + 5936 /* "OBJADD" */, 6);
-            _SpiceLib.SETMSG(_text + 5944 /* "The object list already contains # objects. It is full. You will need to remove an object or increase the declared size of the object before another object can be added. " */, 170);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &count);
-            _SpiceLib.SIGERR(_text + 6120 /* "SPICE(OBJECTLISTFULL)" */, 21);
-            _SpiceLib.CHKOUT(_text + 5936 /* "OBJADD" */, 6);
+            _SpiceLib.CHKIN(__text + 5936 /* "OBJADD" */, 6);
+            _SpiceLib.SETMSG(__text + 5944 /* "The object list already contains # objects. It is full. You will need to remove an object or increase the declared size of the object before another object can be added. " */, 170);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &count);
+            _SpiceLib.SIGERR(__text + 6120 /* "SPICE(OBJECTLISTFULL)" */, 21);
+            _SpiceLib.CHKOUT(__text + 5936 /* "OBJADD" */, 6);
             return;
         }
 
@@ -120,8 +120,8 @@ public unsafe partial class BriefMain
 
             objlis[i + 5] = next;
 
-            int _last1 = mtasiz - 1;
-            for (j = 1; j <= _last1; j += 1)
+            int __last1 = mtasiz - 1;
+            for (j = 1; j <= __last1; j += 1)
             {
                 i = i + 1;
                 objlis[i + 5] = @object[j - 1];
@@ -130,7 +130,7 @@ public unsafe partial class BriefMain
             //
             // Adjust the cardinality of the object list.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, used + mtasiz), objlis);
+            _SpiceLib.SCARDI(Arg(&__i1, used + mtasiz), objlis);
             objlis[2] = objlis[2] + 1;
             return;
         }
@@ -150,8 +150,8 @@ public unsafe partial class BriefMain
                     obj[0] = i;
                     obj[1] = next;
 
-                    int _last2 = mtasiz - 1;
-                    for (j = 1; j <= _last2; j += 1)
+                    int __last2 = mtasiz - 1;
+                    for (j = 1; j <= __last2; j += 1)
                     {
                         i = i + 1;
                         objlis[i + 5] = @object[j - 1];
@@ -170,11 +170,11 @@ public unsafe partial class BriefMain
         // You are never supposed to be able to reach this
         // point in the code.  If you do, there's a bug somewhere.
         //
-        _SpiceLib.CHKIN(_text + 5936 /* "OBJADD" */, 6);
-        _SpiceLib.SETMSG(_text + 6144 /* "A serious error has occurred.  The object list is supposed to have room available in it, but no free areas were located.  The most likely cause is that the object list has been inadvertantly corrupted by some portion of your software.  The other possibility is that there is a bug in the SPICE code. " */, 300);
+        _SpiceLib.CHKIN(__text + 5936 /* "OBJADD" */, 6);
+        _SpiceLib.SETMSG(__text + 6144 /* "A serious error has occurred.  The object list is supposed to have room available in it, but no free areas were located.  The most likely cause is that the object list has been inadvertantly corrupted by some portion of your software.  The other possibility is that there is a bug in the SPICE code. " */, 300);
 
-        _SpiceLib.SIGERR(_text + 6448 /* "SPICE(BUG)" */, 10);
-        _SpiceLib.CHKOUT(_text + 5936 /* "OBJADD" */, 6);
+        _SpiceLib.SIGERR(__text + 6448 /* "SPICE(BUG)" */, 10);
+        _SpiceLib.CHKOUT(__text + 5936 /* "OBJADD" */, 6);
         return;
     }
 }

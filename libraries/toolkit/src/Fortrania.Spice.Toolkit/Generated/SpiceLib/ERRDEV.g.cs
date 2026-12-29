@@ -399,20 +399,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int filen = 255;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[896];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[896];
+            __locals = __onStack;
         }
-        byte* upnam = _locals;
-        byte* locnam = _locals + 255;
-        byte* upop = _locals + 510;
-        byte* locop = _locals + 513;
-        byte* _s1 = _locals + 516;
-        int _i1 = 0;
+        byte* upnam = __locals;
+        byte* locnam = __locals + 255;
+        byte* upop = __locals + 510;
+        byte* locop = __locals + 513;
+        byte* __s1 = __locals + 516;
+        int __i1 = 0;
 
         //
         // Initial Values:
@@ -422,7 +422,7 @@ public unsafe partial class SpiceLib
         // Executable Code:
         //
 
-        _CHKIN_core(_text + 54376 /* "ERRDEV" */, 6);
+        _CHKIN_core(__text + 54376 /* "ERRDEV" */, 6);
 
         //
         // We save the operation string as input, and get
@@ -432,11 +432,11 @@ public unsafe partial class SpiceLib
         LJUST(op, op_len, upop, 3);
         UCASE(upop, 3, upop, 3);
 
-        if (IsEqual(upop, 3, _text + 54176 /* "GET" */, 3))
+        if (IsEqual(upop, 3, __text + 54176 /* "GET" */, 3))
         {
             GETDEV(device, device_len);
         }
-        else if (IsEqual(upop, 3, _text + 54184 /* "SET" */, 3))
+        else if (IsEqual(upop, 3, __text + 54184 /* "SET" */, 3))
         {
             //
             // We want the reserved words to be in upper
@@ -451,15 +451,15 @@ public unsafe partial class SpiceLib
             {
                 Assign(locnam, 255, device, device_len);
 
-                SETMSG(Concat(_s1, 378).Add(_text + 54384 /* "ERRDEV:  Device name exceeds FILEN characters; device selection not updated. The first FILEN characters of the name were:  " */, 123).Add(locnam, 255).End(&_i1), _i1);
+                SETMSG(Concat(__s1, 378).Add(__text + 54384 /* "ERRDEV:  Device name exceeds FILEN characters; device selection not updated. The first FILEN characters of the name were:  " */, 123).Add(locnam, 255).End(&__i1), __i1);
 
-                SIGERR(_text + 54512 /* "SPICE(DEVICENAMETOOLONG)" */, 24);
+                SIGERR(__text + 54512 /* "SPICE(DEVICENAMETOOLONG)" */, 24);
 
-                _CHKOUT_core(_text + 54376 /* "ERRDEV" */, 6);
+                _CHKOUT_core(__text + 54376 /* "ERRDEV" */, 6);
                 return;
             }
 
-            if ((IsEqual(upnam, 255, _text + 54544 /* "SCREEN" */, 6)) || (IsEqual(upnam, 255, _text + 54552 /* "NULL" */, 4)))
+            if ((IsEqual(upnam, 255, __text + 54544 /* "SCREEN" */, 6)) || (IsEqual(upnam, 255, __text + 54552 /* "NULL" */, 4)))
             {
                 //
                 // Store upper case version of DEVICE:
@@ -484,12 +484,12 @@ public unsafe partial class SpiceLib
 
             Assign(locop, 3, op, op_len);
 
-            SETMSG(Concat(_s1, 65).Add(_text + 54560 /* "ERRDEV:  An invalid value of OP was supplied.  The value was: " */, 62).Add(locop, 3).End(&_i1), _i1);
+            SETMSG(Concat(__s1, 65).Add(__text + 54560 /* "ERRDEV:  An invalid value of OP was supplied.  The value was: " */, 62).Add(locop, 3).End(&__i1), __i1);
 
-            SIGERR(_text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
+            SIGERR(__text + 54352 /* "SPICE(INVALIDOPERATION)" */, 23);
         }
 
-        _CHKOUT_core(_text + 54376 /* "ERRDEV" */, 6);
+        _CHKOUT_core(__text + 54376 /* "ERRDEV" */, 6);
         return;
     }
 
@@ -497,14 +497,14 @@ public unsafe partial class SpiceLib
     private void _ERRDEV_scoped(byte* op, int op_len, byte* device, int device_len)
     {
         // ERRDEV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRDEV_core(op, op_len, device, device_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

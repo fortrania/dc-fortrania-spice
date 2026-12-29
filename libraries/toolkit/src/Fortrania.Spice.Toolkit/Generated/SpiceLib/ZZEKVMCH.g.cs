@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int cdscsz = 11;
         const int eq = 1;
@@ -324,26 +324,26 @@ public unsafe partial class SpiceLib
         const int maxstr = 1024;
         const int unlike = 8;
         int zzekvmch = 0;
-        byte* _locals = _region.Start + 131240;
+        byte* __locals = _region.Start + 131240;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2376];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2376];
+            __locals = __onStack;
         }
-        byte* cval = _locals + 328;
-        int* cldscs = (int*)_locals;
-        int* cmplen = (int*)(_locals + 88);
-        int* cvlen = (int*)(_locals + 96);
-        int* elts = (int*)(_locals + 104);
-        int* hans = (int*)(_locals + 112);
+        byte* cval = __locals + 328;
+        int* cldscs = (int*)__locals;
+        int* cmplen = (int*)(__locals + 88);
+        int* cvlen = (int*)(__locals + 96);
+        int* elts = (int*)(__locals + 104);
+        int* hans = (int*)(__locals + 112);
         int i = 0;
         int n = 0;
         int rel = 0;
-        int* rows = (int*)(_locals + 120);
-        int* sgdscs = (int*)(_locals + 128);
+        int* rows = (int*)(__locals + 120);
+        int* sgdscs = (int*)(__locals + 128);
         int found = 0;
-        int* @null = (int*)(_locals + 320);
-        int _i1 = 0;
+        int* @null = (int*)(__locals + 320);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncnstr_value = *ncnstr;
 
@@ -377,8 +377,8 @@ public unsafe partial class SpiceLib
                 hans[0] = lhans[n - 1];
                 hans[1] = rhans[n - 1];
 
-                MOVEI(&lsdscs[n * 24 - 24], Arg(&_i1, sdscsz), &sgdscs[0]);
-                MOVEI(&rsdscs[n * 24 - 24], Arg(&_i1, sdscsz), &sgdscs[24]);
+                MOVEI(&lsdscs[n * 24 - 24], Arg(&__i1, sdscsz), &sgdscs[0]);
+                MOVEI(&rsdscs[n * 24 - 24], Arg(&__i1, sdscsz), &sgdscs[24]);
 
                 rows[0] = lrows[n - 1];
                 rows[1] = rrows[n - 1];
@@ -386,8 +386,8 @@ public unsafe partial class SpiceLib
                 elts[0] = lelts[n - 1];
                 elts[1] = relts[n - 1];
 
-                MOVEI(&lcdscs[n * 11 - 11], Arg(&_i1, cdscsz), &cldscs[0]);
-                MOVEI(&rcdscs[n * 11 - 11], Arg(&_i1, cdscsz), &cldscs[11]);
+                MOVEI(&lcdscs[n * 11 - 11], Arg(&__i1, cdscsz), &cldscs[0]);
+                MOVEI(&rcdscs[n * 11 - 11], Arg(&__i1, cdscsz), &cldscs[11]);
 
                 rel = _ZZEKECMP_core(hans, sgdscs, cldscs, rows, elts);
 
@@ -427,14 +427,14 @@ public unsafe partial class SpiceLib
 
                         if (!(found != 0))
                         {
-                            _CHKIN_core(_text + 197104 /* "ZZEKVMCH" */, 8);
-                            SETMSG(_text + 197120 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.  Column entry  element was not found." */, 79);
-                            _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[i - 1]);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &rows[i - 1]);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &elts[i - 1]);
-                            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                            _CHKOUT_core(_text + 197104 /* "ZZEKVMCH" */, 8);
+                            _CHKIN_core(__text + 197104 /* "ZZEKVMCH" */, 8);
+                            SETMSG(__text + 197120 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.  Column entry  element was not found." */, 79);
+                            _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[i - 1]);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &rows[i - 1]);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &elts[i - 1]);
+                            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                            _CHKOUT_core(__text + 197104 /* "ZZEKVMCH" */, 8);
                             return zzekvmch != 0;
                         }
 
@@ -448,7 +448,7 @@ public unsafe partial class SpiceLib
                         }
                     }
 
-                    zzekvmch = MATCHI(cval, cmplen[0], cval + 1 * 1024, cmplen[1], _text + 600 /* WSTR = "*" */, 1, _text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
+                    zzekvmch = MATCHI(cval, cmplen[0], cval + 1 * 1024, cmplen[1], __text + 600 /* WSTR = "*" */, 1, __text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
                 }
                 else if ((ops[n - 1] == unlike) && (cldscs[1] == chr))
                 {
@@ -458,14 +458,14 @@ public unsafe partial class SpiceLib
 
                         if (!(found != 0))
                         {
-                            _CHKIN_core(_text + 197104 /* "ZZEKVMCH" */, 8);
-                            SETMSG(_text + 197120 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.  Column entry  element was not found." */, 79);
-                            _ERRHAN_core(_text + 992 /* "#" */, 1, &hans[i - 1]);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &rows[i - 1]);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &elts[i - 1]);
-                            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-                            _CHKOUT_core(_text + 197104 /* "ZZEKVMCH" */, 8);
+                            _CHKIN_core(__text + 197104 /* "ZZEKVMCH" */, 8);
+                            SETMSG(__text + 197120 /* "EK = #; COLIDX = #; ROW = #; ELTIDX  = #.  Column entry  element was not found." */, 79);
+                            _ERRHAN_core(__text + 992 /* "#" */, 1, &hans[i - 1]);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &cldscs[i * 11 - 3]);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &rows[i - 1]);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &elts[i - 1]);
+                            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                            _CHKOUT_core(__text + 197104 /* "ZZEKVMCH" */, 8);
                             return zzekvmch != 0;
                         }
 
@@ -479,7 +479,7 @@ public unsafe partial class SpiceLib
                         }
                     }
 
-                    zzekvmch = !MATCHI(cval, cmplen[0], cval + 1 * 1024, cmplen[1], _text + 600 /* WSTR = "*" */, 1, _text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
+                    zzekvmch = !MATCHI(cval, cmplen[0], cval + 1 * 1024, cmplen[1], __text + 600 /* WSTR = "*" */, 1, __text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
                 }
                 else
                 {
@@ -488,11 +488,11 @@ public unsafe partial class SpiceLib
                     //
                     zzekvmch = 0;
 
-                    _CHKIN_core(_text + 197104 /* "ZZEKVMCH" */, 8);
-                    SETMSG(_text + 190136 /* "The relational operator # was not recognized." */, 45);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &ops[n - 1]);
-                    SIGERR(_text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
-                    _CHKOUT_core(_text + 197104 /* "ZZEKVMCH" */, 8);
+                    _CHKIN_core(__text + 197104 /* "ZZEKVMCH" */, 8);
+                    SETMSG(__text + 190136 /* "The relational operator # was not recognized." */, 45);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &ops[n - 1]);
+                    SIGERR(__text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
+                    _CHKOUT_core(__text + 197104 /* "ZZEKVMCH" */, 8);
                     return zzekvmch != 0;
                 }
             }
@@ -511,14 +511,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKVMCH_scoped(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
         // ZZEKVMCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKVMCH_core(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

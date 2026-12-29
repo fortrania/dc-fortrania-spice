@@ -235,8 +235,8 @@ public unsafe partial class SpiceLib
         //
         v1max = 0.0;
 
-        int _last1 = ndim_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ndim_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (Math.Abs(v1[i - 1]) > v1max)
             {
@@ -258,8 +258,8 @@ public unsafe partial class SpiceLib
         {
             vnormg = 0.0;
 
-            int _last2 = ndim_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = ndim_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 a = v1[i - 1] / v1max;
                 vnormg = vnormg + a * a;

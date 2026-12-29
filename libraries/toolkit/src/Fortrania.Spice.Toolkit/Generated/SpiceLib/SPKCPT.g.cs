@@ -1076,16 +1076,16 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double trgepc = 0;
-        byte* _locals = _region.Start + 912;
+        byte* __locals = _region.Start + 912;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* trgsta = (double*)_locals;
-        int _i1 = 0;
+        double* trgsta = (double*)__locals;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1095,14 +1095,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 111416 /* "SPKCPT" */, 6);
+        _CHKIN_core(__text + 111416 /* "SPKCPT" */, 6);
 
         //
         // Create a state vector for the target. The velocity
         // portion of the state is zero.
         //
         VEQU(trgpos, trgsta);
-        CLEARD(Arg(&_i1, 3), &trgsta[3]);
+        CLEARD(Arg(&__i1, 3), &trgsta[3]);
 
         //
         // Set the target epoch; the value is arbitrary, since
@@ -1112,7 +1112,7 @@ public unsafe partial class SpiceLib
 
         _SPKCVT_core(trgsta, &trgepc, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
 
-        _CHKOUT_core(_text + 111416 /* "SPKCPT" */, 6);
+        _CHKOUT_core(__text + 111416 /* "SPKCPT" */, 6);
         return;
     }
 
@@ -1120,14 +1120,14 @@ public unsafe partial class SpiceLib
     private void _SPKCPT_scoped(double* trgpos, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
     {
         // SPKCPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKCPT_core(trgpos, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

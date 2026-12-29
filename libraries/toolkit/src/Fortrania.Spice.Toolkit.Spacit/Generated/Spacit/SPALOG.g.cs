@@ -176,19 +176,19 @@ public unsafe partial class SpacitMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int stdout = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[464];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[464];
+            __locals = __onStack;
         }
-        byte* logfnm = _locals;
-        byte* line = _locals + 128;
-        byte* prmpt = _locals + 383;
+        byte* logfnm = __locals;
+        byte* line = __locals + 128;
+        byte* prmpt = __locals + 383;
         int fileok = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int logfil_value = *logfil;
 
@@ -202,19 +202,19 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 2488 /* "SPALOG" */, 6);
+            _SpiceLib.CHKIN(__text + 2488 /* "SPALOG" */, 6);
         }
 
         //
         // Get the filename.
         //
         fileok = 0;
-        Assign(prmpt, 80, _text + 2496 /* "   Log file: " */, 13);
-        _Support.GETFNM_1(prmpt, 80, _text + 1296 /* "NEW" */, 3, logfnm, 128, &fileok);
+        Assign(prmpt, 80, __text + 2496 /* "   Log file: " */, 13);
+        _Support.GETFNM_1(prmpt, 80, __text + 1296 /* "NEW" */, 3, logfnm, 128, &fileok);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 2488 /* "SPALOG" */, 6);
+            _SpiceLib.CHKOUT(__text + 2488 /* "SPALOG" */, 6);
             *logfil = logfil_value;
             return;
         }
@@ -226,10 +226,10 @@ public unsafe partial class SpacitMain
             // a message to that effect and go get the next
             // option.
             //
-            _SpiceLib.SETMSG(_text + 2512 /* "A log file with the name '#' has already been opened. Only one log file is allowed per SPACIT session." */, 102);
-            _SpiceLib.ERRFNM(_text + 656 /* "#" */, 1, loglun);
-            _SpiceLib.SIGERR(_text + 2616 /* "SPACIT(LOGFILEISOPEN)" */, 21);
-            _SpiceLib.CHKOUT(_text + 2488 /* "SPALOG" */, 6);
+            _SpiceLib.SETMSG(__text + 2512 /* "A log file with the name '#' has already been opened. Only one log file is allowed per SPACIT session." */, 102);
+            _SpiceLib.ERRFNM(__text + 656 /* "#" */, 1, loglun);
+            _SpiceLib.SIGERR(__text + 2616 /* "SPACIT(LOGFILEISOPEN)" */, 21);
+            _SpiceLib.CHKOUT(__text + 2488 /* "SPALOG" */, 6);
             *logfil = logfil_value;
             return;
         }
@@ -242,25 +242,25 @@ public unsafe partial class SpacitMain
         if (_SpiceLib.FAILED())
         {
             logfil_value = 0;
-            _SpiceLib.CHKOUT(_text + 2488 /* "SPALOG" */, 6);
+            _SpiceLib.CHKOUT(__text + 2488 /* "SPALOG" */, 6);
             *logfil = logfil_value;
             return;
         }
 
         logfil_value = 1;
 
-        Assign(line, 255, _text + 2640 /* "   Opening log file: #" */, 22);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, logfnm, 128, line, 255);
+        Assign(line, 255, __text + 2640 /* "   Opening log file: #" */, 22);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, logfnm, 128, line, 255);
 
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
 
-        Assign(line, 255, _text + 2664 /* "   The log file '#' was opened successfully." */, 44);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, logfnm, 128, line, 255);
+        Assign(line, 255, __text + 2664 /* "   The log file '#' was opened successfully." */, 44);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, logfnm, 128, line, 255);
 
-        _SpiceLib.WRITLN(line, 255, Arg(&_i1, stdout));
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
+        _SpiceLib.WRITLN(line, 255, Arg(&__i1, stdout));
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, Arg(&__i1, stdout));
 
         //
         // Now put a short header into the log file.
@@ -268,12 +268,12 @@ public unsafe partial class SpacitMain
         // log file was created and possible some other
         // things as well.
         //
-        Assign(line, 255, _text + 2712 /* "Log file for SPACIT Version #." */, 30);
-        _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, versn, versn_len, line, 255);
+        Assign(line, 255, __text + 2712 /* "Log file for SPACIT Version #." */, 30);
+        _SpiceLib.REPMC(line, 255, __text + 656 /* "#" */, 1, versn, versn_len, line, 255);
 
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
         _SpiceLib.WRITLN(line, 255, loglun);
-        _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
+        _SpiceLib.WRITLN(__text + 696 /* " " */, 1, loglun);
 
         if (_SpiceLib.FAILED())
         {
@@ -282,7 +282,7 @@ public unsafe partial class SpacitMain
             *loglun = -1;
         }
 
-        _SpiceLib.CHKOUT(_text + 2488 /* "SPALOG" */, 6);
+        _SpiceLib.CHKOUT(__text + 2488 /* "SPALOG" */, 6);
         *logfil = logfil_value;
         return;
     }
@@ -291,14 +291,14 @@ public unsafe partial class SpacitMain
     private void _SPALOG_scoped(byte* versn, int versn_len, int* logfil, int* loglun)
     {
         // SPALOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPALOG_core(versn, versn_len, logfil, loglun);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

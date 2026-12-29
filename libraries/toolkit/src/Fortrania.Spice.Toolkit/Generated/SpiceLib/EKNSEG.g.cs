@@ -219,13 +219,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sgtidx = 1;
         int eknseg = 0;
         int @base = 0;
         int tree = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Set a default value for EKNSEG.
@@ -241,36 +241,36 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 49928 /* "EKNSEG" */, 6);
+            CHKIN(__text + 49928 /* "EKNSEG" */, 6);
         }
 
         //
         // Make sure this is a paged DAS EK.
         //
-        ZZEKPGCH(handle, _text + 6952 /* "READ" */, 4);
+        ZZEKPGCH(handle, __text + 6952 /* "READ" */, 4);
 
         if (FAILED())
         {
-            CHKOUT(_text + 49928 /* "EKNSEG" */, 6);
+            CHKOUT(__text + 49928 /* "EKNSEG" */, 6);
             return eknseg;
         }
 
         //
         // Obtain the base address of the first integer page.
         //
-        @base = ZZEKTRBS(Arg(&_i1, 1));
+        @base = ZZEKTRBS(Arg(&__i1, 1));
 
         //
         // Look up the head node of the segment tree.
         //
-        DASRDI(handle, Arg(&_i1, @base + sgtidx), Arg(&_i2, @base + sgtidx), &tree);
+        DASRDI(handle, Arg(&__i1, @base + sgtidx), Arg(&__i2, @base + sgtidx), &tree);
 
         //
         // Get the entry count for the segment tree.
         //
         eknseg = ZZEKTRSZ(handle, &tree);
 
-        CHKOUT(_text + 49928 /* "EKNSEG" */, 6);
+        CHKOUT(__text + 49928 /* "EKNSEG" */, 6);
         return eknseg;
     }
 }

@@ -33,21 +33,21 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKBRIEF()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(12999856);
-        byte* optlst = _state + 1357976;
-        Assign(optlst, 32, _text + 688 /* "-h" */, 2);
-        Assign(optlst + 32, 32, _text + 696 /* "-v" */, 2);
-        Assign(optlst + 64, 32, _text + 704 /* "-ext" */, 4);
-        Assign(optlst + 96, 32, _text + 712 /* "-full" */, 5);
-        Assign(optlst + 128, 32, _text + 720 /* "-a" */, 2);
-        Assign(optlst + 160, 32, _text + 728 /* "-seg" */, 4);
-        Assign(optlst + 192, 32, _text + 736 /* "-gaps" */, 5);
-        Assign(optlst + 224, 32, _text + 744 /* "-d" */, 2);
-        Assign(optlst + 256, 32, _text + 752 /* "-u" */, 2);
-        Assign(optlst + 288, 32, _text + 760 /* "-tg" */, 3);
-        _state_DSKBRIEF = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(12999856);
+        byte* optlst = __state + 1357976;
+        Assign(optlst, 32, __text + 688 /* "-h" */, 2);
+        Assign(optlst + 32, 32, __text + 696 /* "-v" */, 2);
+        Assign(optlst + 64, 32, __text + 704 /* "-ext" */, 4);
+        Assign(optlst + 96, 32, __text + 712 /* "-full" */, 5);
+        Assign(optlst + 128, 32, __text + 720 /* "-a" */, 2);
+        Assign(optlst + 160, 32, __text + 728 /* "-seg" */, 4);
+        Assign(optlst + 192, 32, __text + 736 /* "-gaps" */, 5);
+        Assign(optlst + 224, 32, __text + 744 /* "-d" */, 2);
+        Assign(optlst + 256, 32, __text + 752 /* "-u" */, 2);
+        Assign(optlst + 288, 32, __text + 760 /* "-tg" */, 3);
+        _state_DSKBRIEF = __state;
+        return __state;
     }
 
     private static void _DSKBRIEF_passes_ATTCMP(object target, int* a1, int* a2, int* a3, int* a4, double* a5, int* a6, int* a7)
@@ -213,7 +213,7 @@ public unsafe partial class DskBriefMain
         // Option flags
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lnsize = 80;
         const int uselen = 1356799;
         const int cmdlen = 1357299;
@@ -235,91 +235,91 @@ public unsafe partial class DskBriefMain
         const int pdtsys = 4;
         const int maxreg = 4;
         const int dskdsz = 24;
-        byte* _state = _state_DSKBRIEF;
-        if (_state == null)
+        byte* __state = _state_DSKBRIEF;
+        if (__state == null)
         {
-            _state = _load_DSKBRIEF();
+            __state = _load_DSKBRIEF();
         }
-        byte* banner = _state + 0;
-        byte* cmd = _state + 80;
-        byte* errmsg = _state + 1357384;
-        byte* filtyp = _state + 1357640;
-        byte* fname = _state + 1357656;
-        byte* numstr = _state + 1357912;
-        byte* option = _state + 1357944;
-        byte* optlst = _state + 1357976;
-        byte* outlin = _state + 1358296;
-        byte* source = _state + 1358552;
-        double* comdsc = (double*)(_state + 1358808);
-        double* dskdsc = (double*)(_state + 1359000);
-        double* grpdsc = (double*)(_state + 1359192);
-        double* gxbds = (double*)(_state + 1359384);
-        double* gybds = (double*)(_state + 2959384);
-        double* lonbds = (double*)(_state + 4559384);
-        double* maxco1 = (double*)(_state + 4559416);
-        double* maxco2 = (double*)(_state + 4559424);
-        double* maxco3 = (double*)(_state + 4559432);
-        double* maxtdb = (double*)(_state + 4559440);
-        double* minco1 = (double*)(_state + 4559448);
-        double* minco2 = (double*)(_state + 4559456);
-        double* minco3 = (double*)(_state + 4559464);
-        double* maxlon = (double*)(_state + 4559472);
-        double* minlon = (double*)(_state + 4559480);
-        double* mintdb = (double*)(_state + 4559488);
-        double* outbds = (double*)(_state + 4559496);
-        double* timtol = (double*)(_state + 4559560);
-        double* xbds = (double*)(_state + 4559568);
-        double* ybds = (double*)(_state + 6159568);
-        int* b = (int*)(_state + 7759568);
-        int* b1 = (int*)(_state + 7759572);
-        int* corsys = (int*)(_state + 7759576);
-        int* currnt = (int*)(_state + 7759580);
-        int* dlads = (int*)(_state + 7759612);
-        int* dladsc = (int*)(_state + 10959612);
-        int* dskno = (int*)(_state + 10959644);
-        int* e = (int*)(_state + 10959648);
-        int* e1 = (int*)(_state + 10959652);
-        int* grpsiz = (int*)(_state + 10959656);
-        int* handle = (int*)(_state + 10959660);
-        int* hanlst = (int*)(_state + 10959664);
-        int* i = (int*)(_state + 11359664);
-        int* j = (int*)(_state + 11359668);
-        int* k = (int*)(_state + 11359672);
-        int* ncomp = (int*)(_state + 11359676);
-        int* ndsk = (int*)(_state + 11359680);
-        int* ng = (int*)(_state + 11359684);
-        int* nivals = (int*)(_state + 11359688);
-        int* node = (int*)(_state + 11359692);
-        int* nout = (int*)(_state + 11359696);
-        int* nseg = (int*)(_state + 11359700);
-        int* nsig = (int*)(_state + 11359704);
-        int* nxtdsc = (int*)(_state + 11359708);
-        int* segno = (int*)(_state + 11359740);
-        int* seglst = (int*)(_state + 11359744);
-        int* sgpool = (int*)(_state + 11759744);
-        int* sgptrs = (int*)(_state + 12559792);
-        int* srcs = (int*)(_state + 12599792);
-        int* typcde = (int*)(_state + 12599808);
-        int* all = (int*)(_state + 12599812);
-        int* diddsk = (int*)(_state + 12599816);
-        int* didfil = (int*)(_state + 12599820);
-        int* ext = (int*)(_state + 12599824);
-        int* found = (int*)(_state + 12599828);
-        int* full = (int*)(_state + 12599832);
-        int* gap = (int*)(_state + 12599836);
-        int* opterr = (int*)(_state + 12599840);
-        int* seg = (int*)(_state + 12599844);
-        int* segtm = (int*)(_state + 12599848);
-        int* ust = (int*)(_state + 12999848);
-        byte* _locals = _region.Start;
+        byte* banner = __state + 0;
+        byte* cmd = __state + 80;
+        byte* errmsg = __state + 1357384;
+        byte* filtyp = __state + 1357640;
+        byte* fname = __state + 1357656;
+        byte* numstr = __state + 1357912;
+        byte* option = __state + 1357944;
+        byte* optlst = __state + 1357976;
+        byte* outlin = __state + 1358296;
+        byte* source = __state + 1358552;
+        double* comdsc = (double*)(__state + 1358808);
+        double* dskdsc = (double*)(__state + 1359000);
+        double* grpdsc = (double*)(__state + 1359192);
+        double* gxbds = (double*)(__state + 1359384);
+        double* gybds = (double*)(__state + 2959384);
+        double* lonbds = (double*)(__state + 4559384);
+        double* maxco1 = (double*)(__state + 4559416);
+        double* maxco2 = (double*)(__state + 4559424);
+        double* maxco3 = (double*)(__state + 4559432);
+        double* maxtdb = (double*)(__state + 4559440);
+        double* minco1 = (double*)(__state + 4559448);
+        double* minco2 = (double*)(__state + 4559456);
+        double* minco3 = (double*)(__state + 4559464);
+        double* maxlon = (double*)(__state + 4559472);
+        double* minlon = (double*)(__state + 4559480);
+        double* mintdb = (double*)(__state + 4559488);
+        double* outbds = (double*)(__state + 4559496);
+        double* timtol = (double*)(__state + 4559560);
+        double* xbds = (double*)(__state + 4559568);
+        double* ybds = (double*)(__state + 6159568);
+        int* b = (int*)(__state + 7759568);
+        int* b1 = (int*)(__state + 7759572);
+        int* corsys = (int*)(__state + 7759576);
+        int* currnt = (int*)(__state + 7759580);
+        int* dlads = (int*)(__state + 7759612);
+        int* dladsc = (int*)(__state + 10959612);
+        int* dskno = (int*)(__state + 10959644);
+        int* e = (int*)(__state + 10959648);
+        int* e1 = (int*)(__state + 10959652);
+        int* grpsiz = (int*)(__state + 10959656);
+        int* handle = (int*)(__state + 10959660);
+        int* hanlst = (int*)(__state + 10959664);
+        int* i = (int*)(__state + 11359664);
+        int* j = (int*)(__state + 11359668);
+        int* k = (int*)(__state + 11359672);
+        int* ncomp = (int*)(__state + 11359676);
+        int* ndsk = (int*)(__state + 11359680);
+        int* ng = (int*)(__state + 11359684);
+        int* nivals = (int*)(__state + 11359688);
+        int* node = (int*)(__state + 11359692);
+        int* nout = (int*)(__state + 11359696);
+        int* nseg = (int*)(__state + 11359700);
+        int* nsig = (int*)(__state + 11359704);
+        int* nxtdsc = (int*)(__state + 11359708);
+        int* segno = (int*)(__state + 11359740);
+        int* seglst = (int*)(__state + 11359744);
+        int* sgpool = (int*)(__state + 11759744);
+        int* sgptrs = (int*)(__state + 12559792);
+        int* srcs = (int*)(__state + 12599792);
+        int* typcde = (int*)(__state + 12599808);
+        int* all = (int*)(__state + 12599812);
+        int* diddsk = (int*)(__state + 12599816);
+        int* didfil = (int*)(__state + 12599820);
+        int* ext = (int*)(__state + 12599824);
+        int* found = (int*)(__state + 12599828);
+        int* full = (int*)(__state + 12599832);
+        int* gap = (int*)(__state + 12599836);
+        int* opterr = (int*)(__state + 12599840);
+        int* seg = (int*)(__state + 12599844);
+        int* segtm = (int*)(__state + 12599848);
+        int* ust = (int*)(__state + 12999848);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double maxco1_value = *maxco1;
         double maxco2_value = *maxco2;
@@ -350,7 +350,7 @@ public unsafe partial class DskBriefMain
         int full_value = *full;
         int seg_value = *seg;
         int ust_value = *ust;
-        _SpiceLib.CHKIN(_text + 768 /* "DSKBRIEF" */, 8);
+        _SpiceLib.CHKIN(__text + 768 /* "DSKBRIEF" */, 8);
 
         //
         // Set the default value of the number of significant
@@ -361,7 +361,7 @@ public unsafe partial class DskBriefMain
         //
         // Initialize banner.
         //
-        Assign(banner, 80, _text + 80 /* " " */, 1);
+        Assign(banner, 80, __text + 80 /* " " */, 1);
 
         for (i_value = 1; i_value <= lnsize - 2; i_value += 1)
         {
@@ -371,65 +371,65 @@ public unsafe partial class DskBriefMain
         //
         // Display the DSKBRIEF version.
         //
-        _PRCINF_core(_text + 784 /* "VERSION" */, 7);
+        _PRCINF_core(__text + 784 /* "VERSION" */, 7);
 
         //
         // Get the DSK file name, and the names of any
         // additional files, from the command line.
         //
-        Assign(cmd, 1357299, _text + 80 /* " " */, 1);
+        Assign(cmd, 1357299, __text + 80 /* " " */, 1);
 
         _Support.GETCML(cmd, 1357299);
 
-        if (IsEqual(cmd, 1357299, _text + 80 /* " " */, 1))
+        if (IsEqual(cmd, 1357299, __text + 80 /* " " */, 1))
         {
-            _PRCINF_core(_text + 792 /* "USAGE" */, 5);
-            _SpiceLib.BYEBYE(_text + 800 /* "SUCCESS" */, 7);
+            _PRCINF_core(__text + 792 /* "USAGE" */, 5);
+            _SpiceLib.BYEBYE(__text + 800 /* "SUCCESS" */, 7);
         }
 
-        if (!IsEqual(cmd + 1356799, 500, _text + 80 /* " " */, 1))
+        if (!IsEqual(cmd + 1356799, 500, __text + 80 /* " " */, 1))
         {
-            _SpiceLib.SETMSG(_text + 808 /* "Input command is too long: non-blank characters were found past index #." */, 72);
-            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, uselen));
-            _SpiceLib.SIGERR(_text + 888 /* "SPICE(COMMANDTOOLONG)" */, 21);
+            _SpiceLib.SETMSG(__text + 808 /* "Input command is too long: non-blank characters were found past index #." */, 72);
+            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, uselen));
+            _SpiceLib.SIGERR(__text + 888 /* "SPICE(COMMANDTOOLONG)" */, 21);
         }
 
         //
         // Identify all options specified on the command line.
         //
-        _SpiceLib.FNDNWD(cmd, 1357299, Arg(&_i1, 1), b, e);
+        _SpiceLib.FNDNWD(cmd, 1357299, Arg(&__i1, 1), b, e);
         b_value = *b;
 
         while (b_value > 0)
         {
             Assign(option, 32, cmd + b_value - 1, *e - b_value + 1);
 
-            i_value = _SpiceLib.ISRCHC(option, 32, Arg(&_i1, nopt), optlst, 32);
+            i_value = _SpiceLib.ISRCHC(option, 32, Arg(&__i1, nopt), optlst, 32);
 
             if (i_value > 0)
             {
                 //
                 // We have a recognized option.
                 //
-                if (IsEqual(option, 32, _text + 688 /* "-h" */, 2))
+                if (IsEqual(option, 32, __text + 688 /* "-h" */, 2))
                 {
-                    _PRCINF_core(_text + 912 /* "HELP" */, 4);
-                    _SpiceLib.BYEBYE(_text + 800 /* "SUCCESS" */, 7);
+                    _PRCINF_core(__text + 912 /* "HELP" */, 4);
+                    _SpiceLib.BYEBYE(__text + 800 /* "SUCCESS" */, 7);
                 }
-                else if (IsEqual(option, 32, _text + 752 /* "-u" */, 2))
+                else if (IsEqual(option, 32, __text + 752 /* "-u" */, 2))
                 {
-                    _PRCINF_core(_text + 792 /* "USAGE" */, 5);
-                    _SpiceLib.BYEBYE(_text + 800 /* "SUCCESS" */, 7);
+                    _PRCINF_core(__text + 792 /* "USAGE" */, 5);
+                    _SpiceLib.BYEBYE(__text + 800 /* "SUCCESS" */, 7);
                 }
-                else if (IsEqual(option, 32, _text + 696 /* "-v" */, 2))
+                else if (IsEqual(option, 32, __text + 696 /* "-v" */, 2))
                 {
-                    _SpiceLib.BYEBYE(_text + 800 /* "SUCCESS" */, 7);
+                    _SpiceLib.BYEBYE(__text + 800 /* "SUCCESS" */, 7);
                 }
-                else if (IsEqual(option, 32, _text + 720 /* "-a" */, 2))
+                else if (IsEqual(option, 32, __text + 720 /* "-a" */, 2))
                 {
                     all_value = 1;
                 }
-                else if (IsEqual(option, 32, _text + 712 /* "-full" */, 5))
+                else if (IsEqual(option, 32, __text + 712 /* "-full" */, 5))
                 {
                     //
                     // The -full option implies the -seg option.
@@ -437,28 +437,28 @@ public unsafe partial class DskBriefMain
                     full_value = 1;
                     seg_value = 1;
                 }
-                else if (IsEqual(option, 32, _text + 728 /* "-seg" */, 4))
+                else if (IsEqual(option, 32, __text + 728 /* "-seg" */, 4))
                 {
                     seg_value = 1;
                 }
-                else if (IsEqual(option, 32, _text + 704 /* "-ext" */, 4))
+                else if (IsEqual(option, 32, __text + 704 /* "-ext" */, 4))
                 {
                     ext_value = 1;
                 }
-                else if (IsEqual(option, 32, _text + 760 /* "-tg" */, 3))
+                else if (IsEqual(option, 32, __text + 760 /* "-tg" */, 3))
                 {
                     ust_value = 1;
                 }
-                else if (IsEqual(option, 32, _text + 736 /* "-gaps" */, 5))
+                else if (IsEqual(option, 32, __text + 736 /* "-gaps" */, 5))
                 {
                     *gap = 1;
                 }
-                else if (IsEqual(option, 32, _text + 744 /* "-d" */, 2))
+                else if (IsEqual(option, 32, __text + 744 /* "-d" */, 2))
                 {
                     //
                     // The next token should be an integer.
                     //
-                    _SpiceLib.FNDNWD(cmd, 1357299, Arg(&_i1, *e + 1), b1, e1);
+                    _SpiceLib.FNDNWD(cmd, 1357299, Arg(&__i1, *e + 1), b1, e1);
                     b1_value = *b1;
                     e1_value = *e1;
 
@@ -468,42 +468,42 @@ public unsafe partial class DskBriefMain
 
                         if (!_SpiceLib.BEINT(numstr, 32))
                         {
-                            _SpiceLib.SETMSG(_text + 920 /* "String <#> following -d option was not an integer." */, 50);
-                            _SpiceLib.ERRCH(_text + 168 /* "#" */, 1, numstr, 32);
-                            _SpiceLib.SIGERR(_text + 976 /* "SPICE(INVALIDINTEGER)" */, 21);
+                            _SpiceLib.SETMSG(__text + 920 /* "String <#> following -d option was not an integer." */, 50);
+                            _SpiceLib.ERRCH(__text + 168 /* "#" */, 1, numstr, 32);
+                            _SpiceLib.SIGERR(__text + 976 /* "SPICE(INVALIDINTEGER)" */, 21);
                         }
                         else
                         {
                             _SpiceLib.PRSINT(numstr, 32, nsig);
 
-                            *nsig = _SpiceLib.BRCKTI(nsig, Arg(&_i1, 3), Arg(&_i2, 17));
+                            *nsig = _SpiceLib.BRCKTI(nsig, Arg(&__i1, 3), Arg(&__i2, 17));
                         }
 
                         //
                         // Erase the number from the command.
                         //
-                        Assign(cmd + b1_value - 1, e1_value - b1_value + 1, _text + 80 /* " " */, 1);
+                        Assign(cmd + b1_value - 1, e1_value - b1_value + 1, __text + 80 /* " " */, 1);
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 1000 /* "An integer in the range 6:17 must follow the -d option." */, 55);
-                        _SpiceLib.SIGERR(_text + 1056 /* "SPICE(SYNTAXERROR)" */, 18);
+                        _SpiceLib.SETMSG(__text + 1000 /* "An integer in the range 6:17 must follow the -d option." */, 55);
+                        _SpiceLib.SIGERR(__text + 1056 /* "SPICE(SYNTAXERROR)" */, 18);
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 1080 /* "BUG: unrecognized option <#>." */, 29);
-                    _SpiceLib.ERRCH(_text + 168 /* "#" */, 1, option, 32);
-                    _SpiceLib.SIGERR(_text + 176 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.SETMSG(__text + 1080 /* "BUG: unrecognized option <#>." */, 29);
+                    _SpiceLib.ERRCH(__text + 168 /* "#" */, 1, option, 32);
+                    _SpiceLib.SIGERR(__text + 176 /* "SPICE(BUG)" */, 10);
                 }
 
                 //
                 // Erase the option from the command.
                 //
-                Assign(cmd + b_value - 1, *e - b_value + 1, _text + 80 /* " " */, 1);
+                Assign(cmd + b_value - 1, *e - b_value + 1, __text + 80 /* " " */, 1);
             }
 
-            _SpiceLib.FNDNWD(cmd, 1357299, Arg(&_i1, *e + 1), b, e);
+            _SpiceLib.FNDNWD(cmd, 1357299, Arg(&__i1, *e + 1), b, e);
             b_value = *b;
         }
 
@@ -527,10 +527,10 @@ public unsafe partial class DskBriefMain
         if (*opterr != 0)
         {
             _SpiceLib.TOSTDO(errmsg, 255);
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 1112 /* "Run DSKBRIEF without command line options to see program usage." */, 63);
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
-            _SpiceLib.BYEBYE(_text + 1176 /* "FAILURE" */, 7);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 1112 /* "Run DSKBRIEF without command line options to see program usage." */, 63);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
+            _SpiceLib.BYEBYE(__text + 1176 /* "FAILURE" */, 7);
         }
 
         //
@@ -538,7 +538,7 @@ public unsafe partial class DskBriefMain
         //
         *didfil = 0;
 
-        _SpiceLib.FNDNWD(cmd, 1357299, Arg(&_i1, 1), b, e);
+        _SpiceLib.FNDNWD(cmd, 1357299, Arg(&__i1, 1), b, e);
         b_value = *b;
 
         while (b_value > 0)
@@ -551,16 +551,16 @@ public unsafe partial class DskBriefMain
 
             if (!_SpiceLib.EXISTS(fname, 255))
             {
-                _SpiceLib.SETMSG(_text + 1184 /* "Token <#> is neither a recognized option nor the name of an existing file." */, 74);
-                _SpiceLib.ERRCH(_text + 168 /* "#" */, 1, fname, 255);
-                _SpiceLib.SIGERR(_text + 1056 /* "SPICE(SYNTAXERROR)" */, 18);
+                _SpiceLib.SETMSG(__text + 1184 /* "Token <#> is neither a recognized option nor the name of an existing file." */, 74);
+                _SpiceLib.ERRCH(__text + 168 /* "#" */, 1, fname, 255);
+                _SpiceLib.SIGERR(__text + 1056 /* "SPICE(SYNTAXERROR)" */, 18);
             }
 
             _SpiceLib.FURNSH(fname, 255);
 
             *didfil = 1;
 
-            _SpiceLib.FNDNWD(cmd, 1357299, Arg(&_i1, *e + 1), b, e);
+            _SpiceLib.FNDNWD(cmd, 1357299, Arg(&__i1, *e + 1), b, e);
             b_value = *b;
         }
 
@@ -573,29 +573,29 @@ public unsafe partial class DskBriefMain
         //
         // Now summarize all DSK files.
         //
-        _SpiceLib.KTOTAL(_text + 1264 /* "DSK" */, 3, ndsk);
+        _SpiceLib.KTOTAL(__text + 1264 /* "DSK" */, 3, ndsk);
 
         *diddsk = *ndsk > 0 ? 1 : 0;
 
-        int _last2 = *ndsk;
-        for (dskno_value = 1; dskno_value <= _last2; dskno_value += 1)
+        int __last2 = *ndsk;
+        for (dskno_value = 1; dskno_value <= __last2; dskno_value += 1)
         {
             //
             // Get the name and handle of the current DSK.
             //
             *dskno = dskno_value;
-            _SpiceLib.KDATA(dskno, _text + 1264 /* "DSK" */, 3, fname, 255, filtyp, 10, source, 255, handle, found);
+            _SpiceLib.KDATA(dskno, __text + 1264 /* "DSK" */, 3, fname, 255, filtyp, 10, source, 255, handle, found);
             dskno_value = *dskno;
             handle_value = *handle;
             found_value = *found;
 
             if (!(found_value != 0))
             {
-                _SpiceLib.SETMSG(_text + 1272 /* "KDATA did not found the DSK at index #. This is a bug." */, 54);
+                _SpiceLib.SETMSG(__text + 1272 /* "KDATA did not found the DSK at index #. This is a bug." */, 54);
                 *dskno = dskno_value;
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, dskno);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, dskno);
                 dskno_value = *dskno;
-                _SpiceLib.SIGERR(_text + 176 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.SIGERR(__text + 176 /* "SPICE(BUG)" */, 10);
             }
 
             if (seg_value != 0)
@@ -606,9 +606,9 @@ public unsafe partial class DskBriefMain
                 _SpiceLib.DASOPR(fname, 255, handle);
                 handle_value = *handle;
 
-                _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
-                _SpiceLib.TOSTDO(Concat(_s1, 268).Add(_text + 1328 /* "Summary for: " */, 13).Add(fname, 255).End(&_i1), _i1);
-                _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
+                _SpiceLib.TOSTDO(Concat(__s1, 268).Add(__text + 1328 /* "Summary for: " */, 13).Add(fname, 255).End(&__i1), __i1);
+                _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
 
                 //
                 // Search forward through the file, extracting DLA segment
@@ -625,13 +625,13 @@ public unsafe partial class DskBriefMain
                     segno_value = segno_value + 1;
                     _SpiceLib.TOSTDO(banner, 80);
 
-                    Assign(outlin, 255, _text + 1344 /* "Segment number # of file #" */, 26);
+                    Assign(outlin, 255, __text + 1344 /* "Segment number # of file #" */, 26);
                     *segno = segno_value;
-                    _SpiceLib.REPMI(outlin, 255, _text + 168 /* "#" */, 1, segno, outlin, 255);
+                    _SpiceLib.REPMI(outlin, 255, __text + 168 /* "#" */, 1, segno, outlin, 255);
                     segno_value = *segno;
-                    _SpiceLib.REPMC(outlin, 255, _text + 168 /* "#" */, 1, fname, 255, outlin, 255);
+                    _SpiceLib.REPMC(outlin, 255, __text + 168 /* "#" */, 1, fname, 255, outlin, 255);
                     _SpiceLib.TOSTDO(outlin, 255);
-                    _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
 
                     //
                     // Get the DSK descriptor from the current segment.
@@ -653,16 +653,16 @@ public unsafe partial class DskBriefMain
                     //    surface coverage
                     //    time bounds
                     //
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, ctridx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, srfidx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, frmidx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, typidx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, clsidx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, sysidx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, mn1idx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, mn2idx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, mn3idx), nsig);
-                    _DSPDSC_core(dskdsc, Arg(&_i1, 1), Arg(&_i2, btmidx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, ctridx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, srfidx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, frmidx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, typidx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, clsidx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, sysidx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, mn1idx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, mn2idx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, mn3idx), nsig);
+                    _DSPDSC_core(dskdsc, Arg(&__i1, 1), Arg(&__i2, btmidx), nsig);
 
                     if (full_value != 0)
                     {
@@ -687,14 +687,14 @@ public unsafe partial class DskBriefMain
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 1376 /* "Segment # has data type #." */, 26);
+                            _SpiceLib.SETMSG(__text + 1376 /* "Segment # has data type #." */, 26);
                             *segno = segno_value;
-                            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, segno);
+                            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, segno);
                             segno_value = *segno;
                             *typcde = typcde_value;
-                            _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, typcde);
+                            _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, typcde);
                             typcde_value = *typcde;
-                            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+                            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
                         }
                     }
 
@@ -702,7 +702,7 @@ public unsafe partial class DskBriefMain
                     // Copy the last read DLA descriptor to CURRNT.  Fetch
                     // the next descriptor.
                     //
-                    _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), currnt);
+                    _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), currnt);
                     _SpiceLib.DLAFNS(handle, currnt, dladsc, found);
                     handle_value = *handle;
                     found_value = *found;
@@ -743,9 +743,9 @@ public unsafe partial class DskBriefMain
 
                     if (nseg_value == maxseg)
                     {
-                        _SpiceLib.SETMSG(_text + 1432 /* "Size of segment array is #; cannot add a new element." */, 53);
-                        _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, Arg(&_i1, maxseg));
-                        _SpiceLib.SIGERR(_text + 1488 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                        _SpiceLib.SETMSG(__text + 1432 /* "Size of segment array is #; cannot add a new element." */, 53);
+                        _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, Arg(&__i1, maxseg));
+                        _SpiceLib.SIGERR(__text + 1488 /* "SPICE(ARRAYTOOSMALL)" */, 20);
                     }
 
                     //
@@ -753,7 +753,7 @@ public unsafe partial class DskBriefMain
                     //
                     hanlst[nseg_value - 1] = handle_value;
 
-                    _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), &dlads[nseg_value * 8 - 8]);
+                    _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), &dlads[nseg_value * 8 - 8]);
 
                     //
                     // Fetch the next descriptor.
@@ -764,7 +764,7 @@ public unsafe partial class DskBriefMain
 
                     if (found_value != 0)
                     {
-                        _SpiceLib.MOVEI(nxtdsc, Arg(&_i1, dladsz), dladsc);
+                        _SpiceLib.MOVEI(nxtdsc, Arg(&__i1, dladsz), dladsc);
                     }
                 }
 
@@ -796,7 +796,7 @@ public unsafe partial class DskBriefMain
                     *full = full_value;
                     *seg = seg_value;
                     *ust = ust_value;
-                    GRPSEG(&_DSKBRIEF_passes_ATTCMP, this, ust, timtol, nseg, hanlst, dlads, Arg(&_i1, maxseg), Arg(&_i2, maxgrp), ng, sgptrs, sgpool, seglst, segtm);
+                    GRPSEG(&_DSKBRIEF_passes_ATTCMP, this, ust, timtol, nseg, hanlst, dlads, Arg(&__i1, maxseg), Arg(&__i2, maxgrp), ng, sgptrs, sgpool, seglst, segtm);
                     maxco1_value = *maxco1;
                     maxco2_value = *maxco2;
                     maxco3_value = *maxco3;
@@ -827,11 +827,11 @@ public unsafe partial class DskBriefMain
                     seg_value = *seg;
                     ust_value = *ust;
 
-                    _SpiceLib.TOSTDO(Concat(_s1, 268).Add(_text + 1328 /* "Summary for: " */, 13).Add(fname, 255).End(&_i1), _i1);
-                    _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+                    _SpiceLib.TOSTDO(Concat(__s1, 268).Add(__text + 1328 /* "Summary for: " */, 13).Add(fname, 255).End(&__i1), __i1);
+                    _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
 
-                    int _last3 = ng_value;
-                    for (i_value = 1; i_value <= _last3; i_value += 1)
+                    int __last3 = ng_value;
+                    for (i_value = 1; i_value <= __last3; i_value += 1)
                     {
                         //
                         // Determine coordinate bounds for the Ith group. We'll
@@ -913,7 +913,7 @@ public unsafe partial class DskBriefMain
                                 lonbds[2] = dskdsc[16];
                                 lonbds[3] = dskdsc[17];
 
-                                _Support.REGLON(nivals, lonbds, Arg(&_i1, maxreg), nout, minlon, maxlon, outbds, srcs);
+                                _Support.REGLON(nivals, lonbds, Arg(&__i1, maxreg), nout, minlon, maxlon, outbds, srcs);
                                 nout_value = *nout;
 
                                 //
@@ -929,8 +929,8 @@ public unsafe partial class DskBriefMain
                                 minco1_value = outbds[0];
                                 maxco1_value = outbds[1];
 
-                                int _last4 = nout_value;
-                                for (k_value = 2; k_value <= _last4; k_value += 1)
+                                int __last4 = nout_value;
+                                for (k_value = 2; k_value <= __last4; k_value += 1)
                                 {
                                     minco1_value = Math.Min(minco1_value, outbds[k_value * 2 - 2]);
                                     maxco1_value = Math.Max(maxco1_value, outbds[k_value * 2 - 1]);
@@ -977,7 +977,7 @@ public unsafe partial class DskBriefMain
                         // Create a DSK descriptor that contains the group's
                         // coordinate bounds.
                         //
-                        _SpiceLib.MOVED(comdsc, Arg(&_i1, dskdsz), grpdsc);
+                        _SpiceLib.MOVED(comdsc, Arg(&__i1, dskdsz), grpdsc);
 
                         grpdsc[16] = minco1_value;
                         grpdsc[17] = maxco1_value;
@@ -995,9 +995,9 @@ public unsafe partial class DskBriefMain
                         //    coordinate system
                         //    surface coverage
                         //
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, ctridx), nsig);
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, srfidx), nsig);
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, frmidx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, ctridx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, srfidx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, frmidx), nsig);
 
                         //
                         // Display data type and class if -ext was
@@ -1005,21 +1005,21 @@ public unsafe partial class DskBriefMain
                         //
                         if (ext_value != 0)
                         {
-                            _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, typidx), nsig);
-                            _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, clsidx), nsig);
+                            _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, typidx), nsig);
+                            _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, clsidx), nsig);
                         }
 
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, sysidx), nsig);
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, mn1idx), nsig);
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, mn2idx), nsig);
-                        _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, mn3idx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, sysidx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, mn1idx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, mn2idx), nsig);
+                        _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, mn3idx), nsig);
 
                         if (ext_value != 0)
                         {
                             //
                             // Display time range.
                             //
-                            _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, btmidx), nsig);
+                            _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, btmidx), nsig);
                         }
 
                         //
@@ -1029,7 +1029,7 @@ public unsafe partial class DskBriefMain
                         //
                         if ((!(ust_value != 0)) && (!(segtm[i_value - 1] != 0)))
                         {
-                            _SpiceLib.TOSTDO(_text + 1512 /* "    ***Segments have inconsistent time coverage.***" */, 51);
+                            _SpiceLib.TOSTDO(__text + 1512 /* "    ***Segments have inconsistent time coverage.***" */, 51);
                         }
 
                         //
@@ -1039,7 +1039,7 @@ public unsafe partial class DskBriefMain
                         *corsys = Nint(grpdsc[5]);
 
                         *grpsiz = grpsiz_value;
-                        _Support.ZZDBRGAP(corsys, grpsiz, xbds, ybds, Arg(&_i1, maxseg), ncomp, gxbds, gybds);
+                        _Support.ZZDBRGAP(corsys, grpsiz, xbds, ybds, Arg(&__i1, maxseg), ncomp, gxbds, gybds);
                         grpsiz_value = *grpsiz;
 
                         //
@@ -1048,7 +1048,7 @@ public unsafe partial class DskBriefMain
                         //
                         _DSPGAP_core(gap, corsys, nsig, ncomp, gxbds, gybds);
 
-                        _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+                        _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
                     }
 
                     //
@@ -1098,7 +1098,7 @@ public unsafe partial class DskBriefMain
             *full = full_value;
             *seg = seg_value;
             *ust = ust_value;
-            GRPSEG(&_DSKBRIEF_passes_ATTCMP, this, ust, timtol, nseg, hanlst, dlads, Arg(&_i1, maxseg), Arg(&_i2, maxgrp), ng, sgptrs, sgpool, seglst, segtm);
+            GRPSEG(&_DSKBRIEF_passes_ATTCMP, this, ust, timtol, nseg, hanlst, dlads, Arg(&__i1, maxseg), Arg(&__i2, maxgrp), ng, sgptrs, sgpool, seglst, segtm);
             maxco1_value = *maxco1;
             maxco2_value = *maxco2;
             maxco3_value = *maxco3;
@@ -1129,11 +1129,11 @@ public unsafe partial class DskBriefMain
             seg_value = *seg;
             ust_value = *ust;
 
-            _SpiceLib.TOSTDO(_text + 1568 /* "Summary for: all DSK files" */, 26);
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 1568 /* "Summary for: all DSK files" */, 26);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
 
-            int _last5 = ng_value;
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = ng_value;
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
                 //
                 // Determine coordinate bounds for the Ith group.
@@ -1215,7 +1215,7 @@ public unsafe partial class DskBriefMain
                         lonbds[2] = dskdsc[16];
                         lonbds[3] = dskdsc[17];
 
-                        _Support.REGLON(nivals, lonbds, Arg(&_i1, maxreg), nout, minlon, maxlon, outbds, srcs);
+                        _Support.REGLON(nivals, lonbds, Arg(&__i1, maxreg), nout, minlon, maxlon, outbds, srcs);
                         nout_value = *nout;
 
                         //
@@ -1230,8 +1230,8 @@ public unsafe partial class DskBriefMain
                         minco1_value = outbds[0];
                         maxco1_value = outbds[1];
 
-                        int _last6 = nout_value;
-                        for (k_value = 2; k_value <= _last6; k_value += 1)
+                        int __last6 = nout_value;
+                        for (k_value = 2; k_value <= __last6; k_value += 1)
                         {
                             minco1_value = Math.Min(minco1_value, outbds[k_value * 2 - 2]);
                             maxco1_value = Math.Max(maxco1_value, outbds[k_value * 2 - 1]);
@@ -1280,7 +1280,7 @@ public unsafe partial class DskBriefMain
                 // Create a DSK descriptor that contains the
                 // group's coordinate bounds.
                 //
-                _SpiceLib.MOVED(comdsc, Arg(&_i1, dskdsz), grpdsc);
+                _SpiceLib.MOVED(comdsc, Arg(&__i1, dskdsz), grpdsc);
 
                 grpdsc[16] = minco1_value;
                 grpdsc[17] = maxco1_value;
@@ -1298,29 +1298,29 @@ public unsafe partial class DskBriefMain
                 //    coordinate system
                 //    surface coverage
                 //
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, ctridx), nsig);
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, srfidx), nsig);
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, frmidx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, ctridx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, srfidx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, frmidx), nsig);
 
                 if (ext_value != 0)
                 {
-                    _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, typidx), nsig);
-                    _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, clsidx), nsig);
+                    _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, typidx), nsig);
+                    _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, clsidx), nsig);
                 }
 
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, sysidx), nsig);
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, mn1idx), nsig);
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, mn2idx), nsig);
-                _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, mn3idx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, sysidx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, mn1idx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, mn2idx), nsig);
+                _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, mn3idx), nsig);
 
                 if (ext_value != 0)
                 {
-                    _DSPDSC_core(grpdsc, Arg(&_i1, 1), Arg(&_i2, btmidx), nsig);
+                    _DSPDSC_core(grpdsc, Arg(&__i1, 1), Arg(&__i2, btmidx), nsig);
                 }
 
                 if ((!(ust_value != 0)) && (!(segtm[i_value - 1] != 0)))
                 {
-                    _SpiceLib.TOSTDO(_text + 1512 /* "    ***Segments have inconsistent time coverage.***" */, 51);
+                    _SpiceLib.TOSTDO(__text + 1512 /* "    ***Segments have inconsistent time coverage.***" */, 51);
                 }
 
                 //
@@ -1329,7 +1329,7 @@ public unsafe partial class DskBriefMain
                 *corsys = Nint(grpdsc[5]);
 
                 *grpsiz = grpsiz_value;
-                _Support.ZZDBRGAP(corsys, grpsiz, xbds, ybds, Arg(&_i1, maxseg), ncomp, gxbds, gybds);
+                _Support.ZZDBRGAP(corsys, grpsiz, xbds, ybds, Arg(&__i1, maxseg), ncomp, gxbds, gybds);
                 grpsiz_value = *grpsiz;
 
                 //
@@ -1338,7 +1338,7 @@ public unsafe partial class DskBriefMain
                 //
                 _DSPGAP_core(gap, corsys, nsig, ncomp, gxbds, gybds);
 
-                _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
             }
 
             //
@@ -1348,13 +1348,13 @@ public unsafe partial class DskBriefMain
 
         if (*didfil != 0 && (!(*diddsk != 0)))
         {
-            _SpiceLib.TOSTDO(_text + 1600 /* "No DSK files were provided -- no summary will be displayed." */, 59);
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 1112 /* "Run DSKBRIEF without command line options to see program usage." */, 63);
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 1600 /* "No DSK files were provided -- no summary will be displayed." */, 59);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 1112 /* "Run DSKBRIEF without command line options to see program usage." */, 63);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
         }
 
-        _SpiceLib.CHKOUT(_text + 768 /* "DSKBRIEF" */, 8);
+        _SpiceLib.CHKOUT(__text + 768 /* "DSKBRIEF" */, 8);
         *maxco1 = maxco1_value;
         *maxco2 = maxco2_value;
         *maxco3 = maxco3_value;
@@ -1384,14 +1384,14 @@ public unsafe partial class DskBriefMain
     private void _DSKBRIEF_scoped()
     {
         // DSKBRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKBRIEF_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

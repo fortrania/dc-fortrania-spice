@@ -74,7 +74,7 @@ public unsafe partial class SpiceLib
 
         const int @int = 3;
         int zzektrbs = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Brief_I/O
         //
@@ -139,7 +139,7 @@ public unsafe partial class SpiceLib
         //
         // Just use the mapping supplied by the paging system.
         //
-        ZZEKPGBS(Arg(&_i1, @int), node, &zzektrbs);
+        ZZEKPGBS(Arg(&__i1, @int), node, &zzektrbs);
 
         return zzektrbs;
     }

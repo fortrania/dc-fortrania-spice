@@ -200,7 +200,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double voxsiz_value = *voxsiz;
@@ -215,12 +215,12 @@ public unsafe partial class SpiceLib
 
         if (voxsiz_value <= 0.0)
         {
-            CHKIN(_text + 252840 /* "ZZTOGRID" */, 8);
-            SETMSG(_text + 203608 /* "Voxel size was #; must be positive." */, 35);
-            ERRDP(_text + 992 /* "#" */, 1, voxsiz);
+            CHKIN(__text + 252840 /* "ZZTOGRID" */, 8);
+            SETMSG(__text + 203608 /* "Voxel size was #; must be positive." */, 35);
+            ERRDP(__text + 992 /* "#" */, 1, voxsiz);
             voxsiz_value = *voxsiz;
-            SIGERR(_text + 203648 /* "SPICE(NONPOSITIVEVALUE)" */, 23);
-            CHKOUT(_text + 252840 /* "ZZTOGRID" */, 8);
+            SIGERR(__text + 203648 /* "SPICE(NONPOSITIVEVALUE)" */, 23);
+            CHKOUT(__text + 252840 /* "ZZTOGRID" */, 8);
             return;
         }
 

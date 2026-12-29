@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKGPAV()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 44);
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 44);
         first[0] = 1;
-        _state_CKGPAV = _state;
-        return _state;
+        _state_CKGPAV = __state;
+        return __state;
     }
 
     // $Procedure CKGPAV ( C-kernel, get pointing and angular velocity )
@@ -1011,37 +1011,37 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int inertl = 1;
-        byte* _state = _state_CKGPAV;
-        if (_state == null)
+        byte* __state = _state_CKGPAV;
+        if (__state == null)
         {
-            _state = _load_CKGPAV();
+            __state = _load_CKGPAV();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svref = _state + 8;
-        int* svrefr = (int*)(_state + 40);
-        int* first = (int*)(_state + 44);
-        byte* _locals = _region.Start;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svref = __state + 8;
+        int* svrefr = (int*)(__state + 40);
+        int* first = (int*)(__state + 44);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[600];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[600];
+            __locals = __onStack;
         }
-        byte* segid = _locals + 560;
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        byte* segid = __locals + 560;
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         double et = 0;
-        double* omega = (double*)(_locals + 56);
-        double* rot = (double*)(_locals + 80);
-        double* tmpmat = (double*)(_locals + 152);
-        double* tmpv = (double*)(_locals + 224);
-        double* xform = (double*)(_locals + 248);
+        double* omega = (double*)(__locals + 56);
+        double* rot = (double*)(__locals + 80);
+        double* tmpmat = (double*)(__locals + 152);
+        double* tmpv = (double*)(__locals + 224);
+        double* xform = (double*)(__locals + 248);
         int center = 0;
         int handle = 0;
-        int* icd = (int*)(_locals + 536);
+        int* icd = (int*)(__locals + 536);
         int refreq = 0;
         int refseg = 0;
         int sclk = 0;
@@ -1052,8 +1052,8 @@ public unsafe partial class SpiceLib
         int pfnd = 0;
         int sfnd = 0;
         int gotit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -1067,7 +1067,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 9104 /* "CKGPAV" */, 6);
+            _CHKIN_core(__text + 9104 /* "CKGPAV" */, 6);
         }
 
         //
@@ -1095,7 +1095,7 @@ public unsafe partial class SpiceLib
         //
         if (*tol < 0.0)
         {
-            _CHKOUT_core(_text + 9104 /* "CKGPAV" */, 6);
+            _CHKOUT_core(__text + 9104 /* "CKGPAV" */, 6);
             *first = first_value;
             return;
         }
@@ -1125,7 +1125,7 @@ public unsafe partial class SpiceLib
                 // Found one. If the data aren't already referenced to the
                 // requested frame, rotate them.
                 //
-                _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+                _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
                 refseg = icd[1];
 
                 //
@@ -1158,7 +1158,7 @@ public unsafe partial class SpiceLib
                         // Look up the spacecraft clock id to use to convert
                         // the output CLKOUT to ET.
                         //
-                        CKMETA(inst, _text + 208 /* "SCLK" */, 4, &sclk);
+                        CKMETA(inst, __text + 208 /* "SCLK" */, 4, &sclk);
                         SCT2E(&sclk, clkout, &et);
                     }
 
@@ -1174,7 +1174,7 @@ public unsafe partial class SpiceLib
                     //
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 9104 /* "CKGPAV" */, 6);
+                        _CHKOUT_core(__text + 9104 /* "CKGPAV" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -1188,7 +1188,7 @@ public unsafe partial class SpiceLib
                     //
                     _XF2RAV_core(xform, rot, omega);
                     _MXM_core(cmat, rot, tmpmat);
-                    MOVED(tmpmat, Arg(&_i1, 9), cmat);
+                    MOVED(tmpmat, Arg(&__i1, 9), cmat);
 
                     //
                     // Now transform the angular velocity information.
@@ -1315,7 +1315,7 @@ public unsafe partial class SpiceLib
 
                 *found = 1;
 
-                _CHKOUT_core(_text + 9104 /* "CKGPAV" */, 6);
+                _CHKOUT_core(__text + 9104 /* "CKGPAV" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1323,7 +1323,7 @@ public unsafe partial class SpiceLib
             _CKSNS_core(&handle, descr, segid, 40, &sfnd);
         }
 
-        _CHKOUT_core(_text + 9104 /* "CKGPAV" */, 6);
+        _CHKOUT_core(__text + 9104 /* "CKGPAV" */, 6);
         *first = first_value;
         return;
     }
@@ -1332,14 +1332,14 @@ public unsafe partial class SpiceLib
     private void _CKGPAV_scoped(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* av, double* clkout, int* found)
     {
         // CKGPAV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGPAV_core(inst, sclkdp, tol, @ref, ref_len, cmat, av, clkout, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,14 +33,14 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PCKWSS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1176);
-        byte* pcktyp = _state + 848;
-        Assign(pcktyp, 80, _text + 904 /* "***Not Used***" */, 14);
-        Assign(pcktyp + 80, 80, _text + 920 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Angles" */, 54);
-        Assign(pcktyp + 160, 80, _text + 976 /* "Variable Width Chebyshev Polynomials Angles (in degrees!!!)" */, 59);
-        _state_PCKWSS = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1176);
+        byte* pcktyp = __state + 848;
+        Assign(pcktyp, 80, __text + 904 /* "***Not Used***" */, 14);
+        Assign(pcktyp + 80, 80, __text + 920 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Angles" */, 54);
+        Assign(pcktyp + 160, 80, __text + 976 /* "Variable Width Chebyshev Polynomials Angles (in degrees!!!)" */, 59);
+        _state_PCKWSS = __state;
+        return __state;
     }
 
     // $Procedure      PCKWSS ( PCK write segment summary )
@@ -237,24 +237,24 @@ public unsafe partial class SpacitMain
         // Initial Values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int utprec = 3;
         const int maxtyp = 3;
         const int numlin = 9;
-        byte* _state = _state_PCKWSS;
-        if (_state == null)
+        byte* __state = _state_PCKWSS;
+        if (__state == null)
         {
-            _state = _load_PCKWSS();
+            __state = _load_PCKWSS();
         }
-        byte* body = _state + 0;
-        byte* frame = _state + 32;
-        byte* lines = _state + 64;
-        byte* begtim = _state + 784;
-        byte* endtim = _state + 816;
-        byte* pcktyp = _state + 848;
-        byte* typdsc = _state + 1088;
-        int* found = (int*)(_state + 1168);
-        int _i1 = 0;
+        byte* body = __state + 0;
+        byte* frame = __state + 32;
+        byte* lines = __state + 64;
+        byte* begtim = __state + 784;
+        byte* endtim = __state + 816;
+        byte* pcktyp = __state + 848;
+        byte* typdsc = __state + 1088;
+        int* found = (int*)(__state + 1168);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segtyp_value = *segtyp;
 
@@ -267,45 +267,45 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1040 /* "PCKWSS" */, 6);
+            _SpiceLib.CHKIN(__text + 1040 /* "PCKWSS" */, 6);
         }
 
         //
         // Set up the line labels.
         //
-        Assign(lines, 80, _text + 368 /* "   Segment ID     : #" */, 21);
-        Assign(lines + 5 * 80, 80, _text + 1048 /* "   UTC Start time : #" */, 21);
-        Assign(lines + 6 * 80, 80, _text + 1072 /* "   UTC Stop time  : #" */, 21);
-        Assign(lines + 7 * 80, 80, _text + 1096 /* "   ET Start time  : #" */, 21);
-        Assign(lines + 8 * 80, 80, _text + 1120 /* "   ET Stop time   : #" */, 21);
-        Assign(lines + 1 * 80, 80, _text + 1144 /* "   Body           : Body #" */, 26);
-        Assign(lines + 2 * 80, 80, _text + 1176 /* "   Reference frame: Frame #" */, 27);
-        Assign(lines + 3 * 80, 80, _text + 1208 /* "   PCK Data Type  : #" */, 21);
-        Assign(lines + 4 * 80, 80, _text + 608 /* "      Description : #" */, 21);
+        Assign(lines, 80, __text + 368 /* "   Segment ID     : #" */, 21);
+        Assign(lines + 5 * 80, 80, __text + 1048 /* "   UTC Start time : #" */, 21);
+        Assign(lines + 6 * 80, 80, __text + 1072 /* "   UTC Stop time  : #" */, 21);
+        Assign(lines + 7 * 80, 80, __text + 1096 /* "   ET Start time  : #" */, 21);
+        Assign(lines + 8 * 80, 80, __text + 1120 /* "   ET Stop time   : #" */, 21);
+        Assign(lines + 1 * 80, 80, __text + 1144 /* "   Body           : Body #" */, 26);
+        Assign(lines + 2 * 80, 80, __text + 1176 /* "   Reference frame: Frame #" */, 27);
+        Assign(lines + 3 * 80, 80, __text + 1208 /* "   PCK Data Type  : #" */, 21);
+        Assign(lines + 4 * 80, 80, __text + 608 /* "      Description : #" */, 21);
 
         //
         // Format the segment ID.
         //
-        _SpiceLib.REPMC(lines, 80, _text + 656 /* "#" */, 1, segid, segid_len, lines, 80);
+        _SpiceLib.REPMC(lines, 80, __text + 656 /* "#" */, 1, segid, segid_len, lines, 80);
 
         //
         // Convert the segment start and stop times from ET to UTC for
         // human readability.
         //
-        _SpiceLib.ET2UTC(segbtm, _text + 688 /* "C" */, 1, Arg(&_i1, utprec), begtim, 32);
-        _SpiceLib.ET2UTC(segetm, _text + 688 /* "C" */, 1, Arg(&_i1, utprec), endtim, 32);
+        _SpiceLib.ET2UTC(segbtm, __text + 688 /* "C" */, 1, Arg(&__i1, utprec), begtim, 32);
+        _SpiceLib.ET2UTC(segetm, __text + 688 /* "C" */, 1, Arg(&__i1, utprec), endtim, 32);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 1040 /* "PCKWSS" */, 6);
+            _SpiceLib.CHKOUT(__text + 1040 /* "PCKWSS" */, 6);
             return;
         }
 
         //
         // Format the UTC times.
         //
-        _SpiceLib.REPMC(lines + 5 * 80, 80, _text + 656 /* "#" */, 1, begtim, 32, lines + 5 * 80, 80);
-        _SpiceLib.REPMC(lines + 6 * 80, 80, _text + 656 /* "#" */, 1, endtim, 32, lines + 6 * 80, 80);
+        _SpiceLib.REPMC(lines + 5 * 80, 80, __text + 656 /* "#" */, 1, begtim, 32, lines + 5 * 80, 80);
+        _SpiceLib.REPMC(lines + 6 * 80, 80, __text + 656 /* "#" */, 1, endtim, 32, lines + 6 * 80, 80);
 
         //
         // Convert the ET times into Calendar format.
@@ -315,15 +315,15 @@ public unsafe partial class SpacitMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 1040 /* "PCKWSS" */, 6);
+            _SpiceLib.CHKOUT(__text + 1040 /* "PCKWSS" */, 6);
             return;
         }
 
         //
         // Format the ET times.
         //
-        _SpiceLib.REPMC(lines + 7 * 80, 80, _text + 656 /* "#" */, 1, begtim, 32, lines + 7 * 80, 80);
-        _SpiceLib.REPMC(lines + 8 * 80, 80, _text + 656 /* "#" */, 1, endtim, 32, lines + 8 * 80, 80);
+        _SpiceLib.REPMC(lines + 7 * 80, 80, __text + 656 /* "#" */, 1, begtim, 32, lines + 7 * 80, 80);
+        _SpiceLib.REPMC(lines + 8 * 80, 80, __text + 656 /* "#" */, 1, endtim, 32, lines + 8 * 80, 80);
 
         //
         // Format the body and its name if we found it.
@@ -332,13 +332,13 @@ public unsafe partial class SpacitMain
 
         if (*found != 0)
         {
-            _SpiceLib.REPMC(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 1 * 80, 80);
-            _SpiceLib.REPMI(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, segbod, lines + 1 * 80, 80);
-            _SpiceLib.REPMC(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, body, 32, lines + 1 * 80, 80);
+            _SpiceLib.REPMC(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 1 * 80, 80);
+            _SpiceLib.REPMI(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, segbod, lines + 1 * 80, 80);
+            _SpiceLib.REPMC(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, body, 32, lines + 1 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 1 * 80, 80, _text + 656 /* "#" */, 1, segbod, lines + 1 * 80, 80);
+            _SpiceLib.REPMI(lines + 1 * 80, 80, __text + 656 /* "#" */, 1, segbod, lines + 1 * 80, 80);
         }
 
         //
@@ -346,15 +346,15 @@ public unsafe partial class SpacitMain
         //
         _SpiceLib.FRMNAM(segfrm, frame, 32);
 
-        if (!IsEqual(frame, 32, _text + 696 /* " " */, 1))
+        if (!IsEqual(frame, 32, __text + 696 /* " " */, 1))
         {
-            _SpiceLib.REPMC(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, _text + 680 /* "#, #" */, 4, lines + 2 * 80, 80);
-            _SpiceLib.REPMI(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, segfrm, lines + 2 * 80, 80);
-            _SpiceLib.REPMC(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, frame, 32, lines + 2 * 80, 80);
+            _SpiceLib.REPMC(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, __text + 680 /* "#, #" */, 4, lines + 2 * 80, 80);
+            _SpiceLib.REPMI(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, segfrm, lines + 2 * 80, 80);
+            _SpiceLib.REPMC(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, frame, 32, lines + 2 * 80, 80);
         }
         else
         {
-            _SpiceLib.REPMI(lines + 2 * 80, 80, _text + 656 /* "#" */, 1, segfrm, lines + 2 * 80, 80);
+            _SpiceLib.REPMI(lines + 2 * 80, 80, __text + 656 /* "#" */, 1, segfrm, lines + 2 * 80, 80);
         }
 
         //
@@ -365,27 +365,27 @@ public unsafe partial class SpacitMain
         //
         if ((segtyp_value > maxtyp) || (segtyp_value < 2))
         {
-            Assign(typdsc, 80, _text + 704 /* "No description for this type. Do you need a new toolkit?" */, 56);
+            Assign(typdsc, 80, __text + 704 /* "No description for this type. Do you need a new toolkit?" */, 56);
         }
         else
         {
             Assign(typdsc, 80, pcktyp + (segtyp_value - 1) * 80, 80);
         }
-        _SpiceLib.REPMI(lines + 3 * 80, 80, _text + 656 /* "#" */, 1, segtyp, lines + 3 * 80, 80);
+        _SpiceLib.REPMI(lines + 3 * 80, 80, __text + 656 /* "#" */, 1, segtyp, lines + 3 * 80, 80);
         segtyp_value = *segtyp;
-        _SpiceLib.REPMC(lines + 4 * 80, 80, _text + 656 /* "#" */, 1, typdsc, 80, lines + 4 * 80, 80);
+        _SpiceLib.REPMC(lines + 4 * 80, 80, __text + 656 /* "#" */, 1, typdsc, 80, lines + 4 * 80, 80);
 
         //
         // Display the summary.
         //
-        _SpiceLib.WRITLA(Arg(&_i1, numlin), lines, 80, unit);
+        _SpiceLib.WRITLA(Arg(&__i1, numlin), lines, 80, unit);
 
         //
         // We were either successful or not on the previous write. In either
         // event, we want to check out and return to the caller, so there is
         // no need to check FAILED() here.
         //
-        _SpiceLib.CHKOUT(_text + 1040 /* "PCKWSS" */, 6);
+        _SpiceLib.CHKOUT(__text + 1040 /* "PCKWSS" */, 6);
         return;
     }
 }

@@ -158,35 +158,35 @@ public unsafe partial class TSpiceMain
         // EQUIVALENCE statements
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        double* dequiv = (double*)(_e1 + 0);
-        int* iequiv = (int*)(_e1 + 0);
-        byte* bffid = _locals + 8;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* __e1 = __locals;
+        double* dequiv = (double*)(__e1 + 0);
+        int* iequiv = (int*)(__e1 + 0);
+        byte* bffid = __locals + 8;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 560288 /* "F_ZZPLAT" */, 8);
+        _TestUtil.TOPEN(__text + 560288 /* "F_ZZPLAT" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560304 /* "Binary File Format Consistency Check" */, 36);
+        _TestUtil.TCASE(__text + 560304 /* "Binary File Format Consistency Check" */, 36);
 
         //
         // Fetch the binary file format ID string.
         //
-        _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, bffid, 8);
+        _SpiceLib.ZZPLATFM(__text + 114776 /* "FILE_FORMAT" */, 11, bffid, 8);
 
         //
         // "Touch" IEQUIV to make sure it does not get optimized out,
@@ -206,30 +206,30 @@ public unsafe partial class TSpiceMain
         // Branch based on the value returned; check equivalenced
         // integers for the appropriate values.
         //
-        if (_SpiceLib.EQSTR(bffid, 8, _text + 117408 /* "BIG-IEEE" */, 8))
+        if (_SpiceLib.EQSTR(bffid, 8, __text + 117408 /* "BIG-IEEE" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1072693248), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1072693248), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
-        else if (_SpiceLib.EQSTR(bffid, 8, _text + 117440 /* "LTL-IEEE" */, 8))
+        else if (_SpiceLib.EQSTR(bffid, 8, __text + 117440 /* "LTL-IEEE" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1072693248), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 1072693248), Arg(&__i2, 0), ok);
         }
-        else if (_SpiceLib.EQSTR(bffid, 8, _text + 117472 /* "VAX-GFLT" */, 8))
+        else if (_SpiceLib.EQSTR(bffid, 8, __text + 117472 /* "VAX-GFLT" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 16400), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 16400), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
-        else if (_SpiceLib.EQSTR(bffid, 8, _text + 117504 /* "VAX-DFLT" */, 8))
+        else if (_SpiceLib.EQSTR(bffid, 8, __text + 117504 /* "VAX-DFLT" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 16512), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 16512), Arg(&__i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
         else
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 560376 /* "This test does not support this format." */, 39);
-            _TestUtil._CHCKSI_core(_text + 170696 /* "ERROR" */, 5, Arg(&_i1, 0), _text + 1192 /* "=" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 560376 /* "This test does not support this format." */, 39);
+            _TestUtil._CHCKSI_core(__text + 170696 /* "ERROR" */, 5, Arg(&__i1, 0), __text + 1192 /* "=" */, 1, Arg(&__i2, 1), Arg(&__i3, 0), ok);
         }
 
         //
@@ -243,14 +243,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZPLAT_scoped(int* ok)
     {
         // F_ZZPLAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZPLAT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

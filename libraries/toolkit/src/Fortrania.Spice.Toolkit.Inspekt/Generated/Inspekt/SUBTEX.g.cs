@@ -81,7 +81,7 @@ public unsafe partial class InspektMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int first = 0;
         int last = 0;
@@ -95,7 +95,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 15352 /* "SUBTEX" */, 6);
+            _SpiceLib.CHKIN(__text + 15352 /* "SUBTEX" */, 6);
         }
 
         //
@@ -120,7 +120,7 @@ public unsafe partial class InspektMain
         {
             CHUNK(buffer, buffer_len, &first, &last);
 
-            if (!IsEqual(buffer + (first + 5) * buffer_len, buffer_len, _text + 16 /* " " */, 1))
+            if (!IsEqual(buffer + (first + 5) * buffer_len, buffer_len, __text + 16 /* " " */, 1))
             {
                 PROC(buffer, buffer_len, &first, &last);
             }
@@ -128,7 +128,7 @@ public unsafe partial class InspektMain
             first = last + 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 15352 /* "SUBTEX" */, 6);
+        _SpiceLib.CHKOUT(__text + 15352 /* "SUBTEX" */, 6);
         return;
     }
 }

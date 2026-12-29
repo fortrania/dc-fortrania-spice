@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SGFRVI()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* first = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8);
+        int* first = (int*)(__state + 0);
         first[0] = 1;
-        _state_SGFRVI = _state;
-        return _state;
+        _state_SGFRVI = __state;
+        return __state;
     }
 
     // $Procedure SGFRVI ( Generic Segments: Fetch ref. value and index )
@@ -259,7 +259,7 @@ public unsafe partial class SpiceLib
         // Initial Values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int npkt = 12;
         const int nref = 7;
         const int rdrtyp = 5;
@@ -275,19 +275,19 @@ public unsafe partial class SpiceLib
         const int explt = 2;
         const int exple = 3;
         const int expcls = 4;
-        byte* _state = _state_SGFRVI;
-        if (_state == null)
+        byte* __state = _state_SGFRVI;
+        if (__state == null)
         {
-            _state = _load_SGFRVI();
+            __state = _load_SGFRVI();
         }
-        int* first = (int*)(_state + 0);
-        byte* _locals = _region.Start + 152664;
+        int* first = (int*)(__state + 0);
+        byte* __locals = _region.Start + 152664;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[808];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[808];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
+        double* buffer = (double*)__locals;
         double dpimax = 0;
         double dptemp = 0;
         double endref = 0;
@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
         int done = 0;
         int isdirv = 0;
         int myfnd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 102256 /* "SGFRVI" */, 6);
+        _CHKIN_core(__text + 102256 /* "SGFRVI" */, 6);
 
         //
         // Set the value for the maximum index as a double precision number,
@@ -340,14 +340,14 @@ public unsafe partial class SpiceLib
         //
         // Collect the necessary meta data values common to all cases.
         //
-        _SGMETA_core(handle, descr, Arg(&_i1, npkt), &mynpkt);
-        _SGMETA_core(handle, descr, Arg(&_i1, nref), &mynref);
-        _SGMETA_core(handle, descr, Arg(&_i1, rdrtyp), &myrdrt);
-        _SGMETA_core(handle, descr, Arg(&_i1, refbas), &myrefb);
+        _SGMETA_core(handle, descr, Arg(&__i1, npkt), &mynpkt);
+        _SGMETA_core(handle, descr, Arg(&__i1, nref), &mynref);
+        _SGMETA_core(handle, descr, Arg(&__i1, rdrtyp), &myrdrt);
+        _SGMETA_core(handle, descr, Arg(&__i1, refbas), &myrefb);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+            _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
             *first = first_value;
             return;
         }
@@ -360,12 +360,12 @@ public unsafe partial class SpiceLib
         //
         if ((myrdrt < mnidxt) || (myrdrt > mxidxt))
         {
-            SETMSG(_text + 102264 /* "The generic DAF segment you attempted to read has an unsupported reference directory structure. The integer code given for this structure is #, and allowed codes are within the range # to #. The likely cause of this anomaly is your version of SPICELIB needs updating. Contact your system administrator or NAIF for a toolkit update." */, 331);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &myrdrt);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mnidxt));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxidxt));
-            SIGERR(_text + 102232 /* "SPICE(UNKNOWNREFDIR)" */, 20);
-            _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+            SETMSG(__text + 102264 /* "The generic DAF segment you attempted to read has an unsupported reference directory structure. The integer code given for this structure is #, and allowed codes are within the range # to #. The likely cause of this anomaly is your version of SPICELIB needs updating. Contact your system administrator or NAIF for a toolkit update." */, 331);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &myrdrt);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mnidxt));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxidxt));
+            SIGERR(__text + 102232 /* "SPICE(UNKNOWNREFDIR)" */, 20);
+            _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
             *first = first_value;
             return;
         }
@@ -419,12 +419,12 @@ public unsafe partial class SpiceLib
             // In addition to the meta data items we already have, we also
             // need these.
             //
-            _SGMETA_core(handle, descr, Arg(&_i1, nrdr), &mynrdr);
-            _SGMETA_core(handle, descr, Arg(&_i1, rdrbas), &myrdrb);
+            _SGMETA_core(handle, descr, Arg(&__i1, nrdr), &mynrdr);
+            _SGMETA_core(handle, descr, Arg(&__i1, rdrbas), &myrdrb);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -470,7 +470,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                    _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                     *first = first_value;
                     return;
                 }
@@ -575,7 +575,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -601,7 +601,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -635,7 +635,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -753,7 +753,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -888,7 +888,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -937,10 +937,10 @@ public unsafe partial class SpiceLib
                     //
                     if (dptemp > dpimax)
                     {
-                        SETMSG(_text + 102600 /* "The computed index is too large to be represented as an integer. The most likely problem is that an incorrect value was stored for the step size. The value found for the step was: #" */, 181);
-                        _ERRDP_core(_text + 992 /* "#" */, 1, &buffer[1]);
-                        SIGERR(_text + 102784 /* "SPICE(INDEXTOOLARGE)" */, 20);
-                        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                        SETMSG(__text + 102600 /* "The computed index is too large to be represented as an integer. The most likely problem is that an incorrect value was stored for the step size. The value found for the step was: #" */, 181);
+                        _ERRDP_core(__text + 992 /* "#" */, 1, &buffer[1]);
+                        SIGERR(__text + 102784 /* "SPICE(INDEXTOOLARGE)" */, 20);
+                        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -975,7 +975,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                 *first = first_value;
                 return;
             }
@@ -1027,10 +1027,10 @@ public unsafe partial class SpiceLib
 
                     if (dptemp > dpimax + 0.5)
                     {
-                        SETMSG(_text + 102600 /* "The computed index is too large to be represented as an integer. The most likely problem is that an incorrect value was stored for the step size. The value found for the step was: #" */, 181);
-                        _ERRDP_core(_text + 992 /* "#" */, 1, &buffer[1]);
-                        SIGERR(_text + 102784 /* "SPICE(INDEXTOOLARGE)" */, 20);
-                        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+                        SETMSG(__text + 102600 /* "The computed index is too large to be represented as an integer. The most likely problem is that an incorrect value was stored for the step size. The value found for the step was: #" */, 181);
+                        _ERRDP_core(__text + 992 /* "#" */, 1, &buffer[1]);
+                        SIGERR(__text + 102784 /* "SPICE(INDEXTOOLARGE)" */, 20);
+                        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
                         *first = first_value;
                         return;
                     }
@@ -1065,7 +1065,7 @@ public unsafe partial class SpiceLib
 
         *found = myfnd != 0 ? 1 : 0;
 
-        _CHKOUT_core(_text + 102256 /* "SGFRVI" */, 6);
+        _CHKOUT_core(__text + 102256 /* "SGFRVI" */, 6);
         *first = first_value;
         return;
     }
@@ -1074,14 +1074,14 @@ public unsafe partial class SpiceLib
     private void _SGFRVI_scoped(int* handle, double* descr, double* x, double* value, int* indx, int* found)
     {
         // SGFRVI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGFRVI_core(handle, descr, x, value, indx, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

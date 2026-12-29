@@ -27,9 +27,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDFFPL_windows()
     {
-        byte* _state = _stateMemory.Allocate(25216080);
-        _state_RDFFPL_windows = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(25216080);
+        _state_RDFFPL_windows = __state;
+        return __state;
     }
 
     // $Procedure   RDFFPL ( read triangular plate model flatfile )
@@ -347,41 +347,41 @@ public unsafe partial class MkDskMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvrt = 5000002;
         const int maxplt = 10000000;
         const int maxq = 1024;
-        byte* _state = _state_RDFFPL_windows;
-        if (_state == null)
+        byte* __state = _state_RDFFPL_windows;
+        if (__state == null)
         {
-            _state = _load_RDFFPL_windows();
+            __state = _load_RDFFPL_windows();
         }
-        byte* arc = _state + 0;
-        byte* error = _state + 240;
-        byte* format = _state + 400;
-        byte* iline = _state + 416;
-        byte* tokens = _state + 672;
-        double* ard = (double*)(_state + 912);
-        double* vec = (double*)(_state + 936);
-        double* w1 = (double*)(_state + 960);
-        double* w2 = (double*)(_state + 984);
-        int* ari = (int*)(_state + 1008);
-        int* face = (int*)(_state + 1024);
-        int* i = (int*)(_state + 1028);
-        int* ix1 = (int*)(_state + 1032);
-        int* ix2 = (int*)(_state + 1036);
-        int* j = (int*)(_state + 1040);
-        int* n = (int*)(_state + 1044);
-        int* n0 = (int*)(_state + 25216044);
-        int* nc = (int*)(_state + 25216048);
-        int* nd = (int*)(_state + 25216052);
-        int* ni = (int*)(_state + 25216056);
-        int* nrec = (int*)(_state + 25216060);
-        int* ntok = (int*)(_state + 25216064);
-        int* ptr = (int*)(_state + 25216068);
-        int* q = (int*)(_state + 25216072);
-        int* eof = (int*)(_state + 25216076);
-        int _i1 = 0;
+        byte* arc = __state + 0;
+        byte* error = __state + 240;
+        byte* format = __state + 400;
+        byte* iline = __state + 416;
+        byte* tokens = __state + 672;
+        double* ard = (double*)(__state + 912);
+        double* vec = (double*)(__state + 936);
+        double* w1 = (double*)(__state + 960);
+        double* w2 = (double*)(__state + 984);
+        int* ari = (int*)(__state + 1008);
+        int* face = (int*)(__state + 1024);
+        int* i = (int*)(__state + 1028);
+        int* ix1 = (int*)(__state + 1032);
+        int* ix2 = (int*)(__state + 1036);
+        int* j = (int*)(__state + 1040);
+        int* n = (int*)(__state + 1044);
+        int* n0 = (int*)(__state + 25216044);
+        int* nc = (int*)(__state + 25216048);
+        int* nd = (int*)(__state + 25216052);
+        int* ni = (int*)(__state + 25216056);
+        int* nrec = (int*)(__state + 25216060);
+        int* ntok = (int*)(__state + 25216064);
+        int* ptr = (int*)(__state + 25216068);
+        int* q = (int*)(__state + 25216072);
+        int* eof = (int*)(__state + 25216076);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int plttyp_value = *plttyp;
         int nv_value = *nv;
@@ -417,7 +417,7 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 18744 /* "RDFFPL" */, 6);
+        _SpiceLib.CHKIN(__text + 18744 /* "RDFFPL" */, 6);
 
         //
         // Initialize record counter.
@@ -434,7 +434,7 @@ public unsafe partial class MkDskMain
             //
             // First line, a single integer, number of vertices.
             //
-            Assign(format, 10, _text + 18752 /* "I" */, 1);
+            Assign(format, 10, __text + 18752 /* "I" */, 1);
 
             *nrec = nrec_value;
             *eof = eof_value;
@@ -444,7 +444,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -465,13 +465,13 @@ public unsafe partial class MkDskMain
             //
             if (nv_value > maxvrt)
             {
-                _SpiceLib.SETMSG(_text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
+                _SpiceLib.SETMSG(__text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
                 *nv = nv_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nv);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nv);
                 nv_value = *nv;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvrt));
-                _SpiceLib.SIGERR(_text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvrt));
+                _SpiceLib.SIGERR(__text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -488,10 +488,10 @@ public unsafe partial class MkDskMain
             //
             // Read data: integer double double double.
             //
-            Assign(format, 10, _text + 18800 /* "I D D D" */, 7);
+            Assign(format, 10, __text + 18800 /* "I D D D" */, 7);
 
-            int _last1 = nv_value;
-            for (*i = 1; *i <= _last1; *i += 1)
+            int __last1 = nv_value;
+            for (*i = 1; *i <= __last1; *i += 1)
             {
                 nrec_value = nrec_value + 1;
 
@@ -503,7 +503,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -520,7 +520,7 @@ public unsafe partial class MkDskMain
                 if (eof_value != 0)
                 {
                     *nrec = nrec_value;
-                    EXTMSI(_text + 18808 /* "End of file after line #." */, 25, _text + 464 /* "#" */, 1, nrec);
+                    EXTMSI(__text + 18808 /* "End of file after line #." */, 25, __text + 464 /* "#" */, 1, nrec);
                     nrec_value = *nrec;
                 }
 
@@ -536,7 +536,7 @@ public unsafe partial class MkDskMain
             // Read number of plates.
             //
             nrec_value = nrec_value + 1;
-            Assign(format, 10, _text + 18752 /* "I" */, 1);
+            Assign(format, 10, __text + 18752 /* "I" */, 1);
 
             *nrec = nrec_value;
             *eof = eof_value;
@@ -546,7 +546,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -563,7 +563,7 @@ public unsafe partial class MkDskMain
             if (eof_value != 0)
             {
                 *nrec = nrec_value;
-                EXTMSI(_text + 18808 /* "End of file after line #." */, 25, _text + 464 /* "#" */, 1, nrec);
+                EXTMSI(__text + 18808 /* "End of file after line #." */, 25, __text + 464 /* "#" */, 1, nrec);
                 nrec_value = *nrec;
             }
 
@@ -574,13 +574,13 @@ public unsafe partial class MkDskMain
 
             if (np_value > maxplt)
             {
-                _SpiceLib.SETMSG(_text + 18840 /* "Number of plates # exceeds limit #." */, 35);
+                _SpiceLib.SETMSG(__text + 18840 /* "Number of plates # exceeds limit #." */, 35);
                 *np = np_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, np);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, np);
                 np_value = *np;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxplt));
-                _SpiceLib.SIGERR(_text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxplt));
+                _SpiceLib.SIGERR(__text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -598,10 +598,10 @@ public unsafe partial class MkDskMain
             // Read each plate's ID and corresponding vertex set defining
             // the plate.
             //
-            Assign(format, 10, _text + 18880 /* "I I I I" */, 7);
+            Assign(format, 10, __text + 18880 /* "I I I I" */, 7);
 
-            int _last2 = np_value;
-            for (*i = 1; *i <= _last2; *i += 1)
+            int __last2 = np_value;
+            for (*i = 1; *i <= __last2; *i += 1)
             {
                 nrec_value = nrec_value + 1;
 
@@ -613,7 +613,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -630,7 +630,7 @@ public unsafe partial class MkDskMain
                 if (eof_value != 0)
                 {
                     *nrec = nrec_value;
-                    EXTMSI(_text + 18808 /* "End of file after line #." */, 25, _text + 464 /* "#" */, 1, nrec);
+                    EXTMSI(__text + 18808 /* "End of file after line #." */, 25, __text + 464 /* "#" */, 1, nrec);
                     nrec_value = *nrec;
                 }
 
@@ -655,7 +655,7 @@ public unsafe partial class MkDskMain
             // The file lists the vertex data in terms cube faces. Six
             // faces, each with Q+1 x Q+1 vertices.
             //
-            Assign(format, 10, _text + 18752 /* "I" */, 1);
+            Assign(format, 10, __text + 18752 /* "I" */, 1);
 
             *nrec = nrec_value;
             *eof = eof_value;
@@ -665,7 +665,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -687,13 +687,13 @@ public unsafe partial class MkDskMain
             //
             if (q_value > maxq)
             {
-                _SpiceLib.SETMSG(_text + 18888 /* "Shape parameter Q = #, exceeds maximum value #. This error may indicate that the input file format is something other than the Gaskell ICQ format." */, 146);
+                _SpiceLib.SETMSG(__text + 18888 /* "Shape parameter Q = #, exceeds maximum value #. This error may indicate that the input file format is something other than the Gaskell ICQ format." */, 146);
                 *q = q_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, q);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, q);
                 q_value = *q;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxq));
-                _SpiceLib.SIGERR(_text + 19040 /* "SPICE(QPARAMOUTOFRANGE)" */, 23);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxq));
+                _SpiceLib.SIGERR(__text + 19040 /* "SPICE(QPARAMOUTOFRANGE)" */, 23);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -712,13 +712,13 @@ public unsafe partial class MkDskMain
             //
             if (nv_value > maxvrt)
             {
-                _SpiceLib.SETMSG(_text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
+                _SpiceLib.SETMSG(__text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
                 *nv = nv_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nv);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nv);
                 nv_value = *nv;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvrt));
-                _SpiceLib.SIGERR(_text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvrt));
+                _SpiceLib.SIGERR(__text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -735,17 +735,17 @@ public unsafe partial class MkDskMain
             //
             // Read data: double double double
             //
-            Assign(format, 10, _text + 19064 /* "D D D" */, 5);
+            Assign(format, 10, __text + 19064 /* "D D D" */, 5);
 
             n0_value = 0;
 
             for (face_value = 1; face_value <= 6; face_value += 1)
             {
-                int _last4 = q_value;
-                for (j_value = 0; j_value <= _last4; j_value += 1)
+                int __last4 = q_value;
+                for (j_value = 0; j_value <= __last4; j_value += 1)
                 {
-                    int _last5 = q_value;
-                    for (*i = 0; *i <= _last5; *i += 1)
+                    int __last5 = q_value;
+                    for (*i = 0; *i <= __last5; *i += 1)
                     {
                         nrec_value = nrec_value + 1;
 
@@ -766,7 +766,7 @@ public unsafe partial class MkDskMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                            _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                             *nv = nv_value;
                             *np = np_value;
                             *face = face_value;
@@ -783,7 +783,7 @@ public unsafe partial class MkDskMain
                         if (eof_value != 0)
                         {
                             *nrec = nrec_value;
-                            EXTMSI(_text + 18808 /* "End of file after line #." */, 25, _text + 464 /* "#" */, 1, nrec);
+                            EXTMSI(__text + 18808 /* "End of file after line #." */, 25, __text + 464 /* "#" */, 1, nrec);
                             nrec_value = *nrec;
                         }
 
@@ -820,13 +820,13 @@ public unsafe partial class MkDskMain
             //
             if (np_value > maxplt)
             {
-                _SpiceLib.SETMSG(_text + 18840 /* "Number of plates # exceeds limit #." */, 35);
+                _SpiceLib.SETMSG(__text + 18840 /* "Number of plates # exceeds limit #." */, 35);
                 *np = np_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, np);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, np);
                 np_value = *np;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxplt));
-                _SpiceLib.SIGERR(_text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxplt));
+                _SpiceLib.SIGERR(__text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -849,8 +849,8 @@ public unsafe partial class MkDskMain
             // Cube edges. Associate later IDs with
             // the first occurrence.
             //
-            int _last6 = q_value - 1;
-            for (*i = 1; *i <= _last6; *i += 1)
+            int __last6 = q_value - 1;
+            for (*i = 1; *i <= __last6; *i += 1)
             {
                 n[*i + q_value * 1025 + 5253125] = n[q_value - *i + q_value * 1025 + 3151875];
                 n[*i + 5253125] = n[*i + q_value * 1025 + 1050625];
@@ -860,8 +860,8 @@ public unsafe partial class MkDskMain
                 n[*i + 1050625] = n[*i + q_value * 1025];
             }
 
-            int _last7 = q_value - 1;
-            for (j_value = 1; j_value <= _last7; j_value += 1)
+            int __last7 = q_value - 1;
+            for (j_value = 1; j_value <= __last7; j_value += 1)
             {
                 n[q_value + j_value * 1025 + 5253125] = n[j_value + q_value * 1025 + 4202500];
                 n[q_value + j_value * 1025 + 4202500] = n[j_value * 1025 + 3151875];
@@ -896,11 +896,11 @@ public unsafe partial class MkDskMain
 
             for (face_value = 1; face_value <= 6; face_value += 1)
             {
-                int _last9 = q_value - 1;
-                for (*i = 0; *i <= _last9; *i += 1)
+                int __last9 = q_value - 1;
+                for (*i = 0; *i <= __last9; *i += 1)
                 {
-                    int _last10 = q_value - 1;
-                    for (j_value = 0; j_value <= _last10; j_value += 1)
+                    int __last10 = q_value - 1;
+                    for (j_value = 0; j_value <= __last10; j_value += 1)
                     {
                         //
                         // As mentioned, the Gaskell shape model uses
@@ -1006,7 +1006,7 @@ public unsafe partial class MkDskMain
             //
             np_value = 0;
             nv_value = 0;
-            Assign(format, 10, _text + 19072 /* "C C C C" */, 7);
+            Assign(format, 10, __text + 19072 /* "C C C C" */, 7);
             eof_value = 0;
 
             while (!(eof_value != 0))
@@ -1019,7 +1019,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1038,7 +1038,7 @@ public unsafe partial class MkDskMain
                     //
                     // Branch based on the type of data, 'v' or 'f'.
                     //
-                    if (_SpiceLib.EQSTR(arc, 40, _text + 19080 /* "v" */, 1))
+                    if (_SpiceLib.EQSTR(arc, 40, __text + 19080 /* "v" */, 1))
                     {
                         //
                         // Vertex data. Process a line of three doubles.
@@ -1050,13 +1050,13 @@ public unsafe partial class MkDskMain
 
                         if (nv_value > maxvrt)
                         {
-                            _SpiceLib.SETMSG(_text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
+                            _SpiceLib.SETMSG(__text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
                             *nv = nv_value;
-                            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nv);
+                            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nv);
                             nv_value = *nv;
-                            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvrt));
-                            _SpiceLib.SIGERR(_text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
-                            _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvrt));
+                            _SpiceLib.SIGERR(__text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
+                            _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                             *nv = nv_value;
                             *np = np_value;
                             *face = face_value;
@@ -1077,13 +1077,13 @@ public unsafe partial class MkDskMain
 
                             if (ptr_value != 0)
                             {
-                                _SpiceLib.SETMSG(_text + 18640 /* "D.P. error (#) in line #." */, 25);
-                                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, error, 160);
+                                _SpiceLib.SETMSG(__text + 18640 /* "D.P. error (#) in line #." */, 25);
+                                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, error, 160);
                                 *nrec = nrec_value;
-                                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
+                                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
                                 nrec_value = *nrec;
-                                _SpiceLib.SIGERR(_text + 18672 /* "SPICE(BADDOUBLEPRECISION)" */, 25);
-                                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                                _SpiceLib.SIGERR(__text + 18672 /* "SPICE(BADDOUBLEPRECISION)" */, 25);
+                                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                                 *nv = nv_value;
                                 *np = np_value;
                                 *face = face_value;
@@ -1102,7 +1102,7 @@ public unsafe partial class MkDskMain
                         vrtces[nv_value * 3 - 2] = ard[1];
                         vrtces[nv_value * 3 - 1] = ard[2];
                     }
-                    else if (_SpiceLib.EQSTR(arc, 40, _text + 19088 /* "f" */, 1))
+                    else if (_SpiceLib.EQSTR(arc, 40, __text + 19088 /* "f" */, 1))
                     {
                         //
                         // Plate-vertex data. Process a line of three integers.
@@ -1114,13 +1114,13 @@ public unsafe partial class MkDskMain
 
                         if (np_value > maxplt)
                         {
-                            _SpiceLib.SETMSG(_text + 18840 /* "Number of plates # exceeds limit #." */, 35);
+                            _SpiceLib.SETMSG(__text + 18840 /* "Number of plates # exceeds limit #." */, 35);
                             *np = np_value;
-                            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, np);
+                            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, np);
                             np_value = *np;
-                            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxplt));
-                            _SpiceLib.SIGERR(_text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
-                            _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxplt));
+                            _SpiceLib.SIGERR(__text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
+                            _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                             *nv = nv_value;
                             *np = np_value;
                             *face = face_value;
@@ -1141,13 +1141,13 @@ public unsafe partial class MkDskMain
 
                             if (ptr_value != 0)
                             {
-                                _SpiceLib.SETMSG(_text + 18584 /* "Integer error (#) in line #." */, 28);
-                                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, error, 160);
+                                _SpiceLib.SETMSG(__text + 18584 /* "Integer error (#) in line #." */, 28);
+                                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, error, 160);
                                 *nrec = nrec_value;
-                                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
+                                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
                                 nrec_value = *nrec;
-                                _SpiceLib.SIGERR(_text + 18616 /* "SPICE(BADINTEGER)" */, 17);
-                                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                                _SpiceLib.SIGERR(__text + 18616 /* "SPICE(BADINTEGER)" */, 17);
+                                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                                 *nv = nv_value;
                                 *np = np_value;
                                 *face = face_value;
@@ -1172,12 +1172,12 @@ public unsafe partial class MkDskMain
                         // This block executes if the first characters of
                         // a type 3 data lacks a 'v' or 'f'.
                         //
-                        _SpiceLib.SETMSG(_text + 19096 /* "Bad data line at record #." */, 26);
+                        _SpiceLib.SETMSG(__text + 19096 /* "Bad data line at record #." */, 26);
                         *nrec = nrec_value;
-                        _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
+                        _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
                         nrec_value = *nrec;
-                        _SpiceLib.SIGERR(_text + 19128 /* "SPICE(BADDATALINE)" */, 18);
-                        _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                        _SpiceLib.SIGERR(__text + 19128 /* "SPICE(BADDATALINE)" */, 18);
+                        _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                         *nv = nv_value;
                         *np = np_value;
                         *face = face_value;
@@ -1201,15 +1201,15 @@ public unsafe partial class MkDskMain
             //
             if ((np_value == 0) || (nv_value == 0))
             {
-                _SpiceLib.SETMSG(_text + 19152 /* "Read error, type 3 data file. Num plates = #1, num verts = #2.Both should be non-zero" */, 85);
+                _SpiceLib.SETMSG(__text + 19152 /* "Read error, type 3 data file. Num plates = #1, num verts = #2.Both should be non-zero" */, 85);
                 *np = np_value;
-                _SpiceLib.ERRINT(_text + 19240 /* "#1" */, 2, np);
+                _SpiceLib.ERRINT(__text + 19240 /* "#1" */, 2, np);
                 np_value = *np;
                 *nv = nv_value;
-                _SpiceLib.ERRINT(_text + 19248 /* "#2" */, 2, nv);
+                _SpiceLib.ERRINT(__text + 19248 /* "#2" */, 2, nv);
                 nv_value = *nv;
-                _SpiceLib.SIGERR(_text + 19256 /* "SPICE(DATAREADFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.SIGERR(__text + 19256 /* "SPICE(DATAREADFAILED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -1237,7 +1237,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -1251,15 +1251,15 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.LPARSM(iline, 255, _text + 19280 /* " ," */, 2, Arg(&_i1, 2), ntok, tokens, 80);
+            _SpiceLib.LPARSM(iline, 255, __text + 19280 /* " ," */, 2, Arg(&__i1, 2), ntok, tokens, 80);
             ntok_value = *ntok;
 
             if (ntok_value != 2)
             {
-                _SpiceLib.SETMSG(_text + 19288 /* "Vertex and plate count were expected on first line of input file. Line was #." */, 77);
-                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, iline, 255);
-                _SpiceLib.SIGERR(_text + 19368 /* "SPICE(UNRECOGNIZEDFORMAT)" */, 25);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.SETMSG(__text + 19288 /* "Vertex and plate count were expected on first line of input file. Line was #." */, 77);
+                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, iline, 255);
+                _SpiceLib.SIGERR(__text + 19368 /* "SPICE(UNRECOGNIZEDFORMAT)" */, 25);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -1282,7 +1282,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -1298,13 +1298,13 @@ public unsafe partial class MkDskMain
 
             if (nv_value > maxvrt)
             {
-                _SpiceLib.SETMSG(_text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
+                _SpiceLib.SETMSG(__text + 18760 /* "Number of vertices # exceeds limit #." */, 37);
                 *nv = nv_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nv);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nv);
                 nv_value = *nv;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvrt));
-                _SpiceLib.SIGERR(_text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvrt));
+                _SpiceLib.SIGERR(__text + 2048 /* "SPICE(TOOMANYVERTICES)" */, 22);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -1320,13 +1320,13 @@ public unsafe partial class MkDskMain
 
             if (np_value > maxplt)
             {
-                _SpiceLib.SETMSG(_text + 18840 /* "Number of plates # exceeds limit #." */, 35);
+                _SpiceLib.SETMSG(__text + 18840 /* "Number of plates # exceeds limit #." */, 35);
                 *np = np_value;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, np);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, np);
                 np_value = *np;
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxplt));
-                _SpiceLib.SIGERR(_text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
-                _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxplt));
+                _SpiceLib.SIGERR(__text + 2160 /* "SPICE(TOOMANYPLATES)" */, 20);
+                _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                 *nv = nv_value;
                 *np = np_value;
                 *face = face_value;
@@ -1343,8 +1343,8 @@ public unsafe partial class MkDskMain
             //
             // Read the vertex data and store it in the output vertex array.
             //
-            int _last13 = nv_value;
-            for (*i = 1; *i <= _last13; *i += 1)
+            int __last13 = nv_value;
+            for (*i = 1; *i <= __last13; *i += 1)
             {
                 *eof = eof_value;
                 _SpiceLib.RDNBL(infile, infile_len, iline, 255, eof);
@@ -1352,7 +1352,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1368,14 +1368,14 @@ public unsafe partial class MkDskMain
 
                 if (eof_value != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 19400 /* "Expected to find # vertices in input file # but ran out of data after reading # lines of vertex data." */, 101);
+                    _SpiceLib.SETMSG(__text + 19400 /* "Expected to find # vertices in input file # but ran out of data after reading # lines of vertex data." */, 101);
                     *nv = nv_value;
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nv);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nv);
                     nv_value = *nv;
-                    _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, infile, infile_len);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, i);
-                    _SpiceLib.SIGERR(_text + 19504 /* "SPICE(FILETRUNCATED)" */, 20);
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, infile, infile_len);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, i);
+                    _SpiceLib.SIGERR(__text + 19504 /* "SPICE(FILETRUNCATED)" */, 20);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1393,15 +1393,15 @@ public unsafe partial class MkDskMain
                 // Parse the input line; we expect it to contain the
                 // components of the Ith vertex.
                 //
-                _SpiceLib.LPARSM(iline, 255, _text + 19280 /* " ," */, 2, Arg(&_i1, 3), ntok, tokens, 80);
+                _SpiceLib.LPARSM(iline, 255, __text + 19280 /* " ," */, 2, Arg(&__i1, 3), ntok, tokens, 80);
                 ntok_value = *ntok;
 
                 if (ntok_value != 3)
                 {
-                    _SpiceLib.SETMSG(_text + 19528 /* "Three vertex components were expected on current line of input file. Line was #." */, 80);
-                    _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, iline, 255);
-                    _SpiceLib.SIGERR(_text + 19368 /* "SPICE(UNRECOGNIZEDFORMAT)" */, 25);
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.SETMSG(__text + 19528 /* "Three vertex components were expected on current line of input file. Line was #." */, 80);
+                    _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, iline, 255);
+                    _SpiceLib.SIGERR(__text + 19368 /* "SPICE(UNRECOGNIZEDFORMAT)" */, 25);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1421,7 +1421,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1443,8 +1443,8 @@ public unsafe partial class MkDskMain
             //
             j_value = 0;
 
-            int _last14 = 2 * np_value;
-            for (*i = 1; *i <= _last14; *i += 1)
+            int __last14 = 2 * np_value;
+            for (*i = 1; *i <= __last14; *i += 1)
             {
                 *eof = eof_value;
                 _SpiceLib.RDNBL(infile, infile_len, iline, 255, eof);
@@ -1452,7 +1452,7 @@ public unsafe partial class MkDskMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1468,14 +1468,14 @@ public unsafe partial class MkDskMain
 
                 if (eof_value != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 19616 /* "Expected to find # plates in input file # but ran out of data after reading # lines of plate data." */, 98);
+                    _SpiceLib.SETMSG(__text + 19616 /* "Expected to find # plates in input file # but ran out of data after reading # lines of plate data." */, 98);
                     *np = np_value;
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, np);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, np);
                     np_value = *np;
-                    _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, infile, infile_len);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, i);
-                    _SpiceLib.SIGERR(_text + 19504 /* "SPICE(FILETRUNCATED)" */, 20);
-                    _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                    _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, infile, infile_len);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, i);
+                    _SpiceLib.SIGERR(__text + 19504 /* "SPICE(FILETRUNCATED)" */, 20);
+                    _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                     *nv = nv_value;
                     *np = np_value;
                     *face = face_value;
@@ -1499,15 +1499,15 @@ public unsafe partial class MkDskMain
                     //
                     // Parse the current line and store the plate components.
                     //
-                    _SpiceLib.LPARSM(iline, 255, _text + 19280 /* " ," */, 2, Arg(&_i1, 3), ntok, tokens, 80);
+                    _SpiceLib.LPARSM(iline, 255, __text + 19280 /* " ," */, 2, Arg(&__i1, 3), ntok, tokens, 80);
                     ntok_value = *ntok;
 
                     if (ntok_value != 3)
                     {
-                        _SpiceLib.SETMSG(_text + 19720 /* "Three plate components were expected on current line of input file. Line was #." */, 79);
-                        _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, iline, 255);
-                        _SpiceLib.SIGERR(_text + 19368 /* "SPICE(UNRECOGNIZEDFORMAT)" */, 25);
-                        _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                        _SpiceLib.SETMSG(__text + 19720 /* "Three plate components were expected on current line of input file. Line was #." */, 79);
+                        _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, iline, 255);
+                        _SpiceLib.SIGERR(__text + 19368 /* "SPICE(UNRECOGNIZEDFORMAT)" */, 25);
+                        _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                         *nv = nv_value;
                         *np = np_value;
                         *face = face_value;
@@ -1527,7 +1527,7 @@ public unsafe partial class MkDskMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+                        _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
                         *nv = nv_value;
                         *np = np_value;
                         *face = face_value;
@@ -1545,11 +1545,11 @@ public unsafe partial class MkDskMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 19800 /* "Unknown plate data type: #." */, 27);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, plttyp);
+            _SpiceLib.SETMSG(__text + 19800 /* "Unknown plate data type: #." */, 27);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, plttyp);
             plttyp_value = *plttyp;
-            _SpiceLib.SIGERR(_text + 19832 /* "SPICE(BADDATATYPE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+            _SpiceLib.SIGERR(__text + 19832 /* "SPICE(BADDATATYPE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
             *nv = nv_value;
             *np = np_value;
             *face = face_value;
@@ -1563,10 +1563,10 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.TOSTDO(_text + 19856 /* "...Done reading plate model input file." */, 39);
-        _SpiceLib.TOSTDO(_text + 96 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 19856 /* "...Done reading plate model input file." */, 39);
+        _SpiceLib.TOSTDO(__text + 96 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 18744 /* "RDFFPL" */, 6);
+        _SpiceLib.CHKOUT(__text + 18744 /* "RDFFPL" */, 6);
 
         *nv = nv_value;
         *np = np_value;

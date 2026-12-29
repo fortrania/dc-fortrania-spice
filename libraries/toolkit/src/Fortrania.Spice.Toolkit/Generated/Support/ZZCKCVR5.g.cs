@@ -171,7 +171,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c05tp0 = 0;
         const int c05ps0 = 8;
         const int c05tp1 = 1;
@@ -181,13 +181,13 @@ public unsafe partial class Support
         const int c05tp3 = 3;
         const int c05ps3 = 7;
         double begin = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
+        double* buffer = (double*)__locals;
         double finish = 0;
         double start = 0;
         double tick = 0;
@@ -201,7 +201,7 @@ public unsafe partial class Support
         int rsize = 0;
         int subtyp = 0;
         int tickat = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arrbeg_value = *arrbeg;
 
@@ -214,7 +214,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 59376 /* "ZZCKCVR5" */, 8);
+            _SpiceLib._CHKIN_core(__text + 59376 /* "ZZCKCVR5" */, 8);
         }
 
         //
@@ -226,7 +226,7 @@ public unsafe partial class Support
         // BUFFER(3) = Number of Interpolation Intervals
         // BUFFER(4) = Number of Packets
         //
-        _SpiceLib.DAFGDA(handle, Arg(&_i1, *arrend - 3), arrend, buffer);
+        _SpiceLib.DAFGDA(handle, Arg(&__i1, *arrend - 3), arrend, buffer);
 
         subtyp = Nint(buffer[0]);
         invls = Nint(buffer[2]);
@@ -255,10 +255,10 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 59392 /* "CK type 5 subtype <#> is not supported." */, 39);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, (int*)&buffer[0]);
-            _SpiceLib.SIGERR(_text + 59432 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 59376 /* "ZZCKCVR5" */, 8);
+            _SpiceLib.SETMSG(__text + 59392 /* "CK type 5 subtype <#> is not supported." */, 39);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, (int*)&buffer[0]);
+            _SpiceLib.SIGERR(__text + 59432 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 59376 /* "ZZCKCVR5" */, 8);
             return;
         }
 
@@ -325,7 +325,7 @@ public unsafe partial class Support
         //
         if (tick < start)
         {
-            _SpiceLib._CHKOUT_core(_text + 59376 /* "ZZCKCVR5" */, 8);
+            _SpiceLib._CHKOUT_core(__text + 59376 /* "ZZCKCVR5" */, 8);
             return;
         }
 
@@ -347,7 +347,7 @@ public unsafe partial class Support
             {
                 _SpiceLib.DAFGDA(handle, &lsttik, &lsttik, &finish);
                 _SpiceLib.WNINSD(&start, &finish, schedl);
-                _SpiceLib._CHKOUT_core(_text + 59376 /* "ZZCKCVR5" */, 8);
+                _SpiceLib._CHKOUT_core(__text + 59376 /* "ZZCKCVR5" */, 8);
                 return;
             }
 
@@ -387,7 +387,7 @@ public unsafe partial class Support
             _SpiceLib.WNINSD(&begin, &finish, schedl);
         }
 
-        _SpiceLib._CHKOUT_core(_text + 59376 /* "ZZCKCVR5" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 59376 /* "ZZCKCVR5" */, 8);
         return;
     }
 
@@ -395,14 +395,14 @@ public unsafe partial class Support
     private void _ZZCKCVR5_scoped(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
         // ZZCKCVR5 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKCVR5_core(handle, arrbeg, arrend, schedl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

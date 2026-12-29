@@ -33,25 +33,25 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INSPKN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1792);
-        int* first = (int*)(_state + 1784);
-        byte* synval = _state + 544;
-        byte* spcial = _state + 1744;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1792);
+        int* first = (int*)(__state + 1784);
+        byte* synval = __state + 544;
+        byte* spcial = __state + 1744;
         first[0] = 1;
-        Assign(synval + 480, 80, _text + 4208 /* "SET[set]        (1:)#word[rest]" */, 31);
-        Assign(synval + 560, 80, _text + 4240 /* "SHOW[show]      (1:)#word[rest]" */, 31);
-        Assign(synval + 640, 80, _text + 4272 /* "LOAD[load]      (1:)#word[rest]" */, 31);
-        Assign(synval + 720, 80, _text + 4304 /* "UNLOAD[unload]  (1:)#word[rest]" */, 31);
-        Assign(synval + 800, 80, _text + 4336 /* "HELP[help] " */, 11);
-        Assign(synval + 880, 80, _text + 4352 /* "HELP[help]      (1:)#word[rest]" */, 31);
-        Assign(synval + 960, 80, _text + 4384 /* "SELECT[find]    (1:)#word[rest]" */, 31);
-        Assign(synval + 1040, 80, _text + 4416 /* "SAMPLE[find]    (1:)#word[rest]" */, 31);
-        Assign(synval + 1120, 80, _text + 4448 /* "TRACEOFF[traceoff]" */, 18);
-        Assign(spcial, 8, _text + 16 /* " " */, 1);
-        Assign(spcial + 8, 8, _text + 4472 /* "?" */, 1);
-        _state_INSPKN = _state;
-        return _state;
+        Assign(synval + 480, 80, __text + 4208 /* "SET[set]        (1:)#word[rest]" */, 31);
+        Assign(synval + 560, 80, __text + 4240 /* "SHOW[show]      (1:)#word[rest]" */, 31);
+        Assign(synval + 640, 80, __text + 4272 /* "LOAD[load]      (1:)#word[rest]" */, 31);
+        Assign(synval + 720, 80, __text + 4304 /* "UNLOAD[unload]  (1:)#word[rest]" */, 31);
+        Assign(synval + 800, 80, __text + 4336 /* "HELP[help] " */, 11);
+        Assign(synval + 880, 80, __text + 4352 /* "HELP[help]      (1:)#word[rest]" */, 31);
+        Assign(synval + 960, 80, __text + 4384 /* "SELECT[find]    (1:)#word[rest]" */, 31);
+        Assign(synval + 1040, 80, __text + 4416 /* "SAMPLE[find]    (1:)#word[rest]" */, 31);
+        Assign(synval + 1120, 80, __text + 4448 /* "TRACEOFF[traceoff]" */, 18);
+        Assign(spcial, 8, __text + 16 /* " " */, 1);
+        Assign(spcial + 8, 8, __text + 4472 /* "?" */, 1);
+        _state_INSPKN = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -141,28 +141,28 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nupper = 9;
         const int nsyn = 9;
         const int nsp = 2;
-        byte* _state = _state_INSPKN;
-        if (_state == null)
+        byte* __state = _state_INSPKN;
+        if (__state == null)
         {
-            _state = _load_INSPKN();
+            __state = _load_INSPKN();
         }
-        byte* synkey = _state + 0;
-        int* synptr = (int*)(_state + 480);
-        byte* synval = _state + 544;
-        byte* spcial = _state + 1744;
-        byte* bs = _state + 1760;
-        int* e = (int*)(_state + 1764);
-        int* i = (int*)(_state + 1768);
-        int* l = (int*)(_state + 1772);
-        int* rest = (int*)(_state + 1776);
-        int* found = (int*)(_state + 1780);
-        int* first = (int*)(_state + 1784);
-        int* off = (int*)(_state + 1788);
-        int _i1 = 0;
+        byte* synkey = __state + 0;
+        int* synptr = (int*)(__state + 480);
+        byte* synval = __state + 544;
+        byte* spcial = __state + 1744;
+        byte* bs = __state + 1760;
+        int* e = (int*)(__state + 1764);
+        int* i = (int*)(__state + 1768);
+        int* l = (int*)(__state + 1772);
+        int* rest = (int*)(__state + 1776);
+        int* found = (int*)(__state + 1780);
+        int* first = (int*)(__state + 1784);
+        int* off = (int*)(__state + 1788);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -177,10 +177,10 @@ public unsafe partial class InspektMain
 
             for (i_value = 1; i_value <= nupper; i_value += 1)
             {
-                _SpiceLib.REPLCH(synval + (i_value + 5) * 80, 80, _text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 80, 80);
+                _SpiceLib.REPLCH(synval + (i_value + 5) * 80, 80, __text + 704 /* "#" */, 1, bs, 1, synval + (i_value + 5) * 80, 80);
             }
 
-            _Support.M2INTS(Arg(&_i1, nsyn), synkey, 32, synptr, synval, 80);
+            _Support.M2INTS(Arg(&__i1, nsyn), synkey, 32, synptr, synval, 80);
         }
 
         //
@@ -191,7 +191,7 @@ public unsafe partial class InspektMain
         *l = _SpiceLib.LTRIM(commnd, commnd_len);
         *rest = _SpiceLib.RTRIM(commnd, commnd_len) + 1;
 
-        if (_SpiceLib.ISRCHC(commnd + *l - 1, *rest - *l + 1, Arg(&_i1, nsp), spcial, 8) > 0)
+        if (_SpiceLib.ISRCHC(commnd + *l - 1, *rest - *l + 1, Arg(&__i1, nsp), spcial, 8) > 0)
         {
             *i = i_value;
             return;
@@ -200,8 +200,8 @@ public unsafe partial class InspektMain
         //
         // There are no errors yet.
         //
-        Assign(error, error_len, _text + 16 /* " " */, 1);
-        Assign(error + 1 * error_len, error_len, _text + 16 /* " " */, 1);
+        Assign(error, error_len, __text + 16 /* " " */, 1);
+        Assign(error + 1 * error_len, error_len, __text + 16 /* " " */, 1);
 
         //
         // Check the input command to see if it is recognizable
@@ -210,7 +210,7 @@ public unsafe partial class InspektMain
 
         if (_Support.HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 4480 /* "INSPKN:" */, 7, Arg(&_i1, 1), error, error_len);
+            _SpiceLib.PREFIX(__text + 4480 /* "INSPKN:" */, 7, Arg(&__i1, 1), error, error_len);
             *i = i_value;
             return;
         }
@@ -219,39 +219,39 @@ public unsafe partial class InspektMain
         // If we get this far, we have a potentially legitimate
         // command.  We simply pass the command to someone responsible.
         //
-        _Support.M2VGET(_text + 4488 /* "rest" */, 4, Arg(&_i1, 1), found, rest, e);
+        _Support.M2VGET(__text + 4488 /* "rest" */, 4, Arg(&__i1, 1), found, rest, e);
 
-        if (_Support.M2XIST(_text + 4496 /* "set" */, 3))
+        if (_Support.M2XIST(__text + 4496 /* "set" */, 3))
         {
             NSPSET(commnd + *rest - 1, commnd_len - *rest + 1, error, error_len);
         }
-        else if (_Support.M2XIST(_text + 4504 /* "show" */, 4))
+        else if (_Support.M2XIST(__text + 4504 /* "show" */, 4))
         {
             *i = i_value;
             NSPSHO(commnd + *rest - 1, commnd_len - *rest + 1, error, error_len);
             i_value = *i;
         }
-        else if (_Support.M2XIST(_text + 4512 /* "load" */, 4))
+        else if (_Support.M2XIST(__text + 4512 /* "load" */, 4))
         {
             NSPLD(commnd + *rest - 1, commnd_len - *rest + 1, error, error_len);
         }
-        else if (_Support.M2XIST(_text + 4520 /* "unload" */, 6))
+        else if (_Support.M2XIST(__text + 4520 /* "unload" */, 6))
         {
             NSPULD(commnd + *rest - 1, commnd_len - *rest + 1, error, error_len);
         }
-        else if (_Support.M2XIST(_text + 4528 /* "help" */, 4))
+        else if (_Support.M2XIST(__text + 4528 /* "help" */, 4))
         {
             *i = i_value;
             NSPHLP(commnd + *rest - 1, commnd_len - *rest + 1, error, error_len);
             i_value = *i;
         }
-        else if (_Support.M2XIST(_text + 4536 /* "find" */, 4))
+        else if (_Support.M2XIST(__text + 4536 /* "find" */, 4))
         {
             *i = i_value;
             NSPFND(commnd, commnd_len, error, error_len);
             i_value = *i;
         }
-        else if (_Support.M2XIST(_text + 4544 /* "traceoff" */, 8))
+        else if (_Support.M2XIST(__text + 4544 /* "traceoff" */, 8))
         {
             if (!(*off != 0))
             {
@@ -261,10 +261,10 @@ public unsafe partial class InspektMain
         }
         else
         {
-            var _writer1 = _io.BeginListWrite(ProgramUnits.INSPKN.Value, 6);
-            _writer1.Write(_text + 4560 /* "Unrecognized or unimplemented" */, 29);
-            _io.Require(_writer1.End());
-            Assign(error, error_len, _text + 4592 /* "The input command is not yet supported." */, 39);
+            var __writer1 = _io.BeginListWrite(ProgramUnits.INSPKN.Value, 6);
+            __writer1.Write(__text + 4560 /* "Unrecognized or unimplemented" */, 29);
+            _io.Require(__writer1.End());
+            Assign(error, error_len, __text + 4592 /* "The input command is not yet supported." */, 39);
         }
 
         *found = _Support.HAVE(error, error_len) ? 1 : 0;
@@ -277,14 +277,14 @@ public unsafe partial class InspektMain
     private void _INSPKN_scoped(byte* commnd, int commnd_len, byte* error, int error_len)
     {
         // INSPKN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _INSPKN_core(commnd, commnd_len, error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

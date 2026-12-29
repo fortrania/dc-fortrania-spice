@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SAELGV()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_F_SAELGV = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_F_SAELGV = __state;
+        return __state;
     }
 
     // $Procedure F_SAELGV ( SAELGV tests )
@@ -175,56 +175,56 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double limit = 1E-13;
         const int ncase = 500;
         const double emax = 306.0;
         const int npt = 10;
-        byte* _state = _state_F_SAELGV;
-        if (_state == null)
+        byte* __state = _state_F_SAELGV;
+        if (__state == null)
         {
-            _state = _load_F_SAELGV();
+            __state = _load_F_SAELGV();
         }
-        double* center = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        double* center = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[504];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[504];
+            __locals = __onStack;
         }
-        byte* title = _locals + 264;
+        byte* title = __locals + 264;
         double angle = 0;
         double dist = 0;
-        double* ellips = (double*)_locals;
+        double* ellips = (double*)__locals;
         double ev1 = 0;
         double ev2 = 0;
-        double* expmaj = (double*)(_locals + 72);
-        double* expmin = (double*)(_locals + 96);
-        double* pnear = (double*)(_locals + 120);
-        double* point = (double*)(_locals + 144);
+        double* expmaj = (double*)(__locals + 72);
+        double* expmin = (double*)(__locals + 96);
+        double* pnear = (double*)(__locals + 120);
+        double* point = (double*)(__locals + 144);
         double scale = 0;
         double sep = 0;
-        double* smajor = (double*)(_locals + 168);
-        double* sminor = (double*)(_locals + 192);
-        double* vec1 = (double*)(_locals + 216);
-        double* vec2 = (double*)(_locals + 240);
+        double* smajor = (double*)(__locals + 168);
+        double* sminor = (double*)(__locals + 192);
+        double* vec1 = (double*)(__locals + 216);
+        double* vec2 = (double*)(__locals + 240);
         int j = 0;
         int @case = 0;
         int seed = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 309728 /* "F_SAELGV" */, 8);
+        _TestUtil.TOPEN(__text + 309728 /* "F_SAELGV" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 309744 /* "A case that can be checked by inspection." */, 41);
+        Assign(title, 240, __text + 309744 /* "A case that can be checked by inspection." */, 41);
         _TestUtil.TCASE(title, 240);
 
         vec1[0] = 1.0;
@@ -281,50 +281,50 @@ public unsafe partial class TSpiceMain
         expmaj[2] = 0.0;
 
         _SpiceLib.VHATIP(expmaj);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / Math.Sqrt(ev2)), expmaj);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / Math.Sqrt(ev2)), expmaj);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         expmin[0] = -1.0;
         expmin[1] = ev1 - 1.0;
         expmin[2] = 0.0;
 
         _SpiceLib.VHATIP(expmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / Math.Sqrt(ev1)), expmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / Math.Sqrt(ev1)), expmin);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SAELGV(vec1, vec2, smajor, sminor);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         sep = _SpiceLib.VSEP(smajor, expmaj);
 
         if (sep < _SpiceLib.PI())
         {
-            _TestUtil._CHCKAD_core(_text + 309792 /* "SMAJOR" */, 6, smajor, _text + 3584 /* "~~/" */, 3, expmaj, Arg(&_i1, 3), Arg(&_d1, limit), ok);
+            _TestUtil._CHCKAD_core(__text + 309792 /* "SMAJOR" */, 6, smajor, __text + 3584 /* "~~/" */, 3, expmaj, Arg(&__i1, 3), Arg(&__d1, limit), ok);
         }
         else
         {
-            _SpiceLib.VSCLIP(Arg(&_d1, -1.0), expmaj);
-            _TestUtil._CHCKAD_core(_text + 309792 /* "SMAJOR" */, 6, smajor, _text + 3584 /* "~~/" */, 3, expmaj, Arg(&_i1, 3), Arg(&_d1, limit), ok);
+            _SpiceLib.VSCLIP(Arg(&__d1, -1.0), expmaj);
+            _TestUtil._CHCKAD_core(__text + 309792 /* "SMAJOR" */, 6, smajor, __text + 3584 /* "~~/" */, 3, expmaj, Arg(&__i1, 3), Arg(&__d1, limit), ok);
         }
 
         sep = _SpiceLib.VSEP(sminor, expmin);
 
         if (sep < _SpiceLib.PI())
         {
-            _TestUtil._CHCKAD_core(_text + 309800 /* "SMINOR" */, 6, sminor, _text + 3584 /* "~~/" */, 3, expmin, Arg(&_i1, 3), Arg(&_d1, limit), ok);
+            _TestUtil._CHCKAD_core(__text + 309800 /* "SMINOR" */, 6, sminor, __text + 3584 /* "~~/" */, 3, expmin, Arg(&__i1, 3), Arg(&__d1, limit), ok);
         }
         else
         {
-            _SpiceLib.VSCLIP(Arg(&_d1, -1.0), expmin);
-            _TestUtil._CHCKAD_core(_text + 309800 /* "SMINOR" */, 6, sminor, _text + 3584 /* "~~/" */, 3, expmin, Arg(&_i1, 3), Arg(&_d1, limit), ok);
+            _SpiceLib.VSCLIP(Arg(&__d1, -1.0), expmin);
+            _TestUtil._CHCKAD_core(__text + 309800 /* "SMINOR" */, 6, sminor, __text + 3584 /* "~~/" */, 3, expmin, Arg(&__i1, 3), Arg(&__d1, limit), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 309808 /* "Exceptional case: one zero-length generating vector." */, 52);
+        Assign(title, 240, __text + 309808 /* "Exceptional case: one zero-length generating vector." */, 52);
         _TestUtil.TCASE(title, 240);
 
         vec1[0] = 0.0;
@@ -337,18 +337,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SAELGV(vec1, vec2, smajor, sminor);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(vec1, expmin);
         _SpiceLib.VEQU(vec2, expmaj);
 
-        _TestUtil._CHCKAD_core(_text + 309792 /* "SMAJOR" */, 6, smajor, _text + 3584 /* "~~/" */, 3, expmaj, Arg(&_i1, 3), Arg(&_d1, limit), ok);
-        _TestUtil._CHCKAD_core(_text + 309800 /* "SMINOR" */, 6, sminor, _text + 3584 /* "~~/" */, 3, expmin, Arg(&_i1, 3), Arg(&_d1, limit), ok);
+        _TestUtil._CHCKAD_core(__text + 309792 /* "SMAJOR" */, 6, smajor, __text + 3584 /* "~~/" */, 3, expmaj, Arg(&__i1, 3), Arg(&__d1, limit), ok);
+        _TestUtil._CHCKAD_core(__text + 309800 /* "SMINOR" */, 6, sminor, __text + 3584 /* "~~/" */, 3, expmin, Arg(&__i1, 3), Arg(&__d1, limit), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 309864 /* "Exceptional case: two zero-length generating vectors." */, 53);
+        Assign(title, 240, __text + 309864 /* "Exceptional case: two zero-length generating vectors." */, 53);
         _TestUtil.TCASE(title, 240);
 
         vec1[0] = 0.0;
@@ -359,13 +359,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SAELGV(vec1, vec2, smajor, sminor);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(vec1, expmin);
         _SpiceLib.VEQU(vec2, expmaj);
 
-        _TestUtil._CHCKAD_core(_text + 309792 /* "SMAJOR" */, 6, smajor, _text + 3584 /* "~~/" */, 3, expmaj, Arg(&_i1, 3), Arg(&_d1, limit), ok);
-        _TestUtil._CHCKAD_core(_text + 309800 /* "SMINOR" */, 6, sminor, _text + 3584 /* "~~/" */, 3, expmin, Arg(&_i1, 3), Arg(&_d1, limit), ok);
+        _TestUtil._CHCKAD_core(__text + 309792 /* "SMAJOR" */, 6, smajor, __text + 3584 /* "~~/" */, 3, expmaj, Arg(&__i1, 3), Arg(&__d1, limit), ok);
+        _TestUtil._CHCKAD_core(__text + 309800 /* "SMINOR" */, 6, sminor, __text + 3584 /* "~~/" */, 3, expmin, Arg(&__i1, 3), Arg(&__d1, limit), ok);
 
         //
         // Now we perform the pseudo-random test cases.
@@ -381,22 +381,22 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 309920 /* "Create two generating vectors whose components range over the unit sphere; also select a scale factor in the range 1.e-306: 1.e306; case #." */, 139);
+            Assign(title, 240, __text + 309920 /* "Create two generating vectors whose components range over the unit sphere; also select a scale factor in the range 1.e-306: 1.e306; case #." */, 139);
 
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &@case, title, 240);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &@case, title, 240);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             _TestUtil.TCASE(title, 240);
 
             //
             // Make up some generating vectors.
             //
-            vec1[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            vec1[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            vec1[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            vec1[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            vec1[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            vec1[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-            vec2[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            vec2[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            vec2[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            vec2[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            vec2[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            vec2[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             // WRITE (*,*) 'VEC1  = ', VEC1
             // WRITE (*,*) 'VEC2  = ', VEC2
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Now let's get a scale factor.
                 //
-                scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -emax), Arg(&_d2, emax), &seed));
+                scale = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -emax), Arg(&__d2, emax), &seed));
 
                 //  WRITE (*,*) 'VEC1  = ', VEC1
                 //  WRITE (*,*) 'VEC2  = ', VEC2
@@ -424,19 +424,19 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.SAELGV(vec1, vec2, smajor, sminor);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Make sure the semi-axes are ordered properly.
                 //
-                _TestUtil._CHCKSD_core(_text + 310064 /* "VNORM(SMAJOR)-VNORM(SMINOR)" */, 27, Arg(&_d1, _SpiceLib.VNORM(smajor) - _SpiceLib.VNORM(sminor)), _text + 104224 /* ">=" */, 2, Arg(&_d2, 0.0), Arg(&_d3, 0.0), ok);
+                _TestUtil._CHCKSD_core(__text + 310064 /* "VNORM(SMAJOR)-VNORM(SMINOR)" */, 27, Arg(&__d1, _SpiceLib.VNORM(smajor) - _SpiceLib.VNORM(sminor)), __text + 104224 /* ">=" */, 2, Arg(&__d2, 0.0), Arg(&__d3, 0.0), ok);
 
                 //
                 // Make an ellipse out of the center and generating vectors.
                 // This involves a call to SAELGV.
                 //
                 _SpiceLib.CGV2EL(center, vec1, vec2, ellips);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Take a sample of points on the original ellipse, and
@@ -447,13 +447,13 @@ public unsafe partial class TSpiceMain
                 {
                     angle = j * _SpiceLib.TWOPI() / npt;
 
-                    _SpiceLib.VLCOM(Arg(&_d1, Math.Cos(angle)), vec1, Arg(&_d2, Math.Sin(angle)), vec2, point);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.VLCOM(Arg(&__d1, Math.Cos(angle)), vec1, Arg(&__d2, Math.Sin(angle)), vec2, point);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.NPELPT(point, ellips, pnear, &dist);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                    _TestUtil._CHCKSD_core(_text + 310096 /* "DIST/SCALE" */, 10, Arg(&_d1, dist / scale), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, limit), ok);
+                    _TestUtil._CHCKSD_core(__text + 310096 /* "DIST/SCALE" */, 10, Arg(&__d1, dist / scale), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, limit), ok);
                 }
             }
         }
@@ -469,14 +469,14 @@ public unsafe partial class TSpiceMain
     private void _F_SAELGV_scoped(int* ok)
     {
         // F_SAELGV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SAELGV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -359,34 +359,34 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 752;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 752;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[408];
+            __locals = __onStack;
         }
-        double* candpl = (double*)_locals;
-        double* cand = (double*)(_locals + 32);
-        double* oppdir = (double*)(_locals + 104);
-        double* prjpl = (double*)(_locals + 128);
+        double* candpl = (double*)__locals;
+        double* cand = (double*)(__locals + 32);
+        double* oppdir = (double*)(__locals + 104);
+        double* prjpl = (double*)(__locals + 128);
         double mag = 0;
-        double* normal = (double*)(_locals + 160);
-        double* prjel = (double*)(_locals + 184);
-        double* prjpt = (double*)(_locals + 256);
-        double* prjnpt = (double*)(_locals + 280);
-        double* pt = (double*)(_locals + 304);
+        double* normal = (double*)(__locals + 160);
+        double* prjel = (double*)(__locals + 184);
+        double* prjpt = (double*)(__locals + 256);
+        double* prjnpt = (double*)(__locals + 280);
+        double* pt = (double*)(__locals + 304);
         double scale = 0;
         double scla = 0;
         double sclb = 0;
         double sclc = 0;
-        double* sclpt = (double*)(_locals + 352);
-        double* udir = (double*)(_locals + 376);
+        double* sclpt = (double*)(__locals + 352);
+        double* udir = (double*)(__locals + 376);
         int i = 0;
-        int* found = (int*)(_locals + 400);
+        int* found = (int*)(__locals + 400);
         int ifound = 0;
         int xfound = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double dist_value = *dist;
 
@@ -400,7 +400,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 86080 /* "NPEDLN" */, 6);
+            _CHKIN_core(__text + 86080 /* "NPEDLN" */, 6);
         }
 
         //
@@ -492,9 +492,9 @@ public unsafe partial class SpiceLib
 
         if (mag == 0)
         {
-            SETMSG(_text + 86088 /* "Line direction vector is the zero vector. " */, 42);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+            SETMSG(__text + 86088 /* "Line direction vector is the zero vector. " */, 42);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
             *dist = dist_value;
             return;
         }
@@ -504,12 +504,12 @@ public unsafe partial class SpiceLib
             // The ellipsoid's semi-axes must have positive length.
             //
 
-            SETMSG(_text + 73808 /* "Semi-axes: A = #,  B = #,  C = #." */, 33);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
-            SIGERR(_text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
-            _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+            SETMSG(__text + 73808 /* "Semi-axes: A = #,  B = #,  C = #." */, 33);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
+            SIGERR(__text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
+            _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
             *dist = dist_value;
             return;
         }
@@ -528,12 +528,12 @@ public unsafe partial class SpiceLib
 
         if ((Math.Pow(scla, 2.0) == 0.0) || (Math.Pow(sclb, 2.0) == 0.0) || (Math.Pow(sclc, 2.0) == 0.0))
         {
-            SETMSG(_text + 46944 /* "Semi-axis too small:  A = #, B = #, C = #. " */, 43);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+            SETMSG(__text + 46944 /* "Semi-axis too small:  A = #, B = #, C = #. " */, 43);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
             *dist = dist_value;
             return;
         }
@@ -563,7 +563,7 @@ public unsafe partial class SpiceLib
                 dist_value = 0.0;
 
                 VSCL(&scale, &pt[i * 3 - 3], pnear);
-                _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+                _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
                 *dist = dist_value;
                 return;
             }
@@ -583,15 +583,15 @@ public unsafe partial class SpiceLib
         normal[1] = udir[1] / (sclb * sclb);
         normal[2] = udir[2] / (sclc * sclc);
 
-        _NVC2PL_core(normal, Arg(&_d1, 0.0), candpl);
+        _NVC2PL_core(normal, Arg(&__d1, 0.0), candpl);
 
         _INEDPL_core(&scla, &sclb, &sclc, candpl, cand, &xfound);
 
         if (!(xfound != 0))
         {
-            SETMSG(_text + 86136 /* "Candidate ellipse could not be found." */, 37);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+            SETMSG(__text + 86136 /* "Candidate ellipse could not be found." */, 37);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
             *dist = dist_value;
             return;
         }
@@ -600,7 +600,7 @@ public unsafe partial class SpiceLib
         // Project the candidate ellipse onto a plane orthogonal to the
         // line.  We'll call the plane PRJPL and the projected ellipse PRJEL.
         //
-        _NVC2PL_core(udir, Arg(&_d1, 0.0), prjpl);
+        _NVC2PL_core(udir, Arg(&__d1, 0.0), prjpl);
         _PJELPL_core(cand, prjpl, prjel);
 
         //
@@ -617,7 +617,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+            _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
             *dist = dist_value;
             return;
         }
@@ -636,9 +636,9 @@ public unsafe partial class SpiceLib
 
         if (!(ifound != 0))
         {
-            SETMSG(_text + 86176 /* "Inverse projection could not be found." */, 38);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+            SETMSG(__text + 86176 /* "Inverse projection could not be found." */, 38);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
             *dist = dist_value;
             return;
         }
@@ -650,7 +650,7 @@ public unsafe partial class SpiceLib
 
         dist_value = scale * dist_value;
 
-        _CHKOUT_core(_text + 86080 /* "NPEDLN" */, 6);
+        _CHKOUT_core(__text + 86080 /* "NPEDLN" */, 6);
         *dist = dist_value;
         return;
     }
@@ -659,14 +659,14 @@ public unsafe partial class SpiceLib
     private void _NPEDLN_scoped(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
     {
         // NPEDLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NPEDLN_core(a, b, c, linept, linedr, pnear, dist);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -217,40 +217,40 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double seplim = 1E-12;
-        byte* _locals = _region.Start + 2288;
+        byte* __locals = _region.Start + 2288;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[432];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[432];
+            __locals = __onStack;
         }
-        double* acc = (double*)_locals;
+        double* acc = (double*)__locals;
         double cphi = 0;
         double dphi = 0;
         double dpmag = 0;
-        double* dpu = (double*)(_locals + 24);
-        double* dvp = (double*)(_locals + 48);
+        double* dpu = (double*)(__locals + 24);
+        double* dvp = (double*)(__locals + 48);
         double dvpmag = 0;
-        double* dvpu = (double*)(_locals + 72);
+        double* dvpu = (double*)(__locals + 72);
         double pmag = 0;
-        double* pu = (double*)(_locals + 96);
-        double* pustat = (double*)(_locals + 120);
+        double* pu = (double*)(__locals + 96);
+        double* pustat = (double*)(__locals + 120);
         double sep = 0;
         double sphi = 0;
-        double* t1 = (double*)(_locals + 168);
-        double* t2 = (double*)(_locals + 192);
-        double* t3 = (double*)(_locals + 216);
-        double* t4 = (double*)(_locals + 240);
-        double* v = (double*)(_locals + 264);
-        double* vp = (double*)(_locals + 288);
+        double* t1 = (double*)(__locals + 168);
+        double* t2 = (double*)(__locals + 192);
+        double* t3 = (double*)(__locals + 216);
+        double* t4 = (double*)(__locals + 240);
+        double* v = (double*)(__locals + 264);
+        double* vp = (double*)(__locals + 288);
         double vpmag = 0;
-        double* vpstat = (double*)(_locals + 312);
-        double* vpu = (double*)(_locals + 360);
-        double* vpusta = (double*)(_locals + 384);
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* vpstat = (double*)(__locals + 312);
+        double* vpu = (double*)(__locals + 360);
+        double* vpusta = (double*)(__locals + 384);
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Reject inputs that define near-linearly dependent
@@ -261,9 +261,9 @@ public unsafe partial class TestUtil
 
         if ((sep < seplim) || (_SpiceLib.PI() - sep < seplim))
         {
-            _SpiceLib.SETMSG(_text + 202112 /* "Angular separation of position and is # degrees: too close to parallel" */, 70);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPR() * sep));
-            _SpiceLib.SIGERR(_text + 202184 /* "SPICE(DEGENERATECASE)" */, 21);
+            _SpiceLib.SETMSG(__text + 202112 /* "Angular separation of position and is # degrees: too close to parallel" */, 70);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, Arg(&__d1, _SpiceLib.DPR() * sep));
+            _SpiceLib.SIGERR(__text + 202184 /* "SPICE(DEGENERATECASE)" */, 21);
             return;
         }
 
@@ -329,7 +329,7 @@ public unsafe partial class TestUtil
         //        = ACC   - ( <ACC,PU> + <V,DPU> ) * PU
         //                -   <V,  PU> * DPU
         //
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), acc, Arg(&_d2, -(_SpiceLib.VDOT(acc, pu) + _SpiceLib.VDOT(v, dpu))), pu, Arg(&_d3, -_SpiceLib.VDOT(v, pu)), dpu, dvp);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), acc, Arg(&__d2, -(_SpiceLib.VDOT(acc, pu) + _SpiceLib.VDOT(v, dpu))), pu, Arg(&__d3, -_SpiceLib.VDOT(v, pu)), dpu, dvp);
 
         //
         // Find the time derivative DVPU of VPU.
@@ -372,7 +372,7 @@ public unsafe partial class TestUtil
         //    SCORR = PMAG * ( (cos(phi)-1)*PU + sin(phi)*VPU )
         //
         //
-        _SpiceLib.VLCOM(Arg(&_d1, pmag * (cphi - 1.0)), pu, Arg(&_d2, pmag * sphi), vpu, scorr);
+        _SpiceLib.VLCOM(Arg(&__d1, pmag * (cphi - 1.0)), pu, Arg(&__d2, pmag * sphi), vpu, scorr);
 
         //
         // Find the stellar aberration correction velocity offset: this is
@@ -391,11 +391,11 @@ public unsafe partial class TestUtil
         //             +  DPMAG * ( (cos(phi)-1)*PU + sin(phi)*VPU )
         //
         //
-        _SpiceLib.VLCOM(Arg(&_d1, -(pmag * sphi * dphi)), pu, Arg(&_d2, pmag * (cphi - 1.0)), dpu, t1);
+        _SpiceLib.VLCOM(Arg(&__d1, -(pmag * sphi * dphi)), pu, Arg(&__d2, pmag * (cphi - 1.0)), dpu, t1);
 
-        _SpiceLib.VLCOM(Arg(&_d1, pmag * cphi * dphi), vpu, Arg(&_d2, pmag * sphi), dvpu, t2);
+        _SpiceLib.VLCOM(Arg(&__d1, pmag * cphi * dphi), vpu, Arg(&__d2, pmag * sphi), dvpu, t2);
 
-        _SpiceLib.VLCOM(Arg(&_d1, dpmag * (cphi - 1.0)), pu, Arg(&_d2, dpmag * sphi), vpu, t3);
+        _SpiceLib.VLCOM(Arg(&__d1, dpmag * (cphi - 1.0)), pu, Arg(&__d2, dpmag * sphi), vpu, t3);
 
         _SpiceLib.VADD(t1, t2, t4);
         _SpiceLib.VADD(t4, t3, dscorr);
@@ -410,14 +410,14 @@ public unsafe partial class TestUtil
     private void _T_ZZSTELAB_scoped(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
         // T_ZZSTELAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ZZSTELAB_core(xmit, accobs, vobs, starg, scorr, dscorr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -169,31 +169,31 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double dm11 = 1E-11;
         const double dm8 = 1E-08;
         double delta = 0;
         double epslon = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        double* f0 = (double*)_locals;
-        double* f2 = (double*)(_locals + 16);
-        double* dfdt = (double*)(_locals + 32);
+        double* f0 = (double*)__locals;
+        double* f2 = (double*)(__locals + 16);
+        double* dfdt = (double*)(__locals + 32);
         double scale = 0;
         double x0 = 0;
-        double* xd = (double*)(_locals + 48);
+        double* xd = (double*)(__locals + 48);
         int n = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 297936 /* "F_QDERIV" */, 8);
+        _TestUtil.TOPEN(__text + 297936 /* "F_QDERIV" */, 8);
 
         //
         // Compute machine epsilon and the horizontal scale
@@ -213,7 +213,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case 1 ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 297952 /* "Estimate the derivative of sin(x) at x = 0." */, 43);
+        _TestUtil.TCASE(__text + 297952 /* "Estimate the derivative of sin(x) at x = 0." */, 43);
 
         n = 1;
         delta = 1E-06;
@@ -223,16 +223,16 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.QDERIV(&n, f0, f2, &delta, dfdt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xd[0] = 1.0;
 
-        _TestUtil._CHCKSD_core(_text + 298000 /* "d(sin(x))/dt at x=0" */, 19, &dfdt[0], _text + 3432 /* "~" */, 1, &xd[0], Arg(&_d1, dm11), ok);
+        _TestUtil._CHCKSD_core(__text + 298000 /* "d(sin(x))/dt at x=0" */, 19, &dfdt[0], __text + 3432 /* "~" */, 1, &xd[0], Arg(&__d1, dm11), ok);
 
         //
         // --- Case 2 ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 298024 /* "Estimate the derivative of sin(x) at x = pi/4." */, 46);
+        _TestUtil.TCASE(__text + 298024 /* "Estimate the derivative of sin(x) at x = pi/4." */, 46);
 
         n = 1;
         x0 = _SpiceLib.PI() / 4;
@@ -243,16 +243,16 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.QDERIV(&n, f0, f2, &delta, dfdt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xd[0] = Math.Cos(x0);
 
-        _TestUtil._CHCKSD_core(_text + 298072 /* "d(sin(x))/dt at x = pi/4" */, 24, &dfdt[0], _text + 3432 /* "~" */, 1, &xd[0], Arg(&_d1, dm11), ok);
+        _TestUtil._CHCKSD_core(__text + 298072 /* "d(sin(x))/dt at x = pi/4" */, 24, &dfdt[0], __text + 3432 /* "~" */, 1, &xd[0], Arg(&__d1, dm11), ok);
 
         //
         // --- Case 3 ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 298104 /* "Estimate the derivative of x2 at x = 2." */, 39);
+        _TestUtil.TCASE(__text + 298104 /* "Estimate the derivative of x2 at x = 2." */, 39);
 
         n = 1;
         delta = 0.001;
@@ -262,16 +262,16 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.QDERIV(&n, f0, f2, &delta, dfdt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xd[0] = 4.0;
 
-        _TestUtil._CHCKSD_core(_text + 298144 /* "d(x**2)/dt at x=2" */, 17, &dfdt[0], _text + 3432 /* "~" */, 1, &xd[0], Arg(&_d1, dm11), ok);
+        _TestUtil._CHCKSD_core(__text + 298144 /* "d(x**2)/dt at x=2" */, 17, &dfdt[0], __text + 3432 /* "~" */, 1, &xd[0], Arg(&__d1, dm11), ok);
 
         //
         // --- Case 4 ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 298168 /* "Vector case: combine the previous cases." */, 40);
+        _TestUtil.TCASE(__text + 298168 /* "Vector case: combine the previous cases." */, 40);
 
         n = 2;
         delta = 1E-06;
@@ -284,12 +284,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.QDERIV(&n, f0, f2, &delta, dfdt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xd[0] = 1.0;
         xd[1] = 4.0;
 
-        _TestUtil._CHCKAD_core(_text + 298216 /* "Vector case: combine previous cases" */, 35, dfdt, _text + 3432 /* "~" */, 1, xd, Arg(&_i1, 2), Arg(&_d1, dm8), ok);
+        _TestUtil._CHCKAD_core(__text + 298216 /* "Vector case: combine previous cases" */, 35, dfdt, __text + 3432 /* "~" */, 1, xd, Arg(&__i1, 2), Arg(&__d1, dm8), ok);
 
         // *********************************************************************
         // *
@@ -300,11 +300,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case 5 ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 298256 /* "DELTA == 0" */, 10);
+        _TestUtil.TCASE(__text + 298256 /* "DELTA == 0" */, 10);
 
-        _SpiceLib.QDERIV(&n, f0, f2, Arg(&_d1, 0.0), dfdt);
+        _SpiceLib.QDERIV(&n, f0, f2, Arg(&__d1, 0.0), dfdt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 234640 /* "SPICE(DIVIDEBYZERO)" */, 19, ok);
 
         //
         // Close out the test family.
@@ -317,14 +317,14 @@ public unsafe partial class TSpiceMain
     private void _F_QDERIV_scoped(int* ok)
     {
         // F_QDERIV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_QDERIV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

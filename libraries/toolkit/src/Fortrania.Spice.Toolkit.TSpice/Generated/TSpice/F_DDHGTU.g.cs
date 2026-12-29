@@ -155,7 +155,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int utsize = 23;
         const int recl = 1024;
         int i = 0;
@@ -165,28 +165,28 @@ public unsafe partial class TSpiceMain
         int opened = 0;
         int resrvd = 0;
         int nut = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[368];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[368];
+            __locals = __onStack;
         }
-        int* utcst = (int*)_locals;
-        int* uthan = (int*)(_locals + 92);
-        int* utlun = (int*)(_locals + 184);
-        int* utlck = (int*)(_locals + 276);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* utcst = (int*)__locals;
+        int* uthan = (int*)(__locals + 92);
+        int* utlun = (int*)(__locals + 184);
+        int* utlck = (int*)(__locals + 276);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 117520 /* "F_DDHGTU" */, 8);
+        _TestUtil.TOPEN(__text + 117520 /* "F_DDHGTU" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117536 /* "Empty unit table insertion." */, 27);
+        _TestUtil.TCASE(__text + 117536 /* "Empty unit table insertion." */, 27);
 
         //
         // Prepare the inputs and output default values.
@@ -208,25 +208,25 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now check the values.
         //
-        _TestUtil._CHCKSI_core(_text + 117568 /* "UTCST(1)" */, 8, &utcst[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117584 /* "UTHAN(1)" */, 8, &uthan[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117568 /* "UTCST(1)" */, 8, &utcst[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117584 /* "UTHAN(1)" */, 8, &uthan[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 117600 /* "UTLCK(1)" */, 8, &utlck[0], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117600 /* "UTLCK(1)" */, 8, &utlck[0], Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117616 /* "UTLUN(1)" */, 8, &utlun[0], _text + 104224 /* ">=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117616 /* "UTLUN(1)" */, 8, &utlun[0], __text + 104224 /* ">=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117640 /* "UINDEX" */, 6, &uindex, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117640 /* "UINDEX" */, 6, &uindex, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117648 /* "Zero cost row exists in the unit table" */, 38);
+        _TestUtil.TCASE(__text + 117648 /* "Zero cost row exists in the unit table" */, 38);
 
         //
         // Prepare the inputs and output default values.
@@ -263,19 +263,19 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception, one should not have been signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now check the relevant values.
         //
-        _TestUtil._CHCKSI_core(_text + 117640 /* "UINDEX" */, 6, &uindex, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117640 /* "UINDEX" */, 6, &uindex, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
 
         //
         // Check to see if LUN is still reserved with RESLUN.
@@ -285,12 +285,12 @@ public unsafe partial class TSpiceMain
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the value of RESRVD.
         //
-        _TestUtil._CHCKSL_core(_text + 117736 /* "RESRVD" */, 6, &resrvd, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117736 /* "RESRVD" */, 6, &resrvd, Arg(&__i1, 0), ok);
 
         //
         // Just to be safe, free LUN.
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117744 /* "No zero cost rows, expand table case." */, 37);
+        _TestUtil.TCASE(__text + 117744 /* "No zero cost rows, expand table case." */, 37);
 
         //
         // Prepare the inputs and output default values.
@@ -333,26 +333,26 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception, one should not have been signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now check the relevant values.
         //
-        _TestUtil._CHCKSI_core(_text + 117640 /* "UINDEX" */, 6, &uindex, _text + 1192 /* "=" */, 1, Arg(&_i1, 11), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117640 /* "UINDEX" */, 6, &uindex, __text + 1192 /* "=" */, 1, Arg(&__i1, 11), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117784 /* "UTLUN(UINDEX)" */, 13, &utlun[uindex - 1], _text + 104224 /* ">=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117784 /* "UTLUN(UINDEX)" */, 13, &utlun[uindex - 1], __text + 104224 /* ">=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, 11), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, 11), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117800 /* "Full table, no zero-cost rows." */, 30);
+        _TestUtil.TCASE(__text + 117800 /* "Full table, no zero-cost rows." */, 30);
 
         //
         // Prepare the inputs and output default values.
@@ -382,7 +382,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.GETLUN(&lun);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Store this unit in the LUN column of the unit table.
@@ -394,7 +394,7 @@ public unsafe partial class TSpiceMain
         //
         iostat = _io.Open(ProgramUnits.F_DDHGTU.Value, lun, status: "SCRATCH"u8, access: "DIRECT"u8, recl: recl);
 
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Exercise the module.
@@ -404,34 +404,34 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception, one should not have been signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now check the relevant values.
         //
-        _TestUtil._CHCKSI_core(_text + 117640 /* "UINDEX" */, 6, &uindex, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117640 /* "UINDEX" */, 6, &uindex, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
         //
         // Determine if ZZDDHGTU properly closed the unit.
         //
         iostat = _io.InquireUnit(ProgramUnits.F_DDHGTU.Value, lun, opened: &opened);
 
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117784 /* "UTLUN(UINDEX)" */, 13, &utlun[uindex - 1], _text + 1192 /* "=" */, 1, &lun, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117784 /* "UTLUN(UINDEX)" */, 13, &utlun[uindex - 1], __text + 1192 /* "=" */, 1, &lun, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, utsize), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, utsize), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117832 /* "Full table, monotonic decreasing cost, no zero." */, 47);
+        _TestUtil.TCASE(__text + 117832 /* "Full table, monotonic decreasing cost, no zero." */, 47);
 
         //
         // Prepare the inputs and output default values.
@@ -461,13 +461,13 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.GETLUN(&lun);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         utlun[19] = lun;
 
         iostat = _io.Open(ProgramUnits.F_DDHGTU.Value, lun, status: "SCRATCH"u8, access: "DIRECT"u8, recl: recl);
 
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Exercise the module.
@@ -477,34 +477,34 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception, one should not have been signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now check the relevant values.
         //
-        _TestUtil._CHCKSI_core(_text + 117640 /* "UINDEX" */, 6, &uindex, _text + 1192 /* "=" */, 1, Arg(&_i1, utsize - 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117640 /* "UINDEX" */, 6, &uindex, __text + 1192 /* "=" */, 1, Arg(&__i1, utsize - 3), Arg(&__i2, 0), ok);
 
         //
         // Determine if ZZDDHGTU properly closed the unit.
         //
         iostat = _io.InquireUnit(ProgramUnits.F_DDHGTU.Value, lun, opened: &opened);
 
-        _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 114584 /* "IOSTAT" */, 6, &iostat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 115616 /* "OPENED" */, 6, &opened, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 115616 /* "OPENED" */, 6, &opened, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 117784 /* "UTLUN(UINDEX)" */, 13, &utlun[uindex - 1], _text + 1192 /* "=" */, 1, &lun, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117688 /* "UTCST(UINDEX)" */, 13, &utcst[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117704 /* "UTHAN(UINDEX)" */, 13, &uthan[uindex - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117784 /* "UTLUN(UINDEX)" */, 13, &utlun[uindex - 1], __text + 1192 /* "=" */, 1, &lun, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSL_core(_text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 117720 /* "UTLCK(UINDEX)" */, 13, &utlck[uindex - 1], Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 117632 /* "NUT" */, 3, &nut, _text + 1192 /* "=" */, 1, Arg(&_i1, utsize), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 117632 /* "NUT" */, 3, &nut, __text + 1192 /* "=" */, 1, Arg(&__i1, utsize), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117880 /* "Full table, all rows locked exception." */, 38);
+        _TestUtil.TCASE(__text + 117880 /* "Full table, all rows locked exception." */, 38);
 
         //
         // Prepare the inputs and output default values.
@@ -529,7 +529,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for an exception, SPICE(BUG) should have been signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 95808 /* "SPICE(BUG)" */, 10, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 95808 /* "SPICE(BUG)" */, 10, ok);
 
         //
         // Close out the test family.
@@ -542,14 +542,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHGTU_scoped(int* ok)
     {
         // F_DDHGTU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHGTU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,20 +33,20 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_STAT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(3448);
-        int* succes = (int*)(_state + 0);
-        int* caseok = (int*)(_state + 4);
-        byte* myname = _state + 1016;
-        byte* descr = _state + 16;
-        byte* rname = _state + 3248;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(3448);
+        int* succes = (int*)(__state + 0);
+        int* caseok = (int*)(__state + 4);
+        byte* myname = __state + 1016;
+        byte* descr = __state + 16;
+        byte* rname = __state + 3248;
         succes[0] = 1;
         caseok[0] = 1;
-        Assign(myname, 1000, _text + 248 /* " " */, 1);
-        Assign(descr, 1000, _text + 248 /* " " */, 1);
-        Assign(rname, 80, _text + 248 /* " " */, 1);
-        _state_T_STAT = _state;
-        return _state;
+        Assign(myname, 1000, __text + 248 /* " " */, 1);
+        Assign(descr, 1000, __text + 248 /* " " */, 1);
+        Assign(rname, 80, __text + 248 /* " " */, 1);
+        _state_T_STAT = __state;
+        return __state;
     }
 
     // $Procedure      T_STAT ( Test Status )
@@ -314,18 +314,18 @@ public unsafe partial class TestUtil
     public void T_BEGIN(byte* name, int name_len)
     {
         const int maxplc = 7;
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* succes = (int*)(_state + 0);
-        int* caseno = (int*)(_state + 8);
-        int* nfail = (int*)(_state + 12);
-        byte* rname = _state + 3248;
-        byte* digit = _state + 3328;
-        int* d = (int*)(_state + 3400);
-        int* i = (int*)(_state + 3428);
+        int* succes = (int*)(__state + 0);
+        int* caseno = (int*)(__state + 8);
+        int* nfail = (int*)(__state + 12);
+        byte* rname = __state + 3248;
+        byte* digit = __state + 3328;
+        int* d = (int*)(__state + 3400);
+        int* i = (int*)(__state + 3428);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -487,12 +487,12 @@ public unsafe partial class TestUtil
     // $Procedure T_NAME ( Return the name of the current family of tests )
     public void T_NAME(byte* name, int name_len)
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        byte* rname = _state + 3248;
+        byte* rname = __state + 3248;
 
         // $ Abstract
         //
@@ -610,12 +610,12 @@ public unsafe partial class TestUtil
     // $Procedure T_SUCCESS ( Return information on overall status of tests )
     public void T_SUCCESS(int* ok)
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* succes = (int*)(_state + 0);
+        int* succes = (int*)(__state + 0);
 
         // $ Abstract
         //
@@ -734,12 +734,12 @@ public unsafe partial class TestUtil
     // $Procedure T_FCOUNT ( Number of failed test cases )
     public void T_FCOUNT(int* number)
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* nfail = (int*)(_state + 12);
+        int* nfail = (int*)(__state + 12);
 
         // $ Abstract
         //
@@ -857,18 +857,18 @@ public unsafe partial class TestUtil
     public void T_CASE(byte* name, int name_len)
     {
         const int maxplc = 7;
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* caseok = (int*)(_state + 4);
-        int* caseno = (int*)(_state + 8);
-        byte* descr = _state + 16;
-        byte* digit = _state + 3328;
-        int* d = (int*)(_state + 3400);
-        int* i = (int*)(_state + 3428);
-        int* incr = (int*)(_state + 3436);
+        int* caseok = (int*)(__state + 4);
+        int* caseno = (int*)(__state + 8);
+        byte* descr = __state + 16;
+        byte* digit = __state + 3328;
+        int* d = (int*)(__state + 3400);
+        int* i = (int*)(__state + 3428);
+        int* incr = (int*)(__state + 3436);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int caseno_value = *caseno;
         int i_value = *i;
@@ -1042,15 +1042,15 @@ public unsafe partial class TestUtil
     // $Procedure T_CFAIL ( Records some aspects of failed test case )
     public void T_CFAIL()
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* succes = (int*)(_state + 0);
-        int* caseok = (int*)(_state + 4);
-        int* nfail = (int*)(_state + 12);
-        int* anybad = (int*)(_state + 3440);
+        int* succes = (int*)(__state + 0);
+        int* caseok = (int*)(__state + 4);
+        int* nfail = (int*)(__state + 12);
+        int* anybad = (int*)(__state + 3440);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int caseok_value = *caseok;
         int nfail_value = *nfail;
@@ -1179,12 +1179,12 @@ public unsafe partial class TestUtil
     // $Procedure T_CPASS ( Return status of current test case )
     public void T_CPASS(int* ok)
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* caseok = (int*)(_state + 4);
+        int* caseok = (int*)(__state + 4);
 
         // $ Abstract
         //
@@ -1303,12 +1303,12 @@ public unsafe partial class TestUtil
     // $Procedure T_CNUM ( Number of current test case )
     public void T_CNUM(int* number)
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* caseno = (int*)(_state + 8);
+        int* caseno = (int*)(__state + 8);
 
         // $ Abstract
         //
@@ -1425,19 +1425,19 @@ public unsafe partial class TestUtil
     // $Procedure T_CNAME ( Return the name of the current test case )
     public void T_CNAME(byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxplc = 7;
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        byte* descr = _state + 16;
-        byte* myname = _state + 1016;
-        byte* digit = _state + 3328;
-        int* d = (int*)(_state + 3400);
-        int* i = (int*)(_state + 3428);
-        int* j = (int*)(_state + 3432);
+        byte* descr = __state + 16;
+        byte* myname = __state + 1016;
+        byte* digit = __state + 3328;
+        int* d = (int*)(__state + 3400);
+        int* i = (int*)(__state + 3428);
+        int* j = (int*)(__state + 3432);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int j_value = *j;
@@ -1553,7 +1553,7 @@ public unsafe partial class TestUtil
         //      Name of the current test case.
         //
         // -&
-        Assign(myname, 1000, _text + 196256 /* "Test Case " */, 10);
+        Assign(myname, 1000, __text + 196256 /* "Test Case " */, 10);
         j_value = 10;
 
         //
@@ -1589,12 +1589,12 @@ public unsafe partial class TestUtil
     // $Procedure T_ANYBAD ( Was there any failed case? )
     public void T_ANYBAD(int* ok)
     {
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        int* anybad = (int*)(_state + 3440);
+        int* anybad = (int*)(__state + 3440);
 
         // $ Abstract
         //
@@ -1713,14 +1713,14 @@ public unsafe partial class TestUtil
     // $Procedure T_TRACE ( Set or get the last stored value of traceback )
     public void T_TRACE(byte* act, int act_len, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_STAT;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_STAT;
+        if (__state == null)
         {
-            _state = _load_T_STAT();
+            __state = _load_T_STAT();
         }
-        byte* myact = _state + 2016;
-        byte* trace = _state + 2048;
+        byte* myact = __state + 2016;
+        byte* trace = __state + 2048;
 
         // $ Abstract
         //
@@ -1837,11 +1837,11 @@ public unsafe partial class TestUtil
         _SpiceLib.LJUST(act, act_len, myact, 32);
         _SpiceLib.UCASE(myact, 32, myact, 32);
 
-        if (IsEqual(myact, 32, _text + 22552 /* "SET" */, 3))
+        if (IsEqual(myact, 32, __text + 22552 /* "SET" */, 3))
         {
             Assign(trace, 1200, name, name_len);
         }
-        else if (IsEqual(myact, 32, _text + 22568 /* "GET" */, 3))
+        else if (IsEqual(myact, 32, __text + 22568 /* "GET" */, 3))
         {
             Assign(name, name_len, trace, 1200);
         }

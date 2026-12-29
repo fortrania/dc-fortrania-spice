@@ -251,8 +251,8 @@ public unsafe partial class SpiceLib
         j = b2_value;
         samsbi = 0;
 
-        int _last1 = e1_value;
-        for (i = b1_value; i <= _last1; i += 1)
+        int __last1 = e1_value;
+        for (i = b1_value; i <= __last1; i += 1)
         {
             if (NECHR(str1 + i - 1, 1, str2 + j - 1, 1))
             {

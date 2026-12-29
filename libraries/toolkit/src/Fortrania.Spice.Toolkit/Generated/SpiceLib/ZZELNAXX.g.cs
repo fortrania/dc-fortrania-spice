@@ -266,15 +266,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 105616;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 105616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* ept = (double*)_locals;
-        double* normal = (double*)(_locals + 24);
+        double* ept = (double*)__locals;
+        double* normal = (double*)(__locals + 24);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lat_value = *lat;
         if (RETURN())
@@ -284,12 +284,12 @@ public unsafe partial class SpiceLib
 
         if ((*a <= 0.0) || (*b <= 0.0))
         {
-            _CHKIN_core(_text + 197776 /* "ZZELNAXX" */, 8);
-            SETMSG(_text + 197792 /* "Semi-axis lengths were A = #; B = #. Both must be positive." */, 59);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
-            SIGERR(_text + 197856 /* "SPICE(NONPOSITIVEAXIS)" */, 22);
-            _CHKOUT_core(_text + 197776 /* "ZZELNAXX" */, 8);
+            _CHKIN_core(__text + 197776 /* "ZZELNAXX" */, 8);
+            SETMSG(__text + 197792 /* "Semi-axis lengths were A = #; B = #. Both must be positive." */, 59);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
+            SIGERR(__text + 197856 /* "SPICE(NONPOSITIVEAXIS)" */, 22);
+            _CHKOUT_core(__text + 197776 /* "ZZELNAXX" */, 8);
             return;
         }
 
@@ -324,14 +324,14 @@ public unsafe partial class SpiceLib
     private void _ZZELNAXX_scoped(double* a, double* b, double* lat, double* xxpt, double* yxpt)
     {
         // ZZELNAXX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZELNAXX_core(a, b, lat, xxpt, yxpt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

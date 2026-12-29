@@ -232,7 +232,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int trkeyr = 5;
         const int trdatr = 172;
         const int trkidr = 88;
@@ -251,24 +251,24 @@ public unsafe partial class SpiceLib
         int kidbas = 0;
         int lnkeys = 0;
         int lnsize = 0;
-        byte* _locals = _region.Start + 6640;
+        byte* __locals = _region.Start + 6640;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3072];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3072];
+            __locals = __onStack;
         }
-        int* lpage = (int*)_locals;
+        int* lpage = (int*)__locals;
         int lsib = 0;
         int nvopar = 0;
-        int* ppage = (int*)(_locals + 1024);
+        int* ppage = (int*)(__locals + 1024);
         int remain = 0;
         int rnkeys = 0;
         int root = 0;
-        int* rpage = (int*)(_locals + 2048);
+        int* rpage = (int*)(__locals + 2048);
         int rsib = 0;
         int schlep = 0;
         int subsiz = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int tree_value = *tree;
         int pkidx_value = *pkidx;
@@ -286,10 +286,10 @@ public unsafe partial class SpiceLib
 
         if ((*left == root) || (*right == root))
         {
-            _CHKIN_core(_text + 195816 /* "ZZEKTRRK" */, 8);
-            SETMSG(_text + 195832 /* "Input node is root; only children are eligible for key rotation." */, 64);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 195816 /* "ZZEKTRRK" */, 8);
+            _CHKIN_core(__text + 195816 /* "ZZEKTRRK" */, 8);
+            SETMSG(__text + 195832 /* "Input node is root; only children are eligible for key rotation." */, 64);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 195816 /* "ZZEKTRRK" */, 8);
         }
 
         //
@@ -331,17 +331,17 @@ public unsafe partial class SpiceLib
 
         if ((lsib != *left) || (rsib != *right))
         {
-            _CHKIN_core(_text + 195816 /* "ZZEKTRRK" */, 8);
-            SETMSG(_text + 194432 /* "LEFT, RIGHT, PARENT, and PKIDX are inconsistent. LEFT = #; RIGHT = #; PARENT = #; PKIDX = #; LSIB derived from PARENT = #; RSIB = #." */, 132);
-            _ERRINT_core(_text + 992 /* "#" */, 1, left);
-            _ERRINT_core(_text + 992 /* "#" */, 1, right);
-            _ERRINT_core(_text + 992 /* "#" */, 1, parent);
-            _ERRINT_core(_text + 992 /* "#" */, 1, pkidx);
+            _CHKIN_core(__text + 195816 /* "ZZEKTRRK" */, 8);
+            SETMSG(__text + 194432 /* "LEFT, RIGHT, PARENT, and PKIDX are inconsistent. LEFT = #; RIGHT = #; PARENT = #; PKIDX = #; LSIB derived from PARENT = #; RSIB = #." */, 132);
+            _ERRINT_core(__text + 992 /* "#" */, 1, left);
+            _ERRINT_core(__text + 992 /* "#" */, 1, right);
+            _ERRINT_core(__text + 992 /* "#" */, 1, parent);
+            _ERRINT_core(__text + 992 /* "#" */, 1, pkidx);
             pkidx_value = *pkidx;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &lsib);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &rsib);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 195816 /* "ZZEKTRRK" */, 8);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &lsib);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &rsib);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 195816 /* "ZZEKTRRK" */, 8);
             return;
         }
 
@@ -360,18 +360,18 @@ public unsafe partial class SpiceLib
         {
             if (((lnkeys - nrot_value) < (mnkeyc - 1)) || ((rnkeys + nrot_value) > (mxkeyc + 1)))
             {
-                _CHKIN_core(_text + 195816 /* "ZZEKTRRK" */, 8);
-                SETMSG(_text + 195904 /* "Node # and right sibling # contain # and # keys respectively; rotation of # keys to the right will violate the key count bounds of #:#." */, 135);
-                _ERRINT_core(_text + 992 /* "#" */, 1, left);
-                _ERRINT_core(_text + 992 /* "#" */, 1, right);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &lnkeys);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rnkeys);
-                _ERRINT_core(_text + 992 /* "#" */, 1, nrot);
+                _CHKIN_core(__text + 195816 /* "ZZEKTRRK" */, 8);
+                SETMSG(__text + 195904 /* "Node # and right sibling # contain # and # keys respectively; rotation of # keys to the right will violate the key count bounds of #:#." */, 135);
+                _ERRINT_core(__text + 992 /* "#" */, 1, left);
+                _ERRINT_core(__text + 992 /* "#" */, 1, right);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &lnkeys);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rnkeys);
+                _ERRINT_core(__text + 992 /* "#" */, 1, nrot);
                 nrot_value = *nrot;
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mnkeyc - 1));
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxkeyc + 1));
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 195816 /* "ZZEKTRRK" */, 8);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mnkeyc - 1));
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxkeyc + 1));
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 195816 /* "ZZEKTRRK" */, 8);
                 return;
             }
         }
@@ -379,17 +379,17 @@ public unsafe partial class SpiceLib
         {
             if (((lnkeys - nrot_value) > (mxkeyc + 1)) || ((rnkeys + nrot_value) < (mnkeyc - 1)))
             {
-                _CHKIN_core(_text + 195816 /* "ZZEKTRRK" */, 8);
-                SETMSG(_text + 196040 /* "Node # and right sibling # contain # and # keys respectively; rotation of # keys to the left will violate the key count bounds of #:#." */, 134);
-                _ERRINT_core(_text + 992 /* "#" */, 1, left);
-                _ERRINT_core(_text + 992 /* "#" */, 1, right);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &lnkeys);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &rnkeys);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, -nrot_value));
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mnkeyc - 1));
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxkeyc + 1));
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 195816 /* "ZZEKTRRK" */, 8);
+                _CHKIN_core(__text + 195816 /* "ZZEKTRRK" */, 8);
+                SETMSG(__text + 196040 /* "Node # and right sibling # contain # and # keys respectively; rotation of # keys to the left will violate the key count bounds of #:#." */, 134);
+                _ERRINT_core(__text + 992 /* "#" */, 1, left);
+                _ERRINT_core(__text + 992 /* "#" */, 1, right);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &lnkeys);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &rnkeys);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, -nrot_value));
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mnkeyc - 1));
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxkeyc + 1));
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 195816 /* "ZZEKTRRK" */, 8);
                 return;
             }
         }
@@ -524,13 +524,13 @@ public unsafe partial class SpiceLib
             // destination in the sibling.  Update the keys to account for
             // their new offset.
             //
-            int _last4 = schlep - 1;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = schlep - 1;
+            for (i = 1; i <= __last4; i += 1)
             {
                 rpage[trkeyc + i - 1] = lpage[trkeyc + remain + 1 + i - 1] + drotat;
             }
 
-            MOVEI(&lpage[trdatc + remain + 2 - 1], Arg(&_i1, schlep - 1), &rpage[128]);
+            MOVEI(&lpage[trdatc + remain + 2 - 1], Arg(&__i1, schlep - 1), &rpage[128]);
             MOVEI(&lpage[trkidc + remain + 2 - 1], &schlep, &rpage[64]);
 
             //
@@ -613,12 +613,12 @@ public unsafe partial class SpiceLib
             // destination in the sibling.  Update the keys to account for
             // their new offset.
             //
-            MOVEI(&rpage[1], Arg(&_i1, schlep - 1), &lpage[trkeyc + lnkeys + 2 - 1]);
-            MOVEI(&rpage[128], Arg(&_i1, schlep - 1), &lpage[trdatc + lnkeys + 2 - 1]);
+            MOVEI(&rpage[1], Arg(&__i1, schlep - 1), &lpage[trkeyc + lnkeys + 2 - 1]);
+            MOVEI(&rpage[128], Arg(&__i1, schlep - 1), &lpage[trdatc + lnkeys + 2 - 1]);
             MOVEI(&rpage[64], &schlep, &lpage[trkidc + lnkeys + 2 - 1]);
 
-            int _last5 = schlep - 1;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = schlep - 1;
+            for (i = 1; i <= __last5; i += 1)
             {
                 lpage[trkeyc + lnkeys + 1 + i - 1] = lpage[trkeyc + lnkeys + 1 + i - 1] + drotat;
             }
@@ -631,20 +631,20 @@ public unsafe partial class SpiceLib
             // Move the leftmost elements of each data component first.
             // Adjust the keys at the same time.
             //
-            int _last6 = remain;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = remain;
+            for (i = 1; i <= __last6; i += 1)
             {
                 rpage[trkeyc + i - 1] = rpage[trkeyc + i + schlep - 1] + dshift;
             }
 
-            int _last7 = remain;
-            for (i = 1; i <= _last7; i += 1)
+            int __last7 = remain;
+            for (i = 1; i <= __last7; i += 1)
             {
                 rpage[trdatc + i - 1] = rpage[trdatc + i + schlep - 1];
             }
 
-            int _last8 = remain + 1;
-            for (i = 1; i <= _last8; i += 1)
+            int __last8 = remain + 1;
+            for (i = 1; i <= __last8; i += 1)
             {
                 rpage[trkidc + i - 1] = rpage[trkidc + i + schlep - 1];
             }
@@ -670,14 +670,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRRK_scoped(int* handle, int* tree, int* left, int* right, int* parent, int* pkidx, int* nrot)
     {
         // ZZEKTRRK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRRK_core(handle, tree, left, right, parent, pkidx, nrot);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

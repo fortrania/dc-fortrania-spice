@@ -537,24 +537,24 @@ public unsafe partial class SpiceLib
         // Local Variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ck4rsz = 143;
         const int qavsiz = 7;
         const double ck4pcd = 128.0;
         const int shftad = 6;
         int k = 0;
         int kk = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        int* numcft = (int*)_locals;
+        int* numcft = (int*)__locals;
         int displm = 0;
         int dispm = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICELIB error handling.
@@ -565,7 +565,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 14392 /* "CKW04A" */, 6);
+            _CHKIN_core(__text + 14392 /* "CKW04A" */, 6);
         }
 
         //
@@ -573,17 +573,17 @@ public unsafe partial class SpiceLib
         // is positive and whether each packet is smaller than the
         // maximum size of a record that CKPFS can handle.
         //
-        int _last1 = *npkts;
-        for (k = 1; k <= _last1; k += 1)
+        int __last1 = *npkts;
+        for (k = 1; k <= __last1; k += 1)
         {
             if (pktsiz[k - 1] <= 0)
             {
-                SETMSG(_text + 14400 /* "The number of coefficient sets and epochs in the # data packet (record) to be added to the DAF segment in the file '#' was not positive. Its value was: #." */, 154);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &k);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &pktsiz[k - 1]);
-                SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-                _CHKOUT_core(_text + 14392 /* "CKW04A" */, 6);
+                SETMSG(__text + 14400 /* "The number of coefficient sets and epochs in the # data packet (record) to be added to the DAF segment in the file '#' was not positive. Its value was: #." */, 154);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &k);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &pktsiz[k - 1]);
+                SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+                _CHKOUT_core(__text + 14392 /* "CKW04A" */, 6);
                 return;
             }
 
@@ -594,13 +594,13 @@ public unsafe partial class SpiceLib
             //
             if (pktsiz[k - 1] >= ck4rsz)
             {
-                SETMSG(_text + 14584 /* "The total size of the # data packet (record) to be added to the DAF segment in the file '#' is greater than the maximum allowed type 4 record size #. Its value was: #." */, 167);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &k);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, ck4rsz - 1));
-                _ERRINT_core(_text + 992 /* "#" */, 1, &pktsiz[k - 1]);
-                SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-                _CHKOUT_core(_text + 14392 /* "CKW04A" */, 6);
+                SETMSG(__text + 14584 /* "The total size of the # data packet (record) to be added to the DAF segment in the file '#' is greater than the maximum allowed type 4 record size #. Its value was: #." */, 167);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &k);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, ck4rsz - 1));
+                _ERRINT_core(__text + 992 /* "#" */, 1, &pktsiz[k - 1]);
+                SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+                _CHKOUT_core(__text + 14392 /* "CKW04A" */, 6);
                 return;
             }
         }
@@ -614,8 +614,8 @@ public unsafe partial class SpiceLib
         // data in packets to the left to decrease the data packet
         // lengths.
         //
-        int _last2 = *npkts;
-        for (k = 1; k <= _last2; k += 1)
+        int __last2 = *npkts;
+        for (k = 1; k <= __last2; k += 1)
         {
             //
             // Encode integer numbers of coefficients for each component
@@ -626,14 +626,14 @@ public unsafe partial class SpiceLib
                 numcft[kk - 1] = (int)pktdat[kk + 2 + displm - 1];
             }
 
-            ZZCK4I2D(numcft, Arg(&_i1, qavsiz), Arg(&_d1, ck4pcd), &pktdat[3 + dispm - 1]);
+            ZZCK4I2D(numcft, Arg(&__i1, qavsiz), Arg(&__d1, ck4pcd), &pktdat[3 + dispm - 1]);
 
             //
             // Shift coefficients sets to the left to overwrite numbers of
             // packets
             //
-            int _last4 = pktsiz[k - 1];
-            for (kk = 4; kk <= _last4; kk += 1)
+            int __last4 = pktsiz[k - 1];
+            for (kk = 4; kk <= __last4; kk += 1)
             {
                 pktdat[kk + dispm - 1] = pktdat[kk + shftad + displm - 1];
             }
@@ -665,7 +665,7 @@ public unsafe partial class SpiceLib
         // No need to check FAILED() here, since all we do is check out.
         // Leave it up to the caller.
         //
-        _CHKOUT_core(_text + 14392 /* "CKW04A" */, 6);
+        _CHKOUT_core(__text + 14392 /* "CKW04A" */, 6);
 
         return;
     }
@@ -674,14 +674,14 @@ public unsafe partial class SpiceLib
     private void _CKW04A_scoped(int* handle, int* npkts, int* pktsiz, double* pktdat, double* sclkdp)
     {
         // CKW04A called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKW04A_core(handle, npkts, pktsiz, pktdat, sclkdp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

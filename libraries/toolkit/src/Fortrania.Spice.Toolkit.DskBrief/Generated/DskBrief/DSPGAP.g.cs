@@ -238,38 +238,38 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 1000;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
         const int ncols = 4;
-        byte* _locals = _region.Start + 272;
+        byte* __locals = _region.Start + 272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1416];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1416];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1688;
+        byte* __large = _region.Start + 1688;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[164000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[164000];
+            __large = __largeOnStack;
         }
-        byte* co1str = _locals + 16;
-        byte* co2str = _locals + 148;
-        byte* labels = _locals + 280;
-        byte* outlin = _locals + 1280;
-        byte* table = _large + 32000;
+        byte* co1str = __locals + 16;
+        byte* co2str = __locals + 148;
+        byte* labels = __locals + 280;
+        byte* outlin = __locals + 1280;
+        byte* table = __large + 32000;
         double scale = 0;
-        double* values = (double*)_large;
+        double* values = (double*)__large;
         int from = 0;
         int i = 0;
         int nlines = 0;
         int remain = 0;
         int start1 = 0;
-        int* starts = (int*)_locals;
-        int _i1 = 0;
+        int* starts = (int*)__locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int corsys_value = *corsys;
         int ncomp_value = *ncomp;
@@ -278,12 +278,12 @@ public unsafe partial class DskBriefMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 3272 /* "DSPGAP" */, 6);
+        _SpiceLib.CHKIN(__text + 3272 /* "DSPGAP" */, 6);
 
         for (i = 1; i <= bufsiz; i += 1)
         {
             *(labels + (i - 1)) = (byte)' ';
-            Assign(table + (i - 1) * 132, 132, _text + 80 /* " " */, 1);
+            Assign(table + (i - 1) * 132, 132, __text + 80 /* " " */, 1);
         }
 
         //
@@ -298,29 +298,29 @@ public unsafe partial class DskBriefMain
         //
         if (*gap != 0 && (ncomp_value > 0))
         {
-            _SpiceLib.TOSTDO(_text + 3280 /* "    Coverage gaps:" */, 18);
+            _SpiceLib.TOSTDO(__text + 3280 /* "    Coverage gaps:" */, 18);
 
             if ((corsys_value == latsys) || (corsys_value == pdtsys))
             {
                 scale = _SpiceLib.DPR();
 
-                Assign(co1str, 132, _text + 3304 /* "Longitude range (deg)" */, 21);
-                Assign(co2str, 132, _text + 3328 /* "Latitude range (deg)" */, 20);
+                Assign(co1str, 132, __text + 3304 /* "Longitude range (deg)" */, 21);
+                Assign(co2str, 132, __text + 3328 /* "Latitude range (deg)" */, 20);
             }
             else if (corsys_value == recsys)
             {
                 scale = 1.0;
 
-                Assign(co1str, 132, _text + 3352 /* "X range (km)" */, 12);
-                Assign(co2str, 132, _text + 3368 /* "Y range (km)" */, 12);
+                Assign(co1str, 132, __text + 3352 /* "X range (km)" */, 12);
+                Assign(co2str, 132, __text + 3368 /* "Y range (km)" */, 12);
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 3384 /* "Coordinate system # is not currently supported." */, 47);
-                _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, corsys);
+                _SpiceLib.SETMSG(__text + 3384 /* "Coordinate system # is not currently supported." */, 47);
+                _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, corsys);
                 corsys_value = *corsys;
-                _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 3272 /* "DSPGAP" */, 6);
+                _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.CHKOUT(__text + 3272 /* "DSPGAP" */, 6);
                 return;
             }
 
@@ -334,8 +334,8 @@ public unsafe partial class DskBriefMain
 
             nlines = Math.Min(bufsiz, remain);
 
-            int _last2 = nlines;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nlines;
+            for (i = 1; i <= __last2; i += 1)
             {
                 values[i * 4 - 4] = bds1[i * 2 - 2] * scale;
                 values[i * 4 - 3] = bds1[i * 2 - 1] * scale;
@@ -343,10 +343,10 @@ public unsafe partial class DskBriefMain
                 values[i * 4 - 1] = bds2[i * 2 - 1] * scale;
             }
 
-            _CORTAB_core(&nlines, labels, 1, &start1, nsig, Arg(&_i1, ncols), values, starts, table, 132);
+            _CORTAB_core(&nlines, labels, 1, &start1, nsig, Arg(&__i1, ncols), values, starts, table, 132);
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 3272 /* "DSPGAP" */, 6);
+                _SpiceLib.CHKOUT(__text + 3272 /* "DSPGAP" */, 6);
                 return;
             }
 
@@ -355,7 +355,7 @@ public unsafe partial class DskBriefMain
             //
             // Display the header.
             //
-            Assign(outlin, 132, _text + 80 /* " " */, 1);
+            Assign(outlin, 132, __text + 80 /* " " */, 1);
             Assign(outlin + start1 - 1, 132 - start1 + 1, co1str, 132);
             Assign(outlin + starts[2] - 1, 132 - starts[2] + 1, co2str, 132);
 
@@ -364,8 +364,8 @@ public unsafe partial class DskBriefMain
             //
             // Display the  first batch of gap information.
             //
-            int _last3 = nlines;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = nlines;
+            for (i = 1; i <= __last3; i += 1)
             {
                 _SpiceLib.TOSTDO(table + (i - 1) * 132, 132);
             }
@@ -379,8 +379,8 @@ public unsafe partial class DskBriefMain
             {
                 nlines = Math.Min(bufsiz, remain);
 
-                int _last4 = nlines;
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = nlines;
+                for (i = 1; i <= __last4; i += 1)
                 {
                     values[i * 4 - 4] = bds1[from * 2 - 2] * scale;
                     values[i * 4 - 3] = bds1[from * 2 - 1] * scale;
@@ -390,16 +390,16 @@ public unsafe partial class DskBriefMain
 
                 from = from + nlines;
 
-                _CORTAB_core(&nlines, labels, 1, &start1, nsig, Arg(&_i1, ncols), values, starts, table, 132);
+                _CORTAB_core(&nlines, labels, 1, &start1, nsig, Arg(&__i1, ncols), values, starts, table, 132);
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 3272 /* "DSPGAP" */, 6);
+                    _SpiceLib.CHKOUT(__text + 3272 /* "DSPGAP" */, 6);
                     return;
                 }
 
-                int _last5 = nlines;
-                for (i = 1; i <= _last5; i += 1)
+                int __last5 = nlines;
+                for (i = 1; i <= __last5; i += 1)
                 {
                     _SpiceLib.TOSTDO(table + (i - 1) * 132, 132);
                 }
@@ -412,10 +412,10 @@ public unsafe partial class DskBriefMain
             //
             // Gap display is not enabled, but there are gaps.
             //
-            _SpiceLib.TOSTDO(_text + 3432 /* "    ***Coverage has gaps. Use the -gaps option to display them.***" */, 66);
+            _SpiceLib.TOSTDO(__text + 3432 /* "    ***Coverage has gaps. Use the -gaps option to display them.***" */, 66);
         }
 
-        _SpiceLib.CHKOUT(_text + 3272 /* "DSPGAP" */, 6);
+        _SpiceLib.CHKOUT(__text + 3272 /* "DSPGAP" */, 6);
         return;
     }
 
@@ -423,14 +423,14 @@ public unsafe partial class DskBriefMain
     private void _DSPGAP_scoped(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
     {
         // DSPGAP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPGAP_core(gap, corsys, nsig, ncomp, bds1, bds2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

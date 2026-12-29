@@ -55,8 +55,8 @@ public unsafe partial class TestUtil
     //
     public byte* BEGDAT(byte* begdat, int begdat_len)
     {
-        byte* _text = _textBlock;
-        Assign(begdat, begdat_len, _text /* "\\begindata" */, 10);
+        byte* __text = _textBlock;
+        Assign(begdat, begdat_len, __text /* "\\begindata" */, 10);
         return begdat;
     }
 }

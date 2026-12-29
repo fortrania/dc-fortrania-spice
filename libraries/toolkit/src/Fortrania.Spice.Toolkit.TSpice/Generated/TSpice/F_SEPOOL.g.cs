@@ -151,25 +151,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int txtsiz = 11;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3920];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3920];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4944;
+        byte* __large = _region.Start + 4944;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[18000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[18000];
+            __large = __largeOnStack;
         }
-        byte* text = _locals;
-        byte* expect = _large;
-        byte* mystr = _locals + 880;
-        byte* estrng = _large + 15000;
-        byte* type = _locals + 3880;
+        byte* text = __locals;
+        byte* expect = __large;
+        byte* mystr = __locals + 880;
+        byte* estrng = __large + 15000;
+        byte* type = __locals + 3880;
         int esize = 0;
         int i = 0;
         int n = 0;
@@ -180,56 +180,56 @@ public unsafe partial class TSpiceMain
         int found = 0;
         int gcfnd = 0;
         int stfnd = 0;
-        byte* _s1 = _locals + 3881;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* __s1 = __locals + 3881;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 324256 /* "F_SEPOOL" */, 8);
+        _TestUtil.TOPEN(__text + 324256 /* "F_SEPOOL" */, 8);
 
-        Assign(text, 80, _TestUtil.BEGDAT(_s1, 32), 32);
+        Assign(text, 80, _TestUtil.BEGDAT(__s1, 32), 32);
 
-        Assign(text + 1 * 80, 80, _text + 324272 /* " MYSTRING = ( 'This is a long string that will be spread -'," */, 60);
-        Assign(text + 2 * 80, 80, _text + 324336 /* "              'across several lines of a spice text kernel -'," */, 62);
-        Assign(text + 3 * 80, 80, _text + 324400 /* "              'for the sake of testing SEPOOL.'," */, 48);
-        Assign(text + 4 * 80, 80, _text + 324456 /* "              'This is a second string.'," */, 41);
-        Assign(text + 5 * 80, 80, _text + 324504 /* "              'This is a third long string that will span -'," */, 61);
-        Assign(text + 6 * 80, 80, _text + 324568 /* "              'more than one line in a text kernel.'," */, 53);
-        Assign(text + 7 * 80, 80, _text + 324624 /* "              'Finally this is a last long string that will -'" */, 62);
-        Assign(text + 8 * 80, 80, _text + 324688 /* "              'be more than one line in the text kernel so -'" */, 61);
-        Assign(text + 9 * 80, 80, _text + 324752 /* "              'that we can test the fetching of long strings -'," */, 64);
-        Assign(text + 10 * 80, 80, _text + 324824 /* "              'from the kernel pool with SEPOOL.' )" */, 51);
+        Assign(text + 1 * 80, 80, __text + 324272 /* " MYSTRING = ( 'This is a long string that will be spread -'," */, 60);
+        Assign(text + 2 * 80, 80, __text + 324336 /* "              'across several lines of a spice text kernel -'," */, 62);
+        Assign(text + 3 * 80, 80, __text + 324400 /* "              'for the sake of testing SEPOOL.'," */, 48);
+        Assign(text + 4 * 80, 80, __text + 324456 /* "              'This is a second string.'," */, 41);
+        Assign(text + 5 * 80, 80, __text + 324504 /* "              'This is a third long string that will span -'," */, 61);
+        Assign(text + 6 * 80, 80, __text + 324568 /* "              'more than one line in a text kernel.'," */, 53);
+        Assign(text + 7 * 80, 80, __text + 324624 /* "              'Finally this is a last long string that will -'" */, 62);
+        Assign(text + 8 * 80, 80, __text + 324688 /* "              'be more than one line in the text kernel so -'" */, 61);
+        Assign(text + 9 * 80, 80, __text + 324752 /* "              'that we can test the fetching of long strings -'," */, 64);
+        Assign(text + 10 * 80, 80, __text + 324824 /* "              'from the kernel pool with SEPOOL.' )" */, 51);
 
-        Assign(expect, 3000, _text + 324880 /* "This is a long string that will be spread across several lines of a spice text kernel for the sake of testing SEPOOL. " */, 118);
+        Assign(expect, 3000, __text + 324880 /* "This is a long string that will be spread across several lines of a spice text kernel for the sake of testing SEPOOL. " */, 118);
 
-        Assign(expect + 1 * 3000, 3000, _text + 325000 /* "This is a second string. " */, 25);
+        Assign(expect + 1 * 3000, 3000, __text + 325000 /* "This is a second string. " */, 25);
 
-        Assign(expect + 2 * 3000, 3000, _text + 325032 /* "This is a third long string that will span more than one line in a text kernel. " */, 80);
+        Assign(expect + 2 * 3000, 3000, __text + 325032 /* "This is a third long string that will span more than one line in a text kernel. " */, 80);
 
-        Assign(expect + 3 * 3000, 3000, _text + 325120 /* "Finally this is a last long string that will be more than one line in the text kernel so that we can test the fetching of long strings from the kernel pool with SEPOOL. " */, 169);
+        Assign(expect + 3 * 3000, 3000, __text + 325120 /* "Finally this is a last long string that will be more than one line in the text kernel so that we can test the fetching of long strings from the kernel pool with SEPOOL. " */, 169);
 
-        Assign(expect + 4 * 3000, 3000, _text + 325296 /* "that we can test the fetching of long strings from the kernel pool with SEPOOL. " */, 80);
+        Assign(expect + 4 * 3000, 3000, __text + 325296 /* "that we can test the fetching of long strings from the kernel pool with SEPOOL. " */, 80);
 
-        _TestUtil.KILFIL(_text + 6856 /* "sample.txt" */, 10);
-        _TestUtil.TSTTXT(_text + 6856 /* "sample.txt" */, 10, text, 80, Arg(&_i1, txtsiz), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.KILFIL(__text + 6856 /* "sample.txt" */, 10);
+        _TestUtil.TSTTXT(__text + 6856 /* "sample.txt" */, 10, text, 80, Arg(&__i1, txtsiz), Arg(&__i2, 1), Arg(&__i3, 0));
 
-        _TestUtil.TCASE(_text + 325384 /* "Try to look up a string that isn't there." */, 41);
+        _TestUtil.TCASE(__text + 325384 /* "Try to look up a string that isn't there." */, 41);
 
-        Assign(mystr, 3000, _text + 124696 /* "xxx" */, 3);
-        _SpiceLib.SEPOOL(_text + 325432 /* "MYITEM" */, 6, Arg(&_i1, 1), _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        Assign(mystr, 3000, __text + 124696 /* "xxx" */, 3);
+        _SpiceLib.SEPOOL(__text + 325432 /* "MYITEM" */, 6, Arg(&__i1, 1), __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 325464 /* "See if we can get the loaded strings." */, 37);
+        _TestUtil.TCASE(__text + 325464 /* "See if we can get the loaded strings." */, 37);
 
-        Assign(mystr, 3000, _text + 124696 /* "xxx" */, 3);
+        Assign(mystr, 3000, __text + 124696 /* "xxx" */, 3);
 
         //
         // Fetch complete strings.
@@ -237,42 +237,42 @@ public unsafe partial class TSpiceMain
         esize = _SpiceLib.RTRIM(expect, 3000);
         fidx = 1;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, &esize, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, expect, 3000, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, &esize, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, expect, 3000, ok);
 
         esize = _SpiceLib.RTRIM(expect + 1 * 3000, 3000);
         fidx = lidx + 1;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, &esize, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, expect + 1 * 3000, 3000, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, &esize, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, expect + 1 * 3000, 3000, ok);
 
         esize = _SpiceLib.RTRIM(expect + 2 * 3000, 3000);
         fidx = lidx + 1;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, &esize, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, expect + 2 * 3000, 3000, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, &esize, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 6), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, expect + 2 * 3000, 3000, ok);
 
         esize = _SpiceLib.RTRIM(expect + 3 * 3000, 3000);
         fidx = lidx + 1;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, &esize, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, expect + 3 * 3000, 3000, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, &esize, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, expect + 3 * 3000, 3000, ok);
 
         //
         // Fetch partial string for FIDX in the middle.
@@ -280,62 +280,62 @@ public unsafe partial class TSpiceMain
         esize = _SpiceLib.RTRIM(expect + 4 * 3000, 3000);
         fidx = lidx - 1;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, &esize, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, expect + 4 * 3000, 3000, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, &esize, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, expect + 4 * 3000, 3000, ok);
 
         //
         // Get .NOT. FOUNDs and blanks for too small and too big FIDXs.
         //
         fidx = lidx + 1;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
         fidx = 0;
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &fidx, _text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &fidx, __text + 124168 /* "-" */, 1, mystr, 3000, &size, &lidx, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 325520 /* "Check for compatibility with GCPOOL when there continuation symbol used is not the one specified in SEPOOL. " */, 108);
+        _TestUtil.TCASE(__text + 325520 /* "Check for compatibility with GCPOOL when there continuation symbol used is not the one specified in SEPOOL. " */, 108);
 
-        _SpiceLib.DTPOOL(_text + 325504 /* "MYSTRING" */, 8, &found, &n, type, 1);
+        _SpiceLib.DTPOOL(__text + 325504 /* "MYSTRING" */, 8, &found, &n, type, 1);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
-            _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, &i, _text + 84000 /* "*" */, 1, mystr, 3000, &size, &lidx, &stfnd);
-            _SpiceLib.GCPOOL(_text + 325504 /* "MYSTRING" */, 8, &i, Arg(&_i1, 1), &gotbck, estrng, 3000, &gcfnd);
+            _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, &i, __text + 84000 /* "*" */, 1, mystr, 3000, &size, &lidx, &stfnd);
+            _SpiceLib.GCPOOL(__text + 325504 /* "MYSTRING" */, 8, &i, Arg(&__i1, 1), &gotbck, estrng, 3000, &gcfnd);
 
-            _TestUtil._CHCKSL_core(_text + 325632 /* "GCFND" */, 5, &gcfnd, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSL_core(_text + 325640 /* "STFND" */, 5, &stfnd, &gcfnd, ok);
-            _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, estrng, 3000, ok);
+            _TestUtil._CHCKSL_core(__text + 325632 /* "GCFND" */, 5, &gcfnd, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 325640 /* "STFND" */, 5, &stfnd, &gcfnd, ok);
+            _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, estrng, 3000, ok);
 
             esize = _SpiceLib.RTRIM(estrng, 3000);
-            _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, &esize, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, &esize, Arg(&__i1, 0), ok);
 
-            _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
         }
 
-        _SpiceLib.SEPOOL(_text + 325504 /* "MYSTRING" */, 8, Arg(&_i1, n + 1), _text + 84000 /* "*" */, 1, mystr, 3000, &size, &lidx, &stfnd);
-        _TestUtil._CHCKSL_core(_text + 325640 /* "STFND" */, 5, &stfnd, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 325456 /* "MYSTR" */, 5, mystr, 3000, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &size, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 325448 /* "LIDX" */, 4, &lidx, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.SEPOOL(__text + 325504 /* "MYSTRING" */, 8, Arg(&__i1, n + 1), __text + 84000 /* "*" */, 1, mystr, 3000, &size, &lidx, &stfnd);
+        _TestUtil._CHCKSL_core(__text + 325640 /* "STFND" */, 5, &stfnd, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 325456 /* "MYSTR" */, 5, mystr, 3000, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &size, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 325448 /* "LIDX" */, 4, &lidx, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Cleanup any debris we may have left around.
@@ -350,14 +350,14 @@ public unsafe partial class TSpiceMain
     private void _F_SEPOOL_scoped(int* ok)
     {
         // F_SEPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SEPOOL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -234,12 +234,12 @@ public unsafe partial class SpiceLib
         //
         // Perform the matrix-vector multiplication
         //
-        int _last1 = nr1_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nr1_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             sum = 0.0;
-            int _last2 = nc1r2_value;
-            for (k = 1; k <= _last2; k += 1)
+            int __last2 = nc1r2_value;
+            for (k = 1; k <= __last2; k += 1)
             {
                 sum = sum + m1[i + (k - 1) * (nr1_value) - 1] * v2[k - 1];
             }

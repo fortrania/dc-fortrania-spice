@@ -204,19 +204,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lt = 0;
         double sep = 0;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        double* pv1 = (double*)_locals;
-        double* pv2 = (double*)(_locals + 24);
-        byte* @ref = _locals + 48;
-        double _d1 = 0;
+        double* pv1 = (double*)__locals;
+        double* pv2 = (double*)(__locals + 24);
+        byte* @ref = __locals + 48;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -226,13 +226,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 210872 /* "ZZGFPAQ" */, 7);
+        _CHKIN_core(__text + 210872 /* "ZZGFPAQ" */, 7);
 
         //
         // This calculation is invariant with respect to reference frame.
         // Use J2000 for convenience.
         //
-        Assign(@ref, 5, _text + 2944 /* "J2000" */, 5);
+        Assign(@ref, 5, __text + 2944 /* "J2000" */, 5);
 
         //
         // Get the position of the TARG object relative to OBS at ET.
@@ -241,7 +241,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 210872 /* "ZZGFPAQ" */, 7);
+            _CHKOUT_core(__text + 210872 /* "ZZGFPAQ" */, 7);
             return;
         }
 
@@ -249,18 +249,18 @@ public unsafe partial class SpiceLib
         // Get the state of the ILLMN object relative to TARG at ET
         // for no aberration correction, or ET - LT otherwise.
         //
-        if (EQSTR(abcorr, abcorr_len, _text + 54808 /* "NONE" */, 4))
+        if (EQSTR(abcorr, abcorr_len, __text + 54808 /* "NONE" */, 4))
         {
             SPKEZP(illmn, et, @ref, 5, abcorr, abcorr_len, targ, pv2, &lt);
         }
         else
         {
-            SPKEZP(illmn, Arg(&_d1, *et - lt), @ref, 5, abcorr, abcorr_len, targ, pv2, &lt);
+            SPKEZP(illmn, Arg(&__d1, *et - lt), @ref, 5, abcorr, abcorr_len, targ, pv2, &lt);
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 210872 /* "ZZGFPAQ" */, 7);
+            _CHKOUT_core(__text + 210872 /* "ZZGFPAQ" */, 7);
             return;
         }
 
@@ -298,7 +298,7 @@ public unsafe partial class SpiceLib
         //
         // All done.
         //
-        _CHKOUT_core(_text + 210872 /* "ZZGFPAQ" */, 7);
+        _CHKOUT_core(__text + 210872 /* "ZZGFPAQ" */, 7);
         return;
     }
 
@@ -306,14 +306,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFPAQ_scoped(double* et, int* targ, int* illmn, int* obs, byte* abcorr, int abcorr_len, double* value)
     {
         // ZZGFPAQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFPAQ_core(et, targ, illmn, obs, abcorr, abcorr_len, value);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

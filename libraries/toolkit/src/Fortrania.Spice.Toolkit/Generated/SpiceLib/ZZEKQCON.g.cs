@@ -247,7 +247,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int eqvbas = 19;
         const int eqvdsz = 6;
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         // Use discovery check-in.
         //
 
-        ZZEKREQI(eqryi, _text + 187000 /* "SEM_CHECKED" */, 11, &icheck);
+        ZZEKREQI(eqryi, __text + 187000 /* "SEM_CHECKED" */, 11, &icheck);
 
         if (FAILED())
         {
@@ -301,28 +301,28 @@ public unsafe partial class SpiceLib
 
         if (icheck == ifalse)
         {
-            CHKIN(_text + 189416 /* "ZZEKQCON" */, 8);
-            SETMSG(_text + 189432 /* "Encoded query has not been semantically checked." */, 48);
-            SIGERR(_text + 187088 /* "SPICE(NOTSEMCHECKED)" */, 20);
-            CHKOUT(_text + 189416 /* "ZZEKQCON" */, 8);
+            CHKIN(__text + 189416 /* "ZZEKQCON" */, 8);
+            SETMSG(__text + 189432 /* "Encoded query has not been semantically checked." */, 48);
+            SIGERR(__text + 187088 /* "SPICE(NOTSEMCHECKED)" */, 20);
+            CHKOUT(__text + 189416 /* "ZZEKQCON" */, 8);
             *cnstyp = cnstyp_value;
             *opcode = opcode_value;
             *dtype = dtype_value;
             return;
         }
 
-        ZZEKREQI(eqryi, _text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, &ntab);
+        ZZEKREQI(eqryi, __text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, &ntab);
 
         if ((n_value < 1) || (n_value > ncns))
         {
-            CHKIN(_text + 189416 /* "ZZEKQCON" */, 8);
-            SETMSG(_text + 189488 /* "Constraint index # is out of valid range 1:#." */, 45);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            CHKIN(__text + 189416 /* "ZZEKQCON" */, 8);
+            SETMSG(__text + 189488 /* "Constraint index # is out of valid range 1:#." */, 45);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            ERRINT(_text + 992 /* "#" */, 1, &ncns);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 189416 /* "ZZEKQCON" */, 8);
+            ERRINT(__text + 992 /* "#" */, 1, &ncns);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 189416 /* "ZZEKQCON" */, 8);
             *cnstyp = cnstyp_value;
             *opcode = opcode_value;
             *dtype = dtype_value;
@@ -352,7 +352,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            Assign(ltname, ltname_len, _text + 488 /* " " */, 1);
+            Assign(ltname, ltname_len, __text + 488 /* " " */, 1);
         }
 
         *lcidx = eqryi[@base + eqlcol - 1 + eqcidx + 5];
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                Assign(rtname, rtname_len, _text + 488 /* " " */, 1);
+                Assign(rtname, rtname_len, __text + 488 /* " " */, 1);
             }
 
             *rcidx = eqryi[@base + eqrcol - 1 + eqcidx + 5];
@@ -454,9 +454,9 @@ public unsafe partial class SpiceLib
             // Set the RHS table and column outputs.
             //
             *rtidx = 0;
-            Assign(rtname, rtname_len, _text + 488 /* " " */, 1);
+            Assign(rtname, rtname_len, __text + 488 /* " " */, 1);
             *rcidx = 0;
-            Assign(rtname, rtname_len, _text + 488 /* " " */, 1);
+            Assign(rtname, rtname_len, __text + 488 /* " " */, 1);
         }
 
         *cnstyp = cnstyp_value;

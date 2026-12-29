@@ -246,15 +246,15 @@ public unsafe partial class SpiceLib
 
         double denom = 0;
         double en = 0;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* norm12 = (double*)_locals;
-        double* norm23 = (double*)(_locals + 24);
-        double* norm31 = (double*)(_locals + 48);
+        double* norm12 = (double*)__locals;
+        double* norm23 = (double*)(__locals + 24);
+        double* norm31 = (double*)(__locals + 48);
         double vn12 = 0;
         double vn23 = 0;
         double vn31 = 0;
@@ -408,14 +408,14 @@ public unsafe partial class SpiceLib
     private void _INSANG_scoped(double* v, double* e1, double* e2, double* e3, int* found, double* scale)
     {
         // INSANG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INSANG_core(v, e1, e2, e3, found, scale);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

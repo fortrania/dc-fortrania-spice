@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PROP2B()
     {
-        byte* _state = _stateMemory.Allocate(776);
-        int* newest = (int*)(_state + 680);
+        byte* __state = _stateMemory.Allocate(776);
+        int* newest = (int*)(__state + 680);
         newest[0] = 1;
         newest[1] = 2;
         newest[2] = 3;
-        _state_PROP2B = _state;
-        return _state;
+        _state_PROP2B = __state;
+        return __state;
     }
 
     // $Procedure PROP2B ( Propagate a two-body solution )
@@ -371,78 +371,78 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 3;
         const int maxbit = 64;
-        byte* _state = _state_PROP2B;
-        if (_state == null)
+        byte* __state = _state_PROP2B;
+        if (__state == null)
         {
-            _state = _load_PROP2B();
+            __state = _load_PROP2B();
         }
-        double* b = (double*)(_state + 0);
-        double* b2rv = (double*)(_state + 8);
-        double* bq = (double*)(_state + 16);
-        double* br = (double*)(_state + 24);
-        double* br0 = (double*)(_state + 32);
-        double* c0 = (double*)(_state + 40);
-        double* c1 = (double*)(_state + 48);
-        double* c2 = (double*)(_state + 56);
-        double* c3 = (double*)(_state + 64);
-        double* e = (double*)(_state + 72);
-        double* eqvec = (double*)(_state + 80);
-        double* f = (double*)(_state + 104);
-        double* fx2 = (double*)(_state + 112);
-        double* h2 = (double*)(_state + 120);
-        double* hvec = (double*)(_state + 128);
-        double* kfun = (double*)(_state + 152);
-        double* kfunl = (double*)(_state + 160);
-        double* kfunu = (double*)(_state + 168);
-        double* logbnd = (double*)(_state + 176);
-        double* lower = (double*)(_state + 184);
-        double* oldx = (double*)(_state + 192);
-        double* pc = (double*)(_state + 200);
-        double* pcdot = (double*)(_state + 208);
-        double* pos = (double*)(_state + 216);
-        double* q = (double*)(_state + 240);
-        double* qovr0 = (double*)(_state + 248);
-        double* r0 = (double*)(_state + 256);
-        double* rv = (double*)(_state + 264);
-        double* tmpvec = (double*)(_state + 272);
-        double* upper = (double*)(_state + 296);
-        double* vc = (double*)(_state + 304);
-        double* vcdot = (double*)(_state + 312);
-        double* vel = (double*)(_state + 320);
-        double* x = (double*)(_state + 344);
-        double* x2 = (double*)(_state + 352);
-        double* x3 = (double*)(_state + 360);
-        double* savepv = (double*)(_state + 368);
-        double* savegm = (double*)(_state + 512);
-        double* sbound = (double*)(_state + 536);
-        double* sb2rv = (double*)(_state + 560);
-        double* sbq = (double*)(_state + 584);
-        double* sbr0 = (double*)(_state + 608);
-        double* sf = (double*)(_state + 632);
-        double* sqovr0 = (double*)(_state + 656);
-        int* newest = (int*)(_state + 680);
-        int* nsaved = (int*)(_state + 692);
-        double* bound = (double*)(_state + 696);
-        double* @fixed = (double*)(_state + 704);
-        double* logdpm = (double*)(_state + 712);
-        double* logf = (double*)(_state + 720);
-        double* logmxc = (double*)(_state + 728);
-        double* maxc = (double*)(_state + 736);
-        double* rootf = (double*)(_state + 744);
-        int* bumped = (int*)(_state + 752);
-        int* i = (int*)(_state + 756);
-        int* k = (int*)(_state + 760);
-        int* mostc = (int*)(_state + 764);
-        int* lcount = (int*)(_state + 768);
-        int* @new = (int*)(_state + 772);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* b = (double*)(__state + 0);
+        double* b2rv = (double*)(__state + 8);
+        double* bq = (double*)(__state + 16);
+        double* br = (double*)(__state + 24);
+        double* br0 = (double*)(__state + 32);
+        double* c0 = (double*)(__state + 40);
+        double* c1 = (double*)(__state + 48);
+        double* c2 = (double*)(__state + 56);
+        double* c3 = (double*)(__state + 64);
+        double* e = (double*)(__state + 72);
+        double* eqvec = (double*)(__state + 80);
+        double* f = (double*)(__state + 104);
+        double* fx2 = (double*)(__state + 112);
+        double* h2 = (double*)(__state + 120);
+        double* hvec = (double*)(__state + 128);
+        double* kfun = (double*)(__state + 152);
+        double* kfunl = (double*)(__state + 160);
+        double* kfunu = (double*)(__state + 168);
+        double* logbnd = (double*)(__state + 176);
+        double* lower = (double*)(__state + 184);
+        double* oldx = (double*)(__state + 192);
+        double* pc = (double*)(__state + 200);
+        double* pcdot = (double*)(__state + 208);
+        double* pos = (double*)(__state + 216);
+        double* q = (double*)(__state + 240);
+        double* qovr0 = (double*)(__state + 248);
+        double* r0 = (double*)(__state + 256);
+        double* rv = (double*)(__state + 264);
+        double* tmpvec = (double*)(__state + 272);
+        double* upper = (double*)(__state + 296);
+        double* vc = (double*)(__state + 304);
+        double* vcdot = (double*)(__state + 312);
+        double* vel = (double*)(__state + 320);
+        double* x = (double*)(__state + 344);
+        double* x2 = (double*)(__state + 352);
+        double* x3 = (double*)(__state + 360);
+        double* savepv = (double*)(__state + 368);
+        double* savegm = (double*)(__state + 512);
+        double* sbound = (double*)(__state + 536);
+        double* sb2rv = (double*)(__state + 560);
+        double* sbq = (double*)(__state + 584);
+        double* sbr0 = (double*)(__state + 608);
+        double* sf = (double*)(__state + 632);
+        double* sqovr0 = (double*)(__state + 656);
+        int* newest = (int*)(__state + 680);
+        int* nsaved = (int*)(__state + 692);
+        double* bound = (double*)(__state + 696);
+        double* @fixed = (double*)(__state + 704);
+        double* logdpm = (double*)(__state + 712);
+        double* logf = (double*)(__state + 720);
+        double* logmxc = (double*)(__state + 728);
+        double* maxc = (double*)(__state + 736);
+        double* rootf = (double*)(__state + 744);
+        int* bumped = (int*)(__state + 752);
+        int* i = (int*)(__state + 756);
+        int* k = (int*)(__state + 760);
+        int* mostc = (int*)(__state + 764);
+        int* lcount = (int*)(__state + 768);
+        int* @new = (int*)(__state + 772);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double gm_value = *gm;
         double dt_value = *dt;
@@ -526,7 +526,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 95056 /* "PROP2B" */, 6);
+            CHKIN(__text + 95056 /* "PROP2B" */, 6);
         }
 
         //
@@ -613,8 +613,8 @@ public unsafe partial class SpiceLib
             //
             if (gm_value <= 0.0)
             {
-                SIGERR(_text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
-                CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+                SIGERR(__text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
+                CHKOUT(__text + 95056 /* "PROP2B" */, 6);
                 *b = b_value;
                 *b2rv = b2rv_value;
                 *bq = bq_value;
@@ -656,8 +656,8 @@ public unsafe partial class SpiceLib
             //
             if (VZERO(pos))
             {
-                SIGERR(_text + 95064 /* "SPICE(ZEROPOSITION)" */, 19);
-                CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+                SIGERR(__text + 95064 /* "SPICE(ZEROPOSITION)" */, 19);
+                CHKOUT(__text + 95056 /* "PROP2B" */, 6);
                 *b = b_value;
                 *b2rv = b2rv_value;
                 *bq = bq_value;
@@ -699,8 +699,8 @@ public unsafe partial class SpiceLib
             //
             if (VZERO(vel))
             {
-                SIGERR(_text + 95088 /* "SPICE(ZEROVELOCITY)" */, 19);
-                CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+                SIGERR(__text + 95088 /* "SPICE(ZEROVELOCITY)" */, 19);
+                CHKOUT(__text + 95056 /* "PROP2B" */, 6);
                 *b = b_value;
                 *b2rv = b2rv_value;
                 *bq = bq_value;
@@ -773,8 +773,8 @@ public unsafe partial class SpiceLib
             //
             if (h2_value == 0)
             {
-                SIGERR(_text + 95112 /* "SPICE(NONCONICMOTION)" */, 21);
-                CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+                SIGERR(__text + 95112 /* "SPICE(NONCONICMOTION)" */, 21);
+                CHKOUT(__text + 95056 /* "PROP2B" */, 6);
                 *b = b_value;
                 *b2rv = b2rv_value;
                 *bq = bq_value;
@@ -828,7 +828,7 @@ public unsafe partial class SpiceLib
             //
             //
             VCRSS(vel, hvec, tmpvec);
-            VLCOM(Arg(&_d1, 1.0 / gm_value), tmpvec, Arg(&_d2, -(1.0 / r0_value)), pos, eqvec);
+            VLCOM(Arg(&__d1, 1.0 / gm_value), tmpvec, Arg(&__d2, -(1.0 / r0_value)), pos, eqvec);
 
             e_value = VNORM(eqvec);
 
@@ -1175,7 +1175,7 @@ public unsafe partial class SpiceLib
             // on the list down and put the new guy on top of the list.
             //
 
-            nsaved_value = BRCKTI(Arg(&_i1, nsaved_value + 1), Arg(&_i2, 1), Arg(&_i3, bufsiz));
+            nsaved_value = BRCKTI(Arg(&__i1, nsaved_value + 1), Arg(&__i2, 1), Arg(&__i3, bufsiz));
             bumped_value = newest[nsaved_value - 1];
 
             for (i_value = nsaved_value; i_value >= 2; i_value -= 1)
@@ -1275,7 +1275,7 @@ public unsafe partial class SpiceLib
         //
         x_value = dt_value / bq_value;
         *x = x_value;
-        x_value = BRCKTD(x, Arg(&_d1, -*bound), bound);
+        x_value = BRCKTD(x, Arg(&__d1, -*bound), bound);
         *fx2 = f_value * x_value * x_value;
 
         STMP03(fx2, c0, c1, c2, c3);
@@ -1296,7 +1296,7 @@ public unsafe partial class SpiceLib
                 lower_value = lower_value * 2.0;
                 oldx_value = x_value;
                 *lower = lower_value;
-                x_value = BRCKTD(lower, Arg(&_d1, -*bound), bound);
+                x_value = BRCKTD(lower, Arg(&__d1, -*bound), bound);
                 lower_value = *lower;
 
                 //
@@ -1318,13 +1318,13 @@ public unsafe partial class SpiceLib
                     *kfunl = -(*bound * (br0_value * c1_value - *bound * (b2rv_value * c2_value - *bound * bq_value * c3_value)));
                     *kfunu = *bound * (br0_value * c1_value + *bound * (b2rv_value * c2_value + *bound * bq_value * c3_value));
 
-                    SETMSG(_text + 95136 /* "The input delta time (DT) has a value of #.  This is beyond the range of DT for which we can reliably propagate states. The limits for this GM and initial state are from # to #. " */, 178);
-                    ERRDP(_text + 992 /* "#" */, 1, dt);
+                    SETMSG(__text + 95136 /* "The input delta time (DT) has a value of #.  This is beyond the range of DT for which we can reliably propagate states. The limits for this GM and initial state are from # to #. " */, 178);
+                    ERRDP(__text + 992 /* "#" */, 1, dt);
                     dt_value = *dt;
-                    ERRDP(_text + 992 /* "#" */, 1, kfunl);
-                    ERRDP(_text + 992 /* "#" */, 1, kfunu);
-                    SIGERR(_text + 95320 /* "SPICE(DTOUTOFRANGE)" */, 19);
-                    CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+                    ERRDP(__text + 992 /* "#" */, 1, kfunl);
+                    ERRDP(__text + 992 /* "#" */, 1, kfunu);
+                    SIGERR(__text + 95320 /* "SPICE(DTOUTOFRANGE)" */, 19);
+                    CHKOUT(__text + 95056 /* "PROP2B" */, 6);
                     *b = b_value;
                     *b2rv = b2rv_value;
                     *bq = bq_value;
@@ -1382,7 +1382,7 @@ public unsafe partial class SpiceLib
                 upper_value = upper_value * 2.0;
                 oldx_value = x_value;
                 *upper = upper_value;
-                x_value = BRCKTD(upper, Arg(&_d1, -*bound), bound);
+                x_value = BRCKTD(upper, Arg(&__d1, -*bound), bound);
                 upper_value = *upper;
 
                 //
@@ -1400,13 +1400,13 @@ public unsafe partial class SpiceLib
                     *kfunl = -(*bound * (br0_value * c1_value - *bound * (b2rv_value * c2_value - *bound * bq_value * c3_value)));
                     *kfunu = *bound * (br0_value * c1_value + *bound * (b2rv_value * c2_value + *bound * bq_value * c3_value));
 
-                    SETMSG(_text + 95136 /* "The input delta time (DT) has a value of #.  This is beyond the range of DT for which we can reliably propagate states. The limits for this GM and initial state are from # to #. " */, 178);
-                    ERRDP(_text + 992 /* "#" */, 1, dt);
+                    SETMSG(__text + 95136 /* "The input delta time (DT) has a value of #.  This is beyond the range of DT for which we can reliably propagate states. The limits for this GM and initial state are from # to #. " */, 178);
+                    ERRDP(__text + 992 /* "#" */, 1, dt);
                     dt_value = *dt;
-                    ERRDP(_text + 992 /* "#" */, 1, kfunl);
-                    ERRDP(_text + 992 /* "#" */, 1, kfunu);
-                    SIGERR(_text + 95320 /* "SPICE(DTOUTOFRANGE)" */, 19);
-                    CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+                    ERRDP(__text + 992 /* "#" */, 1, kfunl);
+                    ERRDP(__text + 992 /* "#" */, 1, kfunu);
+                    SIGERR(__text + 95320 /* "SPICE(DTOUTOFRANGE)" */, 19);
+                    CHKOUT(__text + 95056 /* "PROP2B" */, 6);
                     *b = b_value;
                     *b2rv = b2rv_value;
                     *bq = bq_value;
@@ -1455,8 +1455,8 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            VEQUG(pvinit, Arg(&_i1, 6), pvprop);
-            CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+            VEQUG(pvinit, Arg(&__i1, 6), pvprop);
+            CHKOUT(__text + 95056 /* "PROP2B" */, 6);
             *b = b_value;
             *b2rv = b2rv_value;
             *bq = bq_value;
@@ -1580,7 +1580,7 @@ public unsafe partial class SpiceLib
         VLCOM(pc, pos, vc, vel, &pvprop[0]);
         VLCOM(pcdot, pos, vcdot, vel, &pvprop[3]);
 
-        CHKOUT(_text + 95056 /* "PROP2B" */, 6);
+        CHKOUT(__text + 95056 /* "PROP2B" */, 6);
         *b = b_value;
         *b2rv = b2rv_value;
         *bq = bq_value;

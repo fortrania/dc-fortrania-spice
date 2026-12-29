@@ -376,20 +376,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcpr = 1000;
-        byte* _locals = _region.Start + 1000;
+        byte* __locals = _region.Start + 1000;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3064];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3064];
+            __locals = __onStack;
         }
-        byte* data = _locals;
-        byte* eot = _locals + 1002;
-        byte* ifname = _locals + 1003;
-        byte* line = _locals + 1063;
-        byte* @null = _locals + 2063;
-        byte* record = _locals + 2064;
+        byte* data = __locals;
+        byte* eot = __locals + 1002;
+        byte* ifname = __locals + 1003;
+        byte* line = __locals + 1063;
+        byte* @null = __locals + 2063;
+        byte* record = __locals + 2064;
         int bline = 0;
         int bward = 0;
         int c = 0;
@@ -415,7 +415,7 @@ public unsafe partial class SpiceLib
         int start = 0;
         int total = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
 
@@ -428,18 +428,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 108192 /* "SPCAC" */, 5);
+            _CHKIN_core(__text + 108192 /* "SPCAC" */, 5);
         }
 
         //
         // Before doing anything, determine if the file associated with
         // HANDLE is available for WRITE access.
         //
-        DAFSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DAFSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+            _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
             return;
         }
 
@@ -464,7 +464,7 @@ public unsafe partial class SpiceLib
         //
         if (!(found != 0))
         {
-            _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+            _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
             return;
         }
 
@@ -473,19 +473,19 @@ public unsafe partial class SpiceLib
         // BETWEEN the markers.  Check and make sure there is at least one
         // line in the group.
         //
-        if (!IsEqual(bmark, bmark_len, _text + 488 /* " " */, 1))
+        if (!IsEqual(bmark, bmark_len, __text + 488 /* " " */, 1))
         {
             bline = bline + 1;
         }
 
-        if (!IsEqual(emark, emark_len, _text + 488 /* " " */, 1))
+        if (!IsEqual(emark, emark_len, __text + 488 /* " " */, 1))
         {
             eline = eline - 1;
         }
 
         if (bline > eline)
         {
-            _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+            _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
             return;
         }
 
@@ -500,7 +500,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+            _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
             return;
         }
 
@@ -518,11 +518,11 @@ public unsafe partial class SpiceLib
         //
         // Get the logical unit for reading from and writing to the DAF.
         //
-        _ZZDDHHLU_core(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &dafu);
+        _ZZDDHHLU_core(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &dafu);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+            _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
             return;
         }
 
@@ -535,7 +535,7 @@ public unsafe partial class SpiceLib
         *@null = *ToCharacter(0);
         *eot = *ToCharacter(4);
         space = 0;
-        Assign(record, 1000, _text + 488 /* " " */, 1);
+        Assign(record, 1000, __text + 488 /* " " */, 1);
         start = 0;
         lastrr = 0;
 
@@ -558,17 +558,17 @@ public unsafe partial class SpiceLib
                 // sync with the exit conditions.
                 //
                 i = i - 1;
-                var _reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCAC.Value, dafu, record: i);
-                _reader1.Read(record, 1000, 1);
-                iostat = _reader1.End();
+                var __reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCAC.Value, dafu, record: i);
+                __reader1.Read(record, 1000, 1);
+                iostat = __reader1.End();
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 22512 /* "Error reading comment area of binary file named FILE.  IOSTAT = *." */, 66);
-                    _ERRINT_core(_text + 600 /* "*" */, 1, &iostat);
-                    _ERRFNM_core(_text + 19088 /* "FILE" */, 4, &dafu);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+                    SETMSG(__text + 22512 /* "Error reading comment area of binary file named FILE.  IOSTAT = *." */, 66);
+                    _ERRINT_core(__text + 600 /* "*" */, 1, &iostat);
+                    _ERRFNM_core(__text + 19088 /* "FILE" */, 4, &dafu);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
                     return;
                 }
 
@@ -661,7 +661,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+                _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
                 return;
             }
         }
@@ -680,22 +680,22 @@ public unsafe partial class SpiceLib
         //
         _io.Require(_io.Rewind(ProgramUnits.SPCAC.Value, unit_value));
 
-        int _last1 = bline - 1;
-        for (l = 1; l <= _last1; l += 1)
+        int __last1 = bline - 1;
+        for (l = 1; l <= __last1; l += 1)
         {
-            var _reader2 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
-            _reader2.Read(line, 1000);
-            iostat = _reader2.End();
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
+            __reader2.Read(line, 1000);
+            iostat = __reader2.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 108200 /* "Error reading line # in text file named FILE.  IOSTAT = *." */, 58);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &l);
-                _ERRINT_core(_text + 600 /* "*" */, 1, &iostat);
-                _ERRFNM_core(_text + 19088 /* "FILE" */, 4, unit);
+                SETMSG(__text + 108200 /* "Error reading line # in text file named FILE.  IOSTAT = *." */, 58);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &l);
+                _ERRINT_core(__text + 600 /* "*" */, 1, &iostat);
+                _ERRFNM_core(__text + 19088 /* "FILE" */, 4, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
                 return;
             }
         }
@@ -704,22 +704,22 @@ public unsafe partial class SpiceLib
         // Start reading the lines that we do want.  LINE is MAXCPR long
         // so that's the maximum number of characters that are read.
         //
-        int _last2 = lines;
-        for (l = 1; l <= _last2; l += 1)
+        int __last2 = lines;
+        for (l = 1; l <= __last2; l += 1)
         {
-            var _reader3 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
-            _reader3.Read(line, 1000);
-            iostat = _reader3.End();
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
+            __reader3.Read(line, 1000);
+            iostat = __reader3.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 108200 /* "Error reading line # in text file named FILE.  IOSTAT = *." */, 58);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, l + bline - 1));
-                _ERRINT_core(_text + 600 /* "*" */, 1, &iostat);
-                _ERRFNM_core(_text + 19088 /* "FILE" */, 4, unit);
+                SETMSG(__text + 108200 /* "Error reading line # in text file named FILE.  IOSTAT = *." */, 58);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, l + bline - 1));
+                _ERRINT_core(__text + 600 /* "*" */, 1, &iostat);
+                _ERRFNM_core(__text + 19088 /* "FILE" */, 4, unit);
                 unit_value = *unit;
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
                 return;
             }
 
@@ -744,8 +744,8 @@ public unsafe partial class SpiceLib
             // Moving characters one at a time is slower, but simpler,
             // than trying to move them in blocks.
             //
-            int _last3 = eol;
-            for (c = 1; c <= _last3; c += 1)
+            int __last3 = eol;
+            for (c = 1; c <= __last3; c += 1)
             {
                 //
                 // If the current record is full, write it to the DAF.
@@ -753,23 +753,23 @@ public unsafe partial class SpiceLib
                 if (pos == maxcpr)
                 {
                     rec = rec + 1;
-                    var _writer4 = _io.BeginUnformattedWrite(ProgramUnits.SPCAC.Value, dafu, record: rec);
-                    _writer4.Write(record, 1000, 1);
-                    iostat = _writer4.End();
+                    var __writer4 = _io.BeginUnformattedWrite(ProgramUnits.SPCAC.Value, dafu, record: rec);
+                    __writer4.Write(record, 1000, 1);
+                    iostat = __writer4.End();
 
                     if (iostat == 0)
                     {
-                        Assign(record, 1000, _text + 488 /* " " */, 1);
+                        Assign(record, 1000, __text + 488 /* " " */, 1);
                         pos = 0;
                     }
                     else
                     {
-                        SETMSG(_text + 108264 /* "Error writing to record # of the binary file named FILE. IOSTAT = *." */, 68);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &rec);
-                        _ERRINT_core(_text + 600 /* "*" */, 1, &iostat);
-                        _ERRFNM_core(_text + 19088 /* "FILE" */, 4, &dafu);
-                        SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                        _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+                        SETMSG(__text + 108264 /* "Error writing to record # of the binary file named FILE. IOSTAT = *." */, 68);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &rec);
+                        _ERRINT_core(__text + 600 /* "*" */, 1, &iostat);
+                        _ERRFNM_core(__text + 19088 /* "FILE" */, 4, &dafu);
+                        SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                        _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
                         return;
                     }
                 }
@@ -786,22 +786,22 @@ public unsafe partial class SpiceLib
         // Write the final record to the DAF.
         //
         rec = rec + 1;
-        var _writer5 = _io.BeginUnformattedWrite(ProgramUnits.SPCAC.Value, dafu, record: rec);
-        _writer5.Write(record, 1000, 1);
-        iostat = _writer5.End();
+        var __writer5 = _io.BeginUnformattedWrite(ProgramUnits.SPCAC.Value, dafu, record: rec);
+        __writer5.Write(record, 1000, 1);
+        iostat = __writer5.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 108336 /* "Error writing the final record, record #, of the binary file named FILE.  IOSTAT = *." */, 85);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &rec);
-            _ERRINT_core(_text + 600 /* "*" */, 1, &iostat);
-            _ERRFNM_core(_text + 19088 /* "FILE" */, 4, &dafu);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+            SETMSG(__text + 108336 /* "Error writing the final record, record #, of the binary file named FILE.  IOSTAT = *." */, 85);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &rec);
+            _ERRINT_core(__text + 600 /* "*" */, 1, &iostat);
+            _ERRFNM_core(__text + 19088 /* "FILE" */, 4, &dafu);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
             return;
         }
 
-        _CHKOUT_core(_text + 108192 /* "SPCAC" */, 5);
+        _CHKOUT_core(__text + 108192 /* "SPCAC" */, 5);
         return;
     }
 
@@ -809,14 +809,14 @@ public unsafe partial class SpiceLib
     private void _SPCAC_scoped(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
     {
         // SPCAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCAC_core(handle, unit, bmark, bmark_len, emark, emark_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

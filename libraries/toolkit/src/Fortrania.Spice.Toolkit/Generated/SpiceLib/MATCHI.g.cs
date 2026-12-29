@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
         int i = 0;
         int j = 0;
         int nosubm = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Give the function an initial value of .FALSE.
@@ -263,7 +263,7 @@ public unsafe partial class SpiceLib
         // up to the first occurrence of a wild string.
         //
 
-        while ((tcur <= tlast) && (scur <= slast) && (!SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&_i1, 1))))
+        while ((tcur <= tlast) && (scur <= slast) && (!SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&__i1, 1))))
         {
             if (NECHR(templ + tcur - 1, 1, @string + scur - 1, 1) && (*(templ + tcur - 1) != *wchr))
             {
@@ -312,8 +312,8 @@ public unsafe partial class SpiceLib
         {
             matchi = 1;
 
-            int _last1 = tlast;
-            for (i = tcur; i <= _last1; i += 1)
+            int __last1 = tlast;
+            for (i = tcur; i <= __last1; i += 1)
             {
                 matchi = matchi != 0 && (*(templ + i - 1) == *wstr) ? 1 : 0;
             }
@@ -330,7 +330,7 @@ public unsafe partial class SpiceLib
         // template. (If there isn't one, we have a match.)
         //
 
-        while ((tcur <= tlast) && (SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&_i1, 1))))
+        while ((tcur <= tlast) && (SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&__i1, 1))))
         {
             tcur = tcur + 1;
         }
@@ -349,7 +349,7 @@ public unsafe partial class SpiceLib
         //
         left = tcur;
 
-        while ((tcur <= tlast) && (!SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&_i1, 1))))
+        while ((tcur <= tlast) && (!SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&__i1, 1))))
         {
             tcur = tcur + 1;
         }
@@ -380,7 +380,7 @@ public unsafe partial class SpiceLib
 
                 while (j >= left)
                 {
-                    if (SAMCH(templ, templ_len, &j, wchr, 1, Arg(&_i1, 1)) || SAMCHI(templ, templ_len, &j, @string, string_len, &i))
+                    if (SAMCH(templ, templ_len, &j, wchr, 1, Arg(&__i1, 1)) || SAMCHI(templ, templ_len, &j, @string, string_len, &i))
                     {
                         j = j - 1;
                         i = i - 1;
@@ -412,7 +412,7 @@ public unsafe partial class SpiceLib
                     i = scur;
                     j = left;
 
-                    while ((j <= right) && (SAMCHI(@string, string_len, &i, templ, templ_len, &j) || SAMCH(wchr, 1, Arg(&_i1, 1), templ, templ_len, &j)))
+                    while ((j <= right) && (SAMCHI(@string, string_len, &i, templ, templ_len, &j) || SAMCH(wchr, 1, Arg(&__i1, 1), templ, templ_len, &j)))
                     {
                         i = i + 1;
                         j = j + 1;
@@ -453,7 +453,7 @@ public unsafe partial class SpiceLib
             // string character.  Hunt for the next substring that doesn't
             // contain a wild string character.
             //
-            while ((tcur <= tlast) && SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&_i1, 1)))
+            while ((tcur <= tlast) && SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&__i1, 1)))
             {
                 tcur = tcur + 1;
             }
@@ -476,7 +476,7 @@ public unsafe partial class SpiceLib
             //
             left = tcur;
 
-            while ((tcur <= tlast) && (!SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&_i1, 1))))
+            while ((tcur <= tlast) && (!SAMCH(templ, templ_len, &tcur, wstr, 1, Arg(&__i1, 1))))
             {
                 tcur = tcur + 1;
             }

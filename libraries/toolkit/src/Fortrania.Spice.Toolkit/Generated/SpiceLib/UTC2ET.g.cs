@@ -403,18 +403,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[688];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[688];
+            __locals = __onStack;
         }
-        byte* pictur = _locals + 80;
-        byte* error = _locals + 160;
-        byte* type = _locals + 640;
-        byte* modify = _locals + 648;
-        double* tvec = (double*)_locals;
+        byte* pictur = __locals + 80;
+        byte* error = __locals + 160;
+        byte* type = __locals + 640;
+        byte* modify = __locals + 648;
+        double* tvec = (double*)__locals;
         int ntvec = 0;
         int year = 0;
         int succes = 0;
@@ -430,13 +430,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 147216 /* "UTC2ET" */, 6);
+        _CHKIN_core(__text + 147216 /* "UTC2ET" */, 6);
 
         //
         // So far we have no errors, the type of input is unknown.
         //
-        Assign(error, 480, _text + 488 /* " " */, 1);
-        Assign(type, 8, _text + 488 /* " " */, 1);
+        Assign(error, 480, __text + 488 /* " " */, 1);
+        Assign(type, 8, __text + 488 /* " " */, 1);
 
         //
         // First parse the string and perform the various tests on
@@ -447,8 +447,8 @@ public unsafe partial class SpiceLib
         if (!(succes != 0))
         {
             SETMSG(error, 480);
-            SIGERR(_text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
-            _CHKOUT_core(_text + 147216 /* "UTC2ET" */, 6);
+            SIGERR(__text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
+            _CHKOUT_core(__text + 147216 /* "UTC2ET" */, 6);
             return;
         }
 
@@ -457,31 +457,31 @@ public unsafe partial class SpiceLib
         //
         if (mods != 0)
         {
-            if (!IsEqual(modify + 4 * 8, 8, _text + 488 /* " " */, 1) && !IsEqual(modify + 4 * 8, 8, _text + 37096 /* "UTC" */, 3))
+            if (!IsEqual(modify + 4 * 8, 8, __text + 488 /* " " */, 1) && !IsEqual(modify + 4 * 8, 8, __text + 37096 /* "UTC" */, 3))
             {
-                Assign(error, 480, _text + 147224 /* "UTC2ET does not support the specification of a time system in a string.  The time system # was specified. Try the routine STR2ET." */, 129);
-                REPMC(error, 480, _text + 992 /* "#" */, 1, modify + 4 * 8, 8, error, 480);
+                Assign(error, 480, __text + 147224 /* "UTC2ET does not support the specification of a time system in a string.  The time system # was specified. Try the routine STR2ET." */, 129);
+                REPMC(error, 480, __text + 992 /* "#" */, 1, modify + 4 * 8, 8, error, 480);
 
                 SETMSG(error, 480);
-                SIGERR(_text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
-                _CHKOUT_core(_text + 147216 /* "UTC2ET" */, 6);
+                SIGERR(__text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
+                _CHKOUT_core(__text + 147216 /* "UTC2ET" */, 6);
                 return;
             }
-            else if (!IsEqual(modify + 2 * 8, 8, _text + 488 /* " " */, 1))
+            else if (!IsEqual(modify + 2 * 8, 8, __text + 488 /* " " */, 1))
             {
-                Assign(error, 480, _text + 147360 /* "UTC2ET does not support the specification of a time zone in a time string.  The time zone '#' was specified. Try the routine STR2ET." */, 132);
-                REPMC(error, 480, _text + 992 /* "#" */, 1, modify + 2 * 8, 8, error, 480);
+                Assign(error, 480, __text + 147360 /* "UTC2ET does not support the specification of a time zone in a time string.  The time zone '#' was specified. Try the routine STR2ET." */, 132);
+                REPMC(error, 480, __text + 992 /* "#" */, 1, modify + 2 * 8, 8, error, 480);
                 SETMSG(error, 480);
-                SIGERR(_text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
-                _CHKOUT_core(_text + 147216 /* "UTC2ET" */, 6);
+                SIGERR(__text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
+                _CHKOUT_core(__text + 147216 /* "UTC2ET" */, 6);
                 return;
             }
-            else if (!IsEqual(modify + 3 * 8, 8, _text + 488 /* " " */, 1))
+            else if (!IsEqual(modify + 3 * 8, 8, __text + 488 /* " " */, 1))
             {
-                Assign(error, 480, _text + 147496 /* "UTC2ET does not support the AM/PM conventions for time strings. Try the routine STR2ET." */, 87);
+                Assign(error, 480, __text + 147496 /* "UTC2ET does not support the AM/PM conventions for time strings. Try the routine STR2ET." */, 87);
                 SETMSG(error, 480);
-                SIGERR(_text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
-                _CHKOUT_core(_text + 147216 /* "UTC2ET" */, 6);
+                SIGERR(__text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
+                _CHKOUT_core(__text + 147216 /* "UTC2ET" */, 6);
                 return;
             }
         }
@@ -490,7 +490,7 @@ public unsafe partial class SpiceLib
         // If parsing the time string went well, we let TTRANS handle
         // the problem of transforming the time vector to TDB.
         //
-        if (IsEqual(type, 8, _text + 56112 /* "YMD" */, 3) || IsEqual(type, 8, _text + 56160 /* "YD" */, 2))
+        if (IsEqual(type, 8, __text + 56112 /* "YMD" */, 3) || IsEqual(type, 8, __text + 56160 /* "YD" */, 2))
         {
             //
             // Check the components of the time vector for reasonableness.
@@ -500,7 +500,7 @@ public unsafe partial class SpiceLib
             if (!(ok != 0))
             {
                 SETMSG(error, 480);
-                SIGERR(_text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
+                SIGERR(__text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
             }
 
             //
@@ -508,11 +508,11 @@ public unsafe partial class SpiceLib
             //
             year = Nint(tvec[0]);
 
-            if (IsEqual(modify, 8, _text + 56216 /* "B.C." */, 4))
+            if (IsEqual(modify, 8, __text + 56216 /* "B.C." */, 4))
             {
                 year = 1 - year;
             }
-            else if (IsEqual(modify, 8, _text + 56208 /* "A.D." */, 4))
+            else if (IsEqual(modify, 8, __text + 56208 /* "A.D." */, 4))
             {
             }
             else if (year < 100)
@@ -529,12 +529,12 @@ public unsafe partial class SpiceLib
             //
             // We are ready for launch, convert the time vector.
             //
-            TTRANS(type, 8, _text + 8264 /* "TDB" */, 3, tvec);
+            TTRANS(type, 8, __text + 8264 /* "TDB" */, 3, tvec);
             *et = tvec[0];
         }
-        else if (IsEqual(type, 8, _text + 56096 /* "JD" */, 2))
+        else if (IsEqual(type, 8, __text + 56096 /* "JD" */, 2))
         {
-            TTRANS(_text + 56088 /* "JDUTC" */, 5, _text + 8264 /* "TDB" */, 3, tvec);
+            TTRANS(__text + 56088 /* "JDUTC" */, 5, __text + 8264 /* "TDB" */, 3, tvec);
             *et = tvec[0];
         }
         else
@@ -543,14 +543,14 @@ public unsafe partial class SpiceLib
             // The only way to get here is if we got some unexpected
             // type of time string. Signal an error.
             //
-            SETMSG(_text + 147584 /* "# time strings are not handled by UTC2ET. " */, 42);
-            _ERRCH_core(_text + 992 /* "#" */, 1, type, 8);
-            SIGERR(_text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
-            _CHKOUT_core(_text + 147216 /* "UTC2ET" */, 6);
+            SETMSG(__text + 147584 /* "# time strings are not handled by UTC2ET. " */, 42);
+            _ERRCH_core(__text + 992 /* "#" */, 1, type, 8);
+            SIGERR(__text + 58016 /* "SPICE(INVALIDTIMESTRING)" */, 24);
+            _CHKOUT_core(__text + 147216 /* "UTC2ET" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 147216 /* "UTC2ET" */, 6);
+        _CHKOUT_core(__text + 147216 /* "UTC2ET" */, 6);
         return;
     }
 
@@ -558,14 +558,14 @@ public unsafe partial class SpiceLib
     private void _UTC2ET_scoped(byte* utcstr, int utcstr_len, double* et)
     {
         // UTC2ET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _UTC2ET_core(utcstr, utcstr_len, et);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

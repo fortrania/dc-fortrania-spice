@@ -154,19 +154,19 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int have = 0;
         int depth = 0;
         int i = 0;
-        byte* _locals = _region.Start + 3072;
+        byte* __locals = _region.Start + 3072;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[112];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[112];
+            __locals = __onStack;
         }
-        byte* name = _locals;
-        byte* sms = _locals + 32;
-        int _i1 = 0;
+        byte* name = __locals;
+        byte* sms = __locals + 32;
+        int __i1 = 0;
 
         //
         // Check to see if an error occurred.
@@ -186,34 +186,34 @@ public unsafe partial class Support
         // the ERROR message is blank, we need to get the SPICELIB error
         // message. After that, reset the error handling.
         //
-        if (_SpiceLib.FAILED() && (IsEqual(error, error_len, _text + 48 /* " " */, 1)))
+        if (_SpiceLib.FAILED() && (IsEqual(error, error_len, __text + 48 /* " " */, 1)))
         {
             _SpiceLib.GETSMS(sms, 80);
             _SpiceLib.GETLMS(error, error_len);
 
-            _SpiceLib.PREFIX(_text + 37792 /* "--" */, 2, Arg(&_i1, 0), error, error_len);
-            _SpiceLib.PREFIX(sms, 80, Arg(&_i1, 0), error, error_len);
+            _SpiceLib.PREFIX(__text + 37792 /* "--" */, 2, Arg(&__i1, 0), error, error_len);
+            _SpiceLib.PREFIX(sms, 80, Arg(&__i1, 0), error, error_len);
 
-            Assign(error + 1 * error_len, error_len, _text + 37800 /* "SPICELIB Trace>" */, 15);
+            Assign(error + 1 * error_len, error_len, __text + 37800 /* "SPICELIB Trace>" */, 15);
             _SpiceLib.TRCDEP(&depth);
 
-            int _last1 = depth;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = depth;
+            for (i = 1; i <= __last1; i += 1)
             {
                 _SpiceLib._TRCNAM_core(&i, name, 32);
 
                 if (i == 1)
                 {
-                    _SpiceLib.SUFFIX(name, 32, Arg(&_i1, 1), error + 1 * error_len, error_len);
+                    _SpiceLib.SUFFIX(name, 32, Arg(&__i1, 1), error + 1 * error_len, error_len);
                 }
                 else
                 {
-                    _SpiceLib.SUFFIX(name, 32, Arg(&_i1, 0), error + 1 * error_len, error_len);
+                    _SpiceLib.SUFFIX(name, 32, Arg(&__i1, 0), error + 1 * error_len, error_len);
                 }
 
                 if (i != depth)
                 {
-                    _SpiceLib.SUFFIX(_text + 4984 /* ":" */, 1, Arg(&_i1, 0), error + 1 * error_len, error_len);
+                    _SpiceLib.SUFFIX(__text + 4984 /* ":" */, 1, Arg(&__i1, 0), error + 1 * error_len, error_len);
                 }
             }
 
@@ -239,14 +239,14 @@ public unsafe partial class Support
     private bool _HAVE_scoped(byte* error, int error_len)
     {
         // HAVE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _HAVE_core(error, error_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

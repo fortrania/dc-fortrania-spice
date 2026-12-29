@@ -482,27 +482,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sidlen = 40;
         const int fprint = 32;
         const int lprint = 126;
         const int type = 17;
         const int datsiz = 12;
         double a = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[136];
+            __locals = __onStack;
         }
-        double* descr = (double*)_locals;
+        double* descr = (double*)__locals;
         double h = 0;
         double k = 0;
         double ecc = 0;
-        double* record = (double*)(_locals + 40);
+        double* record = (double*)(__locals + 40);
         int i = 0;
         int value = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 123192 /* "SPKW17" */, 6);
+        _CHKIN_core(__text + 123192 /* "SPKW17" */, 6);
 
         //
         // Fetch the various entities from the inputs and put them into
@@ -523,7 +523,7 @@ public unsafe partial class SpiceLib
         //
         // The trajectory pole vector.
         //
-        MOVED(eqel, Arg(&_i1, 9), &record[1]);
+        MOVED(eqel, Arg(&__i1, 9), &record[1]);
 
         record[10] = *rapol;
         record[11] = *decpol;
@@ -541,18 +541,18 @@ public unsafe partial class SpiceLib
 
         if (a <= 0)
         {
-            SETMSG(_text + 123200 /* "The semimajor axis supplied to the SPK type 17 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 130);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &a);
-            SIGERR(_text + 53816 /* "SPICE(BADSEMIAXIS)" */, 18);
-            _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+            SETMSG(__text + 123200 /* "The semimajor axis supplied to the SPK type 17 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 130);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &a);
+            SIGERR(__text + 53816 /* "SPICE(BADSEMIAXIS)" */, 18);
+            _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
             return;
         }
         else if (ecc > 0.9)
         {
-            SETMSG(_text + 113200 /* "The eccentricity supplied for a type 17 segment is greater than 0.9.  It must be less than 0.9.The value supplied to the type 17 evaluator was #. " */, 146);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ecc);
-            SIGERR(_text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
-            _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+            SETMSG(__text + 113200 /* "The eccentricity supplied for a type 17 segment is greater than 0.9.  It must be less than 0.9.The value supplied to the type 17 evaluator was #. " */, 146);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ecc);
+            SIGERR(__text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
+            _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
             return;
         }
 
@@ -561,26 +561,26 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
             return;
         }
 
         //
         // Make sure the segment identifier has only printing characters.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             value = (int)(segid + i - 1)[0];
 
             if ((value < fprint) || (value > lprint))
             {
-                SETMSG(_text + 123112 /* "The segment identifier contains the nonprintable character having ascii code #." */, 79);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &value);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+                SETMSG(__text + 123112 /* "The segment identifier contains the nonprintable character having ascii code #." */, 79);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &value);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
                 return;
             }
         }
@@ -590,11 +590,11 @@ public unsafe partial class SpiceLib
         // record.  Create the segment descriptor. (FIRST and LAST are
         // checked by SPKPDS as well as consistency between BODY and CENTER).
         //
-        _SPKPDS_core(body, center, frame, frame_len, Arg(&_i1, type), first, last, descr);
+        _SPKPDS_core(body, center, frame, frame_len, Arg(&__i1, type), first, last, descr);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+            _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
             return;
         }
 
@@ -605,18 +605,18 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+            _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
             return;
         }
 
-        DAFADA(record, Arg(&_i1, datsiz));
+        DAFADA(record, Arg(&__i1, datsiz));
 
         if (!FAILED())
         {
             DAFENA();
         }
 
-        _CHKOUT_core(_text + 123192 /* "SPKW17" */, 6);
+        _CHKOUT_core(__text + 123192 /* "SPKW17" */, 6);
         return;
     }
 
@@ -624,14 +624,14 @@ public unsafe partial class SpiceLib
     private void _SPKW17_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* eqel, double* rapol, double* decpol)
     {
         // SPKW17 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW17_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, eqel, rapol, decpol);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

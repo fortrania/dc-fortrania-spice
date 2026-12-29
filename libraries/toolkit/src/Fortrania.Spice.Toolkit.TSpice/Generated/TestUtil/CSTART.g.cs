@@ -172,17 +172,17 @@ public unsafe partial class TestUtil
 
 
         const int maxhnd = 1000;
-        byte* _locals = _region.Start + 1538296;
+        byte* __locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4024];
+            __locals = __onStack;
         }
-        int* handls = (int*)_locals;
+        int* handls = (int*)__locals;
         int i = 0;
         int n = 0;
         int tries = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // First, clear the kernel pool
@@ -197,12 +197,12 @@ public unsafe partial class TestUtil
         //
         // Next unload every SPK, CK, and binary PCK file.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxhnd), handls);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxhnd), handls);
         _SpiceLib.DAFHOF(handls);
         n = _SpiceLib.CARDI(handls);
 
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.SPKUEF(&handls[i + 5]);
             _SpiceLib.CKUPF(&handls[i + 5]);
@@ -214,7 +214,7 @@ public unsafe partial class TestUtil
         // get the remaining open handles and continue closing them until
         // all DAFs are closed.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxhnd), handls);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxhnd), handls);
         _SpiceLib.DAFHOF(handls);
         n = _SpiceLib.CARDI(handls);
 
@@ -222,13 +222,13 @@ public unsafe partial class TestUtil
 
         while (n > 0 && tries < 100)
         {
-            int _last2 = n;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = n;
+            for (i = 1; i <= __last2; i += 1)
             {
                 _SpiceLib.DAFCLS(&handls[i + 5]);
             }
 
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhnd), handls);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhnd), handls);
             _SpiceLib.DAFHOF(handls);
             n = _SpiceLib.CARDI(handls);
             tries = tries + 1;
@@ -240,8 +240,8 @@ public unsafe partial class TestUtil
         _SpiceLib.DASHOF(handls);
         n = _SpiceLib.CARDI(handls);
 
-        int _last3 = n;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n;
+        for (i = 1; i <= __last3; i += 1)
         {
             _SpiceLib.EKUEF(&handls[i + 5]);
         }
@@ -258,20 +258,20 @@ public unsafe partial class TestUtil
         // Ok, now clean up the other DAS files.
         //
         tries = 0;
-        _SpiceLib.SSIZEI(Arg(&_i1, maxhnd), handls);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxhnd), handls);
         _SpiceLib.DASHOF(handls);
         n = _SpiceLib.CARDI(handls);
 
         while (n > 0 && tries < 100)
         {
-            int _last4 = n;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = n;
+            for (i = 1; i <= __last4; i += 1)
             {
                 _SpiceLib.DASCLS(&handls[i + 5]);
             }
 
             tries = tries + 1;
-            _SpiceLib.SSIZEI(Arg(&_i1, maxhnd), handls);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxhnd), handls);
             _SpiceLib.DASHOF(handls);
             n = _SpiceLib.CARDI(handls);
         }
@@ -288,14 +288,14 @@ public unsafe partial class TestUtil
     private void _CSTART_scoped()
     {
         // CSTART called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CSTART_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

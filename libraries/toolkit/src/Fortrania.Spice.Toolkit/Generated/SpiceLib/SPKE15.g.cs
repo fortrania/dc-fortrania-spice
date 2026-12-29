@@ -329,7 +329,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double angle = 0;
         double cosinc = 0;
         double dmdt = 0;
@@ -346,24 +346,24 @@ public unsafe partial class SpiceLib
         double oj2 = 0;
         double oneme2 = 0;
         double p = 0;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        double* pa = (double*)_locals;
-        double* pv = (double*)(_locals + 24);
+        double* pa = (double*)__locals;
+        double* pv = (double*)(__locals + 24);
         double rpl = 0;
         double speed = 0;
-        double* state0 = (double*)(_locals + 48);
+        double* state0 = (double*)(__locals + 48);
         double ta = 0;
         double theta = 0;
-        double* tmpsta = (double*)(_locals + 96);
-        double* tp = (double*)(_locals + 144);
+        double* tmpsta = (double*)(__locals + 96);
+        double* tp = (double*)(__locals + 144);
         double z = 0;
         int j2flg = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 111944 /* "SPKE15" */, 6);
+        _CHKIN_core(__text + 111944 /* "SPKE15" */, 6);
 
         //
         // Fetch the various entities from the input record, first the epoch.
@@ -423,55 +423,55 @@ public unsafe partial class SpiceLib
 
         if (p <= 0)
         {
-            SETMSG(_text + 111952 /* "The semi-latus rectum supplied to the SPK type 15 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 133);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &p);
-            SIGERR(_text + 112088 /* "SPICE(BADLATUSRECTUM)" */, 21);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 111952 /* "The semi-latus rectum supplied to the SPK type 15 evaluator was non-positive.  This value must be positive. The value supplied was #." */, 133);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &p);
+            SIGERR(__text + 112088 /* "SPICE(BADLATUSRECTUM)" */, 21);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
         else if (ecc < 0.0)
         {
-            SETMSG(_text + 112112 /* "The eccentricity supplied for a type 15 segment is negative.  It must be non-negative. The value supplied to the type 15 evaluator was #. " */, 138);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ecc);
-            SIGERR(_text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112112 /* "The eccentricity supplied for a type 15 segment is negative.  It must be non-negative. The value supplied to the type 15 evaluator was #. " */, 138);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ecc);
+            SIGERR(__text + 17704 /* "SPICE(BADECCENTRICITY)" */, 22);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
         else if (gm <= 0.0)
         {
-            SETMSG(_text + 112256 /* "The mass supplied for the central body of a type 15 segment was non-positive. Masses must be positive.  The value supplied was #. " */, 130);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &gm);
-            SIGERR(_text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112256 /* "The mass supplied for the central body of a type 15 segment was non-positive. Masses must be positive.  The value supplied was #. " */, 130);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &gm);
+            SIGERR(__text + 86672 /* "SPICE(NONPOSITIVEMASS)" */, 22);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
         else if (VZERO(tp))
         {
-            SETMSG(_text + 112392 /* "The trajectory pole vector supplied to SPKE15 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 138);
-            SIGERR(_text + 112536 /* "SPICE(BADVECTOR)" */, 16);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112392 /* "The trajectory pole vector supplied to SPKE15 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 138);
+            SIGERR(__text + 112536 /* "SPICE(BADVECTOR)" */, 16);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
         else if (VZERO(pa))
         {
-            SETMSG(_text + 112560 /* "The periapse vector supplied to SPKE15 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 131);
-            SIGERR(_text + 112536 /* "SPICE(BADVECTOR)" */, 16);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112560 /* "The periapse vector supplied to SPKE15 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 131);
+            SIGERR(__text + 112536 /* "SPICE(BADVECTOR)" */, 16);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
         else if (VZERO(pv))
         {
-            SETMSG(_text + 112696 /* "The central pole vector supplied to SPKE15 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 135);
-            SIGERR(_text + 112536 /* "SPICE(BADVECTOR)" */, 16);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112696 /* "The central pole vector supplied to SPKE15 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 135);
+            SIGERR(__text + 112536 /* "SPICE(BADVECTOR)" */, 16);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
         else if (rpl < 0.0)
         {
-            SETMSG(_text + 112832 /* "The central body radius was negative. It must be zero or positive.  The value supplied was #. " */, 94);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &rpl);
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112832 /* "The central body radius was negative. It must be zero or positive.  The value supplied was #. " */, 94);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &rpl);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
 
@@ -495,10 +495,10 @@ public unsafe partial class SpiceLib
         {
             angle = _VSEP_core(pa, tp) * DPR();
 
-            SETMSG(_text + 112928 /* "The periapsis and trajectory pole vectors are not orthogonal. The anglebetween them is # degrees. " */, 98);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &angle);
-            SIGERR(_text + 113032 /* "SPICE(BADINITSTATE)" */, 19);
-            _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+            SETMSG(__text + 112928 /* "The periapsis and trajectory pole vectors are not orthogonal. The anglebetween them is # degrees. " */, 98);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &angle);
+            SIGERR(__text + 113032 /* "SPICE(BADINITSTATE)" */, 19);
+            _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
             return;
         }
 
@@ -606,7 +606,7 @@ public unsafe partial class SpiceLib
             {
                 _VROTV_core(&state[0], tp, &dperi, &tmpsta[0]);
                 _VROTV_core(&state[3], tp, &dperi, &tmpsta[3]);
-                MOVED(tmpsta, Arg(&_i1, 6), state);
+                MOVED(tmpsta, Arg(&__i1, 6), state);
             }
 
             //
@@ -617,7 +617,7 @@ public unsafe partial class SpiceLib
             {
                 _VROTV_core(state, pv, &dnode, &tmpsta[0]);
                 _VROTV_core(&state[3], pv, &dnode, &tmpsta[3]);
-                MOVED(tmpsta, Arg(&_i1, 6), state);
+                MOVED(tmpsta, Arg(&__i1, 6), state);
             }
 
             //
@@ -630,7 +630,7 @@ public unsafe partial class SpiceLib
         //
         // That's all folks.  Check out and return.
         //
-        _CHKOUT_core(_text + 111944 /* "SPKE15" */, 6);
+        _CHKOUT_core(__text + 111944 /* "SPKE15" */, 6);
         return;
     }
 
@@ -638,14 +638,14 @@ public unsafe partial class SpiceLib
     private void _SPKE15_scoped(double* et, double* recin, double* state)
     {
         // SPKE15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE15_core(et, recin, state);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

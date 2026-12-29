@@ -166,51 +166,51 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 29;
-        byte* _locals = _region.Start + 7272;
+        byte* __locals = _region.Start + 7272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2416];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2416];
+            __locals = __onStack;
         }
-        byte* lsk = _locals;
-        byte* lskln = _locals + 2320;
+        byte* lsk = __locals;
+        byte* lskln = __locals + 2320;
         int i = 0;
         int r = 0;
         int unit = 0;
-        byte* _s1 = _locals + 2400;
+        byte* __s1 = __locals + 2400;
         KILFIL(namels, namels_len);
 
-        Assign(lsk, 80, BEGDAT(_s1, 16), 16);
-        Assign(lsk + 1 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(lsk + 2 * 80, 80, _text + 29160 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
-        Assign(lsk + 3 * 80, 80, _text + 29200 /* "DELTET/K               =    1.657D-3" */, 36);
-        Assign(lsk + 4 * 80, 80, _text + 29240 /* "DELTET/EB              =    1.671D-2" */, 36);
-        Assign(lsk + 5 * 80, 80, _text + 29280 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
-        Assign(lsk + 6 * 80, 80, _text + 248 /* " " */, 1);
-        Assign(lsk + 7 * 80, 80, _text + 29344 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
-        Assign(lsk + 8 * 80, 80, _text + 29392 /* "                           11,   @1972-JUL-1" */, 44);
-        Assign(lsk + 9 * 80, 80, _text + 29440 /* "                           12,   @1973-JAN-1" */, 44);
-        Assign(lsk + 10 * 80, 80, _text + 29488 /* "                           13,   @1974-JAN-1" */, 44);
-        Assign(lsk + 11 * 80, 80, _text + 29536 /* "                           14,   @1975-JAN-1" */, 44);
-        Assign(lsk + 12 * 80, 80, _text + 29584 /* "                           15,   @1976-JAN-1" */, 44);
-        Assign(lsk + 13 * 80, 80, _text + 29632 /* "                           16,   @1977-JAN-1" */, 44);
-        Assign(lsk + 14 * 80, 80, _text + 29680 /* "                           17,   @1978-JAN-1" */, 44);
-        Assign(lsk + 15 * 80, 80, _text + 29728 /* "                           18,   @1979-JAN-1" */, 44);
-        Assign(lsk + 16 * 80, 80, _text + 29776 /* "                           19,   @1980-JAN-1" */, 44);
-        Assign(lsk + 17 * 80, 80, _text + 29824 /* "                           20,   @1981-JUL-1" */, 44);
-        Assign(lsk + 18 * 80, 80, _text + 29872 /* "                           21,   @1982-JUL-1" */, 44);
-        Assign(lsk + 19 * 80, 80, _text + 29920 /* "                           22,   @1983-JUL-1" */, 44);
-        Assign(lsk + 20 * 80, 80, _text + 29968 /* "                           23,   @1985-JUL-1" */, 44);
-        Assign(lsk + 21 * 80, 80, _text + 30016 /* "                           24,   @1988-JAN-1" */, 44);
-        Assign(lsk + 22 * 80, 80, _text + 30064 /* "                           25,   @1990-JAN-1" */, 44);
-        Assign(lsk + 23 * 80, 80, _text + 30112 /* "                           26,   @1991-JAN-1" */, 44);
-        Assign(lsk + 24 * 80, 80, _text + 30160 /* "                           27,   @1992-JUL-1" */, 44);
-        Assign(lsk + 25 * 80, 80, _text + 30208 /* "                           28,   @1993-JUL-1" */, 44);
-        Assign(lsk + 26 * 80, 80, _text + 30256 /* "                           29,   @1994-JUL-1" */, 44);
-        Assign(lsk + 27 * 80, 80, _text + 30304 /* "                           30,   @1996-JAN-1" */, 44);
-        Assign(lsk + 28 * 80, 80, _text + 30352 /* "                           31,   @1997-JUL-1 )" */, 46);
+        Assign(lsk, 80, BEGDAT(__s1, 16), 16);
+        Assign(lsk + 1 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(lsk + 2 * 80, 80, __text + 29160 /* "DELTET/DELTA_T_A       =   32.184" */, 33);
+        Assign(lsk + 3 * 80, 80, __text + 29200 /* "DELTET/K               =    1.657D-3" */, 36);
+        Assign(lsk + 4 * 80, 80, __text + 29240 /* "DELTET/EB              =    1.671D-2" */, 36);
+        Assign(lsk + 5 * 80, 80, __text + 29280 /* "DELTET/M               = (  6.239996D0   1.99096871D-7 )" */, 56);
+        Assign(lsk + 6 * 80, 80, __text + 248 /* " " */, 1);
+        Assign(lsk + 7 * 80, 80, __text + 29344 /* "DELTET/DELTA_AT        = ( 10,   @1972-JAN-1" */, 44);
+        Assign(lsk + 8 * 80, 80, __text + 29392 /* "                           11,   @1972-JUL-1" */, 44);
+        Assign(lsk + 9 * 80, 80, __text + 29440 /* "                           12,   @1973-JAN-1" */, 44);
+        Assign(lsk + 10 * 80, 80, __text + 29488 /* "                           13,   @1974-JAN-1" */, 44);
+        Assign(lsk + 11 * 80, 80, __text + 29536 /* "                           14,   @1975-JAN-1" */, 44);
+        Assign(lsk + 12 * 80, 80, __text + 29584 /* "                           15,   @1976-JAN-1" */, 44);
+        Assign(lsk + 13 * 80, 80, __text + 29632 /* "                           16,   @1977-JAN-1" */, 44);
+        Assign(lsk + 14 * 80, 80, __text + 29680 /* "                           17,   @1978-JAN-1" */, 44);
+        Assign(lsk + 15 * 80, 80, __text + 29728 /* "                           18,   @1979-JAN-1" */, 44);
+        Assign(lsk + 16 * 80, 80, __text + 29776 /* "                           19,   @1980-JAN-1" */, 44);
+        Assign(lsk + 17 * 80, 80, __text + 29824 /* "                           20,   @1981-JUL-1" */, 44);
+        Assign(lsk + 18 * 80, 80, __text + 29872 /* "                           21,   @1982-JUL-1" */, 44);
+        Assign(lsk + 19 * 80, 80, __text + 29920 /* "                           22,   @1983-JUL-1" */, 44);
+        Assign(lsk + 20 * 80, 80, __text + 29968 /* "                           23,   @1985-JUL-1" */, 44);
+        Assign(lsk + 21 * 80, 80, __text + 30016 /* "                           24,   @1988-JAN-1" */, 44);
+        Assign(lsk + 22 * 80, 80, __text + 30064 /* "                           25,   @1990-JAN-1" */, 44);
+        Assign(lsk + 23 * 80, 80, __text + 30112 /* "                           26,   @1991-JAN-1" */, 44);
+        Assign(lsk + 24 * 80, 80, __text + 30160 /* "                           27,   @1992-JUL-1" */, 44);
+        Assign(lsk + 25 * 80, 80, __text + 30208 /* "                           28,   @1993-JUL-1" */, 44);
+        Assign(lsk + 26 * 80, 80, __text + 30256 /* "                           29,   @1994-JUL-1" */, 44);
+        Assign(lsk + 27 * 80, 80, __text + 30304 /* "                           30,   @1996-JAN-1" */, 44);
+        Assign(lsk + 28 * 80, 80, __text + 30352 /* "                           31,   @1997-JUL-1 )" */, 46);
 
         //
         // Create the LSK kernel.
@@ -233,14 +233,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTLSK_scoped(byte* namels, int namels_len)
     {
         // ZZTSTLSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTSTLSK_core(namels, namels_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

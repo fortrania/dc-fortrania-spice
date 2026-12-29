@@ -33,9 +33,9 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CPARSE()
     {
-        byte* _state = _stateMemory.Allocate(21128);
-        _state_CPARSE = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(21128);
+        _state_CPARSE = __state;
+        return __state;
     }
 
     // $Procedure      CPARSE (Command Parse)
@@ -379,7 +379,7 @@ public unsafe partial class SpkMergeMain
         //    CHN  is the index of a keyword in KWNAM.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -390,56 +390,56 @@ public unsafe partial class SpkMergeMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text /* "CPARSE" */, 6);
+            _SpiceLib.CHKIN(__text /* "CPARSE" */, 6);
         }
 
         //
         // This routine should never be called. If this routine is called,
         // an error is signaled.
         //
-        _SpiceLib.SETMSG(_text + 8 /* "CPARSE: You have called an entry which performs no run-time function. This may indicate a bug." */, 94);
+        _SpiceLib.SETMSG(__text + 8 /* "CPARSE: You have called an entry which performs no run-time function. This may indicate a bug." */, 94);
 
-        _SpiceLib.SIGERR(_text + 104 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.SIGERR(__text + 104 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        _SpiceLib.CHKOUT(_text /* "CPARSE" */, 6);
+        _SpiceLib.CHKOUT(__text /* "CPARSE" */, 6);
         return;
     }
 
     // $Procedure INITCP (Initialize, command parser)
     public void INITCP(byte* kwdsym, int kwdsym_len, int* kwdptr, byte* kwdval, int kwdval_len, byte* head, int head_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_CPARSE;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CPARSE;
+        if (__state == null)
         {
-            _state = _load_CPARSE();
+            __state = _load_CPARSE();
         }
-        byte* kwnam = _state + 16;
-        byte* values = _state + 3216;
-        byte* msg = _state + 17872;
-        byte* hd = _state + 18296;
-        byte* kwd = _state + 18328;
-        byte* minch = _state + 18392;
-        byte* maxch = _state + 18416;
-        int* kwstk = (int*)(_state + 18436);
-        int* kwcntr = (int*)(_state + 18460);
-        int* nkwd = (int*)(_state + 19420);
-        int* i = (int*)(_state + 19424);
-        int* j = (int*)(_state + 19428);
-        int* p = (int*)(_state + 19436);
-        int* stklev = (int*)(_state + 19448);
-        int* nchl = (int*)(_state + 19456);
-        int* kwdmin = (int*)(_state + 19460);
-        int* kwdmax = (int*)(_state + 19464);
-        int* chlnum = (int*)(_state + 19472);
-        int* nummin = (int*)(_state + 19872);
-        int* nummax = (int*)(_state + 20272);
-        int* chlptr = (int*)(_state + 20672);
-        int* pnter = (int*)(_state + 21076);
-        int* hdnum = (int*)(_state + 21088);
-        int* lines = (int*)(_state + 21096);
-        int* fnd = (int*)(_state + 21124);
-        int _i1 = 0;
+        byte* kwnam = __state + 16;
+        byte* values = __state + 3216;
+        byte* msg = __state + 17872;
+        byte* hd = __state + 18296;
+        byte* kwd = __state + 18328;
+        byte* minch = __state + 18392;
+        byte* maxch = __state + 18416;
+        int* kwstk = (int*)(__state + 18436);
+        int* kwcntr = (int*)(__state + 18460);
+        int* nkwd = (int*)(__state + 19420);
+        int* i = (int*)(__state + 19424);
+        int* j = (int*)(__state + 19428);
+        int* p = (int*)(__state + 19436);
+        int* stklev = (int*)(__state + 19448);
+        int* nchl = (int*)(__state + 19456);
+        int* kwdmin = (int*)(__state + 19460);
+        int* kwdmax = (int*)(__state + 19464);
+        int* chlnum = (int*)(__state + 19472);
+        int* nummin = (int*)(__state + 19872);
+        int* nummax = (int*)(__state + 20272);
+        int* chlptr = (int*)(__state + 20672);
+        int* pnter = (int*)(__state + 21076);
+        int* hdnum = (int*)(__state + 21088);
+        int* lines = (int*)(__state + 21096);
+        int* fnd = (int*)(__state + 21124);
+        int __i1 = 0;
         int kwlook(byte* kw, int* nkwd, byte* kwnam) => _SpiceLib.ISRCHC(kw, 32, nkwd, kwnam, 32);
         static int numchl(int kwn, int* chlptr) => chlptr[kwn] - chlptr[kwn - 1];
 
@@ -615,7 +615,7 @@ public unsafe partial class SpkMergeMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 128 /* "INITCP" */, 6);
+            _SpiceLib.CHKIN(__text + 128 /* "INITCP" */, 6);
         }
 
         //
@@ -623,8 +623,8 @@ public unsafe partial class SpkMergeMain
         //
         *nkwd = 0;
 
-        int _last1 = _SpiceLib.CARDC(kwdsym, kwdsym_len);
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = _SpiceLib.CARDC(kwdsym, kwdsym_len);
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             Assign(kwd, 32, kwdsym + (*i + 5) * kwdsym_len, kwdsym_len);
 
@@ -647,8 +647,8 @@ public unsafe partial class SpkMergeMain
             //
             _SpiceLib.SYGETC(kwd, 32, kwdsym, kwdsym_len, kwdptr, kwdval, kwdval_len, nchl, values, 350, fnd);
 
-            int _last2 = *nchl;
-            for (*j = 1; *j <= _last2; *j += 1)
+            int __last2 = *nchl;
+            for (*j = 1; *j <= __last2; *j += 1)
             {
                 _SpiceLib.NEXTWD(values + (*j - 1) * 350, 350, kwd, 32, values + (*j - 1) * 350, 350);
 
@@ -677,8 +677,8 @@ public unsafe partial class SpkMergeMain
         //
         chlptr[0] = 0;
 
-        int _last3 = *nkwd;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *nkwd;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             Assign(kwd, 32, kwnam + (*i - 1) * 32, 32);
 
@@ -688,8 +688,8 @@ public unsafe partial class SpkMergeMain
 
             if (*fnd != 0)
             {
-                int _last4 = *nchl;
-                for (*j = 1; *j <= _last4; *j += 1)
+                int __last4 = *nchl;
+                for (*j = 1; *j <= __last4; *j += 1)
                 {
                     _SpiceLib.NEXTWD(values + (*j - 1) * 350, 350, kwd, 32, values + (*j - 1) * 350, 350);
                     _SpiceLib.NEXTWD(values + (*j - 1) * 350, 350, minch, 20, values + (*j - 1) * 350, 350);
@@ -725,8 +725,8 @@ public unsafe partial class SpkMergeMain
 
         if (*hdnum == 0)
         {
-            _SpiceLib.SIGERR(_text + 136 /* "SPICE(NOHEADNODE)" */, 17);
-            _SpiceLib.CHKOUT(_text + 128 /* "INITCP" */, 6);
+            _SpiceLib.SIGERR(__text + 136 /* "SPICE(NOHEADNODE)" */, 17);
+            _SpiceLib.CHKOUT(__text + 128 /* "INITCP" */, 6);
             return;
         }
 
@@ -737,9 +737,9 @@ public unsafe partial class SpkMergeMain
         //
         *stklev = 0;
         kwstk[*stklev] = *hdnum;
-        Assign(kwd, 32, _text + 160 /* " " */, 1);
+        Assign(kwd, 32, __text + 160 /* " " */, 1);
 
-        _SpiceLib.CLEARI(Arg(&_i1, numchl(*hdnum, chlptr)), &kwcntr[*stklev * 40]);
+        _SpiceLib.CLEARI(Arg(&__i1, numchl(*hdnum, chlptr)), &kwcntr[*stklev * 40]);
 
         //
         // The first line we'll read is 1.
@@ -749,7 +749,7 @@ public unsafe partial class SpkMergeMain
         //
         // That's it. We're set up to process commands.
         //
-        _SpiceLib.CHKOUT(_text + 128 /* "INITCP" */, 6);
+        _SpiceLib.CHKOUT(__text + 128 /* "INITCP" */, 6);
         return;
     }
 
@@ -768,58 +768,58 @@ public unsafe partial class SpkMergeMain
     // What EVALCP does, reached from its entry and from the cores of the project that call it.
     internal void _EVALCP_core(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tab = 9;
         const int vallen = 300;
-        byte* _state = _state_CPARSE;
-        if (_state == null)
+        byte* __state = _state_CPARSE;
+        if (__state == null)
         {
-            _state = _load_CPARSE();
+            __state = _load_CPARSE();
         }
-        byte* action = _state + 0;
-        byte* kwnam = _state + 16;
-        byte* ln = _state + 17216;
-        byte* value = _state + 17568;
-        byte* msg = _state + 17872;
-        byte* symbol = _state + 18192;
-        byte* kwd = _state + 18328;
-        byte* minch = _state + 18392;
-        byte* maxch = _state + 18416;
-        int* kwstk = (int*)(_state + 18436);
-        int* kwcntr = (int*)(_state + 18460);
-        int* nkwd = (int*)(_state + 19420);
-        int* i = (int*)(_state + 19424);
-        int* j = (int*)(_state + 19428);
-        int* k = (int*)(_state + 19432);
-        int* p = (int*)(_state + 19436);
-        int* cp = (int*)(_state + 19440);
-        int* ep = (int*)(_state + 19444);
-        int* stklev = (int*)(_state + 19448);
-        int* newlev = (int*)(_state + 19452);
-        int* kwdnum = (int*)(_state + 19468);
-        int* chlnum = (int*)(_state + 19472);
-        int* nummin = (int*)(_state + 19872);
-        int* nummax = (int*)(_state + 20272);
-        int* chlptr = (int*)(_state + 20672);
-        int* hdnum = (int*)(_state + 21088);
-        int* vlen = (int*)(_state + 21092);
-        int* lines = (int*)(_state + 21096);
-        int* lstcmd = (int*)(_state + 21100);
-        int* linstk = (int*)(_state + 21104);
-        byte* _locals = _region.Start + 104;
+        byte* action = __state + 0;
+        byte* kwnam = __state + 16;
+        byte* ln = __state + 17216;
+        byte* value = __state + 17568;
+        byte* msg = __state + 17872;
+        byte* symbol = __state + 18192;
+        byte* kwd = __state + 18328;
+        byte* minch = __state + 18392;
+        byte* maxch = __state + 18416;
+        int* kwstk = (int*)(__state + 18436);
+        int* kwcntr = (int*)(__state + 18460);
+        int* nkwd = (int*)(__state + 19420);
+        int* i = (int*)(__state + 19424);
+        int* j = (int*)(__state + 19428);
+        int* k = (int*)(__state + 19432);
+        int* p = (int*)(__state + 19436);
+        int* cp = (int*)(__state + 19440);
+        int* ep = (int*)(__state + 19444);
+        int* stklev = (int*)(__state + 19448);
+        int* newlev = (int*)(__state + 19452);
+        int* kwdnum = (int*)(__state + 19468);
+        int* chlnum = (int*)(__state + 19472);
+        int* nummin = (int*)(__state + 19872);
+        int* nummax = (int*)(__state + 20272);
+        int* chlptr = (int*)(__state + 20672);
+        int* hdnum = (int*)(__state + 21088);
+        int* vlen = (int*)(__state + 21092);
+        int* lines = (int*)(__state + 21096);
+        int* lstcmd = (int*)(__state + 21100);
+        int* linstk = (int*)(__state + 21104);
+        byte* __locals = _region.Start + 104;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         int kwlook(byte* kw, int* nkwd, byte* kwnam) => _SpiceLib.ISRCHC(kw, 32, nkwd, kwnam, 32);
         static int numchl(int kwn, int* chlptr) => chlptr[kwn] - chlptr[kwn - 1];
         int chlook(int kwn, int chn, int* chlptr, int* chlnum)
         {
-            int _i1 = 0;
-            return _SpiceLib.ISRCHI(&chn, Arg(&_i1, numchl(kwn, chlptr)), &chlnum[chlptr[kwn - 1] + 1 - 1]);
+            int __i1 = 0;
+            return _SpiceLib.ISRCHI(&chn, Arg(&__i1, numchl(kwn, chlptr)), &chlnum[chlptr[kwn - 1] + 1 - 1]);
         }
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eoc_value = *eoc;
@@ -964,7 +964,7 @@ public unsafe partial class SpkMergeMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 168 /* "EVALCP" */, 6);
+            _SpiceLib.CHKIN(__text + 168 /* "EVALCP" */, 6);
         }
 
         //
@@ -972,8 +972,8 @@ public unsafe partial class SpkMergeMain
         //
         if (*nkwd == 0)
         {
-            _SpiceLib.SIGERR(_text + 176 /* "SPICE(PARSERNOTREADY)" */, 21);
-            _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+            _SpiceLib.SIGERR(__text + 176 /* "SPICE(PARSERNOTREADY)" */, 21);
+            _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
             return;
         }
 
@@ -988,32 +988,32 @@ public unsafe partial class SpkMergeMain
         //
         if (eoc_value != 0)
         {
-            if (IsEqual(kwd, 32, _text + 160 /* " " */, 1))
+            if (IsEqual(kwd, 32, __text + 160 /* " " */, 1))
             {
-                Assign(action, 10, _text + 200 /* "DONE" */, 4);
+                Assign(action, 10, __text + 200 /* "DONE" */, 4);
             }
             else
             {
-                Assign(action, 10, _text + 208 /* "EVAL" */, 4);
+                Assign(action, 10, __text + 208 /* "EVAL" */, 4);
             }
         }
         else
         {
-            Assign(action, 10, _text + 216 /* "MARK" */, 4);
+            Assign(action, 10, __text + 216 /* "MARK" */, 4);
             *lines = *lines + 1;
         }
 
-        while (!IsEqual(action, 10, _text + 200 /* "DONE" */, 4) && !_SpiceLib.FAILED())
+        while (!IsEqual(action, 10, __text + 200 /* "DONE" */, 4) && !_SpiceLib.FAILED())
         {
             //
             // RETURN exits from the routine (gets the next line).
             //
-            if (IsEqual(action, 10, _text + 224 /* "RETURN" */, 6))
+            if (IsEqual(action, 10, __text + 224 /* "RETURN" */, 6))
             {
-                _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                 return;
             }
-            else if (IsEqual(action, 10, _text + 216 /* "MARK" */, 4))
+            else if (IsEqual(action, 10, __text + 216 /* "MARK" */, 4))
             {
                 //
                 // MARK marks the position of the equal sign and comment
@@ -1026,15 +1026,15 @@ public unsafe partial class SpkMergeMain
                 //
                 Assign(ln, 350, line, line_len);
 
-                _SpiceLib.REPLCH(ln, 350, ToCharacter(tab), 1, _text + 160 /* " " */, 1, ln, 350);
+                _SpiceLib.REPLCH(ln, 350, ToCharacter(tab), 1, __text + 160 /* " " */, 1, ln, 350);
                 _SpiceLib.LJUST(ln, 350, ln, 350);
 
                 //
                 // A blank line or a comment line is of no use to EVALCP.
                 //
-                if (IsEqual(ln, 350, _text + 160 /* " " */, 1) || *ln == ';')
+                if (IsEqual(ln, 350, __text + 160 /* " " */, 1) || *ln == ';')
                 {
-                    Assign(action, 10, _text + 224 /* "RETURN" */, 6);
+                    Assign(action, 10, __text + 224 /* "RETURN" */, 6);
                 }
                 else
                 {
@@ -1044,18 +1044,18 @@ public unsafe partial class SpkMergeMain
                     // character is non-existent, CP is set to the length of
                     // the line plus one (makes for easier parsing).
                     //
-                    *ep = Index(ln, 350, _text + 232 /* "=" */, 1);
-                    *cp = Index(ln, 350, _text + 240 /* ";" */, 1);
+                    *ep = Index(ln, 350, __text + 232 /* "=" */, 1);
+                    *cp = Index(ln, 350, __text + 240 /* ";" */, 1);
 
                     if (*cp == 0)
                     {
                         *cp = _SpiceLib.LASTNB(ln, 350) + 1;
                     }
 
-                    Assign(action, 10, _text + 248 /* "PARSE" */, 5);
+                    Assign(action, 10, __text + 248 /* "PARSE" */, 5);
                 }
             }
-            else if (IsEqual(action, 10, _text + 248 /* "PARSE" */, 5))
+            else if (IsEqual(action, 10, __text + 248 /* "PARSE" */, 5))
             {
                 //
                 // PARSE separates the keyword from the value, or if the line is
@@ -1066,7 +1066,7 @@ public unsafe partial class SpkMergeMain
                 // If KWD is blank, this should be the first line of a
                 // command.
                 //
-                if (IsEqual(kwd, 32, _text + 160 /* " " */, 1))
+                if (IsEqual(kwd, 32, __text + 160 /* " " */, 1))
                 {
                     *lstcmd = *lines;
 
@@ -1083,14 +1083,14 @@ public unsafe partial class SpkMergeMain
                     }
                     else
                     {
-                        Assign(msg, 320, _text + 256 /* "Line #: Invalid command. Commands must be of the form 'keyword = value.'" */, 72);
+                        Assign(msg, 320, __text + 256 /* "Line #: Invalid command. Commands must be of the form 'keyword = value.'" */, 72);
 
                         *err = 1;
-                        _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                        _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                         return;
                     }
 
-                    Assign(action, 10, _text + 224 /* "RETURN" */, 6);
+                    Assign(action, 10, __text + 224 /* "RETURN" */, 6);
                 }
                 else
                 {
@@ -1102,7 +1102,7 @@ public unsafe partial class SpkMergeMain
                     //
                     if (*ep >= 1 && *ep < *cp)
                     {
-                        Assign(action, 10, _text + 208 /* "EVAL" */, 4);
+                        Assign(action, 10, __text + 208 /* "EVAL" */, 4);
                     }
                     else
                     {
@@ -1111,22 +1111,22 @@ public unsafe partial class SpkMergeMain
 
                         if (*vlen > vallen)
                         {
-                            Assign(msg, 320, _text + 336 /* "Line #: Value of % command exceeds % characters." */, 48);
-                            _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwd, 32, msg, 320);
-                            _SpiceLib.REPMI(msg, 320, _text + 392 /* "%" */, 1, Arg(&_i1, vallen), msg, 320);
+                            Assign(msg, 320, __text + 336 /* "Line #: Value of % command exceeds % characters." */, 48);
+                            _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwd, 32, msg, 320);
+                            _SpiceLib.REPMI(msg, 320, __text + 392 /* "%" */, 1, Arg(&__i1, vallen), msg, 320);
 
                             *err = 1;
-                            _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                            _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                             return;
                         }
 
-                        _SpiceLib.SUFFIX(ln, *cp - 1, Arg(&_i1, 1), value, 300);
+                        _SpiceLib.SUFFIX(ln, *cp - 1, Arg(&__i1, 1), value, 300);
 
-                        Assign(action, 10, _text + 224 /* "RETURN" */, 6);
+                        Assign(action, 10, __text + 224 /* "RETURN" */, 6);
                     }
                 }
             }
-            else if (IsEqual(action, 10, _text + 208 /* "EVAL" */, 4))
+            else if (IsEqual(action, 10, __text + 208 /* "EVAL" */, 4))
             {
                 //
                 // EVAL evaluates the command, and stores it in the data
@@ -1140,24 +1140,24 @@ public unsafe partial class SpkMergeMain
 
                 if (*kwdnum == 0 || *kwdnum == *hdnum)
                 {
-                    Assign(msg, 320, _text + 400 /* "Line #: % is not an acceptable keyword." */, 39);
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwd, 32, msg, 320);
+                    Assign(msg, 320, __text + 400 /* "Line #: % is not an acceptable keyword." */, 39);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwd, 32, msg, 320);
 
                     *err = 1;
-                    _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                    _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                     return;
                 }
 
                 //
                 // How about a value?
                 //
-                if (IsEqual(value, 300, _text + 160 /* " " */, 1))
+                if (IsEqual(value, 300, __text + 160 /* " " */, 1))
                 {
-                    Assign(msg, 320, _text + 440 /* "Line #: % command has no value." */, 31);
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwd, 32, msg, 320);
+                    Assign(msg, 320, __text + 440 /* "Line #: % command has no value." */, 31);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwd, 32, msg, 320);
 
                     *err = 1;
-                    _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                    _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                     return;
                 }
 
@@ -1180,41 +1180,41 @@ public unsafe partial class SpkMergeMain
                 //
                 if (*p == 0)
                 {
-                    Assign(msg, 320, _text + 160 /* " " */, 1);
+                    Assign(msg, 320, __text + 160 /* " " */, 1);
                     *k = 0;
 
                     //
                     // We'll try to be helpful by letting the user know
                     // where this keyword may appear.
                     //
-                    int _last1 = *nkwd;
-                    for (*i = 1; *i <= _last1; *i += 1)
+                    int __last1 = *nkwd;
+                    for (*i = 1; *i <= __last1; *i += 1)
                     {
                         *p = chlook(*i, *kwdnum, chlptr, chlnum);
 
                         if (*p != 0)
                         {
                             *k = *k + 1;
-                            _SpiceLib.SUFFIX(kwnam + (*i - 1) * 32, 32, Arg(&_i1, 1), msg, 320);
+                            _SpiceLib.SUFFIX(kwnam + (*i - 1) * 32, 32, Arg(&__i1, 1), msg, 320);
                         }
                     }
 
                     if (*k == 1)
                     {
-                        _SpiceLib.PREFIX(_text + 472 /* "Line #: Placement of the % command is incorrect. The % command may only appear after the" */, 88, Arg(&_i1, 0), msg, 320);
-                        _SpiceLib.SUFFIX(_text + 568 /* "command." */, 8, Arg(&_i1, 1), msg, 320);
+                        _SpiceLib.PREFIX(__text + 472 /* "Line #: Placement of the % command is incorrect. The % command may only appear after the" */, 88, Arg(&__i1, 0), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 568 /* "command." */, 8, Arg(&__i1, 1), msg, 320);
                     }
                     else
                     {
-                        _SpiceLib.PREFIX(_text + 584 /* "Line #: Placement of the % command is incorrect. The % command may only appear after the following commands:" */, 108, Arg(&_i1, 0), msg, 320);
-                        _SpiceLib.SUFFIX(_text + 696 /* "." */, 1, Arg(&_i1, 0), msg, 320);
+                        _SpiceLib.PREFIX(__text + 584 /* "Line #: Placement of the % command is incorrect. The % command may only appear after the following commands:" */, 108, Arg(&__i1, 0), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 696 /* "." */, 1, Arg(&__i1, 0), msg, 320);
                     }
 
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwd, 32, msg, 320);
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwd, 32, msg, 320);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwd, 32, msg, 320);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwd, 32, msg, 320);
 
                     *err = 1;
-                    _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                    _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                     return;
                 }
 
@@ -1223,8 +1223,8 @@ public unsafe partial class SpkMergeMain
                 // and NEWLEV (have all the nodes been given a sufficient
                 // number of times)?
                 //
-                int _last2 = *newlev + 1;
-                for (*i = *stklev; *i >= _last2; *i -= 1)
+                int __last2 = *newlev + 1;
+                for (*i = *stklev; *i >= __last2; *i -= 1)
                 {
                     //
                     // J is the index in CHLNUM where the child keywords are
@@ -1232,8 +1232,8 @@ public unsafe partial class SpkMergeMain
                     //
                     *j = chlptr[kwstk[*i] - 1];
 
-                    int _last3 = numchl(kwstk[*i], chlptr);
-                    for (*k = 1; *k <= _last3; *k += 1)
+                    int __last3 = numchl(kwstk[*i], chlptr);
+                    for (*k = 1; *k <= __last3; *k += 1)
                     {
                         if (kwcntr[*k + *i * 40 - 1] < nummin[*k + *j - 1])
                         {
@@ -1241,31 +1241,31 @@ public unsafe partial class SpkMergeMain
 
                             if (nummax[*k + *j - 1] == nummin[*k + *j - 1])
                             {
-                                Assign(msg, 320, _text + 704 /* "Line #: % %" */, 11);
+                                Assign(msg, 320, __text + 704 /* "Line #: % %" */, 11);
                                 _SpiceLib.LCASE(minch + 1, 19, minch + 1, 19);
                             }
                             else
                             {
-                                Assign(msg, 320, _text + 720 /* "Line #: At least % %" */, 20);
+                                Assign(msg, 320, __text + 720 /* "Line #: At least % %" */, 20);
                                 _SpiceLib.LCASE(minch, 20, minch, 20);
                             }
 
                             if (nummin[*k + *j - 1] == 1)
                             {
-                                _SpiceLib.SUFFIX(_text + 744 /* "command must appear after the % command." */, 40, Arg(&_i1, 1), msg, 320);
+                                _SpiceLib.SUFFIX(__text + 744 /* "command must appear after the % command." */, 40, Arg(&__i1, 1), msg, 320);
                             }
                             else
                             {
-                                _SpiceLib.SUFFIX(_text + 792 /* "commands must appear after the % command." */, 41, Arg(&_i1, 1), msg, 320);
+                                _SpiceLib.SUFFIX(__text + 792 /* "commands must appear after the % command." */, 41, Arg(&__i1, 1), msg, 320);
                             }
 
-                            _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, minch, 20, msg, 320);
-                            _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwnam + (chlnum[*k + *j - 1] - 1) * 32, 32, msg, 320);
-                            _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwnam + (kwstk[*i] - 1) * 32, 32, msg, 320);
+                            _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, minch, 20, msg, 320);
+                            _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwnam + (chlnum[*k + *j - 1] - 1) * 32, 32, msg, 320);
+                            _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwnam + (kwstk[*i] - 1) * 32, 32, msg, 320);
 
                             *lstcmd = linstk[*i - 1];
                             *err = 1;
-                            _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                            _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                             return;
                         }
                     }
@@ -1281,31 +1281,31 @@ public unsafe partial class SpkMergeMain
                 {
                     if (nummax[*p + *j - 1] > 1)
                     {
-                        Assign(msg, 320, _text + 840 /* "Line #: Only % % commands may appear" */, 36);
+                        Assign(msg, 320, __text + 840 /* "Line #: Only % % commands may appear" */, 36);
                     }
                     else
                     {
-                        Assign(msg, 320, _text + 880 /* "Line #: Only % % command may appear" */, 35);
+                        Assign(msg, 320, __text + 880 /* "Line #: Only % % command may appear" */, 35);
                     }
 
                     _SpiceLib.INTTXT(&nummax[*p + *j - 1], maxch, 20);
                     _SpiceLib.LCASE(maxch, 20, maxch, 20);
 
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, maxch, 20, msg, 320);
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwd, 32, msg, 320);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, maxch, 20, msg, 320);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwd, 32, msg, 320);
 
                     if (*newlev > 0)
                     {
-                        _SpiceLib.SUFFIX(_text + 920 /* "following the % command." */, 24, Arg(&_i1, 1), msg, 320);
-                        _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwnam + (kwstk[*newlev] - 1) * 32, 32, msg, 320);
+                        _SpiceLib.SUFFIX(__text + 920 /* "following the % command." */, 24, Arg(&__i1, 1), msg, 320);
+                        _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwnam + (kwstk[*newlev] - 1) * 32, 32, msg, 320);
                     }
                     else
                     {
-                        _SpiceLib.SUFFIX(_text + 696 /* "." */, 1, Arg(&_i1, 0), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 696 /* "." */, 1, Arg(&__i1, 0), msg, 320);
                     }
 
                     *err = 1;
-                    _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                    _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                     return;
                 }
 
@@ -1320,18 +1320,18 @@ public unsafe partial class SpkMergeMain
                 //
                 // Zero out the number of child nodes for KWDNUM.
                 //
-                _SpiceLib.CLEARI(Arg(&_i1, numchl(*kwdnum, chlptr)), &kwcntr[*stklev * 40]);
+                _SpiceLib.CLEARI(Arg(&__i1, numchl(*kwdnum, chlptr)), &kwcntr[*stklev * 40]);
 
                 //
                 // Form the symbol.
                 //
                 Assign(symbol, 100, kwnam + (kwstk[1] - 1) * 32, 32);
 
-                int _last4 = *stklev;
-                for (*i = 2; *i <= _last4; *i += 1)
+                int __last4 = *stklev;
+                for (*i = 2; *i <= __last4; *i += 1)
                 {
                     *p = chlook(kwstk[*i - 2], kwstk[*i - 1], chlptr, chlnum);
-                    Assign(symbol, 100, _Support.CRTPTR(_s1, 100, symbol, 100, &kwcntr[*p + (*i - 2) * 40 - 1], kwnam + (kwstk[*i] - 1) * 32, 32), 100);
+                    Assign(symbol, 100, _Support.CRTPTR(__s1, 100, symbol, 100, &kwcntr[*p + (*i - 2) * 40 - 1], kwnam + (kwstk[*i] - 1) * 32, 32), 100);
                 }
 
                 _SpiceLib.SYENQC(symbol, 100, value, 300, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
@@ -1343,13 +1343,13 @@ public unsafe partial class SpkMergeMain
                 //
                 if (eoc_value != 0)
                 {
-                    Assign(action, 10, _text + 200 /* "DONE" */, 4);
+                    Assign(action, 10, __text + 200 /* "DONE" */, 4);
                 }
                 else
                 {
-                    Assign(action, 10, _text + 248 /* "PARSE" */, 5);
-                    Assign(kwd, 32, _text + 160 /* " " */, 1);
-                    Assign(value, 300, _text + 160 /* " " */, 1);
+                    Assign(action, 10, __text + 248 /* "PARSE" */, 5);
+                    Assign(kwd, 32, __text + 160 /* " " */, 1);
+                    Assign(value, 300, __text + 160 /* " " */, 1);
                 }
             }
         }
@@ -1361,8 +1361,8 @@ public unsafe partial class SpkMergeMain
         //
         *newlev = 0;
 
-        int _last5 = *newlev;
-        for (*i = *stklev; *i >= _last5; *i -= 1)
+        int __last5 = *newlev;
+        for (*i = *stklev; *i >= __last5; *i -= 1)
         {
             //
             // J is the index in CHLNUM where the child keywords are
@@ -1370,8 +1370,8 @@ public unsafe partial class SpkMergeMain
             //
             *j = chlptr[kwstk[*i] - 1];
 
-            int _last6 = numchl(kwstk[*i], chlptr);
-            for (*k = 1; *k <= _last6; *k += 1)
+            int __last6 = numchl(kwstk[*i], chlptr);
+            for (*k = 1; *k <= __last6; *k += 1)
             {
                 if (kwcntr[*k + *i * 40 - 1] < nummin[*k + *j - 1])
                 {
@@ -1379,52 +1379,52 @@ public unsafe partial class SpkMergeMain
 
                     if (*i > 0)
                     {
-                        Assign(msg, 320, _text + 952 /* "Line #:" */, 7);
+                        Assign(msg, 320, __text + 952 /* "Line #:" */, 7);
                     }
                     else
                     {
-                        Assign(msg, 320, _text + 160 /* " " */, 1);
+                        Assign(msg, 320, __text + 160 /* " " */, 1);
                     }
 
                     if (nummax[*k + *j - 1] == nummin[*k + *j - 1])
                     {
-                        _SpiceLib.SUFFIX(_text + 960 /* "% %" */, 3, Arg(&_i1, 1), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 960 /* "% %" */, 3, Arg(&__i1, 1), msg, 320);
                         _SpiceLib.LCASE(minch + 1, 19, minch + 1, 19);
                     }
                     else
                     {
-                        _SpiceLib.SUFFIX(_text + 968 /* "At least % %" */, 12, Arg(&_i1, 1), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 968 /* "At least % %" */, 12, Arg(&__i1, 1), msg, 320);
                         _SpiceLib.LCASE(minch, 20, minch, 20);
                     }
 
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, minch, 20, msg, 320);
-                    _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwnam + (chlnum[*k + *j - 1] - 1) * 32, 32, msg, 320);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, minch, 20, msg, 320);
+                    _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwnam + (chlnum[*k + *j - 1] - 1) * 32, 32, msg, 320);
 
                     if (nummin[*k + *j - 1] == 1)
                     {
-                        _SpiceLib.SUFFIX(_text + 984 /* "command must appear" */, 19, Arg(&_i1, 1), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 984 /* "command must appear" */, 19, Arg(&__i1, 1), msg, 320);
                     }
                     else
                     {
-                        _SpiceLib.SUFFIX(_text + 1008 /* "commands must appear" */, 20, Arg(&_i1, 1), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 1008 /* "commands must appear" */, 20, Arg(&__i1, 1), msg, 320);
                     }
 
                     if (*i > 0)
                     {
-                        _SpiceLib.SUFFIX(_text + 1032 /* "after the % command." */, 20, Arg(&_i1, 1), msg, 320);
-                        _SpiceLib.REPMC(msg, 320, _text + 392 /* "%" */, 1, kwnam + (kwstk[*i] - 1) * 32, 32, msg, 320);
+                        _SpiceLib.SUFFIX(__text + 1032 /* "after the % command." */, 20, Arg(&__i1, 1), msg, 320);
+                        _SpiceLib.REPMC(msg, 320, __text + 392 /* "%" */, 1, kwnam + (kwstk[*i] - 1) * 32, 32, msg, 320);
 
                         *lstcmd = linstk[*i - 1];
                     }
                     else
                     {
-                        _SpiceLib.SUFFIX(_text + 696 /* "." */, 1, Arg(&_i1, 0), msg, 320);
+                        _SpiceLib.SUFFIX(__text + 696 /* "." */, 1, Arg(&__i1, 0), msg, 320);
                     }
 
                     _SpiceLib.LJUST(msg, 320, msg, 320);
                     *err = 1;
 
-                    _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+                    _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
                     return;
                 }
             }
@@ -1433,7 +1433,7 @@ public unsafe partial class SpkMergeMain
         //
         // That's it.
         //
-        _SpiceLib.CHKOUT(_text + 168 /* "EVALCP" */, 6);
+        _SpiceLib.CHKOUT(__text + 168 /* "EVALCP" */, 6);
         return;
     }
 
@@ -1441,27 +1441,27 @@ public unsafe partial class SpkMergeMain
     private void _EVALCP_scoped(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
         // EVALCP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EVALCP_core(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure CPERR (Command parser error)
     public void CPERR(byte* reason, int reason_len, int* linnum)
     {
-        byte* _state = _state_CPARSE;
-        if (_state == null)
+        byte* __state = _state_CPARSE;
+        if (__state == null)
         {
-            _state = _load_CPARSE();
+            __state = _load_CPARSE();
         }
-        byte* msg = _state + 17872;
-        int* lstcmd = (int*)(_state + 21100);
+        byte* msg = __state + 17872;
+        int* lstcmd = (int*)(__state + 21100);
 
         // $ Abstract
         //

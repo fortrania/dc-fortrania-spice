@@ -214,15 +214,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* last = _locals;
-        byte* temp = _locals + 1;
+        byte* last = __locals;
+        byte* temp = __locals + 1;
         int g = 0;
         int i = 0;
         int j = 0;
@@ -239,7 +239,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 19328 /* "CYCLEC" */, 6);
+            _CHKIN_core(__text + 19328 /* "CYCLEC" */, 6);
         }
 
         //
@@ -264,11 +264,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 19336 /* "The direction flag should be one of the following: 'r', 'R', 'l', 'L'.  It was #." */, 81);
+            SETMSG(__text + 19336 /* "The direction flag should be one of the following: 'r', 'R', 'l', 'L'.  It was #." */, 81);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, dir, 1);
-            SIGERR(_text + 19264 /* "SPICE(INVALIDDIRECTION)" */, 23);
-            _CHKOUT_core(_text + 19328 /* "CYCLEC" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dir, 1);
+            SIGERR(__text + 19264 /* "SPICE(INVALIDDIRECTION)" */, 23);
+            _CHKOUT_core(__text + 19328 /* "CYCLEC" */, 6);
             return;
         }
 
@@ -278,7 +278,7 @@ public unsafe partial class SpiceLib
         }
         else if (k == 0)
         {
-            _CHKOUT_core(_text + 19328 /* "CYCLEC" */, 6);
+            _CHKOUT_core(__text + 19328 /* "CYCLEC" */, 6);
             return;
         }
 
@@ -363,14 +363,14 @@ public unsafe partial class SpiceLib
         g = GCD(&k, &n);
         m = n / g;
 
-        int _last1 = g;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = g;
+        for (i = 1; i <= __last1; i += 1)
         {
             l = i;
             *last = *(instr + l - 1);
 
-            int _last2 = m;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = m;
+            for (j = 1; j <= __last2; j += 1)
             {
                 l = l + k;
 
@@ -397,7 +397,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 19328 /* "CYCLEC" */, 6);
+        _CHKOUT_core(__text + 19328 /* "CYCLEC" */, 6);
         return;
     }
 
@@ -405,14 +405,14 @@ public unsafe partial class SpiceLib
     private void _CYCLEC_scoped(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
     {
         // CYCLEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CYCLEC_core(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -79,54 +79,54 @@ public unsafe partial class TSpiceMain
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double et = 0;
         double et2 = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        byte* @string = _locals;
-        byte* error = _locals + 48;
-        byte* title = _locals + 96;
+        byte* @string = __locals;
+        byte* error = __locals + 48;
+        byte* title = __locals + 96;
         int i = 0;
         int j = 0;
-        double _d1 = 0;
-        _TestUtil.TOPEN(_text + 176720 /* "F_ETCAL" */, 7);
+        double __d1 = 0;
+        _TestUtil.TOPEN(__text + 176720 /* "F_ETCAL" */, 7);
 
-        _TestUtil.TCASE(_text + 176728 /* "Times out of range --- too big " */, 31);
+        _TestUtil.TCASE(__text + 176728 /* "Times out of range --- too big " */, 31);
 
         et = 1E+17;
 
         _SpiceLib.ETCAL(&et, @string, 48);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 12, _text + 1192 /* "=" */, 1, _text + 176760 /* "Epoch after " */, 12, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 12, __text + 1192 /* "=" */, 1, __text + 176760 /* "Epoch after " */, 12, ok);
 
-        _TestUtil.TCASE(_text + 176776 /* "Times out of range --- too small " */, 33);
+        _TestUtil.TCASE(__text + 176776 /* "Times out of range --- too small " */, 33);
 
         et = -1E+17;
 
         _SpiceLib.ETCAL(&et, @string, 48);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 12, _text + 1192 /* "=" */, 1, _text + 176816 /* "Epoch before" */, 12, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 12, __text + 1192 /* "=" */, 1, __text + 176816 /* "Epoch before" */, 12, ok);
 
-        _TestUtil.TCASE(_text + 176832 /* "Zero point of the Julian Date Scale" */, 35);
+        _TestUtil.TCASE(__text + 176832 /* "Zero point of the Julian Date Scale" */, 35);
 
         et = -(_SpiceLib.J2000() * _SpiceLib.SPD());
         _SpiceLib.ETCAL(&et, @string, 48);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 48, _text + 1192 /* "=" */, 1, _text + 176872 /* "4714 B.C. NOV 24 12:00:00.000" */, 29, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 48, __text + 1192 /* "=" */, 1, __text + 176872 /* "4714 B.C. NOV 24 12:00:00.000" */, 29, ok);
 
-        _TestUtil.TCASE(_text + 176904 /* "From a string to ET and back " */, 29);
+        _TestUtil.TCASE(__text + 176904 /* "From a string to ET and back " */, 29);
 
-        _SpiceLib.TPARSE(_text + 176936 /* "1993 JAN 12, 13:12:28.999" */, 25, &et, error, 48);
+        _SpiceLib.TPARSE(__text + 176936 /* "1993 JAN 12, 13:12:28.999" */, 25, &et, error, 48);
         _SpiceLib.ETCAL(&et, @string, 48);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 48, _text + 1192 /* "=" */, 1, _text + 176968 /* "1993 JAN 12 13:12:28.999" */, 24, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 48, __text + 1192 /* "=" */, 1, __text + 176968 /* "1993 JAN 12 13:12:28.999" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 176904 /* "From a string to ET and back " */, 29);
+        _TestUtil.TCASE(__text + 176904 /* "From a string to ET and back " */, 29);
 
-        _SpiceLib.TPARSE(_text + 177000 /* "893 JAN 12, 13:12:28.999" */, 24, &et, error, 48);
+        _SpiceLib.TPARSE(__text + 177000 /* "893 JAN 12, 13:12:28.999" */, 24, &et, error, 48);
         _SpiceLib.ETCAL(&et, @string, 48);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 48, _text + 1192 /* "=" */, 1, _text + 177032 /* "893 A.D. JAN 12 13:12:28.999" */, 28, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 48, __text + 1192 /* "=" */, 1, __text + 177032 /* "893 A.D. JAN 12 13:12:28.999" */, 28, ok);
 
         //
         // In this case we loop over a large collection of ET values and
@@ -135,20 +135,20 @@ public unsafe partial class TSpiceMain
         et = -100000000.0;
         for (i = 1; i <= 100; i += 1)
         {
-            Assign(title, 48, _text + 177064 /* "TPARSE - ETCAL Compatibility #" */, 30);
+            Assign(title, 48, __text + 177064 /* "TPARSE - ETCAL Compatibility #" */, 30);
             j = i;
 
-            _SpiceLib.REPMI(title, 48, _text + 1000 /* "#" */, 1, &j, title, 48);
+            _SpiceLib.REPMI(title, 48, __text + 1000 /* "#" */, 1, &j, title, 48);
             _TestUtil.TCASE(title, 48);
 
             et = et + 2000000.0;
-            Assign(error, 48, _text + 1072 /* " " */, 1);
+            Assign(error, 48, __text + 1072 /* " " */, 1);
 
             _SpiceLib.ETCAL(&et, @string, 48);
             _SpiceLib.TPARSE(@string, 48, &et2, error, 48);
 
-            _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 48, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 170712 /* "ET" */, 2, &et, _text + 1192 /* "=" */, 1, &et2, Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 48, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 170712 /* "ET" */, 2, &et, __text + 1192 /* "=" */, 1, &et2, Arg(&__d1, 0.0), ok);
         }
 
         _TestUtil.T_SUCCESS(ok);
@@ -159,14 +159,14 @@ public unsafe partial class TSpiceMain
     private void _F_ETCAL_scoped(int* ok)
     {
         // F_ETCAL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ETCAL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

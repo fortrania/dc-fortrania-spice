@@ -86,60 +86,60 @@ public unsafe partial class InspektMain
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 320;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 320;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[176];
+            __locals = __onStack;
         }
-        int* status = (int*)_locals;
-        byte* tkver = _locals + 12;
-        byte* tkv = _locals + 92;
+        int* status = (int*)__locals;
+        byte* tkver = __locals + 12;
+        byte* tkv = __locals + 92;
         int lt = 0;
         int lv = 0;
         int mv = 0;
         int rv = 0;
         int sizet = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         lv = _SpiceLib.LTRIM(versn, versn_len);
         rv = _SpiceLib.RTRIM(versn, versn_len);
         mv = (rv + lv) / 2;
 
-        _SpiceLib.TKVRSN(_text + 8752 /* "TOOLKIT" */, 7, tkv, 80);
+        _SpiceLib.TKVRSN(__text + 8752 /* "TOOLKIT" */, 7, tkv, 80);
 
-        _SpiceLib.PREFIX(_text + 8760 /* "(SPICE Toolkit" */, 14, Arg(&_i1, 1), tkv, 80);
-        _SpiceLib.SUFFIX(_text + 8776 /* ")" */, 1, Arg(&_i1, 0), tkv, 80);
+        _SpiceLib.PREFIX(__text + 8760 /* "(SPICE Toolkit" */, 14, Arg(&__i1, 1), tkv, 80);
+        _SpiceLib.SUFFIX(__text + 8776 /* ")" */, 1, Arg(&__i1, 0), tkv, 80);
 
         sizet = _SpiceLib.RTRIM(tkv, 80);
         lt = mv - sizet / 2;
-        Assign(tkver, 80, _text + 16 /* " " */, 1);
+        Assign(tkver, 80, __text + 16 /* " " */, 1);
         Assign(tkver + lt - 1, 80 - lt + 1, tkv, 80);
 
-        _Support.NSPGST(_text + 3992 /* "LOG" */, 3, status);
-        _Support.NSPIOH(_text + 3992 /* "LOG" */, 3);
+        _Support.NSPGST(__text + 3992 /* "LOG" */, 3, status);
+        _Support.NSPIOH(__text + 3992 /* "LOG" */, 3);
 
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
         _Support.NSPWLN(versn, versn_len);
         _Support.NSPWLN(tkver, 80);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
-        _Support.NSPWLN(_text + 8784 /* "       A NAIF program for inspecting the contents of E-kernels." */, 63);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
-        _Support.NSPWLN(_text + 8848 /* "                         by Bill Taber " */, 39);
-        _Support.NSPWLN(_text + 8888 /* "                    with assistance from" */, 40);
-        _Support.NSPWLN(_text + 8936 /* "                  Hester Neilan and Nat Bachman" */, 47);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
-        _Support.NSPWLN(_text + 8984 /* "   Please note: " */, 16);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
-        _Support.NSPWLN(_text + 9008 /* "   1) Commands may extend over multiple lines but" */, 49);
-        _Support.NSPWLN(_text + 9064 /* "      ALL commands must end with a semi-colon." */, 46);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
-        _Support.NSPWLN(_text + 9112 /* "   2) To leave the program type \"EXIT;\". " */, 41);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
-        _Support.NSPWLN(_text + 9160 /* "   3) To get a summary of commands type \"HELP;\" or \"help;\". " */, 60);
-        _Support.NSPWLN(_text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 8784 /* "       A NAIF program for inspecting the contents of E-kernels." */, 63);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 8848 /* "                         by Bill Taber " */, 39);
+        _Support.NSPWLN(__text + 8888 /* "                    with assistance from" */, 40);
+        _Support.NSPWLN(__text + 8936 /* "                  Hester Neilan and Nat Bachman" */, 47);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 8984 /* "   Please note: " */, 16);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 9008 /* "   1) Commands may extend over multiple lines but" */, 49);
+        _Support.NSPWLN(__text + 9064 /* "      ALL commands must end with a semi-colon." */, 46);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 9112 /* "   2) To leave the program type \"EXIT;\". " */, 41);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
+        _Support.NSPWLN(__text + 9160 /* "   3) To get a summary of commands type \"HELP;\" or \"help;\". " */, 60);
+        _Support.NSPWLN(__text + 16 /* " " */, 1);
 
-        _Support.NSPPST(_text + 3992 /* "LOG" */, 3, status);
+        _Support.NSPPST(__text + 3992 /* "LOG" */, 3, status);
 
         return;
     }
@@ -148,14 +148,14 @@ public unsafe partial class InspektMain
     private void _NSPHI_scoped(byte* versn, int versn_len)
     {
         // NSPHI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPHI_core(versn, versn_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

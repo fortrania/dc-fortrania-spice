@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDDHPPF()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        int* first = (int*)(_state + 104);
+        byte* __state = _stateMemory.Allocate(112);
+        int* first = (int*)(__state + 104);
         first[0] = 1;
-        _state_ZZDDHPPF = _state;
-        return _state;
+        _state_ZZDDHPPF = __state;
+        return __state;
     }
 
     // $Procedure ZZDDHPPF ( Private --- DDH Prepare Preexisting File )
@@ -460,7 +460,7 @@ public unsafe partial class SpiceLib
         // on any version of g77 for x86 Linux.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int intnul = 0;
         const int numbff = 4;
         const int numarc = 2;
@@ -477,29 +477,29 @@ public unsafe partial class SpiceLib
         const int fdrpos = 77;
         const int nsmpos = 17;
         const int ltli3e = 2;
-        byte* _state = _state_ZZDDHPPF;
-        if (_state == null)
+        byte* __state = _state_ZZDDHPPF;
+        if (__state == null)
         {
-            _state = _load_ZZDDHPPF();
+            __state = _load_ZZDDHPPF();
         }
-        byte* ftpdlm = _state + 0;
-        byte* ftplft = _state + 6;
-        byte* ftpmem = _state + 16;
-        byte* ftprgt = _state + 36;
-        byte* @null = _state + 42;
-        byte* strarc = _state + 48;
-        byte* strbff = _state + 64;
-        int* first = (int*)(_state + 104);
-        byte* _locals = _region.Start + 132024;
+        byte* ftpdlm = __state + 0;
+        byte* ftplft = __state + 6;
+        byte* ftpmem = __state + 16;
+        byte* ftprgt = __state + 36;
+        byte* @null = __state + 42;
+        byte* strarc = __state + 48;
+        byte* strbff = __state + 64;
+        int* first = (int*)(__state + 104);
+        byte* __locals = _region.Start + 132024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1016];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1016];
+            __locals = __onStack;
         }
-        byte* chrrec = _locals;
-        byte* bffidw = _locals + 1000;
-        byte* filarc = _locals + 1008;
-        byte* filtyp = _locals + 1012;
+        byte* chrrec = __locals;
+        byte* bffidw = __locals + 1000;
+        byte* filarc = __locals + 1008;
+        byte* filtyp = __locals + 1012;
         int fdrec = 0;
         int ftppos = 0;
         int i = 0;
@@ -507,7 +507,7 @@ public unsafe partial class SpiceLib
         int tstarc = 0;
         int found = 0;
         int ftperr = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         static int zzichr(byte* carg) => (int)carg[0] - Math.Max(-1, Math.Min(0, (int)carg[0])) * 256;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arch_value = *arch;
@@ -526,7 +526,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            _CHKIN_core(__text + 161784 /* "ZZDDHPPF" */, 8);
         }
 
         //
@@ -547,12 +547,12 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= numbff; i += 1)
             {
-                _ZZDDHGSD_core(_text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
+                _ZZDDHGSD_core(__text + 157016 /* "BFF" */, 3, &i, strbff + (i - 1) * 8, 8);
             }
 
             for (i = 1; i <= numarc; i += 1)
             {
-                _ZZDDHGSD_core(_text + 61928 /* "ARCH" */, 4, &i, strarc + (i - 1) * 8, 8);
+                _ZZDDHGSD_core(__text + 61928 /* "ARCH" */, 4, &i, strarc + (i - 1) * 8, 8);
             }
 
             //
@@ -583,11 +583,11 @@ public unsafe partial class SpiceLib
         {
             bff_value = 0;
 
-            SETMSG(_text + 161800 /* "The integer code, '#' indicating the file architecture to examine is out of range." */, 82);
-            _ERRINT_core(_text + 992 /* "#" */, 1, arch);
+            SETMSG(__text + 161800 /* "The integer code, '#' indicating the file architecture to examine is out of range." */, 82);
+            _ERRINT_core(__text + 992 /* "#" */, 1, arch);
             arch_value = *arch;
-            SIGERR(_text + 161888 /* "SPICE(UNKNOWNFILARC)" */, 20);
-            _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            SIGERR(__text + 161888 /* "SPICE(UNKNOWNFILARC)" */, 20);
+            _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
             *bff = bff_value;
             *first = first_value;
             return;
@@ -597,9 +597,9 @@ public unsafe partial class SpiceLib
         // Read the first record from the file as a string of NUMCHR
         // characters.
         //
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHPPF.Value, *unit, record: 1);
-        _reader1.Read(chrrec, 1000, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHPPF.Value, *unit, record: 1);
+        __reader1.Read(chrrec, 1000, 1);
+        iostat = __reader1.End();
 
         //
         // Check for read failure.
@@ -608,11 +608,11 @@ public unsafe partial class SpiceLib
         {
             bff_value = 0;
 
-            SETMSG(_text + 161912 /* "Error reading the file record from the binary DAF file '#'.  IOSTAT = #." */, 72);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            SETMSG(__text + 161912 /* "Error reading the file record from the binary DAF file '#'.  IOSTAT = #." */, 72);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
             *bff = bff_value;
             *first = first_value;
             return;
@@ -626,7 +626,7 @@ public unsafe partial class SpiceLib
         //
         // Now locate FILARC in the STRARC array.
         //
-        tstarc = ISRCHC(filarc, 4, Arg(&_i1, numarc), strarc, 8);
+        tstarc = ISRCHC(filarc, 4, Arg(&__i1, numarc), strarc, 8);
 
         //
         // If FILARC was not found, signal an appropriate error.
@@ -635,10 +635,10 @@ public unsafe partial class SpiceLib
         {
             bff_value = 0;
 
-            SETMSG(_text + 161992 /* "The file, #, has a unidentified file architecture.  Check that this file is a properly created binary SPICE kernel." */, 115);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-            SIGERR(_text + 161888 /* "SPICE(UNKNOWNFILARC)" */, 20);
-            _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            SETMSG(__text + 161992 /* "The file, #, has a unidentified file architecture.  Check that this file is a properly created binary SPICE kernel." */, 115);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+            SIGERR(__text + 161888 /* "SPICE(UNKNOWNFILARC)" */, 20);
+            _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
             *bff = bff_value;
             *first = first_value;
             return;
@@ -652,12 +652,12 @@ public unsafe partial class SpiceLib
 
             bff_value = 0;
 
-            SETMSG(_text + 162112 /* "A request to load the # file, $, has been made by the % system.  This operation is not permitted." */, 97);
-            _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (tstarc - 1) * 8, 8);
-            _ERRFNM_core(_text + 77264 /* "$" */, 1, unit);
-            _ERRCH_core(_text + 94192 /* "%" */, 1, strarc + (arch_value - 1) * 8, 8);
-            SIGERR(_text + 162216 /* "SPICE(FILARCHMISMATCH)" */, 22);
-            _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            SETMSG(__text + 162112 /* "A request to load the # file, $, has been made by the % system.  This operation is not permitted." */, 97);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (tstarc - 1) * 8, 8);
+            _ERRFNM_core(__text + 77264 /* "$" */, 1, unit);
+            _ERRCH_core(__text + 94192 /* "%" */, 1, strarc + (arch_value - 1) * 8, 8);
+            SIGERR(__text + 162216 /* "SPICE(FILARCHMISMATCH)" */, 22);
+            _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
             *bff = bff_value;
             *first = first_value;
             return;
@@ -672,11 +672,11 @@ public unsafe partial class SpiceLib
         {
             bff_value = 0;
 
-            SETMSG(_text + 162240 /* "FTP transfer error detected.  This binary $, '#', has most likely been corrupted by an ASCII mode FTP transfer. Obtain the file using IMAGE or BINARY transfer mode from the source." */, 180);
-            _ERRCH_core(_text + 77264 /* "$" */, 1, strarc + (tstarc - 1) * 8, 8);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-            SIGERR(_text + 162424 /* "SPICE(FTPXFERERROR)" */, 19);
-            _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            SETMSG(__text + 162240 /* "FTP transfer error detected.  This binary $, '#', has most likely been corrupted by an ASCII mode FTP transfer. Obtain the file using IMAGE or BINARY transfer mode from the source." */, 180);
+            _ERRCH_core(__text + 77264 /* "$" */, 1, strarc + (tstarc - 1) * 8, 8);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+            SIGERR(__text + 162424 /* "SPICE(FTPXFERERROR)" */, 19);
+            _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
             *bff = bff_value;
             *first = first_value;
             return;
@@ -689,7 +689,7 @@ public unsafe partial class SpiceLib
         // and we can expect to locate the binary file format
         // identification string.
         //
-        ftppos = POS(chrrec + 499, 501, ftplft, 6, Arg(&_i1, 1));
+        ftppos = POS(chrrec + 499, 501, ftplft, 6, Arg(&__i1, 1));
 
         //
         // Check to see if we found FTPLFT.  If so extract the binary
@@ -712,7 +712,7 @@ public unsafe partial class SpiceLib
             //
             // See if we can find BFFIDW in the STRBFF list.
             //
-            bff_value = ISRCHC(bffidw, 8, Arg(&_i1, numbff + 1), strbff, 8);
+            bff_value = ISRCHC(bffidw, 8, Arg(&__i1, numbff + 1), strbff, 8);
 
             //
             // Check to see if BFF is 0, if it is, signal an error since
@@ -720,11 +720,11 @@ public unsafe partial class SpiceLib
             //
             if (bff_value == 0)
             {
-                SETMSG(_text + 162448 /* "The file '#' utilizes the binary file format '#'.  This format is currently unknown to this toolkit.  A toolkit update may be in order." */, 135);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-                _ERRCH_core(_text + 992 /* "#" */, 1, bffidw, 8);
-                SIGERR(_text + 162584 /* "SPICE(UNKNOWNBFF)" */, 17);
-                _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+                SETMSG(__text + 162448 /* "The file '#' utilizes the binary file format '#'.  This format is currently unknown to this toolkit.  A toolkit update may be in order." */, 135);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+                _ERRCH_core(__text + 992 /* "#" */, 1, bffidw, 8);
+                SIGERR(__text + 162584 /* "SPICE(UNKNOWNBFF)" */, 17);
+                _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
                 *bff = bff_value;
                 *first = first_value;
                 return;
@@ -736,7 +736,7 @@ public unsafe partial class SpiceLib
             //
             if (bff_value != nullid)
             {
-                _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+                _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
                 *bff = bff_value;
                 *first = first_value;
                 return;
@@ -749,22 +749,22 @@ public unsafe partial class SpiceLib
         //
         if (arch_value == das)
         {
-            ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, bffidw, 8);
+            ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, bffidw, 8);
             UCASE(bffidw, 8, bffidw, 8);
 
-            bff_value = ISRCHC(bffidw, 8, Arg(&_i1, numbff), strbff, 8);
+            bff_value = ISRCHC(bffidw, 8, Arg(&__i1, numbff), strbff, 8);
 
             if (bff_value == 0)
             {
-                SETMSG(_text + 162608 /* "The native architecture for this platform is unknown to this version of the toolkit. This is a severe problem that should never occur, please contact NAIF." */, 155);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+                SETMSG(__text + 162608 /* "The native architecture for this platform is unknown to this version of the toolkit. This is a severe problem that should never occur, please contact NAIF." */, 155);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
                 *bff = bff_value;
                 *first = first_value;
                 return;
             }
 
-            _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+            _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
             *bff = bff_value;
             *first = first_value;
             return;
@@ -822,9 +822,9 @@ public unsafe partial class SpiceLib
             //
             // Read the record into CHRREC.
             //
-            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHPPF.Value, *unit, record: fdrec);
-            _reader2.Read(chrrec, 1000, 1);
-            iostat = _reader2.End();
+            var __reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHPPF.Value, *unit, record: fdrec);
+            __reader2.Read(chrrec, 1000, 1);
+            iostat = __reader2.End();
 
             //
             // Check for read failure.
@@ -833,11 +833,11 @@ public unsafe partial class SpiceLib
             {
                 bff_value = 0;
 
-                SETMSG(_text + 162768 /* "Error reading a descriptor record from the binary DAF file '#'.  IOSTAT = #." */, 76);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+                SETMSG(__text + 162768 /* "Error reading a descriptor record from the binary DAF file '#'.  IOSTAT = #." */, 76);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
                 *bff = bff_value;
                 *first = first_value;
                 return;
@@ -855,10 +855,10 @@ public unsafe partial class SpiceLib
                 //
                 bff_value = 0;
 
-                SETMSG(_text + 162848 /* "The DAF, '#', appears to contain no data.  As such, its binary file format can not be determined which prevents it from being loaded." */, 133);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-                SIGERR(_text + 162584 /* "SPICE(UNKNOWNBFF)" */, 17);
-                _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+                SETMSG(__text + 162848 /* "The DAF, '#', appears to contain no data.  As such, its binary file format can not be determined which prevents it from being loaded." */, 133);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+                SIGERR(__text + 162584 /* "SPICE(UNKNOWNBFF)" */, 17);
+                _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
                 *bff = bff_value;
                 *first = first_value;
                 return;
@@ -884,10 +884,10 @@ public unsafe partial class SpiceLib
                 {
                     bff_value = 0;
 
-                    SETMSG(_text + 162984 /* "Unable to determine the binary file format of DAF '#'." */, 54);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, unit);
-                    SIGERR(_text + 162584 /* "SPICE(UNKNOWNBFF)" */, 17);
-                    _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+                    SETMSG(__text + 162984 /* "Unable to determine the binary file format of DAF '#'." */, 54);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, unit);
+                    SIGERR(__text + 162584 /* "SPICE(UNKNOWNBFF)" */, 17);
+                    _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
                     *bff = bff_value;
                     *first = first_value;
                     return;
@@ -899,7 +899,7 @@ public unsafe partial class SpiceLib
             bff_value = 0;
         }
 
-        _CHKOUT_core(_text + 161784 /* "ZZDDHPPF" */, 8);
+        _CHKOUT_core(__text + 161784 /* "ZZDDHPPF" */, 8);
         *bff = bff_value;
         *first = first_value;
         return;
@@ -909,14 +909,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHPPF_scoped(int* unit, int* arch, int* bff)
     {
         // ZZDDHPPF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDDHPPF_core(unit, arch, bff);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

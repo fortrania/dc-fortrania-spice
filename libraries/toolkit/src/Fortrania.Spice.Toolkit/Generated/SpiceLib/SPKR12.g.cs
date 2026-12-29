@@ -209,7 +209,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -219,14 +219,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 117800 /* "SPKR12" */, 6);
+        CHKIN(__text + 117800 /* "SPKR12" */, 6);
 
         //
         // The type 8 reader knows how to obtain a type 12 record.
         //
         SPKR08(handle, descr, et, record);
 
-        CHKOUT(_text + 117800 /* "SPKR12" */, 6);
+        CHKOUT(__text + 117800 /* "SPKR12" */, 6);
         return;
     }
 }

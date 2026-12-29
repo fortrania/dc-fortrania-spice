@@ -364,15 +364,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double dhfa = 0;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* p = (double*)_locals;
+        double* p = (double*)__locals;
         double r = 0;
         double rngrat = 0;
         double @base = 0;
@@ -385,7 +385,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 37384 /* "DHFA" */, 4);
+            _CHKIN_core(__text + 37384 /* "DHFA" */, 4);
         }
 
         //
@@ -396,15 +396,15 @@ public unsafe partial class SpiceLib
         if (bodyr_value == 0)
         {
             dhfa = 0.0;
-            _CHKOUT_core(_text + 37384 /* "DHFA" */, 4);
+            _CHKOUT_core(__text + 37384 /* "DHFA" */, 4);
             return dhfa;
         }
         else if (bodyr_value < 0)
         {
             dhfa = 0.0;
-            SETMSG(_text + 37392 /* "Non physical case. The input body radius has a negative value." */, 62);
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            _CHKOUT_core(_text + 37384 /* "DHFA" */, 4);
+            SETMSG(__text + 37392 /* "Non physical case. The input body radius has a negative value." */, 62);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            _CHKOUT_core(__text + 37384 /* "DHFA" */, 4);
             return dhfa;
         }
 
@@ -417,9 +417,9 @@ public unsafe partial class SpiceLib
         if (VZERO(p))
         {
             dhfa = 0.0;
-            SETMSG(_text + 37456 /* "The position component of the input state vector equals the zero vector." */, 72);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 37384 /* "DHFA" */, 4);
+            SETMSG(__text + 37456 /* "The position component of the input state vector equals the zero vector." */, 72);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 37384 /* "DHFA" */, 4);
             return dhfa;
         }
 
@@ -436,12 +436,12 @@ public unsafe partial class SpiceLib
         if (@base <= 0)
         {
             dhfa = 0.0;
-            SETMSG(_text + 37560 /* "Invalid case. The body radius, #1, equals or exceeds the range to the target, #2." */, 81);
-            _ERRDP_core(_text + 24184 /* "#1" */, 2, bodyr);
+            SETMSG(__text + 37560 /* "Invalid case. The body radius, #1, equals or exceeds the range to the target, #2." */, 81);
+            _ERRDP_core(__text + 24184 /* "#1" */, 2, bodyr);
             bodyr_value = *bodyr;
-            _ERRDP_core(_text + 24192 /* "#2" */, 2, &r);
-            SIGERR(_text + 37648 /* "SPICE(BADGEOMETRY)" */, 18);
-            _CHKOUT_core(_text + 37384 /* "DHFA" */, 4);
+            _ERRDP_core(__text + 24192 /* "#2" */, 2, &r);
+            SIGERR(__text + 37648 /* "SPICE(BADGEOMETRY)" */, 18);
+            _CHKOUT_core(__text + 37384 /* "DHFA" */, 4);
             return dhfa;
         }
 
@@ -451,7 +451,7 @@ public unsafe partial class SpiceLib
         @base = Math.Sqrt(@base);
         dhfa = -((rngrat * bodyr_value) / (@base * r));
 
-        _CHKOUT_core(_text + 37384 /* "DHFA" */, 4);
+        _CHKOUT_core(__text + 37384 /* "DHFA" */, 4);
         return dhfa;
     }
 
@@ -459,14 +459,14 @@ public unsafe partial class SpiceLib
     private double _DHFA_scoped(double* state, double* bodyr)
     {
         // DHFA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _DHFA_core(state, bodyr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

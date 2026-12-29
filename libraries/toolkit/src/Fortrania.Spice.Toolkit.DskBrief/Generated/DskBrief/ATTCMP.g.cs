@@ -186,16 +186,16 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int pdtsys = 4;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[384];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[384];
+            __locals = __onStack;
         }
-        double* dskds1 = (double*)_locals;
-        double* dskds2 = (double*)(_locals + 192);
+        double* dskds1 = (double*)__locals;
+        double* dskds2 = (double*)(__locals + 192);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double timtol_value = *timtol;
         if (_SpiceLib.RETURN())
@@ -203,7 +203,7 @@ public unsafe partial class DskBriefMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text /* "ATTCMP" */, 6);
+        _SpiceLib.CHKIN(__text /* "ATTCMP" */, 6);
 
         //
         // No match so far.
@@ -218,7 +218,7 @@ public unsafe partial class DskBriefMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text /* "ATTCMP" */, 6);
+            _SpiceLib.CHKOUT(__text /* "ATTCMP" */, 6);
             return;
         }
 
@@ -248,7 +248,7 @@ public unsafe partial class DskBriefMain
         //
         *tmatch = (Math.Abs(dskds1[22] - dskds2[22]) <= timtol_value) && (Math.Abs(dskds1[23] - dskds2[23]) <= timtol_value) ? 1 : 0;
 
-        _SpiceLib.CHKOUT(_text /* "ATTCMP" */, 6);
+        _SpiceLib.CHKOUT(__text /* "ATTCMP" */, 6);
         return;
     }
 
@@ -256,14 +256,14 @@ public unsafe partial class DskBriefMain
     private void _ATTCMP_scoped(int* han1, int* dlads1, int* han2, int* dlads2, double* timtol, int* match, int* tmatch)
     {
         // ATTCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ATTCMP_core(han1, dlads1, han2, dlads2, timtol, match, tmatch);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

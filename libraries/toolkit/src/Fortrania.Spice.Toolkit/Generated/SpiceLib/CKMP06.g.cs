@@ -566,34 +566,34 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int dtype = 6;
         const int ctrlsz = 2;
         const int dirsiz = 100;
         const int mctlsz = 4;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
-        double* dc = (double*)(_locals + 32);
-        double* dpdata = (double*)(_locals + 48);
+        double* buffer = (double*)__locals;
+        double* dc = (double*)(__locals + 32);
+        double* dpdata = (double*)(__locals + 48);
         int baddr = 0;
         int eaddr = 0;
         int epaddr = 0;
-        int* ic = (int*)(_locals + 56);
+        int* ic = (int*)(__locals + 56);
         int minie = 0;
         int ndir = 0;
         int nepdir = 0;
         int nintvl = 0;
         int ivlbas = 0;
         int ptrbas = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int msno_value = *msno;
         int nrec_value = *nrec;
@@ -607,7 +607,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 10112 /* "CKMP06" */, 6);
+        _CHKIN_core(__text + 10112 /* "CKMP06" */, 6);
 
         //
         // The number of discrete pointing instances contained in a data
@@ -630,17 +630,17 @@ public unsafe partial class SpiceLib
         //    IC(6)  Final address of segment data
         //
         //
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
         //
         // If this segment is not of data type 6, then signal an error.
         //
         if (ic[2] != dtype)
         {
-            SETMSG(_text + 9656 /* "Data type of the segment should be 6: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ic[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 10112 /* "CKMP06" */, 6);
+            SETMSG(__text + 9656 /* "Data type of the segment should be 6: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ic[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 10112 /* "CKMP06" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -657,7 +657,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 10112 /* "CKMP06" */, 6);
+            _CHKOUT_core(__text + 10112 /* "CKMP06" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -666,12 +666,12 @@ public unsafe partial class SpiceLib
 
         if ((msno_value < 1) || (msno_value > nintvl))
         {
-            SETMSG(_text + 9728 /* "Mini-segment index must be in range 1:# but was #." */, 50);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nintvl);
-            _ERRINT_core(_text + 992 /* "#" */, 1, msno);
+            SETMSG(__text + 9728 /* "Mini-segment index must be in range 1:# but was #." */, 50);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nintvl);
+            _ERRINT_core(__text + 992 /* "#" */, 1, msno);
             msno_value = *msno;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 10112 /* "CKMP06" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 10112 /* "CKMP06" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -699,18 +699,18 @@ public unsafe partial class SpiceLib
         //
         // Fetch the interval bounds for the mini-segment of interest.
         //
-        DAFGDA(handle, Arg(&_i1, ivlbas + msno_value), Arg(&_i2, ivlbas + msno_value + 1), ivlbds);
+        DAFGDA(handle, Arg(&__i1, ivlbas + msno_value), Arg(&__i2, ivlbas + msno_value + 1), ivlbds);
 
         //
         // Compute the mini-segment end pointer as an absolute DAF address.
         // The stored value is a relative address. Begin by looking up the
         // start pointer of the next mini-segment.
         //
-        DAFGDA(handle, Arg(&_i1, ptrbas + msno_value + 1), Arg(&_i2, ptrbas + msno_value + 1), buffer);
+        DAFGDA(handle, Arg(&__i1, ptrbas + msno_value + 1), Arg(&__i2, ptrbas + msno_value + 1), buffer);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 10112 /* "CKMP06" */, 6);
+            _CHKOUT_core(__text + 10112 /* "CKMP06" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -720,11 +720,11 @@ public unsafe partial class SpiceLib
         //
         // Fetch the parameters for the mini-segment.
         //
-        DAFGDA(handle, Arg(&_i1, minie - mctlsz + 1), &minie, buffer);
+        DAFGDA(handle, Arg(&__i1, minie - mctlsz + 1), &minie, buffer);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 10112 /* "CKMP06" */, 6);
+            _CHKOUT_core(__text + 10112 /* "CKMP06" */, 6);
             *nrec = nrec_value;
             return;
         }
@@ -744,7 +744,7 @@ public unsafe partial class SpiceLib
 
         DAFGDA(handle, &epaddr, &epaddr, lstepc);
 
-        _CHKOUT_core(_text + 10112 /* "CKMP06" */, 6);
+        _CHKOUT_core(__text + 10112 /* "CKMP06" */, 6);
         *nrec = nrec_value;
         return;
     }
@@ -753,14 +753,14 @@ public unsafe partial class SpiceLib
     private void _CKMP06_scoped(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
     {
         // CKMP06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKMP06_core(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

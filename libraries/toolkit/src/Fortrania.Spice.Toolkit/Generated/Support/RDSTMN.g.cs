@@ -33,12 +33,12 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDSTMN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(136);
-        byte* blank = _state + 0;
-        Assign(blank, 132, _text + 48 /* " " */, 1);
-        _state_RDSTMN = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(136);
+        byte* blank = __state + 0;
+        Assign(blank, 132, __text + 48 /* " " */, 1);
+        _state_RDSTMN = __state;
+        return __state;
     }
 
     // $Procedure RDSTMN ( Read a statement entered on one or more lines)
@@ -181,26 +181,26 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_RDSTMN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_RDSTMN;
+        if (__state == null)
         {
-            _state = _load_RDSTMN();
+            __state = _load_RDSTMN();
         }
-        byte* blank = _state + 0;
-        byte* _locals = _region.Start + 4704;
+        byte* blank = __state + 0;
+        byte* __locals = _region.Start + 4704;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[272];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[272];
+            __locals = __onStack;
         }
-        byte* space = _locals;
-        byte* tab = _locals + 1;
+        byte* space = __locals;
+        byte* tab = __locals + 1;
         int prlen = 0;
-        byte* line = _locals + 2;
-        byte* myprm = _locals + 134;
+        byte* line = __locals + 2;
+        byte* myprm = __locals + 134;
         int end = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Read the first statement. Use the prompt. Return immediately
@@ -208,21 +208,21 @@ public unsafe partial class Support
         //
         if (BATCH())
         {
-            Assign(stmt, stmt_len, _text + 48 /* " " */, 1);
+            Assign(stmt, stmt_len, __text + 48 /* " " */, 1);
             return;
         }
 
         prlen = _SpiceLib.RTRIM(prmpt, prmpt_len) + 1;
         Assign(myprm, 132, prmpt, prmpt_len);
-        Assign(line, 132, _text + 48 /* " " */, 1);
+        Assign(line, 132, __text + 48 /* " " */, 1);
         *space = (byte)' ';
         *tab = *ToCharacter(9);
 
         _SpiceLib.PROMPT(myprm, prlen, line, 132);
 
-        if (IsEqual(line, 132, _text + 48 /* " " */, 1))
+        if (IsEqual(line, 132, __text + 48 /* " " */, 1))
         {
-            Assign(stmt, stmt_len, _text + 48 /* " " */, 1);
+            Assign(stmt, stmt_len, __text + 48 /* " " */, 1);
             return;
         }
         else
@@ -250,14 +250,14 @@ public unsafe partial class Support
             _SpiceLib.PROMPT(blank, prlen, line, 132);
             _SpiceLib.REPLCH(line, 132, tab, 1, space, 1, line, 132);
 
-            if (IsEqual(line, 132, _text + 48 /* " " */, 1))
+            if (IsEqual(line, 132, __text + 48 /* " " */, 1))
             {
-                Assign(stmt, stmt_len, _text + 48 /* " " */, 1);
+                Assign(stmt, stmt_len, __text + 48 /* " " */, 1);
                 return;
             }
             else
             {
-                _SpiceLib.SUFFIX(line, 132, Arg(&_i1, 1), stmt, stmt_len);
+                _SpiceLib.SUFFIX(line, 132, Arg(&__i1, 1), stmt, stmt_len);
             }
         }
 
@@ -266,7 +266,7 @@ public unsafe partial class Support
         // entire statement up to the character before the delimiter.
         //
         end = Index(stmt, stmt_len, delim, 1);
-        Assign(stmt + end - 1, stmt_len - end + 1, _text + 48 /* " " */, 1);
+        Assign(stmt + end - 1, stmt_len - end + 1, __text + 48 /* " " */, 1);
 
         return;
     }
@@ -275,14 +275,14 @@ public unsafe partial class Support
     private void _RDSTMN_scoped(byte* prmpt, int prmpt_len, byte* delim, int delim_len, byte* stmt, int stmt_len)
     {
         // RDSTMN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RDSTMN_core(prmpt, prmpt_len, delim, delim_len, stmt, stmt_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

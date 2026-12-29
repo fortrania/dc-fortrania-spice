@@ -230,10 +230,10 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double level = 0;
         double sq = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // Use discovery check-in.
@@ -245,13 +245,13 @@ public unsafe partial class SpiceLib
 
         if ((*a <= 0.0) || (*b <= 0.0) || (*c <= 0.0))
         {
-            CHKIN(_text + 47536 /* "EDPNT" */, 5);
-            SETMSG(_text + 47544 /* "Ellipsoid radii must be strictly positive but are (#, #, #)." */, 60);
-            ERRDP(_text + 992 /* "#" */, 1, a);
-            ERRDP(_text + 992 /* "#" */, 1, b);
-            ERRDP(_text + 992 /* "#" */, 1, c);
-            SIGERR(_text + 47608 /* "SPICE(INVALIDRADII)" */, 19);
-            CHKOUT(_text + 47536 /* "EDPNT" */, 5);
+            CHKIN(__text + 47536 /* "EDPNT" */, 5);
+            SETMSG(__text + 47544 /* "Ellipsoid radii must be strictly positive but are (#, #, #)." */, 60);
+            ERRDP(__text + 992 /* "#" */, 1, a);
+            ERRDP(__text + 992 /* "#" */, 1, b);
+            ERRDP(__text + 992 /* "#" */, 1, c);
+            SIGERR(__text + 47608 /* "SPICE(INVALIDRADII)" */, 19);
+            CHKOUT(__text + 47536 /* "EDPNT" */, 5);
             return;
         }
 
@@ -261,10 +261,10 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(p))
         {
-            CHKIN(_text + 47536 /* "EDPNT" */, 5);
-            SETMSG(_text + 47632 /* "Input point was the zero vector. A non-zero vector is required." */, 63);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            CHKOUT(_text + 47536 /* "EDPNT" */, 5);
+            CHKIN(__text + 47536 /* "EDPNT" */, 5);
+            SETMSG(__text + 47632 /* "Input point was the zero vector. A non-zero vector is required." */, 63);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            CHKOUT(__text + 47536 /* "EDPNT" */, 5);
             return;
         }
 
@@ -272,7 +272,7 @@ public unsafe partial class SpiceLib
         // Find the level surface parameter of the input point with respect
         // to the scaled ellipsoid.
         //
-        level = TOUCHD(Arg(&_d1, Pow((p[0] / *a), 2) + Pow((p[1] / *b), 2) + Pow((p[2] / *c), 2)));
+        level = TOUCHD(Arg(&__d1, Pow((p[0] / *a), 2) + Pow((p[1] / *b), 2) + Pow((p[2] / *c), 2)));
 
         if (level <= 0.0)
         {
@@ -280,13 +280,13 @@ public unsafe partial class SpiceLib
             // We expect that LEVEL will be non-negative, but it could
             // be zero. We check for negative values as a precaution.
             //
-            CHKIN(_text + 47536 /* "EDPNT" */, 5);
-            SETMSG(_text + 47696 /* "Input point's level surface parameter was non-positive. The point is too close to the origin to be scaled to the ellipsoid. The point was (#, #, #)." */, 148);
-            ERRDP(_text + 992 /* "#" */, 1, &p[0]);
-            ERRDP(_text + 992 /* "#" */, 1, &p[1]);
-            ERRDP(_text + 992 /* "#" */, 1, &p[2]);
-            SIGERR(_text + 47848 /* "SPICE(POINTTOOSMALL)" */, 20);
-            CHKOUT(_text + 47536 /* "EDPNT" */, 5);
+            CHKIN(__text + 47536 /* "EDPNT" */, 5);
+            SETMSG(__text + 47696 /* "Input point's level surface parameter was non-positive. The point is too close to the origin to be scaled to the ellipsoid. The point was (#, #, #)." */, 148);
+            ERRDP(__text + 992 /* "#" */, 1, &p[0]);
+            ERRDP(__text + 992 /* "#" */, 1, &p[1]);
+            ERRDP(__text + 992 /* "#" */, 1, &p[2]);
+            SIGERR(__text + 47848 /* "SPICE(POINTTOOSMALL)" */, 20);
+            CHKOUT(__text + 47536 /* "EDPNT" */, 5);
             return;
         }
 

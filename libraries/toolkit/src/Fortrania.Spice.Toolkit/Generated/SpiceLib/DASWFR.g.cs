@@ -341,23 +341,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 18848;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1104];
+            __locals = __onStack;
         }
-        byte* format = _locals + 36;
-        byte* locidw = _locals + 44;
-        byte* locifn = _locals + 52;
-        byte* ifn = _locals + 112;
-        byte* tail = _locals + 172;
+        byte* format = __locals + 36;
+        byte* locidw = __locals + 44;
+        byte* locifn = __locals + 52;
+        byte* ifn = __locals + 112;
+        byte* tail = __locals + 172;
         int free = 0;
         int iostat = 0;
-        int* lastla = (int*)_locals;
-        int* lastrc = (int*)(_locals + 12);
-        int* lastwd = (int*)(_locals + 24);
+        int* lastla = (int*)__locals;
+        int* lastrc = (int*)(__locals + 12);
+        int* lastwd = (int*)(__locals + 24);
         int locncc = 0;
         int locncr = 0;
         int locnvc = 0;
@@ -367,7 +367,7 @@ public unsafe partial class SpiceLib
         int oldcrc = 0;
         int oldcch = 0;
         int unit = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -377,22 +377,22 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 35952 /* "DASWFR" */, 6);
+        _CHKIN_core(__text + 35952 /* "DASWFR" */, 6);
 
         //
         // Check to be sure that HANDLE is attached to a file that is open
         // with write access.  If the call fails, check out and return.
         //
-        DASSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DASSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         //
         // Get the logical unit for this DAS file.
         //
-        _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+        _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 35952 /* "DASWFR" */, 6);
+            _CHKOUT_core(__text + 35952 /* "DASWFR" */, 6);
             return;
         }
 
@@ -403,24 +403,24 @@ public unsafe partial class SpiceLib
         // buffers. The values of the LOCxxx variables are simply
         // ignored, since the caller passes new values in for updates.
         //
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DASWFR.Value, unit, record: 1);
-        _reader1.Read(locidw, 8, 1);
-        _reader1.Read(locifn, 60, 1);
-        _reader1.Read(&locnvr, 4, 4);
-        _reader1.Read(&locnvc, 4, 4);
-        _reader1.Read(&locncr, 4, 4);
-        _reader1.Read(&locncc, 4, 4);
-        _reader1.Read(format, 8, 1);
-        _reader1.Read(tail, 932, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.DASWFR.Value, unit, record: 1);
+        __reader1.Read(locidw, 8, 1);
+        __reader1.Read(locifn, 60, 1);
+        __reader1.Read(&locnvr, 4, 4);
+        __reader1.Read(&locnvc, 4, 4);
+        __reader1.Read(&locncr, 4, 4);
+        __reader1.Read(&locncc, 4, 4);
+        __reader1.Read(format, 8, 1);
+        __reader1.Read(tail, 932, 1);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 26288 /* "Attempt to read the file record failed for file '#'. IOSTAT = #" */, 63);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 29656 /* "SPICE(DASREADFAIL)" */, 18);
-            _CHKOUT_core(_text + 35952 /* "DASWFR" */, 6);
+            SETMSG(__text + 26288 /* "Attempt to read the file record failed for file '#'. IOSTAT = #" */, 63);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 29656 /* "SPICE(DASREADFAIL)" */, 18);
+            _CHKOUT_core(__text + 35952 /* "DASWFR" */, 6);
             return;
         }
 
@@ -431,24 +431,24 @@ public unsafe partial class SpiceLib
         Assign(ifn, 60, ifname, ifname_len);
         Assign(locidw, 8, idword, idword_len);
 
-        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DASWFR.Value, unit, record: 1);
-        _writer2.Write(locidw, 8, 1);
-        _writer2.Write(ifn, 60, 1);
-        _writer2.Write(nresvr, 4, 4);
-        _writer2.Write(nresvc, 4, 4);
-        _writer2.Write(ncomr, 4, 4);
-        _writer2.Write(ncomc, 4, 4);
-        _writer2.Write(format, 8, 1);
-        _writer2.Write(tail, 932, 1);
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginUnformattedWrite(ProgramUnits.DASWFR.Value, unit, record: 1);
+        __writer2.Write(locidw, 8, 1);
+        __writer2.Write(ifn, 60, 1);
+        __writer2.Write(nresvr, 4, 4);
+        __writer2.Write(nresvc, 4, 4);
+        __writer2.Write(ncomr, 4, 4);
+        __writer2.Write(ncomc, 4, 4);
+        __writer2.Write(format, 8, 1);
+        __writer2.Write(tail, 932, 1);
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 35960 /* "Could not write file record.  File was #.  IOSTAT was #." */, 56);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 30328 /* "SPICE(DASFILEWRITEFAILED)" */, 25);
-            _CHKOUT_core(_text + 35952 /* "DASWFR" */, 6);
+            SETMSG(__text + 35960 /* "Could not write file record.  File was #.  IOSTAT was #." */, 56);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 30328 /* "SPICE(DASFILEWRITEFAILED)" */, 25);
+            _CHKOUT_core(__text + 35952 /* "DASWFR" */, 6);
             return;
         }
 
@@ -460,7 +460,7 @@ public unsafe partial class SpiceLib
 
         DASUFS(handle, nresvr, nresvc, ncomr, ncomc, &free, lastla, lastrc, lastwd);
 
-        _CHKOUT_core(_text + 35952 /* "DASWFR" */, 6);
+        _CHKOUT_core(__text + 35952 /* "DASWFR" */, 6);
         return;
     }
 
@@ -468,14 +468,14 @@ public unsafe partial class SpiceLib
     private void _DASWFR_scoped(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
         // DASWFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASWFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

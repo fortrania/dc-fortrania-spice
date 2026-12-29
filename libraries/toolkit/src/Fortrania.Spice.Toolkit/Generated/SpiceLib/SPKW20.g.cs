@@ -439,33 +439,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxdeg = 50;
         const double tolscl = 1E-13;
         const int sidlen = 40;
         const int dtype = 20;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* etstr = _locals + 80;
-        byte* netstr = _locals + 120;
+        byte* etstr = __locals + 80;
+        byte* netstr = __locals + 120;
         double btime = 0;
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         double ltime = 0;
         double numrec = 0;
         double tol = 0;
-        int* icd = (int*)(_locals + 56);
+        int* icd = (int*)(__locals + 56);
         int ninrec = 0;
         int refcod = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int polydg_value = *polydg;
@@ -479,18 +479,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 125016 /* "SPKW20" */, 6);
+        _CHKIN_core(__text + 125016 /* "SPKW20" */, 6);
 
         //
         // The number of sets of coefficients must be positive.
         //
         if (n_value <= 0)
         {
-            SETMSG(_text + 125024 /* "The number of sets of coordinate coefficients is not positive. N = # " */, 69);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 125024 /* "The number of sets of coordinate coefficients is not positive. N = # " */, 69);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -500,12 +500,12 @@ public unsafe partial class SpiceLib
         //
         if ((polydg_value < 0) || (polydg_value > maxdeg))
         {
-            SETMSG(_text + 90520 /* "The interpolating polynomials have degree #; the valid degree range is [0, #]." */, 78);
-            _ERRINT_core(_text + 992 /* "#" */, 1, polydg);
+            SETMSG(__text + 90520 /* "The interpolating polynomials have degree #; the valid degree range is [0, #]." */, 78);
+            _ERRINT_core(__text + 992 /* "#" */, 1, polydg);
             polydg_value = *polydg;
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxdeg));
-            SIGERR(_text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxdeg));
+            SIGERR(__text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -514,10 +514,10 @@ public unsafe partial class SpiceLib
         //
         if (*intlen <= 0)
         {
-            SETMSG(_text + 90088 /* "The interval length is not positive.N = #" */, 41);
-            _ERRDP_core(_text + 992 /* "#" */, 1, intlen);
-            SIGERR(_text + 90136 /* "SPICE(INTLENNOTPOS)" */, 19);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            SETMSG(__text + 90088 /* "The interval length is not positive.N = #" */, 41);
+            _ERRDP_core(__text + 992 /* "#" */, 1, intlen);
+            SIGERR(__text + 90136 /* "SPICE(INTLENNOTPOS)" */, 19);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -528,10 +528,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, frame, frame_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, frame, frame_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -541,15 +541,15 @@ public unsafe partial class SpiceLib
         //
         if (*first > *last)
         {
-            SETMSG(_text + 125096 /* "The segment start time: # (# TDB) is greater than the segment end time: (# TDB)." */, 80);
+            SETMSG(__text + 125096 /* "The segment start time: # (# TDB) is greater than the segment end time: (# TDB)." */, 80);
             ETCAL(first, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
             ETCAL(last, netstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, netstr, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, netstr, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -558,19 +558,19 @@ public unsafe partial class SpiceLib
         //
         if (*dscale <= 0.0)
         {
-            SETMSG(_text + 125184 /* "The distance scale is not positive.DSCALE = #" */, 45);
-            _ERRDP_core(_text + 992 /* "#" */, 1, dscale);
-            SIGERR(_text + 90736 /* "SPICE(NONPOSITIVESCALE)" */, 23);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            SETMSG(__text + 125184 /* "The distance scale is not positive.DSCALE = #" */, 45);
+            _ERRDP_core(__text + 992 /* "#" */, 1, dscale);
+            SIGERR(__text + 90736 /* "SPICE(NONPOSITIVESCALE)" */, 23);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
         if (*tscale <= 0.0)
         {
-            SETMSG(_text + 90760 /* "The time scale is not positive.TSCALE = #" */, 41);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tscale);
-            SIGERR(_text + 90736 /* "SPICE(NONPOSITIVESCALE)" */, 23);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            SETMSG(__text + 90760 /* "The time scale is not positive.TSCALE = #" */, 41);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tscale);
+            SIGERR(__text + 90736 /* "SPICE(NONPOSITIVESCALE)" */, 23);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -590,16 +590,16 @@ public unsafe partial class SpiceLib
 
         if (*first < btime - tol)
         {
-            SETMSG(_text + 90808 /* "The segment descriptor start time # is too much less than the beginning time of the segment data # (in seconds past J2000: #). The difference is # seconds; the tolerance is # seconds." */, 183);
+            SETMSG(__text + 90808 /* "The segment descriptor start time # is too much less than the beginning time of the segment data # (in seconds past J2000: #). The difference is # seconds; the tolerance is # seconds." */, 183);
             ETCAL(first, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(&btime, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, btime - *first));
-            _ERRDP_core(_text + 992 /* "#" */, 1, &tol);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, btime - *first));
+            _ERRDP_core(__text + 992 /* "#" */, 1, &tol);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -609,27 +609,27 @@ public unsafe partial class SpiceLib
         //
         if (*last > ltime + tol)
         {
-            SETMSG(_text + 90992 /* "The segment descriptor end time # is too much greater than the end time of the segment data # (in seconds past J2000: #). The difference is # seconds; the tolerance is # seconds." */, 178);
+            SETMSG(__text + 90992 /* "The segment descriptor end time # is too much greater than the end time of the segment data # (in seconds past J2000: #). The difference is # seconds; the tolerance is # seconds." */, 178);
             ETCAL(last, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
             ETCAL(&ltime, etstr, 40);
-            _ERRCH_core(_text + 992 /* "#" */, 1, etstr, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, *last - ltime));
-            _ERRDP_core(_text + 992 /* "#" */, 1, &tol);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, etstr, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, *last - ltime));
+            _ERRDP_core(__text + 992 /* "#" */, 1, &tol);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
         //
         // Now check the validity of the segment identifier.
         //
-        CHCKID(_text + 121368 /* "SPK segment identifier" */, 22, Arg(&_i1, sidlen), segid, segid_len);
+        CHCKID(__text + 121368 /* "SPK segment identifier" */, 22, Arg(&__i1, sidlen), segid, segid_len);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+            _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
             return;
         }
 
@@ -651,7 +651,7 @@ public unsafe partial class SpiceLib
         //
         // Pack the segment descriptor.
         //
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd, descr);
 
         //
         // Begin a new segment of SPK type 20 form:
@@ -691,25 +691,25 @@ public unsafe partial class SpiceLib
         //
         // Fill segment with N records of data.
         //
-        DAFADA(cdata, Arg(&_i1, n_value * ninrec));
+        DAFADA(cdata, Arg(&__i1, n_value * ninrec));
 
         //
         // Store the distance and time scales.
         //
-        DAFADA(dscale, Arg(&_i1, 1));
-        DAFADA(tscale, Arg(&_i1, 1));
+        DAFADA(dscale, Arg(&__i1, 1));
+        DAFADA(tscale, Arg(&__i1, 1));
 
         //
         // Store the integer and fractional parts of the initial epoch of
         // the first record.
         //
-        DAFADA(initjd, Arg(&_i1, 1));
-        DAFADA(initfr, Arg(&_i1, 1));
+        DAFADA(initjd, Arg(&__i1, 1));
+        DAFADA(initfr, Arg(&__i1, 1));
 
         //
         // Store the length of interval covered by each record.
         //
-        DAFADA(intlen, Arg(&_i1, 1));
+        DAFADA(intlen, Arg(&__i1, 1));
 
         //
         // Store the size of each record (total number of array elements).
@@ -717,20 +717,20 @@ public unsafe partial class SpiceLib
         // record of the same degree, since the record coverage midpoint
         // and radius are not stored.
         //
-        DAFADA(Arg(&_d1, (double)ninrec), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)ninrec), Arg(&__i1, 1));
 
         //
         // Store the number of records contained in the segment.
         //
         numrec = n_value;
-        DAFADA(&numrec, Arg(&_i1, 1));
+        DAFADA(&numrec, Arg(&__i1, 1));
 
         //
         // End this segment.
         //
         DAFENA();
 
-        _CHKOUT_core(_text + 125016 /* "SPKW20" */, 6);
+        _CHKOUT_core(__text + 125016 /* "SPKW20" */, 6);
         return;
     }
 
@@ -738,14 +738,14 @@ public unsafe partial class SpiceLib
     private void _SPKW20_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* dscale, double* tscale, double* initjd, double* initfr)
     {
         // SPKW20 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW20_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, dscale, tscale, initjd, initfr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

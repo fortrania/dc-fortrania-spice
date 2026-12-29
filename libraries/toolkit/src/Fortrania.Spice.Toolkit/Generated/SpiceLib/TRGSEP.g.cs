@@ -492,25 +492,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double trgsep = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* @ref = _locals + 32;
-        double* rad = (double*)_locals;
-        int* bod = (int*)(_locals + 16);
-        int* frames = (int*)(_locals + 24);
+        byte* @ref = __locals + 32;
+        double* rad = (double*)__locals;
+        int* bod = (int*)(__locals + 16);
+        int* frames = (int*)(__locals + 24);
         int obs = 0;
 
         //
         // Set an initial value to return in case of error.
         //
         trgsep = 0.0;
-        Assign(@ref, 5, _text + 2944 /* "J2000" */, 5);
+        Assign(@ref, 5, __text + 2944 /* "J2000" */, 5);
 
         //
         // Standard SPICE error handling.
@@ -520,7 +520,7 @@ public unsafe partial class SpiceLib
             return trgsep;
         }
 
-        _CHKIN_core(_text + 145320 /* "TRGSEP" */, 6);
+        _CHKIN_core(__text + 145320 /* "TRGSEP" */, 6);
 
         //
         // Argument check and initialization.
@@ -530,7 +530,7 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             trgsep = 0.0;
-            _CHKOUT_core(_text + 145320 /* "TRGSEP" */, 6);
+            _CHKOUT_core(__text + 145320 /* "TRGSEP" */, 6);
             return trgsep;
         }
 
@@ -542,11 +542,11 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             trgsep = 0.0;
-            _CHKOUT_core(_text + 145320 /* "TRGSEP" */, 6);
+            _CHKOUT_core(__text + 145320 /* "TRGSEP" */, 6);
             return trgsep;
         }
 
-        _CHKOUT_core(_text + 145320 /* "TRGSEP" */, 6);
+        _CHKOUT_core(__text + 145320 /* "TRGSEP" */, 6);
         return trgsep;
     }
 
@@ -554,14 +554,14 @@ public unsafe partial class SpiceLib
     private double _TRGSEP_scoped(double* et, byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
         // TRGSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _TRGSEP_core(et, targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

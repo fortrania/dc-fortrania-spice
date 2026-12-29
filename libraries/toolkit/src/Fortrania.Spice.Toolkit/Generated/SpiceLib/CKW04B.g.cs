@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ck4dtp = 4;
         const int nd = 2;
         const int ni = 6;
@@ -357,21 +357,21 @@ public unsafe partial class SpiceLib
         const int sidlen = 40;
         const int nconst = 0;
         const int exple = 3;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dcd = (double*)_locals;
+        double* dcd = (double*)__locals;
         double dcoeff = 0;
-        double* descr = (double*)(_locals + 16);
+        double* descr = (double*)(__locals + 16);
         int i = 0;
-        int* icd = (int*)(_locals + 56);
+        int* icd = (int*)(__locals + 56);
         int refcod = 0;
         int value = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICELIB error handling.
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 14752 /* "CKW04B" */, 6);
+            _CHKIN_core(__text + 14752 /* "CKW04B" */, 6);
         }
 
         //
@@ -401,10 +401,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 14752 /* "CKW04B" */, 6);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 14752 /* "CKW04B" */, 6);
             return;
         }
 
@@ -429,21 +429,21 @@ public unsafe partial class SpiceLib
         //
         // Now pack the segment descriptor.
         //
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd, descr);
 
         //
         // Check that all characters in the SEGID are printable.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             value = (int)(segid + i - 1)[0];
 
             if ((value < fprint) || (value > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 14752 /* "CKW04B" */, 6);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 14752 /* "CKW04B" */, 6);
                 return;
             }
         }
@@ -453,9 +453,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 14752 /* "CKW04B" */, 6);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 14752 /* "CKW04B" */, 6);
             return;
         }
 
@@ -469,13 +469,13 @@ public unsafe partial class SpiceLib
         // characteristics are prescribed by the mnemonic EXPLE. See the
         // include file 'sgparam.inc' for more details.
         //
-        _SGBWVS_core(handle, descr, segid, segid_len, Arg(&_i1, nconst), &dcoeff, Arg(&_i2, exple));
+        _SGBWVS_core(handle, descr, segid, segid_len, Arg(&__i1, nconst), &dcoeff, Arg(&__i2, exple));
 
         //
         // No need to check FAILED() here, since all we do after this
         // point is checking out.
         //
-        _CHKOUT_core(_text + 14752 /* "CKW04B" */, 6);
+        _CHKOUT_core(__text + 14752 /* "CKW04B" */, 6);
 
         return;
     }
@@ -484,14 +484,14 @@ public unsafe partial class SpiceLib
     private void _CKW04B_scoped(int* handle, double* begtim, int* inst, byte* @ref, int ref_len, int* avflag, byte* segid, int segid_len)
     {
         // CKW04B called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKW04B_core(handle, begtim, inst, @ref, ref_len, avflag, segid, segid_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

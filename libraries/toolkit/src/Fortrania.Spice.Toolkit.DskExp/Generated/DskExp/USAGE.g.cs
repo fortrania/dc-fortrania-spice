@@ -42,38 +42,38 @@ public unsafe partial class DskExpMain
     // What USAGE does, reached from its entry and from the cores of the project that call it.
     internal void _USAGE_core()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 12;
-        byte* _locals = _region.Start + 288;
+        byte* __locals = _region.Start + 288;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1120];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1120];
+            __locals = __onStack;
         }
-        byte* outstr = _locals;
-        byte* usestr = _locals + 80;
-        byte* versn = _locals + 1040;
+        byte* outstr = __locals;
+        byte* usestr = __locals + 80;
+        byte* versn = __locals + 1040;
         int i = 0;
-        _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 184 /* " " */, 1);
 
-        Assign(outstr, 80, _text + 888 /* "DSKEXP --- Version 1.0.0, March 7, 2017 --- Toolkit Version #" */, 61);
-        _SpiceLib.TKVRSN(_text + 952 /* "TOOLKIT" */, 7, versn, 80);
+        Assign(outstr, 80, __text + 888 /* "DSKEXP --- Version 1.0.0, March 7, 2017 --- Toolkit Version #" */, 61);
+        _SpiceLib.TKVRSN(__text + 952 /* "TOOLKIT" */, 7, versn, 80);
 
-        _SpiceLib.REPMC(outstr, 80, _text + 160 /* "#" */, 1, versn, 80, outstr, 80);
+        _SpiceLib.REPMC(outstr, 80, __text + 160 /* "#" */, 1, versn, 80, outstr, 80);
         _SpiceLib.TOSTDO(outstr, 80);
 
-        Assign(usestr, 80, _text + 184 /* " " */, 1);
-        Assign(usestr + 1 * 80, 80, _text + 960 /* "  Usage: dskexp -dsk <dsk> -text <output name> -format <MKDSK format code/name>" */, 79);
-        Assign(usestr + 2 * 80, 80, _text + 1040 /* "                 [ -prec <# of vertex mantissa digits (1:17)> ]" */, 63);
-        Assign(usestr + 3 * 80, 80, _text + 184 /* " " */, 1);
-        Assign(usestr + 4 * 80, 80, _text + 1104 /* "     MKDSK format code 1: \"plate-vertex\"" */, 40);
-        Assign(usestr + 5 * 80, 80, _text + 1152 /* "     Gaskell format (code 2) is not supported" */, 45);
-        Assign(usestr + 6 * 80, 80, _text + 1200 /* "     MKDSK format code 3: \"vertex-facet\" or \"obj\"" */, 49);
-        Assign(usestr + 7 * 80, 80, _text + 1256 /* "     MKDSK format code 4: \"ver\"" */, 31);
-        Assign(usestr + 8 * 80, 80, _text + 1288 /* "     MKDSK height grid format (code 5) is not supported" */, 55);
-        Assign(usestr + 9 * 80, 80, _text + 184 /* " " */, 1);
-        Assign(usestr + 10 * 80, 80, _text + 1344 /* "  Example: dskexp -dsk phobos.bds -text phobos.txt -format plate-vertex -prec 10" */, 80);
-        Assign(usestr + 11 * 80, 80, _text + 184 /* " " */, 1);
+        Assign(usestr, 80, __text + 184 /* " " */, 1);
+        Assign(usestr + 1 * 80, 80, __text + 960 /* "  Usage: dskexp -dsk <dsk> -text <output name> -format <MKDSK format code/name>" */, 79);
+        Assign(usestr + 2 * 80, 80, __text + 1040 /* "                 [ -prec <# of vertex mantissa digits (1:17)> ]" */, 63);
+        Assign(usestr + 3 * 80, 80, __text + 184 /* " " */, 1);
+        Assign(usestr + 4 * 80, 80, __text + 1104 /* "     MKDSK format code 1: \"plate-vertex\"" */, 40);
+        Assign(usestr + 5 * 80, 80, __text + 1152 /* "     Gaskell format (code 2) is not supported" */, 45);
+        Assign(usestr + 6 * 80, 80, __text + 1200 /* "     MKDSK format code 3: \"vertex-facet\" or \"obj\"" */, 49);
+        Assign(usestr + 7 * 80, 80, __text + 1256 /* "     MKDSK format code 4: \"ver\"" */, 31);
+        Assign(usestr + 8 * 80, 80, __text + 1288 /* "     MKDSK height grid format (code 5) is not supported" */, 55);
+        Assign(usestr + 9 * 80, 80, __text + 184 /* " " */, 1);
+        Assign(usestr + 10 * 80, 80, __text + 1344 /* "  Example: dskexp -dsk phobos.bds -text phobos.txt -format plate-vertex -prec 10" */, 80);
+        Assign(usestr + 11 * 80, 80, __text + 184 /* " " */, 1);
 
         for (i = 1; i <= nlines; i += 1)
         {
@@ -85,14 +85,14 @@ public unsafe partial class DskExpMain
     private void _USAGE_scoped()
     {
         // USAGE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _USAGE_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

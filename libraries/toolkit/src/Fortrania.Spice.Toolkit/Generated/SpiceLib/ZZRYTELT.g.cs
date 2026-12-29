@@ -195,7 +195,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int recsys = 3;
         const int pdtsys = 4;
@@ -205,7 +205,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 240744 /* "ZZRYTELT" */, 8);
+        CHKIN(__text + 240744 /* "ZZRYTELT" */, 8);
 
         corsys = Nint(dskdsc[5]);
 
@@ -223,14 +223,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 42416 /* "Coordinate system # is not supported." */, 37);
-            ERRINT(_text + 992 /* "#" */, 1, &corsys);
-            SIGERR(_text + 164168 /* "SPICE(BADCOORDSYS)" */, 18);
-            CHKOUT(_text + 240744 /* "ZZRYTELT" */, 8);
+            SETMSG(__text + 42416 /* "Coordinate system # is not supported." */, 37);
+            ERRINT(__text + 992 /* "#" */, 1, &corsys);
+            SIGERR(__text + 164168 /* "SPICE(BADCOORDSYS)" */, 18);
+            CHKOUT(__text + 240744 /* "ZZRYTELT" */, 8);
             return;
         }
 
-        CHKOUT(_text + 240744 /* "ZZRYTELT" */, 8);
+        CHKOUT(__text + 240744 /* "ZZRYTELT" */, 8);
         return;
     }
 }

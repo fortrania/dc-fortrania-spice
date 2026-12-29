@@ -192,7 +192,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int wnelmd = 0;
         int card = 0;
         int i = 0;
@@ -209,7 +209,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 148552 /* "WNELMD" */, 6);
+            CHKIN(__text + 148552 /* "WNELMD" */, 6);
         }
 
         //
@@ -221,20 +221,20 @@ public unsafe partial class SpiceLib
         // Check the point against every interval in the window. Quit if
         // we find an interval that contains it. Inefficient, but it works.
         //
-        int _last1 = card;
-        for (i = 1; i <= _last1; i += 2)
+        int __last1 = card;
+        for (i = 1; i <= __last1; i += 2)
         {
             if (point_value >= window[i + 5] && point_value <= window[i + 1 + 5])
             {
                 wnelmd = 1;
-                CHKOUT(_text + 148552 /* "WNELMD" */, 6);
+                CHKOUT(__text + 148552 /* "WNELMD" */, 6);
                 return wnelmd != 0;
             }
         }
 
         wnelmd = 0;
 
-        CHKOUT(_text + 148552 /* "WNELMD" */, 6);
+        CHKOUT(__text + 148552 /* "WNELMD" */, 6);
         return wnelmd != 0;
     }
 }

@@ -184,7 +184,7 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (_SpiceLib.RETURN())
         {
             return;
@@ -193,17 +193,17 @@ public unsafe partial class TestUtil
         //
         // This routine should never be called.
         //
-        _SpiceLib.CHKIN(_text + 195680 /* "T_PCKEQ" */, 7);
-        _SpiceLib.SIGERR(_text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 195680 /* "T_PCKEQ" */, 7);
+        _SpiceLib.CHKIN(__text + 195680 /* "T_PCKEQ" */, 7);
+        _SpiceLib.SIGERR(__text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 195680 /* "T_PCKEQ" */, 7);
         return;
     }
 
     // $Procedure T_PCKAST ( Text PCK Euler angle body set )
     public void T_PCKAST(int* angset)
     {
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -346,100 +346,100 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 195688 /* "T_PCKAST" */, 8);
+        _SpiceLib.CHKIN(__text + 195688 /* "T_PCKAST" */, 8);
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), angset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), angset);
 
         //
         // Body -10 is used for testing features
         // not exercised by the normal cases.
         //
-        _SpiceLib.INSRTI(Arg(&_i1, -10), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, -10), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 10), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 10), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 199), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 299), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 399), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 499), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 599), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 699), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 799), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 899), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 999), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 199), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 299), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 399), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 499), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 599), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 699), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 799), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 899), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 999), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 301), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 301), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 401), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 402), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 401), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 402), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 501), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 502), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 503), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 504), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 505), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 514), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 515), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 516), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 501), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 502), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 503), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 504), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 505), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 514), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 515), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 516), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 601), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 602), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 603), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 604), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 605), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 606), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 608), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 609), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 610), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 611), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 612), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 613), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 614), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 615), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 616), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 617), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 618), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 601), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 602), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 603), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 604), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 605), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 606), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 608), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 609), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 610), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 611), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 612), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 613), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 614), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 615), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 616), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 617), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 618), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 701), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 702), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 703), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 704), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 705), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 706), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 707), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 708), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 709), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 710), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 711), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 712), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 713), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 714), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 715), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 701), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 702), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 703), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 704), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 705), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 706), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 707), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 708), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 709), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 710), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 711), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 712), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 713), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 714), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 715), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 801), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 803), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 804), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 805), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 806), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 807), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 808), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 801), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 803), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 804), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 805), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 806), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 807), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 808), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 901), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 901), angset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 1000005), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000012), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000093), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000001), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000002), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000004), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000021), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000052), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000433), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000511), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2002867), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2025143), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2431010), angset);
-        _SpiceLib.INSRTI(Arg(&_i1, 9511010), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000005), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000012), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000093), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000001), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000002), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000004), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000021), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000052), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000433), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000511), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2002867), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2025143), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2431010), angset);
+        _SpiceLib.INSRTI(Arg(&__i1, 9511010), angset);
 
         //
         // 607 is Hyperion.
@@ -447,15 +447,15 @@ public unsafe partial class TestUtil
         //
         // 802 is Nereid.
         //
-        _SpiceLib.CHKOUT(_text + 195688 /* "T_PCKAST" */, 8);
+        _SpiceLib.CHKOUT(__text + 195688 /* "T_PCKAST" */, 8);
         return;
     }
 
     // $Procedure T_PCKRST ( Text PCK radii body set )
     public void T_PCKRST(int* radset)
     {
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -595,124 +595,124 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 195704 /* "T_PCKRST" */, 8);
+        _SpiceLib.CHKIN(__text + 195704 /* "T_PCKRST" */, 8);
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), radset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 10), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 199), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 299), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 399), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 499), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 599), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 699), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 799), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 899), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 999), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 10), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 199), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 299), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 399), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 499), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 599), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 699), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 799), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 899), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 999), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 301), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 301), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 401), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 402), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 401), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 402), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 501), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 502), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 503), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 504), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 505), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 506), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 507), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 508), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 509), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 510), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 511), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 512), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 513), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 514), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 515), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 516), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 501), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 502), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 503), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 504), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 505), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 506), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 507), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 508), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 509), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 510), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 511), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 512), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 513), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 514), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 515), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 516), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 601), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 602), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 603), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 604), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 605), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 606), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 607), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 608), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 609), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 610), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 611), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 612), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 613), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 614), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 615), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 616), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 617), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 618), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 632), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 633), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 634), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 635), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 649), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 653), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 601), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 602), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 603), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 604), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 605), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 606), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 607), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 608), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 609), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 610), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 611), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 612), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 613), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 614), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 615), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 616), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 617), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 618), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 632), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 633), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 634), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 635), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 649), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 653), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 701), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 702), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 703), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 704), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 705), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 706), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 707), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 708), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 709), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 710), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 711), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 712), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 713), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 714), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 715), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 701), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 702), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 703), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 704), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 705), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 706), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 707), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 708), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 709), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 710), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 711), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 712), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 713), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 714), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 715), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 801), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 802), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 803), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 804), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 805), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 806), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 807), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 808), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 801), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 802), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 803), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 804), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 805), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 806), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 807), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 808), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 901), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 901), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 1000005), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000012), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000036), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000041), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000093), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 1000107), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000005), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000012), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000036), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000041), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000093), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 1000107), radset);
 
-        _SpiceLib.INSRTI(Arg(&_i1, 2000001), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000004), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000016), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000021), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000052), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000253), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000433), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2000511), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2002867), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2004179), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2025143), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 2431010), radset);
-        _SpiceLib.INSRTI(Arg(&_i1, 9511010), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000001), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000004), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000016), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000021), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000052), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000253), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000433), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2000511), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2002867), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2004179), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2025143), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 2431010), radset);
+        _SpiceLib.INSRTI(Arg(&__i1, 9511010), radset);
 
-        _SpiceLib.CHKOUT(_text + 195704 /* "T_PCKRST" */, 8);
+        _SpiceLib.CHKOUT(__text + 195704 /* "T_PCKRST" */, 8);
         return;
     }
 
     // $Procedure T_PCKANG ( Text PCK Euler angle equation implementation )
     public void T_PCKANG(int* body, double* et, double* ra, double* dec, double* pm)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a0 = 0;
         double d0 = 0;
         double d = 0;
@@ -986,7 +986,7 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 195720 /* "T_PCKANG" */, 8);
+        _SpiceLib.CHKIN(__text + 195720 /* "T_PCKANG" */, 8);
 
         d = *et / _SpiceLib.SPD();
         t = d / (365.25 * 100.0);
@@ -1178,11 +1178,11 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+                _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
                 body_value = *body;
-                _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+                _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
                 return;
             }
         }
@@ -1259,11 +1259,11 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+                _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
                 body_value = *body;
-                _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+                _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
                 return;
             }
         }
@@ -1396,11 +1396,11 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+                _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
                 body_value = *body;
-                _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+                _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
                 return;
             }
         }
@@ -1545,11 +1545,11 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+                _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
                 body_value = *body;
-                _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+                _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
                 return;
             }
         }
@@ -1622,11 +1622,11 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+                _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
                 body_value = *body;
-                _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+                _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
                 return;
             }
         }
@@ -1642,11 +1642,11 @@ public unsafe partial class TestUtil
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+                _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
                 body_value = *body;
-                _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+                _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+                _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
                 return;
             }
         }
@@ -1815,11 +1815,11 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+            _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
             body_value = *body;
-            _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+            _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
             return;
         }
 
@@ -1827,17 +1827,17 @@ public unsafe partial class TestUtil
         *dec = _SpiceLib.RPD() * d0;
         *pm = _SpiceLib.RPD() * w;
 
-        _SpiceLib.CHKOUT(_text + 195720 /* "T_PCKANG" */, 8);
+        _SpiceLib.CHKOUT(__text + 195720 /* "T_PCKANG" */, 8);
         return;
     }
 
     // $Procedure T_PCKRAD ( Text PCK body radii )
     public void T_PCKRAD(int* body, double* radii)
     {
-        byte* _text = _textBlock;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* __text = _textBlock;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int body_value = *body;
 
@@ -1976,343 +1976,343 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 195792 /* "T_PCKRAD" */, 8);
+        _SpiceLib.CHKIN(__text + 195792 /* "T_PCKRAD" */, 8);
 
         if (body_value == 10)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 695700.0), Arg(&_d2, 695700.0), Arg(&_d3, 695700.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 695700.0), Arg(&__d2, 695700.0), Arg(&__d3, 695700.0), radii);
         }
         else if (body_value == 199)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 2440.53), Arg(&_d2, 2440.53), Arg(&_d3, 2438.26), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2440.53), Arg(&__d2, 2440.53), Arg(&__d3, 2438.26), radii);
         }
         else if (body_value == 299)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 6051.8), Arg(&_d2, 6051.8), Arg(&_d3, 6051.8), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 6051.8), Arg(&__d2, 6051.8), Arg(&__d3, 6051.8), radii);
         }
         else if (body_value == 399)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 6378.1366), Arg(&_d2, 6378.1366), Arg(&_d3, 6356.7519), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 6378.1366), Arg(&__d2, 6378.1366), Arg(&__d3, 6356.7519), radii);
         }
         else if (body_value == 499)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 3396.19), Arg(&_d2, 3396.19), Arg(&_d3, 3376.2), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 3396.19), Arg(&__d2, 3396.19), Arg(&__d3, 3376.2), radii);
         }
         else if (body_value == 599)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 71492.0), Arg(&_d2, 71492.0), Arg(&_d3, 66854.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 71492.0), Arg(&__d2, 71492.0), Arg(&__d3, 66854.0), radii);
         }
         else if (body_value == 699)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 60268.0), Arg(&_d2, 60268.0), Arg(&_d3, 54364.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 60268.0), Arg(&__d2, 60268.0), Arg(&__d3, 54364.0), radii);
         }
         else if (body_value == 799)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 25559.0), Arg(&_d2, 25559.0), Arg(&_d3, 24973.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 25559.0), Arg(&__d2, 25559.0), Arg(&__d3, 24973.0), radii);
         }
         else if (body_value == 899)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 24764.0), Arg(&_d2, 24764.0), Arg(&_d3, 24341.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 24764.0), Arg(&__d2, 24764.0), Arg(&__d3, 24341.0), radii);
         }
         else if (body_value == 999)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1188.3), Arg(&_d2, 1188.3), Arg(&_d3, 1188.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1188.3), Arg(&__d2, 1188.3), Arg(&__d3, 1188.3), radii);
         }
         else if (body_value == 301)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1737.4), Arg(&_d2, 1737.4), Arg(&_d3, 1737.4), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1737.4), Arg(&__d2, 1737.4), Arg(&__d3, 1737.4), radii);
         }
         else if (body_value == 401)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 13.0), Arg(&_d2, 11.4), Arg(&_d3, 9.1), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 13.0), Arg(&__d2, 11.4), Arg(&__d3, 9.1), radii);
         }
         else if (body_value == 402)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 7.8), Arg(&_d2, 6.0), Arg(&_d3, 5.1), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 7.8), Arg(&__d2, 6.0), Arg(&__d3, 5.1), radii);
         }
         else if (body_value == 501)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1829.4), Arg(&_d2, 1819.4), Arg(&_d3, 1815.7), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1829.4), Arg(&__d2, 1819.4), Arg(&__d3, 1815.7), radii);
         }
         else if (body_value == 502)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1562.6), Arg(&_d2, 1560.3), Arg(&_d3, 1559.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1562.6), Arg(&__d2, 1560.3), Arg(&__d3, 1559.5), radii);
         }
         else if (body_value == 503)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 2631.2), Arg(&_d2, 2631.2), Arg(&_d3, 2631.2), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2631.2), Arg(&__d2, 2631.2), Arg(&__d3, 2631.2), radii);
         }
         else if (body_value == 504)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 2410.3), Arg(&_d2, 2410.3), Arg(&_d3, 2410.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2410.3), Arg(&__d2, 2410.3), Arg(&__d3, 2410.3), radii);
         }
         else if (body_value == 505)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 125.0), Arg(&_d2, 73.0), Arg(&_d3, 64.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 125.0), Arg(&__d2, 73.0), Arg(&__d3, 64.0), radii);
         }
         else if (body_value == 506)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 85.0), Arg(&_d2, 85.0), Arg(&_d3, 85.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 85.0), Arg(&__d2, 85.0), Arg(&__d3, 85.0), radii);
         }
         else if (body_value == 507)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 40.0), Arg(&_d2, 40.0), Arg(&_d3, 40.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 40.0), Arg(&__d2, 40.0), Arg(&__d3, 40.0), radii);
         }
         else if (body_value == 508)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 18.0), Arg(&_d2, 18.0), Arg(&_d3, 18.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 18.0), Arg(&__d2, 18.0), Arg(&__d3, 18.0), radii);
         }
         else if (body_value == 509)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 14.0), Arg(&_d2, 14.0), Arg(&_d3, 14.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 14.0), Arg(&__d2, 14.0), Arg(&__d3, 14.0), radii);
         }
         else if (body_value == 510)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 12.0), Arg(&_d2, 12.0), Arg(&_d3, 12.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 12.0), Arg(&__d2, 12.0), Arg(&__d3, 12.0), radii);
         }
         else if (body_value == 511)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 15.0), Arg(&_d3, 15.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 15.0), Arg(&__d3, 15.0), radii);
         }
         else if (body_value == 512)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 10.0), Arg(&_d3, 10.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 10.0), Arg(&__d3, 10.0), radii);
         }
         else if (body_value == 513)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 5.0), Arg(&_d2, 5.0), Arg(&_d3, 5.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 5.0), Arg(&__d2, 5.0), Arg(&__d3, 5.0), radii);
         }
         else if (body_value == 514)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 58.0), Arg(&_d2, 49.0), Arg(&_d3, 42.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 58.0), Arg(&__d2, 49.0), Arg(&__d3, 42.0), radii);
         }
         else if (body_value == 515)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 8.0), Arg(&_d3, 7.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 8.0), Arg(&__d3, 7.0), radii);
         }
         else if (body_value == 516)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 17.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 17.0), radii);
         }
         else if (body_value == 601)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 207.8), Arg(&_d2, 196.7), Arg(&_d3, 190.6), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 207.8), Arg(&__d2, 196.7), Arg(&__d3, 190.6), radii);
         }
         else if (body_value == 602)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 256.6), Arg(&_d2, 251.4), Arg(&_d3, 248.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 256.6), Arg(&__d2, 251.4), Arg(&__d3, 248.3), radii);
         }
         else if (body_value == 603)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 538.4), Arg(&_d2, 528.3), Arg(&_d3, 526.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 538.4), Arg(&__d2, 528.3), Arg(&__d3, 526.3), radii);
         }
         else if (body_value == 604)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 563.4), Arg(&_d2, 561.3), Arg(&_d3, 559.6), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 563.4), Arg(&__d2, 561.3), Arg(&__d3, 559.6), radii);
         }
         else if (body_value == 605)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 765.0), Arg(&_d2, 763.1), Arg(&_d3, 762.4), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 765.0), Arg(&__d2, 763.1), Arg(&__d3, 762.4), radii);
         }
         else if (body_value == 606)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 2575.15), Arg(&_d2, 2574.78), Arg(&_d3, 2574.47), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2575.15), Arg(&__d2, 2574.78), Arg(&__d3, 2574.47), radii);
         }
         else if (body_value == 607)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 180.1), Arg(&_d2, 133.0), Arg(&_d3, 102.7), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 180.1), Arg(&__d2, 133.0), Arg(&__d3, 102.7), radii);
         }
         else if (body_value == 608)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 745.7), Arg(&_d2, 745.7), Arg(&_d3, 712.1), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 745.7), Arg(&__d2, 745.7), Arg(&__d3, 712.1), radii);
         }
         else if (body_value == 609)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 109.4), Arg(&_d2, 108.5), Arg(&_d3, 101.8), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 109.4), Arg(&__d2, 108.5), Arg(&__d3, 101.8), radii);
         }
         else if (body_value == 610)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 101.7), Arg(&_d2, 93.0), Arg(&_d3, 76.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 101.7), Arg(&__d2, 93.0), Arg(&__d3, 76.3), radii);
         }
         else if (body_value == 611)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 64.9), Arg(&_d2, 57.3), Arg(&_d3, 53.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 64.9), Arg(&__d2, 57.3), Arg(&__d3, 53.0), radii);
         }
         else if (body_value == 612)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 22.5), Arg(&_d2, 19.6), Arg(&_d3, 13.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 22.5), Arg(&__d2, 19.6), Arg(&__d3, 13.3), radii);
         }
         else if (body_value == 613)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 16.3), Arg(&_d2, 11.8), Arg(&_d3, 9.8), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 16.3), Arg(&__d2, 11.8), Arg(&__d3, 9.8), radii);
         }
         else if (body_value == 614)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 15.3), Arg(&_d2, 9.3), Arg(&_d3, 6.3), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 15.3), Arg(&__d2, 9.3), Arg(&__d3, 6.3), radii);
         }
         else if (body_value == 615)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 20.5), Arg(&_d2, 17.8), Arg(&_d3, 9.4), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 20.5), Arg(&__d2, 17.8), Arg(&__d3, 9.4), radii);
         }
         else if (body_value == 616)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 68.2), Arg(&_d2, 41.6), Arg(&_d3, 28.2), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 68.2), Arg(&__d2, 41.6), Arg(&__d3, 28.2), radii);
         }
         else if (body_value == 617)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 52.2), Arg(&_d2, 40.8), Arg(&_d3, 31.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 52.2), Arg(&__d2, 40.8), Arg(&__d3, 31.5), radii);
         }
         else if (body_value == 618)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 17.2), Arg(&_d2, 15.4), Arg(&_d3, 10.4), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 17.2), Arg(&__d2, 15.4), Arg(&__d3, 10.4), radii);
         }
         else if (body_value == 632)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1.94), Arg(&_d2, 1.29), Arg(&_d3, 1.21), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1.94), Arg(&__d2, 1.29), Arg(&__d3, 1.21), radii);
         }
         else if (body_value == 633)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 2.88), Arg(&_d2, 2.08), Arg(&_d3, 1.8), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2.88), Arg(&__d2, 2.08), Arg(&__d3, 1.8), radii);
         }
         else if (body_value == 634)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1.5), Arg(&_d2, 1.2), Arg(&_d3, 1.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1.5), Arg(&__d2, 1.2), Arg(&__d3, 1.0), radii);
         }
         else if (body_value == 635)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 4.6), Arg(&_d2, 4.5), Arg(&_d3, 2.8), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 4.6), Arg(&__d2, 4.5), Arg(&__d3, 2.8), radii);
         }
         else if (body_value == 649)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.5), Arg(&_d3, 0.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, 0.5), Arg(&__d3, 0.5), radii);
         }
         else if (body_value == 653)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 0.7), Arg(&_d2, 0.25), Arg(&_d3, 0.2), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 0.7), Arg(&__d2, 0.25), Arg(&__d3, 0.2), radii);
         }
         else if (body_value == 701)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 581.1), Arg(&_d2, 577.9), Arg(&_d3, 577.7), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 581.1), Arg(&__d2, 577.9), Arg(&__d3, 577.7), radii);
         }
         else if (body_value == 702)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 584.7), Arg(&_d2, 584.7), Arg(&_d3, 584.7), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 584.7), Arg(&__d2, 584.7), Arg(&__d3, 584.7), radii);
         }
         else if (body_value == 703)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 788.9), Arg(&_d2, 788.9), Arg(&_d3, 788.9), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 788.9), Arg(&__d2, 788.9), Arg(&__d3, 788.9), radii);
         }
         else if (body_value == 704)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 761.4), Arg(&_d2, 761.4), Arg(&_d3, 761.4), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 761.4), Arg(&__d2, 761.4), Arg(&__d3, 761.4), radii);
         }
         else if (body_value == 705)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 240.4), Arg(&_d2, 234.2), Arg(&_d3, 232.9), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 240.4), Arg(&__d2, 234.2), Arg(&__d3, 232.9), radii);
         }
         else if (body_value == 706)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 13.0), Arg(&_d2, 13.0), Arg(&_d3, 13.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 13.0), Arg(&__d2, 13.0), Arg(&__d3, 13.0), radii);
         }
         else if (body_value == 707)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 15.0), Arg(&_d3, 15.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 15.0), Arg(&__d3, 15.0), radii);
         }
         else if (body_value == 708)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 21.0), Arg(&_d2, 21.0), Arg(&_d3, 21.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 21.0), Arg(&__d2, 21.0), Arg(&__d3, 21.0), radii);
         }
         else if (body_value == 709)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 31.0), Arg(&_d2, 31.0), Arg(&_d3, 31.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 31.0), Arg(&__d2, 31.0), Arg(&__d3, 31.0), radii);
         }
         else if (body_value == 710)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 27.0), Arg(&_d2, 27.0), Arg(&_d3, 27.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 27.0), Arg(&__d2, 27.0), Arg(&__d3, 27.0), radii);
         }
         else if (body_value == 711)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 42.0), Arg(&_d2, 42.0), Arg(&_d3, 42.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 42.0), Arg(&__d2, 42.0), Arg(&__d3, 42.0), radii);
         }
         else if (body_value == 712)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 54.0), Arg(&_d2, 54.0), Arg(&_d3, 54.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 54.0), Arg(&__d2, 54.0), Arg(&__d3, 54.0), radii);
         }
         else if (body_value == 713)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 27.0), Arg(&_d2, 27.0), Arg(&_d3, 27.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 27.0), Arg(&__d2, 27.0), Arg(&__d3, 27.0), radii);
         }
         else if (body_value == 714)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 33.0), Arg(&_d2, 33.0), Arg(&_d3, 33.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 33.0), Arg(&__d2, 33.0), Arg(&__d3, 33.0), radii);
         }
         else if (body_value == 715)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 77.0), Arg(&_d2, 77.0), Arg(&_d3, 77.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 77.0), Arg(&__d2, 77.0), Arg(&__d3, 77.0), radii);
         }
         else if (body_value == 801)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 1352.6), Arg(&_d2, 1352.6), Arg(&_d3, 1352.6), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 1352.6), Arg(&__d2, 1352.6), Arg(&__d3, 1352.6), radii);
         }
         else if (body_value == 802)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 170.0), Arg(&_d2, 170.0), Arg(&_d3, 170.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 170.0), Arg(&__d2, 170.0), Arg(&__d3, 170.0), radii);
         }
         else if (body_value == 803)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 29.0), Arg(&_d2, 29.0), Arg(&_d3, 29.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 29.0), Arg(&__d2, 29.0), Arg(&__d3, 29.0), radii);
         }
         else if (body_value == 804)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 40.0), Arg(&_d2, 40.0), Arg(&_d3, 40.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 40.0), Arg(&__d2, 40.0), Arg(&__d3, 40.0), radii);
         }
         else if (body_value == 805)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 74.0), Arg(&_d2, 74.0), Arg(&_d3, 74.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 74.0), Arg(&__d2, 74.0), Arg(&__d3, 74.0), radii);
         }
         else if (body_value == 806)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 79.0), Arg(&_d2, 79.0), Arg(&_d3, 79.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 79.0), Arg(&__d2, 79.0), Arg(&__d3, 79.0), radii);
         }
         else if (body_value == 807)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 96.0), Arg(&_d2, 96.0), Arg(&_d3, 96.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 96.0), Arg(&__d2, 96.0), Arg(&__d3, 96.0), radii);
         }
         else if (body_value == 808)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 218.0), Arg(&_d2, 208.0), Arg(&_d3, 201.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 218.0), Arg(&__d2, 208.0), Arg(&__d3, 201.0), radii);
         }
         else if (body_value == 901)
         {
-            _SpiceLib.VPACK(Arg(&_d1, 606.0), Arg(&_d2, 606.0), Arg(&_d3, 606.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 606.0), Arg(&__d2, 606.0), Arg(&__d3, 606.0), radii);
         }
         else if (body_value == 1000005)
         {
             //
             // Borrelly. (Effective radius)
             //
-            _SpiceLib.VPACK(Arg(&_d1, 4.22), Arg(&_d2, 4.22), Arg(&_d3, 4.22), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 4.22), Arg(&__d2, 4.22), Arg(&__d3, 4.22), radii);
         }
         else if (body_value == 1000012)
         {
             //
             // Churyumov-Gerasimenko.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 2.4), Arg(&_d2, 1.55), Arg(&_d3, 1.2), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2.4), Arg(&__d2, 1.55), Arg(&__d3, 1.2), radii);
         }
         else if (body_value == 1000036)
         {
             //
             // Halley.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 8.0), Arg(&_d2, 4.0), Arg(&_d3, 4.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 8.0), Arg(&__d2, 4.0), Arg(&__d3, 4.0), radii);
         }
         else if (body_value == 1000093)
         {
             //
             // Tempel 1.  (Effective radius)
             //
-            _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 3.0), Arg(&_d3, 3.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 3.0), Arg(&__d2, 3.0), Arg(&__d3, 3.0), radii);
         }
         else if (body_value == 1000041)
         {
@@ -2321,117 +2321,117 @@ public unsafe partial class TestUtil
             //
             //  CALL VPACK ( 0.34D0, 1.16D0, 0.34, RADII )
 
-            _SpiceLib.VPACK(Arg(&_d1, 0.58), Arg(&_d2, 0.58), Arg(&_d3, 0.58), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 0.58), Arg(&__d2, 0.58), Arg(&__d3, 0.58), radii);
         }
         else if (body_value == 1000107)
         {
             //
             // Wild 2.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 2.7), Arg(&_d2, 1.9), Arg(&_d3, 1.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2.7), Arg(&__d2, 1.9), Arg(&__d3, 1.5), radii);
         }
         else if (body_value == 2000001)
         {
             //
             // Ceres.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 487.3), Arg(&_d2, 487.3), Arg(&_d3, 446.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 487.3), Arg(&__d2, 487.3), Arg(&__d3, 446.0), radii);
         }
         else if (body_value == 2000004)
         {
             //
             // Vesta.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 289.0), Arg(&_d2, 280.0), Arg(&_d3, 229.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 289.0), Arg(&__d2, 280.0), Arg(&__d3, 229.0), radii);
         }
         else if (body_value == 2000021)
         {
             //
             // Lutetia.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 62.0), Arg(&_d2, 50.5), Arg(&_d3, 46.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 62.0), Arg(&__d2, 50.5), Arg(&__d3, 46.5), radii);
         }
         else if (body_value == 2000016)
         {
             //
             // Psyche.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 139.5), Arg(&_d2, 116.0), Arg(&_d3, 94.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 139.5), Arg(&__d2, 116.0), Arg(&__d3, 94.5), radii);
         }
         else if (body_value == 2000052)
         {
             //
             // Europa.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 189.5), Arg(&_d2, 165.0), Arg(&_d3, 124.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 189.5), Arg(&__d2, 165.0), Arg(&__d3, 124.5), radii);
         }
         else if (body_value == 2000253)
         {
             //
             // Mathilde.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 33.0), Arg(&_d2, 24.0), Arg(&_d3, 23.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 33.0), Arg(&__d2, 24.0), Arg(&__d3, 23.0), radii);
         }
         else if (body_value == 2000433)
         {
             //
             // Eros.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 17.0), Arg(&_d2, 5.5), Arg(&_d3, 5.5), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 17.0), Arg(&__d2, 5.5), Arg(&__d3, 5.5), radii);
         }
         else if (body_value == 2000511)
         {
             //
             // Davida.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 180.0), Arg(&_d2, 147.0), Arg(&_d3, 127.0), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 180.0), Arg(&__d2, 147.0), Arg(&__d3, 127.0), radii);
         }
         else if (body_value == 2002867)
         {
             //
             // Steins.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 3.24), Arg(&_d2, 2.73), Arg(&_d3, 2.04), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 3.24), Arg(&__d2, 2.73), Arg(&__d3, 2.04), radii);
         }
         else if (body_value == 2004179)
         {
             //
             // Toutatis.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 2.13), Arg(&_d2, 1.015), Arg(&_d3, 0.85), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 2.13), Arg(&__d2, 1.015), Arg(&__d3, 0.85), radii);
         }
         else if (body_value == 2025143)
         {
             //
             // Itokawa.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 0.268), Arg(&_d2, 0.147), Arg(&_d3, 0.104), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 0.268), Arg(&__d2, 0.147), Arg(&__d3, 0.104), radii);
         }
         else if (body_value == 2431010)
         {
             //
             // Ida.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 26.8), Arg(&_d2, 12.0), Arg(&_d3, 7.6), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 26.8), Arg(&__d2, 12.0), Arg(&__d3, 7.6), radii);
         }
         else if (body_value == 9511010)
         {
             //
             // Gaspra.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 9.1), Arg(&_d2, 5.2), Arg(&_d3, 4.4), radii);
+            _SpiceLib.VPACK(Arg(&__d1, 9.1), Arg(&__d2, 5.2), Arg(&__d3, 4.4), radii);
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 195736 /* "Body code # was not recognized." */, 31);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, body);
+            _SpiceLib.SETMSG(__text + 195736 /* "Body code # was not recognized." */, 31);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, body);
             body_value = *body;
-            _SpiceLib.SIGERR(_text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 195792 /* "T_PCKRAD" */, 8);
+            _SpiceLib.SIGERR(__text + 195768 /* "SPICE(INVALIDBODYCODE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 195792 /* "T_PCKRAD" */, 8);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 195792 /* "T_PCKRAD" */, 8);
+        _SpiceLib.CHKOUT(__text + 195792 /* "T_PCKRAD" */, 8);
         return;
     }
 }

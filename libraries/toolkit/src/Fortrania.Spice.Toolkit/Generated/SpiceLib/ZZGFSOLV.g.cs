@@ -425,7 +425,7 @@ public unsafe partial class SpiceLib
         // case the user should use the default GFREFN function.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxloop = 1000;
         double begin = 0;
         double curtim = 0;
@@ -444,16 +444,16 @@ public unsafe partial class SpiceLib
         int savst = 0;
         int l1 = 0;
         int l2 = 0;
-        byte* _locals = _region.Start + 1000;
+        byte* __locals = _region.Start + 1000;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* contxt = _locals;
+        byte* contxt = __locals;
         int nloop = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bail_value = *bail;
         int cstep_value = *cstep;
@@ -469,18 +469,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+        _CHKIN_core(__text + 211832 /* "ZZGFSOLV" */, 8);
 
         //
         // Check the convergence tolerance.
         //
         if (tol_value <= 0.0)
         {
-            SETMSG(_text + 70056 /* "Tolerance must be positive but was #." */, 37);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tol);
+            SETMSG(__text + 70056 /* "Tolerance must be positive but was #." */, 37);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tol);
             tol_value = *tol;
-            SIGERR(_text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
-            _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+            SIGERR(__text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
+            _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
             return;
         }
 
@@ -490,9 +490,9 @@ public unsafe partial class SpiceLib
         //
         if (*start > finish_value)
         {
-            SETMSG(_text + 211848 /* "Bad time interval result, START > FINISH." */, 41);
-            SIGERR(_text + 211896 /* "SPICE(BADTIMECASE)" */, 18);
-            _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+            SETMSG(__text + 211848 /* "Bad time interval result, START > FINISH." */, 41);
+            SIGERR(__text + 211896 /* "SPICE(BADTIMECASE)" */, 18);
+            _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
             return;
         }
 
@@ -539,7 +539,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+            _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
             return;
         }
 
@@ -591,7 +591,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                    _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                     return;
                 }
             }
@@ -611,7 +611,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                 return;
             }
 
@@ -629,7 +629,7 @@ public unsafe partial class SpiceLib
                 {
                     if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
-                        _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                        _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                         return;
                     }
                 }
@@ -668,7 +668,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                        _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                         return;
                     }
                 }
@@ -683,7 +683,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                    _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                     return;
                 }
 
@@ -727,9 +727,9 @@ public unsafe partial class SpiceLib
 
                 if (t1 > t2)
                 {
-                    SETMSG(_text + 211920 /* "Bad time interval result, T1 > T2." */, 34);
-                    SIGERR(_text + 211896 /* "SPICE(BADTIMECASE)" */, 18);
-                    _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                    SETMSG(__text + 211920 /* "Bad time interval result, T1 > T2." */, 34);
+                    SIGERR(__text + 211896 /* "SPICE(BADTIMECASE)" */, 18);
+                    _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                     return;
                 }
 
@@ -747,7 +747,7 @@ public unsafe partial class SpiceLib
                 // to the next.
                 //
                 prvdif = DPMAX();
-                diff = TOUCHD(Arg(&_d1, Math.Abs(t2 - t1)));
+                diff = TOUCHD(Arg(&__d1, Math.Abs(t2 - t1)));
                 nloop = 0;
 
                 while ((diff > tol_value) && (diff < prvdif))
@@ -765,12 +765,12 @@ public unsafe partial class SpiceLib
                     //
                     if (nloop >= mxloop)
                     {
-                        SETMSG(_text + 211960 /* "Loop run exceeds maximum loop count. Unable to converge to TOL value #1 within MXLOOP value #2 iterations." */, 106);
-                        _ERRDP_core(_text + 24184 /* "#1" */, 2, tol);
+                        SETMSG(__text + 211960 /* "Loop run exceeds maximum loop count. Unable to converge to TOL value #1 within MXLOOP value #2 iterations." */, 106);
+                        _ERRDP_core(__text + 24184 /* "#1" */, 2, tol);
                         tol_value = *tol;
-                        _ERRINT_core(_text + 24192 /* "#2" */, 2, Arg(&_i1, mxloop));
-                        SIGERR(_text + 212072 /* "SPICE(NOCONVERG)" */, 16);
-                        _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                        _ERRINT_core(__text + 24192 /* "#2" */, 2, Arg(&__i1, mxloop));
+                        SIGERR(__text + 212072 /* "SPICE(NOCONVERG)" */, 16);
+                        _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                         return;
                     }
 
@@ -778,7 +778,7 @@ public unsafe partial class SpiceLib
                     {
                         if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                         {
-                            _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                            _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                             return;
                         }
                     }
@@ -796,7 +796,7 @@ public unsafe partial class SpiceLib
                     //
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+                        _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
                         return;
                     }
 
@@ -844,14 +844,14 @@ public unsafe partial class SpiceLib
                     // test.
                     //
                     prvdif = diff;
-                    diff = TOUCHD(Arg(&_d1, Math.Abs(t2 - t1)));
+                    diff = TOUCHD(Arg(&__d1, Math.Abs(t2 - t1)));
                 }
 
                 //
                 // Let TRNSTN be the midpoint of [T1, T2].  Record this
                 // time as marking the transition from STATE1 to STATE2.
                 //
-                trnstn = BRCKTD(Arg(&_d1, (t1 + t2) * 0.5), &t1, &t2);
+                trnstn = BRCKTD(Arg(&__d1, (t1 + t2) * 0.5), &t1, &t2);
 
                 //
                 // In state-of-interest or not?
@@ -871,7 +871,7 @@ public unsafe partial class SpiceLib
                     // to the result window.
                     //
 
-                    Assign(contxt, 256, _text + 212096 /* "Adding interval [BEGIN,TRNSTN] to RESULT. TRNSTN represents time of passage out of the state-of-interest." */, 105);
+                    Assign(contxt, 256, __text + 212096 /* "Adding interval [BEGIN,TRNSTN] to RESULT. TRNSTN represents time of passage out of the state-of-interest." */, 105);
 
                     _ZZWNINSD_core(&begin, &trnstn, contxt, 256, result);
                 }
@@ -915,7 +915,7 @@ public unsafe partial class SpiceLib
             // Add an interval starting at BEGIN and ending at FINISH to the
             // window.
             //
-            Assign(contxt, 256, _text + 212208 /* "Adding interval [BEGIN,FINISH] to RESULT. FINISH represents end of the search interval." */, 87);
+            Assign(contxt, 256, __text + 212208 /* "Adding interval [BEGIN,FINISH] to RESULT. FINISH represents end of the search interval." */, 87);
 
             _ZZWNINSD_core(&begin, finish, contxt, 256, result);
             finish_value = *finish;
@@ -936,7 +936,7 @@ public unsafe partial class SpiceLib
         //
         // Check-out then return.
         //
-        _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
+        _CHKOUT_core(__text + 211832 /* "ZZGFSOLV" */, 8);
         return;
     }
 
@@ -944,14 +944,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSOLV_scoped(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
         // ZZGFSOLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSOLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

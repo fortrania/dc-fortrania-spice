@@ -282,7 +282,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
 
         //
@@ -294,7 +294,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 58936 /* "TXTOPS" */, 6);
+            _SpiceLib.CHKIN(__text + 58936 /* "TXTOPS" */, 6);
         }
 
         _SpiceLib.GETLUN(unit);
@@ -303,14 +303,14 @@ public unsafe partial class Support
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 58944 /* "Could not scratch file. IOSTAT was #. " */, 38);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
-            _SpiceLib.CHKOUT(_text + 58936 /* "TXTOPS" */, 6);
+            _SpiceLib.SETMSG(__text + 58944 /* "Could not scratch file. IOSTAT was #. " */, 38);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 5488 /* "SPICE(FILEOPENFAILED)" */, 21);
+            _SpiceLib.CHKOUT(__text + 58936 /* "TXTOPS" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 58936 /* "TXTOPS" */, 6);
+        _SpiceLib.CHKOUT(__text + 58936 /* "TXTOPS" */, 6);
         return;
     }
 }

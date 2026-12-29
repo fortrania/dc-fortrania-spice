@@ -295,20 +295,20 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nn = 0;
         int ln = 0;
         int nm = 0;
         int lm = 0;
         int direct = 0;
         int extra = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* dir = _locals;
+        byte* dir = __locals;
         int begsub = 0;
         int nsub = 0;
         int i = 0;
@@ -418,7 +418,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 132008 /* "SWAPAC" */, 6);
+            _CHKIN_core(__text + 132008 /* "SWAPAC" */, 6);
         }
 
         //
@@ -426,38 +426,38 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 0)
         {
-            SETMSG(_text + 132016 /* "Number of elements in the first group is *." */, 43);
-            _ERRINT_core(_text + 600 /* "*" */, 1, n);
+            SETMSG(__text + 132016 /* "Number of elements in the first group is *." */, 43);
+            _ERRINT_core(__text + 600 /* "*" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 132008 /* "SWAPAC" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 132008 /* "SWAPAC" */, 6);
             return;
         }
         else if (m_value < 0)
         {
-            SETMSG(_text + 132064 /* "Number of elements in the second group is *." */, 44);
-            _ERRINT_core(_text + 600 /* "*" */, 1, m);
+            SETMSG(__text + 132064 /* "Number of elements in the second group is *." */, 44);
+            _ERRINT_core(__text + 600 /* "*" */, 1, m);
             m_value = *m;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 132008 /* "SWAPAC" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 132008 /* "SWAPAC" */, 6);
             return;
         }
         else if (locn_value < 1)
         {
-            SETMSG(_text + 132112 /* "Location of the first group is *." */, 33);
-            _ERRINT_core(_text + 600 /* "*" */, 1, locn);
+            SETMSG(__text + 132112 /* "Location of the first group is *." */, 33);
+            _ERRINT_core(__text + 600 /* "*" */, 1, locn);
             locn_value = *locn;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 132008 /* "SWAPAC" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 132008 /* "SWAPAC" */, 6);
             return;
         }
         else if (locm_value < 1)
         {
-            SETMSG(_text + 132152 /* "Location of the second group is *." */, 34);
-            _ERRINT_core(_text + 600 /* "*" */, 1, locm);
+            SETMSG(__text + 132152 /* "Location of the second group is *." */, 34);
+            _ERRINT_core(__text + 600 /* "*" */, 1, locm);
             locm_value = *locm;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 132008 /* "SWAPAC" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 132008 /* "SWAPAC" */, 6);
             return;
         }
 
@@ -484,9 +484,9 @@ public unsafe partial class SpiceLib
         //
         if (lm < ln + nn)
         {
-            SETMSG(_text + 132192 /* "Elements to be swapped are not distinct." */, 40);
-            SIGERR(_text + 58792 /* "SPICE(NOTDISTINCT)" */, 18);
-            _CHKOUT_core(_text + 132008 /* "SWAPAC" */, 6);
+            SETMSG(__text + 132192 /* "Elements to be swapped are not distinct." */, 40);
+            SIGERR(__text + 58792 /* "SPICE(NOTDISTINCT)" */, 18);
+            _CHKOUT_core(__text + 132008 /* "SWAPAC" */, 6);
             return;
         }
 
@@ -495,8 +495,8 @@ public unsafe partial class SpiceLib
         //
         direct = Math.Min(nn, nm);
 
-        int _last1 = direct - 1;
-        for (i = 0; i <= _last1; i += 1)
+        int __last1 = direct - 1;
+        for (i = 0; i <= __last1; i += 1)
         {
             _SWAPC_core(array + (ln + i - 1) * array_len, array_len, array + (lm + i - 1) * array_len, array_len);
         }
@@ -523,7 +523,7 @@ public unsafe partial class SpiceLib
             _CYACIP_core(&nsub, dir, 1, &extra, array + (begsub - 1) * array_len, array_len);
         }
 
-        _CHKOUT_core(_text + 132008 /* "SWAPAC" */, 6);
+        _CHKOUT_core(__text + 132008 /* "SWAPAC" */, 6);
         return;
     }
 
@@ -531,14 +531,14 @@ public unsafe partial class SpiceLib
     private void _SWAPAC_scoped(int* n, int* locn, int* m, int* locm, byte* array, int array_len)
     {
         // SWAPAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SWAPAC_core(n, locn, m, locm, array, array_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

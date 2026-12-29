@@ -33,26 +33,26 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_AZLCPV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(264);
-        byte* abcorr = _state + 0;
-        int* azccw = (int*)(_state + 228);
-        int* elplsz = (int*)(_state + 244);
-        Assign(abcorr, 25, _text + 4184 /* " nOne" */, 5);
-        Assign(abcorr + 25, 25, _text + 4192 /* " lT" */, 3);
-        Assign(abcorr + 50, 25, _text + 4200 /* " xlT" */, 4);
-        Assign(abcorr + 75, 25, _text + 4208 /* "  Cn" */, 4);
-        Assign(abcorr + 100, 25, _text + 4216 /* "  xCn" */, 5);
-        Assign(abcorr + 125, 25, _text + 4224 /* " Lt + s" */, 7);
-        Assign(abcorr + 150, 25, _text + 4232 /* " XLt + s" */, 8);
-        Assign(abcorr + 175, 25, _text + 4248 /* "cN + S" */, 6);
-        Assign(abcorr + 200, 25, _text + 4256 /* "XcN + S" */, 7);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(264);
+        byte* abcorr = __state + 0;
+        int* azccw = (int*)(__state + 228);
+        int* elplsz = (int*)(__state + 244);
+        Assign(abcorr, 25, __text + 4184 /* " nOne" */, 5);
+        Assign(abcorr + 25, 25, __text + 4192 /* " lT" */, 3);
+        Assign(abcorr + 50, 25, __text + 4200 /* " xlT" */, 4);
+        Assign(abcorr + 75, 25, __text + 4208 /* "  Cn" */, 4);
+        Assign(abcorr + 100, 25, __text + 4216 /* "  xCn" */, 5);
+        Assign(abcorr + 125, 25, __text + 4224 /* " Lt + s" */, 7);
+        Assign(abcorr + 150, 25, __text + 4232 /* " XLt + s" */, 8);
+        Assign(abcorr + 175, 25, __text + 4248 /* "cN + S" */, 6);
+        Assign(abcorr + 200, 25, __text + 4256 /* "XcN + S" */, 7);
         azccw[0] = 1;
         elplsz[0] = 1;
         azccw[1] = 1;
         elplsz[2] = 1;
-        _state_F_AZLCPV = _state;
-        return _state;
+        _state_F_AZLCPV = __state;
+        return __state;
     }
 
     // $Procedure F_AZLCPV ( Test AZ/EL constant position/velocity routines )
@@ -200,57 +200,57 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlines = 12;
         const int ncorr = 9;
         const int nflags = 4;
         const int ntimes = 5;
         const double tight = 1E-12;
         const double med = 1E-10;
-        byte* _state = _state_F_AZLCPV;
-        if (_state == null)
+        byte* __state = _state_F_AZLCPV;
+        if (__state == null)
         {
-            _state = _load_F_AZLCPV();
+            __state = _load_F_AZLCPV();
         }
-        byte* abcorr = _state + 0;
-        int* azccw = (int*)(_state + 228);
-        int* elplsz = (int*)(_state + 244);
-        byte* _locals = _region.Start + 1024;
+        byte* abcorr = __state + 0;
+        int* azccw = (int*)(__state + 228);
+        int* elplsz = (int*)(__state + 244);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2808];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2808];
+            __locals = __onStack;
         }
-        byte* corr = _locals + 512;
-        byte* frame = _locals + 537;
-        byte* method = _locals + 569;
-        byte* obsctr = _locals + 578;
-        byte* obsref = _locals + 614;
-        byte* segid = _locals + 646;
-        byte* target = _locals + 686;
-        byte* text = _locals + 722;
-        byte* title = _locals + 2642;
-        double* azlsta = (double*)_locals;
-        double* badpos = (double*)(_locals + 48);
-        double* dvals = (double*)(_locals + 72);
+        byte* corr = __locals + 512;
+        byte* frame = __locals + 537;
+        byte* method = __locals + 569;
+        byte* obsctr = __locals + 578;
+        byte* obsref = __locals + 614;
+        byte* segid = __locals + 646;
+        byte* target = __locals + 686;
+        byte* text = __locals + 722;
+        byte* title = __locals + 2642;
+        double* azlsta = (double*)__locals;
+        double* badpos = (double*)(__locals + 48);
+        double* dvals = (double*)(__locals + 72);
         double epoch1 = 0;
-        double* eradi = (double*)(_locals + 104);
+        double* eradi = (double*)(__locals + 104);
         double et = 0;
         double first = 0;
-        double* jacobi = (double*)(_locals + 128);
+        double* jacobi = (double*)(__locals + 128);
         double last = 0;
         double lat = 0;
         double lon = 0;
         double lt = 0;
-        double* obspos = (double*)(_locals + 200);
-        double* radii = (double*)(_locals + 224);
-        double* state = (double*)(_locals + 248);
-        double* state0 = (double*)(_locals + 296);
-        double* states = (double*)(_locals + 344);
+        double* obspos = (double*)(__locals + 200);
+        double* radii = (double*)(__locals + 224);
+        double* state = (double*)(__locals + 248);
+        double* state0 = (double*)(__locals + 296);
+        double* states = (double*)(__locals + 344);
         double step = 0;
-        double* tmpvec = (double*)(_locals + 440);
+        double* tmpvec = (double*)(__locals + 440);
         double xlt = 0;
-        double* xstate = (double*)(_locals + 464);
+        double* xstate = (double*)(__locals + 464);
         int ctrcde = 0;
         int coridx = 0;
         int degree = 0;
@@ -264,14 +264,14 @@ public unsafe partial class TSpiceMain
         int azflag = 0;
         int elflag = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 4264 /* "F_AZLCPV" */, 8);
+        _TestUtil.TOPEN(__text + 4264 /* "F_AZLCPV" */, 8);
 
         //
         // *****************************************************************
@@ -282,18 +282,18 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 4280 /* "Create generic test kernels." */, 28);
+        _TestUtil.TCASE(__text + 4280 /* "Create generic test kernels." */, 28);
 
         //
         // TSTSPK will remove any file named GENSPK from the current
         // environment and register it so that it gets deleted once this
         // test family is finished.
         //
-        _TestUtil._TSTSPK_core(_text + 4312 /* GENSPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 4312 /* GENSPK = "test.bsp" */, 8, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TSTPCK(_text + 4328 /* GENPCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 4328 /* GENPCK = "test.tpc" */, 8, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // *****************************************************************
@@ -304,7 +304,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 4344 /* "Create a fixed-point SPK and local topocentric frame at that point for AZLCPO testing." */, 86);
+        _TestUtil.TCASE(__text + 4344 /* "Create a fixed-point SPK and local topocentric frame at that point for AZLCPO testing." */, 86);
 
         //
         // Create pinpoint-style SPK file containing data for
@@ -317,36 +317,36 @@ public unsafe partial class TSpiceMain
         lat = _SpiceLib.RPD() * 30.0;
 
         _SpiceLib.SRFREC(&ctrcde, &lon, &lat, state0);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), &state0[3]);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), &state0[3]);
 
-        _TestUtil.KILFIL(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.KILFIL(__text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKOPN(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19, _text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19, Arg(&_i1, 0), &fixhan);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SPKOPN(__text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19, __text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19, Arg(&__i1, 0), &fixhan);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         srfcde = 777;
-        Assign(frame, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(frame, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         first = -(10 * _SpiceLib.JYEAR());
         last = 10 * _SpiceLib.JYEAR();
-        Assign(segid, 40, _text + 4472 /* "Surface object, constant position." */, 34);
+        Assign(segid, 40, __text + 4472 /* "Surface object, constant position." */, 34);
         degree = 1;
         n = 2;
         epoch1 = first;
         step = last - first;
         last = Math.Min(last, step);
 
-        _SpiceLib.MOVED(state0, Arg(&_i1, 6), &states[0]);
-        _SpiceLib.MOVED(state0, Arg(&_i1, 6), &states[6]);
+        _SpiceLib.MOVED(state0, Arg(&__i1, 6), &states[0]);
+        _SpiceLib.MOVED(state0, Arg(&__i1, 6), &states[6]);
 
         _SpiceLib.SPKW08(&fixhan, &srfcde, &ctrcde, frame, 32, &first, &last, segid, 40, &degree, &n, states, &epoch1, &step);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKCLS(&fixhan);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the topocentric frames centered at the fixed
@@ -357,41 +357,41 @@ public unsafe partial class TSpiceMain
         //
         //   -  The X axis of this frame points North.
         //
-        Assign(text, 160, _text + 4512 /* "FRAME_777_TOPO           =  1000777" */, 35);
-        Assign(text + 1 * 160, 160, _text + 4552 /* "FRAME_1000777_NAME       =  '777_TOPO'" */, 38);
-        Assign(text + 2 * 160, 160, _text + 4592 /* "FRAME_1000777_CLASS      =  4" */, 29);
-        Assign(text + 3 * 160, 160, _text + 4624 /* "FRAME_1000777_CLASS_ID   =  1000777" */, 35);
-        Assign(text + 4 * 160, 160, _text + 4664 /* "FRAME_1000777_CENTER     =  777" */, 31);
-        Assign(text + 5 * 160, 160, _text + 4696 /* "TKFRAME_1000777_RELATIVE =  'IAU_EARTH'" */, 39);
-        Assign(text + 6 * 160, 160, _text + 4736 /* "TKFRAME_1000777_SPEC     =  'ANGLES'" */, 36);
-        Assign(text + 7 * 160, 160, _text + 4776 /* "TKFRAME_1000777_UNITS    =  'DEGREES'" */, 37);
-        Assign(text + 8 * 160, 160, _text + 4816 /* "TKFRAME_1000777_AXES     =  ( 3, 2, 3 )" */, 39);
-        Assign(text + 9 * 160, 160, _text + 4856 /* "TKFRAME_1000777_ANGLES   =  (  -60.0000000000000," */, 49);
-        Assign(text + 10 * 160, 160, _text + 4912 /* "                               -59.8330346084233," */, 49);
-        Assign(text + 11 * 160, 160, _text + 4968 /* "                               180.0000000000000 )" */, 50);
+        Assign(text, 160, __text + 4512 /* "FRAME_777_TOPO           =  1000777" */, 35);
+        Assign(text + 1 * 160, 160, __text + 4552 /* "FRAME_1000777_NAME       =  '777_TOPO'" */, 38);
+        Assign(text + 2 * 160, 160, __text + 4592 /* "FRAME_1000777_CLASS      =  4" */, 29);
+        Assign(text + 3 * 160, 160, __text + 4624 /* "FRAME_1000777_CLASS_ID   =  1000777" */, 35);
+        Assign(text + 4 * 160, 160, __text + 4664 /* "FRAME_1000777_CENTER     =  777" */, 31);
+        Assign(text + 5 * 160, 160, __text + 4696 /* "TKFRAME_1000777_RELATIVE =  'IAU_EARTH'" */, 39);
+        Assign(text + 6 * 160, 160, __text + 4736 /* "TKFRAME_1000777_SPEC     =  'ANGLES'" */, 36);
+        Assign(text + 7 * 160, 160, __text + 4776 /* "TKFRAME_1000777_UNITS    =  'DEGREES'" */, 37);
+        Assign(text + 8 * 160, 160, __text + 4816 /* "TKFRAME_1000777_AXES     =  ( 3, 2, 3 )" */, 39);
+        Assign(text + 9 * 160, 160, __text + 4856 /* "TKFRAME_1000777_ANGLES   =  (  -60.0000000000000," */, 49);
+        Assign(text + 10 * 160, 160, __text + 4912 /* "                               -59.8330346084233," */, 49);
+        Assign(text + 11 * 160, 160, __text + 4968 /* "                               180.0000000000000 )" */, 50);
 
         //
         // Load the SPK and the topocentric frames.
         //
-        _SpiceLib.FURNSH(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.LMPOOL(text, 160, Arg(&_i1, nlines));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.LMPOOL(text, 160, Arg(&__i1, nlines));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
 
         srfcde = 777;
-        Assign(frame, 32, _text + 5040 /* "777_TOPO" */, 8);
+        Assign(frame, 32, __text + 5040 /* "777_TOPO" */, 8);
 
         trgcde = 301;
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
 
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         //
         // Loop through the different aberration corrections, the different
@@ -405,16 +405,16 @@ public unsafe partial class TSpiceMain
                 {
                     et = (timidx - 10) * _SpiceLib.JYEAR();
 
-                    Assign(title, 160, _text + 5072 /* "AZLCPO: Abcorr = #; ET = #; AZCCW = #; ELPLSZ = #." */, 50);
+                    Assign(title, 160, __text + 5072 /* "AZLCPO: Abcorr = #; ET = #; AZCCW = #; ELPLSZ = #." */, 50);
 
-                    _SpiceLib.REPMC(title, 160, _text + 1000 /* "#" */, 1, abcorr + (coridx - 1) * 25, 25, title, 160);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _SpiceLib.REPMD(title, 160, _text + 1000 /* "#" */, 1, &et, Arg(&_i1, 14), title, 160);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _SpiceLib.REPML(title, 160, _text + 1000 /* "#" */, 1, &azccw[flgidx - 1], _text + 3416 /* "C" */, 1, title, 160);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                    _SpiceLib.REPML(title, 160, _text + 1000 /* "#" */, 1, &elplsz[flgidx - 1], _text + 3416 /* "C" */, 1, title, 160);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMC(title, 160, __text + 1000 /* "#" */, 1, abcorr + (coridx - 1) * 25, 25, title, 160);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPMD(title, 160, __text + 1000 /* "#" */, 1, &et, Arg(&__i1, 14), title, 160);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPML(title, 160, __text + 1000 /* "#" */, 1, &azccw[flgidx - 1], __text + 3416 /* "C" */, 1, title, 160);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                    _SpiceLib.REPML(title, 160, __text + 1000 /* "#" */, 1, &elplsz[flgidx - 1], __text + 3416 /* "C" */, 1, title, 160);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _TestUtil.TCASE(title, 160);
 
@@ -424,34 +424,34 @@ public unsafe partial class TSpiceMain
                     // SPK and the frame within the kernel pool.
                     //
                     _SpiceLib.SPKEZ(&trgcde, &et, frame, 32, abcorr + (coridx - 1) * 25, 25, &srfcde, xstate, &xlt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Get the same information in azimuth/elevation coordinates
                     // using AZLCPO
                     //
                     _SpiceLib.AZLCPO(method, 9, target, 36, &et, abcorr + (coridx - 1) * 25, 25, &azccw[flgidx - 1], &elplsz[flgidx - 1], state0, obsctr, 36, obsref, 32, azlsta, &lt);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Convert azimuth/elevation to rectangular coordinates.
                     //
                     _SpiceLib.AZLREC(&azlsta[0], &azlsta[1], &azlsta[2], &azccw[flgidx - 1], &elplsz[flgidx - 1], state);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.DRDAZL(&azlsta[0], &azlsta[1], &azlsta[2], &azccw[flgidx - 1], &elplsz[flgidx - 1], jacobi);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.MXV(jacobi, &azlsta[3], &state[3]);
 
                     //
                     // Compare the results.
                     //
-                    _TestUtil._CHCKAD_core(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKAD_core(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-                    _TestUtil._CHCKAD_core(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, med), ok);
+                    _TestUtil._CHCKAD_core(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, med), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(__text + 5160 /* "Light time" */, 10, &lt, __text + 3440 /* "~/" */, 2, &xlt, Arg(&__d1, tight), ok);
                 }
             }
         }
@@ -462,13 +462,13 @@ public unsafe partial class TSpiceMain
         // Observer position is on the +Z-axis of the body-fixed. Testing of
         // OBSPOS at the center of the OBSCTR body.
         //
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), obspos);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), obspos);
 
         //
         // Loop through the different aberration correction flags and
@@ -478,40 +478,40 @@ public unsafe partial class TSpiceMain
         {
             for (flgidx = 1; flgidx <= nflags; flgidx += 1)
             {
-                Assign(title, 160, _text + 5184 /* "AZLCPO: Abcorr = #; AZCCW = #; ELPLSZ = #. OBSPOS = (0, 0, 0 )" */, 62);
+                Assign(title, 160, __text + 5184 /* "AZLCPO: Abcorr = #; AZCCW = #; ELPLSZ = #. OBSPOS = (0, 0, 0 )" */, 62);
 
-                _SpiceLib.REPMC(title, 160, _text + 1000 /* "#" */, 1, abcorr + (coridx - 1) * 25, 25, title, 160);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.REPML(title, 160, _text + 1000 /* "#" */, 1, &azccw[flgidx - 1], _text + 3416 /* "C" */, 1, title, 160);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.REPML(title, 160, _text + 1000 /* "#" */, 1, &elplsz[flgidx - 1], _text + 3416 /* "C" */, 1, title, 160);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMC(title, 160, __text + 1000 /* "#" */, 1, abcorr + (coridx - 1) * 25, 25, title, 160);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPML(title, 160, __text + 1000 /* "#" */, 1, &azccw[flgidx - 1], __text + 3416 /* "C" */, 1, title, 160);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPML(title, 160, __text + 1000 /* "#" */, 1, &elplsz[flgidx - 1], __text + 3416 /* "C" */, 1, title, 160);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _TestUtil.TCASE(title, 160);
 
                 _SpiceLib.SPKEZR(target, 36, &et, obsref, 32, abcorr + (coridx - 1) * 25, 25, obsctr, 36, xstate, &xlt);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.AZLCPO(method, 9, target, 36, &et, abcorr + (coridx - 1) * 25, 25, &azccw[flgidx - 1], &elplsz[flgidx - 1], obspos, obsctr, 36, obsref, 32, azlsta, &lt);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Convert azimuth/elevation to rectangular coordinates.
                 //
                 _SpiceLib.AZLREC(&azlsta[0], &azlsta[1], &azlsta[2], &azccw[flgidx - 1], &elplsz[flgidx - 1], state);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.DRDAZL(&azlsta[0], &azlsta[1], &azlsta[2], &azccw[flgidx - 1], &elplsz[flgidx - 1], jacobi);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.MXV(jacobi, &azlsta[3], &state[3]);
 
                 //
                 // Compare the results.
                 //
-                _TestUtil._CHCKAD_core(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil._CHCKAD_core(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-                _TestUtil._CHCKAD_core(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, med), ok);
+                _TestUtil._CHCKAD_core(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, med), ok);
 
                 // CALL CHCKSD ( 'Light time', LT, '~/', XLT,  TIGHT, OK )
             }
@@ -523,12 +523,12 @@ public unsafe partial class TSpiceMain
         // Observer position is on the -Z-axis of the body-fixed. Testing of
         // OBSPOS very close (~10e-15) to the center of the OBSCTR body.
         //
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         obspos[2] = -1E-15;
 
@@ -540,48 +540,48 @@ public unsafe partial class TSpiceMain
         {
             for (flgidx = 1; flgidx <= nflags; flgidx += 1)
             {
-                Assign(title, 160, _text + 5256 /* "AZLCPO: Abcorr = #; AZCCW = #; ELPLSZ = #. OBSPOS = (0, 0, -10e-15 )" */, 68);
+                Assign(title, 160, __text + 5256 /* "AZLCPO: Abcorr = #; AZCCW = #; ELPLSZ = #. OBSPOS = (0, 0, -10e-15 )" */, 68);
 
-                _SpiceLib.REPMC(title, 160, _text + 1000 /* "#" */, 1, abcorr + (coridx - 1) * 25, 25, title, 160);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.REPML(title, 160, _text + 1000 /* "#" */, 1, &azccw[flgidx - 1], _text + 3416 /* "C" */, 1, title, 160);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _SpiceLib.REPML(title, 160, _text + 1000 /* "#" */, 1, &elplsz[flgidx - 1], _text + 3416 /* "C" */, 1, title, 160);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPMC(title, 160, __text + 1000 /* "#" */, 1, abcorr + (coridx - 1) * 25, 25, title, 160);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPML(title, 160, __text + 1000 /* "#" */, 1, &azccw[flgidx - 1], __text + 3416 /* "C" */, 1, title, 160);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _SpiceLib.REPML(title, 160, __text + 1000 /* "#" */, 1, &elplsz[flgidx - 1], __text + 3416 /* "C" */, 1, title, 160);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _TestUtil.TCASE(title, 160);
 
                 _SpiceLib.SPKEZR(target, 36, &et, obsref, 32, abcorr + (coridx - 1) * 25, 25, obsctr, 36, xstate, &xlt);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Rotate XSTATE 180 degrees about IAU_EARTH +X axis
                 //
-                _SpiceLib.ROTVEC(xstate, Arg(&_d1, _SpiceLib.PI()), Arg(&_i1, 1), tmpvec);
+                _SpiceLib.ROTVEC(xstate, Arg(&__d1, _SpiceLib.PI()), Arg(&__i1, 1), tmpvec);
                 _SpiceLib.VEQU(tmpvec, xstate);
-                _SpiceLib.ROTVEC(&xstate[3], Arg(&_d1, _SpiceLib.PI()), Arg(&_i1, 1), tmpvec);
+                _SpiceLib.ROTVEC(&xstate[3], Arg(&__d1, _SpiceLib.PI()), Arg(&__i1, 1), tmpvec);
                 _SpiceLib.VEQU(tmpvec, &xstate[3]);
 
                 _SpiceLib.AZLCPO(method, 9, target, 36, &et, abcorr + (coridx - 1) * 25, 25, &azccw[flgidx - 1], &elplsz[flgidx - 1], obspos, obsctr, 36, obsref, 32, azlsta, &lt);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 //
                 // Convert azimuth/elevation to rectangular coordinates.
                 //
                 _SpiceLib.AZLREC(&azlsta[0], &azlsta[1], &azlsta[2], &azccw[flgidx - 1], &elplsz[flgidx - 1], state);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.DRDAZL(&azlsta[0], &azlsta[1], &azlsta[2], &azccw[flgidx - 1], &elplsz[flgidx - 1], jacobi);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.MXV(jacobi, &azlsta[3], &state[3]);
 
                 //
                 // Compare the results.
                 //
-                _TestUtil._CHCKAD_core(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil._CHCKAD_core(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-                _TestUtil._CHCKAD_core(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, med), ok);
+                _TestUtil._CHCKAD_core(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, med), ok);
 
                 // CALL CHCKSD ( 'Light time', LT, '~/', XLT,  TIGHT, OK )
             }
@@ -596,74 +596,74 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5328 /* "AZLCPO error case: bad computation method." */, 42);
+        _TestUtil.TCASE(__text + 5328 /* "AZLCPO error case: bad computation method." */, 42);
 
-        Assign(method, 9, _text + 5376 /* "XYZ" */, 3);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5376 /* "XYZ" */, 3);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5408 /* "AZLCPO error case: bad center name." */, 35);
+        _TestUtil.TCASE(__text + 5408 /* "AZLCPO error case: bad center name." */, 35);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5376 /* "XYZ" */, 3);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5376 /* "XYZ" */, 3);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5472 /* "AZLCPO error case: bad reference frame name." */, 44);
+        _TestUtil.TCASE(__text + 5472 /* "AZLCPO error case: bad reference frame name." */, 44);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 5520 /* "IAU_FRAME" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 5520 /* "IAU_FRAME" */, 9);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5560 /* "AZLCPO error case: frame center is not observer's center of motion." */, 67);
+        _TestUtil.TCASE(__text + 5560 /* "AZLCPO error case: frame center is not observer's center of motion." */, 67);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 5632 /* "IAU_SATURN" */, 10);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 5632 /* "IAU_SATURN" */, 10);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
@@ -672,159 +672,159 @@ public unsafe partial class TSpiceMain
         // not be within the test PCK. Integer numbers should pass the "bad
         // center name" test.
         //
-        _TestUtil.TCASE(_text + 5672 /* "AZLCPO error case: radii not present in kernel pool." */, 52);
+        _TestUtil.TCASE(__text + 5672 /* "AZLCPO error case: radii not present in kernel pool." */, 52);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5728 /* "399" */, 3);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5728 /* "399" */, 3);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         //
         // Save the values of the Earth's radii to restore them later on,
         // and delete them from the kernel pool. These values will be
         // restored once we are done with the "bad radii" error cases.
         //
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), &n, eradi, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 3), &n, eradi, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5784 /* "AZLCPO error case: fewer than 3 radii present in kernel pool." */, 61);
+        _TestUtil.TCASE(__text + 5784 /* "AZLCPO error case: fewer than 3 radii present in kernel pool." */, 61);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5848 /* "earth" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5848 /* "earth" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         radii[0] = 3650.0;
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5880 /* "AZLCPO error case: more than 3 radii present in kernel pool." */, 60);
+        _TestUtil.TCASE(__text + 5880 /* "AZLCPO error case: more than 3 radii present in kernel pool." */, 60);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5848 /* "earth" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5848 /* "earth" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         radii[0] = 3650.0;
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FILLD(Arg(&_d1, 1.0), Arg(&_i1, 4), dvals);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FILLD(Arg(&__d1, 1.0), Arg(&__i1, 4), dvals);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 4), dvals);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 4), dvals);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 5968 /* "AZLCPO error case: non-positive radii present in kernel pool." */, 61);
+        _TestUtil.TCASE(__text + 5968 /* "AZLCPO error case: non-positive radii present in kernel pool." */, 61);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 6032 /* "Earth" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 6032 /* "Earth" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         radii[0] = 3650.0;
         radii[1] = 0.0;
         radii[2] = 3650.0;
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6064 /* "AZLCPO error case: ratio of longest to shortest radii present in kernel pool too large." */, 87);
+        _TestUtil.TCASE(__text + 6064 /* "AZLCPO error case: ratio of longest to shortest radii present in kernel pool too large." */, 87);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         radii[0] = _SpiceLib.DPMAX();
         radii[1] = 1.0;
         radii[2] = 3650.0;
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6152 /* "AZLCPO error case: ratio of radii vs. observer position magnitude too large." */, 76);
+        _TestUtil.TCASE(__text + 6152 /* "AZLCPO error case: ratio of radii vs. observer position magnitude too large." */, 76);
 
         //
         // Note: this is an error detected by NEARPT.
         //
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 6232 /* "EaRTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 6232 /* "EaRTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         radii[0] = 10.0;
         radii[1] = 10.0;
@@ -834,75 +834,75 @@ public unsafe partial class TSpiceMain
         badpos[1] = state0[1];
         badpos[2] = state0[2];
 
-        _SpiceLib.DVPOOL(_text + 5736 /* "BODY399_RADII" */, 13);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DVPOOL(__text + 5736 /* "BODY399_RADII" */, 13);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, badpos, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6240 /* "SPICE(INPUTSTOOLARGE)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6264 /* "AZLCPO error case: bad target name." */, 35);
+        _TestUtil.TCASE(__text + 6264 /* "AZLCPO error case: bad target name." */, 35);
 
         //
         // Restore the values of the Earth's radii
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), eradi);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), eradi);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5376 /* "XYZ" */, 3);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5376 /* "XYZ" */, 3);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6304 /* "AZLCPO error case: bad aberration correction." */, 45);
+        _TestUtil.TCASE(__text + 6304 /* "AZLCPO error case: bad aberration correction." */, 45);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 6352 /* "L+S" */, 3);
+        Assign(corr, 25, __text + 6352 /* "L+S" */, 3);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6384 /* "AZLCPO error case: no target data." */, 34);
+        _TestUtil.TCASE(__text + 6384 /* "AZLCPO error case: no target data." */, 34);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 6424 /* "666" */, 3);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 6424 /* "666" */, 3);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(obsctr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
@@ -911,20 +911,20 @@ public unsafe partial class TSpiceMain
         // we need an SPK object that has data in the test PCK, but not in
         // the test SPK: use 'BELINDA'
         //
-        _TestUtil.TCASE(_text + 6456 /* "AZLCPO error case: no observer's center of motion data." */, 55);
+        _TestUtil.TCASE(__text + 6456 /* "AZLCPO error case: no observer's center of motion data." */, 55);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5176 /* "MARS" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 6512 /* "BELINDA" */, 7);
-        Assign(obsref, 32, _text + 6520 /* "IAU_BELINDA" */, 11);
+        Assign(obsctr, 36, __text + 6512 /* "BELINDA" */, 7);
+        Assign(obsref, 32, __text + 6520 /* "IAU_BELINDA" */, 11);
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, state0, obsctr, 36, obsref, 32, azlsta, &lt);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: -------------------------------------------------------
@@ -936,42 +936,42 @@ public unsafe partial class TSpiceMain
         // In order to trigger this error, set the observer on the MOON
         // equator, with Y = 0 and look for the AZ/EL of the Moon's center.
         //
-        _TestUtil.TCASE(_text + 6536 /* "AZLCPO error case: singularity of Jacobian matrix of the transformation from rectangular to AZ/EL." */, 98);
+        _TestUtil.TCASE(__text + 6536 /* "AZLCPO error case: singularity of Jacobian matrix of the transformation from rectangular to AZ/EL." */, 98);
 
-        Assign(method, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         et = 0.0;
-        Assign(corr, 25, _text + 5248 /* "NONE" */, 4);
+        Assign(corr, 25, __text + 5248 /* "NONE" */, 4);
         azflag = 1;
         elflag = 1;
-        Assign(obsctr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(obsref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(obsctr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(obsref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
         obspos[0] = 1737.4;
         obspos[1] = 0.0;
         obspos[2] = 0.0;
 
         _SpiceLib.AZLCPO(method, 9, target, 36, &et, corr, 25, &azflag, &elflag, obspos, obsctr, 36, obsref, 32, azlsta, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 4104 /* "SPICE(POINTONZAXIS)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 6656 /* "Clean up SPK files" */, 18);
+        _TestUtil.TCASE(__text + 6656 /* "Clean up SPK files" */, 18);
 
         //
         // Clean the environment: remove SPK files and clear the kernel
         // pool. Note that GENSPK and GENPCK are supposed to be removed
         // automatically.
         //
-        _SpiceLib.UNLOAD(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.UNLOAD(__text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.KCLEAR();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -981,14 +981,14 @@ public unsafe partial class TSpiceMain
     private void _F_AZLCPV_scoped(int* ok)
     {
         // F_AZLCPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_AZLCPV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

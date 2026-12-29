@@ -207,22 +207,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int cpsize = 1014;
         const int chr = 1;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1024];
+            __locals = __onStack;
         }
-        byte* page = _locals;
+        byte* page = __locals;
         int from = 0;
         int npage = 0;
         int spp = 0;
         int to = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nvals_value = *nvals;
         int l_value = *l;
@@ -238,7 +238,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 197280 /* "ZZEKWPAC" */, 8);
+            _CHKIN_core(__text + 197280 /* "ZZEKWPAC" */, 8);
         }
 
         //
@@ -246,11 +246,11 @@ public unsafe partial class SpiceLib
         //
         if ((l_value < 0) || (l_value > cvals_len) || (l_value > cpsize))
         {
-            SETMSG(_text + 179048 /* "String length # is just plain wrong." */, 36);
-            _ERRINT_core(_text + 992 /* "#" */, 1, l);
+            SETMSG(__text + 179048 /* "String length # is just plain wrong." */, 36);
+            _ERRINT_core(__text + 992 /* "#" */, 1, l);
             l_value = *l;
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 197280 /* "ZZEKWPAC" */, 8);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            _CHKOUT_core(__text + 197280 /* "ZZEKWPAC" */, 8);
             *p = p_value;
             return;
         }
@@ -267,7 +267,7 @@ public unsafe partial class SpiceLib
         npage = (nvals_value + spp - 1) / spp;
 
         *p = p_value;
-        ZZEKACPS(handle, segdsc, Arg(&_i1, chr), &npage, p, @base);
+        ZZEKACPS(handle, segdsc, Arg(&__i1, chr), &npage, p, @base);
         p_value = *p;
 
         //
@@ -276,10 +276,10 @@ public unsafe partial class SpiceLib
         // to.
         //
         to = 1;
-        Assign(page, 1024, _text + 488 /* " " */, 1);
+        Assign(page, 1024, __text + 488 /* " " */, 1);
 
-        int _last1 = nvals_value;
-        for (from = 1; from <= _last1; from += 1)
+        int __last1 = nvals_value;
+        for (from = 1; from <= __last1; from += 1)
         {
             //
             // The Assignment.
@@ -302,7 +302,7 @@ public unsafe partial class SpiceLib
                 // Set the link count.
                 //
                 *p = p_value;
-                ZZEKSLNK(handle, Arg(&_i1, chr), p, Arg(&_i2, (to - l_value) / l_value));
+                ZZEKSLNK(handle, Arg(&__i1, chr), p, Arg(&__i2, (to - l_value) / l_value));
                 p_value = *p;
 
                 //
@@ -313,7 +313,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 197280 /* "ZZEKWPAC" */, 8);
+        _CHKOUT_core(__text + 197280 /* "ZZEKWPAC" */, 8);
         *p = p_value;
         return;
     }
@@ -322,14 +322,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKWPAC_scoped(int* handle, int* segdsc, int* nvals, int* l, byte* cvals, int cvals_len, int* p, int* @base)
     {
         // ZZEKWPAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKWPAC_core(handle, segdsc, nvals, l, cvals, cvals_len, p, @base);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

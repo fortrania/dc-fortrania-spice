@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PUTSMS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(32);
-        byte* savmsg = _state + 0;
-        Assign(savmsg, 25, _text + 488 /* " " */, 1);
-        _state_PUTSMS = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(32);
+        byte* savmsg = __state + 0;
+        Assign(savmsg, 25, __text + 488 /* " " */, 1);
+        _state_PUTSMS = __state;
+        return __state;
     }
 
     // $Procedure PUTSMS ( Store Short Error Message )
@@ -203,12 +203,12 @@ public unsafe partial class SpiceLib
         // Initial values:
         //
 
-        byte* _state = _state_PUTSMS;
-        if (_state == null)
+        byte* __state = _state_PUTSMS;
+        if (__state == null)
         {
-            _state = _load_PUTSMS();
+            __state = _load_PUTSMS();
         }
-        byte* savmsg = _state + 0;
+        byte* savmsg = __state + 0;
 
         //
         // Executable Code:
@@ -221,12 +221,12 @@ public unsafe partial class SpiceLib
     // $Procedure GETSMS ( Get Short Error Message )
     public void GETSMS(byte* msg, int msg_len)
     {
-        byte* _state = _state_PUTSMS;
-        if (_state == null)
+        byte* __state = _state_PUTSMS;
+        if (__state == null)
         {
-            _state = _load_PUTSMS();
+            __state = _load_PUTSMS();
         }
-        byte* savmsg = _state + 0;
+        byte* savmsg = __state + 0;
 
         // $ Abstract
         //

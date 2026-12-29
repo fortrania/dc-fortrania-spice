@@ -159,35 +159,35 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[528];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[528];
+            __locals = __onStack;
         }
-        byte* frame = _locals + 440;
-        byte* segid = _locals + 448;
+        byte* frame = __locals + 440;
+        byte* segid = __locals + 448;
         double et = 0;
         double first = 0;
         double last = 0;
         double j2flg = 0;
         double epoch = 0;
-        double* tp = (double*)_locals;
-        double* pa = (double*)(_locals + 24);
-        double* pv = (double*)(_locals + 48);
+        double* tp = (double*)__locals;
+        double* pa = (double*)(__locals + 24);
+        double* pv = (double*)(__locals + 48);
         double gm = 0;
         double p = 0;
         double ecc = 0;
         double j2 = 0;
         double radius = 0;
-        double* record = (double*)(_locals + 72);
-        double* myrec = (double*)(_locals + 232);
-        double* descr = (double*)(_locals + 360);
-        double* dps = (double*)(_locals + 400);
-        int* nums = (int*)(_locals + 416);
+        double* record = (double*)(__locals + 72);
+        double* myrec = (double*)(__locals + 232);
+        double* descr = (double*)(__locals + 360);
+        double* dps = (double*)(__locals + 400);
+        int* nums = (int*)(__locals + 416);
         int handle = 0;
         int body = 0;
         int center = 0;
@@ -195,16 +195,16 @@ public unsafe partial class TSpiceMain
         int type = 0;
         int spkhan = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        _TestUtil.TOPEN(_text + 359336 /* "F_SPKF15" */, 8);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        _TestUtil.TOPEN(__text + 359336 /* "F_SPKF15" */, 8);
 
         //
         // delete any existing test SPK file.
         //
-        _TestUtil.KILFIL(_text + 359352 /* "t_spkw15.bsp" */, 12);
-        _SpiceLib.SPCOPN(_text + 359352 /* "t_spkw15.bsp" */, 12, _text + 359368 /* "testSPK" */, 7, &handle);
+        _TestUtil.KILFIL(__text + 359352 /* "t_spkw15.bsp" */, 12);
+        _SpiceLib.SPCOPN(__text + 359352 /* "t_spkw15.bsp" */, 12, __text + 359368 /* "testSPK" */, 7, &handle);
 
         //
         // Set up a bunch of initial values.
@@ -212,10 +212,10 @@ public unsafe partial class TSpiceMain
 
         body = -1000;
         center = 399;
-        Assign(frame, 8, _text /* "J2000" */, 5);
+        Assign(frame, 8, __text /* "J2000" */, 5);
         first = 0.0;
         last = 100000.0;
-        Assign(segid, 80, _text + 1072 /* " " */, 1);
+        Assign(segid, 80, __text + 1072 /* " " */, 1);
         epoch = 1000.0;
         j2flg = 0.0;
         j2 = 0.001082616;
@@ -245,12 +245,12 @@ public unsafe partial class TSpiceMain
         // The semi-latus rectum is supposed to be positive.  Start
         // out at zero and then set it to something reasonable.
         //
-        _TestUtil.TCASE(_text + 357296 /* "Semi-latus rectum exception" */, 27);
+        _TestUtil.TCASE(__text + 357296 /* "Semi-latus rectum exception" */, 27);
 
         p = 0.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21, ok);
 
         p = 10000.0;
 
@@ -259,12 +259,12 @@ public unsafe partial class TSpiceMain
         // checking that this is so set the eccentricity to something
         // yielding a periodic orbit.
         //
-        _TestUtil.TCASE(_text + 357352 /* "Eccentricity Exception" */, 22);
+        _TestUtil.TCASE(__text + 357352 /* "Eccentricity Exception" */, 22);
 
         ecc = -1.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22, ok);
 
         ecc = 0.1;
 
@@ -273,19 +273,19 @@ public unsafe partial class TSpiceMain
         // trigger an exception. Try zero and -1.  After that we
         // use the mass of the earth.
         //
-        _TestUtil.TCASE(_text + 357376 /* "Central Mass Exception --- mass 0" */, 33);
+        _TestUtil.TCASE(__text + 357376 /* "Central Mass Exception --- mass 0" */, 33);
 
         gm = 0.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
 
-        _TestUtil.TCASE(_text + 357416 /* "Central Mass Exception --- mass -1" */, 34);
+        _TestUtil.TCASE(__text + 357416 /* "Central Mass Exception --- mass -1" */, 34);
 
         gm = -1.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 263344 /* "SPICE(NONPOSITIVEMASS)" */, 22, ok);
 
         gm = 398600.44770326116;
 
@@ -293,14 +293,14 @@ public unsafe partial class TSpiceMain
         // Only a zero trajectory pole can produce a problem.  By
         // construction we already have one.
         //
-        _TestUtil.TCASE(_text + 357456 /* "Trajectory Pole Exception" */, 25);
+        _TestUtil.TCASE(__text + 357456 /* "Trajectory Pole Exception" */, 25);
 
         tp[0] = 0.0;
         tp[1] = 0.0;
         tp[2] = 0.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         //
         // Set the trajectory pole to 45 degree inclination
@@ -315,14 +315,14 @@ public unsafe partial class TSpiceMain
         // a periapsis vector that is orthogonal to the trajectory
         // pole vector.
         //
-        _TestUtil.TCASE(_text + 357512 /* "Periapsis Vector Exception" */, 26);
+        _TestUtil.TCASE(__text + 357512 /* "Periapsis Vector Exception" */, 26);
 
         pa[0] = 0.0;
         pa[1] = 0.0;
         pa[2] = 0.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         pa[0] = 0.0;
         pa[1] = Math.Sin(_SpiceLib.PI() / 6.0);
@@ -333,14 +333,14 @@ public unsafe partial class TSpiceMain
         // We have such a situation by construction.  After checking
         // this, align the pole with the Z axis.
         //
-        _TestUtil.TCASE(_text + 357544 /* "Pole Vector Exception" */, 21);
+        _TestUtil.TCASE(__text + 357544 /* "Pole Vector Exception" */, 21);
 
         pv[0] = 0.0;
         pv[1] = 0.0;
         pv[2] = 0.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         pv[2] = 1.0;
 
@@ -348,12 +348,12 @@ public unsafe partial class TSpiceMain
         // Anything less than zero should trigger an exception.  After
         // checking, set the equatorial radius to that of the earth.
         //
-        _TestUtil.TCASE(_text + 357568 /* "Equatorial Radius Exception" */, 27);
+        _TestUtil.TCASE(__text + 357568 /* "Equatorial Radius Exception" */, 27);
 
         radius = -1.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122376 /* "SPICE(BADRADIUS)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 122376 /* "SPICE(BADRADIUS)" */, 16, ok);
 
         radius = 6378.184;
 
@@ -363,34 +363,34 @@ public unsafe partial class TSpiceMain
         // a vector that isn't perpendicular to the trajectory pole
         // by messing up the sign on the z-component.
         //
-        _TestUtil.TCASE(_text + 357600 /* "Bad Initial Conditions" */, 22);
+        _TestUtil.TCASE(__text + 357600 /* "Bad Initial Conditions" */, 22);
 
         pa[0] = 0.0;
         pa[1] = 1.0;
         pa[2] = 0.0;
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 357624 /* "SPICE(BADINITSTATE)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357624 /* "SPICE(BADINITSTATE)" */, 19, ok);
 
         pa[0] = 0.0;
         pa[1] = Math.Sin(_SpiceLib.PI() / 6.0);
         pa[2] = -Math.Cos(_SpiceLib.PI() / 6.0);
 
-        _TestUtil.TCASE(_text + 359376 /* "Segment Identifier too long" */, 27);
+        _TestUtil.TCASE(__text + 359376 /* "Segment Identifier too long" */, 27);
 
-        Assign(segid, 80, _text + 359408 /* "This is a very, very, very long segment identifier " */, 51);
-
-        _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
-
-        _TestUtil.TCASE(_text + 359464 /* "Non-Printing Characters Exception" */, 33);
-
-        Assign(segid, 80, _text + 359504 /* "This is a \u0009test segment" */, 23);
+        Assign(segid, 80, __text + 359408 /* "This is a very, very, very long segment identifier " */, 51);
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
 
-        Assign(segid, 80, _text + 359528 /* "Test segment" */, 12);
+        _TestUtil.TCASE(__text + 359464 /* "Non-Printing Characters Exception" */, 33);
+
+        Assign(segid, 80, __text + 359504 /* "This is a \u0009test segment" */, 23);
+
+        _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+
+        Assign(segid, 80, __text + 359528 /* "Test segment" */, 12);
 
         //
         // That takes care of all noted excpetions in  SPKW15.
@@ -418,7 +418,7 @@ public unsafe partial class TSpiceMain
         myrec[14] = j2;
         myrec[15] = radius;
 
-        _TestUtil.TCASE(_text + 359544 /* "Writing a segment" */, 17);
+        _TestUtil.TCASE(__text + 359544 /* "Writing a segment" */, 17);
 
         first = 1000.0;
         last = 100000.0;
@@ -435,34 +435,34 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
 
-        _SpiceLib.DAFBNA(&handle, descr, _text + 359568 /* "Bogus Segment" */, 13);
-        _SpiceLib.DAFADA(record, Arg(&_i1, 17));
+        _SpiceLib.DAFBNA(&handle, descr, __text + 359568 /* "Bogus Segment" */, 13);
+        _SpiceLib.DAFADA(record, Arg(&__i1, 17));
         _SpiceLib.DAFENA();
         _SpiceLib.DAFCLS(&handle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Corrupt the descriptor in the type component of the segment
         // and make sure that SPKR15 properly diagnoses the problem.
         //
-        _TestUtil.TCASE(_text + 359584 /* "SPKR15 bad type exception." */, 26);
+        _TestUtil.TCASE(__text + 359584 /* "SPKR15 bad type exception." */, 26);
 
         et = 2000.0;
 
-        _SpiceLib.SPKLEF(_text + 359352 /* "t_spkw15.bsp" */, 12, &spkhan);
+        _SpiceLib.SPKLEF(__text + 359352 /* "t_spkw15.bsp" */, 12, &spkhan);
         _SpiceLib.SPKSFS(&body, &et, &handle, descr, segid, 80, &found);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         if (*ok != 0)
         {
-            _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dps, nums);
+            _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dps, nums);
             nums[3] = 14;
-            _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dps, nums, descr);
+            _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dps, nums, descr);
 
             _SpiceLib.SPKR15(&handle, descr, &et, record);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 359616 /* "SPICE(WRONGSPKTYPE)" */, 19, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 359616 /* "SPICE(WRONGSPKTYPE)" */, 19, ok);
         }
 
         //
@@ -472,38 +472,38 @@ public unsafe partial class TSpiceMain
         // is handled properly.
         //
 
-        _TestUtil.TCASE(_text + 359640 /* "SPKR15 bad segment exception." */, 29);
+        _TestUtil.TCASE(__text + 359640 /* "SPKR15 bad segment exception." */, 29);
 
         et = -2000.0;
 
         _SpiceLib.SPKSFS(&body, &et, &handle, descr, segid, 80, &found);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         if (*ok != 0)
         {
             _SpiceLib.SPKR15(&handle, descr, &et, record);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 359672 /* "SPICE(MALFORMEDSEGMENT)" */, 23, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 359672 /* "SPICE(MALFORMEDSEGMENT)" */, 23, ok);
         }
 
-        _TestUtil.TCASE(_text + 359696 /* "SPKR15 checking segment values." */, 31);
+        _TestUtil.TCASE(__text + 359696 /* "SPKR15 checking segment values." */, 31);
 
         et = 2000.0;
         _SpiceLib.SPKSFS(&body, &et, &handle, descr, segid, 80, &found);
 
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
         if (*ok != 0)
         {
             _SpiceLib.SPKR15(&handle, descr, &et, record);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 359728 /* "RECORD" */, 6, record, _text + 1192 /* "=" */, 1, myrec, Arg(&_i1, 16), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKAD_core(__text + 359728 /* "RECORD" */, 6, record, __text + 1192 /* "=" */, 1, myrec, Arg(&__i1, 16), Arg(&__d1, 1E-14), ok);
         }
 
         //
         // When we've finished all tests, delete the .bsp file we created.
         //
         _SpiceLib.SPKUEF(&spkhan);
-        _TestUtil.KILFIL(_text + 359352 /* "t_spkw15.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 359352 /* "t_spkw15.bsp" */, 12);
         _TestUtil.T_SUCCESS(ok);
 
         return;
@@ -513,14 +513,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKF15_scoped(int* ok)
     {
         // F_SPKF15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKF15_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

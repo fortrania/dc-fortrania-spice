@@ -146,31 +146,31 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int m2 = 0;
         int maxvar = 0;
         int tmpint = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 1592 /* "F_AAAAPHSH" */, 10);
+        _TestUtil.TOPEN(__text + 1592 /* "F_AAAAPHSH" */, 10);
 
         //
         // NO-OP: calling ZZPHSH.
         //
-        _TestUtil.TCASE(_text + 1608 /* "Call ZZPHSH umbrella directly." */, 30);
+        _TestUtil.TCASE(__text + 1608 /* "Call ZZPHSH umbrella directly." */, 30);
 
-        tmpint = _SpiceLib.ZZPHSH(_text + 1072 /* " " */, 1, Arg(&_i1, 1), Arg(&_i2, 1));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1640 /* "ZZPHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZPHSH(__text + 1072 /* " " */, 1, Arg(&__i1, 1), Arg(&__i2, 1));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1640 /* "ZZPHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZPHSH(_text + 1648 /* "BOO" */, 3, Arg(&_i1, 11), Arg(&_i2, 11));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1640 /* "ZZPHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZPHSH(__text + 1648 /* "BOO" */, 3, Arg(&__i1, 11), Arg(&__i2, 11));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1640 /* "ZZPHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // The test below cannot be done because CSTART called by TOPEN
@@ -187,23 +187,23 @@ public unsafe partial class TSpiceMain
         //
         // ERROR: calling ZZSHSH with bad divisors.
         //
-        _TestUtil.TCASE(_text + 1656 /* "Call ZZSHSH with invalid divisors" */, 33);
+        _TestUtil.TCASE(__text + 1656 /* "Call ZZSHSH with invalid divisors" */, 33);
 
-        tmpint = _SpiceLib.ZZSHSH(Arg(&_i1, -1));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1720 /* "ZZSHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZSHSH(Arg(&__i1, -1));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1720 /* "ZZSHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZSHSH(Arg(&_i1, 0));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1720 /* "ZZSHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZSHSH(Arg(&__i1, 0));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1720 /* "ZZSHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZSHSH(Arg(&_i1, _SpiceLib.INTMAX()));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1720 /* "ZZSHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZSHSH(Arg(&__i1, _SpiceLib.INTMAX()));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1720 /* "ZZSHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZSHSH(Arg(&_i1, _SpiceLib.INTMAX() / 68));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1720 /* "ZZSHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZSHSH(Arg(&__i1, _SpiceLib.INTMAX() / 68));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1720 /* "ZZSHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // The test below cannot be done because CSTART called by TOPEN
@@ -222,23 +222,23 @@ public unsafe partial class TSpiceMain
         //
         // ERROR: calling ZZHASH2 with bad divisors.
         //
-        _TestUtil.TCASE(_text + 1728 /* "Call ZZHASH2 with invalid divisors" */, 34);
+        _TestUtil.TCASE(__text + 1728 /* "Call ZZHASH2 with invalid divisors" */, 34);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1072 /* " " */, 1, Arg(&_i1, -1));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1072 /* " " */, 1, Arg(&__i1, -1));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1072 /* " " */, 1, Arg(&_i1, 0));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1072 /* " " */, 1, Arg(&__i1, 0));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1072 /* " " */, 1, Arg(&_i1, _SpiceLib.INTMAX()));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1072 /* " " */, 1, Arg(&__i1, _SpiceLib.INTMAX()));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1072 /* " " */, 1, Arg(&_i1, _SpiceLib.INTMAX() / 68));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1072 /* " " */, 1, Arg(&__i1, _SpiceLib.INTMAX() / 68));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // The test below cannot be done because CSTART called by TOPEN
@@ -255,43 +255,43 @@ public unsafe partial class TSpiceMain
         //
         // GOOD: check a few ZZHASH2 values.
         //
-        _TestUtil.TCASE(_text + 1776 /* "Call ZZHASH2 with a few good values." */, 36);
+        _TestUtil.TCASE(__text + 1776 /* "Call ZZHASH2 with a few good values." */, 36);
 
         m2 = 1;
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1072 /* " " */, 1, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1072 /* " " */, 1, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1816 /* "Hakuna-Matata!" */, 14, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1816 /* "Hakuna-Matata!" */, 14, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         m2 = 5003;
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1832 /* "A" */, 1, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 749), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1832 /* "A" */, 1, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 749), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1840 /* "A A" */, 3, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 749), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1840 /* "A A" */, 3, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 749), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1848 /* "a A" */, 3, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 749), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1848 /* "a A" */, 3, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 749), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1856 /* "AA" */, 2, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 1583), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1856 /* "AA" */, 2, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 1583), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1864 /* "AA AA" */, 5, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 1583), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1864 /* "AA AA" */, 5, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 1583), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH2(_text + 1872 /* "aa AA" */, 5, &m2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1768 /* "ZZHASH2" */, 7, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 1583), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH2(__text + 1872 /* "aa AA" */, 5, &m2);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1768 /* "ZZHASH2" */, 7, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 1583), Arg(&__i2, 0), ok);
 
         //
         // The test below cannot be done because CSTART called by TOPEN
@@ -311,31 +311,31 @@ public unsafe partial class TSpiceMain
         // GOOD: finally call ZZSHSH. Use MAXVAR of the POOL for
         // consistency.
         //
-        _TestUtil.TCASE(_text + 1880 /* "Call ZZSHSH with a good divisor." */, 32);
+        _TestUtil.TCASE(__text + 1880 /* "Call ZZSHSH with a good divisor." */, 32);
 
-        _SpiceLib.SZPOOL(_text + 1920 /* "MAXVAR" */, 6, &maxvar, &found);
-        _TestUtil.CHCKSL(_text + 1928 /* "POOL MAXVAR FOUND" */, 17, &found, Arg(&_i1, 1), ok);
+        _SpiceLib.SZPOOL(__text + 1920 /* "MAXVAR" */, 6, &maxvar, &found);
+        _TestUtil.CHCKSL(__text + 1928 /* "POOL MAXVAR FOUND" */, 17, &found, Arg(&__i1, 1), ok);
 
         tmpint = _SpiceLib.ZZSHSH(&maxvar);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1720 /* "ZZSHSH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1720 /* "ZZSHSH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // GOOD: check a few ZZHASH values.
         //
-        _TestUtil.TCASE(_text + 1952 /* "Call ZZHASH with a few good values." */, 35);
+        _TestUtil.TCASE(__text + 1952 /* "Call ZZHASH with a few good values." */, 35);
 
-        tmpint = _SpiceLib.ZZHASH(_text + 1832 /* "A" */, 1);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1992 /* "ZZHASH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 749), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH(__text + 1832 /* "A" */, 1);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1992 /* "ZZHASH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 749), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH(_text + 1840 /* "A A" */, 3);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1992 /* "ZZHASH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 749), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH(__text + 1840 /* "A A" */, 3);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1992 /* "ZZHASH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 749), Arg(&__i2, 0), ok);
 
-        tmpint = _SpiceLib.ZZHASH(_text + 1848 /* "a A" */, 3);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.CHCKSI(_text + 1992 /* "ZZHASH" */, 6, &tmpint, _text + 1192 /* "=" */, 1, Arg(&_i1, 749), Arg(&_i2, 0), ok);
+        tmpint = _SpiceLib.ZZHASH(__text + 1848 /* "a A" */, 3);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSI(__text + 1992 /* "ZZHASH" */, 6, &tmpint, __text + 1192 /* "=" */, 1, Arg(&__i1, 749), Arg(&__i2, 0), ok);
 
         //
         // This is good enough for now.

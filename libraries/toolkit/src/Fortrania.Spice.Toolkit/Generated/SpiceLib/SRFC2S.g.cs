@@ -361,13 +361,13 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 125752 /* "SRFC2S" */, 6);
+        CHKIN(__text + 125752 /* "SRFC2S" */, 6);
 
         //
         // Try to translate the input codes to a known surface name.
@@ -376,7 +376,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 125752 /* "SRFC2S" */, 6);
+            CHKOUT(__text + 125752 /* "SRFC2S" */, 6);
             return;
         }
 
@@ -389,7 +389,7 @@ public unsafe partial class SpiceLib
             INTSTR(code, srfstr, srfstr_len);
         }
 
-        CHKOUT(_text + 125752 /* "SRFC2S" */, 6);
+        CHKOUT(__text + 125752 /* "SRFC2S" */, 6);
         return;
     }
 }

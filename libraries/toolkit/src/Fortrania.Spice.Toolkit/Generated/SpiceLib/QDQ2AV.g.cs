@@ -757,22 +757,22 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 166496;
+        byte* __locals = _region.Start + 166496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* qhat = (double*)_locals;
-        double* qstar = (double*)(_locals + 32);
-        double* qtemp = (double*)(_locals + 64);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* qhat = (double*)__locals;
+        double* qstar = (double*)(__locals + 32);
+        double* qtemp = (double*)(__locals + 64);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Get a unitized copy of the input quaternion.
         //
-        VHATG(q, Arg(&_i1, 4), qhat);
+        VHATG(q, Arg(&__i1, 4), qhat);
 
         //
         // Get the conjugate QSTAR of QHAT.
@@ -788,7 +788,7 @@ public unsafe partial class SpiceLib
         //
 
         _QXQ_core(qstar, dq, qtemp);
-        VSCL(Arg(&_d1, -2.0), &qtemp[1], av);
+        VSCL(Arg(&__d1, -2.0), &qtemp[1], av);
 
         return;
     }
@@ -797,14 +797,14 @@ public unsafe partial class SpiceLib
     private void _QDQ2AV_scoped(double* q, double* dq, double* av)
     {
         // QDQ2AV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QDQ2AV_core(q, dq, av);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

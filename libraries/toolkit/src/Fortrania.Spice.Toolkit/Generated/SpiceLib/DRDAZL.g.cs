@@ -523,7 +523,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lat = 0;
         double lon = 0;
         int azsnse = 0;
@@ -541,7 +541,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 39480 /* "DRDAZL" */, 6);
+        CHKIN(__text + 39480 /* "DRDAZL" */, 6);
 
         //
         // The input range must be non-negative. If not, signal an error
@@ -549,10 +549,10 @@ public unsafe partial class SpiceLib
         //
         if (*range < 0.0)
         {
-            SETMSG(_text + 39488 /* "Input range was #. Negative values are not allowed." */, 51);
-            ERRDP(_text + 992 /* "#" */, 1, range);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 39480 /* "DRDAZL" */, 6);
+            SETMSG(__text + 39488 /* "Input range was #. Negative values are not allowed." */, 51);
+            ERRDP(__text + 992 /* "#" */, 1, range);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 39480 /* "DRDAZL" */, 6);
             return;
         }
 
@@ -630,7 +630,7 @@ public unsafe partial class SpiceLib
             jacobi[i + 5] = eldir * jacobi[i + 5];
         }
 
-        CHKOUT(_text + 39480 /* "DRDAZL" */, 6);
+        CHKOUT(__text + 39480 /* "DRDAZL" */, 6);
         return;
     }
 }

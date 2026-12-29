@@ -202,23 +202,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int chr = 1;
-        byte* _locals = _region.Start + 144;
+        byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* column = _locals;
+        byte* column = __locals;
         int dtype = 0;
         int itype = 0;
         int prvidx = 0;
         int prvptr = 0;
         int tree = 0;
         int indexd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
@@ -237,11 +237,11 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 181560 /* "ZZEKIIC1" */, 8);
-            SETMSG(_text + 181576 /* "Column # is not indexed." */, 24);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 181608 /* "SPICE(NOTINDEXED)" */, 17);
-            _CHKOUT_core(_text + 181560 /* "ZZEKIIC1" */, 8);
+            _CHKIN_core(__text + 181560 /* "ZZEKIIC1" */, 8);
+            SETMSG(__text + 181576 /* "Column # is not indexed." */, 24);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 181608 /* "SPICE(NOTINDEXED)" */, 17);
+            _CHKOUT_core(__text + 181560 /* "ZZEKIIC1" */, 8);
             return;
         }
 
@@ -254,12 +254,12 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 181560 /* "ZZEKIIC1" */, 8);
-            SETMSG(_text + 181632 /* "Column # should be CHR but has type #." */, 38);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            _CHKOUT_core(_text + 181560 /* "ZZEKIIC1" */, 8);
+            _CHKIN_core(__text + 181560 /* "ZZEKIIC1" */, 8);
+            SETMSG(__text + 181632 /* "Column # should be CHR but has type #." */, 38);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            _CHKOUT_core(__text + 181560 /* "ZZEKIIC1" */, 8);
             return;
         }
 
@@ -280,18 +280,18 @@ public unsafe partial class SpiceLib
             //
             // Insert the new record number right after the item we've found.
             //
-            ZZEKTRIN(handle, &tree, Arg(&_i1, prvidx + 1), recptr);
+            ZZEKTRIN(handle, &tree, Arg(&__i1, prvidx + 1), recptr);
         }
         else
         {
             ZZEKCNAM(handle, segdsc, column, 32);
 
-            _CHKIN_core(_text + 181560 /* "ZZEKIIC1" */, 8);
-            SETMSG(_text + 181672 /* "Column # has index type #." */, 26);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &itype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            _CHKOUT_core(_text + 181560 /* "ZZEKIIC1" */, 8);
+            _CHKIN_core(__text + 181560 /* "ZZEKIIC1" */, 8);
+            SETMSG(__text + 181672 /* "Column # has index type #." */, 26);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &itype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            _CHKOUT_core(__text + 181560 /* "ZZEKIIC1" */, 8);
             return;
         }
 
@@ -302,14 +302,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKIIC1_scoped(int* handle, int* segdsc, int* coldsc, byte* ckey, int ckey_len, int* recptr, int* @null)
     {
         // ZZEKIIC1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKIIC1_core(handle, segdsc, coldsc, ckey, ckey_len, recptr, @null);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

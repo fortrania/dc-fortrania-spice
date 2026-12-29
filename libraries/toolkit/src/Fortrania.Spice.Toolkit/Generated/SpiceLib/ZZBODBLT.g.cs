@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZBODBLT()
     {
-        byte* _state = _stateMemory.Allocate(52600);
-        int* first = (int*)(_state + 52592);
+        byte* __state = _stateMemory.Allocate(52600);
+        int* first = (int*)(__state + 52592);
         first[0] = 1;
-        _state_ZZBODBLT = _state;
-        return _state;
+        _state_ZZBODBLT = __state;
+        return __state;
     }
 
     // $Procedure ZZBODBLT ( Private --- Retrieve Built-In Body-Code Maps )
@@ -403,7 +403,7 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -414,9 +414,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 153576 /* "ZZBODBLT" */, 8);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 153576 /* "ZZBODBLT" */, 8);
+            CHKIN(__text + 153576 /* "ZZBODBLT" */, 8);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 153576 /* "ZZBODBLT" */, 8);
         }
 
         return;
@@ -425,19 +425,19 @@ public unsafe partial class SpiceLib
     // $Procedure ZZBODGET ( Private --- Body-Code Get Built-In List )
     public void ZZBODGET(int* room, byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nperm = 692;
-        byte* _state = _state_ZZBODBLT;
-        if (_state == null)
+        byte* __state = _state_ZZBODBLT;
+        if (__state == null)
         {
-            _state = _load_ZZBODBLT();
+            __state = _load_ZZBODBLT();
         }
-        byte* bltnam = _state + 0;
-        byte* bltnor = _state + 24912;
-        int* bltcod = (int*)(_state + 49824);
-        int* first = (int*)(_state + 52592);
+        byte* bltnam = __state + 0;
+        byte* bltnor = __state + 24912;
+        int* bltcod = (int*)(__state + 49824);
+        int* first = (int*)(__state + 52592);
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -580,7 +580,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 153592 /* "ZZBODGET" */, 8);
+            CHKIN(__text + 153592 /* "ZZBODGET" */, 8);
         }
 
         //
@@ -598,7 +598,7 @@ public unsafe partial class SpiceLib
             {
                 LJUST(bltnam + (i - 1) * 36, 36, bltnor + (i - 1) * 36, 36);
                 UCASE(bltnor + (i - 1) * 36, 36, bltnor + (i - 1) * 36, 36);
-                CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), bltnor + (i - 1) * 36, 36, bltnor + (i - 1) * 36, 36);
+                CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), bltnor + (i - 1) * 36, 36, bltnor + (i - 1) * 36, 36);
             }
 
             //
@@ -613,22 +613,22 @@ public unsafe partial class SpiceLib
         //
         if (*room < nperm)
         {
-            SETMSG(_text + 153608 /* "Insufficient room to copy the stored body name-code mappings to the output arguments.  Space required is #, but the caller supplied #." */, 134);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, nperm));
-            ERRINT(_text + 992 /* "#" */, 1, room);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 153592 /* "ZZBODGET" */, 8);
+            SETMSG(__text + 153608 /* "Insufficient room to copy the stored body name-code mappings to the output arguments.  Space required is #, but the caller supplied #." */, 134);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, nperm));
+            ERRINT(__text + 992 /* "#" */, 1, room);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 153592 /* "ZZBODGET" */, 8);
             *first = first_value;
             return;
         }
 
-        MOVEC(bltnam, 36, Arg(&_i1, nperm), names, names_len);
-        MOVEC(bltnor, 36, Arg(&_i1, nperm), nornam, nornam_len);
-        MOVEI(bltcod, Arg(&_i1, nperm), codes);
+        MOVEC(bltnam, 36, Arg(&__i1, nperm), names, names_len);
+        MOVEC(bltnor, 36, Arg(&__i1, nperm), nornam, nornam_len);
+        MOVEI(bltcod, Arg(&__i1, nperm), codes);
 
         *nvals = nperm;
 
-        CHKOUT(_text + 153592 /* "ZZBODGET" */, 8);
+        CHKOUT(__text + 153592 /* "ZZBODGET" */, 8);
         *first = first_value;
         return;
     }
@@ -648,34 +648,34 @@ public unsafe partial class SpiceLib
     // What ZZBODLST does, reached from its entry and from the cores of the project that call it.
     internal void _ZZBODLST_core(byte* device, int device_len, byte* reqst, int reqst_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nperm = 692;
-        byte* _state = _state_ZZBODBLT;
-        if (_state == null)
+        byte* __state = _state_ZZBODBLT;
+        if (__state == null)
         {
-            _state = _load_ZZBODBLT();
+            __state = _load_ZZBODBLT();
         }
-        byte* bltnam = _state + 0;
-        int* bltcod = (int*)(_state + 49824);
-        byte* _locals = _region.Start;
+        byte* bltnam = __state + 0;
+        int* bltcod = (int*)(__state + 49824);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2888];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2888];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2888;
+        byte* __large = _region.Start + 2888;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[2768];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[2768];
+            __large = __largeOnStack;
         }
-        byte* zzrqst = _locals + 2768;
-        byte* zzint = _locals + 2772;
-        byte* zzline = _locals + 2808;
+        byte* zzrqst = __locals + 2768;
+        byte* zzint = __locals + 2772;
+        byte* zzline = __locals + 2808;
         int i = 0;
-        int* zzocod = (int*)_locals;
-        int* zzonam = (int*)_large;
-        int _i1 = 0;
+        int* zzocod = (int*)__locals;
+        int* zzonam = (int*)__large;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -855,16 +855,16 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 153744 /* "ZZBODLST" */, 8);
+            _CHKIN_core(__text + 153744 /* "ZZBODLST" */, 8);
         }
 
         //
         // Upper case the ZZRQST value.
         //
         UCASE(reqst, reqst_len, zzrqst, 4);
-        _INTSTR_core(Arg(&_i1, nperm), zzint, 36);
+        _INTSTR_core(Arg(&__i1, nperm), zzint, 36);
 
-        Concat(zzline, 75).Add(_text + 153760 /* "Total number of name/ID mappings: " */, 34).Add(zzint, 36).Pad();
+        Concat(zzline, 75).Add(__text + 153760 /* "Total number of name/ID mappings: " */, 34).Add(zzint, 36).Pad();
 
         WRLINE(device, device_len, zzline, LASTNB(zzline, 75));
 
@@ -876,18 +876,18 @@ public unsafe partial class SpiceLib
         //
         // Branch as defined by the value of ZZRQST. 'ID' or 'BOTH'.
         //
-        if (EQSTR(zzrqst, 4, _text + 4984 /* "ID" */, 2) || EQSTR(zzrqst, 4, _text + 153800 /* "BOTH" */, 4))
+        if (EQSTR(zzrqst, 4, __text + 4984 /* "ID" */, 2) || EQSTR(zzrqst, 4, __text + 153800 /* "BOTH" */, 4))
         {
-            ORDERI(bltcod, Arg(&_i1, nperm), zzocod);
+            ORDERI(bltcod, Arg(&__i1, nperm), zzocod);
 
-            WRLINE(device, device_len, _text + 488 /* " " */, 1);
-            WRLINE(device, device_len, _text + 153808 /* "ID to name mappings." */, 20);
+            WRLINE(device, device_len, __text + 488 /* " " */, 1);
+            WRLINE(device, device_len, __text + 153808 /* "ID to name mappings." */, 20);
 
             for (i = 1; i <= nperm; i += 1)
             {
                 _INTSTR_core(&bltcod[zzocod[i - 1] - 1], zzint, 36);
 
-                Concat(zzline, 75).Add(zzint, 36).Add(_text + 153832 /* " | " */, 3).Add(bltnam + (zzocod[i - 1] - 1) * 36, 36).Pad();
+                Concat(zzline, 75).Add(zzint, 36).Add(__text + 153832 /* " | " */, 3).Add(bltnam + (zzocod[i - 1] - 1) * 36, 36).Pad();
 
                 WRLINE(device, device_len, zzline, LASTNB(zzline, 75));
             }
@@ -896,24 +896,24 @@ public unsafe partial class SpiceLib
         //
         // ... 'NAME' or 'BOTH'.
         //
-        if (EQSTR(zzrqst, 4, _text + 153840 /* "NAME" */, 4) || EQSTR(zzrqst, 4, _text + 153800 /* "BOTH" */, 4))
+        if (EQSTR(zzrqst, 4, __text + 153840 /* "NAME" */, 4) || EQSTR(zzrqst, 4, __text + 153800 /* "BOTH" */, 4))
         {
-            ORDERC(bltnam, 36, Arg(&_i1, nperm), zzonam);
+            ORDERC(bltnam, 36, Arg(&__i1, nperm), zzonam);
 
-            WRLINE(device, device_len, _text + 488 /* " " */, 1);
-            WRLINE(device, device_len, _text + 153848 /* "Name to ID mappings." */, 20);
+            WRLINE(device, device_len, __text + 488 /* " " */, 1);
+            WRLINE(device, device_len, __text + 153848 /* "Name to ID mappings." */, 20);
 
             for (i = 1; i <= nperm; i += 1)
             {
                 _INTSTR_core(&bltcod[zzonam[i - 1] - 1], zzint, 36);
 
-                Concat(zzline, 75).Add(bltnam + (zzonam[i - 1] - 1) * 36, 36).Add(_text + 153832 /* " | " */, 3).Add(zzint, 36).Pad();
+                Concat(zzline, 75).Add(bltnam + (zzonam[i - 1] - 1) * 36, 36).Add(__text + 153832 /* " | " */, 3).Add(zzint, 36).Pad();
 
                 WRLINE(device, device_len, zzline, LASTNB(zzline, 75));
             }
         }
 
-        _CHKOUT_core(_text + 153744 /* "ZZBODLST" */, 8);
+        _CHKOUT_core(__text + 153744 /* "ZZBODLST" */, 8);
         return;
     }
 
@@ -921,14 +921,14 @@ public unsafe partial class SpiceLib
     private void _ZZBODLST_scoped(byte* device, int device_len, byte* reqst, int reqst_len)
     {
         // ZZBODLST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZBODLST_core(device, device_len, reqst, reqst_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

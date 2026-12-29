@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSWFXFM()
     {
-        byte* _state = _stateMemory.Allocate(448704);
-        int* free = (int*)(_state + 448680);
-        int* pass1 = (int*)(_state + 448700);
+        byte* __state = _stateMemory.Allocate(448704);
+        int* free = (int*)(__state + 448680);
+        int* pass1 = (int*)(__state + 448700);
         free[0] = 1;
         pass1[0] = 1;
-        _state_ZZSWFXFM = _state;
-        return _state;
+        _state_ZZSWFXFM = __state;
+        return __state;
     }
 
     // $Procedure ZZSWFXFM ( Private, get switch frame transformation )
@@ -427,7 +427,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int size66 = 36;
         const int d3 = 3;
         const int d6 = 6;
@@ -437,37 +437,37 @@ public unsafe partial class SpiceLib
         const int pck = 2;
         const int j2code = 1;
         const int inertl = 1;
-        byte* _state = _state_ZZSWFXFM;
-        if (_state == null)
+        byte* __state = _state_ZZSWFXFM;
+        if (__state == null)
         {
-            _state = _load_ZZSWFXFM();
+            __state = _load_ZZSWFXFM();
         }
-        double* starts = (double*)(_state + 0);
-        double* stops = (double*)(_state + 120000);
-        int* basbeg = (int*)(_state + 240000);
-        int* bascnt = (int*)(_state + 244052);
-        int* baslst = (int*)(_state + 248104);
-        int* clsids = (int*)(_state + 308104);
-        int* clsses = (int*)(_state + 368104);
-        int* fidlst = (int*)(_state + 428104);
-        int* frpool = (int*)(_state + 432156);
-        int* hdfram = (int*)(_state + 436232);
-        int* binary = (int*)(_state + 440284);
-        int* usetim = (int*)(_state + 444336);
-        double* xident = (double*)(_state + 448392);
-        int* free = (int*)(_state + 448680);
-        int* polctr = (int*)(_state + 448684);
-        int* prvat = (int*)(_state + 448692);
-        int* prvfrm = (int*)(_state + 448696);
-        int* pass1 = (int*)(_state + 448700);
-        byte* _locals = _region.Start + 148968;
+        double* starts = (double*)(__state + 0);
+        double* stops = (double*)(__state + 120000);
+        int* basbeg = (int*)(__state + 240000);
+        int* bascnt = (int*)(__state + 244052);
+        int* baslst = (int*)(__state + 248104);
+        int* clsids = (int*)(__state + 308104);
+        int* clsses = (int*)(__state + 368104);
+        int* fidlst = (int*)(__state + 428104);
+        int* frpool = (int*)(__state + 432156);
+        int* hdfram = (int*)(__state + 436232);
+        int* binary = (int*)(__state + 440284);
+        int* usetim = (int*)(__state + 444336);
+        double* xident = (double*)(__state + 448392);
+        int* free = (int*)(__state + 448680);
+        int* polctr = (int*)(__state + 448684);
+        int* prvat = (int*)(__state + 448692);
+        int* prvfrm = (int*)(__state + 448696);
+        int* pass1 = (int*)(__state + 448700);
+        byte* __locals = _region.Start + 148968;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[360];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[360];
+            __locals = __onStack;
         }
-        double* rmat = (double*)_locals;
-        double* tsipm = (double*)(_locals + 72);
+        double* rmat = (double*)__locals;
+        double* tsipm = (double*)(__locals + 72);
         int basidx = 0;
         int framat = 0;
         int head = 0;
@@ -478,8 +478,8 @@ public unsafe partial class SpiceLib
         int samfrm = 0;
         int timeok = 0;
         int update = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         int ndim_value = *ndim;
@@ -493,7 +493,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+        _CHKIN_core(__text + 248088 /* "ZZSWFXFM" */, 8);
 
         //
         // No frame found yet.
@@ -517,7 +517,7 @@ public unsafe partial class SpiceLib
             //
             // Create a 6x6 identity matrix.
             //
-            FILLD(Arg(&_d1, 0.0), Arg(&_i1, size66), xident);
+            FILLD(Arg(&__d1, 0.0), Arg(&__i1, size66), xident);
 
             for (i = 1; i <= 6; i += 1)
             {
@@ -532,11 +532,11 @@ public unsafe partial class SpiceLib
         //
         if ((ndim_value != d3) && (ndim_value != d6))
         {
-            SETMSG(_text + 248104 /* "Transformation dimension must be 3 or 6 but was #." */, 50);
-            _ERRINT_core(_text + 992 /* "#" */, 1, ndim);
+            SETMSG(__text + 248104 /* "Transformation dimension must be 3 or 6 but was #." */, 50);
+            _ERRINT_core(__text + 992 /* "#" */, 1, ndim);
             ndim_value = *ndim;
-            SIGERR(_text + 248160 /* "SPICE(BADDIMENSION)" */, 19);
-            _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+            SIGERR(__text + 248160 /* "SPICE(BADDIMENSION)" */, 19);
+            _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
             *found = found_value;
             *pass1 = pass1_value;
             return;
@@ -605,7 +605,7 @@ public unsafe partial class SpiceLib
                 //
                 ZZSWFINI(hdfram, frpool, fidlst, basbeg, free, prvat, prvfrm, &samfrm);
 
-                _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+                _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
                 *found = found_value;
                 *pass1 = pass1_value;
                 return;
@@ -736,7 +736,7 @@ public unsafe partial class SpiceLib
                     {
                         ZZSWFINI(hdfram, frpool, fidlst, basbeg, free, prvat, prvfrm, &samfrm);
 
-                        _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+                        _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
                         *found = found_value;
                         *pass1 = pass1_value;
                         return;
@@ -758,7 +758,7 @@ public unsafe partial class SpiceLib
                             *prvfrm = 0;
                             *prvat = 0;
 
-                            _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+                            _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
                             *found = found_value;
                             *pass1 = pass1_value;
                             return;
@@ -786,7 +786,7 @@ public unsafe partial class SpiceLib
 
                         ZZSWFINI(hdfram, frpool, fidlst, basbeg, free, prvat, prvfrm, &samfrm);
 
-                        _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+                        _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
                         *found = found_value;
                         *pass1 = pass1_value;
                         return;
@@ -807,7 +807,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        MOVED(rmat, Arg(&_i1, size33), xform);
+                        MOVED(rmat, Arg(&__i1, size33), xform);
                     }
                 }
                 else if (clsses[basidx - 1] == pck)
@@ -818,13 +818,13 @@ public unsafe partial class SpiceLib
 
                     if (ndim_value == d6)
                     {
-                        TISBOD(_text + 2944 /* "J2000" */, 5, &clsids[basidx - 1], et, tsipm);
+                        TISBOD(__text + 2944 /* "J2000" */, 5, &clsids[basidx - 1], et, tsipm);
                         et_value = *et;
                         INVSTM(tsipm, xform);
                     }
                     else
                     {
-                        _TIPBOD_core(_text + 2944 /* "J2000" */, 5, &clsids[basidx - 1], et, rmat);
+                        _TIPBOD_core(__text + 2944 /* "J2000" */, 5, &clsids[basidx - 1], et, rmat);
                         et_value = *et;
                         XPOSE(rmat, xform);
                     }
@@ -835,7 +835,7 @@ public unsafe partial class SpiceLib
 
                         ZZSWFINI(hdfram, frpool, fidlst, basbeg, free, prvat, prvfrm, &samfrm);
 
-                        _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+                        _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
                         *found = found_value;
                         *pass1 = pass1_value;
                         return;
@@ -846,7 +846,7 @@ public unsafe partial class SpiceLib
                 }
                 else if (clsses[basidx - 1] == inertl)
                 {
-                    IRFROT(&baslst[basidx - 1], Arg(&_i1, j2code), rmat);
+                    IRFROT(&baslst[basidx - 1], Arg(&__i1, j2code), rmat);
 
                     if (FAILED())
                     {
@@ -854,7 +854,7 @@ public unsafe partial class SpiceLib
 
                         ZZSWFINI(hdfram, frpool, fidlst, basbeg, free, prvat, prvfrm, &samfrm);
 
-                        _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+                        _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
                         *found = found_value;
                         *pass1 = pass1_value;
                         return;
@@ -875,7 +875,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        MOVED(rmat, Arg(&_i1, size33), xform);
+                        MOVED(rmat, Arg(&__i1, size33), xform);
                     }
 
                     *outfrm = j2code;
@@ -889,7 +889,7 @@ public unsafe partial class SpiceLib
                     //
                     if (ndim_value == d6)
                     {
-                        MOVED(xident, Arg(&_i1, size66), xform);
+                        MOVED(xident, Arg(&__i1, size66), xform);
                     }
                     else
                     {
@@ -933,7 +933,7 @@ public unsafe partial class SpiceLib
             *prvfrm = 0;
         }
 
-        _CHKOUT_core(_text + 248088 /* "ZZSWFXFM" */, 8);
+        _CHKOUT_core(__text + 248088 /* "ZZSWFXFM" */, 8);
         *found = found_value;
         *pass1 = pass1_value;
         return;
@@ -943,14 +943,14 @@ public unsafe partial class SpiceLib
     private void _ZZSWFXFM_scoped(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
     {
         // ZZSWFXFM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSWFXFM_core(infrm, et, ndim, xform, outfrm, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

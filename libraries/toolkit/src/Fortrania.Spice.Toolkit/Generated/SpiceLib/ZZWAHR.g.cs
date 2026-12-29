@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZWAHR()
     {
-        byte* _state = _stateMemory.Allocate(4208);
-        int* first = (int*)(_state + 4200);
-        int* matrix = (int*)(_state + 384);
+        byte* __state = _stateMemory.Allocate(4208);
+        int* first = (int*)(__state + 4200);
+        int* matrix = (int*)(__state + 384);
         first[0] = 1;
         matrix[4] = 1;
         matrix[5] = -171996;
@@ -526,8 +526,8 @@ public unsafe partial class SpiceLib
         matrix[946] = 1;
         matrix[948] = 1;
         matrix[950] = 1;
-        _state_ZZWAHR = _state;
-        return _state;
+        _state_ZZWAHR = __state;
+        return __state;
     }
 
     // $Procedure      ZZWAHR ( SPICELIB private version of Newhalls' WAHR )
@@ -759,54 +759,54 @@ public unsafe partial class SpiceLib
         const double cent3 = 48.727112203125;
         const double zero = 0.0;
         const int nterm = 106;
-        byte* _state = _state_ZZWAHR;
-        if (_state == null)
+        byte* __state = _state_ZZWAHR;
+        if (__state == null)
         {
-            _state = _load_ZZWAHR();
+            __state = _load_ZZWAHR();
         }
-        double* ce = (double*)(_state + 0);
-        double* cl = (double*)(_state + 8);
-        double* cosang = (double*)(_state + 16);
-        double* angle = (double*)(_state + 24);
-        double* angrt = (double*)(_state + 64);
-        double* arg = (double*)(_state + 104);
-        double* argrt = (double*)(_state + 112);
-        double* dd = (double*)(_state + 120);
-        double* dd2 = (double*)(_state + 128);
-        double* dddj = (double*)(_state + 136);
-        double* dj = (double*)(_state + 144);
-        double* dpi = (double*)(_state + 152);
-        double* dtwopi = (double*)(_state + 160);
-        double* factr = (double*)(_state + 168);
-        double* oneday = (double*)(_state + 176);
-        double* radian = (double*)(_state + 184);
-        double* rasec = (double*)(_state + 192);
-        double* sinang = (double*)(_state + 200);
-        double* t = (double*)(_state + 208);
-        double* d0 = (double*)(_state + 216);
-        double* d1 = (double*)(_state + 224);
-        double* d2 = (double*)(_state + 232);
-        double* d3 = (double*)(_state + 240);
-        double* f0 = (double*)(_state + 248);
-        double* f1 = (double*)(_state + 256);
-        double* f2 = (double*)(_state + 264);
-        double* f3 = (double*)(_state + 272);
-        double* l0 = (double*)(_state + 280);
-        double* l1 = (double*)(_state + 288);
-        double* l2 = (double*)(_state + 296);
-        double* l3 = (double*)(_state + 304);
-        double* lp0 = (double*)(_state + 312);
-        double* lp1 = (double*)(_state + 320);
-        double* lp2 = (double*)(_state + 328);
-        double* lp3 = (double*)(_state + 336);
-        double* mg0 = (double*)(_state + 344);
-        double* mg1 = (double*)(_state + 352);
-        double* mg2 = (double*)(_state + 360);
-        double* mg3 = (double*)(_state + 368);
-        int* i = (int*)(_state + 376);
-        int* j = (int*)(_state + 380);
-        int* matrix = (int*)(_state + 384);
-        int* first = (int*)(_state + 4200);
+        double* ce = (double*)(__state + 0);
+        double* cl = (double*)(__state + 8);
+        double* cosang = (double*)(__state + 16);
+        double* angle = (double*)(__state + 24);
+        double* angrt = (double*)(__state + 64);
+        double* arg = (double*)(__state + 104);
+        double* argrt = (double*)(__state + 112);
+        double* dd = (double*)(__state + 120);
+        double* dd2 = (double*)(__state + 128);
+        double* dddj = (double*)(__state + 136);
+        double* dj = (double*)(__state + 144);
+        double* dpi = (double*)(__state + 152);
+        double* dtwopi = (double*)(__state + 160);
+        double* factr = (double*)(__state + 168);
+        double* oneday = (double*)(__state + 176);
+        double* radian = (double*)(__state + 184);
+        double* rasec = (double*)(__state + 192);
+        double* sinang = (double*)(__state + 200);
+        double* t = (double*)(__state + 208);
+        double* d0 = (double*)(__state + 216);
+        double* d1 = (double*)(__state + 224);
+        double* d2 = (double*)(__state + 232);
+        double* d3 = (double*)(__state + 240);
+        double* f0 = (double*)(__state + 248);
+        double* f1 = (double*)(__state + 256);
+        double* f2 = (double*)(__state + 264);
+        double* f3 = (double*)(__state + 272);
+        double* l0 = (double*)(__state + 280);
+        double* l1 = (double*)(__state + 288);
+        double* l2 = (double*)(__state + 296);
+        double* l3 = (double*)(__state + 304);
+        double* lp0 = (double*)(__state + 312);
+        double* lp1 = (double*)(__state + 320);
+        double* lp2 = (double*)(__state + 328);
+        double* lp3 = (double*)(__state + 336);
+        double* mg0 = (double*)(__state + 344);
+        double* mg1 = (double*)(__state + 352);
+        double* mg2 = (double*)(__state + 360);
+        double* mg3 = (double*)(__state + 368);
+        int* i = (int*)(__state + 376);
+        int* j = (int*)(__state + 380);
+        int* matrix = (int*)(__state + 384);
+        int* first = (int*)(__state + 4200);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double ce_value = *ce;
         double cl_value = *cl;

@@ -33,27 +33,27 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFCSLV()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(256);
-        byte* cnames = _state + 0;
-        byte* rptpre = _state + 48;
-        byte* rptsuf = _state + 216;
-        Assign(cnames, 6, _text + 1720 /* ">" */, 1);
-        Assign(cnames + 6, 6, _text + 1704 /* "=" */, 1);
-        Assign(cnames + 12, 6, _text + 1712 /* "<" */, 1);
-        Assign(cnames + 18, 6, _text + 68792 /* "ABSMAX" */, 6);
-        Assign(cnames + 24, 6, _text + 68800 /* "ABSMIN" */, 6);
-        Assign(cnames + 30, 6, _text + 68808 /* "LOCMAX" */, 6);
-        Assign(cnames + 36, 6, _text + 68816 /* "LOCMIN" */, 6);
-        Assign(rptpre, 55, _text + 205624 /* "Coordinate pass 1 of # " */, 23);
-        Assign(rptpre + 55, 55, _text + 205648 /* "Coordinate pass 2 of # " */, 23);
-        Assign(rptpre + 110, 55, _text + 205672 /* "Intercept existence pass 1 of 1" */, 31);
-        for (var _k = 0; _k < 3; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(256);
+        byte* cnames = __state + 0;
+        byte* rptpre = __state + 48;
+        byte* rptsuf = __state + 216;
+        Assign(cnames, 6, __text + 1720 /* ">" */, 1);
+        Assign(cnames + 6, 6, __text + 1704 /* "=" */, 1);
+        Assign(cnames + 12, 6, __text + 1712 /* "<" */, 1);
+        Assign(cnames + 18, 6, __text + 68792 /* "ABSMAX" */, 6);
+        Assign(cnames + 24, 6, __text + 68800 /* "ABSMIN" */, 6);
+        Assign(cnames + 30, 6, __text + 68808 /* "LOCMAX" */, 6);
+        Assign(cnames + 36, 6, __text + 68816 /* "LOCMIN" */, 6);
+        Assign(rptpre, 55, __text + 205624 /* "Coordinate pass 1 of # " */, 23);
+        Assign(rptpre + 55, 55, __text + 205648 /* "Coordinate pass 2 of # " */, 23);
+        Assign(rptpre + 110, 55, __text + 205672 /* "Intercept existence pass 1 of 1" */, 31);
+        for (var __k = 0; __k < 3; __k++)
         {
-            Assign(rptsuf + _k * 13, 13, _text + 69392 /* "done." */, 5);
+            Assign(rptsuf + __k * 13, 13, __text + 69392 /* "done." */, 5);
         }
-        _state_ZZGFCSLV = _state;
-        return _state;
+        _state_ZZGFCSLV = __state;
+        return __state;
     }
 
     private static void _ZZGFCSLV_passes_UDF(object target, double* a1, double* a2)
@@ -871,29 +871,29 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwmax = 15;
         const int nc = 7;
         const int exwidx = 13;
         const double cntrct = 1.0;
-        byte* _state = _state_ZZGFCSLV;
-        if (_state == null)
+        byte* __state = _state_ZZGFCSLV;
+        if (__state == null)
         {
-            _state = _load_ZZGFCSLV();
+            __state = _load_ZZGFCSLV();
         }
-        byte* cnames = _state + 0;
-        byte* rptpre = _state + 48;
-        byte* rptsuf = _state + 216;
-        byte* _locals = _region.Start + 4888;
+        byte* cnames = __state + 0;
+        byte* rptpre = __state + 48;
+        byte* rptsuf = __state + 216;
+        byte* __locals = _region.Start + 4888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        byte* loccrd = _locals;
-        byte* locvdf = _locals + 80;
-        byte* prebuf = _locals + 160;
-        byte* uop = _locals + 325;
+        byte* loccrd = __locals;
+        byte* locvdf = __locals + 80;
+        byte* prebuf = __locals + 160;
+        byte* uop = __locals + 325;
         double excon = 0;
         double finish = 0;
         double start = 0;
@@ -902,8 +902,8 @@ public unsafe partial class SpiceLib
         int npass = 0;
         int localx = 0;
         int noadjx = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bail_value = *bail;
 
@@ -915,18 +915,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+        _CHKIN_core(__text + 205704 /* "ZZGFCSLV" */, 8);
 
         //
         // Check the workspace window count.
         //
         if (*nw < nwmax)
         {
-            SETMSG(_text + 205720 /* "Workspace window count was # but must be at least #." */, 52);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwmax));
-            SIGERR(_text + 205776 /* "SPICE(TOOFEWWINDOWS)" */, 20);
-            _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+            SETMSG(__text + 205720 /* "Workspace window count was # but must be at least #." */, 52);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwmax));
+            SIGERR(__text + 205776 /* "SPICE(TOOFEWWINDOWS)" */, 20);
+            _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
             return;
         }
 
@@ -936,10 +936,10 @@ public unsafe partial class SpiceLib
         //
         if (*mw < 2)
         {
-            SETMSG(_text + 205800 /* "Workspace window size was # but must be at least 2." */, 51);
-            _ERRINT_core(_text + 992 /* "#" */, 1, mw);
-            SIGERR(_text + 205856 /* "SPICE(WINDOWSTOOSMALL)" */, 22);
-            _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+            SETMSG(__text + 205800 /* "Workspace window size was # but must be at least 2." */, 51);
+            _ERRINT_core(__text + 992 /* "#" */, 1, mw);
+            SIGERR(__text + 205856 /* "SPICE(WINDOWSTOOSMALL)" */, 22);
+            _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
             return;
         }
 
@@ -948,10 +948,10 @@ public unsafe partial class SpiceLib
         //
         if (*adjust < 0.0)
         {
-            SETMSG(_text + 205880 /* "ADJUST was #; must be non-negative." */, 35);
-            _ERRDP_core(_text + 992 /* "#" */, 1, adjust);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+            SETMSG(__text + 205880 /* "ADJUST was #; must be non-negative." */, 35);
+            _ERRDP_core(__text + 992 /* "#" */, 1, adjust);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
             return;
         }
 
@@ -960,10 +960,10 @@ public unsafe partial class SpiceLib
         //
         if (*tol <= 0.0)
         {
-            SETMSG(_text + 205920 /* "TOL was #; must be positive." */, 28);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tol);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+            SETMSG(__text + 205920 /* "TOL was #; must be positive." */, 28);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tol);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
             return;
         }
 
@@ -974,22 +974,22 @@ public unsafe partial class SpiceLib
         LJUST(relate, relate_len, uop, 6);
         UCASE(uop, 6, uop, 6);
 
-        loc = ISRCHC(uop, 6, Arg(&_i1, nc), cnames, 6);
+        loc = ISRCHC(uop, 6, Arg(&__i1, nc), cnames, 6);
 
         if (loc == 0)
         {
-            SETMSG(_text + 205952 /* "The comparison operator, # is not recognized.  Supported operators are: >,=,<,ABSMAX,ABSMIN,LOCMAX,LOCMIN." */, 106);
-            _ERRCH_core(_text + 992 /* "#" */, 1, relate, relate_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+            SETMSG(__text + 205952 /* "The comparison operator, # is not recognized.  Supported operators are: >,=,<,ABSMAX,ABSMIN,LOCMAX,LOCMIN." */, 106);
+            _ERRCH_core(__text + 992 /* "#" */, 1, relate, relate_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
             return;
         }
 
         //
         // Initialize the workspace windows.
         //
-        int _last1 = *nw;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nw;
+        for (i = 1; i <= __last1; i += 1)
         {
             SSIZED(mw, &work[(i - 1) * (*mw - -5 + 1)]);
         }
@@ -997,14 +997,14 @@ public unsafe partial class SpiceLib
         //
         // Initialize the result window.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Create a left-justified, compressed copy of the
         // input vector definition method.
         //
         LJUST(vecdef, vecdef_len, locvdf, 80);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), locvdf, 80, locvdf, 80);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), locvdf, 80, locvdf, 80);
         UCASE(locvdf, 80, locvdf, 80);
 
         //
@@ -1012,7 +1012,7 @@ public unsafe partial class SpiceLib
         // find the "existence window": the window over which
         // the intercept and its time derivative are computable.
         //
-        if (IsEqual(locvdf, 80, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
+        if (IsEqual(locvdf, 80, __text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             //
             // Initialize the search for the existence window.
@@ -1021,7 +1021,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+                _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
                 return;
             }
 
@@ -1051,17 +1051,17 @@ public unsafe partial class SpiceLib
             //
             // Search each interval of the confinement window.
             //
-            int _last2 = WNCARD(cnfine);
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = WNCARD(cnfine);
+            for (i = 1; i <= __last2; i += 1)
             {
                 WNFETD(cnfine, &i, &start, &finish);
 
-                _ZZGFSOLVX_core((void*)(delegate*<object, double*, double*, void>)&_ZZGFCSLV_passes_UDF, this, &_ZZGFCSLV_passes_ZZGFCOEX, this, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&_i1, 0), Arg(&_d1, 0.0), &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, &work[(exwidx - 1) * (*mw - -5 + 1)]);
+                _ZZGFSOLVX_core((void*)(delegate*<object, double*, double*, void>)&_ZZGFCSLV_passes_UDF, this, &_ZZGFCSLV_passes_ZZGFCOEX, this, (delegate*<object, double*, double*, void>)udstep, udstep_target, (delegate*<object, double*, double*, int*, int*, double*, void>)udrefn, udrefn_target, bail, udbail, udbail_target, Arg(&__i1, 0), Arg(&__d1, 0.0), &start, &finish, tol, rpt, (delegate*<object, double*, double*, double*, void>)udrepu, udrepu_target, &work[(exwidx - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+                    _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
                     return;
                 }
 
@@ -1073,7 +1073,7 @@ public unsafe partial class SpiceLib
                 {
                     if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
-                        _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+                        _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
                         return;
                     }
                 }
@@ -1116,9 +1116,9 @@ public unsafe partial class SpiceLib
             // operator and the flag NOADJX to indicate an absolute extremum
             // operator with zero adjustment.
             //
-            localx = (IsEqual(uop, 6, _text + 68816 /* "LOCMIN" */, 6)) || (IsEqual(uop, 6, _text + 68808 /* "LOCMAX" */, 6)) ? 1 : 0;
+            localx = (IsEqual(uop, 6, __text + 68816 /* "LOCMIN" */, 6)) || (IsEqual(uop, 6, __text + 68808 /* "LOCMAX" */, 6)) ? 1 : 0;
 
-            noadjx = (*adjust == 0.0) && ((IsEqual(uop, 6, _text + 68800 /* "ABSMIN" */, 6)) || (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))) ? 1 : 0;
+            noadjx = (*adjust == 0.0) && ((IsEqual(uop, 6, __text + 68800 /* "ABSMIN" */, 6)) || (IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6))) ? 1 : 0;
 
             if (localx != 0 || noadjx != 0)
             {
@@ -1135,10 +1135,10 @@ public unsafe partial class SpiceLib
             //
             // Fill in the prefix strings.
             //
-            int _last3 = npass;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = npass;
+            for (i = 1; i <= __last3; i += 1)
             {
-                _REPMI_core(rptpre + (i - 1) * 55, 55, _text + 992 /* "#" */, 1, &npass, prebuf + (i - 1) * 55, 55);
+                _REPMI_core(rptpre + (i - 1) * 55, 55, __text + 992 /* "#" */, 1, &npass, prebuf + (i - 1) * 55, 55);
             }
         }
 
@@ -1147,7 +1147,7 @@ public unsafe partial class SpiceLib
         // input coordinate name.
         //
         LJUST(crdnam, crdnam_len, loccrd, 80);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), loccrd, 80, loccrd, 80);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), loccrd, 80, loccrd, 80);
         UCASE(loccrd, 80, loccrd, 80);
 
         //
@@ -1155,7 +1155,7 @@ public unsafe partial class SpiceLib
         // have a special case, since the mapping from Cartesian to
         // latitudinal coordinates has a branch discontinuity.
         //
-        if ((IsEqual(loccrd, 80, _text + 169600 /* LONCRD = "LONGITUDE" */, 9)) || (IsEqual(loccrd, 80, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15)))
+        if ((IsEqual(loccrd, 80, __text + 169600 /* LONCRD = "LONGITUDE" */, 9)) || (IsEqual(loccrd, 80, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15)))
         {
             //
             // The coordinate is longitude or right ascension.
@@ -1179,7 +1179,7 @@ public unsafe partial class SpiceLib
             bail_value = *bail;
         }
 
-        _CHKOUT_core(_text + 205704 /* "ZZGFCSLV" */, 8);
+        _CHKOUT_core(__text + 205704 /* "ZZGFCSLV" */, 8);
         return;
     }
 
@@ -1187,14 +1187,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCSLV_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
         // ZZGFCSLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCSLV_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

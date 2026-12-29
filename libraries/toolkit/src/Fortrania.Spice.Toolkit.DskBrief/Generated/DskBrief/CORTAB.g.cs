@@ -197,14 +197,14 @@ public unsafe partial class DskBriefMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 165688;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 165688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* fmt1 = _locals;
+        byte* fmt1 = __locals;
         double dpval = 0;
         double logv = 0;
         int adj = 0;
@@ -221,7 +221,7 @@ public unsafe partial class DskBriefMain
         int wi = 0;
         int wf = 0;
         int wt = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int nsig_value = *nsig;
@@ -231,10 +231,10 @@ public unsafe partial class DskBriefMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 8 /* "CORTAB" */, 6);
+        _SpiceLib.CHKIN(__text + 8 /* "CORTAB" */, 6);
 
-        int _last1 = n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             Assign(table + (i - 1) * table_len, table_len, labels + (i - 1) * labels_len, labels_len);
         }
@@ -245,8 +245,8 @@ public unsafe partial class DskBriefMain
         starts[0] = *start1;
         bcol = starts[0];
 
-        int _last2 = ncols_value;
-        for (colix = 1; colix <= _last2; colix += 1)
+        int __last2 = ncols_value;
+        for (colix = 1; colix <= __last2; colix += 1)
         {
             //
             // Find maximum character counts of integer and fractional parts
@@ -264,8 +264,8 @@ public unsafe partial class DskBriefMain
             maxp = 0;
             maxt = 0;
 
-            int _last3 = n_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = n_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 dpval = values[colix + (i - 1) * (ncols_value) - 1];
 
@@ -287,9 +287,9 @@ public unsafe partial class DskBriefMain
                     wf = Math.Max(0, nsig_value - wi);
                     wt = wi + wf + 2;
 
-                    Assign(fmt1, 30, _text + 16 /* "(F@W.@F)" */, 8);
-                    _SpiceLib.REPMI(fmt1, 30, _text + 32 /* "@W" */, 2, &wt, fmt1, 30);
-                    _SpiceLib.REPMI(fmt1, 30, _text + 40 /* "@F" */, 2, &wf, fmt1, 30);
+                    Assign(fmt1, 30, __text + 16 /* "(F@W.@F)" */, 8);
+                    _SpiceLib.REPMI(fmt1, 30, __text + 32 /* "@W" */, 2, &wt, fmt1, 30);
+                    _SpiceLib.REPMI(fmt1, 30, __text + 40 /* "@F" */, 2, &wf, fmt1, 30);
                 }
                 else if (dpval == 0.0)
                 {
@@ -297,9 +297,9 @@ public unsafe partial class DskBriefMain
                     wf = Math.Max(0, nsig_value - wi);
                     wt = wi + wf + 1;
 
-                    Assign(fmt1, 30, _text + 16 /* "(F@W.@F)" */, 8);
-                    _SpiceLib.REPMI(fmt1, 30, _text + 32 /* "@W" */, 2, &wt, fmt1, 30);
-                    _SpiceLib.REPMI(fmt1, 30, _text + 40 /* "@F" */, 2, &wf, fmt1, 30);
+                    Assign(fmt1, 30, __text + 16 /* "(F@W.@F)" */, 8);
+                    _SpiceLib.REPMI(fmt1, 30, __text + 32 /* "@W" */, 2, &wt, fmt1, 30);
+                    _SpiceLib.REPMI(fmt1, 30, __text + 40 /* "@F" */, 2, &wf, fmt1, 30);
                 }
                 else
                 {
@@ -313,24 +313,24 @@ public unsafe partial class DskBriefMain
                     wf = Math.Max(0, nsig_value - wi);
                     wt = wi + wf + 2 + we;
 
-                    Assign(fmt1, 30, _text + 48 /* "(1PE@W.@F)" */, 10);
-                    _SpiceLib.REPMI(fmt1, 30, _text + 32 /* "@W" */, 2, &wt, fmt1, 30);
-                    _SpiceLib.REPMI(fmt1, 30, _text + 40 /* "@F" */, 2, &wf, fmt1, 30);
+                    Assign(fmt1, 30, __text + 48 /* "(1PE@W.@F)" */, 10);
+                    _SpiceLib.REPMI(fmt1, 30, __text + 32 /* "@W" */, 2, &wt, fmt1, 30);
+                    _SpiceLib.REPMI(fmt1, 30, __text + 40 /* "@F" */, 2, &wf, fmt1, 30);
                 }
 
                 //
                 // Write the value to the output table, starting at
                 // index BCOL.
                 //
-                var _writer1 = _io.BeginFormattedWrite(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, 1, new(fmt1, 30));
-                _writer1.Write(dpval);
-                _io.Require(_writer1.End());
+                var __writer1 = _io.BeginFormattedWrite(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, 1, new(fmt1, 30));
+                __writer1.Write(dpval);
+                _io.Require(__writer1.End());
 
                 //
                 // Find the offset of the decimal point within the string
                 // value just written.
                 //
-                dpix = Index(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, _text + 64 /* "." */, 1);
+                dpix = Index(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, __text + 64 /* "." */, 1);
 
                 maxp = Math.Max(maxp, dpix);
                 maxt = Math.Max(maxt, wt);
@@ -345,14 +345,14 @@ public unsafe partial class DskBriefMain
                     //
                     if (dpix == 1)
                     {
-                        _SpiceLib.PREFIX(_text + 72 /* "0" */, 1, Arg(&_i1, 0), table + (i - 1) * table_len + bcol - 1, bcol - 1 + wt - bcol + 1);
+                        _SpiceLib.PREFIX(__text + 72 /* "0" */, 1, Arg(&__i1, 0), table + (i - 1) * table_len + bcol - 1, bcol - 1 + wt - bcol + 1);
                     }
                     else if (dpix > 1)
                     {
                         pos1 = dpix - 1;
                         pos2 = bcol - 1 + pos1;
 
-                        if (IsEqual(table + (i - 1) * table_len + bcol - 1, pos2 - bcol + 1, _text + 80 /* " " */, 1))
+                        if (IsEqual(table + (i - 1) * table_len + bcol - 1, pos2 - bcol + 1, __text + 80 /* " " */, 1))
                         {
                             *(table + (i - 1) * table_len + pos2 - 1) = (byte)'0';
                         }
@@ -362,11 +362,11 @@ public unsafe partial class DskBriefMain
                         //
                         // Backstop case.
                         //
-                        _SpiceLib.SETMSG(_text + 88 /* "No decimal point found in string representing zero. I = #; TABLE(I) = #." */, 72);
-                        _SpiceLib.ERRINT(_text + 168 /* "#" */, 1, &i);
-                        _SpiceLib.ERRCH(_text + 168 /* "#" */, 1, table + (i - 1) * table_len, table_len);
-                        _SpiceLib.SIGERR(_text + 176 /* "SPICE(BUG)" */, 10);
-                        _SpiceLib.CHKOUT(_text + 8 /* "CORTAB" */, 6);
+                        _SpiceLib.SETMSG(__text + 88 /* "No decimal point found in string representing zero. I = #; TABLE(I) = #." */, 72);
+                        _SpiceLib.ERRINT(__text + 168 /* "#" */, 1, &i);
+                        _SpiceLib.ERRCH(__text + 168 /* "#" */, 1, table + (i - 1) * table_len, table_len);
+                        _SpiceLib.SIGERR(__text + 176 /* "SPICE(BUG)" */, 10);
+                        _SpiceLib.CHKOUT(__text + 8 /* "CORTAB" */, 6);
                         return;
                     }
                 }
@@ -375,14 +375,14 @@ public unsafe partial class DskBriefMain
             //
             // Align the values just written.
             //
-            int _last4 = n_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = n_value;
+            for (i = 1; i <= __last4; i += 1)
             {
-                dpix = Index(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, _text + 64 /* "." */, 1);
+                dpix = Index(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, __text + 64 /* "." */, 1);
 
                 adj = maxp - dpix;
 
-                _SpiceLib.SHIFTC(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, _text + 192 /* "R" */, 1, &adj, _text + 80 /* " " */, 1, table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1);
+                _SpiceLib.SHIFTC(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, __text + 192 /* "R" */, 1, &adj, __text + 80 /* " " */, 1, table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1);
 
                 maxa = Math.Max(maxa, adj);
             }
@@ -403,7 +403,7 @@ public unsafe partial class DskBriefMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 8 /* "CORTAB" */, 6);
+        _SpiceLib.CHKOUT(__text + 8 /* "CORTAB" */, 6);
         return;
     }
 
@@ -411,14 +411,14 @@ public unsafe partial class DskBriefMain
     private void _CORTAB_scoped(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
         // CORTAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CORTAB_core(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -351,29 +351,29 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 1E-12;
-        byte* _locals = _region.Start + 376;
+        byte* __locals = _region.Start + 376;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        double* cp = (double*)_locals;
+        double* cp = (double*)__locals;
         double delta = 0;
         double lat = 0;
         double lon = 0;
         double maxlon = 0;
         double minlon = 0;
         double r = 0;
-        double* ray1 = (double*)(_locals + 24);
-        double* ray2 = (double*)(_locals + 48);
+        double* ray1 = (double*)(__locals + 24);
+        double* ray2 = (double*)(__locals + 48);
         double sep = 0;
-        double* trans = (double*)(_locals + 72);
-        double* v = (double*)(_locals + 144);
-        double* xvec = (double*)(_locals + 168);
-        double* yvec = (double*)(_locals + 192);
-        double* zvec = (double*)(_locals + 216);
+        double* trans = (double*)(__locals + 72);
+        double* v = (double*)(__locals + 144);
+        double* xvec = (double*)(__locals + 168);
+        double* yvec = (double*)(__locals + 192);
+        double* zvec = (double*)(__locals + 216);
         int i = 0;
         int m = 0;
         int maxix = 0;
@@ -383,8 +383,8 @@ public unsafe partial class SpiceLib
         int found = 0;
         int ok = 0;
         int pass1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         if (RETURN())
@@ -392,7 +392,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 216056 /* "ZZHULLAX" */, 8);
+        _CHKIN_core(__text + 216056 /* "ZZHULLAX" */, 8);
 
         //
         // Nothing found yet.
@@ -405,12 +405,12 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 3)
         {
-            SETMSG(_text + 200928 /* "Polygonal FOV requires at least 3 boundary vectors but number supplied for # was #." */, 83);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 200928 /* "Polygonal FOV requires at least 3 boundary vectors but number supplied for # was #." */, 83);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
             return;
         }
 
@@ -452,12 +452,12 @@ public unsafe partial class SpiceLib
             //
             if (VZERO(cp))
             {
-                SETMSG(_text + 201016 /* "Polygonal FOV must have linearly independent consecutive boundary but vectors at indices # and # have cross product equal to the zero vector. Instrument is #." */, 158);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &next);
-                _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-                SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+                SETMSG(__text + 201016 /* "Polygonal FOV must have linearly independent consecutive boundary but vectors at indices # and # have cross product equal to the zero vector. Instrument is #." */, 158);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &next);
+                _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+                SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+                _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
                 return;
             }
 
@@ -494,7 +494,7 @@ public unsafe partial class SpiceLib
                             // angular separations will be computed using the new
                             // value of CP.
                             //
-                            VSCLIP(Arg(&_d1, -1.0), cp);
+                            VSCLIP(Arg(&__d1, -1.0), cp);
 
                             sep = PI() - sep;
                         }
@@ -611,7 +611,7 @@ public unsafe partial class SpiceLib
                                         // be computed using the new value of CP.
                                         //
 
-                                        VSCLIP(Arg(&_d1, -1.0), cp);
+                                        VSCLIP(Arg(&__d1, -1.0), cp);
 
                                         sep = PI() - sep;
                                     }
@@ -691,10 +691,10 @@ public unsafe partial class SpiceLib
         //
         if (!(found != 0))
         {
-            SETMSG(_text + 216072 /* "Unable to find face of convex hull of FOV of instrument #." */, 58);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-            SIGERR(_text + 216136 /* "SPICE(FACENOTFOUND)" */, 19);
-            _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+            SETMSG(__text + 216072 /* "Unable to find face of convex hull of FOV of instrument #." */, 58);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+            SIGERR(__text + 216136 /* "SPICE(FACENOTFOUND)" */, 19);
+            _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
             return;
         }
 
@@ -719,7 +719,7 @@ public unsafe partial class SpiceLib
         VHAT(&bounds[i * 3 - 3], ray1);
         VHAT(&bounds[next * 3 - 3], ray2);
 
-        VLCOM(Arg(&_d1, 0.5), ray1, Arg(&_d2, 0.5), ray2, xvec);
+        VLCOM(Arg(&__d1, 0.5), ray1, Arg(&__d2, 0.5), ray2, xvec);
 
         VHATIP(xvec);
         VHAT(cp, yvec);
@@ -746,8 +746,8 @@ public unsafe partial class SpiceLib
         minix = 1;
         maxix = 1;
 
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             if ((i != xidx) && (i != next))
             {
@@ -782,22 +782,22 @@ public unsafe partial class SpiceLib
         //
         if (minlon < 2 * margin)
         {
-            SETMSG(_text + 216160 /* "Minimum boundary vector longitude in exterior face frame is # radians. Minimum occurs at index #. This FOV does not conform to the requirements of this routine. Instrument is #." */, 177);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minlon);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &minix);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+            SETMSG(__text + 216160 /* "Minimum boundary vector longitude in exterior face frame is # radians. Minimum occurs at index #. This FOV does not conform to the requirements of this routine. Instrument is #." */, 177);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minlon);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &minix);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
             return;
         }
         else if (maxlon > PI() - 2 * margin)
         {
-            SETMSG(_text + 216344 /* "Maximum boundary vector longitude in exterior face frame is # radians. Maximum occurs at index #. This FOV does not conform to the requirements of this routine. Instrument is #." */, 177);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &maxlon);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &maxix);
-            _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-            SIGERR(_text + 206944 /* "SPICE(FOVTOOWIDE)" */, 17);
-            _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+            SETMSG(__text + 216344 /* "Maximum boundary vector longitude in exterior face frame is # radians. Maximum occurs at index #. This FOV does not conform to the requirements of this routine. Instrument is #." */, 177);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &maxlon);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &maxix);
+            _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+            SIGERR(__text + 206944 /* "SPICE(FOVTOOWIDE)" */, 17);
+            _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
             return;
         }
 
@@ -812,31 +812,31 @@ public unsafe partial class SpiceLib
         // Rotate +Y by -DELTA/2 about +Z. The result is our candidate
         // FOV axis. Make the axis vector unit length.
         //
-        _VROTV_core(yvec, zvec, Arg(&_d1, -(delta / 2)), axis);
+        _VROTV_core(yvec, zvec, Arg(&__d1, -(delta / 2)), axis);
         VHATIP(axis);
 
         //
         // If we have a viable result, ALL boundary vectors have
         // angular separation less than HALFPI-MARGIN from AXIS.
         //
-        int _last3 = n_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             sep = _VSEP_core(&bounds[i * 3 - 3], axis);
 
             if (sep > (HALFPI() - margin))
             {
-                SETMSG(_text + 216528 /* "Boundary vector at index # has angular separation of # radians from candidate FOV axis. This FOV does not conform to the requirements of this routine. Instrument is #." */, 167);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sep);
-                _ERRCH_core(_text + 992 /* "#" */, 1, inst, inst_len);
-                SIGERR(_text + 206944 /* "SPICE(FOVTOOWIDE)" */, 17);
-                _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+                SETMSG(__text + 216528 /* "Boundary vector at index # has angular separation of # radians from candidate FOV axis. This FOV does not conform to the requirements of this routine. Instrument is #." */, 167);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sep);
+                _ERRCH_core(__text + 992 /* "#" */, 1, inst, inst_len);
+                SIGERR(__text + 206944 /* "SPICE(FOVTOOWIDE)" */, 17);
+                _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 216056 /* "ZZHULLAX" */, 8);
+        _CHKOUT_core(__text + 216056 /* "ZZHULLAX" */, 8);
         return;
     }
 
@@ -844,14 +844,14 @@ public unsafe partial class SpiceLib
     private void _ZZHULLAX_scoped(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
         // ZZHULLAX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZHULLAX_core(inst, inst_len, n, bounds, axis);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

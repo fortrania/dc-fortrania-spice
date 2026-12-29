@@ -188,17 +188,17 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bsize = 100;
         const int psize = 8;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1600];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1600];
+            __locals = __onStack;
         }
-        double* first = (double*)_locals;
-        double* last = (double*)(_locals + 800);
+        double* first = (double*)__locals;
+        double* last = (double*)(__locals + 800);
         int arrsiz = 0;
         int begat = 0;
         int endat = 0;
@@ -206,7 +206,7 @@ public unsafe partial class Support
         int got = 0;
         int i = 0;
         int nrec = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arrbeg_value = *arrbeg;
 
@@ -219,7 +219,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 59080 /* "ZZCKCVR2" */, 8);
+            _SpiceLib._CHKIN_core(__text + 59080 /* "ZZCKCVR2" */, 8);
         }
 
         //
@@ -245,14 +245,14 @@ public unsafe partial class Support
             //
             // Retrieve the list next list of windows.
             //
-            _SpiceLib.DAFGDA(handle, &begat, Arg(&_i1, begat + get - 1), first);
-            _SpiceLib.DAFGDA(handle, &endat, Arg(&_i1, endat + get - 1), last);
+            _SpiceLib.DAFGDA(handle, &begat, Arg(&__i1, begat + get - 1), first);
+            _SpiceLib.DAFGDA(handle, &endat, Arg(&__i1, endat + get - 1), last);
 
             //
             // Insert the coverage intervals into the schedule.
             //
-            int _last1 = get;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = get;
+            for (i = 1; i <= __last1; i += 1)
             {
                 _SpiceLib.WNINSD(&first[i - 1], &last[i - 1], schedl);
             }
@@ -260,7 +260,7 @@ public unsafe partial class Support
             got = got + get;
         }
 
-        _SpiceLib._CHKOUT_core(_text + 59080 /* "ZZCKCVR2" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 59080 /* "ZZCKCVR2" */, 8);
         return;
     }
 
@@ -268,14 +268,14 @@ public unsafe partial class Support
     private void _ZZCKCVR2_scoped(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
         // ZZCKCVR2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKCVR2_core(handle, arrbeg, arrend, schedl);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

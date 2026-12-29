@@ -165,28 +165,28 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 143456;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1296];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1296];
+            __locals = __onStack;
         }
-        double* m1 = (double*)_locals;
-        double* m1inv = (double*)(_locals + 288);
-        double* m2 = (double*)(_locals + 576);
-        double* m2inv = (double*)(_locals + 864);
-        double* xj2000 = (double*)(_locals + 1152);
-        double* z = (double*)(_locals + 1200);
-        double* zj2000 = (double*)(_locals + 1248);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* m1 = (double*)__locals;
+        double* m1inv = (double*)(__locals + 288);
+        double* m2 = (double*)(__locals + 576);
+        double* m2inv = (double*)(__locals + 864);
+        double* xj2000 = (double*)(__locals + 1152);
+        double* z = (double*)(__locals + 1200);
+        double* zj2000 = (double*)(__locals + 1248);
+        int __i1 = 0;
+        int __i2 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 249680 /* "ZZTEME" */, 6);
+        _CHKIN_core(__text + 249680 /* "ZZTEME" */, 6);
 
         //
         // Extract the MEME +X vector and its derivative, both
@@ -195,7 +195,7 @@ public unsafe partial class SpiceLib
         _ZZEPRC76_core(et, m1);
         INVSTM(m1, m1inv);
 
-        MOVED(&m1inv[0], Arg(&_i1, 6), xj2000);
+        MOVED(&m1inv[0], Arg(&__i1, 6), xj2000);
 
         //
         // Extract the TETE +Z vector and its derivative, both
@@ -204,21 +204,21 @@ public unsafe partial class SpiceLib
         _ZZENUT80_core(et, m2);
         INVSTM(m2, m2inv);
 
-        MOVED(&m2inv[12], Arg(&_i1, 6), z);
+        MOVED(&m2inv[12], Arg(&__i1, 6), z);
 
         //
         // Transform Z to the J2000 frame.
         //
-        MXVG(m1inv, z, Arg(&_i1, 6), Arg(&_i2, 6), zj2000);
+        MXVG(m1inv, z, Arg(&__i1, 6), Arg(&__i2, 6), zj2000);
 
         //
         // Compute the TEME to J2000 state transformation, and the
         // inverse.
         //
-        _ZZTWOVXF_core(zj2000, Arg(&_i1, 3), xj2000, Arg(&_i2, 1), tm2j);
+        _ZZTWOVXF_core(zj2000, Arg(&__i1, 3), xj2000, Arg(&__i2, 1), tm2j);
         INVSTM(tm2j, j2tm);
 
-        _CHKOUT_core(_text + 249680 /* "ZZTEME" */, 6);
+        _CHKOUT_core(__text + 249680 /* "ZZTEME" */, 6);
         return;
     }
 
@@ -226,14 +226,14 @@ public unsafe partial class SpiceLib
     private void _ZZTEME_scoped(double* et, double* j2tm, double* tm2j)
     {
         // ZZTEME called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTEME_core(et, j2tm, tm2j);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

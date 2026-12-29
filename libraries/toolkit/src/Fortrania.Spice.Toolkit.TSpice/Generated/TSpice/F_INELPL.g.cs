@@ -163,43 +163,43 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
         const int nrandm = 2000;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1168];
+            __locals = __onStack;
         }
-        byte* title = _locals + 368;
+        byte* title = __locals + 368;
         double alpha = 0;
         double beta = 0;
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double @const = 0;
-        double* ellips = (double*)(_locals + 24);
-        double* normal = (double*)(_locals + 96);
-        double* plane = (double*)(_locals + 120);
-        double* ppt = (double*)(_locals + 152);
+        double* ellips = (double*)(__locals + 24);
+        double* normal = (double*)(__locals + 96);
+        double* plane = (double*)(__locals + 120);
+        double* ppt = (double*)(__locals + 152);
         double s = 0;
         double sfactr = 0;
-        double* smajor = (double*)(_locals + 176);
-        double* sminor = (double*)(_locals + 200);
-        double* v1 = (double*)(_locals + 224);
-        double* v2 = (double*)(_locals + 248);
-        double* xpt = (double*)(_locals + 272);
-        double* xpts = (double*)(_locals + 320);
+        double* smajor = (double*)(__locals + 176);
+        double* sminor = (double*)(__locals + 200);
+        double* v1 = (double*)(__locals + 224);
+        double* v2 = (double*)(__locals + 248);
+        double* xpt = (double*)(__locals + 272);
+        double* xpts = (double*)(__locals + 320);
         int i = 0;
         int j = 0;
         int n = 0;
         int seed = 0;
         int valxpt = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved values
@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 241096 /* "F_INELPL" */, 8);
+        _TestUtil.TOPEN(__text + 241096 /* "F_INELPL" */, 8);
 
         //
         //     Perform a number of simple INELPL tests for which we can compute
@@ -253,190 +253,190 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         //
-        Assign(title, 800, _text + 241112 /* "Ellipse and plane are parallel and disjoint." */, 44);
+        Assign(title, 800, __text + 241112 /* "Ellipse and plane are parallel and disjoint." */, 44);
         _TestUtil.TCASE(title, 800);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), center);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), center);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), sminor);
 
         //
         // Create the ellipse.
         //
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 1.0;
 
         //
         // Create the plane.
         //
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the intersection.
         //
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intersection points.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
         //
-        Assign(title, 800, _text + 241160 /* "Ellipse and plane are orthogonal and disjoint." */, 46);
+        Assign(title, 800, __text + 241160 /* "Ellipse and plane are orthogonal and disjoint." */, 46);
         _TestUtil.TCASE(title, 800);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), center);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), center);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), sminor);
 
         //
         // Create the ellipse.
         //
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), normal);
         @const = 3.0;
 
         //
         // Create the plane.
         //
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the intersection.
         //
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intersection points.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
         //
-        Assign(title, 800, _text + 241208 /* "Plane contains ellipse." */, 23);
+        Assign(title, 800, __text + 241208 /* "Plane contains ellipse." */, 23);
         _TestUtil.TCASE(title, 800);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), center);
-        _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), center);
+        _SpiceLib.VPACK(Arg(&__d1, 2.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), sminor);
 
         //
         // Create the ellipse.
         //
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         //
         // Create the plane.
         //
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the intersection.
         //
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intersection points.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
         //
-        Assign(title, 800, _text + 241232 /* "Plane and ellipse intersect in a single point." */, 46);
+        Assign(title, 800, __text + 241232 /* "Plane and ellipse intersect in a single point." */, 46);
         _TestUtil.TCASE(title, 800);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), center);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), center);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), sminor);
 
         //
         // Create the ellipse.
         //
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), normal);
         @const = 1.0;
 
         //
         // Create the plane.
         //
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the intersection.
         //
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intersection points.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check the intersection points.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 237792 /* "XPT1" */, 4, &xpts[0], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 237792 /* "XPT1" */, 4, &xpts[0], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-        _TestUtil._CHCKAD_core(_text + 239888 /* "XPT2" */, 4, &xpts[3], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 239888 /* "XPT2" */, 4, &xpts[3], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
         //
-        Assign(title, 800, _text + 241280 /* "Plane and ellipse intersect along the line x = 0.5." */, 51);
+        Assign(title, 800, __text + 241280 /* "Plane and ellipse intersect along the line x = 0.5." */, 51);
         _TestUtil.TCASE(title, 800);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), center);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), center);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), sminor);
 
         //
         // Create the ellipse.
         //
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), normal);
         @const = 0.5;
 
         //
         // Create the plane.
         //
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Find the intersection.
         //
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the number of intersection points.
         //
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         //
         // Check the intersection points.
@@ -450,13 +450,13 @@ public unsafe partial class TSpiceMain
             s = 1.0;
         }
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, s * Math.Sqrt(3.0) / 2.0), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, s * Math.Sqrt(3.0) / 2.0), Arg(&__d3, 0.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 237792 /* "XPT1" */, 4, &xpts[0], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 237792 /* "XPT1" */, 4, &xpts[0], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, -(s * Math.Sqrt(3.0) / 2.0)), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.5), Arg(&__d2, -(s * Math.Sqrt(3.0) / 2.0)), Arg(&__d3, 0.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 239888 /* "XPT2" */, 4, &xpts[3], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 239888 /* "XPT2" */, 4, &xpts[3], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // Now for some more difficult cases.  We'll generate the ellipses
@@ -481,29 +481,29 @@ public unsafe partial class TSpiceMain
             //
             // Get a scale factor.
             //
-            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -290.0), Arg(&_d2, 290.0), &seed));
+            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -290.0), Arg(&__d2, 290.0), &seed));
 
             //
             // Make up ellipse vectors.
             //
             for (j = 1; j <= 3; j += 1)
             {
-                center[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-                v1[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-                v2[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+                center[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+                v1[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+                v2[j - 1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
             }
 
             //
             // Pack the ellipse.
             //
             _SpiceLib.CGV2EL(center, v1, v2, ellips);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Find the semi-axes of this ellipse.
             //
             _SpiceLib.SAELGV(v1, v2, smajor, sminor);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Generate a random point in the rectangle spanned by
@@ -514,38 +514,38 @@ public unsafe partial class TSpiceMain
             //        -1 <  alpha, beta  <  1
             //           -               -
             //
-            alpha = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            beta = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            alpha = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            beta = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-            _SpiceLib.VLCOM3(Arg(&_d1, 1.0), center, &alpha, smajor, &beta, sminor, ppt);
+            _SpiceLib.VLCOM3(Arg(&__d1, 1.0), center, &alpha, smajor, &beta, sminor, ppt);
 
             //
             // We gotta have a plane normal vector.
             //
-            normal[0] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            normal[1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            normal[2] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            normal[0] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            normal[1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            normal[2] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             _SpiceLib.VHATIP(normal);
 
-            Assign(title, 800, _text + 241336 /* "INELPL Random case #.  CENTER = (#, #, #); V1 = (#, #, #); V2 = (#, #, #); PPT = (#, #, #); NORMAL = (#, #, #)" */, 110);
+            Assign(title, 800, __text + 241336 /* "INELPL Random case #.  CENTER = (#, #, #); V1 = (#, #, #); V2 = (#, #, #); PPT = (#, #, #); NORMAL = (#, #, #)" */, 110);
 
-            _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, &i, title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &center[0], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &center[1], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &center[2], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &v1[0], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &v1[1], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &v1[2], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &v2[0], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &v2[1], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &v2[2], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &ppt[0], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &ppt[1], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &ppt[2], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &normal[0], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &normal[1], Arg(&_i1, 14), title, 800);
-            _SpiceLib.REPMD(title, 800, _text + 1000 /* "#" */, 1, &normal[2], Arg(&_i1, 14), title, 800);
+            _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, &i, title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &center[0], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &center[1], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &center[2], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &v1[0], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &v1[1], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &v1[2], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &v2[0], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &v2[1], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &v2[2], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &ppt[0], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &ppt[1], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &ppt[2], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &normal[0], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &normal[1], Arg(&__i1, 14), title, 800);
+            _SpiceLib.REPMD(title, 800, __text + 1000 /* "#" */, 1, &normal[2], Arg(&__i1, 14), title, 800);
 
             _TestUtil.TCASE(title, 800);
 
@@ -553,13 +553,13 @@ public unsafe partial class TSpiceMain
             // Form the plane.
             //
             _SpiceLib.NVP2PL(normal, ppt, plane);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             if (n > 0)
             {
@@ -570,7 +570,7 @@ public unsafe partial class TSpiceMain
                 //
                 valxpt = _T_ISPXEL_core(ellips, plane, &n, xpts, ok) ? 1 : 0;
 
-                _TestUtil._CHCKSL_core(_text + 241448 /* "Is intersection valid?" */, 22, &valxpt, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 241448 /* "Is intersection valid?" */, 22, &valxpt, Arg(&__i1, 1), ok);
             }
         }
 
@@ -580,53 +580,53 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241472 /* "INELPL: ellipse has one zero-length axis. and intersects plane in one point." */, 76);
+        _TestUtil.TCASE(__text + 241472 /* "INELPL: ellipse has one zero-length axis. and intersects plane in one point." */, 76);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 4.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 4.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check intersection points directly (T_ISPXEL isn't
         // designed to work with degenerate ellipses).
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 241552 /* "XPTS 1" */, 6, &xpts[0], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-        _TestUtil._CHCKAD_core(_text + 241560 /* "XPTS 2" */, 6, &xpts[3], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 241552 /* "XPTS 1" */, 6, &xpts[0], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 241560 /* "XPTS 2" */, 6, &xpts[3], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241568 /* "INELPL: ellipse has one zero-length axis. and lies in plane." */, 60);
+        _TestUtil.TCASE(__text + 241568 /* "INELPL: ellipse has one zero-length axis. and lies in plane." */, 60);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse.
@@ -635,137 +635,137 @@ public unsafe partial class TSpiceMain
         // errors should not prevent INELPL from deciding that
         // the ellipse lies in the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, -1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, -1), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241632 /* "INELPL: ellipse has one zero-length axis. and is disjoint from, but parallel to, the plane." */, 91);
+        _TestUtil.TCASE(__text + 241632 /* "INELPL: ellipse has one zero-length axis. and is disjoint from, but parallel to, the plane." */, 91);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, -5.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, -5.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241728 /* "INELPL: ellipse has one zero-length axis. and is disjoint from, and not parallel to, the plane." */, 95);
+        _TestUtil.TCASE(__text + 241728 /* "INELPL: ellipse has one zero-length axis. and is disjoint from, and not parallel to, the plane." */, 95);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, -5.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 4.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, -5.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 4.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241824 /* "INELPL: ellipse is a single point and intersects plane in one point." */, 68);
+        _TestUtil.TCASE(__text + 241824 /* "INELPL: ellipse is a single point and intersects plane in one point." */, 68);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Check intersection points directly (T_ISPXEL isn't
         // designed to work with degenerate ellipses).
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), xpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 241552 /* "XPTS 1" */, 6, &xpts[0], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
-        _TestUtil._CHCKAD_core(_text + 241560 /* "XPTS 2" */, 6, &xpts[3], _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 241552 /* "XPTS 1" */, 6, &xpts[0], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 241560 /* "XPTS 2" */, 6, &xpts[3], __text + 3432 /* "~" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241896 /* "INELPL: ellipse is a single point and does not intersect plane." */, 63);
+        _TestUtil.TCASE(__text + 241896 /* "INELPL: ellipse is a single point and does not intersect plane." */, 63);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), smajor);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), sminor);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), smajor);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), sminor);
 
         _SpiceLib.CGV2EL(center, smajor, sminor, ellips);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 237784 /* "NXPTS" */, 5, Arg(&_i1, 0), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 237784 /* "NXPTS" */, 5, Arg(&__i1, 0), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
 
         //
         //     INELPL error cases:
@@ -773,38 +773,38 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 241960 /* "INELPL: invalid plane" */, 21);
+        _TestUtil.TCASE(__text + 241960 /* "INELPL: invalid plane" */, 21);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 4), plane);
+        _SpiceLib.CLEARD(Arg(&__i1, 4), plane);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 241984 /* "SPICE(INVALIDPLANE)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 241984 /* "SPICE(INVALIDPLANE)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 242008 /* "INELPL: invalid ellipse having non-orthogonal axes." */, 51);
+        _TestUtil.TCASE(__text + 242008 /* "INELPL: invalid ellipse having non-orthogonal axes." */, 51);
 
         //
         // Create the plane.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
         @const = 0.0;
 
         _SpiceLib.NVC2PL(normal, &@const, plane);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create the ellipse. Note that we can't use
         // CGV2EL for this purpose, since it will create
         // proper, orthogonal semi-axis vectors.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), &ellips[0]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), &ellips[3]);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), &ellips[6]);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), &ellips[0]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), &ellips[3]);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), &ellips[6]);
 
         _SpiceLib.INELPL(ellips, plane, &n, &xpts[0], &xpts[3]);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 242064 /* "SPICE(INVALIDELLIPSE)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 242064 /* "SPICE(INVALIDELLIPSE)" */, 21, ok);
 
         //
         // Close out the test family.
@@ -817,14 +817,14 @@ public unsafe partial class TSpiceMain
     private void _F_INELPL_scoped(int* ok)
     {
         // F_INELPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_INELPL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

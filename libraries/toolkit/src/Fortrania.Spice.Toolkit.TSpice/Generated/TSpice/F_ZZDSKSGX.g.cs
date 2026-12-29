@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZDSKSGX()
     {
-        byte* _state = _stateMemory.Allocate(416);
-        _state_F_ZZDSKSGX = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(416);
+        _state_F_ZZDSKSGX = __state;
+        return __state;
     }
 
     // $Procedure F_ZZDSKSGX ( ZZDSKSGX tests )
@@ -154,35 +154,35 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZDSKSGX;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZDSKSGX;
+        if (__state == null)
         {
-            _state = _load_F_ZZDSKSGX();
+            __state = _load_F_ZZDSKSGX();
         }
-        byte* frname = _state + 0;
-        double* d = (double*)(_state + 32);
-        double* dc = (double*)(_state + 40);
-        double* dskdsc = (double*)(_state + 48);
-        double* et = (double*)(_state + 240);
-        double* raydir = (double*)(_state + 248);
-        double* vertex = (double*)(_state + 272);
-        double* xpt = (double*)(_state + 296);
-        double* xxpt = (double*)(_state + 320);
-        int* bodyid = (int*)(_state + 344);
-        int* dladsc = (int*)(_state + 348);
-        int* dtype = (int*)(_state + 380);
-        int* handle = (int*)(_state + 384);
-        int* ic = (int*)(_state + 388);
-        int* nlat = (int*)(_state + 392);
-        int* nlon = (int*)(_state + 396);
-        int* plid = (int*)(_state + 400);
-        int* surfid = (int*)(_state + 404);
-        int* found = (int*)(_state + 408);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* frname = __state + 0;
+        double* d = (double*)(__state + 32);
+        double* dc = (double*)(__state + 40);
+        double* dskdsc = (double*)(__state + 48);
+        double* et = (double*)(__state + 240);
+        double* raydir = (double*)(__state + 248);
+        double* vertex = (double*)(__state + 272);
+        double* xpt = (double*)(__state + 296);
+        double* xxpt = (double*)(__state + 320);
+        int* bodyid = (int*)(__state + 344);
+        int* dladsc = (int*)(__state + 348);
+        int* dtype = (int*)(__state + 380);
+        int* handle = (int*)(__state + 384);
+        int* ic = (int*)(__state + 388);
+        int* nlat = (int*)(__state + 392);
+        int* nlon = (int*)(__state + 396);
+        int* plid = (int*)(__state + 400);
+        int* surfid = (int*)(__state + 404);
+        int* found = (int*)(__state + 408);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Initial values
@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 503496 /* "F_ZZDSKSGX" */, 10);
+        _TestUtil.TOPEN(__text + 503496 /* "F_ZZDSKSGX" */, 10);
 
         // **********************************************************************
         //
@@ -206,93 +206,93 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503512 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
+        _TestUtil.TCASE(__text + 503512 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
 
         //
         // Create, load, and discard generic test PCK.
         //
-        _TestUtil.TSTPCK(_text + 503560 /* PCK0 = "zzdsksgx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 503560 /* PCK0 = "zzdsksgx.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create DSK.
         //
         // TARGET = 'MARS'
-        Assign(frname, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frname, 32, __text + 126888 /* "IAU_MARS" */, 8);
         *bodyid = 499;
         *surfid = 1;
 
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(__text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.DELFIL(__text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, __text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503592 /* "Mars segment: check intercept." */, 30);
+        _TestUtil.TCASE(__text + 503592 /* "Mars segment: check intercept." */, 30);
 
-        _SpiceLib.DASOPR(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14, handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DASOPR(__text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14, handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DLABFS(handle, dladsc, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503624 /* "Descr FOUND" */, 11, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 503624 /* "Descr FOUND" */, 11, found, Arg(&__i1, 1), ok);
 
         _SpiceLib.DSKGD(handle, dladsc, dskdsc);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *dtype = Nint(dskdsc[3]);
         *et = (dskdsc[22] + dskdsc[23]) / 2;
 
         *d = 1000000.0;
-        _SpiceLib.VPACK(d, Arg(&_d1, 2 * *d), Arg(&_d2, 3 * *d), vertex);
+        _SpiceLib.VPACK(d, Arg(&__d1, 2 * *d), Arg(&__d2, 3 * *d), vertex);
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZDSKSGX(handle, dladsc, dtype, et, vertex, raydir, xpt, dc, ic, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503640 /* "xpt FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 503640 /* "xpt FOUND" */, 9, found, Arg(&__i1, 1), ok);
 
         //
         // Compare results to those from DSKX02.
         //
         _SpiceLib.DSKX02(handle, dladsc, vertex, raydir, plid, xxpt, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503656 /* "xxpt FOUND" */, 10, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 503656 /* "xxpt FOUND" */, 10, found, Arg(&__i1, 1), ok);
 
         //
         // We expect an exact match for the intercept.
         //
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 1192 /* "=" */, 1, xxpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 1192 /* "=" */, 1, xxpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
 
         //
         // Check the integer info component. (The d.p. component
         // is undefined.)
         //
-        _TestUtil.CHCKAI(_text + 138040 /* "IC" */, 2, ic, _text + 1192 /* "=" */, 1, plid, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 138040 /* "IC" */, 2, ic, __text + 1192 /* "=" */, 1, plid, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503672 /* "Mars segment: non-intercept case." */, 33);
+        _TestUtil.TCASE(__text + 503672 /* "Mars segment: non-intercept case." */, 33);
 
         //
         // Just point the ray away from the target.
         //
         _SpiceLib.ZZDSKSGX(handle, dladsc, dtype, et, vertex, vertex, xpt, dc, ic, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503640 /* "xpt FOUND" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 503640 /* "xpt FOUND" */, 9, found, Arg(&__i1, 0), ok);
 
         // **********************************************************************
         //
@@ -303,32 +303,32 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503712 /* "Invalid file handle" */, 19);
+        _TestUtil.TCASE(__text + 503712 /* "Invalid file handle" */, 19);
 
-        _SpiceLib.ZZDSKSGX(Arg(&_i1, *handle + 1), dladsc, dtype, et, vertex, raydir, xpt, dc, ic, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 109504 /* "Bad data type" */, 13);
-
-        _SpiceLib.ZZDSKSGX(Arg(&_i1, *handle + 1), dladsc, Arg(&_i2, -1), et, vertex, raydir, xpt, dc, ic, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 503736 /* "SPICE(TYPENOTSUPPORTED)" */, 23, ok);
+        _SpiceLib.ZZDSKSGX(Arg(&__i1, *handle + 1), dladsc, dtype, et, vertex, raydir, xpt, dc, ic, found);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 109504 /* "Bad data type" */, 13);
+
+        _SpiceLib.ZZDSKSGX(Arg(&__i1, *handle + 1), dladsc, Arg(&__i2, -1), et, vertex, raydir, xpt, dc, ic, found);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 503736 /* "SPICE(TYPENOTSUPPORTED)" */, 23, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
 
         //
         // Close DSK file; open was performed using DASOPR.
         //
         _SpiceLib.DASCLS(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.

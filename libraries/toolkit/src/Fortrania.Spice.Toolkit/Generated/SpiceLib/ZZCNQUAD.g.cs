@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZCNQUAD()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
-        double* invub = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
+        double* invub = (double*)(__state + 0);
         first[0] = 1;
         invub[0] = -1.0;
-        _state_ZZCNQUAD = _state;
-        return _state;
+        _state_ZZCNQUAD = __state;
+        return __state;
     }
 
     // $Procedure  ZZCNQUAD ( Solve quadratic equation for cone intercept )
@@ -237,29 +237,29 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double small = 1E-08;
-        byte* _state = _state_ZZCNQUAD;
-        if (_state == null)
+        byte* __state = _state_ZZCNQUAD;
+        if (__state == null)
         {
-            _state = _load_ZZCNQUAD();
+            __state = _load_ZZCNQUAD();
         }
-        double* invub = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
-        byte* _locals = _region.Start + 105936;
+        double* invub = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
+        byte* __locals = _region.Start + 105936;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* coeffs = (double*)_locals;
+        double* coeffs = (double*)__locals;
         double inv1 = 0;
         double inv2 = 0;
         double maxmag = 0;
         int i = 0;
         int maxix = 0;
         int nx = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -275,7 +275,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 156408 /* "ZZCNQUAD" */, 8);
+        _CHKIN_core(__text + 156408 /* "ZZCNQUAD" */, 8);
 
         //
         // On the first pass, set the upper bound for the reciprocal
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
                 n_value = -2;
             }
 
-            _CHKOUT_core(_text + 156408 /* "ZZCNQUAD" */, 8);
+            _CHKOUT_core(__text + 156408 /* "ZZCNQUAD" */, 8);
             *n = n_value;
             *first = first_value;
             return;
@@ -316,9 +316,9 @@ public unsafe partial class SpiceLib
         //
         maxmag = Math.Max(Math.Max(Math.Abs(a_value), Math.Abs(b_value)), Math.Abs(c_value));
 
-        coeffs[0] = TOUCHD(Arg(&_d1, a_value / maxmag));
-        coeffs[1] = TOUCHD(Arg(&_d1, b_value / maxmag));
-        coeffs[2] = TOUCHD(Arg(&_d1, c_value / maxmag));
+        coeffs[0] = TOUCHD(Arg(&__d1, a_value / maxmag));
+        coeffs[1] = TOUCHD(Arg(&__d1, b_value / maxmag));
+        coeffs[2] = TOUCHD(Arg(&__d1, c_value / maxmag));
 
         //
         // Identify the coefficient of largest magnitude.
@@ -586,7 +586,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 156408 /* "ZZCNQUAD" */, 8);
+        _CHKOUT_core(__text + 156408 /* "ZZCNQUAD" */, 8);
         *n = n_value;
         *first = first_value;
         return;
@@ -596,14 +596,14 @@ public unsafe partial class SpiceLib
     private void _ZZCNQUAD_scoped(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
     {
         // ZZCNQUAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCNQUAD_core(a, b, c, ub, n, r1, r2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

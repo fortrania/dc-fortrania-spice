@@ -212,7 +212,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int card_value = *card;
         if (RETURN())
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 98832 /* "SCARDI" */, 6);
+            CHKIN(__text + 98832 /* "SCARDI" */, 6);
         }
 
         //
@@ -230,11 +230,11 @@ public unsafe partial class SpiceLib
         //
         if ((card_value < 0) || (card_value > cell[4]))
         {
-            SETMSG(_text + 98752 /* "Attempt to set cardinality of cell to invalid value.  The value was #." */, 70);
-            ERRINT(_text + 992 /* "#" */, 1, card);
+            SETMSG(__text + 98752 /* "Attempt to set cardinality of cell to invalid value.  The value was #." */, 70);
+            ERRINT(__text + 992 /* "#" */, 1, card);
             card_value = *card;
-            SIGERR(_text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
-            CHKOUT(_text + 98832 /* "SCARDI" */, 6);
+            SIGERR(__text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
+            CHKOUT(__text + 98832 /* "SCARDI" */, 6);
             return;
         }
 
@@ -243,7 +243,7 @@ public unsafe partial class SpiceLib
         //
         cell[5] = card_value;
 
-        CHKOUT(_text + 98832 /* "SCARDI" */, 6);
+        CHKOUT(__text + 98832 /* "SCARDI" */, 6);
         return;
     }
 }

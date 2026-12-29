@@ -307,22 +307,22 @@ public unsafe partial class SpiceLib
         // Local Parameters
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nstate = 6;
         const int maxrec = 198;
-        byte* _locals = _region.Start + 141832;
+        byte* __locals = _region.Start + 141832;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1624];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1624];
+            __locals = __onStack;
         }
-        double* record = (double*)_locals;
-        double* dc = (double*)(_locals + 1584);
-        int* ic = (int*)(_locals + 1600);
+        double* record = (double*)__locals;
+        double* dc = (double*)(__locals + 1584);
+        int* ic = (int*)(__locals + 1600);
         int recsiz = 0;
         int type = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -333,14 +333,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 117040 /* "SPKPVN" */, 6);
+            _CHKIN_core(__text + 117040 /* "SPKPVN" */, 6);
         }
 
         //
         // Unpacking the segment descriptor will tell us the center,
         // reference frame, and data type for this segment.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         *center = ic[1];
         *@ref = ic[2];
@@ -414,11 +414,11 @@ public unsafe partial class SpiceLib
             // in RECORD. The number of coefficients is the first constant
             // value in the generic segment.
             //
-            SGFCON(handle, descr, Arg(&_i1, 1), Arg(&_i2, 1), &record[0]);
+            SGFCON(handle, descr, Arg(&__i1, 1), Arg(&__i2, 1), &record[0]);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 117040 /* "SPKPVN" */, 6);
+                _CHKOUT_core(__text + 117040 /* "SPKPVN" */, 6);
                 return;
             }
 
@@ -426,11 +426,11 @@ public unsafe partial class SpiceLib
 
             if (recsiz > maxrec)
             {
-                SETMSG(_text + 117048 /* "Storage for # double precision numbers is needed for an SPK data record and only # locations were available. Update the parameter MAXREC in the subroutine SPKPVN and notify the NAIF group of this problem." */, 204);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &recsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrec));
-                SIGERR(_text + 117256 /* "SPICE(SPKRECTOOLARGE)" */, 21);
-                _CHKOUT_core(_text + 117040 /* "SPKPVN" */, 6);
+                SETMSG(__text + 117048 /* "Storage for # double precision numbers is needed for an SPK data record and only # locations were available. Update the parameter MAXREC in the subroutine SPKPVN and notify the NAIF group of this problem." */, 204);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &recsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrec));
+                SIGERR(__text + 117256 /* "SPICE(SPKRECTOOLARGE)" */, 21);
+                _CHKOUT_core(__text + 117040 /* "SPKPVN" */, 6);
                 return;
             }
 
@@ -469,14 +469,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 117280 /* "SPK type # is not supported in your version of the SPICE library.  You will need to upgrade your version of the library to make use of ephemerides that contain this SPK data type. " */, 180);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 117464 /* "SPICE(SPKTYPENOTSUPP)" */, 21);
-            _CHKOUT_core(_text + 117040 /* "SPKPVN" */, 6);
+            SETMSG(__text + 117280 /* "SPK type # is not supported in your version of the SPICE library.  You will need to upgrade your version of the library to make use of ephemerides that contain this SPK data type. " */, 180);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 117464 /* "SPICE(SPKTYPENOTSUPP)" */, 21);
+            _CHKOUT_core(__text + 117040 /* "SPKPVN" */, 6);
             return;
         }
 
-        _CHKOUT_core(_text + 117040 /* "SPKPVN" */, 6);
+        _CHKOUT_core(__text + 117040 /* "SPKPVN" */, 6);
         return;
     }
 
@@ -484,14 +484,14 @@ public unsafe partial class SpiceLib
     private void _SPKPVN_scoped(int* handle, double* descr, double* et, int* @ref, double* state, int* center)
     {
         // SPKPVN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKPVN_core(handle, descr, et, @ref, state, center);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

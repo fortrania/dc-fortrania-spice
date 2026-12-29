@@ -319,14 +319,14 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* error = _locals;
+        byte* error = __locals;
         int b = 0;
         int e = 0;
         int f = 0;
@@ -334,12 +334,12 @@ public unsafe partial class Support
         int myint = 0;
         int p = 0;
         int pnter = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // First look up the beginning and endings of the requested word.
         //
-        M2VGET(name, name_len, Arg(&_i1, 1), found, &b, &e);
+        M2VGET(name, name_len, Arg(&__i1, 1), found, &b, &e);
 
         if (!(*found != 0))
         {
@@ -358,10 +358,10 @@ public unsafe partial class Support
         {
             if (*(@string + p - 1) != ' ')
             {
-                _SpiceLib._CHKIN_core(_text + 46136 /* "M2GETB" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib._CHKOUT_core(_text + 46136 /* "M2GETB" */, 6);
+                _SpiceLib._CHKIN_core(__text + 46136 /* "M2GETB" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib._CHKOUT_core(__text + 46136 /* "M2GETB" */, 6);
                 return;
             }
         }
@@ -370,20 +370,20 @@ public unsafe partial class Support
         {
             if (*(@string + f - 1) != ' ')
             {
-                _SpiceLib._CHKIN_core(_text + 46136 /* "M2GETB" */, 6);
-                _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-                _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-                _SpiceLib._CHKOUT_core(_text + 46136 /* "M2GETB" */, 6);
+                _SpiceLib._CHKIN_core(__text + 46136 /* "M2GETB" */, 6);
+                _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+                _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+                _SpiceLib._CHKOUT_core(__text + 46136 /* "M2GETB" */, 6);
                 return;
             }
         }
 
         if ((*(@string + b - 1) == ' ') || (*(@string + e - 1) == ' '))
         {
-            _SpiceLib._CHKIN_core(_text + 46136 /* "M2GETB" */, 6);
-            _SpiceLib.SETMSG(_text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
-            _SpiceLib.SIGERR(_text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
-            _SpiceLib._CHKOUT_core(_text + 46136 /* "M2GETB" */, 6);
+            _SpiceLib._CHKIN_core(__text + 46136 /* "M2GETB" */, 6);
+            _SpiceLib.SETMSG(__text + 45904 /* "The input string has been modified since it passed syntax validation in META/2. " */, 80);
+            _SpiceLib.SIGERR(__text + 45992 /* "META/2(CORRUPTEDINPUTSTRING)" */, 28);
+            _SpiceLib._CHKOUT_core(__text + 46136 /* "M2GETB" */, 6);
             return;
         }
 
@@ -399,15 +399,15 @@ public unsafe partial class Support
             //
             _SpiceLib.NPARSI(@string + b - 1, e - b + 1, &myint, error, 80, &pnter);
 
-            if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+            if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
             {
-                _SpiceLib._CHKIN_core(_text + 46136 /* "M2GETB" */, 6);
-                _SpiceLib.SETMSG(_text + 46144 /* "The item requested, '#',  was not a recognized body and could not be parsed as an integer. " */, 91);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, @string + b - 1, e - b + 1);
+                _SpiceLib._CHKIN_core(__text + 46136 /* "M2GETB" */, 6);
+                _SpiceLib.SETMSG(__text + 46144 /* "The item requested, '#',  was not a recognized body and could not be parsed as an integer. " */, 91);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, @string + b - 1, e - b + 1);
 
-                _SpiceLib.SIGERR(_text + 46240 /* "META/2(CORRUPTEDBODYNAME)" */, 25);
+                _SpiceLib.SIGERR(__text + 46240 /* "META/2(CORRUPTEDBODYNAME)" */, 25);
 
-                _SpiceLib._CHKOUT_core(_text + 46136 /* "M2GETB" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 46136 /* "M2GETB" */, 6);
                 return;
             }
         }
@@ -425,14 +425,14 @@ public unsafe partial class Support
     private void _M2GETB_scoped(byte* name, int name_len, byte* @string, int string_len, int* found, int* @int)
     {
         // M2GETB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2GETB_core(name, name_len, @string, string_len, found, @int);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

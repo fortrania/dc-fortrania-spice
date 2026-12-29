@@ -275,25 +275,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double atol = 1E-12;
         double zzsepq = 0;
         double ang1 = 0;
         double ang2 = 0;
-        byte* _locals = _region.Start + 40;
+        byte* __locals = _region.Start + 40;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* pv1 = (double*)_locals;
-        double* pv2 = (double*)(_locals + 24);
+        double* pv1 = (double*)__locals;
+        double* pv2 = (double*)(__locals + 24);
         double range1 = 0;
         double range2 = 0;
         double theta = 0;
         double lt = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Set an initial value to return in case of error.
@@ -308,21 +308,21 @@ public unsafe partial class SpiceLib
             return zzsepq;
         }
 
-        _CHKIN_core(_text + 241744 /* "ZZSEPQ" */, 6);
+        _CHKIN_core(__text + 241744 /* "ZZSEPQ" */, 6);
 
         //
         // First check for bad inputs.
         //
         if ((*r1 < 0.0) || (*r2 < 0.0))
         {
-            SETMSG(_text + 241752 /* "A negative radius for a body was encountered. The radius for body #1 was given as #2, the radius of body #3 was given as #4." */, 124);
+            SETMSG(__text + 241752 /* "A negative radius for a body was encountered. The radius for body #1 was given as #2, the radius of body #3 was given as #4." */, 124);
 
-            _ERRINT_core(_text + 24184 /* "#1" */, 2, bod1);
-            _ERRDP_core(_text + 24192 /* "#2" */, 2, r1);
-            _ERRINT_core(_text + 93712 /* "#3" */, 2, bod2);
-            _ERRDP_core(_text + 236528 /* "#4" */, 2, r2);
-            SIGERR(_text + 37240 /* "SPICE(BADRADIUS)" */, 16);
-            _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+            _ERRINT_core(__text + 24184 /* "#1" */, 2, bod1);
+            _ERRDP_core(__text + 24192 /* "#2" */, 2, r1);
+            _ERRINT_core(__text + 93712 /* "#3" */, 2, bod2);
+            _ERRDP_core(__text + 236528 /* "#4" */, 2, r2);
+            SIGERR(__text + 37240 /* "SPICE(BADRADIUS)" */, 16);
+            _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
             return zzsepq;
         }
 
@@ -333,7 +333,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+            _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
             return zzsepq;
         }
 
@@ -341,7 +341,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+            _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
             return zzsepq;
         }
 
@@ -356,47 +356,47 @@ public unsafe partial class SpiceLib
         //
         if (range1 > *r1)
         {
-            ang1 = DASINE(Arg(&_d1, *r1 / range1), Arg(&_d2, atol));
+            ang1 = DASINE(Arg(&__d1, *r1 / range1), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+                _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
                 return zzsepq;
             }
         }
         else
         {
-            SETMSG(_text + 241880 /* "Observer object #1 located within surface of target 1 object #2. Range to target 1 #3, radius of target 1 #4" */, 108);
+            SETMSG(__text + 241880 /* "Observer object #1 located within surface of target 1 object #2. Range to target 1 #3, radius of target 1 #4" */, 108);
 
-            _ERRINT_core(_text + 24184 /* "#1" */, 2, obs);
-            _ERRINT_core(_text + 24192 /* "#2" */, 2, bod1);
-            _ERRDP_core(_text + 93712 /* "#3" */, 2, &range1);
-            _ERRDP_core(_text + 236528 /* "#4" */, 2, r1);
-            SIGERR(_text + 241992 /* "SPICE(INSIDEBODY)" */, 17);
-            _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+            _ERRINT_core(__text + 24184 /* "#1" */, 2, obs);
+            _ERRINT_core(__text + 24192 /* "#2" */, 2, bod1);
+            _ERRDP_core(__text + 93712 /* "#3" */, 2, &range1);
+            _ERRDP_core(__text + 236528 /* "#4" */, 2, r1);
+            SIGERR(__text + 241992 /* "SPICE(INSIDEBODY)" */, 17);
+            _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
             return zzsepq;
         }
 
         if (range2 > *r2)
         {
-            ang2 = DASINE(Arg(&_d1, *r2 / range2), Arg(&_d2, atol));
+            ang2 = DASINE(Arg(&__d1, *r2 / range2), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+                _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
                 return zzsepq;
             }
         }
         else
         {
-            SETMSG(_text + 242016 /* "Observer object #1 located within surface of target 2 object #2. Range to target 2 #3, radius of target 2 #4" */, 108);
+            SETMSG(__text + 242016 /* "Observer object #1 located within surface of target 2 object #2. Range to target 2 #3, radius of target 2 #4" */, 108);
 
-            _ERRINT_core(_text + 24184 /* "#1" */, 2, obs);
-            _ERRINT_core(_text + 24192 /* "#2" */, 2, bod2);
-            _ERRDP_core(_text + 93712 /* "#3" */, 2, &range2);
-            _ERRDP_core(_text + 236528 /* "#4" */, 2, r2);
-            SIGERR(_text + 241992 /* "SPICE(INSIDEBODY)" */, 17);
-            _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+            _ERRINT_core(__text + 24184 /* "#1" */, 2, obs);
+            _ERRINT_core(__text + 24192 /* "#2" */, 2, bod2);
+            _ERRDP_core(__text + 93712 /* "#3" */, 2, &range2);
+            _ERRDP_core(__text + 236528 /* "#4" */, 2, r2);
+            SIGERR(__text + 241992 /* "SPICE(INSIDEBODY)" */, 17);
+            _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
             return zzsepq;
         }
 
@@ -406,7 +406,7 @@ public unsafe partial class SpiceLib
         theta = _VSEP_core(pv1, pv2);
         zzsepq = theta - ang1 - ang2;
 
-        _CHKOUT_core(_text + 241744 /* "ZZSEPQ" */, 6);
+        _CHKOUT_core(__text + 241744 /* "ZZSEPQ" */, 6);
         return zzsepq;
     }
 
@@ -414,14 +414,14 @@ public unsafe partial class SpiceLib
     private double _ZZSEPQ_scoped(double* et, int* bod1, int* bod2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len)
     {
         // ZZSEPQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZSEPQ_core(et, bod1, bod2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -377,19 +377,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nmax = 100;
-        byte* _locals = _region.Start + 16880;
+        byte* __locals = _region.Start + 16880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1824];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1824];
+            __locals = __onStack;
         }
-        byte* chr = _locals + 816;
-        byte* locmth = _locals + 817;
-        int* begs = (int*)_locals;
+        byte* chr = __locals + 816;
+        byte* locmth = __locals + 817;
+        int* begs = (int*)__locals;
         int code = 0;
-        int* ends = (int*)(_locals + 408);
+        int* ends = (int*)(__locals + 408);
         int i = 0;
         int n = 0;
         int npri = 0;
@@ -400,7 +400,7 @@ public unsafe partial class SpiceLib
         int ntrmtp = 0;
         int done = 0;
         int fnd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int mxnsrf_value = *mxnsrf;
         int pri_value = *pri;
@@ -412,15 +412,15 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 232776 /* "ZZPRSMET" */, 8);
+        _CHKIN_core(__text + 232776 /* "ZZPRSMET" */, 8);
 
         //
         // No shape or surfaces have been specified yet.
         //
-        Assign(shape, shape_len, _text + 488 /* " " */, 1);
-        Assign(subtyp, subtyp_len, _text + 488 /* " " */, 1);
-        Assign(pntdef, pntdef_len, _text + 488 /* " " */, 1);
-        Assign(trmtyp, trmtyp_len, _text + 488 /* " " */, 1);
+        Assign(shape, shape_len, __text + 488 /* " " */, 1);
+        Assign(subtyp, subtyp_len, __text + 488 /* " " */, 1);
+        Assign(pntdef, pntdef_len, __text + 488 /* " " */, 1);
+        Assign(trmtyp, trmtyp_len, __text + 488 /* " " */, 1);
         pri_value = 1;
         nsurf_value = 0;
 
@@ -438,16 +438,16 @@ public unsafe partial class SpiceLib
         begs[0] = 1;
         ends[0] = 1;
 
-        LJUCRS(Arg(&_i1, 1), method, method_len, locmth + 1, 999);
+        LJUCRS(Arg(&__i1, 1), method, method_len, locmth + 1, 999);
 
         //
         // Tokenize the input method string.
         //
-        ZZLEXMET(locmth + 1, 999, Arg(&_i1, nmax), &n, &begs[1], &ends[1]);
+        ZZLEXMET(locmth + 1, 999, Arg(&__i1, nmax), &n, &begs[1], &ends[1]);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
             *pri = pri_value;
             *nsurf = nsurf_value;
             return;
@@ -455,8 +455,8 @@ public unsafe partial class SpiceLib
 
         n = n + 1;
 
-        int _last1 = n;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 2; i <= __last1; i += 1)
         {
             begs[i - 1] = begs[i - 1] + 1;
             ends[i - 1] = ends[i - 1] + 1;
@@ -470,15 +470,15 @@ public unsafe partial class SpiceLib
 
         while (!(done != 0))
         {
-            if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 1320 /* "ELLIPSOID" */, 9))
             {
                 nshape = nshape + 1;
-                Assign(shape, shape_len, _text + 1320 /* "ELLIPSOID" */, 9);
+                Assign(shape, shape_len, __text + 1320 /* "ELLIPSOID" */, 9);
             }
-            else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 41848 /* "DSK" */, 3))
+            else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 41848 /* "DSK" */, 3))
             {
                 nshape = nshape + 1;
-                Assign(shape, shape_len, _text + 41848 /* "DSK" */, 3);
+                Assign(shape, shape_len, __text + 41848 /* "DSK" */, 3);
             }
 
             if (i == n)
@@ -493,17 +493,17 @@ public unsafe partial class SpiceLib
 
         if (nshape != 1)
         {
-            SETMSG(_text + 232792 /* "The \"method\" or \"shape\" string must contain exactly one instance of a shape keyword: ELLIPSOID or DSK, or additionally, in the case of occultation computations, POINT. The number of shape keywords was #. The input string was <#>." */, 229);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nshape);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+            SETMSG(__text + 232792 /* "The \"method\" or \"shape\" string must contain exactly one instance of a shape keyword: ELLIPSOID or DSK, or additionally, in the case of occultation computations, POINT. The number of shape keywords was #. The input string was <#>." */, 229);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nshape);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
             *pri = pri_value;
             *nsurf = nsurf_value;
             return;
         }
 
-        if (IsEqual(shape, shape_len, _text + 41848 /* "DSK" */, 3))
+        if (IsEqual(shape, shape_len, __text + 41848 /* "DSK" */, 3))
         {
             //
             // Traverse the tokens; identify clauses in the method string.
@@ -522,7 +522,7 @@ public unsafe partial class SpiceLib
                     //
                     i = i + 1;
 
-                    if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 233048 /* "SURFACES" */, 8))
+                    if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 233048 /* "SURFACES" */, 8))
                     {
                         //
                         // Normally, we're looking at the start of a surface
@@ -537,10 +537,10 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many surface specifications.
                             //
-                            SETMSG(_text + 233064 /* "Extra SURFACES keyword was found in the method string <#>." */, 58);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 233064 /* "Extra SURFACES keyword was found in the method string <#>." */, 58);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -548,10 +548,10 @@ public unsafe partial class SpiceLib
 
                         if (i > n - 2)
                         {
-                            SETMSG(_text + 233128 /* "The surface list in the method string appears to be truncated. The method string is <#>." */, 88);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 233128 /* "The surface list in the method string appears to be truncated. The method string is <#>." */, 88);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -563,10 +563,10 @@ public unsafe partial class SpiceLib
 
                         if (*chr != '=')
                         {
-                            SETMSG(_text + 233224 /* "The surface list in the method string lacks an \"=\" sign after the SURFACES keyword. The method string is <#>." */, 109);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 233224 /* "The surface list in the method string lacks an \"=\" sign after the SURFACES keyword. The method string is <#>." */, 109);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -601,10 +601,10 @@ public unsafe partial class SpiceLib
                                     //
                                     // We have an invalid quoted string.
                                     //
-                                    SETMSG(_text + 233336 /* "The surface list in the method string contains a double quote character that is not a delimiter of a valid quoted string. The method string is <#>." */, 147);
-                                    _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                                    SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                                    _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                                    SETMSG(__text + 233336 /* "The surface list in the method string contains a double quote character that is not a delimiter of a valid quoted string. The method string is <#>." */, 147);
+                                    _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                                    SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                                    _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                                     *pri = pri_value;
                                     *nsurf = nsurf_value;
                                     return;
@@ -618,7 +618,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                                 *pri = pri_value;
                                 *nsurf = nsurf_value;
                                 return;
@@ -626,11 +626,11 @@ public unsafe partial class SpiceLib
 
                             if (!(fnd != 0))
                             {
-                                SETMSG(_text + 233488 /* "The surface name <#> could not be translated to an ID code. The method string is <#>." */, 85);
-                                _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                                SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-                                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                                SETMSG(__text + 233488 /* "The surface name <#> could not be translated to an ID code. The method string is <#>." */, 85);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                                SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+                                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                                 *pri = pri_value;
                                 *nsurf = nsurf_value;
                                 return;
@@ -643,13 +643,13 @@ public unsafe partial class SpiceLib
                             //
                             if (nsurf_value > mxnsrf_value)
                             {
-                                SETMSG(_text + 233576 /* "The surface name <#> could not be stored in the surface list due to lack of room. The maximum number of surfaces that can be specified is #. The method string is <#>." */, 166);
-                                _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                                _ERRINT_core(_text + 992 /* "#" */, 1, mxnsrf);
+                                SETMSG(__text + 233576 /* "The surface name <#> could not be stored in the surface list due to lack of room. The maximum number of surfaces that can be specified is #. The method string is <#>." */, 166);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                                _ERRINT_core(__text + 992 /* "#" */, 1, mxnsrf);
                                 mxnsrf_value = *mxnsrf;
-                                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                                SIGERR(_text + 233744 /* "SPICE(TOOMANYSURFACES)" */, 22);
-                                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                                SIGERR(__text + 233744 /* "SPICE(TOOMANYSURFACES)" */, 22);
+                                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                                 *pri = pri_value;
                                 *nsurf = nsurf_value;
                                 return;
@@ -705,10 +705,10 @@ public unsafe partial class SpiceLib
                                         // We have a syntax error in the surface
                                         // list.
                                         //
-                                        SETMSG(_text + 233768 /* "The surface list in the method string contains a comma that is not followed by a surface name or ID code. The method string is <#>." */, 131);
-                                        _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                                        SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                                        _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                                        SETMSG(__text + 233768 /* "The surface list in the method string contains a comma that is not followed by a surface name or ID code. The method string is <#>." */, 131);
+                                        _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                                        SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                                        _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                                         *pri = pri_value;
                                         *nsurf = nsurf_value;
                                         return;
@@ -719,11 +719,11 @@ public unsafe partial class SpiceLib
                                     //
                                     // We have a syntax error in the surface list.
                                     //
-                                    SETMSG(_text + 233904 /* "The surface list in the method string is followed by the unexpected token <#>. The method string is <#>." */, 104);
-                                    _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                                    _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                                    SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                                    _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                                    SETMSG(__text + 233904 /* "The surface list in the method string is followed by the unexpected token <#>. The method string is <#>." */, 104);
+                                    _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                                    _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                                    SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                                    _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                                     *pri = pri_value;
                                     *nsurf = nsurf_value;
                                     return;
@@ -731,7 +731,7 @@ public unsafe partial class SpiceLib
                             }
                         }
                     }
-                    else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 234016 /* "UNPRIORITIZED" */, 13))
+                    else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 234016 /* "UNPRIORITIZED" */, 13))
                     {
                         npri = npri + 1;
 
@@ -740,10 +740,10 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many prioritization specifications.
                             //
-                            SETMSG(_text + 234032 /* "Extra prioritization keyword was found in the method string <#>." */, 64);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234032 /* "Extra prioritization keyword was found in the method string <#>." */, 64);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -751,7 +751,7 @@ public unsafe partial class SpiceLib
 
                         pri_value = 0;
                     }
-                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 129528 /* "INTERCEPT" */, 9)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 129520 /* "NADIR" */, 5)))
+                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 129528 /* "INTERCEPT" */, 9)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 129520 /* "NADIR" */, 5)))
                     {
                         //
                         // This is a sub-point type specification.
@@ -763,11 +763,11 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many sub-point specifications.
                             //
-                            SETMSG(_text + 234104 /* "Extra sub-point type <#> was found in the method string <#>." */, 60);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234104 /* "Extra sub-point type <#> was found in the method string <#>." */, 60);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -775,7 +775,7 @@ public unsafe partial class SpiceLib
 
                         Assign(subtyp, subtyp_len, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
                     }
-                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 79720 /* "TANGENT" */, 7)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 79728 /* "GUIDED" */, 6)))
+                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 79720 /* "TANGENT" */, 7)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 79728 /* "GUIDED" */, 6)))
                     {
                         //
                         // This is a point definition specification.
@@ -787,11 +787,11 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many point definition specifications.
                             //
-                            SETMSG(_text + 234168 /* "Extra point definition <#> was found in the method string <#>." */, 62);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234168 /* "Extra point definition <#> was found in the method string <#>." */, 62);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -799,7 +799,7 @@ public unsafe partial class SpiceLib
 
                         Assign(pntdef, pntdef_len, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
                     }
-                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 138520 /* "UMBRAL" */, 6)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 138528 /* "PENUMBRAL" */, 9)))
+                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 138520 /* "UMBRAL" */, 6)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 138528 /* "PENUMBRAL" */, 9)))
                     {
                         //
                         // This is a terminator type specification.
@@ -811,11 +811,11 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many terminator type specifications.
                             //
-                            SETMSG(_text + 234232 /* "Extra terminator type <#> was found in the method string <#>." */, 61);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234232 /* "Extra terminator type <#> was found in the method string <#>." */, 61);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -823,32 +823,32 @@ public unsafe partial class SpiceLib
 
                         Assign(trmtyp, trmtyp_len, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
                     }
-                    else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 72056 /* SLASH = "/" */, 1))
+                    else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 72056 /* SLASH = "/" */, 1))
                     {
                         //
                         // Adjust the token index in the message to account
                         // for the insertion of a slash at the beginning.
                         //
-                        SETMSG(_text + 234296 /* "An unexpected slash character was found at index # in the method string <#>." */, 76);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, begs[i - 1] - 1));
-                        _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                        SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                        _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                        SETMSG(__text + 234296 /* "An unexpected slash character was found at index # in the method string <#>." */, 76);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, begs[i - 1] - 1));
+                        _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                        SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                        _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                         *pri = pri_value;
                         *nsurf = nsurf_value;
                         return;
                     }
-                    else if (!IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 41848 /* "DSK" */, 3))
+                    else if (!IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 41848 /* "DSK" */, 3))
                     {
                         //
                         // 'DSK' was the only valid token that could appear
                         // at this point.
                         //
-                        SETMSG(_text + 234376 /* "Unexpected token <#> was found in the method string <#>." */, 56);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                        SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                        _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                        SETMSG(__text + 234376 /* "Unexpected token <#> was found in the method string <#>." */, 56);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                        SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                        _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                         *pri = pri_value;
                         *nsurf = nsurf_value;
                         return;
@@ -864,44 +864,44 @@ public unsafe partial class SpiceLib
             //
             if (pri_value != 0)
             {
-                SETMSG(_text + 234440 /* "The keyword UNPRIORITIZED must be present in the method string <#> when the target shape is DSK. Prioritized DSK segment searches are not currently supported." */, 158);
-                _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                SIGERR(_text + 45928 /* "SPICE(BADPRIORITYSPEC)" */, 22);
-                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                SETMSG(__text + 234440 /* "The keyword UNPRIORITIZED must be present in the method string <#> when the target shape is DSK. Prioritized DSK segment searches are not currently supported." */, 158);
+                _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                SIGERR(__text + 45928 /* "SPICE(BADPRIORITYSPEC)" */, 22);
+                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                 *pri = pri_value;
                 *nsurf = nsurf_value;
                 return;
             }
         }
-        else if (IsEqual(shape, shape_len, _text + 1320 /* "ELLIPSOID" */, 9))
+        else if (IsEqual(shape, shape_len, __text + 1320 /* "ELLIPSOID" */, 9))
         {
             //
             // Check for legacy string inputs.
             //
-            if (EQSTR(method, method_len, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (EQSTR(method, method_len, __text + 1320 /* "ELLIPSOID" */, 9))
             {
                 //
                 // There are no other outputs to set.
                 //
-                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                 *pri = pri_value;
                 *nsurf = nsurf_value;
                 return;
             }
-            else if (EQSTR(method, method_len, _text + 234600 /* "NEARPOINT:ELLIPSOID" */, 19) || EQSTR(method, method_len, _text + 234624 /* "ELLIPSOID:NEARPOINT" */, 19) || EQSTR(method, method_len, _text + 234648 /* "NEARPOINT/ELLIPSOID" */, 19) || EQSTR(method, method_len, _text + 234672 /* "ELLIPSOID/NEARPOINT" */, 19))
+            else if (EQSTR(method, method_len, __text + 234600 /* "NEARPOINT:ELLIPSOID" */, 19) || EQSTR(method, method_len, __text + 234624 /* "ELLIPSOID:NEARPOINT" */, 19) || EQSTR(method, method_len, __text + 234648 /* "NEARPOINT/ELLIPSOID" */, 19) || EQSTR(method, method_len, __text + 234672 /* "ELLIPSOID/NEARPOINT" */, 19))
             {
-                Assign(subtyp, subtyp_len, _text + 129504 /* "NEAR POINT" */, 10);
+                Assign(subtyp, subtyp_len, __text + 129504 /* "NEAR POINT" */, 10);
 
-                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                 *pri = pri_value;
                 *nsurf = nsurf_value;
                 return;
             }
-            else if (EQSTR(method, method_len, _text + 234696 /* "INTERCEPT:ELLIPSOID" */, 19) || EQSTR(method, method_len, _text + 234720 /* "ELLIPSOID:INTERCEPT" */, 19) || EQSTR(method, method_len, _text + 234744 /* "INTERCEPT/ELLIPSOID" */, 19) || EQSTR(method, method_len, _text + 234768 /* "ELLIPSOID/INTERCEPT" */, 19))
+            else if (EQSTR(method, method_len, __text + 234696 /* "INTERCEPT:ELLIPSOID" */, 19) || EQSTR(method, method_len, __text + 234720 /* "ELLIPSOID:INTERCEPT" */, 19) || EQSTR(method, method_len, __text + 234744 /* "INTERCEPT/ELLIPSOID" */, 19) || EQSTR(method, method_len, __text + 234768 /* "ELLIPSOID/INTERCEPT" */, 19))
             {
-                Assign(subtyp, subtyp_len, _text + 129528 /* "INTERCEPT" */, 9);
+                Assign(subtyp, subtyp_len, __text + 129528 /* "INTERCEPT" */, 9);
 
-                _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                 *pri = pri_value;
                 *nsurf = nsurf_value;
                 return;
@@ -928,11 +928,11 @@ public unsafe partial class SpiceLib
                     //
                     if (i == n)
                     {
-                        SETMSG(_text + 234792 /* "Expected more tokens after final <#> in the method string <#>." */, 62);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                        SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                        _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                        SETMSG(__text + 234792 /* "Expected more tokens after final <#> in the method string <#>." */, 62);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                        SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                        _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                         *pri = pri_value;
                         *nsurf = nsurf_value;
                         return;
@@ -940,10 +940,10 @@ public unsafe partial class SpiceLib
 
                     i = i + 1;
 
-                    if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 1320 /* "ELLIPSOID" */, 9))
+                    if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 1320 /* "ELLIPSOID" */, 9))
                     {
                     }
-                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 129528 /* "INTERCEPT" */, 9)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 129520 /* "NADIR" */, 5)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 220432 /* "NEAR" */, 4)))
+                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 129528 /* "INTERCEPT" */, 9)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 129520 /* "NADIR" */, 5)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 220432 /* "NEAR" */, 4)))
                     {
                         //
                         // This case is a no-op.
@@ -959,31 +959,31 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many sub-point specifications.
                             //
-                            SETMSG(_text + 234104 /* "Extra sub-point type <#> was found in the method string <#>." */, 60);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234104 /* "Extra sub-point type <#> was found in the method string <#>." */, 60);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
                         }
 
-                        if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 220432 /* "NEAR" */, 4))
+                        if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 220432 /* "NEAR" */, 4))
                         {
                             //
                             // This may be a combination of old style and
                             // new syntax, e.g. 'ELLIPSOID/NEAR POINT'.
                             //
-                            if ((IsEqual(shape, shape_len, _text + 1320 /* "ELLIPSOID" */, 9)) && (i < n))
+                            if ((IsEqual(shape, shape_len, __text + 1320 /* "ELLIPSOID" */, 9)) && (i < n))
                             {
                                 //
                                 // We allow the "near point" sub-point type
                                 // for ellipsoids but not for DSK surfaces.
                                 //
-                                if (IsEqual(locmth + begs[i + 1 - 1] - 1, ends[i + 1 - 1] - begs[i + 1 - 1] + 1, _text + 70240 /* "POINT" */, 5))
+                                if (IsEqual(locmth + begs[i + 1 - 1] - 1, ends[i + 1 - 1] - begs[i + 1 - 1] + 1, __text + 70240 /* "POINT" */, 5))
                                 {
-                                    Assign(subtyp, subtyp_len, _text + 129520 /* "NADIR" */, 5);
+                                    Assign(subtyp, subtyp_len, __text + 129520 /* "NADIR" */, 5);
                                 }
                             }
                         }
@@ -992,7 +992,7 @@ public unsafe partial class SpiceLib
                             Assign(subtyp, subtyp_len, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
                         }
                     }
-                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 79720 /* "TANGENT" */, 7)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 79728 /* "GUIDED" */, 6)))
+                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 79720 /* "TANGENT" */, 7)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 79728 /* "GUIDED" */, 6)))
                     {
                         //
                         // This is a point definition specification.
@@ -1005,11 +1005,11 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many point definition specifications.
                             //
-                            SETMSG(_text + 234168 /* "Extra point definition <#> was found in the method string <#>." */, 62);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234168 /* "Extra point definition <#> was found in the method string <#>." */, 62);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -1017,7 +1017,7 @@ public unsafe partial class SpiceLib
 
                         Assign(pntdef, pntdef_len, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
                     }
-                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 138520 /* "UMBRAL" */, 6)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 138528 /* "PENUMBRAL" */, 9)))
+                    else if ((IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 138520 /* "UMBRAL" */, 6)) || (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, __text + 138528 /* "PENUMBRAL" */, 9)))
                     {
                         //
                         // This is a terminator type specification.
@@ -1029,11 +1029,11 @@ public unsafe partial class SpiceLib
                             //
                             // We have too many terminator type specifications.
                             //
-                            SETMSG(_text + 234232 /* "Extra terminator type <#> was found in the method string <#>." */, 61);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                            SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                            SETMSG(__text + 234232 /* "Extra terminator type <#> was found in the method string <#>." */, 61);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                            SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                             *pri = pri_value;
                             *nsurf = nsurf_value;
                             return;
@@ -1046,10 +1046,10 @@ public unsafe partial class SpiceLib
                         //
                         // Sorry, no other strings are allowed.
                         //
-                        SETMSG(_text + 234856 /* "Unexpected method string <#> was found specifying an ellipsoid shape." */, 69);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                        SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                        _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                        SETMSG(__text + 234856 /* "Unexpected method string <#> was found specifying an ellipsoid shape." */, 69);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                        SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                        _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                         *pri = pri_value;
                         *nsurf = nsurf_value;
                         return;
@@ -1057,10 +1057,10 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    SETMSG(_text + 234856 /* "Unexpected method string <#> was found specifying an ellipsoid shape." */, 69);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-                    SIGERR(_text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
-                    _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+                    SETMSG(__text + 234856 /* "Unexpected method string <#> was found specifying an ellipsoid shape." */, 69);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+                    SIGERR(__text + 233024 /* "SPICE(BADMETHODSYNTAX)" */, 22);
+                    _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
                     *pri = pri_value;
                     *nsurf = nsurf_value;
                     return;
@@ -1074,16 +1074,16 @@ public unsafe partial class SpiceLib
             //
             // This is a backstop error check.
             //
-            SETMSG(_text + 234928 /* "Unexpected shape value # was found. This is due to a coding error, not to user input." */, 85);
-            _ERRCH_core(_text + 992 /* "#" */, 1, shape, shape_len);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+            SETMSG(__text + 234928 /* "Unexpected shape value # was found. This is due to a coding error, not to user input." */, 85);
+            _ERRCH_core(__text + 992 /* "#" */, 1, shape, shape_len);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
             *pri = pri_value;
             *nsurf = nsurf_value;
             return;
         }
 
-        _CHKOUT_core(_text + 232776 /* "ZZPRSMET" */, 8);
+        _CHKOUT_core(__text + 232776 /* "ZZPRSMET" */, 8);
         *pri = pri_value;
         *nsurf = nsurf_value;
         return;
@@ -1093,14 +1093,14 @@ public unsafe partial class SpiceLib
     private void _ZZPRSMET_scoped(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
         // ZZPRSMET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPRSMET_core(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

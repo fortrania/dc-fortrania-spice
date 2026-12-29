@@ -229,14 +229,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 80;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
+        double* data = (double*)__locals;
         double ratio = 0;
         double start = 0;
         double step = 0;
@@ -244,10 +244,10 @@ public unsafe partial class SpiceLib
         int i = 0;
         int nrec = 0;
         int offset = 0;
-        int* rec = (int*)(_locals + 48);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int* rec = (int*)(__locals + 48);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int baddr_value = *baddr;
         double begin_value = *begin;
@@ -262,7 +262,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 119624 /* "SPKS08" */, 6);
+            _CHKIN_core(__text + 119624 /* "SPKS08" */, 6);
         }
 
         //
@@ -273,7 +273,7 @@ public unsafe partial class SpiceLib
         //    -- The polynomial degree
         //    -- The number of records in the segment
         //
-        DAFGDA(handle, Arg(&_i1, *eaddr - 3), eaddr, data);
+        DAFGDA(handle, Arg(&__i1, *eaddr - 3), eaddr, data);
 
         start = data[0];
         step = data[1];
@@ -285,7 +285,7 @@ public unsafe partial class SpiceLib
         //
         if ((end_value < begin_value) || (end_value < start) || (begin_value > (start + (nrec - 1) * step)))
         {
-            _CHKOUT_core(_text + 119624 /* "SPKS08" */, 6);
+            _CHKOUT_core(__text + 119624 /* "SPKS08" */, 6);
             return;
         }
 
@@ -345,25 +345,25 @@ public unsafe partial class SpiceLib
         //
         // Copy states REC(1) through REC(2) to the output file.
         //
-        int _last1 = rec[1];
-        for (i = rec[0]; i <= _last1; i += 1)
+        int __last1 = rec[1];
+        for (i = rec[0]; i <= __last1; i += 1)
         {
             offset = baddr_value - 1 + (i - 1) * 6;
 
-            DAFGDA(handle, Arg(&_i1, offset + 1), Arg(&_i2, offset + 6), data);
-            DAFADA(data, Arg(&_i1, 6));
+            DAFGDA(handle, Arg(&__i1, offset + 1), Arg(&__i2, offset + 6), data);
+            DAFADA(data, Arg(&__i1, 6));
         }
 
         //
         // Store the start time, step size, polynomial degree and the
         // number of records to end the segment.
         //
-        DAFADA(Arg(&_d1, start + (rec[0] - 1) * step), Arg(&_i1, 1));
-        DAFADA(&step, Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)degree), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)(rec[1] - rec[0] + 1)), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, start + (rec[0] - 1) * step), Arg(&__i1, 1));
+        DAFADA(&step, Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)degree), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)(rec[1] - rec[0] + 1)), Arg(&__i1, 1));
 
-        _CHKOUT_core(_text + 119624 /* "SPKS08" */, 6);
+        _CHKOUT_core(__text + 119624 /* "SPKS08" */, 6);
         return;
     }
 
@@ -371,14 +371,14 @@ public unsafe partial class SpiceLib
     private void _SPKS08_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS08 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS08_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

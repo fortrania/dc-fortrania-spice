@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ROTGET()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(8);
-        byte* versn = _state + 0;
-        Assign(versn, 6, _text + 61584 /* "5.0.0" */, 5);
-        _state_ROTGET = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(8);
+        byte* versn = __state + 0;
+        Assign(versn, 6, __text + 61584 /* "5.0.0" */, 5);
+        _state_ROTGET = __state;
+        return __state;
     }
 
     // $Procedure ROTGET ( Frame get rotation )
@@ -238,30 +238,30 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const int pck = 2;
         const int ck = 3;
         const int tk = 4;
         const int dyn = 5;
         const int swtch = 6;
-        byte* _state = _state_ROTGET;
-        if (_state == null)
+        byte* __state = _state_ROTGET;
+        if (__state == null)
         {
-            _state = _load_ROTGET();
+            __state = _load_ROTGET();
         }
-        byte* versn = _state + 0;
+        byte* versn = __state + 0;
         int center = 0;
         int type = 0;
         int typeid = 0;
-        byte* _locals = _region.Start + 112008;
+        byte* __locals = _region.Start + 112008;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* tipm = (double*)_locals;
-        int _i1 = 0;
+        double* tipm = (double*)__locals;
+        int __i1 = 0;
 
         //
         // Set output flag.
@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 97616 /* "ROTGET" */, 6);
+        _CHKIN_core(__text + 97616 /* "ROTGET" */, 6);
 
         //
         // Get all the needed information about this frame.
@@ -285,10 +285,10 @@ public unsafe partial class SpiceLib
 
         if (!(*found != 0))
         {
-            CLEARD(Arg(&_i1, 9), rotate);
+            CLEARD(Arg(&__i1, 9), rotate);
             *outfrm = 0;
 
-            _CHKOUT_core(_text + 97616 /* "ROTGET" */, 6);
+            _CHKOUT_core(__text + 97616 /* "ROTGET" */, 6);
             return;
         }
 
@@ -298,7 +298,7 @@ public unsafe partial class SpiceLib
         //
         if (type == inertl)
         {
-            IRFROT(infrm, Arg(&_i1, 1), rotate);
+            IRFROT(infrm, Arg(&__i1, 1), rotate);
 
             if (!FAILED())
             {
@@ -307,7 +307,7 @@ public unsafe partial class SpiceLib
         }
         else if (type == pck)
         {
-            _TIPBOD_core(_text + 2944 /* "J2000" */, 5, &typeid, et, tipm);
+            _TIPBOD_core(__text + 2944 /* "J2000" */, 5, &typeid, et, tipm);
 
             if (!FAILED())
             {
@@ -342,21 +342,21 @@ public unsafe partial class SpiceLib
             // to .FALSE. at end of this routine.
             //
 
-            _ZZSWFXFM_core(infrm, et, Arg(&_i1, 3), rotate, outfrm, found);
+            _ZZSWFXFM_core(infrm, et, Arg(&__i1, 3), rotate, outfrm, found);
         }
         else
         {
-            CLEARD(Arg(&_i1, 9), rotate);
+            CLEARD(Arg(&__i1, 9), rotate);
             *outfrm = 0;
             *found = 0;
 
-            SETMSG(_text + 97624 /* "The reference frame # has class #. This form of reference frame is not supported in version # of ROTGET. You need to update your version of SPICELIB to the latest version in order to support this frame. " */, 203);
+            SETMSG(__text + 97624 /* "The reference frame # has class #. This form of reference frame is not supported in version # of ROTGET. You need to update your version of SPICELIB to the latest version in order to support this frame. " */, 203);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, infrm);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            _ERRCH_core(_text + 992 /* "#" */, 1, versn, 6);
-            SIGERR(_text + 61808 /* "SPICE(UNKNOWNFRAMETYPE)" */, 23);
-            _CHKOUT_core(_text + 97616 /* "ROTGET" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, infrm);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            _ERRCH_core(__text + 992 /* "#" */, 1, versn, 6);
+            SIGERR(__text + 61808 /* "SPICE(UNKNOWNFRAMETYPE)" */, 23);
+            _CHKOUT_core(__text + 97616 /* "ROTGET" */, 6);
             return;
         }
 
@@ -366,12 +366,12 @@ public unsafe partial class SpiceLib
         //
         if (FAILED() || !(*found != 0))
         {
-            CLEARD(Arg(&_i1, 9), rotate);
+            CLEARD(Arg(&__i1, 9), rotate);
             *outfrm = 0;
             *found = 0;
         }
 
-        _CHKOUT_core(_text + 97616 /* "ROTGET" */, 6);
+        _CHKOUT_core(__text + 97616 /* "ROTGET" */, 6);
         return;
     }
 
@@ -379,14 +379,14 @@ public unsafe partial class SpiceLib
     private void _ROTGET_scoped(int* infrm, double* et, double* rotate, int* outfrm, int* found)
     {
         // ROTGET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ROTGET_core(infrm, et, rotate, outfrm, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -246,8 +246,8 @@ public unsafe partial class SpiceLib
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double s_value = *s;
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             vout[i - 1] = s_value * v1[i - 1];
         }

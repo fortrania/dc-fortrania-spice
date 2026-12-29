@@ -259,23 +259,23 @@ public unsafe partial class SpiceLib
         //
         if (vmag > 0.0)
         {
-            int _last1 = *ndim;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *ndim;
+            for (i = 1; i <= __last1; i += 1)
             {
                 vout[i - 1] = v1[i - 1] / vmag;
             }
         }
         else
         {
-            int _last2 = *ndim;
+            int __last2 = *ndim;
             /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-            if (_last2 >= LongRun)
+            if (__last2 >= LongRun)
             {
-                i = FillElements(vout, _last2, 0.0);
+                i = FillElements(vout, __last2, 0.0);
             }
             else
             {
-                for (i = 1; i <= _last2; i += 1)
+                for (i = 1; i <= __last2; i += 1)
                 {
                     vout[i - 1] = 0.0;
                 }

@@ -161,18 +161,18 @@ public unsafe partial class InspektMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int begin = 0;
         int end = 0;
-        byte* _locals = _region.Start + 8;
+        byte* __locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* cseq = _locals;
+        byte* cseq = __locals;
         int n = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
 
@@ -185,40 +185,40 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 15056 /* "PROC" */, 4);
+            _SpiceLib.CHKIN(__text + 15056 /* "PROC" */, 4);
         }
 
         //
         // The type of processing depends on the type of chunk.
         // The type of chunk is indicated by the initial control sequence.
         //
-        begin = _SpiceLib.NCPOS(buffer + (first_value + 5) * buffer_len, buffer_len, _text + 456 /* "  " */, 2, Arg(&_i1, 1));
-        end = _SpiceLib.CPOS(buffer + (first_value + 5) * buffer_len, buffer_len, _text + 464 /* " {" */, 2, &begin) - 1;
+        begin = _SpiceLib.NCPOS(buffer + (first_value + 5) * buffer_len, buffer_len, __text + 456 /* "  " */, 2, Arg(&__i1, 1));
+        end = _SpiceLib.CPOS(buffer + (first_value + 5) * buffer_len, buffer_len, __text + 464 /* " {" */, 2, &begin) - 1;
 
         Assign(cseq, 32, buffer + (first_value + 5) * buffer_len + begin - 1, end - begin + 1);
         n = *last - first_value + 1;
 
-        if (IsEqual(cseq, 32, _text + 15064 /* "@chapter" */, 8) || IsEqual(cseq, 32, _text + 15080 /* "@section" */, 8) || IsEqual(cseq, 32, _text + 15096 /* "@subsection" */, 11))
+        if (IsEqual(cseq, 32, __text + 15064 /* "@chapter" */, 8) || IsEqual(cseq, 32, __text + 15080 /* "@section" */, 8) || IsEqual(cseq, 32, __text + 15096 /* "@subsection" */, 11))
         {
             _TITLE_core(buffer + (first_value + 5) * buffer_len, buffer_len, &n);
         }
-        else if (IsEqual(cseq, 32, _text + 15112 /* "@setvarsize" */, 11) || IsEqual(cseq, 32, _text + 15128 /* "@setparamsize" */, 13))
+        else if (IsEqual(cseq, 32, __text + 15112 /* "@setvarsize" */, 11) || IsEqual(cseq, 32, __text + 15128 /* "@setparamsize" */, 13))
         {
             SIZE(buffer + (first_value + 5) * buffer_len, buffer_len);
         }
-        else if (IsEqual(cseq, 32, _text + 15144 /* "@var" */, 4) || IsEqual(cseq, 32, _text + 15152 /* "@morevar" */, 8))
+        else if (IsEqual(cseq, 32, __text + 15144 /* "@var" */, 4) || IsEqual(cseq, 32, __text + 15152 /* "@morevar" */, 8))
         {
             _VAR_core(buffer + (first_value + 5) * buffer_len, buffer_len, &n);
         }
-        else if (IsEqual(cseq, 32, _text + 14760 /* "@param" */, 6) || IsEqual(cseq, 32, _text + 15168 /* "@moreparam" */, 10))
+        else if (IsEqual(cseq, 32, __text + 14760 /* "@param" */, 6) || IsEqual(cseq, 32, __text + 15168 /* "@moreparam" */, 10))
         {
             _PARAM_core(buffer + (first_value + 5) * buffer_len, buffer_len, &n);
         }
-        else if (IsEqual(cseq, 32, _text + 472 /* "@literal" */, 8) || IsEqual(cseq, 32, _text + 6216 /* "@literalitem" */, 12) || IsEqual(cseq, 32, _text + 6256 /* "@literalparam" */, 13) || IsEqual(cseq, 32, _text + 6288 /* "@literalvar" */, 11) || IsEqual(cseq, 32, _text + 488 /* "@exliteral" */, 10) || IsEqual(cseq, 32, _text + 6232 /* "@exliteralitem" */, 14) || IsEqual(cseq, 32, _text + 272 /* "@exliteralparam" */, 15) || IsEqual(cseq, 32, _text + 6304 /* "@exliteralvar" */, 13))
+        else if (IsEqual(cseq, 32, __text + 472 /* "@literal" */, 8) || IsEqual(cseq, 32, __text + 6216 /* "@literalitem" */, 12) || IsEqual(cseq, 32, __text + 6256 /* "@literalparam" */, 13) || IsEqual(cseq, 32, __text + 6288 /* "@literalvar" */, 11) || IsEqual(cseq, 32, __text + 488 /* "@exliteral" */, 10) || IsEqual(cseq, 32, __text + 6232 /* "@exliteralitem" */, 14) || IsEqual(cseq, 32, __text + 272 /* "@exliteralparam" */, 15) || IsEqual(cseq, 32, __text + 6304 /* "@exliteralvar" */, 13))
         {
             _LITER_core(buffer + (first_value + 5) * buffer_len, buffer_len, &n);
         }
-        else if (IsEqual(cseq, 32, _text + 6080 /* "@newlist" */, 8) || IsEqual(cseq, 32, _text + 6112 /* "@numitem" */, 8) || IsEqual(cseq, 32, _text + 6152 /* "@paritem" */, 8) || IsEqual(cseq, 32, _text + 6128 /* "@symitem" */, 8))
+        else if (IsEqual(cseq, 32, __text + 6080 /* "@newlist" */, 8) || IsEqual(cseq, 32, __text + 6112 /* "@numitem" */, 8) || IsEqual(cseq, 32, __text + 6152 /* "@paritem" */, 8) || IsEqual(cseq, 32, __text + 6128 /* "@symitem" */, 8))
         {
             _LIST_core(buffer + (first_value + 5) * buffer_len, buffer_len, &n);
         }
@@ -227,7 +227,7 @@ public unsafe partial class InspektMain
             _OTHER_core(buffer + (first_value + 5) * buffer_len, buffer_len, &n);
         }
 
-        _SpiceLib.CHKOUT(_text + 15056 /* "PROC" */, 4);
+        _SpiceLib.CHKOUT(__text + 15056 /* "PROC" */, 4);
         return;
     }
 
@@ -235,14 +235,14 @@ public unsafe partial class InspektMain
     private void _PROC_scoped(byte* buffer, int buffer_len, int* first, int* last)
     {
         // PROC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PROC_core(buffer, buffer_len, first, last);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -175,15 +175,15 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxfrm = 1013;
-        int _i1 = 0;
+        int __i1 = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 248072 /* "ZZSWFINI" */, 8);
+        CHKIN(__text + 248072 /* "ZZSWFINI" */, 8);
 
         //
         // Initialize the frame hash head node array, hash collision list
@@ -191,19 +191,19 @@ public unsafe partial class SpiceLib
         // indices of associated base frame information. Indicate the base
         // frame data buffers are empty by setting FREE to 1.
         //
-        ZZHSIINI(Arg(&_i1, maxfrm), hdfram, frpool);
+        ZZHSIINI(Arg(&__i1, maxfrm), hdfram, frpool);
 
         if (FAILED())
         {
             //
             // This code should be unreachable. It's provided for safety.
             //
-            CHKOUT(_text + 248072 /* "ZZSWFINI" */, 8);
+            CHKOUT(__text + 248072 /* "ZZSWFINI" */, 8);
             return;
         }
 
-        CLEARI(Arg(&_i1, maxfrm), fidlst);
-        CLEARI(Arg(&_i1, maxfrm), basbeg);
+        CLEARI(Arg(&__i1, maxfrm), fidlst);
+        CLEARI(Arg(&__i1, maxfrm), basbeg);
 
         *free = 1;
 
@@ -214,7 +214,7 @@ public unsafe partial class SpiceLib
         *prvat = 0;
         *samfrm = 0;
 
-        CHKOUT(_text + 248072 /* "ZZSWFINI" */, 8);
+        CHKOUT(__text + 248072 /* "ZZSWFINI" */, 8);
         return;
     }
 }

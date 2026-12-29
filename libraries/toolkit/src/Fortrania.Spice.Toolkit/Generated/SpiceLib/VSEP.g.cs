@@ -312,15 +312,15 @@ public unsafe partial class SpiceLib
         double vsep = 0;
         double dmag1 = 0;
         double dmag2 = 0;
-        byte* _locals = _region.Start + 143624;
+        byte* __locals = _region.Start + 143624;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* vtemp = (double*)_locals;
-        double* u1 = (double*)(_locals + 24);
-        double* u2 = (double*)(_locals + 48);
+        double* vtemp = (double*)__locals;
+        double* u1 = (double*)(__locals + 24);
+        double* u2 = (double*)(__locals + 48);
 
         //
         // Calculate the magnitudes of V1 and V2; if either is 0, VSEP = 0
@@ -367,14 +367,14 @@ public unsafe partial class SpiceLib
     private double _VSEP_scoped(double* v1, double* v2)
     {
         // VSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _VSEP_core(v1, v2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

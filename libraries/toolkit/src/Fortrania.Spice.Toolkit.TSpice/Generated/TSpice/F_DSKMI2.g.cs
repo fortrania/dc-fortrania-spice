@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DSKMI2()
     {
-        byte* _state = _stateMemory.Allocate(4720280);
-        _state_F_DSKMI2 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(4720280);
+        _state_F_DSKMI2 = __state;
+        return __state;
     }
 
     // $Procedure      F_DSKMI2 ( Test DSKMI2 )
@@ -158,7 +158,7 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 10000;
         const int maxp = 20000;
         const int defpsz = 60000;
@@ -168,58 +168,58 @@ public unsafe partial class TSpiceMain
         const int maxcgr = 100000;
         const int sicgrd = 8;
         const int ixifix = 100007;
-        byte* _state = _state_F_DSKMI2;
-        if (_state == null)
+        byte* __state = _state_F_DSKMI2;
+        if (__state == null)
         {
-            _state = _load_F_DSKMI2();
+            __state = _load_F_DSKMI2();
         }
-        double* a = (double*)(_state + 0);
-        double* b = (double*)(_state + 8);
-        double* c = (double*)(_state + 16);
-        double* extent = (double*)(_state + 24);
-        double* finscl = (double*)(_state + 72);
-        double* spaixd = (double*)(_state + 80);
-        double* verts = (double*)(_state + 160);
-        double* voxori = (double*)(_state + 240160);
-        double* voxsiz = (double*)(_state + 240184);
-        int* cells = (int*)(_state + 240192);
-        int* cgrptr = (int*)(_state + 1040192);
-        int* corscl = (int*)(_state + 1440192);
-        int* i = (int*)(_state + 1440196);
-        int* plates = (int*)(_state + 1440200);
-        int* nlat = (int*)(_state + 1680200);
-        int* nlon = (int*)(_state + 1680204);
-        int* np = (int*)(_state + 1680208);
-        int* nv = (int*)(_state + 1680212);
-        int* nvlist = (int*)(_state + 1680216);
-        int* nvox = (int*)(_state + 1680220);
-        int* nvxlst = (int*)(_state + 1680232);
-        int* nvxptr = (int*)(_state + 1680236);
-        int* nvxtot = (int*)(_state + 1680240);
-        int* reqsiz = (int*)(_state + 1680244);
-        int* size = (int*)(_state + 1680248);
-        int* spaixi = (int*)(_state + 1680252);
-        int* spxisz = (int*)(_state + 3000252);
-        int* voxlsz = (int*)(_state + 3000256);
-        int* voxnpl = (int*)(_state + 3000260);
-        int* voxnpt = (int*)(_state + 3000264);
-        int* voxpsz = (int*)(_state + 3000268);
-        int* vplist = (int*)(_state + 3000272);
-        int* vrtptr = (int*)(_state + 3240272);
-        int* vxlist = (int*)(_state + 3280272);
-        int* voxptr = (int*)(_state + 3680272);
-        int* worksz = (int*)(_state + 3920272);
-        int* work = (int*)(_state + 3920276);
-        int* makvtl = (int*)(_state + 4720276);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        double* a = (double*)(__state + 0);
+        double* b = (double*)(__state + 8);
+        double* c = (double*)(__state + 16);
+        double* extent = (double*)(__state + 24);
+        double* finscl = (double*)(__state + 72);
+        double* spaixd = (double*)(__state + 80);
+        double* verts = (double*)(__state + 160);
+        double* voxori = (double*)(__state + 240160);
+        double* voxsiz = (double*)(__state + 240184);
+        int* cells = (int*)(__state + 240192);
+        int* cgrptr = (int*)(__state + 1040192);
+        int* corscl = (int*)(__state + 1440192);
+        int* i = (int*)(__state + 1440196);
+        int* plates = (int*)(__state + 1440200);
+        int* nlat = (int*)(__state + 1680200);
+        int* nlon = (int*)(__state + 1680204);
+        int* np = (int*)(__state + 1680208);
+        int* nv = (int*)(__state + 1680212);
+        int* nvlist = (int*)(__state + 1680216);
+        int* nvox = (int*)(__state + 1680220);
+        int* nvxlst = (int*)(__state + 1680232);
+        int* nvxptr = (int*)(__state + 1680236);
+        int* nvxtot = (int*)(__state + 1680240);
+        int* reqsiz = (int*)(__state + 1680244);
+        int* size = (int*)(__state + 1680248);
+        int* spaixi = (int*)(__state + 1680252);
+        int* spxisz = (int*)(__state + 3000252);
+        int* voxlsz = (int*)(__state + 3000256);
+        int* voxnpl = (int*)(__state + 3000260);
+        int* voxnpt = (int*)(__state + 3000264);
+        int* voxpsz = (int*)(__state + 3000268);
+        int* vplist = (int*)(__state + 3000272);
+        int* vrtptr = (int*)(__state + 3240272);
+        int* vxlist = (int*)(__state + 3280272);
+        int* voxptr = (int*)(__state + 3680272);
+        int* worksz = (int*)(__state + 3920272);
+        int* work = (int*)(__state + 3920276);
+        int* makvtl = (int*)(__state + 4720276);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 130072 /* "F_DSKMI2" */, 8);
+        _TestUtil.TOPEN(__text + 130072 /* "F_DSKMI2" */, 8);
 
         // ***********************************************************************
         //
@@ -230,7 +230,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
+        _TestUtil.TCASE(__text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
 
         *a = 3000.0;
         *b = 2000.0;
@@ -239,13 +239,13 @@ public unsafe partial class TSpiceMain
         *nlon = 100;
         *nlat = 50;
 
-        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, verts, np, plates);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, verts, np, plates);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130184 /* "Setup: create spatial index using the plate set from the previous case. Call ZZMKSPIN directly." */, 95);
+        _TestUtil.TCASE(__text + 130184 /* "Setup: create spatial index using the plate set from the previous case. Call ZZMKSPIN directly." */, 95);
 
         //
         // Set voxel scales.
@@ -256,23 +256,23 @@ public unsafe partial class TSpiceMain
         //
         // Set sizes of the workspace and output arrays.
         //
-        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&_i1, defpsz), Arg(&_i2, deflsz), Arg(&_i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
+        _SpiceLib.ZZMKSPIN(np, plates, verts, finscl, corscl, Arg(&__i1, defpsz), Arg(&__i2, deflsz), Arg(&__i3, deflsz), cells, nvox, voxsiz, voxori, nvxtot, nvxptr, voxptr, nvxlst, vxlist, extent, cgrptr);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 130280 /* "Setup: vertex-plate map using the plate set from the previous case. Call ZZVRTPLT directly." */, 91);
-
-        _SpiceLib.ZZVRTPLT(nv, np, plates, Arg(&_i1, deflsz), Arg(&_i2, deflsz), cells, vrtptr, nvlist, vplist);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130376 /* "Create spatial index using the plate set from the previous case. Include a vertex-plate map." */, 92);
+        _TestUtil.TCASE(__text + 130280 /* "Setup: vertex-plate map using the plate set from the previous case. Call ZZVRTPLT directly." */, 91);
+
+        _SpiceLib.ZZVRTPLT(nv, np, plates, Arg(&__i1, deflsz), Arg(&__i2, deflsz), cells, vrtptr, nvlist, vplist);
+
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 130376 /* "Create spatial index using the plate set from the previous case. Include a vertex-plate map." */, 92);
 
         //
         // Set voxel scales.
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         *spxisz = defisz;
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, worksz, voxpsz, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The following cases test the integer component of
@@ -305,28 +305,28 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130472 /* "Check voxel grid extents from DSKMI2." */, 37);
+        _TestUtil.TCASE(__text + 130472 /* "Check voxel grid extents from DSKMI2." */, 37);
 
-        _TestUtil.CHCKAI(_text + 130512 /* "Voxel grid extents" */, 18, &spaixi[0], _text + 1192 /* "=" */, 1, nvox, Arg(&_i1, 3), ok);
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 130536 /* "Check coarse voxel scale from DSKMI2." */, 37);
-
-        _TestUtil.CHCKSI(_text + 130576 /* "Coarse voxel scale" */, 18, &spaixi[3], _text + 1192 /* "=" */, 1, corscl, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKAI(__text + 130512 /* "Voxel grid extents" */, 18, &spaixi[0], __text + 1192 /* "=" */, 1, nvox, Arg(&__i1, 3), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130600 /* "Check coarse voxel pointers from DSKMI2." */, 40);
+        _TestUtil.TCASE(__text + 130536 /* "Check coarse voxel scale from DSKMI2." */, 37);
 
-        _TestUtil.CHCKAI(_text + 130648 /* "Coarse voxel pointers" */, 21, &spaixi[7], _text + 1192 /* "=" */, 1, cgrptr, Arg(&_i1, maxcgr), ok);
+        _TestUtil.CHCKSI(__text + 130576 /* "Coarse voxel scale" */, 18, &spaixi[3], __text + 1192 /* "=" */, 1, corscl, Arg(&__i1, 0), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130672 /* "Check vertex-plate map from DSKMI2." */, 35);
+        _TestUtil.TCASE(__text + 130600 /* "Check coarse voxel pointers from DSKMI2." */, 40);
+
+        _TestUtil.CHCKAI(__text + 130648 /* "Coarse voxel pointers" */, 21, &spaixi[7], __text + 1192 /* "=" */, 1, cgrptr, Arg(&__i1, maxcgr), ok);
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 130672 /* "Check vertex-plate map from DSKMI2." */, 35);
 
         //
         // DSKMI2 should have simply packaged the map created by
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         //
         *size = spaixi[6];
 
-        _TestUtil.CHCKAI(_text + 130712 /* "vertex-plate map size" */, 21, size, _text + 1192 /* "=" */, 1, nvlist, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKAI(__text + 130712 /* "vertex-plate map size" */, 21, size, __text + 1192 /* "=" */, 1, nvlist, Arg(&__i1, 0), ok);
 
         //
         // Check the vertex-plate pointers. Compute the start index of the
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
 
         *i = sicgrd + maxcgr + *voxnpt + *voxnpl;
 
-        _TestUtil.CHCKAI(_text + 130736 /* "vertex-plate pointers" */, 21, &spaixi[*i - 1], _text + 1192 /* "=" */, 1, vrtptr, nv, ok);
+        _TestUtil.CHCKAI(__text + 130736 /* "vertex-plate pointers" */, 21, &spaixi[*i - 1], __text + 1192 /* "=" */, 1, vrtptr, nv, ok);
 
         //
         // Compute the start index of the map itself.
@@ -355,17 +355,17 @@ public unsafe partial class TSpiceMain
 
         *i = *i + *nv;
 
-        _TestUtil.CHCKAI(_text + 130760 /* "vertex-plate map" */, 16, &spaixi[*i - 1], _text + 1192 /* "=" */, 1, vplist, nvlist, ok);
+        _TestUtil.CHCKAI(__text + 130760 /* "vertex-plate map" */, 16, &spaixi[*i - 1], __text + 1192 /* "=" */, 1, vplist, nvlist, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130784 /* "Check voxel-plate map from DSKMI2." */, 34);
+        _TestUtil.TCASE(__text + 130784 /* "Check voxel-plate map from DSKMI2." */, 34);
 
         //
         // Check the voxel pointer count.
         //
-        _TestUtil.CHCKSI(_text + 130824 /* "voxel pointer count" */, 19, voxnpt, _text + 1192 /* "=" */, 1, nvxptr, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 130824 /* "voxel pointer count" */, 19, voxnpt, __text + 1192 /* "=" */, 1, nvxptr, Arg(&__i1, 0), ok);
 
         //
         // Check the voxel-plate pointers. Compute the start index of the
@@ -373,12 +373,12 @@ public unsafe partial class TSpiceMain
         //
         *i = sicgrd + maxcgr;
 
-        _TestUtil.CHCKAI(_text + 130848 /* "voxel-plate pointers" */, 20, &spaixi[*i - 1], _text + 1192 /* "=" */, 1, voxptr, nvxptr, ok);
+        _TestUtil.CHCKAI(__text + 130848 /* "voxel-plate pointers" */, 20, &spaixi[*i - 1], __text + 1192 /* "=" */, 1, voxptr, nvxptr, ok);
 
         //
         // Check the voxel-plate list size.
         //
-        _TestUtil.CHCKSI(_text + 130872 /* "voxel-plate list size" */, 21, voxnpl, _text + 1192 /* "=" */, 1, nvxlst, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 130872 /* "voxel-plate list size" */, 21, voxnpl, __text + 1192 /* "=" */, 1, nvxlst, Arg(&__i1, 0), ok);
 
         //
         // Check the voxel-plate list. Compute the start index of the
@@ -386,7 +386,7 @@ public unsafe partial class TSpiceMain
         //
         *i = *i + *voxnpt;
 
-        _TestUtil.CHCKAI(_text + 130896 /* "voxel-plate list" */, 16, &spaixi[*i - 1], _text + 1192 /* "=" */, 1, vxlist, voxnpl, ok);
+        _TestUtil.CHCKAI(__text + 130896 /* "voxel-plate list" */, 16, &spaixi[*i - 1], __text + 1192 /* "=" */, 1, vxlist, voxnpl, ok);
 
         //
         // The following cases test the double precision component of
@@ -396,23 +396,23 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 130920 /* "Check vertex bounds from DSKMI2." */, 32);
+        _TestUtil.TCASE(__text + 130920 /* "Check vertex bounds from DSKMI2." */, 32);
 
-        _TestUtil.CHCKAD(_text + 130960 /* "vertex bounds" */, 13, &spaixd[0], _text + 1192 /* "=" */, 1, extent, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 130976 /* "Check voxel grid origin from DSKMI2." */, 36);
-
-        _TestUtil.CHCKAD(_text + 131016 /* "voxel grid origin" */, 17, &spaixd[6], _text + 1192 /* "=" */, 1, voxori, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 130960 /* "vertex bounds" */, 13, &spaixd[0], __text + 1192 /* "=" */, 1, extent, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131040 /* "Check fine voxel size from DSKMI2." */, 34);
+        _TestUtil.TCASE(__text + 130976 /* "Check voxel grid origin from DSKMI2." */, 36);
 
-        _TestUtil.CHCKSD(_text + 131080 /* "fine voxel size" */, 15, &spaixd[9], _text + 1192 /* "=" */, 1, voxsiz, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 131016 /* "voxel grid origin" */, 17, &spaixd[6], __text + 1192 /* "=" */, 1, voxori, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 131040 /* "Check fine voxel size from DSKMI2." */, 34);
+
+        _TestUtil.CHCKSD(__text + 131080 /* "fine voxel size" */, 15, &spaixd[9], __text + 1192 /* "=" */, 1, voxsiz, Arg(&__d1, 0.0), ok);
 
         // ***********************************************************************
         //
@@ -423,7 +423,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131096 /* "Bad fine voxel scale." */, 21);
+        _TestUtil.TCASE(__text + 131096 /* "Bad fine voxel scale." */, 21);
 
         //
         // Set voxel scales.
@@ -433,12 +433,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, worksz, voxpsz, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131120 /* "SPICE(BADFINEVOXELSCALE)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131120 /* "SPICE(BADFINEVOXELSCALE)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131152 /* "Bad coarse voxel scale." */, 23);
+        _TestUtil.TCASE(__text + 131152 /* "Bad coarse voxel scale." */, 23);
 
         //
         // Set voxel scales.
@@ -448,12 +448,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, worksz, voxpsz, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131176 /* "SPICE(BADCOARSEVOXSCALE)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131176 /* "SPICE(BADCOARSEVOXSCALE)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131208 /* "Bad vertex count." */, 17);
+        _TestUtil.TCASE(__text + 131208 /* "Bad vertex count." */, 17);
 
         *finscl = 2.0;
         *corscl = 4;
@@ -462,56 +462,56 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DSKMI2(i, verts, np, plates, finscl, corscl, worksz, voxpsz, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131232 /* "SPICE(BADVERTEXCOUNT)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131232 /* "SPICE(BADVERTEXCOUNT)" */, 21, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131256 /* "Bad plate count." */, 16);
+        _TestUtil.TCASE(__text + 131256 /* "Bad plate count." */, 16);
 
         *i = 0;
 
         _SpiceLib.DSKMI2(nv, verts, i, plates, finscl, corscl, worksz, voxpsz, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131280 /* "SPICE(BADPLATECOUNT)" */, 20, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131304 /* "Workspace too small." */, 20);
+        _TestUtil.TCASE(__text + 131304 /* "Workspace too small." */, 20);
 
         *i = *np;
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, i, voxpsz, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131328 /* "SPICE(WORKSPACETOOSMALL)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131328 /* "SPICE(WORKSPACETOOSMALL)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131360 /* "Voxel-plate pointer array too small." */, 36);
+        _TestUtil.TCASE(__text + 131360 /* "Voxel-plate pointer array too small." */, 36);
 
         *i = 0;
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, worksz, i, voxlsz, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131400 /* "SPICE(PTRARRAYTOOSMALL)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131400 /* "SPICE(PTRARRAYTOOSMALL)" */, 23, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131424 /* "Voxel-plate list too small." */, 27);
+        _TestUtil.TCASE(__text + 131424 /* "Voxel-plate list too small." */, 27);
 
         *i = *np;
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, worksz, voxpsz, i, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131456 /* "SPICE(PLATELISTTOOSMALL)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131456 /* "SPICE(PLATELISTTOOSMALL)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 131488 /* "Integer spatial index component too small." */, 42);
+        _TestUtil.TCASE(__text + 131488 /* "Integer spatial index component too small." */, 42);
 
         *reqsiz = ixifix + *voxpsz + *voxlsz + 2 * *nv + 3 * *np;
 
@@ -519,7 +519,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, worksz, voxpsz, i, makvtl, spxisz, work, spaixd, spaixi);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 131536 /* "SPICE(INTINDEXTOOSMALL)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 131536 /* "SPICE(INTINDEXTOOSMALL)" */, 23, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

@@ -427,13 +427,13 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (!RETURN())
         {
-            CHKIN(_text + 98632 /* "SCANIT" */, 6);
-            SETMSG(_text + 98640 /* "Your program has referenced the umbrella subroutine SCANIT.  This may indicate a programming error." */, 99);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 98632 /* "SCANIT" */, 6);
+            CHKIN(__text + 98632 /* "SCANIT" */, 6);
+            SETMSG(__text + 98640 /* "Your program has referenced the umbrella subroutine SCANIT.  This may indicate a programming error." */, 99);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 98632 /* "SCANIT" */, 6);
         }
 
         return;
@@ -867,8 +867,8 @@ public unsafe partial class SpiceLib
         //
         // First left justify MARKS and remove duplicates.
         //
-        int _last1 = nmarks_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nmarks_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             LJUST(marks + (i - 1) * marks_len, marks_len, marks + (i - 1) * marks_len, marks_len);
         }
@@ -949,8 +949,8 @@ public unsafe partial class SpiceLib
         last1 = fchar - 1;
         slot = 3;
 
-        int _last2 = n;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n;
+        for (i = 1; i <= __last2; i += 1)
         {
             mrklen[i - 1] = RTRIM(marks + (i - 1) * marks_len, marks_len);
             this1 = (int)(marks + (i - 1) * marks_len)[0];
@@ -975,8 +975,8 @@ public unsafe partial class SpiceLib
                 // first character between the last one and this one
                 // is the same.
                 //
-                int _last3 = slot + jump - 1;
-                for (j = slot; j <= _last3; j += 1)
+                int __last3 = slot + jump - 1;
+                for (j = slot; j <= __last3; j += 1)
                 {
                     pnters[j - 1] = eblock;
                 }
@@ -1009,14 +1009,14 @@ public unsafe partial class SpiceLib
     // What SCAN does, reached from its entry and from the cores of the project that call it.
     internal void _SCAN_core(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1984;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1984;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* letter = _locals;
+        byte* letter = __locals;
         int backup = 0;
         int finish = 0;
         int intval = 0;
@@ -1588,10 +1588,10 @@ public unsafe partial class SpiceLib
                         // is a space, we need to collect all of the consecutive
                         // blanks beginning with the one at the START position.
                         //
-                        if (IsEqual(marks + (test - 1) * marks_len, marks_len, _text + 488 /* " " */, 1))
+                        if (IsEqual(marks + (test - 1) * marks_len, marks_len, __text + 488 /* " " */, 1))
                         {
                             *start = start_value;
-                            stop = NCPOS(@string, string_len, _text + 488 /* " " */, 1, start) - 1;
+                            stop = NCPOS(@string, string_len, __text + 488 /* " " */, 1, start) - 1;
                             start_value = *start;
 
                             if (stop < 0)
@@ -1679,14 +1679,14 @@ public unsafe partial class SpiceLib
     private void _SCAN_scoped(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
     {
         // SCAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCAN_core(@string, string_len, marks, marks_len, mrklen, pnters, room, start, ntokns, ident, beg, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

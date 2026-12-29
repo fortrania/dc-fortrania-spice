@@ -33,19 +33,19 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_FOVRAY()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(480824);
-        byte* abcors = _state + 200;
-        byte* instrs = _state + 256;
-        Assign(abcors, 5, _text + 5248 /* "NONE" */, 4);
-        Assign(abcors + 5, 5, _text + 141688 /* "S" */, 1);
-        Assign(abcors + 10, 5, _text + 141696 /* "XS" */, 2);
-        Assign(instrs, 36, _text + 178568 /* "ALPHA_CIRCLE_NONE" */, 17);
-        Assign(instrs + 36, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(instrs + 72, 36, _text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
-        Assign(instrs + 108, 36, _text + 178640 /* "ALPHA_DIAMOND_NONE" */, 18);
-        _state_F_FOVRAY = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(480824);
+        byte* abcors = __state + 200;
+        byte* instrs = __state + 256;
+        Assign(abcors, 5, __text + 5248 /* "NONE" */, 4);
+        Assign(abcors + 5, 5, __text + 141688 /* "S" */, 1);
+        Assign(abcors + 10, 5, __text + 141696 /* "XS" */, 2);
+        Assign(instrs, 36, __text + 178568 /* "ALPHA_CIRCLE_NONE" */, 17);
+        Assign(instrs + 36, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(instrs + 72, 36, __text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(instrs + 108, 36, __text + 178640 /* "ALPHA_DIAMOND_NONE" */, 18);
+        _state_F_FOVRAY = __state;
+        return __state;
     }
 
     // $Procedure F_FOVRAY ( FOVRAY family tests )
@@ -186,44 +186,44 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvrt = 10000;
         const int ninst = 4;
         const int ncors = 3;
-        byte* _state = _state_F_FOVRAY;
-        if (_state == null)
+        byte* __state = _state_F_FOVRAY;
+        if (__state == null)
         {
-            _state = _load_F_FOVRAY();
+            __state = _load_F_FOVRAY();
         }
-        byte* abcorr = _state + 0;
-        byte* abcors = _state + 200;
-        byte* inst = _state + 216;
-        byte* instrs = _state + 256;
-        byte* kvname = _state + 400;
-        byte* obsrvr = _state + 432;
-        byte* rframe = _state + 472;
-        byte* title = _state + 504;
-        double* badbnd = (double*)(_state + 704);
-        double* bsite = (double*)(_state + 240704);
-        double* et = (double*)(_state + 240728);
-        double* fovbnd = (double*)(_state + 240736);
-        double* raydir = (double*)(_state + 480736);
-        double* times = (double*)(_state + 480760);
-        int* han2 = (int*)(_state + 480776);
-        int* handle = (int*)(_state + 480780);
-        int* ins = (int*)(_state + 480784);
-        int* instid = (int*)(_state + 480788);
-        int* n = (int*)(_state + 480792);
-        int* nc = (int*)(_state + 480796);
-        int* tmp = (int*)(_state + 480800);
-        int* found = (int*)(_state + 480804);
-        int* result = (int*)(_state + 480808);
-        int* visibl = (int*)(_state + 480816);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* abcors = __state + 200;
+        byte* inst = __state + 216;
+        byte* instrs = __state + 256;
+        byte* kvname = __state + 400;
+        byte* obsrvr = __state + 432;
+        byte* rframe = __state + 472;
+        byte* title = __state + 504;
+        double* badbnd = (double*)(__state + 704);
+        double* bsite = (double*)(__state + 240704);
+        double* et = (double*)(__state + 240728);
+        double* fovbnd = (double*)(__state + 240736);
+        double* raydir = (double*)(__state + 480736);
+        double* times = (double*)(__state + 480760);
+        int* han2 = (int*)(__state + 480776);
+        int* handle = (int*)(__state + 480780);
+        int* ins = (int*)(__state + 480784);
+        int* instid = (int*)(__state + 480788);
+        int* n = (int*)(__state + 480792);
+        int* nc = (int*)(__state + 480796);
+        int* tmp = (int*)(__state + 480800);
+        int* found = (int*)(__state + 480804);
+        int* result = (int*)(__state + 480808);
+        int* visibl = (int*)(__state + 480816);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int ins_value = *ins;
         int nc_value = *nc;
@@ -234,7 +234,7 @@ public unsafe partial class TSpiceMain
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TOPEN(_text + 178664 /* "F_FOVRAY" */, 8);
+        _TestUtil.TOPEN(__text + 178664 /* "F_FOVRAY" */, 8);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -244,22 +244,22 @@ public unsafe partial class TSpiceMain
         _TestUtil.TSTLSK();
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 178680 /* PCK = "fovray.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 178680 /* PCK = "fovray.tpc" */, 10, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 178696 /* SPK = "fovray.bsp" */, 10, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 178696 /* SPK = "fovray.bsp" */, 10, Arg(&__i1, 1), handle);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -267,29 +267,29 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(__text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&__i1, 1), han2);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(__text + 178728 /* NIK = "nat.ti" */, 6, __text + 178720 /* NSPK = "nat.bsp" */, 7, __text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         *et = 0.0;
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         // *********************************************************************
         // *
@@ -302,23 +302,23 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 178736 /* "Bad observer name." */, 18);
+        _TestUtil.TCASE(__text + 178736 /* "Bad observer name." */, 18);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 178776 /* "BET" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 178776 /* "BET" */, 3);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -327,19 +327,19 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 178784 /* "Bad reference frame RFRAME" */, 26);
+        _TestUtil.TCASE(__text + 178784 /* "Bad reference frame RFRAME" */, 26);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(rframe, 32, _text + 178816 /* "EME2000" */, 7);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(rframe, 32, __text + 178816 /* "EME2000" */, 7);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -348,19 +348,19 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 178824 /* "Non-existent reference frame." */, 29);
+        _TestUtil.TCASE(__text + 178824 /* "Non-existent reference frame." */, 29);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-        Assign(rframe, 32, _text + 178816 /* "EME2000" */, 7);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+        Assign(rframe, 32, __text + 178816 /* "EME2000" */, 7);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -369,19 +369,19 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 178856 /* "Bad aberration correction for ray target." */, 41);
+        _TestUtil.TCASE(__text + 178856 /* "Bad aberration correction for ray target." */, 41);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 141632 /* "LT+S" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -390,23 +390,23 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 178904 /* "No ID code for instrument." */, 26);
+        _TestUtil.TCASE(__text + 178904 /* "No ID code for instrument." */, 26);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(inst, 36, _text + 178936 /* "ALPHA_ELLIPSE" */, 13);
+        Assign(inst, 36, __text + 178936 /* "ALPHA_ELLIPSE" */, 13);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -415,26 +415,26 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 178952 /* "Instrument parameters missing from kernel pool." */, 47);
+        _TestUtil.TCASE(__text + 178952 /* "Instrument parameters missing from kernel pool." */, 47);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(kvname, 32, _text + 179000 /* "INS#_FOV_SHAPE" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179000 /* "INS#_FOV_SHAPE" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
         //
         // Delete the instrument shape from the kernel pool.
@@ -442,31 +442,31 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DVPOOL(kvname, 32);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179016 /* "SPICE(SHAPEMISSING)" */, 19, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         //
         // Restore the instrument shape value.
         //
-        _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 179040 /* "ELLIPSE" */, 7);
+        _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 179040 /* "ELLIPSE" */, 7);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -475,47 +475,47 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 179048 /* "Degenerate FOV ellipse." */, 23);
+        _TestUtil.TCASE(__text + 179048 /* "Degenerate FOV ellipse." */, 23);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ins_value = *ins;
         nc_value = *nc;
 
         //
         // Fetch the instrument boresight vector from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, bsite, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, bsite, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         //
         // Fetch the instrument boundary vectors from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3 * maxvrt), n, fovbnd, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3 * maxvrt), n, fovbnd, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -523,24 +523,24 @@ public unsafe partial class TSpiceMain
         // Set the first boundary vector equal to the boresight vector.
         //
         _SpiceLib.MOVED(fovbnd, n, badbnd);
-        _SpiceLib.MOVED(bsite, Arg(&_i1, 3), &badbnd[0]);
+        _SpiceLib.MOVED(bsite, Arg(&__i1, 3), &badbnd[0]);
 
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -548,25 +548,25 @@ public unsafe partial class TSpiceMain
         // Restore the first boundary vector and set the second
         // equal to the boresight vector.
         //
-        _SpiceLib.MOVED(&fovbnd[0], Arg(&_i1, 3), &badbnd[0]);
-        _SpiceLib.MOVED(bsite, Arg(&_i1, 3), &badbnd[3]);
+        _SpiceLib.MOVED(&fovbnd[0], Arg(&__i1, 3), &badbnd[0]);
+        _SpiceLib.MOVED(bsite, Arg(&__i1, 3), &badbnd[3]);
 
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -576,7 +576,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PDPOOL(kvname, 32, n, fovbnd);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -585,47 +585,47 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 179112 /* "FOV boundary vector has excessive angular separation from boresight." */, 68);
+        _TestUtil.TCASE(__text + 179112 /* "FOV boundary vector has excessive angular separation from boresight." */, 68);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(inst, 36, _text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(inst, 36, __text + 178616 /* "ALPHA_RECTANGLE_NONE" */, 20);
 
         _SpiceLib.BODS2C(inst, 36, instid, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ins_value = *ins;
         nc_value = *nc;
 
         //
         // Fetch the instrument boresight vector from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179072 /* "INS#_BORESIGHT" */, 14);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, bsite, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, bsite, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         //
         // Fetch the instrument boundary vectors from the kernel pool.
         //
-        Assign(kvname, 32, _text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
-        _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, instid, kvname, 32);
+        Assign(kvname, 32, __text + 179088 /* "INS#_FOV_BOUNDARY" */, 17);
+        _SpiceLib.REPMI(kvname, 32, __text + 1000 /* "#" */, 1, instid, kvname, 32);
 
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3 * maxvrt), n, fovbnd, found);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3 * maxvrt), n, fovbnd, found);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -639,19 +639,19 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PDPOOL(kvname, 32, n, badbnd);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        Assign(rframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(abcorr, 200, __text + 5248 /* "NONE" */, 4);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179184 /* "SPICE(FACENOTFOUND)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179184 /* "SPICE(FACENOTFOUND)" */, 19, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -661,7 +661,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.PDPOOL(kvname, 32, n, fovbnd);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -670,7 +670,7 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 179208 /* "No observer ephemeris data available" */, 36);
+        _TestUtil.TCASE(__text + 179208 /* "No observer ephemeris data available" */, 36);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -678,15 +678,15 @@ public unsafe partial class TSpiceMain
         // This error is detected post-initialization.
         //
 
-        Assign(rframe, 32, _text + 179248 /* "IAU_SUN" */, 7);
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(abcorr, 200, _text + 141688 /* "S" */, 1);
+        Assign(rframe, 32, __text + 179248 /* "IAU_SUN" */, 7);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(abcorr, 200, __text + 141688 /* "S" */, 1);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -695,7 +695,7 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 179264 /* "No RFRAME orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 179264 /* "No RFRAME orientation data available" */, 36);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -703,14 +703,14 @@ public unsafe partial class TSpiceMain
         // This error is detected post-initialization.
         //
 
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(rframe, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(rframe, 32, __text + 179304 /* "ITRF93" */, 6);
 
         _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, et, visibl);
 
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         ins_value = *ins;
         nc_value = *nc;
 
@@ -752,13 +752,13 @@ public unsafe partial class TSpiceMain
         times[0] = 61.5;
         times[1] = 540.5;
 
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
-        Assign(rframe, 32, _text + 179312 /* "BETA_VIEW_XY" */, 12);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
+        Assign(rframe, 32, __text + 179312 /* "BETA_VIEW_XY" */, 12);
 
         //
         // Set the ray's direction vector: BETA_VIEW_XY +X.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         //
         // Loop through the instruments.
@@ -781,14 +781,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Set up the TCASE call.
                 //
-                Assign(title, 200, _text + 179328 /* "Inst. #; #; inst frame #" */, 24);
+                Assign(title, 200, __text + 179328 /* "Inst. #; #; inst frame #" */, 24);
 
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, inst, 36, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
-                _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, rframe, 32, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, inst, 36, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
+                _SpiceLib.REPMC(title, 200, __text + 1000 /* "#" */, 1, rframe, 32, title, 200);
                 *ins = ins_value;
                 *nc = nc_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ins_value = *ins;
                 nc_value = *nc;
 
@@ -806,12 +806,12 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.FOVRAY(inst, 36, raydir, rframe, 32, abcorr, 200, obsrvr, 36, &times[*tmp - 1], visibl);
                     *ins = ins_value;
                     *nc = nc_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ins_value = *ins;
                     nc_value = *nc;
                     *ins = ins_value;
                     *nc = nc_value;
-                    _TestUtil.CHCKSL(_text + 179360 /* "VISIBL" */, 6, visibl, &result[*tmp - 1], ok);
+                    _TestUtil.CHCKSL(__text + 179360 /* "VISIBL" */, 6, visibl, &result[*tmp - 1], ok);
                     ins_value = *ins;
                     nc_value = *nc;
                 }
@@ -823,42 +823,42 @@ public unsafe partial class TSpiceMain
         //
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         ins_value = *ins;
         nc_value = *nc;
 
         _SpiceLib.SPKUEF(handle);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _SpiceLib.DELFIL(_text + 178696 /* SPK = "fovray.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 178696 /* SPK = "fovray.bsp" */, 10);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         _SpiceLib.SPKUEF(han2);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* NSPK = "nat.bsp" */, 7);
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
         _SpiceLib.CLPOOL();
         *ins = ins_value;
         *nc = nc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 

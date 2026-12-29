@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ROTMAT()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* indexs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* indexs = (int*)(__state + 0);
         indexs[0] = 3;
         indexs[1] = 1;
         indexs[2] = 2;
         indexs[3] = 3;
         indexs[4] = 1;
-        _state_ROTMAT = _state;
-        return _state;
+        _state_ROTMAT = __state;
+        return __state;
     }
 
     // $Procedure ROTMAT ( Rotate a matrix )
@@ -232,12 +232,12 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _state = _state_ROTMAT;
-        if (_state == null)
+        byte* __state = _state_ROTMAT;
+        if (__state == null)
         {
-            _state = _load_ROTMAT();
+            __state = _load_ROTMAT();
         }
-        int* indexs = (int*)(_state + 0);
+        int* indexs = (int*)(__state + 0);
         double s = 0;
         double c = 0;
         int temp = 0;
@@ -245,14 +245,14 @@ public unsafe partial class SpiceLib
         int i2 = 0;
         int i3 = 0;
         int i = 0;
-        byte* _locals = _region.Start + 151304;
+        byte* __locals = _region.Start + 151304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* prodm = (double*)_locals;
-        int _i1 = 0;
+        double* prodm = (double*)__locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double angle_value = *angle;
 
@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
         //
         // Move the buffered matrix into MOUT.
         //
-        MOVED(prodm, Arg(&_i1, 9), mout);
+        MOVED(prodm, Arg(&__i1, 9), mout);
 
         //
         return;
@@ -296,14 +296,14 @@ public unsafe partial class SpiceLib
     private void _ROTMAT_scoped(double* m1, double* angle, int* iaxis, double* mout)
     {
         // ROTMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ROTMAT_core(m1, angle, iaxis, mout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

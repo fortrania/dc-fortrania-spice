@@ -33,18 +33,18 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFRRU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(224);
-        byte* target = _state + 0;
-        byte* obsrvr = _state + 112;
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(target + 36, 36, _text + 102184 /* "X" */, 1);
-        Assign(target + 72, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 102184 /* "X" */, 1);
-        Assign(obsrvr + 36, 36, _text + 5176 /* "MARS" */, 4);
-        Assign(obsrvr + 72, 36, _text + 5064 /* "EARTH" */, 5);
-        _state_F_ZZGFRRU = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(224);
+        byte* target = __state + 0;
+        byte* obsrvr = __state + 112;
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(target + 36, 36, __text + 102184 /* "X" */, 1);
+        Assign(target + 72, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 102184 /* "X" */, 1);
+        Assign(obsrvr + 36, 36, __text + 5176 /* "MARS" */, 4);
+        Assign(obsrvr + 72, 36, __text + 5064 /* "EARTH" */, 5);
+        _state_F_ZZGFRRU = __state;
+        return __state;
     }
 
     // $Procedure F_ZZGFRRU ( ZZGFRRU family tests )
@@ -177,25 +177,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZGFRRU;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZGFRRU;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFRRU();
+            __state = _load_F_ZZGFRRU();
         }
-        byte* target = _state + 0;
-        byte* obsrvr = _state + 112;
-        byte* _locals = _region.Start + 1024;
+        byte* target = __state + 0;
+        byte* obsrvr = __state + 112;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[248];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[248];
+            __locals = __onStack;
         }
-        byte* abcorr = _locals;
-        byte* xabcor = _locals + 5;
-        byte* targ = _locals + 10;
-        byte* obs = _locals + 46;
-        byte* txt = _locals + 82;
+        byte* abcorr = __locals;
+        byte* xabcor = __locals + 5;
+        byte* targ = __locals + 10;
+        byte* obs = __locals + 46;
+        byte* txt = __locals + 82;
         int i = 0;
         int xtarg = 0;
         int xobs = 0;
@@ -204,18 +204,18 @@ public unsafe partial class TSpiceMain
         int found = 0;
         double dt = 0;
         double xdt = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 527376 /* "F_ZZGFRRU" */, 9);
+        _TestUtil.TOPEN(__text + 527376 /* "F_ZZGFRRU" */, 9);
 
         //
         // Case 1: Invalid body names.
         //
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
         dt = 1.0;
 
         for (i = 1; i <= 2; i += 1)
@@ -223,86 +223,86 @@ public unsafe partial class TSpiceMain
             Assign(targ, 36, target + (i - 1) * 36, 36);
             Assign(obs, 36, obsrvr + (i - 1) * 36, 36);
 
-            Assign(txt, 160, _text + 527392 /* "Invalid body name test. TARG = #, OBS = #" */, 41);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-            _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+            Assign(txt, 160, __text + 527392 /* "Invalid body name test. TARG = #, OBS = #" */, 41);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+            _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
             _TestUtil.TCASE(txt, 160);
 
             _SpiceLib.ZZGFRRIN(targ, 36, abcorr, 5, obs, 36, &dt);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         }
 
         //
         // Case 2: Not distinct body names.
         //
 
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
         i = 3;
         dt = 1.0;
         Assign(targ, 36, target + (i - 1) * 36, 36);
         Assign(obs, 36, obsrvr + (i - 1) * 36, 36);
 
-        Assign(txt, 160, _text + 527440 /* "Not distinct body name test. TARG = #, OBS = #" */, 46);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+        Assign(txt, 160, __text + 527440 /* "Not distinct body name test. TARG = #, OBS = #" */, 46);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
         _TestUtil.TCASE(txt, 160);
 
         _SpiceLib.ZZGFRRIN(targ, 36, abcorr, 5, obs, 36, &dt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
 
         //
         // Case 3: DT = 0.
         //
 
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
         dt = 0.0;
-        Assign(targ, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obs, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(targ, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obs, 36, __text + 5056 /* "MOON" */, 4);
 
-        Assign(txt, 160, _text + 527488 /* "Delta value zero" */, 16);
+        Assign(txt, 160, __text + 527488 /* "Delta value zero" */, 16);
 
         _TestUtil.TCASE(txt, 160);
 
         _SpiceLib.ZZGFRRIN(targ, 36, abcorr, 5, obs, 36, &dt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 85568 /* "SPICE(INVALIDVALUE)" */, 19, ok);
 
         //
         // Case 4: Confirm initialized values are correctly saved.
         //
 
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
         dt = 1.0;
-        Assign(targ, 36, _text + 181760 /* "MERCURY" */, 7);
-        Assign(obs, 36, _text + 5176 /* "MARS" */, 4);
+        Assign(targ, 36, __text + 181760 /* "MERCURY" */, 7);
+        Assign(obs, 36, __text + 5176 /* "MARS" */, 4);
 
         _SpiceLib.BODS2C(targ, 36, &ytarg, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.BODS2C(obs, 36, &yobs, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        Assign(txt, 160, _text + 527512 /* "Initialize then check saved values in ZZGFRRIN. TARG = #, OBS = #, ABCORR = #, DT = #" */, 85);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
-        _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
-        _SpiceLib.REPMD(txt, 160, _text + 1000 /* "#" */, 1, &dt, Arg(&_i1, 2), txt, 160);
+        Assign(txt, 160, __text + 527512 /* "Initialize then check saved values in ZZGFRRIN. TARG = #, OBS = #, ABCORR = #, DT = #" */, 85);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, targ, 36, txt, 160);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, obs, 36, txt, 160);
+        _SpiceLib.REPMC(txt, 160, __text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
+        _SpiceLib.REPMD(txt, 160, __text + 1000 /* "#" */, 1, &dt, Arg(&__i1, 2), txt, 160);
 
         _TestUtil.TCASE(txt, 160);
 
         _SpiceLib.ZZGFRRIN(targ, 36, abcorr, 5, obs, 36, &dt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZGFRRX(&xtarg, xabcor, 5, &xobs, &xdt);
 
-        _TestUtil._CHCKSI_core(_text + 524048 /* "TARG X vs Y" */, 11, &xtarg, _text + 1192 /* "=" */, 1, &ytarg, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 524080 /* "OBS X vs Y" */, 10, &xobs, _text + 1192 /* "=" */, 1, &yobs, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 524048 /* "TARG X vs Y" */, 11, &xtarg, __text + 1192 /* "=" */, 1, &ytarg, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 524080 /* "OBS X vs Y" */, 10, &xobs, __text + 1192 /* "=" */, 1, &yobs, Arg(&__i1, 0), ok);
 
         _SpiceLib.UCASE(abcorr, 5, abcorr, 5);
-        _TestUtil._CHCKSC_core(_text + 524096 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
+        _TestUtil._CHCKSC_core(__text + 524096 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, __text + 1192 /* "=" */, 1, abcorr, 5, ok);
 
-        _TestUtil._CHCKSD_core(_text + 527600 /* "DT vs XDT" */, 9, &dt, _text + 1192 /* "=" */, 1, &xdt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 527600 /* "DT vs XDT" */, 9, &dt, __text + 1192 /* "=" */, 1, &xdt, Arg(&__d1, 0.0), ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -313,14 +313,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFRRU_scoped(int* ok)
     {
         // F_ZZGFRRU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZGFRRU_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CMMORE()
     {
-        byte* _state = _stateMemory.Allocate(48);
-        int* first = (int*)(_state + 44);
+        byte* __state = _stateMemory.Allocate(48);
+        int* first = (int*)(__state + 44);
         first[0] = 1;
-        _state_CMMORE = _state;
-        return _state;
+        _state_CMMORE = __state;
+        return __state;
     }
 
     // $Procedure      CMMORE ( Command Loop---More Commands)
@@ -161,19 +161,19 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_CMMORE;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_CMMORE;
+        if (__state == null)
         {
-            _state = _load_CMMORE();
+            __state = _load_CMMORE();
         }
-        byte* exit = _state + 0;
-        int* lc = (int*)(_state + 32);
-        int* i = (int*)(_state + 36);
-        int* r = (int*)(_state + 40);
-        int* first = (int*)(_state + 44);
+        byte* exit = __state + 0;
+        int* lc = (int*)(__state + 32);
+        int* i = (int*)(__state + 36);
+        int* r = (int*)(__state + 40);
+        int* first = (int*)(__state + 44);
         int cmmore = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int lc_value = *lc;
         int i_value = *i;
@@ -189,8 +189,8 @@ public unsafe partial class Support
         {
             first_value = 0;
 
-            TRNLAT(_text + 2984 /* "EXIT" */, 4, exit, 32);
-            _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), exit, 32, exit, 32);
+            TRNLAT(__text + 2984 /* "EXIT" */, 4, exit, 32);
+            _SpiceLib.CMPRSS(__text + 48 /* " " */, 1, Arg(&__i1, 1), exit, 32, exit, 32);
             _SpiceLib.LJUST(exit, 32, exit, 32);
             r_value = _SpiceLib.RTRIM(exit, 32);
         }
@@ -225,8 +225,8 @@ public unsafe partial class Support
         // left to right, because most commands are not EXIT and this
         // allows us to quit early in the process.
         //
-        int _last1 = r_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = r_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if (_SpiceLib.NECHR(commnd + i_value - 1, 1, exit + i_value - 1, 1))
             {
@@ -257,7 +257,7 @@ public unsafe partial class Support
             // There will be more commands only if the rest of the input
             // command is non-blank.
             //
-            cmmore = !IsEqual(commnd + r_value + 1 - 1, commnd_len - (r_value + 1) + 1, _text + 48 /* " " */, 1) ? 1 : 0;
+            cmmore = !IsEqual(commnd + r_value + 1 - 1, commnd_len - (r_value + 1) + 1, __text + 48 /* " " */, 1) ? 1 : 0;
         }
 
         *lc = lc_value;

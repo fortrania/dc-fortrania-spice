@@ -155,232 +155,232 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[320];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[320];
+            __locals = __onStack;
         }
-        byte* value = _locals;
-        byte* zone = _locals + 16;
-        byte* calndr = _locals + 32;
-        byte* system = _locals + 48;
-        byte* zones = _locals + 64;
-        byte* expect = _locals + 192;
+        byte* value = __locals;
+        byte* zone = __locals + 16;
+        byte* calndr = __locals + 32;
+        byte* system = __locals + 48;
+        byte* zones = __locals + 64;
+        byte* expect = __locals + 192;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 438016 /* "F_TIMDEF" */, 8);
+        _TestUtil.TOPEN(__text + 438016 /* "F_TIMDEF" */, 8);
 
-        _TestUtil.TCASE(_text + 438032 /* "Check that the default values are SYSTEM = 'UTC', ZONE = ' ' and CALENDAR = 'GREGORIAN' " */, 88);
+        _TestUtil.TCASE(__text + 438032 /* "Check that the default values are SYSTEM = 'UTC', ZONE = ' ' and CALENDAR = 'GREGORIAN' " */, 88);
 
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, value, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, value, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 282968 /* "VALUE" */, 5, value, 16, _text + 1192 /* "=" */, 1, _text + 97032 /* "UTC" */, 3, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 282968 /* "VALUE" */, 5, value, 16, __text + 1192 /* "=" */, 1, __text + 97032 /* "UTC" */, 3, ok);
 
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, value, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, value, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 282968 /* "VALUE" */, 5, value, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 282968 /* "VALUE" */, 5, value, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, value, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, value, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 282968 /* "VALUE" */, 5, value, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 282968 /* "VALUE" */, 5, value, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
 
-        _TestUtil.TCASE(_text + 438168 /* "Make sure we can set and get SYSTEM UTC, TDT, TDB Make sure Calendar is not affected and that ZONE returns a blank. " */, 116);
+        _TestUtil.TCASE(__text + 438168 /* "Make sure we can set and get SYSTEM UTC, TDT, TDB Make sure Calendar is not affected and that ZONE returns a blank. " */, 116);
 
         //
         // Excessive?
         //
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438136 /* "system" */, 6, _text + 438296 /* "tdb" */, 3);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438136 /* "system" */, 6, __text + 438296 /* "tdb" */, 3);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 96480 /* "TDB" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 96480 /* "TDB" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438136 /* "system" */, 6, _text + 438312 /* "tdt" */, 3);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438136 /* "system" */, 6, __text + 438312 /* "tdt" */, 3);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 312272 /* "TDT" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 312272 /* "TDT" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438136 /* "system" */, 6, _text + 438320 /* "tt" */, 2);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438136 /* "system" */, 6, __text + 438320 /* "tt" */, 2);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 373176 /* "TT" */, 2, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 373176 /* "TT" */, 2, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438136 /* "system" */, 6, _text + 438328 /* "utc" */, 3);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438136 /* "system" */, 6, __text + 438328 /* "utc" */, 3);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 97032 /* "UTC" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 97032 /* "UTC" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 438336 /* "Make sure we can set and get CALENDAR MIXED, JULIAN, GREGORIAN Make sure that system and zone are not affected. " */, 112);
+        _TestUtil.TCASE(__text + 438336 /* "Make sure we can set and get CALENDAR MIXED, JULIAN, GREGORIAN Make sure that system and zone are not affected. " */, 112);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438152 /* "calendar" */, 8, _text + 438456 /* "Mixed" */, 5);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438152 /* "calendar" */, 8, __text + 438456 /* "Mixed" */, 5);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 97032 /* "UTC" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377464 /* "MIXED" */, 5, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 97032 /* "UTC" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377464 /* "MIXED" */, 5, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438152 /* "calendar" */, 8, _text + 438464 /* "Julian" */, 6);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438152 /* "calendar" */, 8, __text + 438464 /* "Julian" */, 6);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 97032 /* "UTC" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377240 /* "JULIAN" */, 6, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 97032 /* "UTC" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377240 /* "JULIAN" */, 6, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438152 /* "calendar" */, 8, _text + 438472 /* "Gregorian" */, 9);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438152 /* "calendar" */, 8, __text + 438472 /* "Gregorian" */, 9);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 97032 /* "UTC" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 97032 /* "UTC" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 438488 /* "Make sure we can set and get all of the U.S. time zones. Also check that the CALENDAR is not affected and that SYSTEM returns a blank. " */, 135);
+        _TestUtil.TCASE(__text + 438488 /* "Make sure we can set and get all of the U.S. time zones. Also check that the CALENDAR is not affected and that SYSTEM returns a blank. " */, 135);
 
-        Assign(zones, 16, _text + 438624 /* "est" */, 3);
-        Assign(zones + 1 * 16, 16, _text + 438632 /* "edt" */, 3);
-        Assign(zones + 2 * 16, 16, _text + 438640 /* "cst" */, 3);
-        Assign(zones + 3 * 16, 16, _text + 438648 /* "cdt" */, 3);
-        Assign(zones + 4 * 16, 16, _text + 438656 /* "mst" */, 3);
-        Assign(zones + 5 * 16, 16, _text + 438664 /* "mdt" */, 3);
-        Assign(zones + 6 * 16, 16, _text + 438672 /* "pst" */, 3);
-        Assign(zones + 7 * 16, 16, _text + 438680 /* "pdt" */, 3);
+        Assign(zones, 16, __text + 438624 /* "est" */, 3);
+        Assign(zones + 1 * 16, 16, __text + 438632 /* "edt" */, 3);
+        Assign(zones + 2 * 16, 16, __text + 438640 /* "cst" */, 3);
+        Assign(zones + 3 * 16, 16, __text + 438648 /* "cdt" */, 3);
+        Assign(zones + 4 * 16, 16, __text + 438656 /* "mst" */, 3);
+        Assign(zones + 5 * 16, 16, __text + 438664 /* "mdt" */, 3);
+        Assign(zones + 6 * 16, 16, __text + 438672 /* "pst" */, 3);
+        Assign(zones + 7 * 16, 16, __text + 438680 /* "pdt" */, 3);
 
-        Assign(expect, 16, _text + 438688 /* "UTC-5" */, 5);
-        Assign(expect + 1 * 16, 16, _text + 438696 /* "UTC-4" */, 5);
-        Assign(expect + 2 * 16, 16, _text + 438704 /* "UTC-6" */, 5);
-        Assign(expect + 3 * 16, 16, _text + 438688 /* "UTC-5" */, 5);
-        Assign(expect + 4 * 16, 16, _text + 438712 /* "UTC-7" */, 5);
-        Assign(expect + 5 * 16, 16, _text + 438704 /* "UTC-6" */, 5);
-        Assign(expect + 6 * 16, 16, _text + 438720 /* "UTC-8" */, 5);
-        Assign(expect + 7 * 16, 16, _text + 438712 /* "UTC-7" */, 5);
+        Assign(expect, 16, __text + 438688 /* "UTC-5" */, 5);
+        Assign(expect + 1 * 16, 16, __text + 438696 /* "UTC-4" */, 5);
+        Assign(expect + 2 * 16, 16, __text + 438704 /* "UTC-6" */, 5);
+        Assign(expect + 3 * 16, 16, __text + 438688 /* "UTC-5" */, 5);
+        Assign(expect + 4 * 16, 16, __text + 438712 /* "UTC-7" */, 5);
+        Assign(expect + 5 * 16, 16, __text + 438704 /* "UTC-6" */, 5);
+        Assign(expect + 6 * 16, 16, __text + 438720 /* "UTC-8" */, 5);
+        Assign(expect + 7 * 16, 16, __text + 438712 /* "UTC-7" */, 5);
 
         for (i = 1; i <= 8; i += 1)
         {
-            _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438144 /* "zone" */, 4, zones + (i - 1) * 16, 16);
-            _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-            _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-            _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+            _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438144 /* "zone" */, 4, zones + (i - 1) * 16, 16);
+            _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+            _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+            _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-            _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, expect + (i - 1) * 16, 16, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+            _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, expect + (i - 1) * 16, 16, ok);
         }
 
-        _TestUtil.TCASE(_text + 438728 /* "Make sure we can set and get several non-U.S. time zones. " */, 58);
+        _TestUtil.TCASE(__text + 438728 /* "Make sure we can set and get several non-U.S. time zones. " */, 58);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438144 /* "zone" */, 4, _text + 438792 /* "utc+3:19" */, 8);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438144 /* "zone" */, 4, __text + 438792 /* "utc+3:19" */, 8);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 438808 /* "UTC+3:19" */, 8, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 438808 /* "UTC+3:19" */, 8, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438144 /* "zone" */, 4, _text + 438824 /* "utc-4:27" */, 8);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438144 /* "zone" */, 4, __text + 438824 /* "utc-4:27" */, 8);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 438840 /* "UTC-4:27" */, 8, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 438840 /* "UTC-4:27" */, 8, ok);
 
-        _TestUtil.TCASE(_text + 438856 /* "Make sure that unrecognized ACTIONS trigger an error. " */, 54);
+        _TestUtil.TCASE(__text + 438856 /* "Make sure that unrecognized ACTIONS trigger an error. " */, 54);
 
-        _SpiceLib.TIMDEF(_text + 438912 /* "put" */, 3, _text + 438144 /* "zone" */, 4, _text + 438680 /* "pdt" */, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 438920 /* "SPICE(BADACTION)" */, 16, ok);
+        _SpiceLib.TIMDEF(__text + 438912 /* "put" */, 3, __text + 438144 /* "zone" */, 4, __text + 438680 /* "pdt" */, 3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 438920 /* "SPICE(BADACTION)" */, 16, ok);
 
-        _TestUtil.TCASE(_text + 438944 /* "Make sure that unrecognized ITEMS trigger an error. SET case" */, 60);
+        _TestUtil.TCASE(__text + 438944 /* "Make sure that unrecognized ITEMS trigger an error. SET case" */, 60);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438144 /* "zone" */, 4, _text + 438824 /* "utc-4:27" */, 8);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438144 /* "zone" */, 4, __text + 438824 /* "utc-4:27" */, 8);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 438840 /* "UTC-4:27" */, 8, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 438840 /* "UTC-4:27" */, 8, ok);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 439008 /* "year" */, 4, _text + 439016 /* "1950" */, 4);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 439024 /* "SPICE(BADTIMEITEM)" */, 18, ok);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 439008 /* "year" */, 4, __text + 439016 /* "1950" */, 4);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 439024 /* "SPICE(BADTIMEITEM)" */, 18, ok);
 
-        _TestUtil.TCASE(_text + 439048 /* "Make sure that unrecognized ITEMS trigger an error. GET case" */, 60);
+        _TestUtil.TCASE(__text + 439048 /* "Make sure that unrecognized ITEMS trigger an error. GET case" */, 60);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 438144 /* "zone" */, 4, _text + 438824 /* "utc-4:27" */, 8);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438136 /* "system" */, 6, system, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438144 /* "zone" */, 4, zone, 16);
-        _SpiceLib.TIMDEF(_text + 438128 /* "get" */, 3, _text + 438152 /* "calendar" */, 8, calndr, 16);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 438144 /* "zone" */, 4, __text + 438824 /* "utc-4:27" */, 8);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438136 /* "system" */, 6, system, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438144 /* "zone" */, 4, zone, 16);
+        _SpiceLib.TIMDEF(__text + 438128 /* "get" */, 3, __text + 438152 /* "calendar" */, 8, calndr, 16);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 376768 /* "SYSTEM" */, 6, system, 16, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 438304 /* "CALNDR" */, 6, calndr, 16, _text + 1192 /* "=" */, 1, _text + 377344 /* "GREGORIAN" */, 9, ok);
-        _TestUtil._CHCKSC_core(_text + 377040 /* "ZONE" */, 4, zone, 16, _text + 1192 /* "=" */, 1, _text + 438840 /* "UTC-4:27" */, 8, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 376768 /* "SYSTEM" */, 6, system, 16, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 438304 /* "CALNDR" */, 6, calndr, 16, __text + 1192 /* "=" */, 1, __text + 377344 /* "GREGORIAN" */, 9, ok);
+        _TestUtil._CHCKSC_core(__text + 377040 /* "ZONE" */, 4, zone, 16, __text + 1192 /* "=" */, 1, __text + 438840 /* "UTC-4:27" */, 8, ok);
 
-        _SpiceLib.TIMDEF(_text + 439112 /* "GET" */, 3, _text + 439008 /* "year" */, 4, value, 16);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 439024 /* "SPICE(BADTIMEITEM)" */, 18, ok);
+        _SpiceLib.TIMDEF(__text + 439112 /* "GET" */, 3, __text + 439008 /* "year" */, 4, value, 16);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 439024 /* "SPICE(BADTIMEITEM)" */, 18, ok);
 
-        _TestUtil.TCASE(_text + 439120 /* "Make sure that unrecongized time zones trigger an error. SET case " */, 66);
+        _TestUtil.TCASE(__text + 439120 /* "Make sure that unrecongized time zones trigger an error. SET case " */, 66);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 377040 /* "ZONE" */, 4, _text + 439192 /* "GMT" */, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 439200 /* "SPICE(BADDEFAULTVALUE)" */, 22, ok);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 377040 /* "ZONE" */, 4, __text + 439192 /* "GMT" */, 3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 439200 /* "SPICE(BADDEFAULTVALUE)" */, 22, ok);
 
-        _TestUtil.TCASE(_text + 439224 /* "Make sure that unrecognized calendars trigger and error. " */, 57);
+        _TestUtil.TCASE(__text + 439224 /* "Make sure that unrecognized calendars trigger and error. " */, 57);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 377224 /* "CALENDAR" */, 8, _text + 439288 /* "MUSLIM" */, 6);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 439200 /* "SPICE(BADDEFAULTVALUE)" */, 22, ok);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 377224 /* "CALENDAR" */, 8, __text + 439288 /* "MUSLIM" */, 6);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 439200 /* "SPICE(BADDEFAULTVALUE)" */, 22, ok);
 
-        _TestUtil.TCASE(_text + 439296 /* "Make sure that unrecognized systems trigger an error. " */, 54);
+        _TestUtil.TCASE(__text + 439296 /* "Make sure that unrecognized systems trigger an error. " */, 54);
 
-        _SpiceLib.TIMDEF(_text + 438288 /* "set" */, 3, _text + 376768 /* "SYSTEM" */, 6, _text + 439192 /* "GMT" */, 3);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 439200 /* "SPICE(BADDEFAULTVALUE)" */, 22, ok);
+        _SpiceLib.TIMDEF(__text + 438288 /* "set" */, 3, __text + 376768 /* "SYSTEM" */, 6, __text + 439192 /* "GMT" */, 3);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 439200 /* "SPICE(BADDEFAULTVALUE)" */, 22, ok);
 
         //
         // Reset the defaults
         //
-        _SpiceLib.TIMDEF(_text + 376760 /* "SET" */, 3, _text + 376768 /* "SYSTEM" */, 6, _text + 97032 /* "UTC" */, 3);
-        _SpiceLib.TIMDEF(_text + 376760 /* "SET" */, 3, _text + 377224 /* "CALENDAR" */, 8, _text + 377344 /* "GREGORIAN" */, 9);
+        _SpiceLib.TIMDEF(__text + 376760 /* "SET" */, 3, __text + 376768 /* "SYSTEM" */, 6, __text + 97032 /* "UTC" */, 3);
+        _SpiceLib.TIMDEF(__text + 376760 /* "SET" */, 3, __text + 377224 /* "CALENDAR" */, 8, __text + 377344 /* "GREGORIAN" */, 9);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -390,14 +390,14 @@ public unsafe partial class TSpiceMain
     private void _F_TIMDEF_scoped(int* ok)
     {
         // F_TIMDEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TIMDEF_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

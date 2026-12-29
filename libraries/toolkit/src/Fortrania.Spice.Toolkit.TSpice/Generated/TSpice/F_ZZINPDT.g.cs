@@ -33,16 +33,16 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZINPDT()
     {
-        byte* _state = _stateMemory.Allocate(1592);
-        int* first = (int*)(_state + 1564);
-        double* minlat = (double*)(_state + 1160);
-        double* maxlat = (double*)(_state + 992);
-        double* minlon = (double*)(_state + 1208);
-        double* maxlon = (double*)(_state + 1040);
-        double* minalt = (double*)(_state + 1136);
-        double* maxalt = (double*)(_state + 968);
-        double* eqrad = (double*)(_state + 816);
-        double* polrad = (double*)(_state + 1456);
+        byte* __state = _stateMemory.Allocate(1592);
+        int* first = (int*)(__state + 1564);
+        double* minlat = (double*)(__state + 1160);
+        double* maxlat = (double*)(__state + 992);
+        double* minlon = (double*)(__state + 1208);
+        double* maxlon = (double*)(__state + 1040);
+        double* minalt = (double*)(__state + 1136);
+        double* maxalt = (double*)(__state + 968);
+        double* eqrad = (double*)(__state + 816);
+        double* polrad = (double*)(__state + 1456);
         first[0] = 1;
         minlat[0] = -90.0;
         minlat[1] = -89.999999;
@@ -83,8 +83,8 @@ public unsafe partial class TSpiceMain
         polrad[0] = 8000.0;
         polrad[1] = 10000.0;
         polrad[2] = 5000.0;
-        _state_F_ZZINPDT = _state;
-        return _state;
+        _state_F_ZZINPDT = __state;
+        return __state;
     }
 
     // $Procedure F_ZZINPDT ( ZZINPDT tests )
@@ -238,7 +238,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nlat = 6;
         const int nlon = 9;
         const int nsypar = 10;
@@ -250,79 +250,79 @@ public unsafe partial class TSpiceMain
         const int lonidx = 1;
         const int latidx = 2;
         const double angmrg = 1E-12;
-        byte* _state = _state_F_ZZINPDT;
-        if (_state == null)
+        byte* __state = _state_F_ZZINPDT;
+        if (__state == null)
         {
-            _state = _load_F_ZZINPDT();
+            __state = _load_F_ZZINPDT();
         }
-        byte* stem = _state + 0;
-        byte* title = _state + 304;
-        double* a = (double*)(_state + 608);
-        double* aeps = (double*)(_state + 616);
-        double* alt = (double*)(_state + 624);
-        double* b = (double*)(_state + 632);
-        double* bounds = (double*)(_state + 640);
-        double* corpar = (double*)(_state + 688);
-        double* dir = (double*)(_state + 768);
-        double* eps = (double*)(_state + 792);
-        double* eqhi = (double*)(_state + 800);
-        double* eqlow = (double*)(_state + 808);
-        double* eqrad = (double*)(_state + 816);
-        double* f = (double*)(_state + 840);
-        double* hialt = (double*)(_state + 848);
-        double* highpt = (double*)(_state + 856);
-        double* hilat = (double*)(_state + 880);
-        double* hilon = (double*)(_state + 888);
-        double* lat = (double*)(_state + 896);
-        double* lon = (double*)(_state + 904);
-        double* lowalt = (double*)(_state + 912);
-        double* lowlat = (double*)(_state + 920);
-        double* lowlon = (double*)(_state + 928);
-        double* lowpt = (double*)(_state + 936);
-        double* margin = (double*)(_state + 960);
-        double* maxalt = (double*)(_state + 968);
-        double* maxlat = (double*)(_state + 992);
-        double* maxlon = (double*)(_state + 1040);
-        double* midlat = (double*)(_state + 1112);
-        double* midlon = (double*)(_state + 1120);
-        double* midalt = (double*)(_state + 1128);
-        double* minalt = (double*)(_state + 1136);
-        double* minlat = (double*)(_state + 1160);
-        double* minlon = (double*)(_state + 1208);
-        double* modbds = (double*)(_state + 1280);
-        double* normal = (double*)(_state + 1328);
-        double* nrmmax = (double*)(_state + 1352);
-        double* nrmmin = (double*)(_state + 1360);
-        double* p = (double*)(_state + 1368);
-        double* p2 = (double*)(_state + 1392);
-        double* p3 = (double*)(_state + 1416);
-        double* polhi = (double*)(_state + 1440);
-        double* pollow = (double*)(_state + 1448);
-        double* polrad = (double*)(_state + 1456);
-        double* posmrg = (double*)(_state + 1480);
-        double* re = (double*)(_state + 1488);
-        double* tol = (double*)(_state + 1496);
-        double* vertex = (double*)(_state + 1504);
-        int* exclud = (int*)(_state + 1528);
-        int* i = (int*)(_state + 1532);
-        int* l = (int*)(_state + 1536);
-        int* latix1 = (int*)(_state + 1540);
-        int* latix2 = (int*)(_state + 1544);
-        int* lonix = (int*)(_state + 1548);
-        int* m = (int*)(_state + 1552);
-        int* n = (int*)(_state + 1556);
-        int* shapix = (int*)(_state + 1560);
-        int* first = (int*)(_state + 1564);
-        int* found = (int*)(_state + 1568);
-        int* inside = (int*)(_state + 1572);
-        int* latlb = (int*)(_state + 1576);
-        int* latub = (int*)(_state + 1580);
-        int* lonbds = (int*)(_state + 1584);
-        int* xin = (int*)(_state + 1588);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* stem = __state + 0;
+        byte* title = __state + 304;
+        double* a = (double*)(__state + 608);
+        double* aeps = (double*)(__state + 616);
+        double* alt = (double*)(__state + 624);
+        double* b = (double*)(__state + 632);
+        double* bounds = (double*)(__state + 640);
+        double* corpar = (double*)(__state + 688);
+        double* dir = (double*)(__state + 768);
+        double* eps = (double*)(__state + 792);
+        double* eqhi = (double*)(__state + 800);
+        double* eqlow = (double*)(__state + 808);
+        double* eqrad = (double*)(__state + 816);
+        double* f = (double*)(__state + 840);
+        double* hialt = (double*)(__state + 848);
+        double* highpt = (double*)(__state + 856);
+        double* hilat = (double*)(__state + 880);
+        double* hilon = (double*)(__state + 888);
+        double* lat = (double*)(__state + 896);
+        double* lon = (double*)(__state + 904);
+        double* lowalt = (double*)(__state + 912);
+        double* lowlat = (double*)(__state + 920);
+        double* lowlon = (double*)(__state + 928);
+        double* lowpt = (double*)(__state + 936);
+        double* margin = (double*)(__state + 960);
+        double* maxalt = (double*)(__state + 968);
+        double* maxlat = (double*)(__state + 992);
+        double* maxlon = (double*)(__state + 1040);
+        double* midlat = (double*)(__state + 1112);
+        double* midlon = (double*)(__state + 1120);
+        double* midalt = (double*)(__state + 1128);
+        double* minalt = (double*)(__state + 1136);
+        double* minlat = (double*)(__state + 1160);
+        double* minlon = (double*)(__state + 1208);
+        double* modbds = (double*)(__state + 1280);
+        double* normal = (double*)(__state + 1328);
+        double* nrmmax = (double*)(__state + 1352);
+        double* nrmmin = (double*)(__state + 1360);
+        double* p = (double*)(__state + 1368);
+        double* p2 = (double*)(__state + 1392);
+        double* p3 = (double*)(__state + 1416);
+        double* polhi = (double*)(__state + 1440);
+        double* pollow = (double*)(__state + 1448);
+        double* polrad = (double*)(__state + 1456);
+        double* posmrg = (double*)(__state + 1480);
+        double* re = (double*)(__state + 1488);
+        double* tol = (double*)(__state + 1496);
+        double* vertex = (double*)(__state + 1504);
+        int* exclud = (int*)(__state + 1528);
+        int* i = (int*)(__state + 1532);
+        int* l = (int*)(__state + 1536);
+        int* latix1 = (int*)(__state + 1540);
+        int* latix2 = (int*)(__state + 1544);
+        int* lonix = (int*)(__state + 1548);
+        int* m = (int*)(__state + 1552);
+        int* n = (int*)(__state + 1556);
+        int* shapix = (int*)(__state + 1560);
+        int* first = (int*)(__state + 1564);
+        int* found = (int*)(__state + 1568);
+        int* inside = (int*)(__state + 1572);
+        int* latlb = (int*)(__state + 1576);
+        int* latub = (int*)(__state + 1580);
+        int* lonbds = (int*)(__state + 1584);
+        int* xin = (int*)(__state + 1588);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double a_value = *a;
         double aeps_value = *aeps;
@@ -376,7 +376,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TOPEN(_text + 533744 /* "F_ZZINPDT" */, 9);
+        _TestUtil.TOPEN(__text + 533744 /* "F_ZZINPDT" */, 9);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 531344 /* "Initialize coordinate bounds" */, 28);
+        _TestUtil.TCASE(__text + 531344 /* "Initialize coordinate bounds" */, 28);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -490,7 +490,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize CORPAR.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         // ***********************************************************************
         //
@@ -523,7 +523,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 533760 /* "Error: negative margin." */, 23);
+        _TestUtil.TCASE(__text + 533760 /* "Error: negative margin." */, 23);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -566,7 +566,7 @@ public unsafe partial class TSpiceMain
         corpar[0] = *re;
         corpar[1] = f_value;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3010.0), Arg(&_d2, 3020.0), Arg(&_d3, 2800.0), p);
+        _SpiceLib.VPACK(Arg(&__d1, 3010.0), Arg(&__d2, 3020.0), Arg(&__d3, 2800.0), p);
 
         margin_value = -1E-06;
 
@@ -599,7 +599,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -652,7 +652,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 533784 /* "Error: invalid value of EXCLUD" */, 30);
+        _TestUtil.TCASE(__text + 533784 /* "Error: invalid value of EXCLUD" */, 30);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -768,7 +768,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 533816 /* "Error: longitude bounds out of range." */, 37);
+        _TestUtil.TCASE(__text + 533816 /* "Error: longitude bounds out of range." */, 37);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -883,7 +883,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -938,7 +938,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1003,7 +1003,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 533856 /* "Segment includes north pole. Point's longitude is out of range; altitude is in range." */, 85);
+        _TestUtil.TCASE(__text + 533856 /* "Segment includes north pole. Point's longitude is out of range; altitude is in range." */, 85);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1081,7 +1081,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1140,7 +1140,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1190,7 +1190,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1243,7 +1243,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 533944 /* "Segment includes north pole. Point's longitude is out of range; altitude is out of range." */, 89);
+        _TestUtil.TCASE(__text + 533944 /* "Segment includes north pole. Point's longitude is out of range; altitude is out of range." */, 89);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1278,7 +1278,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *b = b_value;
-        _SpiceLib.ZZELLBDS(a, b, Arg(&_d1, bounds[5] * (1 + margin_value)), Arg(&_d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
+        _SpiceLib.ZZELLBDS(a, b, Arg(&__d1, bounds[5] * (1 + margin_value)), Arg(&__d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
         a_value = *a;
         b_value = *b;
         *a = a_value;
@@ -1303,7 +1303,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1370,7 +1370,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1433,7 +1433,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1486,7 +1486,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1514,7 +1514,7 @@ public unsafe partial class TSpiceMain
         latub_value = *latub;
         lonbds_value = *lonbds;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), highpt, Arg(&_d2, 1E-06), normal, p);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), highpt, Arg(&__d2, 1E-06), normal, p);
 
         exclud_value = none;
 
@@ -1545,7 +1545,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1595,7 +1595,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 0), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1648,7 +1648,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534040 /* "Segment's upper latitude bound is near north pole. Point's longitude is out of range; altitude and latitude are in range." */, 121);
+        _TestUtil.TCASE(__text + 534040 /* "Segment's upper latitude bound is near north pole. Point's longitude is out of range; altitude and latitude are in range." */, 121);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1728,7 +1728,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1785,7 +1785,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1835,7 +1835,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1888,7 +1888,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534168 /* "Segment's upper latitude bound is near north pole. Point's longitude is out of range; altitude is in range; latitude is out of range." */, 133);
+        _TestUtil.TCASE(__text + 534168 /* "Segment's upper latitude bound is near north pole. Point's longitude is out of range; altitude is in range; latitude is out of range." */, 133);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -1968,7 +1968,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2025,7 +2025,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2075,7 +2075,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 0), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2128,7 +2128,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534304 /* "Segment's upper latitude bound is near north pole. Point's longitude is out of range; latitude is in range; altitude is out of range." */, 133);
+        _TestUtil.TCASE(__text + 534304 /* "Segment's upper latitude bound is near north pole. Point's longitude is out of range; latitude is in range; altitude is out of range." */, 133);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2163,7 +2163,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *b = b_value;
-        _SpiceLib.ZZELLBDS(a, b, Arg(&_d1, bounds[5] * (1 + margin_value)), Arg(&_d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
+        _SpiceLib.ZZELLBDS(a, b, Arg(&__d1, bounds[5] * (1 + margin_value)), Arg(&__d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
         a_value = *a;
         b_value = *b;
         *a = a_value;
@@ -2188,7 +2188,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2255,7 +2255,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2318,7 +2318,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2371,7 +2371,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2399,7 +2399,7 @@ public unsafe partial class TSpiceMain
         latub_value = *latub;
         lonbds_value = *lonbds;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), highpt, Arg(&_d2, 1E-06), normal, p);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), highpt, Arg(&__d2, 1E-06), normal, p);
 
         exclud_value = none;
 
@@ -2430,7 +2430,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2480,7 +2480,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 0), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2533,7 +2533,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534440 /* "Segment includes south pole. Point's longitude is out of range; altitude is in range." */, 85);
+        _TestUtil.TCASE(__text + 534440 /* "Segment includes south pole. Point's longitude is out of range; altitude is in range." */, 85);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2611,7 +2611,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2670,7 +2670,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2720,7 +2720,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2773,7 +2773,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534528 /* "Segment includes south pole. Point's longitude is out of range; altitude is out of range." */, 89);
+        _TestUtil.TCASE(__text + 534528 /* "Segment includes south pole. Point's longitude is out of range; altitude is out of range." */, 89);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2808,7 +2808,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *b = b_value;
-        _SpiceLib.ZZELLBDS(a, b, Arg(&_d1, bounds[5] * (1 + margin_value)), Arg(&_d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
+        _SpiceLib.ZZELLBDS(a, b, Arg(&__d1, bounds[5] * (1 + margin_value)), Arg(&__d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
         a_value = *a;
         b_value = *b;
         *a = a_value;
@@ -2833,7 +2833,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2900,7 +2900,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -2963,7 +2963,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3016,7 +3016,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3044,7 +3044,7 @@ public unsafe partial class TSpiceMain
         latub_value = *latub;
         lonbds_value = *lonbds;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), highpt, Arg(&_d2, 1E-06), normal, p);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), highpt, Arg(&__d2, 1E-06), normal, p);
 
         exclud_value = none;
 
@@ -3075,7 +3075,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3125,7 +3125,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 0), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3178,7 +3178,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534624 /* "Segment's lower latitude bound is near south pole. Point's longitude is out of range; altitude and latitude are in range." */, 121);
+        _TestUtil.TCASE(__text + 534624 /* "Segment's lower latitude bound is near south pole. Point's longitude is out of range; altitude and latitude are in range." */, 121);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3258,7 +3258,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3315,7 +3315,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3365,7 +3365,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3418,7 +3418,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534752 /* "Segment's lower latitude bound is near north pole. Point's longitude is out of range; altitude is in range; latitude is out of range." */, 133);
+        _TestUtil.TCASE(__text + 534752 /* "Segment's lower latitude bound is near north pole. Point's longitude is out of range; altitude is in range; latitude is out of range." */, 133);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3498,7 +3498,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3555,7 +3555,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3605,7 +3605,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 0), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3658,7 +3658,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.TCASE(_text + 534888 /* "Segment's lower latitude bound is near south pole. Point's longitude is out of range; latitude is in range; altitude is out of range." */, 133);
+        _TestUtil.TCASE(__text + 534888 /* "Segment's lower latitude bound is near south pole. Point's longitude is out of range; latitude is in range; altitude is out of range." */, 133);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3693,7 +3693,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *b = b_value;
-        _SpiceLib.ZZELLBDS(a, b, Arg(&_d1, bounds[5] * (1 + margin_value)), Arg(&_d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
+        _SpiceLib.ZZELLBDS(a, b, Arg(&__d1, bounds[5] * (1 + margin_value)), Arg(&__d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
         a_value = *a;
         b_value = *b;
         *a = a_value;
@@ -3718,7 +3718,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3785,7 +3785,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3848,7 +3848,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3901,7 +3901,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -3929,7 +3929,7 @@ public unsafe partial class TSpiceMain
         latub_value = *latub;
         lonbds_value = *lonbds;
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), highpt, Arg(&_d2, 1E-06), normal, p);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), highpt, Arg(&__d2, 1E-06), normal, p);
 
         exclud_value = none;
 
@@ -3960,7 +3960,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -4010,7 +4010,7 @@ public unsafe partial class TSpiceMain
         *latlb = latlb_value;
         *latub = latub_value;
         *lonbds = lonbds_value;
-        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, Arg(&__i1, 0), ok);
         a_value = *a;
         aeps_value = *aeps;
         alt_value = *alt;
@@ -4093,7 +4093,7 @@ public unsafe partial class TSpiceMain
             *latlb = latlb_value;
             *latub = latub_value;
             *lonbds = lonbds_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             aeps_value = *aeps;
             alt_value = *alt;
@@ -4170,16 +4170,16 @@ public unsafe partial class TSpiceMain
                             // that coordinate.
                             //
 
-                            Assign(stem, 300, _text + 535024 /* "Lon #:#; Lat #:#; Alt #:#; EXCLUD = #;" */, 38);
+                            Assign(stem, 300, __text + 535024 /* "Lon #:#; Lat #:#; Alt #:#; EXCLUD = #;" */, 38);
 
-                            _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[0] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 300);
-                            _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[1] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 300);
-                            _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[2] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 300);
-                            _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[3] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 300);
-                            _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, &bounds[4], Arg(&_i1, 9), stem, 300);
-                            _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, &bounds[5], Arg(&_i1, 9), stem, 300);
+                            _SpiceLib.REPMD(stem, 300, __text + 1000 /* "#" */, 1, Arg(&__d1, bounds[0] * _SpiceLib.DPR()), Arg(&__i1, 9), stem, 300);
+                            _SpiceLib.REPMD(stem, 300, __text + 1000 /* "#" */, 1, Arg(&__d1, bounds[1] * _SpiceLib.DPR()), Arg(&__i1, 9), stem, 300);
+                            _SpiceLib.REPMD(stem, 300, __text + 1000 /* "#" */, 1, Arg(&__d1, bounds[2] * _SpiceLib.DPR()), Arg(&__i1, 9), stem, 300);
+                            _SpiceLib.REPMD(stem, 300, __text + 1000 /* "#" */, 1, Arg(&__d1, bounds[3] * _SpiceLib.DPR()), Arg(&__i1, 9), stem, 300);
+                            _SpiceLib.REPMD(stem, 300, __text + 1000 /* "#" */, 1, &bounds[4], Arg(&__i1, 9), stem, 300);
+                            _SpiceLib.REPMD(stem, 300, __text + 1000 /* "#" */, 1, &bounds[5], Arg(&__i1, 9), stem, 300);
                             *exclud = exclud_value;
-                            _SpiceLib.REPMI(stem, 300, _text + 1000 /* "#" */, 1, exclud, stem, 300);
+                            _SpiceLib.REPMI(stem, 300, __text + 1000 /* "#" */, 1, exclud, stem, 300);
                             exclud_value = *exclud;
 
                             *a = a_value;
@@ -4204,7 +4204,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4239,7 +4239,7 @@ public unsafe partial class TSpiceMain
                             //
 
                             Assign(title, 300, stem, 300);
-                            _SpiceLib.SUFFIX(_text + 535064 /* "Midpoint case, positive margin " */, 31, Arg(&_i1, 1), title, 300);
+                            _SpiceLib.SUFFIX(__text + 535064 /* "Midpoint case, positive margin " */, 31, Arg(&__i1, 1), title, 300);
                             *a = a_value;
                             *aeps = aeps_value;
                             *alt = alt_value;
@@ -4321,7 +4321,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4376,7 +4376,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4428,7 +4428,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                            _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4461,7 +4461,7 @@ public unsafe partial class TSpiceMain
                             //
 
                             Assign(title, 300, stem, 300);
-                            _SpiceLib.SUFFIX(_text + 535096 /* "Midpoint case, zero margin" */, 26, Arg(&_i1, 1), title, 300);
+                            _SpiceLib.SUFFIX(__text + 535096 /* "Midpoint case, zero margin" */, 26, Arg(&__i1, 1), title, 300);
                             *a = a_value;
                             *aeps = aeps_value;
                             *alt = alt_value;
@@ -4545,7 +4545,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4600,7 +4600,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4652,7 +4652,7 @@ public unsafe partial class TSpiceMain
                             *latlb = latlb_value;
                             *latub = latub_value;
                             *lonbds = lonbds_value;
-                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                            _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             alt_value = *alt;
@@ -4705,15 +4705,15 @@ public unsafe partial class TSpiceMain
                                         //
                                         Assign(title, 300, stem, 300);
 
-                                        _SpiceLib.SUFFIX(_text + 533440 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(__text + 533440 /* "Point near corner # # #; interior" */, 33, Arg(&__i1, 1), title, 300);
                                         *l = l_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, m, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, m, title, 300);
                                         m_value = *m;
                                         *n = n_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, n, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, n, title, 300);
                                         n_value = *n;
                                         *a = a_value;
                                         *aeps = aeps_value;
@@ -4737,7 +4737,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -4834,7 +4834,7 @@ public unsafe partial class TSpiceMain
                                         {
                                             *a = a_value;
                                             *b = b_value;
-                                            _SpiceLib.ZZELLBDS(a, b, Arg(&_d1, bounds[5] * (1 + margin_value)), Arg(&_d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
+                                            _SpiceLib.ZZELLBDS(a, b, Arg(&__d1, bounds[5] * (1 + margin_value)), Arg(&__d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
                                             a_value = *a;
                                             b_value = *b;
                                             *a = a_value;
@@ -4859,7 +4859,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -4896,7 +4896,7 @@ public unsafe partial class TSpiceMain
                                             //
                                             *a = a_value;
                                             *b = b_value;
-                                            _SpiceLib.ZZELLBDS(b, a, Arg(&_d1, bounds[5] * (1 + margin_value)), Arg(&_d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
+                                            _SpiceLib.ZZELLBDS(b, a, Arg(&__d1, bounds[5] * (1 + margin_value)), Arg(&__d2, bounds[4] * (1 - margin_value)), eqhi, polhi, eqlow, pollow);
                                             a_value = *a;
                                             b_value = *b;
                                             *a = a_value;
@@ -4921,7 +4921,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -4986,7 +4986,7 @@ public unsafe partial class TSpiceMain
                                         *f = f_value;
                                         *lat = lat_value;
                                         *lon = lon_value;
-                                        _SpiceLib.GEOREC(lon, lat, Arg(&_d1, 0.0), a, f, vertex);
+                                        _SpiceLib.GEOREC(lon, lat, Arg(&__d1, 0.0), a, f, vertex);
                                         a_value = *a;
                                         f_value = *f;
                                         lat_value = *lat;
@@ -5013,7 +5013,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5091,7 +5091,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -5145,7 +5145,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -5206,7 +5206,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -5282,7 +5282,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -5336,7 +5336,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -5397,7 +5397,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -5470,7 +5470,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5525,7 +5525,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5577,7 +5577,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5609,15 +5609,15 @@ public unsafe partial class TSpiceMain
                                         // --- Case: ------------------------------------------------------
                                         //
                                         Assign(title, 300, stem, 300);
-                                        _SpiceLib.SUFFIX(_text + 533480 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(__text + 533480 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&__i1, 1), title, 300);
                                         *l = l_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, m, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, m, title, 300);
                                         m_value = *m;
                                         *n = n_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, n, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, n, title, 300);
                                         n_value = *n;
                                         *a = a_value;
                                         *aeps = aeps_value;
@@ -5641,7 +5641,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5756,7 +5756,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5879,7 +5879,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5934,7 +5934,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -5986,7 +5986,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6018,15 +6018,15 @@ public unsafe partial class TSpiceMain
                                         // --- Case: ------------------------------------------------------
                                         //
                                         Assign(title, 300, stem, 300);
-                                        _SpiceLib.SUFFIX(_text + 533552 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(__text + 533552 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&__i1, 1), title, 300);
                                         *l = l_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, m, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, m, title, 300);
                                         m_value = *m;
                                         *n = n_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, n, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, n, title, 300);
                                         n_value = *n;
                                         *a = a_value;
                                         *aeps = aeps_value;
@@ -6050,7 +6050,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6165,7 +6165,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6199,7 +6199,7 @@ public unsafe partial class TSpiceMain
                                         // make it easier to create coordinates that
                                         // are slightly out of range.
                                         //
-                                        _SpiceLib.MOVED(bounds, Arg(&_i1, 6), modbds);
+                                        _SpiceLib.MOVED(bounds, Arg(&__i1, 6), modbds);
 
                                         //
                                         // Use the perturbed point produced for
@@ -6317,7 +6317,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6377,7 +6377,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6490,7 +6490,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6533,15 +6533,15 @@ public unsafe partial class TSpiceMain
 
                                         Assign(title, 300, stem, 300);
 
-                                        _SpiceLib.SUFFIX(_text + 535128 /* "Point near corner # # #; interior; zero margin " */, 47, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(__text + 535128 /* "Point near corner # # #; interior; zero margin " */, 47, Arg(&__i1, 1), title, 300);
                                         *l = l_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, m, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, m, title, 300);
                                         m_value = *m;
                                         *n = n_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, n, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, n, title, 300);
                                         n_value = *n;
                                         *a = a_value;
                                         *aeps = aeps_value;
@@ -6565,7 +6565,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6687,7 +6687,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -6749,7 +6749,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -6816,7 +6816,7 @@ public unsafe partial class TSpiceMain
                                         *f = f_value;
                                         *lat = lat_value;
                                         *lon = lon_value;
-                                        _SpiceLib.GEOREC(lon, lat, Arg(&_d1, 0.0), a, f, vertex);
+                                        _SpiceLib.GEOREC(lon, lat, Arg(&__d1, 0.0), a, f, vertex);
                                         a_value = *a;
                                         f_value = *f;
                                         lat_value = *lat;
@@ -6843,7 +6843,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -6921,7 +6921,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -6975,7 +6975,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7036,7 +7036,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7112,7 +7112,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7166,7 +7166,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7227,7 +7227,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7299,7 +7299,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -7354,7 +7354,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -7406,7 +7406,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -7441,15 +7441,15 @@ public unsafe partial class TSpiceMain
 
                                         Assign(title, 300, stem, 300);
 
-                                        _SpiceLib.SUFFIX(_text + 535176 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range; zero margin " */, 94, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(__text + 535176 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range; zero margin " */, 94, Arg(&__i1, 1), title, 300);
                                         *l = l_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, m, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, m, title, 300);
                                         m_value = *m;
                                         *n = n_value;
-                                        _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, n, title, 300);
+                                        _SpiceLib.REPMI(title, 300, __text + 1000 /* "#" */, 1, n, title, 300);
                                         n_value = *n;
                                         *a = a_value;
                                         *aeps = aeps_value;
@@ -7473,7 +7473,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -7587,7 +7587,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -7679,7 +7679,7 @@ public unsafe partial class TSpiceMain
                                         *f = f_value;
                                         *lat = lat_value;
                                         *lon = lon_value;
-                                        _SpiceLib.GEOREC(lon, lat, Arg(&_d1, 0.0), a, f, vertex);
+                                        _SpiceLib.GEOREC(lon, lat, Arg(&__d1, 0.0), a, f, vertex);
                                         a_value = *a;
                                         f_value = *f;
                                         lat_value = *lat;
@@ -7706,7 +7706,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -7784,7 +7784,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7838,7 +7838,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7899,7 +7899,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -7982,7 +7982,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -8036,7 +8036,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                                            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -8097,7 +8097,7 @@ public unsafe partial class TSpiceMain
                                             *latlb = latlb_value;
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             a_value = *a;
                                             aeps_value = *aeps;
                                             alt_value = *alt;
@@ -8197,7 +8197,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -8252,7 +8252,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;
@@ -8350,7 +8350,7 @@ public unsafe partial class TSpiceMain
                                         *latlb = latlb_value;
                                         *latub = latub_value;
                                         *lonbds = lonbds_value;
-                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(__text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         alt_value = *alt;

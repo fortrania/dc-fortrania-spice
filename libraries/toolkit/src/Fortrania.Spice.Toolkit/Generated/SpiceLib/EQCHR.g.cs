@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EQCHR()
     {
-        byte* _state = _stateMemory.Allocate(1040);
-        int* first = (int*)(_state + 1032);
+        byte* __state = _stateMemory.Allocate(1040);
+        int* first = (int*)(__state + 1032);
         first[0] = 1;
-        _state_EQCHR = _state;
-        return _state;
+        _state_EQCHR = __state;
+        return __state;
     }
 
     // $Procedure EQCHR (Equivalent characters)
@@ -226,17 +226,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lstchr = 255;
-        byte* _state = _state_EQCHR;
-        if (_state == null)
+        byte* __state = _state_EQCHR;
+        if (__state == null)
         {
-            _state = _load_EQCHR();
+            __state = _load_EQCHR();
         }
-        int* uvalue = (int*)(_state + 0);
-        int* i = (int*)(_state + 1024);
-        int* j = (int*)(_state + 1028);
-        int* first = (int*)(_state + 1032);
+        int* uvalue = (int*)(__state + 0);
+        int* i = (int*)(__state + 1024);
+        int* j = (int*)(__state + 1028);
+        int* first = (int*)(__state + 1032);
         int eqchr = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
@@ -256,32 +256,32 @@ public unsafe partial class SpiceLib
 
             first_value = 0;
 
-            uvalue[(int)(_text + 8 /* "a" */)[0]] = (int)_text /* "A" */[0];
-            uvalue[(int)(_text + 53344 /* "b" */)[0]] = (int)(_text + 53352 /* "B" */)[0];
-            uvalue[(int)(_text + 53360 /* "c" */)[0]] = (int)(_text + 2280 /* "C" */)[0];
-            uvalue[(int)(_text + 53368 /* "d" */)[0]] = (int)(_text + 53376 /* "D" */)[0];
-            uvalue[(int)(_text + 53384 /* "e" */)[0]] = (int)(_text + 53392 /* "E" */)[0];
-            uvalue[(int)(_text + 53400 /* "f" */)[0]] = (int)(_text + 96 /* "F" */)[0];
-            uvalue[(int)(_text + 53408 /* "g" */)[0]] = (int)(_text + 53416 /* "G" */)[0];
-            uvalue[(int)(_text + 53424 /* "h" */)[0]] = (int)(_text + 64 /* "H" */)[0];
-            uvalue[(int)(_text + 53432 /* "i" */)[0]] = (int)(_text + 53440 /* "I" */)[0];
-            uvalue[(int)(_text + 53448 /* "j" */)[0]] = (int)(_text + 53456 /* "J" */)[0];
-            uvalue[(int)(_text + 53464 /* "k" */)[0]] = (int)(_text + 53472 /* "K" */)[0];
-            uvalue[(int)(_text + 53480 /* "l" */)[0]] = (int)(_text + 104 /* "L" */)[0];
-            uvalue[(int)(_text + 53488 /* "m" */)[0]] = (int)(_text + 112 /* "M" */)[0];
-            uvalue[(int)(_text + 53496 /* "n" */)[0]] = (int)(_text + 120 /* "N" */)[0];
-            uvalue[(int)(_text + 53504 /* "o" */)[0]] = (int)(_text + 53512 /* "O" */)[0];
-            uvalue[(int)(_text + 53520 /* "p" */)[0]] = (int)(_text + 53528 /* "P" */)[0];
-            uvalue[(int)(_text + 53536 /* "q" */)[0]] = (int)(_text + 53544 /* "Q" */)[0];
-            uvalue[(int)(_text + 53552 /* "r" */)[0]] = (int)(_text + 128 /* "R" */)[0];
-            uvalue[(int)(_text + 53560 /* "s" */)[0]] = (int)(_text + 136 /* "S" */)[0];
-            uvalue[(int)(_text + 53568 /* "t" */)[0]] = (int)(_text + 53576 /* "T" */)[0];
-            uvalue[(int)(_text + 53584 /* "u" */)[0]] = (int)(_text + 472 /* "U" */)[0];
-            uvalue[(int)(_text + 53592 /* "v" */)[0]] = (int)(_text + 53600 /* "V" */)[0];
-            uvalue[(int)(_text + 53608 /* "w" */)[0]] = (int)(_text + 53616 /* "W" */)[0];
-            uvalue[(int)(_text + 53624 /* "x" */)[0]] = (int)(_text + 144 /* "X" */)[0];
-            uvalue[(int)(_text + 53632 /* "y" */)[0]] = (int)(_text + 53640 /* "Y" */)[0];
-            uvalue[(int)(_text + 53648 /* "z" */)[0]] = (int)(_text + 53656 /* "Z" */)[0];
+            uvalue[(int)(__text + 8 /* "a" */)[0]] = (int)__text /* "A" */[0];
+            uvalue[(int)(__text + 53344 /* "b" */)[0]] = (int)(__text + 53352 /* "B" */)[0];
+            uvalue[(int)(__text + 53360 /* "c" */)[0]] = (int)(__text + 2280 /* "C" */)[0];
+            uvalue[(int)(__text + 53368 /* "d" */)[0]] = (int)(__text + 53376 /* "D" */)[0];
+            uvalue[(int)(__text + 53384 /* "e" */)[0]] = (int)(__text + 53392 /* "E" */)[0];
+            uvalue[(int)(__text + 53400 /* "f" */)[0]] = (int)(__text + 96 /* "F" */)[0];
+            uvalue[(int)(__text + 53408 /* "g" */)[0]] = (int)(__text + 53416 /* "G" */)[0];
+            uvalue[(int)(__text + 53424 /* "h" */)[0]] = (int)(__text + 64 /* "H" */)[0];
+            uvalue[(int)(__text + 53432 /* "i" */)[0]] = (int)(__text + 53440 /* "I" */)[0];
+            uvalue[(int)(__text + 53448 /* "j" */)[0]] = (int)(__text + 53456 /* "J" */)[0];
+            uvalue[(int)(__text + 53464 /* "k" */)[0]] = (int)(__text + 53472 /* "K" */)[0];
+            uvalue[(int)(__text + 53480 /* "l" */)[0]] = (int)(__text + 104 /* "L" */)[0];
+            uvalue[(int)(__text + 53488 /* "m" */)[0]] = (int)(__text + 112 /* "M" */)[0];
+            uvalue[(int)(__text + 53496 /* "n" */)[0]] = (int)(__text + 120 /* "N" */)[0];
+            uvalue[(int)(__text + 53504 /* "o" */)[0]] = (int)(__text + 53512 /* "O" */)[0];
+            uvalue[(int)(__text + 53520 /* "p" */)[0]] = (int)(__text + 53528 /* "P" */)[0];
+            uvalue[(int)(__text + 53536 /* "q" */)[0]] = (int)(__text + 53544 /* "Q" */)[0];
+            uvalue[(int)(__text + 53552 /* "r" */)[0]] = (int)(__text + 128 /* "R" */)[0];
+            uvalue[(int)(__text + 53560 /* "s" */)[0]] = (int)(__text + 136 /* "S" */)[0];
+            uvalue[(int)(__text + 53568 /* "t" */)[0]] = (int)(__text + 53576 /* "T" */)[0];
+            uvalue[(int)(__text + 53584 /* "u" */)[0]] = (int)(__text + 472 /* "U" */)[0];
+            uvalue[(int)(__text + 53592 /* "v" */)[0]] = (int)(__text + 53600 /* "V" */)[0];
+            uvalue[(int)(__text + 53608 /* "w" */)[0]] = (int)(__text + 53616 /* "W" */)[0];
+            uvalue[(int)(__text + 53624 /* "x" */)[0]] = (int)(__text + 144 /* "X" */)[0];
+            uvalue[(int)(__text + 53632 /* "y" */)[0]] = (int)(__text + 53640 /* "Y" */)[0];
+            uvalue[(int)(__text + 53648 /* "z" */)[0]] = (int)(__text + 53656 /* "Z" */)[0];
         }
 
         i_value = (int)a[0];
@@ -305,17 +305,17 @@ public unsafe partial class SpiceLib
     // $Procedure NECHR (Not Equivalent characters)
     public bool NECHR(byte* a, int a_len, byte* b, int b_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lstchr = 255;
-        byte* _state = _state_EQCHR;
-        if (_state == null)
+        byte* __state = _state_EQCHR;
+        if (__state == null)
         {
-            _state = _load_EQCHR();
+            __state = _load_EQCHR();
         }
-        int* uvalue = (int*)(_state + 0);
-        int* i = (int*)(_state + 1024);
-        int* j = (int*)(_state + 1028);
-        int* first = (int*)(_state + 1032);
+        int* uvalue = (int*)(__state + 0);
+        int* i = (int*)(__state + 1024);
+        int* j = (int*)(__state + 1028);
+        int* first = (int*)(__state + 1032);
         int nechr = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
@@ -498,32 +498,32 @@ public unsafe partial class SpiceLib
                 uvalue[i_value] = i_value;
             }
 
-            uvalue[(int)(_text + 8 /* "a" */)[0]] = (int)_text /* "A" */[0];
-            uvalue[(int)(_text + 53344 /* "b" */)[0]] = (int)(_text + 53352 /* "B" */)[0];
-            uvalue[(int)(_text + 53360 /* "c" */)[0]] = (int)(_text + 2280 /* "C" */)[0];
-            uvalue[(int)(_text + 53368 /* "d" */)[0]] = (int)(_text + 53376 /* "D" */)[0];
-            uvalue[(int)(_text + 53384 /* "e" */)[0]] = (int)(_text + 53392 /* "E" */)[0];
-            uvalue[(int)(_text + 53400 /* "f" */)[0]] = (int)(_text + 96 /* "F" */)[0];
-            uvalue[(int)(_text + 53408 /* "g" */)[0]] = (int)(_text + 53416 /* "G" */)[0];
-            uvalue[(int)(_text + 53424 /* "h" */)[0]] = (int)(_text + 64 /* "H" */)[0];
-            uvalue[(int)(_text + 53432 /* "i" */)[0]] = (int)(_text + 53440 /* "I" */)[0];
-            uvalue[(int)(_text + 53448 /* "j" */)[0]] = (int)(_text + 53456 /* "J" */)[0];
-            uvalue[(int)(_text + 53464 /* "k" */)[0]] = (int)(_text + 53472 /* "K" */)[0];
-            uvalue[(int)(_text + 53480 /* "l" */)[0]] = (int)(_text + 104 /* "L" */)[0];
-            uvalue[(int)(_text + 53488 /* "m" */)[0]] = (int)(_text + 112 /* "M" */)[0];
-            uvalue[(int)(_text + 53496 /* "n" */)[0]] = (int)(_text + 120 /* "N" */)[0];
-            uvalue[(int)(_text + 53504 /* "o" */)[0]] = (int)(_text + 53512 /* "O" */)[0];
-            uvalue[(int)(_text + 53520 /* "p" */)[0]] = (int)(_text + 53528 /* "P" */)[0];
-            uvalue[(int)(_text + 53536 /* "q" */)[0]] = (int)(_text + 53544 /* "Q" */)[0];
-            uvalue[(int)(_text + 53552 /* "r" */)[0]] = (int)(_text + 128 /* "R" */)[0];
-            uvalue[(int)(_text + 53560 /* "s" */)[0]] = (int)(_text + 136 /* "S" */)[0];
-            uvalue[(int)(_text + 53568 /* "t" */)[0]] = (int)(_text + 53576 /* "T" */)[0];
-            uvalue[(int)(_text + 53584 /* "u" */)[0]] = (int)(_text + 472 /* "U" */)[0];
-            uvalue[(int)(_text + 53592 /* "v" */)[0]] = (int)(_text + 53600 /* "V" */)[0];
-            uvalue[(int)(_text + 53608 /* "w" */)[0]] = (int)(_text + 53616 /* "W" */)[0];
-            uvalue[(int)(_text + 53624 /* "x" */)[0]] = (int)(_text + 144 /* "X" */)[0];
-            uvalue[(int)(_text + 53632 /* "y" */)[0]] = (int)(_text + 53640 /* "Y" */)[0];
-            uvalue[(int)(_text + 53648 /* "z" */)[0]] = (int)(_text + 53656 /* "Z" */)[0];
+            uvalue[(int)(__text + 8 /* "a" */)[0]] = (int)__text /* "A" */[0];
+            uvalue[(int)(__text + 53344 /* "b" */)[0]] = (int)(__text + 53352 /* "B" */)[0];
+            uvalue[(int)(__text + 53360 /* "c" */)[0]] = (int)(__text + 2280 /* "C" */)[0];
+            uvalue[(int)(__text + 53368 /* "d" */)[0]] = (int)(__text + 53376 /* "D" */)[0];
+            uvalue[(int)(__text + 53384 /* "e" */)[0]] = (int)(__text + 53392 /* "E" */)[0];
+            uvalue[(int)(__text + 53400 /* "f" */)[0]] = (int)(__text + 96 /* "F" */)[0];
+            uvalue[(int)(__text + 53408 /* "g" */)[0]] = (int)(__text + 53416 /* "G" */)[0];
+            uvalue[(int)(__text + 53424 /* "h" */)[0]] = (int)(__text + 64 /* "H" */)[0];
+            uvalue[(int)(__text + 53432 /* "i" */)[0]] = (int)(__text + 53440 /* "I" */)[0];
+            uvalue[(int)(__text + 53448 /* "j" */)[0]] = (int)(__text + 53456 /* "J" */)[0];
+            uvalue[(int)(__text + 53464 /* "k" */)[0]] = (int)(__text + 53472 /* "K" */)[0];
+            uvalue[(int)(__text + 53480 /* "l" */)[0]] = (int)(__text + 104 /* "L" */)[0];
+            uvalue[(int)(__text + 53488 /* "m" */)[0]] = (int)(__text + 112 /* "M" */)[0];
+            uvalue[(int)(__text + 53496 /* "n" */)[0]] = (int)(__text + 120 /* "N" */)[0];
+            uvalue[(int)(__text + 53504 /* "o" */)[0]] = (int)(__text + 53512 /* "O" */)[0];
+            uvalue[(int)(__text + 53520 /* "p" */)[0]] = (int)(__text + 53528 /* "P" */)[0];
+            uvalue[(int)(__text + 53536 /* "q" */)[0]] = (int)(__text + 53544 /* "Q" */)[0];
+            uvalue[(int)(__text + 53552 /* "r" */)[0]] = (int)(__text + 128 /* "R" */)[0];
+            uvalue[(int)(__text + 53560 /* "s" */)[0]] = (int)(__text + 136 /* "S" */)[0];
+            uvalue[(int)(__text + 53568 /* "t" */)[0]] = (int)(__text + 53576 /* "T" */)[0];
+            uvalue[(int)(__text + 53584 /* "u" */)[0]] = (int)(__text + 472 /* "U" */)[0];
+            uvalue[(int)(__text + 53592 /* "v" */)[0]] = (int)(__text + 53600 /* "V" */)[0];
+            uvalue[(int)(__text + 53608 /* "w" */)[0]] = (int)(__text + 53616 /* "W" */)[0];
+            uvalue[(int)(__text + 53624 /* "x" */)[0]] = (int)(__text + 144 /* "X" */)[0];
+            uvalue[(int)(__text + 53632 /* "y" */)[0]] = (int)(__text + 53640 /* "Y" */)[0];
+            uvalue[(int)(__text + 53648 /* "z" */)[0]] = (int)(__text + 53656 /* "Z" */)[0];
         }
 
         i_value = (int)a[0];

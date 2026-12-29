@@ -546,20 +546,20 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int left = 0;
         int right = 0;
         int nlintk = 0;
         int vtabtk = 0;
         int flagtk = 0;
         int hardsp = 0;
-        byte* _locals = _region.Start + 4704;
+        byte* __locals = _region.Start + 4704;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[840];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[840];
+            __locals = __onStack;
         }
-        byte* hspchr = _locals;
+        byte* hspchr = __locals;
         int beg = 0;
         int end = 0;
         int b = 0;
@@ -578,10 +578,10 @@ public unsafe partial class Support
         int nline = 0;
         int nlinew = 0;
         int k = 0;
-        byte* errorl = _locals + 1;
-        byte* errorr = _locals + 161;
-        byte* line = _locals + 321;
-        byte* breaks = _locals + 833;
+        byte* errorl = __locals + 1;
+        byte* errorr = __locals + 161;
+        byte* line = __locals + 321;
+        byte* breaks = __locals + 833;
         int leftb = 0;
         int lefte = 0;
         int rightb = 0;
@@ -610,7 +610,7 @@ public unsafe partial class Support
         int trailb = 0;
         int leadrb = 0;
         int leadre = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -621,7 +621,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 51008 /* "NICEBT_1" */, 8);
+            _SpiceLib._CHKIN_core(__text + 51008 /* "NICEBT_1" */, 8);
         }
 
         //
@@ -649,8 +649,8 @@ public unsafe partial class Support
 
         vtabw = 0;
         beg = 1;
-        Assign(errorl, 160, _text + 48 /* " " */, 1);
-        Assign(errorr, 160, _text + 48 /* " " */, 1);
+        Assign(errorl, 160, __text + 48 /* " " */, 1);
+        Assign(errorr, 160, __text + 48 /* " " */, 1);
         *breaks = (byte)' ';
 
         //
@@ -667,75 +667,75 @@ public unsafe partial class Support
 
             if (vb != 0)
             {
-                if (IsEqual(style + b - 1, e - b + 1, _text + 33968 /* "FLAG" */, 4))
+                if (IsEqual(style + b - 1, e - b + 1, __text + 33968 /* "FLAG" */, 4))
                 {
                     flagb = vb;
                     flage = ve;
                     flagw = ve - vb + 2;
                     flagtk = 1;
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 51024 /* "LEADER" */, 6))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 51024 /* "LEADER" */, 6))
                 {
                     leadrb = vb;
                     leadre = ve;
                     leadrw = ve - vb + 1;
                     leadtk = 1;
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 51032 /* "TRAILER" */, 7))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 51032 /* "TRAILER" */, 7))
                 {
                     trailb = vb;
                     traile = ve;
                     trailw = ve - vb + 1;
                     trltk = 1;
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 51040 /* "VTAB" */, 4))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 51040 /* "VTAB" */, 4))
                 {
                     vtabb = vb;
                     vtabe = ve;
                     vtabw = ve - vb + 1;
                     vtabtk = 1;
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 51048 /* "NEWLINE" */, 7))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 51048 /* "NEWLINE" */, 7))
                 {
                     nlinb = vb;
                     nline = ve;
                     nlinew = ve - vb + 1;
                     nlintk = 1;
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 51056 /* "LEFT" */, 4))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 51056 /* "LEFT" */, 4))
                 {
                     _SpiceLib.NPARSI(style + vb - 1, ve - vb + 1, &left, errorl, 160, &k);
-                    if (!IsEqual(errorl, 160, _text + 48 /* " " */, 1))
+                    if (!IsEqual(errorl, 160, __text + 48 /* " " */, 1))
                     {
-                        _SpiceLib.SETMSG(_text + 51064 /* "The word following the keyword 'LEFT' must parse as an integer. # " */, 66);
-                        _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, errorl, 160);
-                        _SpiceLib.SIGERR(_text + 51136 /* "SPICE(NONNUMERICSTRING)" */, 23);
-                        _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                        _SpiceLib.SETMSG(__text + 51064 /* "The word following the keyword 'LEFT' must parse as an integer. # " */, 66);
+                        _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, errorl, 160);
+                        _SpiceLib.SIGERR(__text + 51136 /* "SPICE(NONNUMERICSTRING)" */, 23);
+                        _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                         return;
                     }
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 51160 /* "RIGHT" */, 5))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 51160 /* "RIGHT" */, 5))
                 {
                     _SpiceLib.NPARSI(style + vb - 1, ve - vb + 1, &right, errorr, 160, &k);
-                    if (!IsEqual(errorr, 160, _text + 48 /* " " */, 1))
+                    if (!IsEqual(errorr, 160, __text + 48 /* " " */, 1))
                     {
-                        _SpiceLib.SETMSG(_text + 51168 /* "The word following the keyword 'RIGHT' must parse as an integer. #" */, 66);
-                        _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, errorl, 160);
-                        _SpiceLib.SIGERR(_text + 51136 /* "SPICE(NONNUMERICSTRING)" */, 23);
-                        _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                        _SpiceLib.SETMSG(__text + 51168 /* "The word following the keyword 'RIGHT' must parse as an integer. #" */, 66);
+                        _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, errorl, 160);
+                        _SpiceLib.SIGERR(__text + 51136 /* "SPICE(NONNUMERICSTRING)" */, 23);
+                        _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                         return;
                     }
                 }
-                else if (IsEqual(style + b - 1, e - b + 1, _text + 35200 /* "HARDSPACE" */, 9))
+                else if (IsEqual(style + b - 1, e - b + 1, __text + 35200 /* "HARDSPACE" */, 9))
                 {
                     hardsp = 1;
 
                     if (vb != ve)
                     {
-                        _SpiceLib.SETMSG(_text + 51240 /* "Hardspaces must be a single character.  You have \"#\"." */, 53);
-                        _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, style + vb - 1, ve - vb + 1);
-                        _SpiceLib.SIGERR(_text + 51296 /* "SPICE(BADHARDSPACE)" */, 19);
-                        _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                        _SpiceLib.SETMSG(__text + 51240 /* "Hardspaces must be a single character.  You have \"#\"." */, 53);
+                        _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, style + vb - 1, ve - vb + 1);
+                        _SpiceLib.SIGERR(__text + 51296 /* "SPICE(BADHARDSPACE)" */, 19);
+                        _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                         return;
                     }
                     else
@@ -746,11 +746,11 @@ public unsafe partial class Support
                 else
                 {
                     Assign(line, 512, style + b - 1, e - b + 1);
-                    _SpiceLib.SUFFIX(_text + 51320 /* "is not a recognized keyword for the SPICELIB routine NICEIO. " */, 61, Arg(&_i1, 1), line, 512);
+                    _SpiceLib.SUFFIX(__text + 51320 /* "is not a recognized keyword for the SPICELIB routine NICEIO. " */, 61, Arg(&__i1, 1), line, 512);
 
                     _SpiceLib.SETMSG(line, 512);
-                    _SpiceLib.SIGERR(_text + 51384 /* "SPICE(UNKNOWNKEY)" */, 17);
-                    _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                    _SpiceLib.SIGERR(__text + 51384 /* "SPICE(UNKNOWNKEY)" */, 17);
+                    _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                     return;
                 }
 
@@ -759,10 +759,10 @@ public unsafe partial class Support
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 51408 /* "# did not have an associated value" */, 34);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, style + b - 1, e - b + 1);
-                _SpiceLib.SIGERR(_text + 51448 /* "SPICE(UNBALANCEDPAIR)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                _SpiceLib.SETMSG(__text + 51408 /* "# did not have an associated value" */, 34);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, style + b - 1, e - b + 1);
+                _SpiceLib.SIGERR(__text + 51448 /* "SPICE(UNBALANCEDPAIR)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                 return;
             }
         }
@@ -770,7 +770,7 @@ public unsafe partial class Support
         //
         // So ends the parsing of the style string.  Now do the actual work.
         //
-        Assign(line, 512, _text + 48 /* " " */, 1);
+        Assign(line, 512, __text + 48 /* " " */, 1);
 
         //
         // Determine how much space needs to be allocated for the
@@ -828,7 +828,7 @@ public unsafe partial class Support
                 //
                 if (e + 1 < last)
                 {
-                    mrgchg = MATCH(@string + e + 1 - 1, string_len - (e + 1) + 1, _text + 51472 /* "(*:*)*" */, 6) ? 1 : 0;
+                    mrgchg = MATCH(@string + e + 1 - 1, string_len - (e + 1) + 1, __text + 51472 /* "(*:*)*" */, 6) ? 1 : 0;
                 }
                 else
                 {
@@ -841,15 +841,15 @@ public unsafe partial class Support
                     // Looks like we should change the columns. Locate the
                     // tokens of the newline marker.
                     //
-                    FNDNTK(@string, string_len, _text + 51480 /* "(:" */, 2, Arg(&_i1, e + 1), &leftb, &lefte);
-                    FNDNTK(@string, string_len, _text + 51488 /* ":)" */, 2, &lefte, &rightb, &righte);
+                    FNDNTK(@string, string_len, __text + 51480 /* "(:" */, 2, Arg(&__i1, e + 1), &leftb, &lefte);
+                    FNDNTK(@string, string_len, __text + 51488 /* ":)" */, 2, &lefte, &rightb, &righte);
 
                     //
                     // Parse the strings representing the increments to left
                     // and right column positions.
                     //
-                    Assign(errorl, 160, _text + 48 /* " " */, 1);
-                    Assign(errorr, 160, _text + 48 /* " " */, 1);
+                    Assign(errorl, 160, __text + 48 /* " " */, 1);
+                    Assign(errorr, 160, __text + 48 /* " " */, 1);
 
                     if (leftb <= lefte)
                     {
@@ -873,7 +873,7 @@ public unsafe partial class Support
                     // Only if no errors were encountered during parsing do we
                     // change the columns.
                     //
-                    if ((IsEqual(errorl, 160, _text + 48 /* " " */, 1)) && (IsEqual(errorr, 160, _text + 48 /* " " */, 1)))
+                    if ((IsEqual(errorl, 160, __text + 48 /* " " */, 1)) && (IsEqual(errorr, 160, __text + 48 /* " " */, 1)))
                     {
                         b = righte + 2;
                         left = left + nleft;
@@ -896,19 +896,19 @@ public unsafe partial class Support
                 //
                 if (left < 1)
                 {
-                    _SpiceLib.SETMSG(_text + 51496 /* "The current value for the left column is #. This is less than 1 and thus not a valid value. " */, 92);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &left);
-                    _SpiceLib.SIGERR(_text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
-                    _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                    _SpiceLib.SETMSG(__text + 51496 /* "The current value for the left column is #. This is less than 1 and thus not a valid value. " */, 92);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &left);
+                    _SpiceLib.SIGERR(__text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
+                    _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                     return;
                 }
                 else if (left > right)
                 {
-                    _SpiceLib.SETMSG(_text + 51616 /* "The current value for the left column is greater than the value for the right column. The value for the left column is #.  The value for the right column is #. " */, 160);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &left);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &right);
-                    _SpiceLib.SIGERR(_text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
-                    _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                    _SpiceLib.SETMSG(__text + 51616 /* "The current value for the left column is greater than the value for the right column. The value for the left column is #.  The value for the right column is #. " */, 160);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &left);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &right);
+                    _SpiceLib.SIGERR(__text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
+                    _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                     return;
                 }
 
@@ -918,12 +918,12 @@ public unsafe partial class Support
 
                 if (hardsp != 0)
                 {
-                    _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
+                    _SpiceLib.REPLCH(line, rmarg, hspchr, 1, __text + 48 /* " " */, 1, line, rmarg);
                 }
 
                 _SpiceLib.APPNDC(line, rmarg, buffer, buffer_len);
 
-                Assign(line, 512, _text + 48 /* " " */, 1);
+                Assign(line, 512, __text + 48 /* " " */, 1);
 
                 if (leadtk != 0)
                 {
@@ -939,7 +939,7 @@ public unsafe partial class Support
                 // Adjust the beginning and ending of the next portion
                 // of the string to examine.
                 //
-                b = Math.Max(b, _SpiceLib.NCPOS(@string, string_len, _text + 48 /* " " */, 1, &b));
+                b = Math.Max(b, _SpiceLib.NCPOS(@string, string_len, __text + 48 /* " " */, 1, &b));
                 e = b + nlinew - 1;
 
                 if (e < last)
@@ -975,8 +975,8 @@ public unsafe partial class Support
 
             if (width < 1)
             {
-                _SpiceLib.SIGERR(_text + 51784 /* "SPICE(SPACETOONARROW)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                _SpiceLib.SIGERR(__text + 51784 /* "SPICE(SPACETOONARROW)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                 return;
             }
 
@@ -1020,7 +1020,7 @@ public unsafe partial class Support
                         }
                         else if (vtabat == beg)
                         {
-                            Assign(line + left + prambw + indent - 1, right - (left + prambw + indent) + 1, _text + 48 /* " " */, 1);
+                            Assign(line + left + prambw + indent - 1, right - (left + prambw + indent) + 1, __text + 48 /* " " */, 1);
                             end = beg + vtabe - vtabb;
                         }
                     }
@@ -1040,12 +1040,12 @@ public unsafe partial class Support
                 //
                 if (hardsp != 0)
                 {
-                    _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
+                    _SpiceLib.REPLCH(line, rmarg, hspchr, 1, __text + 48 /* " " */, 1, line, rmarg);
                 }
 
                 _SpiceLib.APPNDC(line, rmarg, buffer, buffer_len);
 
-                Assign(line, 512, _text + 48 /* " " */, 1);
+                Assign(line, 512, __text + 48 /* " " */, 1);
 
                 if (leadtk != 0)
                 {
@@ -1107,21 +1107,21 @@ public unsafe partial class Support
                         //
                         b = b + nlinew;
                     }
-                    else if (MATCH(@string + e + 1 - 1, string_len - (e + 1) + 1, _text + 51472 /* "(*:*)*" */, 6))
+                    else if (MATCH(@string + e + 1 - 1, string_len - (e + 1) + 1, __text + 51472 /* "(*:*)*" */, 6))
                     {
                         //
                         // Looks like we should change the columns. Locate the
                         // tokens of the newline marker.
                         //
-                        FNDNTK(@string, string_len, _text + 51480 /* "(:" */, 2, &e, &leftb, &lefte);
-                        FNDNTK(@string, string_len, _text + 51488 /* ":)" */, 2, &lefte, &rightb, &righte);
+                        FNDNTK(@string, string_len, __text + 51480 /* "(:" */, 2, &e, &leftb, &lefte);
+                        FNDNTK(@string, string_len, __text + 51488 /* ":)" */, 2, &lefte, &rightb, &righte);
 
                         //
                         // Parse the strings representing the increments to left
                         // and right column positions.
                         //
-                        Assign(errorl, 160, _text + 48 /* " " */, 1);
-                        Assign(errorr, 160, _text + 48 /* " " */, 1);
+                        Assign(errorl, 160, __text + 48 /* " " */, 1);
+                        Assign(errorr, 160, __text + 48 /* " " */, 1);
 
                         if (leftb <= lefte)
                         {
@@ -1145,7 +1145,7 @@ public unsafe partial class Support
                         // Only if no errors were encountered during parsing do
                         // we change the columns.
                         //
-                        if ((IsEqual(errorl, 160, _text + 48 /* " " */, 1)) && (IsEqual(errorr, 160, _text + 48 /* " " */, 1)))
+                        if ((IsEqual(errorl, 160, __text + 48 /* " " */, 1)) && (IsEqual(errorr, 160, __text + 48 /* " " */, 1)))
                         {
                             b = righte + 2;
                             left = left + nleft;
@@ -1168,19 +1168,19 @@ public unsafe partial class Support
                     //
                     if (left < 1)
                     {
-                        _SpiceLib.SETMSG(_text + 51496 /* "The current value for the left column is #. This is less than 1 and thus not a valid value. " */, 92);
-                        _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &left);
-                        _SpiceLib.SIGERR(_text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
-                        _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                        _SpiceLib.SETMSG(__text + 51496 /* "The current value for the left column is #. This is less than 1 and thus not a valid value. " */, 92);
+                        _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &left);
+                        _SpiceLib.SIGERR(__text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
+                        _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                         return;
                     }
                     else if (left > right)
                     {
-                        _SpiceLib.SETMSG(_text + 51616 /* "The current value for the left column is greater than the value for the right column. The value for the left column is #.  The value for the right column is #. " */, 160);
-                        _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &left);
-                        _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &right);
-                        _SpiceLib.SIGERR(_text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
-                        _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+                        _SpiceLib.SETMSG(__text + 51616 /* "The current value for the left column is greater than the value for the right column. The value for the left column is #.  The value for the right column is #. " */, 160);
+                        _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &left);
+                        _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &right);
+                        _SpiceLib.SIGERR(__text + 51592 /* "SPICE(INVALIDCOLUMN)" */, 20);
+                        _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
                         return;
                     }
 
@@ -1191,7 +1191,7 @@ public unsafe partial class Support
                     if (!(looped != 0))
                     {
                         looped = 1;
-                        Assign(line, 512, _text + 48 /* " " */, 1);
+                        Assign(line, 512, __text + 48 /* " " */, 1);
 
                         if (leadtk != 0)
                         {
@@ -1210,13 +1210,13 @@ public unsafe partial class Support
                         //
                         if (hardsp != 0)
                         {
-                            _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
+                            _SpiceLib.REPLCH(line, rmarg, hspchr, 1, __text + 48 /* " " */, 1, line, rmarg);
                         }
 
                         _SpiceLib.APPNDC(line, rmarg, buffer, buffer_len);
                     }
 
-                    b = Math.Max(b, _SpiceLib.NCPOS(@string, string_len, _text + 48 /* " " */, 1, &b));
+                    b = Math.Max(b, _SpiceLib.NCPOS(@string, string_len, __text + 48 /* " " */, 1, &b));
                     e = b + nlinew - 1;
 
                     if (e <= last)
@@ -1243,7 +1243,7 @@ public unsafe partial class Support
                     //
                     if (hardsp != 0)
                     {
-                        _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
+                        _SpiceLib.REPLCH(line, rmarg, hspchr, 1, __text + 48 /* " " */, 1, line, rmarg);
                     }
 
                     _SpiceLib.APPNDC(line, rmarg, buffer, buffer_len);
@@ -1255,7 +1255,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 51008 /* "NICEBT_1" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 51008 /* "NICEBT_1" */, 8);
         return;
     }
 
@@ -1263,14 +1263,14 @@ public unsafe partial class Support
     private void _NICEBT_1_scoped(byte* @string, int string_len, byte* style, int style_len, byte* buffer, int buffer_len)
     {
         // NICEBT_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NICEBT_1_core(@string, string_len, style, style_len, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

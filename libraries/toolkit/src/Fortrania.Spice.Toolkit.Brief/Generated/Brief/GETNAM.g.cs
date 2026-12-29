@@ -162,20 +162,20 @@ public unsafe partial class BriefMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 25024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 25024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* @string = _locals;
+        byte* @string = __locals;
         int frcode = 0;
         int cent = 0;
         int frclss = 0;
         int clssid = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Attemp to map ID to name.
@@ -187,15 +187,15 @@ public unsafe partial class BriefMain
         //
         // For PCK 'center' IDs, use FRINFO/FRMNAM as they are frame IDs.
         //
-        if (IsEqual(kertyp, kertyp_len, _text + 3072 /* "SPK" */, 3))
+        if (IsEqual(kertyp, kertyp_len, __text + 3072 /* "SPK" */, 3))
         {
             _SpiceLib.BODC2N(idcode, @string, 64, &found);
         }
-        else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3) && IsEqual(idtype, idtype_len, _text + 5880 /* "OBJECT" */, 6))
+        else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3) && IsEqual(idtype, idtype_len, __text + 5880 /* "OBJECT" */, 6))
         {
-            _SpiceLib.CCIFRM(Arg(&_i1, 2), idcode, &frcode, @string, 64, &cent, &found);
+            _SpiceLib.CCIFRM(Arg(&__i1, 2), idcode, &frcode, @string, 64, &cent, &found);
         }
-        else if (IsEqual(kertyp, kertyp_len, _text + 3080 /* "PCK" */, 3) && IsEqual(idtype, idtype_len, _text + 5888 /* "CENTER" */, 6))
+        else if (IsEqual(kertyp, kertyp_len, __text + 3080 /* "PCK" */, 3) && IsEqual(idtype, idtype_len, __text + 5888 /* "CENTER" */, 6))
         {
             _SpiceLib.FRINFO(idcode, &cent, &frclss, &clssid, &found);
             if (found != 0)
@@ -221,20 +221,20 @@ public unsafe partial class BriefMain
         //
         // Depending on requested pattern, append ID to the name.
         //
-        if (IsEqual(pattrn, pattrn_len, _text + 24 /* "p1" */, 2))
+        if (IsEqual(pattrn, pattrn_len, __text + 24 /* "p1" */, 2))
         {
-            _SpiceLib.SUFFIX(_text + 5896 /* "(#)" */, 3, Arg(&_i1, 1), @string, 64);
-            _SpiceLib.REPMI(@string, 64, _text + 3144 /* "#" */, 1, idcode, @string, 64);
+            _SpiceLib.SUFFIX(__text + 5896 /* "(#)" */, 3, Arg(&__i1, 1), @string, 64);
+            _SpiceLib.REPMI(@string, 64, __text + 3144 /* "#" */, 1, idcode, @string, 64);
             Assign(name, name_len, @string, 64);
         }
-        else if (IsEqual(pattrn, pattrn_len, _text + 32 /* "p2" */, 2))
+        else if (IsEqual(pattrn, pattrn_len, __text + 32 /* "p2" */, 2))
         {
             _SpiceLib.INTSTR(idcode, name, name_len);
         }
         else
         {
-            _SpiceLib.PREFIX(_text + 3144 /* "#" */, 1, Arg(&_i1, 1), @string, 64);
-            _SpiceLib.REPMI(@string, 64, _text + 3144 /* "#" */, 1, idcode, @string, 64);
+            _SpiceLib.PREFIX(__text + 3144 /* "#" */, 1, Arg(&__i1, 1), @string, 64);
+            _SpiceLib.REPMI(@string, 64, __text + 3144 /* "#" */, 1, idcode, @string, 64);
             Assign(name, name_len, @string, 64);
         }
 
@@ -245,14 +245,14 @@ public unsafe partial class BriefMain
     private void _GETNAM_scoped(int* idcode, byte* pattrn, int pattrn_len, byte* kertyp, int kertyp_len, byte* idtype, int idtype_len, byte* name, int name_len)
     {
         // GETNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETNAM_core(idcode, pattrn, pattrn_len, kertyp, kertyp_len, idtype, idtype_len, name, name_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -305,30 +305,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 5;
         const int nstate = 6;
         const int maxrec = 130;
-        byte* _locals = _region.Start + 149616;
+        byte* __locals = _region.Start + 149616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1256];
+            __locals = __onStack;
         }
-        byte* ident = _locals + 1212;
-        double* dcd = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
-        double* estate = (double*)(_locals + 56);
-        double* eulang = (double*)(_locals + 104);
-        double* record = (double*)(_locals + 152);
+        byte* ident = __locals + 1212;
+        double* dcd = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
+        double* estate = (double*)(__locals + 56);
+        double* eulang = (double*)(__locals + 104);
+        double* record = (double*)(__locals + 152);
         int handle = 0;
-        int* icd = (int*)(_locals + 1192);
+        int* icd = (int*)(__locals + 1192);
         int recsiz = 0;
         int type = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
 
@@ -341,7 +341,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 89376 /* "PCKMAT" */, 6);
+        _CHKIN_core(__text + 89376 /* "PCKMAT" */, 6);
 
         //
         // Get a segment applicable to a specified body and epoch.
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
         if (FAILED())
         {
             found_value = 0;
-            _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+            _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
             *found = found_value;
             return;
         }
@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
             //
             // Look at parts of the descriptor.
             //
-            _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd);
+            _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd);
 
             type = icd[2];
             *@ref = icd[1];
@@ -384,7 +384,7 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     found_value = 0;
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -407,12 +407,12 @@ public unsafe partial class SpiceLib
                 // Call routine which takes Euler angles to transformation
                 // matrix.
                 //
-                _EUL2XF_core(estate, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tsipm);
+                _EUL2XF_core(estate, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tsipm);
 
                 if (FAILED())
                 {
                     found_value = 0;
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -425,12 +425,12 @@ public unsafe partial class SpiceLib
                 // enough storage in RECORD. The number of coefficients is the
                 // first constant value in the generic segment.
                 //
-                SGFCON(&handle, descr, Arg(&_i1, 1), Arg(&_i2, 1), &record[0]);
+                SGFCON(&handle, descr, Arg(&__i1, 1), Arg(&__i2, 1), &record[0]);
 
                 if (FAILED())
                 {
                     found_value = 0;
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -439,11 +439,11 @@ public unsafe partial class SpiceLib
 
                 if (recsiz > maxrec)
                 {
-                    SETMSG(_text + 89384 /* "Storage for # double precision numbers is needed for a PCK data record and only # locations were available. Notify the NAIF group of this problem." */, 146);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &recsiz);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrec));
-                    SIGERR(_text + 89536 /* "SPICE(PCKKRECTOOLARGE)" */, 22);
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    SETMSG(__text + 89384 /* "Storage for # double precision numbers is needed for a PCK data record and only # locations were available. Notify the NAIF group of this problem." */, 146);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &recsiz);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrec));
+                    SIGERR(__text + 89536 /* "SPICE(PCKKRECTOOLARGE)" */, 22);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     found_value = 0;
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -475,7 +475,7 @@ public unsafe partial class SpiceLib
                 if (FAILED())
                 {
                     found_value = 0;
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -498,12 +498,12 @@ public unsafe partial class SpiceLib
                 // Call routine which takes Euler angles to transformation
                 // matrix.
                 //
-                _EUL2XF_core(estate, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 3), tsipm);
+                _EUL2XF_core(estate, Arg(&__i1, 3), Arg(&__i2, 1), Arg(&__i3, 3), tsipm);
 
                 if (FAILED())
                 {
                     found_value = 0;
-                    _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+                    _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
                     *found = found_value;
                     return;
                 }
@@ -518,7 +518,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 89376 /* "PCKMAT" */, 6);
+        _CHKOUT_core(__text + 89376 /* "PCKMAT" */, 6);
         *found = found_value;
         return;
     }
@@ -527,14 +527,14 @@ public unsafe partial class SpiceLib
     private void _PCKMAT_scoped(int* body, double* et, int* @ref, double* tsipm, int* found)
     {
         // PCKMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKMAT_core(body, et, @ref, tsipm, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

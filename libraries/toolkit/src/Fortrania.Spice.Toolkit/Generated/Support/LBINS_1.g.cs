@@ -192,17 +192,17 @@ public unsafe partial class Support
         // Equivalences
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 4704;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 4704;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* _e1 = _locals;
-        int* begin = (int*)(_e1 + 0);
-        int* end = (int*)(_e1 + 4);
-        int* ptr = (int*)(_e1 + 0);
+        byte* __e1 = __locals;
+        int* begin = (int*)(__e1 + 0);
+        int* end = (int*)(__e1 + 4);
+        int* ptr = (int*)(__e1 + 0);
         int maxln = 0;
         int nline = 0;
         int ncom = 0;
@@ -212,7 +212,7 @@ public unsafe partial class Support
         int l = 0;
         int lnlen = 0;
         int avail = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int pos_value = *pos;
 
@@ -225,7 +225,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 37880 /* "LBINS_1" */, 7);
+            _SpiceLib._CHKIN_core(__text + 37880 /* "LBINS_1" */, 7);
         }
 
         //
@@ -238,17 +238,17 @@ public unsafe partial class Support
         //
         if (nline == maxln)
         {
-            _SpiceLib.SETMSG(_text + 37888 /* "Current line limit is #." */, 24);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &maxln);
-            _SpiceLib.SIGERR(_text + 37920 /* "SPICE(LBTOOMANYLINES)" */, 21);
+            _SpiceLib.SETMSG(__text + 37888 /* "Current line limit is #." */, 24);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &maxln);
+            _SpiceLib.SIGERR(__text + 37920 /* "SPICE(LBTOOMANYLINES)" */, 21);
         }
         else if (pos_value < 1 || pos_value - nline > 1)
         {
-            _SpiceLib.SETMSG(_text + 37944 /* "Tried to access line # of #." */, 28);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, pos);
+            _SpiceLib.SETMSG(__text + 37944 /* "Tried to access line # of #." */, 28);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, pos);
             pos_value = *pos;
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &nline);
-            _SpiceLib.SIGERR(_text + 37976 /* "SPICE(LBNOSUCHLINE)" */, 19);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &nline);
+            _SpiceLib.SIGERR(__text + 37976 /* "SPICE(LBNOSUCHLINE)" */, 19);
         }
         else
         {
@@ -282,7 +282,7 @@ public unsafe partial class Support
             //
             if (avail < lnlen)
             {
-                _SpiceLib.SIGERR(_text + 38000 /* "SPICE(LBLINETOOLONG)" */, 20);
+                _SpiceLib.SIGERR(__text + 38000 /* "SPICE(LBLINETOOLONG)" */, 20);
             }
             else
             {
@@ -297,13 +297,13 @@ public unsafe partial class Support
 
                 CBPUT_1(begin, end, line + f - 1, l - f + 1, buffer, buffer_len);
 
-                _SpiceLib.INSLAI(ptr, Arg(&_i1, 2), &posptr, &ptrs[6], &pcard);
+                _SpiceLib.INSLAI(ptr, Arg(&__i1, 2), &posptr, &ptrs[6], &pcard);
 
-                LBUPD_1(Arg(&_i1, nline + 1), &ncom, ptrs);
+                LBUPD_1(Arg(&__i1, nline + 1), &ncom, ptrs);
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 37880 /* "LBINS_1" */, 7);
+        _SpiceLib._CHKOUT_core(__text + 37880 /* "LBINS_1" */, 7);
         return;
     }
 
@@ -311,14 +311,14 @@ public unsafe partial class Support
     private void _LBINS_1_scoped(int* pos, byte* line, int line_len, int* ptrs, byte* buffer, int buffer_len)
     {
         // LBINS_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LBINS_1_core(pos, line, line_len, ptrs, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

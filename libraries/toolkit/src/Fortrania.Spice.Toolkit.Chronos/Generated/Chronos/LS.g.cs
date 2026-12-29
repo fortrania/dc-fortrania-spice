@@ -299,29 +299,29 @@ public unsafe partial class ChronosMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sun = 10;
         double ls = 0;
-        byte* _locals = _region.Start + 57568;
+        byte* __locals = _region.Start + 57568;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        double* uavel = (double*)_locals;
+        double* uavel = (double*)__locals;
         double lat = 0;
         double lt = 0;
-        double* npole = (double*)(_locals + 24);
-        double* pos = (double*)(_locals + 48);
+        double* npole = (double*)(__locals + 24);
+        double* pos = (double*)(__locals + 48);
         double radius = 0;
-        double* state = (double*)(_locals + 72);
-        double* tipm = (double*)(_locals + 120);
-        double* trans = (double*)(_locals + 192);
-        double* x = (double*)(_locals + 264);
-        double* y = (double*)(_locals + 288);
-        double* z = (double*)(_locals + 312);
+        double* state = (double*)(__locals + 72);
+        double* tipm = (double*)(__locals + 120);
+        double* trans = (double*)(__locals + 192);
+        double* x = (double*)(__locals + 264);
+        double* y = (double*)(__locals + 288);
+        double* z = (double*)(__locals + 312);
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -333,13 +333,13 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12344 /* "LS" */, 2);
+            _SpiceLib.CHKIN(__text + 12344 /* "LS" */, 2);
         }
 
         //
         // Look up the direction of the North pole of the central body.
         //
-        _SpiceLib.TIPBOD(_text + 5448 /* REF = "J2000" */, 5, body, et, tipm);
+        _SpiceLib.TIPBOD(__text + 5448 /* REF = "J2000" */, 5, body, et, tipm);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -349,7 +349,7 @@ public unsafe partial class ChronosMain
         //
         // Get the geometric state of the body relative to the sun.
         //
-        _SpiceLib.SPKEZ(body, et, _text + 5448 /* REF = "J2000" */, 5, _text + 5064 /* "NONE" */, 4, Arg(&_i1, sun), state, &lt);
+        _SpiceLib.SPKEZ(body, et, __text + 5448 /* REF = "J2000" */, 5, __text + 5064 /* "NONE" */, 4, Arg(&__i1, sun), state, &lt);
 
         //
         // Get the unit direction vector parallel to the angular velocity
@@ -387,7 +387,7 @@ public unsafe partial class ChronosMain
         // aberration corrections, this is not necessarily the negative of
         // the state we've just found.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, sun), et, _text + 5448 /* REF = "J2000" */, 5, corr, corr_len, body, state, &lt);
+        _SpiceLib.SPKEZ(Arg(&__i1, sun), et, __text + 5448 /* REF = "J2000" */, 5, corr, corr_len, body, state, &lt);
 
         //
         // Now transform the position of the Sun into the "equator and
@@ -400,7 +400,7 @@ public unsafe partial class ChronosMain
         //
         _SpiceLib.RECLAT(pos, &radius, &ls, &lat);
 
-        _SpiceLib.CHKOUT(_text + 12344 /* "LS" */, 2);
+        _SpiceLib.CHKOUT(__text + 12344 /* "LS" */, 2);
         return ls;
     }
 
@@ -408,14 +408,14 @@ public unsafe partial class ChronosMain
     private double _LS_scoped(int* body, double* et, byte* corr, int corr_len)
     {
         // LS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _LS_core(body, et, corr, corr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

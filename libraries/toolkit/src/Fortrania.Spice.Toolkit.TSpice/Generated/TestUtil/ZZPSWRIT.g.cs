@@ -166,7 +166,7 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int cp1 = 0;
         int cv1 = 0;
         int i = 0;
@@ -181,7 +181,7 @@ public unsafe partial class TestUtil
         //
         // Saved variables
         //
-        _SpiceLib.CHKIN(_text + 203896 /* "ZZPSWRIT" */, 8);
+        _SpiceLib.CHKIN(__text + 203896 /* "ZZPSWRIT" */, 8);
 
         nv = _SpiceLib.CARDD(v1) / 3;
         np = _SpiceLib.CARDI(p1) / 3;
@@ -195,10 +195,10 @@ public unsafe partial class TestUtil
 
         if ((nv * 3) != cv1)
         {
-            _SpiceLib.SETMSG(_text + 203288 /* "Input vertex set cardinality # is not a multiple of 3." */, 54);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cv1);
-            _SpiceLib.SIGERR(_text + 203344 /* "SPICE(BADVERTEXARRAY)" */, 21);
-            _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+            _SpiceLib.SETMSG(__text + 203288 /* "Input vertex set cardinality # is not a multiple of 3." */, 54);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cv1);
+            _SpiceLib.SIGERR(__text + 203344 /* "SPICE(BADVERTEXARRAY)" */, 21);
+            _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
             return;
         }
 
@@ -211,102 +211,102 @@ public unsafe partial class TestUtil
 
         if ((np * 3) != cp1)
         {
-            _SpiceLib.SETMSG(_text + 203912 /* "Input plate set cardinality # is not a multiple of 3." */, 53);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cp1);
-            _SpiceLib.SIGERR(_text + 203968 /* "SPICE(BADPLATEXARRAY)" */, 21);
-            _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+            _SpiceLib.SETMSG(__text + 203912 /* "Input plate set cardinality # is not a multiple of 3." */, 53);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cp1);
+            _SpiceLib.SIGERR(__text + 203968 /* "SPICE(BADPLATEXARRAY)" */, 21);
+            _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
             return;
         }
 
-        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
-        _writer1.Write(nv);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
+        __writer1.Write(nv);
+        iostat = __writer1.End();
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 203992 /* "Write of NV failed; IOSTAT = #." */, 31);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+            _SpiceLib.SETMSG(__text + 203992 /* "Write of NV failed; IOSTAT = #." */, 31);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
             return;
         }
 
-        int _last1 = nv;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nv;
+        for (i = 1; i <= __last1; i += 1)
         {
             j = 3 * (i - 1);
 
-            var _writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I11,3E26.17)"u8);
-            _writer2.Write(i);
+            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I11,3E26.17)"u8);
+            __writer2.Write(i);
             for (k = 1; k <= 3; k += 1)
             {
-                _writer2.Write(v1[j + k + 5]);
+                __writer2.Write(v1[j + k + 5]);
             }
-            iostat = _writer2.End();
+            iostat = __writer2.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 204048 /* "Write of vertex # failed; IOSTAT = #." */, 37);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+                _SpiceLib.SETMSG(__text + 204048 /* "Write of vertex # failed; IOSTAT = #." */, 37);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
                 return;
             }
         }
 
-        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
-        _writer3.Write(np);
-        iostat = _writer3.End();
+        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
+        __writer3.Write(np);
+        iostat = __writer3.End();
 
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 204088 /* "Write of NP failed; IOSTAT = #." */, 31);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+            _SpiceLib.SETMSG(__text + 204088 /* "Write of NP failed; IOSTAT = #." */, 31);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+            _SpiceLib.SIGERR(__text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
             return;
         }
 
-        int _last3 = np;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = np;
+        for (i = 1; i <= __last3; i += 1)
         {
             j = 3 * (i - 1);
 
-            var _writer4 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,4I10)"u8);
-            _writer4.Write(i);
+            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,4I10)"u8);
+            __writer4.Write(i);
             for (k = 1; k <= 3; k += 1)
             {
-                _writer4.Write(p1[j + k + 5]);
+                __writer4.Write(p1[j + k + 5]);
             }
-            iostat = _writer4.End();
+            iostat = __writer4.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 204120 /* "Write of plate # failed; IOSTAT = #." */, 36);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &i);
-                _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+                _SpiceLib.SETMSG(__text + 204120 /* "Write of plate # failed; IOSTAT = #." */, 36);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &i);
+                _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 204024 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
                 return;
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
+        _SpiceLib.CHKOUT(__text + 203896 /* "ZZPSWRIT" */, 8);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPSWRIT_scoped(int* unit, double* v1, int* p1)
     {
         // ZZPSWRIT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZPSWRIT_core(unit, v1, p1);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

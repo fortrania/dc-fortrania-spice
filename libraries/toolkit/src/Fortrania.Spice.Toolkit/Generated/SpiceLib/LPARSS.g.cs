@@ -328,23 +328,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ispace = 32;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* bchr = _locals;
-        byte* echr = _locals + 1;
+        byte* bchr = __locals;
+        byte* echr = __locals + 1;
         int b = 0;
         int e = 0;
         int eol = 0;
         int n = 0;
         int nmax = 0;
         int valid = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -355,7 +355,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 83784 /* "LPARSS" */, 6);
+            _CHKIN_core(__text + 83784 /* "LPARSS" */, 6);
         }
 
         //
@@ -383,10 +383,10 @@ public unsafe partial class SpiceLib
         //
         // Blank list contains a blank item.  No need to validate.
         //
-        if (IsEqual(list, list_len, _text + 488 /* BLANK = " " */, 1))
+        if (IsEqual(list, list_len, __text + 488 /* BLANK = " " */, 1))
         {
-            SCARDC(Arg(&_i1, 0), set, set_len);
-            INSRTC(_text + 488 /* BLANK = " " */, 1, set, set_len);
+            SCARDC(Arg(&__i1, 0), set, set_len);
+            INSRTC(__text + 488 /* BLANK = " " */, 1, set, set_len);
 
             valid = 1;
         }
@@ -522,7 +522,7 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            Assign(set + (n + 5) * set_len, set_len, _text + 488 /* BLANK = " " */, 1);
+                            Assign(set + (n + 5) * set_len, set_len, __text + 488 /* BLANK = " " */, 1);
                         }
                     }
                     else
@@ -545,12 +545,12 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        INSRTC(_text + 488 /* BLANK = " " */, 1, set, set_len);
+                        INSRTC(__text + 488 /* BLANK = " " */, 1, set, set_len);
                     }
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 83784 /* "LPARSS" */, 6);
+                        _CHKOUT_core(__text + 83784 /* "LPARSS" */, 6);
                         return;
                     }
                 }
@@ -578,7 +578,7 @@ public unsafe partial class SpiceLib
             //
             if (Index(delims, delims_len, list + eol - 1, 1) != 0)
             {
-                INSRTC(_text + 488 /* BLANK = " " */, 1, set, set_len);
+                INSRTC(__text + 488 /* BLANK = " " */, 1, set, set_len);
 
                 //
                 // If INSRTC failed to insert the blank because the set
@@ -588,7 +588,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 83784 /* "LPARSS" */, 6);
+        _CHKOUT_core(__text + 83784 /* "LPARSS" */, 6);
         return;
     }
 
@@ -596,14 +596,14 @@ public unsafe partial class SpiceLib
     private void _LPARSS_scoped(byte* list, int list_len, byte* delims, int delims_len, byte* set, int set_len)
     {
         // LPARSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LPARSS_core(list, list_len, delims, delims_len, set, set_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

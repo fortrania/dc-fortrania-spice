@@ -33,11 +33,11 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPFRP()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* preset = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(8);
+        int* preset = (int*)(__state + 4);
         preset[0] = 8;
-        _state_NSPFRP = _state;
-        return _state;
+        _state_NSPFRP = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -77,15 +77,15 @@ public unsafe partial class InspektMain
     //
     public void NSPFRP(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_NSPFRP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_NSPFRP;
+        if (__state == null)
         {
-            _state = _load_NSPFRP();
+            __state = _load_NSPFRP();
         }
-        int* myid = (int*)(_state + 0);
-        int* preset = (int*)(_state + 4);
-        int _i1 = 0;
+        int* myid = (int*)(__state + 0);
+        int* preset = (int*)(__state + 4);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int myid_value = *myid;
         int preset_value = *preset;
@@ -95,12 +95,12 @@ public unsafe partial class InspektMain
         {
             if (*compnt == 1)
             {
-                FETCHA(Arg(&_i1, -myid_value), compnt, @string, string_len, width);
+                FETCHA(Arg(&__i1, -myid_value), compnt, @string, string_len, width);
                 *width = preset_value;
             }
             else
             {
-                Assign(@string, string_len, _text + 16 /* " " */, 1);
+                Assign(@string, string_len, __text + 16 /* " " */, 1);
                 *width = preset_value;
             }
         }
@@ -109,12 +109,12 @@ public unsafe partial class InspektMain
             if (*compnt == 1)
             {
                 *width = 2;
-                Assign(@string, string_len, _text + 8744 /* ":" */, 1);
+                Assign(@string, string_len, __text + 8744 /* ":" */, 1);
             }
             else
             {
                 *width = 2;
-                Assign(@string, string_len, _text + 16 /* " " */, 1);
+                Assign(@string, string_len, __text + 16 /* " " */, 1);
             }
         }
         else
@@ -131,12 +131,12 @@ public unsafe partial class InspektMain
     //
     public void NSPFRW(int* width)
     {
-        byte* _state = _state_NSPFRP;
-        if (_state == null)
+        byte* __state = _state_NSPFRP;
+        if (__state == null)
         {
-            _state = _load_NSPFRP();
+            __state = _load_NSPFRP();
         }
-        int* preset = (int*)(_state + 4);
+        int* preset = (int*)(__state + 4);
         *preset = *width;
         return;
     }

@@ -169,69 +169,69 @@ public unsafe partial class TSpiceMain
         // DOUBLE PRECISION      XFORM  ( 3, 3 )
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tol = 1E-13;
         const int maxpt = 1000;
         const double tight = 1E-13;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[496];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[496];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1520;
+        byte* __large = _region.Start + 1520;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[48000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[48000];
+            __large = __largeOnStack;
         }
-        byte* abcorr = _locals + 264;
-        byte* fixref = _locals + 274;
-        byte* obsrvr = _locals + 306;
-        byte* source = _locals + 342;
-        byte* target = _locals + 378;
-        byte* title = _locals + 414;
+        byte* abcorr = __locals + 264;
+        byte* fixref = __locals + 274;
+        byte* obsrvr = __locals + 306;
+        byte* source = __locals + 342;
+        byte* target = __locals + 378;
+        byte* title = __locals + 414;
         double a = 0;
         double b = 0;
-        double* badrad = (double*)_locals;
+        double* badrad = (double*)__locals;
         double c = 0;
         double d = 0;
         double et = 0;
-        double* gridpt = (double*)(_locals + 24);
+        double* gridpt = (double*)(__locals + 24);
         double lat = 0;
         double lon = 0;
         double londif = 0;
         double lt = 0;
-        double* obspos = (double*)(_locals + 48);
+        double* obspos = (double*)(__locals + 48);
         double prvlon = 0;
         double r = 0;
-        double* radii = (double*)(_locals + 72);
+        double* radii = (double*)(__locals + 72);
         double radius = 0;
-        double* sradii = (double*)(_locals + 96);
-        double* srcpos = (double*)(_locals + 120);
-        double* trans = (double*)(_locals + 144);
+        double* sradii = (double*)(__locals + 96);
+        double* srcpos = (double*)(__locals + 120);
+        double* trans = (double*)(__locals + 144);
         double trgepc = 0;
-        double* trgpos = (double*)(_locals + 216);
-        double* trmgrd = (double*)_large;
+        double* trgpos = (double*)(__locals + 216);
+        double* trmgrd = (double*)__large;
         double xdiff = 0;
-        double* xgrid = (double*)(_large + 24000);
-        double* xobsps = (double*)(_locals + 240);
+        double* xgrid = (double*)(__large + 24000);
+        double* xobsps = (double*)(__locals + 240);
         int handle = 0;
         int i = 0;
         int n = 0;
         int npts = 0;
         int umbral = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
-        double _d4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
+        double __d4 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 401856 /* "F_TERM" */, 6);
+        _TestUtil.TOPEN(__text + 401856 /* "F_TERM" */, 6);
 
         // ******************************************************************
         //
@@ -242,11 +242,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 401864 /* "ZZEDTERM: Spherical target, D/R = 2, on z-axis, umbral case" */, 59);
+        _TestUtil.TCASE(__text + 401864 /* "ZZEDTERM: Spherical target, D/R = 2, on z-axis, umbral case" */, 59);
 
         d = 2000000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &d, srcpos);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &d, srcpos);
 
         a = 10000.0;
         b = a;
@@ -256,8 +256,8 @@ public unsafe partial class TSpiceMain
 
         npts = 360;
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
@@ -265,11 +265,11 @@ public unsafe partial class TSpiceMain
         umbral = 1;
         prvlon = 0.0;
 
-        int _last1 = npts;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = npts;
+        for (i = 1; i <= __last1; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             //
             // Check that the grid point is a tangency point of
@@ -288,7 +288,7 @@ public unsafe partial class TSpiceMain
             //
             if (i == 1)
             {
-                _SpiceLib.TWOVEC(srcpos, Arg(&_i1, 3), &trmgrd[0], Arg(&_i2, 1), trans);
+                _SpiceLib.TWOVEC(srcpos, Arg(&__i1, 3), &trmgrd[0], Arg(&__i2, 1), trans);
             }
 
             _SpiceLib.MXV(trans, &trmgrd[i * 3 - 3], gridpt);
@@ -313,13 +313,13 @@ public unsafe partial class TSpiceMain
                     xdiff = xdiff - _SpiceLib.TWOPI();
                 }
 
-                _TestUtil._CHCKSD_core(_text + 401952 /* "ABS(XDIFF)" */, 10, Arg(&_d1, Math.Abs(xdiff)), _text + 3432 /* "~" */, 1, Arg(&_d2, _SpiceLib.TWOPI() / npts), Arg(&_d3, tol), ok);
+                _TestUtil._CHCKSD_core(__text + 401952 /* "ABS(XDIFF)" */, 10, Arg(&__d1, Math.Abs(xdiff)), __text + 3432 /* "~" */, 1, Arg(&__d2, _SpiceLib.TWOPI() / npts), Arg(&__d3, tol), ok);
             }
             else if (i > 2)
             {
                 londif = lon - prvlon;
 
-                _TestUtil._CHCKSD_core(_text + 401968 /* "LONDIF" */, 6, &londif, _text + 3432 /* "~" */, 1, &xdiff, Arg(&_d1, tol), ok);
+                _TestUtil._CHCKSD_core(__text + 401968 /* "LONDIF" */, 6, &londif, __text + 3432 /* "~" */, 1, &xdiff, Arg(&__d1, tol), ok);
             }
 
             // WRITE (*,*) RADIUS,LON*DPR(), LAT*DPR()
@@ -330,11 +330,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 401976 /* "ZZEDTERM: Spherical target, D/R = 2, on z-axis, penumbral case" */, 62);
+        _TestUtil.TCASE(__text + 401976 /* "ZZEDTERM: Spherical target, D/R = 2, on z-axis, penumbral case" */, 62);
 
         d = 2000000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &d, srcpos);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &d, srcpos);
 
         a = 10000.0;
         b = a;
@@ -344,19 +344,19 @@ public unsafe partial class TSpiceMain
 
         npts = 6;
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
         umbral = 0;
 
-        int _last2 = npts;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = npts;
+        for (i = 1; i <= __last2; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
 
@@ -366,11 +366,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402056 /* "ZZEDTERM: Slightly prolate target, D/R = 2, on z-axis" */, 53);
+        _TestUtil.TCASE(__text + 402056 /* "ZZEDTERM: Slightly prolate target, D/R = 2, on z-axis" */, 53);
 
         d = 2000000.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), &d, srcpos);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &d, srcpos);
 
         a = 10000.0;
         b = a - 1000.0;
@@ -381,14 +381,14 @@ public unsafe partial class TSpiceMain
         npts = maxpt;
         umbral = 1;
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        int _last3 = npts;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = npts;
+        for (i = 1; i <= __last3; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -396,11 +396,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402112 /* "ZZEDTERM: Geometry comparable to Sun-Earth, umbral case" */, 55);
+        _TestUtil.TCASE(__text + 402112 /* "ZZEDTERM: Geometry comparable to Sun-Earth, umbral case" */, 55);
 
         d = 150000000.0;
 
-        _SpiceLib.VPACK(&d, Arg(&_d1, 0.0), Arg(&_d2, 0.0), srcpos);
+        _SpiceLib.VPACK(&d, Arg(&__d1, 0.0), Arg(&__d2, 0.0), srcpos);
 
         a = 6378.0;
         b = a;
@@ -410,19 +410,19 @@ public unsafe partial class TSpiceMain
 
         npts = 360;
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
         umbral = 1;
 
-        int _last4 = npts;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = npts;
+        for (i = 1; i <= __last4; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -430,11 +430,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402168 /* "ZZEDTERM: Geometry comparable to Sun-Earth, penumbral case" */, 58);
+        _TestUtil.TCASE(__text + 402168 /* "ZZEDTERM: Geometry comparable to Sun-Earth, penumbral case" */, 58);
 
         d = 150000000.0;
 
-        _SpiceLib.VPACK(&d, Arg(&_d1, 0.0), Arg(&_d2, 0.0), srcpos);
+        _SpiceLib.VPACK(&d, Arg(&__d1, 0.0), Arg(&__d2, 0.0), srcpos);
 
         a = 6378.0;
         b = a;
@@ -445,17 +445,17 @@ public unsafe partial class TSpiceMain
         npts = 360;
         umbral = 0;
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
-        int _last5 = npts;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = npts;
+        for (i = 1; i <= __last5; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -463,11 +463,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402232 /* "ZZEDTERM: Source and target have equal size, umbral case" */, 56);
+        _TestUtil.TCASE(__text + 402232 /* "ZZEDTERM: Source and target have equal size, umbral case" */, 56);
 
         d = 150000000.0;
 
-        _SpiceLib.VPACK(&d, Arg(&_d1, 0.0), Arg(&_d2, 0.0), srcpos);
+        _SpiceLib.VPACK(&d, Arg(&__d1, 0.0), Arg(&__d2, 0.0), srcpos);
 
         a = 6378.0;
         b = a;
@@ -478,17 +478,17 @@ public unsafe partial class TSpiceMain
         npts = 360;
         umbral = 1;
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
-        int _last6 = npts;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = npts;
+        for (i = 1; i <= __last6; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -496,11 +496,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402296 /* "ZZEDTERM: Source and target have equal size, penumbral case" */, 59);
+        _TestUtil.TCASE(__text + 402296 /* "ZZEDTERM: Source and target have equal size, penumbral case" */, 59);
 
         d = 150000000.0;
 
-        _SpiceLib.VPACK(&d, Arg(&_d1, 0.0), Arg(&_d2, 0.0), srcpos);
+        _SpiceLib.VPACK(&d, Arg(&__d1, 0.0), Arg(&__d2, 0.0), srcpos);
 
         a = 6378.0;
         b = a;
@@ -511,17 +511,17 @@ public unsafe partial class TSpiceMain
         npts = 360;
         umbral = 0;
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
-        int _last7 = npts;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = npts;
+        for (i = 1; i <= __last7; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -529,11 +529,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402360 /* "ZZEDTERM: Source is smaller than target, umbral case" */, 52);
+        _TestUtil.TCASE(__text + 402360 /* "ZZEDTERM: Source is smaller than target, umbral case" */, 52);
 
         d = 150000000.0;
 
-        _SpiceLib.VPACK(&d, Arg(&_d1, 0.0), Arg(&_d2, 0.0), srcpos);
+        _SpiceLib.VPACK(&d, Arg(&__d1, 0.0), Arg(&__d2, 0.0), srcpos);
 
         a = 6378.0;
         b = a;
@@ -544,17 +544,17 @@ public unsafe partial class TSpiceMain
         npts = 360;
         umbral = 1;
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
-        int _last8 = npts;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = npts;
+        for (i = 1; i <= __last8; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -562,11 +562,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402416 /* "ZZEDTERM: Source is smaller than target, penumbral case" */, 55);
+        _TestUtil.TCASE(__text + 402416 /* "ZZEDTERM: Source is smaller than target, penumbral case" */, 55);
 
         d = 150000000.0;
 
-        _SpiceLib.VPACK(&d, Arg(&_d1, 0.0), Arg(&_d2, 0.0), srcpos);
+        _SpiceLib.VPACK(&d, Arg(&__d1, 0.0), Arg(&__d2, 0.0), srcpos);
 
         a = 6378.0;
         b = a;
@@ -577,17 +577,17 @@ public unsafe partial class TSpiceMain
         npts = 360;
         umbral = 1;
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Make sure each point found is a terminator point.
         //
-        int _last9 = npts;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = npts;
+        for (i = 1; i <= __last9; i += 1)
         {
-            Assign(title, 80, _text + 401936 /* "Point *," */, 8);
-            _SpiceLib.REPMI(title, 80, _text + 84000 /* "*" */, 1, &i, title, 80);
+            Assign(title, 80, __text + 401936 /* "Point *," */, 8);
+            _SpiceLib.REPMI(title, 80, __text + 84000 /* "*" */, 1, &i, title, 80);
 
             _T_ETERM_core(title, 80, &umbral, srcpos, &r, &a, &b, &c, &trmgrd[i * 3 - 3], ok);
         }
@@ -601,57 +601,57 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402472 /* "ZZEDTERM: Bad terminator type." */, 30);
+        _TestUtil.TCASE(__text + 402472 /* "ZZEDTERM: Bad terminator type." */, 30);
 
-        _SpiceLib.ZZEDTERM(_text + 402504 /* "PNUMBRAL" */, 8, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _SpiceLib.ZZEDTERM(__text + 402504 /* "PNUMBRAL" */, 8, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402520 /* "ZZEDTERM: Bad grid size" */, 23);
+        _TestUtil.TCASE(__text + 402520 /* "ZZEDTERM: Bad grid size" */, 23);
 
         npts = 0;
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402544 /* "ZZEDTERM: Bad ellipsoid axis" */, 28);
+        _TestUtil.TCASE(__text + 402544 /* "ZZEDTERM: Bad ellipsoid axis" */, 28);
 
         npts = 4;
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, Arg(&_d1, 0.0), &b, &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, Arg(&__d1, 0.0), &b, &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, Arg(&_d1, 0.0), &c, &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, Arg(&__d1, 0.0), &c, &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, &b, Arg(&_d1, 0.0), &r, srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, &b, Arg(&__d1, 0.0), &r, srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402576 /* "ZZEDTERM: Bad light source radius" */, 33);
+        _TestUtil.TCASE(__text + 402576 /* "ZZEDTERM: Bad light source radius" */, 33);
 
         npts = 4;
 
-        _SpiceLib.ZZEDTERM(_text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, Arg(&_d1, 0.0), srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
+        _SpiceLib.ZZEDTERM(__text + 402040 /* "PENUMBRAL" */, 9, &a, &b, &c, Arg(&__d1, 0.0), srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 75872 /* "SPICE(INVALIDRADIUS)" */, 20, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402616 /* "ZZEDTERM: Light source and target are too close" */, 47);
+        _TestUtil.TCASE(__text + 402616 /* "ZZEDTERM: Light source and target are too close" */, 47);
 
         npts = 4;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), srcpos);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), srcpos);
 
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, Arg(&_d1, 2.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), Arg(&_d4, 1.5), srcpos, &npts, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 402664 /* "SPICE(OBJECTSTOOCLOSE)" */, 22, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, Arg(&__d1, 2.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), Arg(&__d4, 1.5), srcpos, &npts, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 402664 /* "SPICE(OBJECTSTOOCLOSE)" */, 22, ok);
 
         // ******************************************************************
         //
@@ -662,46 +662,46 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402688 /* "EDTERM: setup: create and load kernels." */, 39);
+        _TestUtil.TCASE(__text + 402688 /* "EDTERM: setup: create and load kernels." */, 39);
 
         //
         // We'll need a generic test PCK and an SPK file.
         //
-        _TestUtil.TSTPCK(_text + 402728 /* PCK = "edterm.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 1));
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTPCK(__text + 402728 /* PCK = "edterm.tpc" */, 10, Arg(&__i1, 1), Arg(&__i2, 1));
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 402744 /* SPK = "edterm.bsp" */, 10, Arg(&_i1, 1), &handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._TSTSPK_core(__text + 402744 /* SPK = "edterm.bsp" */, 10, Arg(&__i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402760 /* "EDTERM: observer = moon, target = earth, source = sun. Umbral case." */, 67);
+        _TestUtil.TCASE(__text + 402760 /* "EDTERM: observer = moon, target = earth, source = sun. Umbral case." */, 67);
 
         et = 100000000.0;
 
-        Assign(abcorr, 10, _text + 141632 /* "LT+S" */, 4);
-        Assign(obsrvr, 36, _text + 368776 /* "Moon" */, 4);
-        Assign(target, 36, _text + 5728 /* "399" */, 3);
-        Assign(source, 36, _text + 189984 /* "10" */, 2);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 10, __text + 141632 /* "LT+S" */, 4);
+        Assign(obsrvr, 36, __text + 368776 /* "Moon" */, 4);
+        Assign(target, 36, __text + 5728 /* "399" */, 3);
+        Assign(source, 36, __text + 189984 /* "10" */, 2);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         npts = 3;
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the observer-target vector and one-way light time
         // so we can check OBSPOS and TRGEPC.
         //
         _SpiceLib.SPKPOS(target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, trgpos, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 236264 /* "TRGEPC" */, 6, &trgepc, _text + 3440 /* "~/" */, 2, Arg(&_d1, et - lt), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 236264 /* "TRGEPC" */, 6, &trgepc, __text + 3440 /* "~/" */, 2, Arg(&__d1, et - lt), Arg(&__d2, tight), ok);
 
         _SpiceLib.VMINUS(trgpos, xobsps);
 
-        _TestUtil._CHCKAD_core(_text + 370600 /* "OBSPOS" */, 6, obspos, _text + 3584 /* "~~/" */, 3, xobsps, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 370600 /* "OBSPOS" */, 6, obspos, __text + 3584 /* "~~/" */, 3, xobsps, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // In order the check the terminator points, we'll need
@@ -709,19 +709,19 @@ public unsafe partial class TSpiceMain
         // frame at TRGEPC.
         //
         _SpiceLib.SPKPOS(source, 36, &trgepc, fixref, 32, abcorr, 10, target, 36, srcpos, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Fetch the target radii.
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Fetch the source radii.
         //
-        _SpiceLib.BODVRD(source, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, sradii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(source, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, sradii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         r = sradii[0];
 
@@ -729,47 +729,47 @@ public unsafe partial class TSpiceMain
         // Get the expected terminator grid from ZZEDTERM. We
         // rely on ZZEDTERM to work correctly here.
         //
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &radii[0], &radii[1], &radii[2], &r, srcpos, &npts, xgrid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &radii[0], &radii[1], &radii[2], &r, srcpos, &npts, xgrid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the terminator points.
         //
-        int _last10 = npts;
-        for (i = 1; i <= _last10; i += 1)
+        int __last10 = npts;
+        for (i = 1; i <= __last10; i += 1)
         {
-            _TestUtil._CHCKAD_core(_text + 402832 /* "TRMPTS" */, 6, &trmgrd[i * 3 - 3], _text + 3584 /* "~~/" */, 3, &xgrid[i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 402832 /* "TRMPTS" */, 6, &trmgrd[i * 3 - 3], __text + 3584 /* "~~/" */, 3, &xgrid[i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402840 /* "EDTERM: observer = earth, target = earth, source = sun. Umbral case." */, 68);
+        _TestUtil.TCASE(__text + 402840 /* "EDTERM: observer = earth, target = earth, source = sun. Umbral case." */, 68);
 
         et = 100000000.0;
 
-        Assign(abcorr, 10, _text + 141632 /* "LT+S" */, 4);
-        Assign(obsrvr, 36, _text + 6032 /* "Earth" */, 5);
-        Assign(target, 36, _text + 5728 /* "399" */, 3);
-        Assign(source, 36, _text + 189984 /* "10" */, 2);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 10, __text + 141632 /* "LT+S" */, 4);
+        Assign(obsrvr, 36, __text + 6032 /* "Earth" */, 5);
+        Assign(target, 36, __text + 5728 /* "399" */, 3);
+        Assign(source, 36, __text + 189984 /* "10" */, 2);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         npts = 3;
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the observer-target vector and one-way light time
         // so we can check OBSPOS and TRGEPC.
         //
         _SpiceLib.SPKPOS(target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, trgpos, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 236264 /* "TRGEPC" */, 6, &trgepc, _text + 3440 /* "~/" */, 2, Arg(&_d1, et - lt), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 236264 /* "TRGEPC" */, 6, &trgepc, __text + 3440 /* "~/" */, 2, Arg(&__d1, et - lt), Arg(&__d2, tight), ok);
 
         _SpiceLib.VMINUS(trgpos, xobsps);
 
-        _TestUtil._CHCKAD_core(_text + 370600 /* "OBSPOS" */, 6, obspos, _text + 3584 /* "~~/" */, 3, xobsps, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 370600 /* "OBSPOS" */, 6, obspos, __text + 3584 /* "~~/" */, 3, xobsps, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // In order the check the terminator points, we'll need
@@ -777,19 +777,19 @@ public unsafe partial class TSpiceMain
         // frame at TRGEPC.
         //
         _SpiceLib.SPKPOS(source, 36, &trgepc, fixref, 32, abcorr, 10, target, 36, srcpos, &lt);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Fetch the target radii.
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Fetch the source radii.
         //
-        _SpiceLib.BODVRD(source, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, sradii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(source, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, sradii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         r = sradii[0];
 
@@ -797,16 +797,16 @@ public unsafe partial class TSpiceMain
         // Get the expected terminator grid from ZZEDTERM. We
         // rely on ZZEDTERM to work correctly here.
         //
-        _SpiceLib.ZZEDTERM(_text + 401928 /* "UMBRAL" */, 6, &radii[0], &radii[1], &radii[2], &r, srcpos, &npts, xgrid);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZEDTERM(__text + 401928 /* "UMBRAL" */, 6, &radii[0], &radii[1], &radii[2], &r, srcpos, &npts, xgrid);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the terminator points.
         //
-        int _last11 = npts;
-        for (i = 1; i <= _last11; i += 1)
+        int __last11 = npts;
+        for (i = 1; i <= __last11; i += 1)
         {
-            _TestUtil._CHCKAD_core(_text + 402832 /* "TRMPTS" */, 6, &trmgrd[i * 3 - 3], _text + 3584 /* "~~/" */, 3, &xgrid[i * 3 - 3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil._CHCKAD_core(__text + 402832 /* "TRMPTS" */, 6, &trmgrd[i * 3 - 3], __text + 3584 /* "~~/" */, 3, &xgrid[i * 3 - 3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //
@@ -818,65 +818,65 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402912 /* "EDTERM: No frame name definition." */, 33);
+        _TestUtil.TCASE(__text + 402912 /* "EDTERM: No frame name definition." */, 33);
 
         et = 100000000.0;
 
-        Assign(abcorr, 10, _text + 141632 /* "LT+S" */, 4);
-        Assign(obsrvr, 36, _text + 368776 /* "Moon" */, 4);
-        Assign(target, 36, _text + 5728 /* "399" */, 3);
-        Assign(source, 36, _text + 189984 /* "10" */, 2);
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 10, __text + 141632 /* "LT+S" */, 4);
+        Assign(obsrvr, 36, __text + 368776 /* "Moon" */, 4);
+        Assign(target, 36, __text + 5728 /* "399" */, 3);
+        Assign(source, 36, __text + 189984 /* "10" */, 2);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         npts = 3;
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, _text + 102184 /* "X" */, 1, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, __text + 102184 /* "X" */, 1, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 402952 /* "EDTERM: No target name definition." */, 34);
+        _TestUtil.TCASE(__text + 402952 /* "EDTERM: No target name definition." */, 34);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, _text + 102184 /* "X" */, 1, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 402992 /* "EDTERM: Target frame not centered at target." */, 44);
-
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, _text /* "J2000" */, 5, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 403040 /* "SPICE(INVALIDFIXREF)" */, 20, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, __text + 102184 /* "X" */, 1, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403064 /* "EDTERM: Bad terminator type." */, 28);
+        _TestUtil.TCASE(__text + 402992 /* "EDTERM: Target frame not centered at target." */, 44);
 
-        _SpiceLib.EDTERM(_text + 403096 /* "UMB" */, 3, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 403104 /* "EDTERM: NPTS is non-positive" */, 28);
-
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
-
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, -1), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, __text /* "J2000" */, 5, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 403040 /* "SPICE(INVALIDFIXREF)" */, 20, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403136 /* "EDTERM: target semi-axis length non-positive" */, 44);
+        _TestUtil.TCASE(__text + 403064 /* "EDTERM: Bad terminator type." */, 28);
+
+        _SpiceLib.EDTERM(__text + 403096 /* "UMB" */, 3, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 403104 /* "EDTERM: NPTS is non-positive" */, 28);
+
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, -1), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 403136 /* "EDTERM: target semi-axis length non-positive" */, 44);
 
         //
         // Fetch the target radii.
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create bad radii for the target and store these
@@ -886,28 +886,28 @@ public unsafe partial class TSpiceMain
 
         badrad[0] = 0.0;
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Restore good radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403184 /* "EDTERM: source semi-axis length non-positive" */, 44);
+        _TestUtil.TCASE(__text + 403184 /* "EDTERM: source semi-axis length non-positive" */, 44);
 
         //
         // Fetch the source radii.
         //
-        _SpiceLib.BODVRD(source, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, sradii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(source, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, sradii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create bad radii for the target and store these
@@ -917,136 +917,136 @@ public unsafe partial class TSpiceMain
 
         badrad[0] = 0.0;
 
-        _SpiceLib.PDPOOL(_text + 403232 /* "BODY10_RADII" */, 12, Arg(&_i1, 3), badrad);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 403232 /* "BODY10_RADII" */, 12, Arg(&__i1, 3), badrad);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         //
         // Restore good radii.
         //
-        _SpiceLib.PDPOOL(_text + 403232 /* "BODY10_RADII" */, 12, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 403232 /* "BODY10_RADII" */, 12, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403248 /* "EDTERM: target radius count != 3" */, 32);
+        _TestUtil.TCASE(__text + 403248 /* "EDTERM: target radius count != 3" */, 32);
 
         //
         // Fetch the target radii.
         //
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set the radius count to 1.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Set the radius count to 4.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Restore good radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403288 /* "EDTERM: source radius count != 3" */, 32);
+        _TestUtil.TCASE(__text + 403288 /* "EDTERM: source radius count != 3" */, 32);
 
         //
         // Fetch the source radii.
         //
-        _SpiceLib.BODVRD(source, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(source, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set the radius count to 1.
         //
-        _SpiceLib.PDPOOL(_text + 403232 /* "BODY10_RADII" */, 12, Arg(&_i1, 1), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 403232 /* "BODY10_RADII" */, 12, Arg(&__i1, 1), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Set the radius count to 4.
         //
-        _SpiceLib.PDPOOL(_text + 403232 /* "BODY10_RADII" */, 12, Arg(&_i1, 1), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 403232 /* "BODY10_RADII" */, 12, Arg(&__i1, 1), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&_i1, 0), &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, Arg(&__i1, 0), &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Restore good radii.
         //
-        _SpiceLib.PDPOOL(_text + 403232 /* "BODY10_RADII" */, 12, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 403232 /* "BODY10_RADII" */, 12, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403328 /* "EDTERM: source is too close to target" */, 37);
+        _TestUtil.TCASE(__text + 403328 /* "EDTERM: source is too close to target" */, 37);
 
         //
         // Fetch the source radii.
         //
-        _SpiceLib.BODVRD(source, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(source, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Set the target radii to some awfully large values.
         //
-        _SpiceLib.VSCL(Arg(&_d1, 1000000.0), radii, badrad);
+        _SpiceLib.VSCL(Arg(&__d1, 1000000.0), radii, badrad);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), badrad);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 402664 /* "SPICE(OBJECTSTOOCLOSE)" */, 22, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 402664 /* "SPICE(OBJECTSTOOCLOSE)" */, 22, ok);
 
         //
         // Restore good radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403368 /* "EDTERM: SPK lookup failure." */, 27);
+        _TestUtil.TCASE(__text + 403368 /* "EDTERM: SPK lookup failure." */, 27);
 
         et = 1000000000.0;
 
-        _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _SpiceLib.EDTERM(__text + 401928 /* "UMBRAL" */, 6, source, 36, target, 36, &et, fixref, 32, abcorr, 10, obsrvr, 36, &npts, &trgepc, obspos, trmgrd);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 403400 /* "EDTERM: clean up: unload and delete kernels." */, 44);
+        _TestUtil.TCASE(__text + 403400 /* "EDTERM: clean up: unload and delete kernels." */, 44);
 
         _SpiceLib.SPKUEF(&handle);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 402744 /* SPK = "edterm.bsp" */, 10);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 402744 /* SPK = "edterm.bsp" */, 10);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -1056,14 +1056,14 @@ public unsafe partial class TSpiceMain
     private void _F_TERM_scoped(int* ok)
     {
         // F_TERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TERM_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

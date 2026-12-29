@@ -247,7 +247,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int handle = 0;
         int iostat = 0;
 
@@ -260,7 +260,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 108432 /* "SPCB2T" */, 6);
+            CHKIN(__text + 108432 /* "SPCB2T" */, 6);
         }
 
         //
@@ -272,17 +272,17 @@ public unsafe partial class SpiceLib
         //
         // Next, write the begin comments marker.
         //
-        var _writer1 = _io.BeginListWrite(ProgramUnits.SPCB2T.Value, *unit);
-        _writer1.Write(_text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginListWrite(ProgramUnits.SPCB2T.Value, *unit);
+        __writer1.Write(__text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25);
+        iostat = __writer1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 108472 /* "Error writing the begin comments marker to the text file named FNM.  IOSTAT = #." */, 80);
-            ERRFNM(_text + 108560 /* "FNM" */, 3, unit);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            CHKOUT(_text + 108432 /* "SPCB2T" */, 6);
+            SETMSG(__text + 108472 /* "Error writing the begin comments marker to the text file named FNM.  IOSTAT = #." */, 80);
+            ERRFNM(__text + 108560 /* "FNM" */, 3, unit);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            CHKOUT(__text + 108432 /* "SPCB2T" */, 6);
             return;
         }
 
@@ -300,21 +300,21 @@ public unsafe partial class SpiceLib
         //
         // Finally, write the end comments marker.
         //
-        var _writer2 = _io.BeginListWrite(ProgramUnits.SPCB2T.Value, *unit);
-        _writer2.Write(_text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginListWrite(ProgramUnits.SPCB2T.Value, *unit);
+        __writer2.Write(__text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 108592 /* "Error writing the end comments marker to the text file named FNM.  IOSTAT = #." */, 78);
-            ERRFNM(_text + 108560 /* "FNM" */, 3, unit);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-            CHKOUT(_text + 108432 /* "SPCB2T" */, 6);
+            SETMSG(__text + 108592 /* "Error writing the end comments marker to the text file named FNM.  IOSTAT = #." */, 78);
+            ERRFNM(__text + 108560 /* "FNM" */, 3, unit);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+            CHKOUT(__text + 108432 /* "SPCB2T" */, 6);
             return;
         }
 
-        CHKOUT(_text + 108432 /* "SPCB2T" */, 6);
+        CHKOUT(__text + 108432 /* "SPCB2T" */, 6);
         return;
     }
 
@@ -322,14 +322,14 @@ public unsafe partial class SpiceLib
     private void _SPCB2T_scoped(byte* binary, int binary_len, int* unit)
     {
         // SPCB2T called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCB2T_core(binary, binary_len, unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

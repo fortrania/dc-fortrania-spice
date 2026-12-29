@@ -207,14 +207,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 80;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[400];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[400];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
+        double* data = (double*)__locals;
         double init = 0;
         double intlen = 0;
         int recsiz = 0;
@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
         int remain = 0;
         int addr = 0;
         int move = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 119600 /* "SPKS02" */, 6);
+            _CHKIN_core(__text + 119600 /* "SPKS02" */, 6);
         }
 
         //
@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
         // located at the end of the segment, along with the size of each
         // logical record and the total number of records.
         //
-        DAFGDA(handle, Arg(&_i1, *eaddr - 3), eaddr, data);
+        DAFGDA(handle, Arg(&__i1, *eaddr - 3), eaddr, data);
 
         init = data[0];
         intlen = data[1];
@@ -277,7 +277,7 @@ public unsafe partial class SpiceLib
 
         while (remain > 0)
         {
-            DAFGDA(handle, &addr, Arg(&_i1, addr + move - 1), data);
+            DAFGDA(handle, &addr, Arg(&__i1, addr + move - 1), data);
             DAFADA(data, &move);
             remain = remain - move;
             addr = addr + move;
@@ -302,9 +302,9 @@ public unsafe partial class SpiceLib
         data[1] = intlen;
         data[2] = (double)recsiz;
         data[3] = (double)nrec;
-        DAFADA(data, Arg(&_i1, 4));
+        DAFADA(data, Arg(&__i1, 4));
 
-        _CHKOUT_core(_text + 119600 /* "SPKS02" */, 6);
+        _CHKOUT_core(__text + 119600 /* "SPKS02" */, 6);
         return;
     }
 
@@ -312,14 +312,14 @@ public unsafe partial class SpiceLib
     private void _SPKS02_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS02_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

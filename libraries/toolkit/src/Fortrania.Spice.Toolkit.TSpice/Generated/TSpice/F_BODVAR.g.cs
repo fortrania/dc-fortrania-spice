@@ -94,119 +94,119 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-14;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[544];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[544];
+            __locals = __onStack;
         }
-        byte* cvals = _locals + 48;
-        byte* pck = _locals + 288;
-        double* radii = (double*)_locals;
-        double* xradii = (double*)(_locals + 24);
+        byte* cvals = __locals + 48;
+        byte* pck = __locals + 288;
+        double* radii = (double*)__locals;
+        double* xradii = (double*)(__locals + 24);
         int n = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 11712 /* "F_BODVAR" */, 8);
+        _TestUtil.TOPEN(__text + 11712 /* "F_BODVAR" */, 8);
 
-        _TestUtil.TCASE(_text + 11728 /* "Setup:  create full text PCK file." */, 34);
+        _TestUtil.TCASE(__text + 11728 /* "Setup:  create full text PCK file." */, 34);
 
-        Assign(pck, 255, _text + 11768 /* "test_0008.tpc" */, 13);
+        Assign(pck, 255, __text + 11768 /* "test_0008.tpc" */, 13);
 
         //
         // Create the PCK file, load it, and delete it.
         //
-        _TestUtil._T_PCK08_core(pck, 255, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(pck, 255, Arg(&__i1, 1), Arg(&__i2, 0));
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Get the radii of the earth from the kernel pool using
         // BODVRD.
         //
-        _TestUtil.TCASE(_text + 11784 /* "Look up earth radii using BODVRD" */, 32);
+        _TestUtil.TCASE(__text + 11784 /* "Look up earth radii using BODVRD" */, 32);
 
-        _SpiceLib.VPACK(Arg(&_d1, 6378.14), Arg(&_d2, 6378.14), Arg(&_d3, 6356.75), xradii);
+        _SpiceLib.VPACK(Arg(&__d1, 6378.14), Arg(&__d2, 6378.14), Arg(&__d3, 6356.75), xradii);
 
-        _SpiceLib.BODVRD(_text + 5064 /* "EARTH" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
+        _SpiceLib.BODVRD(__text + 5064 /* "EARTH" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 11832 /* "radii count" */, 11, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 11832 /* "radii count" */, 11, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 11848 /* "Earth radii" */, 11, radii, _text + 3432 /* "~" */, 1, xradii, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 11848 /* "Earth radii" */, 11, radii, __text + 3432 /* "~" */, 1, xradii, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 11864 /* "Look up earth radii using BODVRD.  Name = 399" */, 45);
+        _TestUtil.TCASE(__text + 11864 /* "Look up earth radii using BODVRD.  Name = 399" */, 45);
 
-        _SpiceLib.VPACK(Arg(&_d1, 6378.14), Arg(&_d2, 6378.14), Arg(&_d3, 6356.75), xradii);
+        _SpiceLib.VPACK(Arg(&__d1, 6378.14), Arg(&__d2, 6378.14), Arg(&__d3, 6356.75), xradii);
 
-        _SpiceLib.BODVRD(_text + 5728 /* "399" */, 3, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
+        _SpiceLib.BODVRD(__text + 5728 /* "399" */, 3, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 11832 /* "radii count" */, 11, &n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 11832 /* "radii count" */, 11, &n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 11848 /* "Earth radii" */, 11, radii, _text + 3432 /* "~" */, 1, xradii, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 11848 /* "Earth radii" */, 11, radii, __text + 3432 /* "~" */, 1, xradii, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
         //
         // Error cases for BODVRD:
         //
-        _TestUtil.TCASE(_text + 11912 /* "Output array too small" */, 22);
+        _TestUtil.TCASE(__text + 11912 /* "Output array too small" */, 22);
 
-        _SpiceLib.BODVRD(_text + 5064 /* "EARTH" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 2), &n, radii);
+        _SpiceLib.BODVRD(__text + 5064 /* "EARTH" */, 5, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 2), &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
 
-        _TestUtil.TCASE(_text + 11936 /* "Data type mismatch" */, 18);
+        _TestUtil.TCASE(__text + 11936 /* "Data type mismatch" */, 18);
 
-        Assign(cvals, 80, _text + 1832 /* "A" */, 1);
-        Assign(cvals + 1 * 80, 80, _text + 11960 /* "B" */, 1);
-        Assign(cvals + 2 * 80, 80, _text + 3416 /* "C" */, 1);
+        Assign(cvals, 80, __text + 1832 /* "A" */, 1);
+        Assign(cvals + 1 * 80, 80, __text + 11960 /* "B" */, 1);
+        Assign(cvals + 2 * 80, 80, __text + 3416 /* "C" */, 1);
 
-        _SpiceLib.PCPOOL(_text + 11968 /* "BODY399_SYMBOLIC_RADII" */, 22, Arg(&_i1, 3), cvals, 80);
+        _SpiceLib.PCPOOL(__text + 11968 /* "BODY399_SYMBOLIC_RADII" */, 22, Arg(&__i1, 3), cvals, 80);
 
-        _SpiceLib.BODVRD(_text + 5064 /* "EARTH" */, 5, _text + 11992 /* "SYMBOLIC_RADII" */, 14, Arg(&_i1, 3), &n, radii);
+        _SpiceLib.BODVRD(__text + 5064 /* "EARTH" */, 5, __text + 11992 /* "SYMBOLIC_RADII" */, 14, Arg(&__i1, 3), &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 12008 /* "SPICE(TYPEMISMATCH)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 12008 /* "SPICE(TYPEMISMATCH)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 12032 /* "Variable not present" */, 20);
+        _TestUtil.TCASE(__text + 12032 /* "Variable not present" */, 20);
 
-        _SpiceLib.BODVRD(_text + 5064 /* "EARTH" */, 5, _text + 12056 /* "radii" */, 5, Arg(&_i1, 2), &n, radii);
+        _SpiceLib.BODVRD(__text + 5064 /* "EARTH" */, 5, __text + 12056 /* "radii" */, 5, Arg(&__i1, 2), &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil.TCASE(_text + 12064 /* "Body name not associated with code" */, 34);
+        _TestUtil.TCASE(__text + 12064 /* "Body name not associated with code" */, 34);
 
-        _SpiceLib.BODVRD(_text + 5376 /* "XYZ" */, 3, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 2), &n, radii);
+        _SpiceLib.BODVRD(__text + 5376 /* "XYZ" */, 3, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 2), &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 12104 /* "SPICE(NOTRANSLATION)" */, 20, ok);
 
         //
         // Try again with BODVAR.
         //
-        _TestUtil.TCASE(_text + 12128 /* "Look up earth radii using BODVAR" */, 32);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), radii);
+        _TestUtil.TCASE(__text + 12128 /* "Look up earth radii using BODVAR" */, 32);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), radii);
 
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 11824 /* "RADII" */, 5, &n, radii);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 11824 /* "RADII" */, 5, &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKAD_core(_text + 11848 /* "Earth radii" */, 11, radii, _text + 3432 /* "~" */, 1, xradii, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 11848 /* "Earth radii" */, 11, radii, __text + 3432 /* "~" */, 1, xradii, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 12032 /* "Variable not present" */, 20);
+        _TestUtil.TCASE(__text + 12032 /* "Variable not present" */, 20);
 
-        _SpiceLib.BODVAR(Arg(&_i1, 399), _text + 12056 /* "radii" */, 5, &n, radii);
+        _SpiceLib.BODVAR(Arg(&__i1, 399), __text + 12056 /* "radii" */, 5, &n, radii);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
         _TestUtil.T_SUCCESS(ok);
     }
@@ -215,14 +215,14 @@ public unsafe partial class TSpiceMain
     private void _F_BODVAR_scoped(int* ok)
     {
         // F_BODVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_BODVAR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

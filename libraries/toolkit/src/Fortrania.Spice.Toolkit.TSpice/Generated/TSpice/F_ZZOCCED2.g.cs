@@ -98,7 +98,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int noocc = 0;
         const int total1 = -3;
         const int total2 = 3;
@@ -106,31 +106,31 @@ public unsafe partial class TSpiceMain
         const int annlr1 = -2;
         const int partl1 = -1;
         const int partl2 = 1;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[832];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[832];
+            __locals = __onStack;
         }
-        byte* title = _locals + 576;
-        double* centr1 = (double*)_locals;
-        double* centr2 = (double*)(_locals + 24);
-        double* mtemp = (double*)(_locals + 48);
-        double* oax1 = (double*)(_locals + 120);
-        double* oax2 = (double*)(_locals + 192);
-        double* octr1 = (double*)(_locals + 264);
-        double* octr2 = (double*)(_locals + 288);
-        double* oview = (double*)(_locals + 312);
-        double* rmat = (double*)(_locals + 336);
-        double* semax1 = (double*)(_locals + 408);
-        double* semax2 = (double*)(_locals + 480);
-        double* viewpt = (double*)(_locals + 552);
+        byte* title = __locals + 576;
+        double* centr1 = (double*)__locals;
+        double* centr2 = (double*)(__locals + 24);
+        double* mtemp = (double*)(__locals + 48);
+        double* oax1 = (double*)(__locals + 120);
+        double* oax2 = (double*)(__locals + 192);
+        double* octr1 = (double*)(__locals + 264);
+        double* octr2 = (double*)(__locals + 288);
+        double* oview = (double*)(__locals + 312);
+        double* rmat = (double*)(__locals + 336);
+        double* semax1 = (double*)(__locals + 408);
+        double* semax2 = (double*)(__locals + 480);
+        double* viewpt = (double*)(__locals + 552);
         int code = 0;
         int xcode = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Saved variables
@@ -143,7 +143,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 554200 /* "F_ZZOCCED2" */, 10);
+        _TestUtil.TOPEN(__text + 554200 /* "F_ZZOCCED2" */, 10);
 
         //
         //     We're going to start out with some very basic cases involving
@@ -152,7 +152,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 546944 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
+        Assign(title, 255, __text + 546944 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
 
         _TestUtil.TCASE(title, 255);
 
@@ -161,7 +161,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.IDENT(semax1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
 
         semax2[0] = 3.0;
         semax2[4] = 3.0;
@@ -189,19 +189,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation to be found.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547024 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, __text + 547024 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -220,7 +220,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the first sphere
@@ -228,12 +228,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547144 /* "Total occultation of second object by the first. Switch semi-axis matrices." */, 75);
+        Assign(title, 255, __text + 547144 /* "Total occultation of second object by the first. Switch semi-axis matrices." */, 75);
 
         _TestUtil.TCASE(title, 255);
 
@@ -241,7 +241,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the second sphere
@@ -249,12 +249,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547224 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, __text + 547224 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -273,7 +273,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit of the first sphere
@@ -281,12 +281,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547344 /* "Annular transit of second body across the first. Switch arguments." */, 66);
+        Assign(title, 255, __text + 547344 /* "Annular transit of second body across the first. Switch arguments." */, 66);
 
         _TestUtil.TCASE(title, 255);
 
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular occultation of the first sphere
@@ -302,12 +302,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547416 /* "Partial occultation of first body by the second." */, 48);
+        Assign(title, 255, __text + 547416 /* "Partial occultation of first body by the second." */, 48);
 
         _TestUtil.TCASE(title, 255);
 
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation of the first sphere
@@ -331,12 +331,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547472 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
+        Assign(title, 255, __text + 547472 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -344,7 +344,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation of the second sphere
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // At this point, we've done all we can with spherical targets.
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547560 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
+        Assign(title, 255, __text + 547560 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
 
         _TestUtil.TCASE(title, 255);
 
@@ -381,19 +381,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation to be found.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547608 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
+        Assign(title, 255, __text + 547608 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
 
         _TestUtil.TCASE(title, 255);
 
@@ -419,19 +419,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the first ellipsoid to be found.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547704 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
+        Assign(title, 255, __text + 547704 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
 
         _TestUtil.TCASE(title, 255);
 
@@ -439,19 +439,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the second ellipsoid to be found.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547848 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
+        Assign(title, 255, __text + 547848 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
 
         _TestUtil.TCASE(title, 255);
 
@@ -480,7 +480,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular occultation of the first ellipsoid to be
@@ -488,12 +488,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548024 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
+        Assign(title, 255, __text + 548024 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
 
         _TestUtil.TCASE(title, 255);
 
@@ -501,7 +501,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular occultation of the second ellipsoid to be
@@ -509,13 +509,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548240 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
+        Assign(title, 255, __text + 548240 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
 
         _TestUtil.TCASE(title, 255);
 
@@ -544,19 +544,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the second ellipsoid to be found.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548416 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
+        Assign(title, 255, __text + 548416 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
 
         _TestUtil.TCASE(title, 255);
 
@@ -564,19 +564,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the first ellipsoid to be found.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548632 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
+        Assign(title, 255, __text + 548632 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -600,19 +600,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the large ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548720 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
+        Assign(title, 255, __text + 548720 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
 
         _TestUtil.TCASE(title, 255);
 
@@ -620,19 +620,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the large ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548840 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
+        Assign(title, 255, __text + 548840 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -656,19 +656,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548928 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
+        Assign(title, 255, __text + 548928 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -686,28 +686,28 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549048 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
+        Assign(title, 255, __text + 549048 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.5;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 3.0;
         semax2[4] = 3.0;
         semax2[8] = 4.5;
@@ -724,19 +724,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the small ellipsoid in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549136 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
+        Assign(title, 255, __text + 549136 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -755,19 +755,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the small ellipsoid in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549256 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
+        Assign(title, 255, __text + 549256 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
 
         _TestUtil.TCASE(title, 255);
 
@@ -791,19 +791,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the small ellipsoid in front.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549408 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
+        Assign(title, 255, __text + 549408 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
 
         _TestUtil.TCASE(title, 255);
 
@@ -811,19 +811,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the small ellipsoid in front.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549576 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, __text + 549576 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -847,36 +847,36 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the big ellipsoid in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549728 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
+        Assign(title, 255, __text + 549728 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
 
         _TestUtil.TCASE(title, 255);
 
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the big ellipsoid in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549896 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, __text + 549896 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -900,38 +900,38 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the big ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550048 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
+        Assign(title, 255, __text + 550048 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
 
         _TestUtil.TCASE(title, 255);
 
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the big ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550216 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
+        Assign(title, 255, __text + 550216 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
 
         _TestUtil.TCASE(title, 255);
 
@@ -955,19 +955,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550368 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
+        Assign(title, 255, __text + 550368 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
 
         _TestUtil.TCASE(title, 255);
 
@@ -975,19 +975,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550552 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, __text + 550552 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1069,19 +1069,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the first ellipsoid in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550640 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
+        Assign(title, 255, __text + 550640 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1091,12 +1091,12 @@ public unsafe partial class TSpiceMain
         xcode = annlr1;
 
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550744 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
+        Assign(title, 255, __text + 550744 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1128,19 +1128,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the second ellipsoid in front.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550824 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
+        Assign(title, 255, __text + 550824 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1148,19 +1148,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the first ellipsoid in front.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550920 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
+        Assign(title, 255, __text + 550920 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1192,7 +1192,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second ellipsoid in
@@ -1200,12 +1200,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 551008 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, __text + 551008 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1213,20 +1213,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551112 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, __text + 551112 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1257,20 +1257,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551200 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, __text + 551200 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1278,7 +1278,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second ellipsoid in
@@ -1286,13 +1286,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551304 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
+        Assign(title, 255, __text + 551304 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1324,20 +1324,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551408 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
+        Assign(title, 255, __text + 551408 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1345,20 +1345,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551536 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
+        Assign(title, 255, __text + 551536 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1392,20 +1392,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551640 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
+        Assign(title, 255, __text + 551640 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1413,14 +1413,14 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // The next series of tests exercises the logical branches of
@@ -1433,7 +1433,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551760 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
+        Assign(title, 255, __text + 551760 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1499,20 +1499,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the second target.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551848 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
+        Assign(title, 255, __text + 551848 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1520,20 +1520,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the first target.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551952 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
+        Assign(title, 255, __text + 551952 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1548,40 +1548,40 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the first target in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552056 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
+        Assign(title, 255, __text + 552056 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
 
         _TestUtil.TCASE(title, 255);
 
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the second target in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552176 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
+        Assign(title, 255, __text + 552176 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1612,20 +1612,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552264 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
+        Assign(title, 255, __text + 552264 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1633,20 +1633,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552376 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
+        Assign(title, 255, __text + 552376 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1661,20 +1661,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552472 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
+        Assign(title, 255, __text + 552472 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1689,14 +1689,14 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // The next set of cases all have negative maximum angular
@@ -1710,7 +1710,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552592 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
+        Assign(title, 255, __text + 552592 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1778,20 +1778,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the second target.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552720 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
+        Assign(title, 255, __text + 552720 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1799,20 +1799,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the first target.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552872 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
+        Assign(title, 255, __text + 552872 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1826,20 +1826,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the first target in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553016 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
+        Assign(title, 255, __text + 553016 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1847,20 +1847,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the second target in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553176 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
+        Assign(title, 255, __text + 553176 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1891,20 +1891,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553312 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
+        Assign(title, 255, __text + 553312 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1912,20 +1912,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553464 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
+        Assign(title, 255, __text + 553464 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1956,20 +1956,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553600 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
+        Assign(title, 255, __text + 553600 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1977,14 +1977,14 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         // *******
         // *******
@@ -2028,7 +2028,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 546944 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
+        Assign(title, 255, __text + 546944 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2037,7 +2037,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.IDENT(semax1);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
 
         semax2[0] = 3.0;
         semax2[4] = 3.0;
@@ -2071,19 +2071,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation to be found.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547024 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, __text + 547024 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2107,7 +2107,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the first sphere
@@ -2115,12 +2115,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 553760 /* "Total occultation of second object by the first. Switch targets." */, 64);
+        Assign(title, 255, __text + 553760 /* "Total occultation of second object by the first. Switch targets." */, 64);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2133,7 +2133,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the second sphere
@@ -2141,12 +2141,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547224 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, __text + 547224 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2170,7 +2170,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit of the first sphere
@@ -2178,12 +2178,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547344 /* "Annular transit of second body across the first. Switch arguments." */, 66);
+        Assign(title, 255, __text + 547344 /* "Annular transit of second body across the first. Switch arguments." */, 66);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2196,7 +2196,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular occultation of the first sphere
@@ -2204,12 +2204,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547416 /* "Partial occultation of first body by the second." */, 48);
+        Assign(title, 255, __text + 547416 /* "Partial occultation of first body by the second." */, 48);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2230,7 +2230,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation of the first sphere
@@ -2238,12 +2238,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547472 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
+        Assign(title, 255, __text + 547472 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2256,7 +2256,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation of the second sphere
@@ -2264,7 +2264,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // At this point, we've done all we can with spherical targets.
@@ -2275,7 +2275,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547560 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
+        Assign(title, 255, __text + 547560 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2298,19 +2298,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation to be found.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547608 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
+        Assign(title, 255, __text + 547608 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2341,19 +2341,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the first ellipsoid to be found.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547704 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
+        Assign(title, 255, __text + 547704 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2366,19 +2366,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the second ellipsoid to be found.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547848 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
+        Assign(title, 255, __text + 547848 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2412,7 +2412,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular occultation of the first ellipsoid to be
@@ -2420,12 +2420,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548024 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
+        Assign(title, 255, __text + 548024 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2438,7 +2438,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular occultation of the second ellipsoid to be
@@ -2446,13 +2446,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548240 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
+        Assign(title, 255, __text + 548240 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2486,19 +2486,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the second ellipsoid to be found.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548416 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
+        Assign(title, 255, __text + 548416 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2511,19 +2511,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation of the first ellipsoid to be found.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548632 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
+        Assign(title, 255, __text + 548632 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2552,19 +2552,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the large ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548720 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
+        Assign(title, 255, __text + 548720 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2577,19 +2577,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the large ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548840 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
+        Assign(title, 255, __text + 548840 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2618,19 +2618,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548928 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
+        Assign(title, 255, __text + 548928 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2653,28 +2653,28 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549048 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
+        Assign(title, 255, __text + 549048 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.5;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 3.0;
         semax2[4] = 3.0;
         semax2[8] = 4.5;
@@ -2696,19 +2696,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the small ellipsoid in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549136 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
+        Assign(title, 255, __text + 549136 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2732,19 +2732,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the small ellipsoid in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549256 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
+        Assign(title, 255, __text + 549256 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2773,19 +2773,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the small ellipsoid in front.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549408 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
+        Assign(title, 255, __text + 549408 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2798,19 +2798,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the small ellipsoid in front.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549576 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, __text + 549576 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2839,19 +2839,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the big ellipsoid in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549728 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
+        Assign(title, 255, __text + 549728 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2864,19 +2864,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the big ellipsoid in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549896 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, __text + 549896 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2905,19 +2905,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the big ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550048 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
+        Assign(title, 255, __text + 550048 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2930,19 +2930,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the big ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550216 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
+        Assign(title, 255, __text + 550216 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2971,19 +2971,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550368 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
+        Assign(title, 255, __text + 550368 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2996,19 +2996,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the small ellipsoid in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550552 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, __text + 550552 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3095,19 +3095,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the first ellipsoid in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550640 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
+        Assign(title, 255, __text + 550640 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3125,12 +3125,12 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550744 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
+        Assign(title, 255, __text + 550744 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3167,19 +3167,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the second ellipsoid in front.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550824 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
+        Assign(title, 255, __text + 550824 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3192,19 +3192,19 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation with the first ellipsoid in front.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550920 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
+        Assign(title, 255, __text + 550920 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3241,7 +3241,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second ellipsoid in
@@ -3249,12 +3249,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 551008 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, __text + 551008 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3267,20 +3267,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551112 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, __text + 551112 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3316,20 +3316,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first ellipsoid in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551200 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, __text + 551200 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3342,7 +3342,7 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second ellipsoid in
@@ -3350,13 +3350,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551304 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
+        Assign(title, 255, __text + 551304 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3393,20 +3393,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551408 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
+        Assign(title, 255, __text + 551408 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3419,20 +3419,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551536 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
+        Assign(title, 255, __text + 551536 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3471,20 +3471,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551640 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
+        Assign(title, 255, __text + 551640 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3497,14 +3497,14 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect no occultation.
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // The next series of tests exercises the logical branches of
@@ -3517,7 +3517,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551760 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
+        Assign(title, 255, __text + 551760 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3588,20 +3588,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the second target.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551848 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
+        Assign(title, 255, __text + 551848 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3614,20 +3614,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the first target.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551952 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
+        Assign(title, 255, __text + 551952 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3647,20 +3647,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the first target in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552056 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
+        Assign(title, 255, __text + 552056 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3673,20 +3673,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the second target in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552176 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
+        Assign(title, 255, __text + 552176 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3722,20 +3722,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552264 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
+        Assign(title, 255, __text + 552264 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3748,20 +3748,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552376 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
+        Assign(title, 255, __text + 552376 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3781,20 +3781,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552472 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
+        Assign(title, 255, __text + 552472 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3814,14 +3814,14 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // The next set of cases all have negative maximum angular
@@ -3835,7 +3835,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552592 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
+        Assign(title, 255, __text + 552592 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3908,20 +3908,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the second target.
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552720 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
+        Assign(title, 255, __text + 552720 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3934,20 +3934,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a total occultation by the first target.
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552872 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
+        Assign(title, 255, __text + 552872 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3966,20 +3966,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the first target in front.
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553016 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
+        Assign(title, 255, __text + 553016 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3992,20 +3992,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect an annular transit with the second target in front.
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553176 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
+        Assign(title, 255, __text + 553176 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4041,20 +4041,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553312 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
+        Assign(title, 255, __text + 553312 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4067,20 +4067,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553464 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
+        Assign(title, 255, __text + 553464 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4116,20 +4116,20 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr1, oax1, octr2, oax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the second target in front.
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553600 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
+        Assign(title, 255, __text + 553600 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4142,14 +4142,14 @@ public unsafe partial class TSpiceMain
         // Classify the occultation.
         //
         code = _T_OCCED_core(oview, octr2, oax2, octr1, oax1);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // We expect a partial occultation with the first target in front.
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 554216 /* "T_OCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 554216 /* "T_OCCED" */, 7, &code, __text + 1192 /* "=" */, 1, &xcode, Arg(&__i1, 0), ok);
 
         // *******
         // *******
@@ -4166,205 +4166,205 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 553832 /* "Viewing point is inside outer bounding sphere of first ellipsoid, but outside the ellipsoid itself. Make sure NO error is signaled." */, 131);
+        Assign(title, 255, __text + 553832 /* "Viewing point is inside outer bounding sphere of first ellipsoid, but outside the ellipsoid itself. Make sure NO error is signaled." */, 131);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -2.0), Arg(&_d3, 0.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 2.0), Arg(&_d3, 0.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -2.0), Arg(&__d3, 0.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 2.0), Arg(&__d3, 0.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 4.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = 1.0;
 
-        _SpiceLib.ROTATE(Arg(&_d1, _SpiceLib.HALFPI()), Arg(&_i1, 2), rmat);
+        _SpiceLib.ROTATE(Arg(&__d1, _SpiceLib.HALFPI()), Arg(&__i1, 2), rmat);
 
         _SpiceLib.MXM(rmat, semax1, mtemp);
-        _SpiceLib.MOVED(mtemp, Arg(&_i1, 9), semax1);
+        _SpiceLib.MOVED(mtemp, Arg(&__i1, 9), semax1);
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 553968 /* "Viewing point is inside first ellipsoid." */, 40);
+        Assign(title, 255, __text + 553968 /* "Viewing point is inside first ellipsoid." */, 40);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.1), Arg(&_d3, 3.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -2.1), Arg(&_d3, 3.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.1), Arg(&__d3, 3.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -2.1), Arg(&__d3, 3.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = 1.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554040 /* "Viewing point is inside second ellipsoid." */, 41);
+        Assign(title, 255, __text + 554040 /* "Viewing point is inside second ellipsoid." */, 41);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.1), Arg(&_d3, 3.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -2.1), Arg(&_d3, 3.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.1), Arg(&__d3, 3.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -2.1), Arg(&__d3, 3.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = 1.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554088 /* "Target bodies intersect" */, 23);
+        Assign(title, 255, __text + 554088 /* "Target bodies intersect" */, 23);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.1), Arg(&_d3, 3.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.1), Arg(&_d3, 3.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.1), Arg(&__d3, 3.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.1), Arg(&__d3, 3.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = 1.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554112 /* "Non-positive radii" */, 18);
+        Assign(title, 255, __text + 554112 /* "Non-positive radii" */, 18);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.1), Arg(&_d3, 3.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.1), Arg(&_d3, 3.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.1), Arg(&__d3, 3.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.1), Arg(&__d3, 3.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 0.0;
         semax1[4] = 1.0;
         semax1[8] = 1.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = 1.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         semax1[0] = 1.0;
         semax1[4] = 0.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         semax1[4] = 1.0;
         semax1[8] = 0.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         semax1[8] = 1.0;
 
         semax2[0] = 0.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         semax2[0] = 1.0;
         semax2[4] = 0.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         semax2[4] = 1.0;
         semax2[8] = 0.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
 
         semax2[8] = 1.0;
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554136 /* "First matrix is not a rotation" */, 30);
+        Assign(title, 255, __text + 554136 /* "First matrix is not a rotation" */, 30);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.1), Arg(&_d3, 3.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.1), Arg(&_d3, 3.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.1), Arg(&__d3, 3.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, -1.1), Arg(&__d3, 3.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = -1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = 1.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 177744 /* "SPICE(NOTAROTATION)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 177744 /* "SPICE(NOTAROTATION)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554168 /* "Second matrix is not a rotation" */, 31);
+        Assign(title, 255, __text + 554168 /* "Second matrix is not a rotation" */, 31);
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.1), Arg(&_d3, 3.0), centr1);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.1), Arg(&_d3, 3.0), centr2);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, -2.0), Arg(&__d3, 3.0), viewpt);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.1), Arg(&__d3, 3.0), centr1);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 1.1), Arg(&__d3, 3.0), centr2);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax1);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax1);
         semax1[0] = 1.0;
         semax1[4] = 1.0;
         semax1[8] = 1.0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), semax2);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), semax2);
         semax2[0] = 1.0;
         semax2[4] = 1.0;
         semax2[8] = -1.0;
 
         code = _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 177744 /* "SPICE(NOTAROTATION)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 177744 /* "SPICE(NOTAROTATION)" */, 19, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -4374,14 +4374,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZOCCED2_scoped(int* ok)
     {
         // F_ZZOCCED2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZOCCED2_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

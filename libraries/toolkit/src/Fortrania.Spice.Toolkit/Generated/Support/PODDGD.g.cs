@@ -176,7 +176,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int have = 0;
         int need = 0;
         int number = 0;
@@ -191,7 +191,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53096 /* "PODDGD" */, 6);
+            _SpiceLib.CHKIN(__text + 53096 /* "PODDGD" */, 6);
         }
 
         //
@@ -206,8 +206,8 @@ public unsafe partial class Support
 
         if (have < need)
         {
-            _SpiceLib.SIGERR(_text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
-            _SpiceLib.CHKOUT(_text + 53096 /* "PODDGD" */, 6);
+            _SpiceLib.SIGERR(__text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
+            _SpiceLib.CHKOUT(__text + 53096 /* "PODDGD" */, 6);
             return;
         }
 
@@ -224,7 +224,7 @@ public unsafe partial class Support
         //
         PODAED(&pod[offset + 1 + 5], &number, pod);
 
-        _SpiceLib.CHKOUT(_text + 53096 /* "PODDGD" */, 6);
+        _SpiceLib.CHKOUT(__text + 53096 /* "PODDGD" */, 6);
         return;
     }
 }

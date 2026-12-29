@@ -372,15 +372,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwc = 1024;
         const int @int = 3;
         const int sgtidx = 1;
         int @base = 0;
         int ncr = 0;
         int p = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -391,7 +391,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 49936 /* "EKOPN" */, 5);
+            CHKIN(__text + 49936 /* "EKOPN" */, 5);
         }
 
         //
@@ -399,10 +399,10 @@ public unsafe partial class SpiceLib
         //
         if (*ncomch < 0)
         {
-            SETMSG(_text + 49944 /* "The number of reserved comment characters must be non-negative but was #." */, 73);
-            ERRINT(_text + 992 /* "#" */, 1, ncomch);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 49936 /* "EKOPN" */, 5);
+            SETMSG(__text + 49944 /* "The number of reserved comment characters must be non-negative but was #." */, 73);
+            ERRINT(__text + 992 /* "#" */, 1, ncomch);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 49936 /* "EKOPN" */, 5);
             return;
         }
 
@@ -413,11 +413,11 @@ public unsafe partial class SpiceLib
         //
         ncr = (nwc + *ncomch - 1) / nwc;
 
-        DASONW(fname, fname_len, _text + 192 /* "EK" */, 2, ifname, ifname_len, &ncr, handle);
+        DASONW(fname, fname_len, __text + 192 /* "EK" */, 2, ifname, ifname_len, &ncr, handle);
 
         if (FAILED())
         {
-            CHKOUT(_text + 49936 /* "EKOPN" */, 5);
+            CHKOUT(__text + 49936 /* "EKOPN" */, 5);
             return;
         }
 
@@ -429,7 +429,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 49936 /* "EKOPN" */, 5);
+            CHKOUT(__text + 49936 /* "EKOPN" */, 5);
             return;
         }
 
@@ -437,7 +437,7 @@ public unsafe partial class SpiceLib
         // Allocate the first integer page for the file's metadata.  We
         // don't need to examine the page number; it's 1.
         //
-        ZZEKPGAN(handle, Arg(&_i1, @int), &p, &@base);
+        ZZEKPGAN(handle, Arg(&__i1, @int), &p, &@base);
 
         //
         // Initialize a new tree.  This tree will point to the file's
@@ -448,12 +448,12 @@ public unsafe partial class SpiceLib
         //
         // Save the segment pointer's root page number.
         //
-        DASUDI(handle, Arg(&_i1, @base + sgtidx), Arg(&_i2, @base + sgtidx), &p);
+        DASUDI(handle, Arg(&__i1, @base + sgtidx), Arg(&__i2, @base + sgtidx), &p);
 
         //
         // That's it.  We're ready to add data to the file.
         //
-        CHKOUT(_text + 49936 /* "EKOPN" */, 5);
+        CHKOUT(__text + 49936 /* "EKOPN" */, 5);
         return;
     }
 }

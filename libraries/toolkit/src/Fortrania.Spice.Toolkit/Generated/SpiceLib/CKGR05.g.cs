@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int dtype = 5;
@@ -369,23 +369,23 @@ public unsafe partial class SpiceLib
         const int c05ps2 = 14;
         const int c05tp3 = 3;
         const int c05ps3 = 7;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 16);
+        int* icd = (int*)(__locals + 16);
         int nrec = 0;
         int beg = 0;
         int end = 0;
         int addr = 0;
         int packsz = 0;
         int subtyp = 0;
-        double* dcd = (double*)_locals;
+        double* dcd = (double*)__locals;
         double npoint = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int recno_value = *recno;
 
@@ -397,7 +397,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 9568 /* "CKGR05" */, 6);
+        _CHKIN_core(__text + 9568 /* "CKGR05" */, 6);
 
         //
         // The unpacked descriptor contains the following information
@@ -421,14 +421,14 @@ public unsafe partial class SpiceLib
         //   4 - The existence of angular velocity data, which determines how
         //       big the pointing portion of the returned record will be.
         //
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         if (icd[2] != dtype)
         {
-            SETMSG(_text + 9576 /* "Data type of the segment should be 5: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+            SETMSG(__text + 9576 /* "Data type of the segment should be 5: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
             return;
         }
 
@@ -441,11 +441,11 @@ public unsafe partial class SpiceLib
         //
         // Read the subtype from the segment.
         //
-        DAFGDA(handle, Arg(&_i1, end - 3), Arg(&_i2, end - 3), &record[1]);
+        DAFGDA(handle, Arg(&__i1, end - 3), Arg(&__i2, end - 3), &record[1]);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+            _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
             return;
         }
 
@@ -469,10 +469,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 8536 /* "Unexpected CK type 5 subtype # found in type 5 segment." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+            SETMSG(__text + 8536 /* "Unexpected CK type 5 subtype # found in type 5 segment." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
             return;
         }
 
@@ -480,7 +480,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+            _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
             return;
         }
 
@@ -492,12 +492,12 @@ public unsafe partial class SpiceLib
         //
         if ((recno_value < 1) || (recno_value > nrec))
         {
-            SETMSG(_text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
+            SETMSG(__text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
-            _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
+            _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
             return;
         }
 
@@ -506,11 +506,11 @@ public unsafe partial class SpiceLib
         //
         addr = beg + packsz * (recno_value - 1);
 
-        DAFGDA(handle, &addr, Arg(&_i1, addr + packsz - 1), &record[2]);
+        DAFGDA(handle, &addr, Arg(&__i1, addr + packsz - 1), &record[2]);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+            _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
             return;
         }
 
@@ -523,7 +523,7 @@ public unsafe partial class SpiceLib
 
         DAFGDA(handle, &addr, &addr, &record[0]);
 
-        _CHKOUT_core(_text + 9568 /* "CKGR05" */, 6);
+        _CHKOUT_core(__text + 9568 /* "CKGR05" */, 6);
         return;
     }
 
@@ -531,14 +531,14 @@ public unsafe partial class SpiceLib
     private void _CKGR05_scoped(int* handle, double* descr, int* recno, double* record)
     {
         // CKGR05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGR05_core(handle, descr, recno, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

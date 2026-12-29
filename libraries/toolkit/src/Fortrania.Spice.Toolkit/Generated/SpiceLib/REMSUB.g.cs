@@ -201,7 +201,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int inlen = 0;
         int outlen = 0;
         int l = 0;
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 97104 /* "REMSUB" */, 6);
+            CHKIN(__text + 97104 /* "REMSUB" */, 6);
         }
 
         //
@@ -229,13 +229,13 @@ public unsafe partial class SpiceLib
         //
         if ((left_value > right_value) || (right_value < 1) || (left_value < 1) || (right_value > in_len) || (left_value > in_len))
         {
-            SETMSG(_text + 97112 /* "Left location was *. Right location was *." */, 42);
-            ERRINT(_text + 600 /* "*" */, 1, left);
+            SETMSG(__text + 97112 /* "Left location was *. Right location was *." */, 42);
+            ERRINT(__text + 600 /* "*" */, 1, left);
             left_value = *left;
-            ERRINT(_text + 600 /* "*" */, 1, right);
+            ERRINT(__text + 600 /* "*" */, 1, right);
             right_value = *right;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 97104 /* "REMSUB" */, 6);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 97104 /* "REMSUB" */, 6);
             return;
         }
         else
@@ -255,8 +255,8 @@ public unsafe partial class SpiceLib
         // Copy the first part of the input string. (One character at a
         // time, in case this is being done in place.)
         //
-        int _last1 = Math.Min(l - 1, outlen);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = Math.Min(l - 1, outlen);
+        for (i = 1; i <= __last1; i += 1)
         {
             *(@out + i - 1) = *(@in + i - 1);
         }
@@ -279,10 +279,10 @@ public unsafe partial class SpiceLib
         //
         if (i <= outlen)
         {
-            Assign(@out + i - 1, out_len - i + 1, _text + 488 /* " " */, 1);
+            Assign(@out + i - 1, out_len - i + 1, __text + 488 /* " " */, 1);
         }
 
-        CHKOUT(_text + 97104 /* "REMSUB" */, 6);
+        CHKOUT(__text + 97104 /* "REMSUB" */, 6);
         return;
     }
 }

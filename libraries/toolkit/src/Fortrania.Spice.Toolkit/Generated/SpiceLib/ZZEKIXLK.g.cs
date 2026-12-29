@@ -153,7 +153,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ipsize = 254;
         const int pgsizi = 256;
         int addrss = 0;
@@ -197,11 +197,11 @@ public unsafe partial class SpiceLib
             //
             // Sorry, no other types of indexes are supported.
             //
-            CHKIN(_text + 182472 /* "ZZEKIXLK" */, 8);
-            SETMSG(_text + 182368 /* "The index type # is not supported." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, &itype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            CHKOUT(_text + 182472 /* "ZZEKIXLK" */, 8);
+            CHKIN(__text + 182472 /* "ZZEKIXLK" */, 8);
+            SETMSG(__text + 182368 /* "The index type # is not supported." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, &itype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            CHKOUT(__text + 182472 /* "ZZEKIXLK" */, 8);
             return;
         }
     }

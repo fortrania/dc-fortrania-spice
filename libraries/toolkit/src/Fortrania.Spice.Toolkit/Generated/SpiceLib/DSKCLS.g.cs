@@ -209,20 +209,20 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 264;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* method = _locals;
+        byte* method = __locals;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 39648 /* "DSKCLS" */, 6);
+        _CHKIN_core(__text + 39648 /* "DSKCLS" */, 6);
 
         if (*optmiz != 0)
         {
@@ -247,11 +247,11 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 39648 /* "DSKCLS" */, 6);
+                _CHKOUT_core(__text + 39648 /* "DSKCLS" */, 6);
                 return;
             }
 
-            if (IsEqual(method, 10, _text + 28280 /* "WRITE " */, 6))
+            if (IsEqual(method, 10, __text + 28280 /* "WRITE " */, 6))
             {
                 //
                 // Write out any buffered records belonging to the
@@ -266,7 +266,7 @@ public unsafe partial class SpiceLib
             DASLLC(handle);
         }
 
-        _CHKOUT_core(_text + 39648 /* "DSKCLS" */, 6);
+        _CHKOUT_core(__text + 39648 /* "DSKCLS" */, 6);
         return;
     }
 
@@ -274,14 +274,14 @@ public unsafe partial class SpiceLib
     private void _DSKCLS_scoped(int* handle, int* optmiz)
     {
         // DSKCLS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKCLS_core(handle, optmiz);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

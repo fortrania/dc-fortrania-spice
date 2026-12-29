@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_WRENCC()
     {
-        byte* _state = _stateMemory.Allocate(40);
-        byte* hexdig = _state + 0;
-        int* first = (int*)(_state + 32);
+        byte* __state = _stateMemory.Allocate(40);
+        byte* hexdig = __state + 0;
+        int* first = (int*)(__state + 32);
         *hexdig = (byte)'0';
         *(hexdig + 1) = (byte)'1';
         *(hexdig + 2) = (byte)'2';
@@ -53,8 +53,8 @@ public unsafe partial class SpiceLib
         *(hexdig + 14) = (byte)'E';
         *(hexdig + 15) = (byte)'F';
         first[0] = 1;
-        _state_WRENCC = _state;
-        return _state;
+        _state_WRENCC = __state;
+        return __state;
     }
 
     // $Procedure WRENCC ( Write characters to text file encoded )
@@ -567,29 +567,29 @@ public unsafe partial class SpiceLib
         // on any version of g77 for x86 Linux.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int hexbas = 16;
         const int maxenc = 64;
-        byte* _state = _state_WRENCC;
-        if (_state == null)
+        byte* __state = _state_WRENCC;
+        if (__state == null)
         {
-            _state = _load_WRENCC();
+            __state = _load_WRENCC();
         }
-        byte* hexdig = _state + 0;
-        int* intesc = (int*)(_state + 16);
-        int* intfpc = (int*)(_state + 20);
-        int* intlpc = (int*)(_state + 24);
-        int* intquo = (int*)(_state + 28);
-        int* first = (int*)(_state + 32);
-        byte* _locals = _region.Start + 17632;
+        byte* hexdig = __state + 0;
+        int* intesc = (int*)(__state + 16);
+        int* intfpc = (int*)(__state + 20);
+        int* intlpc = (int*)(__state + 24);
+        int* intquo = (int*)(__state + 28);
+        int* first = (int*)(__state + 32);
+        byte* __locals = _region.Start + 17632;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[136];
+            __locals = __onStack;
         }
-        byte* ch = _locals;
-        byte* encchr = _locals + 1;
-        byte* lftovr = _locals + 65;
+        byte* ch = __locals;
+        byte* encchr = __locals + 1;
+        byte* lftovr = __locals + 65;
         int dtalen = 0;
         int dtalin = 0;
         int dtapos = 0;
@@ -601,8 +601,8 @@ public unsafe partial class SpiceLib
         int nchars = 0;
         int nchout = 0;
         int room = 0;
-        byte* _s1 = _locals + 67;
-        int _i1 = 0;
+        byte* __s1 = __locals + 67;
+        int __i1 = 0;
         static int zzichr(byte* carg) => (int)carg[0] - Math.Max(-1, Math.Min(0, (int)carg[0])) * 256;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
@@ -628,7 +628,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 149016 /* "WRENCC" */, 6);
+            _CHKIN_core(__text + 149016 /* "WRENCC" */, 6);
         }
 
         if (first_value != 0)
@@ -637,10 +637,10 @@ public unsafe partial class SpiceLib
             // Initialize the integer values for the special characters
             //
             first_value = 0;
-            intesc_value = zzichr(_text + 76384 /* ESCCHR = "@" */);
-            intquo_value = zzichr(_text + 480 /* QUOTE = "'" */);
-            intfpc_value = zzichr(_text + 488 /* CHRFPC = " " */);
-            intlpc_value = zzichr(_text + 101016 /* CHRLPC = "~" */);
+            intesc_value = zzichr(__text + 76384 /* ESCCHR = "@" */);
+            intquo_value = zzichr(__text + 480 /* QUOTE = "'" */);
+            intfpc_value = zzichr(__text + 488 /* CHRFPC = " " */);
+            intlpc_value = zzichr(__text + 101016 /* CHRLPC = "~" */);
         }
 
         //
@@ -652,7 +652,7 @@ public unsafe partial class SpiceLib
         // Make sure that the encoding character string is empty when we
         // start.
         //
-        Assign(encchr, 64, _text + 488 /* " " */, 1);
+        Assign(encchr, 64, __text + 488 /* " " */, 1);
 
         //
         // Check to see if the number of data items is less than or equal
@@ -660,11 +660,11 @@ public unsafe partial class SpiceLib
         //
         if (n_value < 1)
         {
-            SETMSG(_text + 149024 /* "The number of data items to be written was not positive: #." */, 59);
-            _ERRINT_core(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 149024 /* "The number of data items to be written was not positive: #." */, 59);
+            _ERRINT_core(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _CHKOUT_core(_text + 149016 /* "WRENCC" */, 6);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _CHKOUT_core(__text + 149016 /* "WRENCC" */, 6);
             *intesc = intesc_value;
             *intfpc = intfpc_value;
             *intlpc = intlpc_value;
@@ -797,18 +797,18 @@ public unsafe partial class SpiceLib
                 // list directed read statement rather than the format
                 // specifier FMT = '(A)'.
                 //
-                var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
-                _writer1.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(encchr, 64).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-                iostat = _writer1.End();
+                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
+                __writer1.Write(Concat(__s1, 66).Add(__text + 480 /* "'" */, 1).Add(encchr, 64).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+                iostat = __writer1.End();
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 149088 /* "Error writing to logical unit #, IOSTAT = #." */, 44);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, unit);
+                    SETMSG(__text + 149088 /* "Error writing to logical unit #, IOSTAT = #." */, 44);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, unit);
                     unit_value = *unit;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                    _CHKOUT_core(_text + 149016 /* "WRENCC" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                    _CHKOUT_core(__text + 149016 /* "WRENCC" */, 6);
                     *intesc = intesc_value;
                     *intfpc = intfpc_value;
                     *intlpc = intlpc_value;
@@ -830,8 +830,8 @@ public unsafe partial class SpiceLib
                 }
 
                 encpos = 1 + nchout;
-                Assign(encchr + encpos - 1, 64 - encpos + 1, _text + 488 /* " " */, 1);
-                Assign(lftovr, 2, _text + 488 /* " " */, 1);
+                Assign(encchr + encpos - 1, 64 - encpos + 1, __text + 488 /* " " */, 1);
+                Assign(lftovr, 2, __text + 488 /* " " */, 1);
             }
 
             //
@@ -864,18 +864,18 @@ public unsafe partial class SpiceLib
             // list directed read statement rather than the format
             // specifier FMT = '(A)'.
             //
-            var _writer2 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
-            _writer2.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(encchr, 64).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-            iostat = _writer2.End();
+            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
+            __writer2.Write(Concat(__s1, 66).Add(__text + 480 /* "'" */, 1).Add(encchr, 64).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
+            iostat = __writer2.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 149088 /* "Error writing to logical unit #, IOSTAT = #." */, 44);
-                _ERRINT_core(_text + 992 /* "#" */, 1, unit);
+                SETMSG(__text + 149088 /* "Error writing to logical unit #, IOSTAT = #." */, 44);
+                _ERRINT_core(__text + 992 /* "#" */, 1, unit);
                 unit_value = *unit;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _CHKOUT_core(_text + 149016 /* "WRENCC" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _CHKOUT_core(__text + 149016 /* "WRENCC" */, 6);
                 *intesc = intesc_value;
                 *intfpc = intfpc_value;
                 *intlpc = intlpc_value;
@@ -885,7 +885,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 149016 /* "WRENCC" */, 6);
+        _CHKOUT_core(__text + 149016 /* "WRENCC" */, 6);
         *intesc = intesc_value;
         *intfpc = intfpc_value;
         *intlpc = intlpc_value;
@@ -898,14 +898,14 @@ public unsafe partial class SpiceLib
     private void _WRENCC_scoped(int* unit, int* n, byte* data, int data_len)
     {
         // WRENCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRENCC_core(unit, n, data, data_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

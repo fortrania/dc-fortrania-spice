@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPK20()
     {
-        byte* _state = _stateMemory.Allocate(25443512);
-        _state_F_SPK20 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(25443512);
+        _state_F_SPK20 = __state;
+        return __state;
     }
 
     // $Procedure F_SPK20 ( SPK data type 20 tests )
@@ -186,66 +186,66 @@ public unsafe partial class TSpiceMain
         // platforms.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int cofsiz = 1980000;
         const double tight = 1E-11;
         const double medtol = 5E-11;
         const int nd = 2;
         const int ni = 6;
         const double vtight = 1E-13;
-        byte* _state = _state_F_SPK20;
-        if (_state == null)
+        byte* __state = _state_F_SPK20;
+        if (__state == null)
         {
-            _state = _load_F_SPK20();
+            __state = _load_F_SPK20();
         }
-        byte* bodynm = _state + 0;
-        byte* centnm = _state + 40;
-        byte* segid = _state + 80;
-        byte* frame = _state + 160;
-        byte* label = _state + 192;
-        double* au = (double*)(_state + 272);
-        double* cdata = (double*)(_state + 280);
-        double* day0 = (double*)(_state + 15840280);
-        double* dc = (double*)(_state + 15840288);
-        double* delta = (double*)(_state + 15840304);
-        double* descr = (double*)(_state + 15840312);
-        double* dscale = (double*)(_state + 15840352);
-        double* et = (double*)(_state + 15840360);
-        double* et0 = (double*)(_state + 15840368);
-        double* et1 = (double*)(_state + 15840376);
-        double* first = (double*)(_state + 15840384);
-        double* initfr = (double*)(_state + 15840392);
-        double* initjd = (double*)(_state + 15840400);
-        double* intlen = (double*)(_state + 15840408);
-        double* last = (double*)(_state + 15840416);
-        double* lt = (double*)(_state + 15840424);
-        double* midpt = (double*)(_state + 15840432);
-        double* pos0 = (double*)(_state + 15840440);
-        double* poscof = (double*)(_state + 15840464);
-        double* stabuf = (double*)(_state + 15841688);
-        double* tscale = (double*)(_state + 20641736);
-        double* velcof = (double*)(_state + 20641744);
-        double* xstbuf = (double*)(_state + 20642968);
-        double* work = (double*)(_state + 25443016);
-        int* body = (int*)(_state + 25443424);
-        int* center = (int*)(_state + 25443428);
-        int* han0 = (int*)(_state + 25443432);
-        int* han2 = (int*)(_state + 25443436);
-        int* handle = (int*)(_state + 25443440);
-        int* hans = (int*)(_state + 25443444);
-        int* i = (int*)(_state + 25443448);
-        int* ic = (int*)(_state + 25443452);
-        int* j = (int*)(_state + 25443476);
-        int* k = (int*)(_state + 25443480);
-        int* n = (int*)(_state + 25443484);
-        int* nsamp = (int*)(_state + 25443488);
-        int* nterms = (int*)(_state + 25443492);
-        int* polydg = (int*)(_state + 25443496);
-        int* recno = (int*)(_state + 25443500);
-        int* found = (int*)(_state + 25443504);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* bodynm = __state + 0;
+        byte* centnm = __state + 40;
+        byte* segid = __state + 80;
+        byte* frame = __state + 160;
+        byte* label = __state + 192;
+        double* au = (double*)(__state + 272);
+        double* cdata = (double*)(__state + 280);
+        double* day0 = (double*)(__state + 15840280);
+        double* dc = (double*)(__state + 15840288);
+        double* delta = (double*)(__state + 15840304);
+        double* descr = (double*)(__state + 15840312);
+        double* dscale = (double*)(__state + 15840352);
+        double* et = (double*)(__state + 15840360);
+        double* et0 = (double*)(__state + 15840368);
+        double* et1 = (double*)(__state + 15840376);
+        double* first = (double*)(__state + 15840384);
+        double* initfr = (double*)(__state + 15840392);
+        double* initjd = (double*)(__state + 15840400);
+        double* intlen = (double*)(__state + 15840408);
+        double* last = (double*)(__state + 15840416);
+        double* lt = (double*)(__state + 15840424);
+        double* midpt = (double*)(__state + 15840432);
+        double* pos0 = (double*)(__state + 15840440);
+        double* poscof = (double*)(__state + 15840464);
+        double* stabuf = (double*)(__state + 15841688);
+        double* tscale = (double*)(__state + 20641736);
+        double* velcof = (double*)(__state + 20641744);
+        double* xstbuf = (double*)(__state + 20642968);
+        double* work = (double*)(__state + 25443016);
+        int* body = (int*)(__state + 25443424);
+        int* center = (int*)(__state + 25443428);
+        int* han0 = (int*)(__state + 25443432);
+        int* han2 = (int*)(__state + 25443436);
+        int* handle = (int*)(__state + 25443440);
+        int* hans = (int*)(__state + 25443444);
+        int* i = (int*)(__state + 25443448);
+        int* ic = (int*)(__state + 25443452);
+        int* j = (int*)(__state + 25443476);
+        int* k = (int*)(__state + 25443480);
+        int* n = (int*)(__state + 25443484);
+        int* nsamp = (int*)(__state + 25443488);
+        int* nterms = (int*)(__state + 25443492);
+        int* polydg = (int*)(__state + 25443496);
+        int* recno = (int*)(__state + 25443500);
+        int* found = (int*)(__state + 25443504);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double dscale_value = *dscale;
@@ -271,7 +271,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TOPEN(_text + 347056 /* "F_SPK20" */, 7);
+        _TestUtil.TOPEN(__text + 347056 /* "F_SPK20" */, 7);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 249440 /* "Setup: create kernels." */, 22);
+        _TestUtil.TCASE(__text + 249440 /* "Setup: create kernels." */, 22);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -335,9 +335,9 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        if (_SpiceLib.EXISTS(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -348,7 +348,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         //
         // Initialize the data buffer with values that are recognizable but
@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
         //
         *body = 3;
         *center = 10;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         //
         // Initial record count.
@@ -407,7 +407,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize segment identifier.
         //
-        Assign(segid, 80, _text + 347088 /* DEFSID = "spkw20 test segment" */, 19);
+        Assign(segid, 80, __text + 347088 /* DEFSID = "spkw20 test segment" */, 19);
 
         //
         // *****************************************************************
@@ -430,7 +430,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263664 /* "Invalid frame." */, 14);
+        _TestUtil.TCASE(__text + 263664 /* "Invalid frame." */, 14);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -442,7 +442,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 347112 /* "AU" */, 2, _text + 101296 /* "KM" */, 2, au);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 347112 /* "AU" */, 2, __text + 101296 /* "KM" */, 2, au);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -453,7 +453,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -469,12 +469,12 @@ public unsafe partial class TSpiceMain
         dscale_value = *au;
         tscale_value = _SpiceLib.SPD();
 
-        _SpiceLib.CLEARD(Arg(&_i1, cofsiz), cdata);
+        _SpiceLib.CLEARD(Arg(&__i1, cofsiz), cdata);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, _text + 131952 /* "XXX" */, 3, first, last, segid, 80, intlen, n, polydg, cdata, dscale, tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, __text + 131952 /* "XXX" */, 3, first, last, segid, 80, intlen, n, polydg, cdata, dscale, tscale, initjd, initfr);
         dscale_value = *dscale;
         intlen_value = *intlen;
         tscale_value = *tscale;
@@ -489,7 +489,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -514,7 +514,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263680 /* "Polynomial degree too high." */, 27);
+        _TestUtil.TCASE(__text + 263680 /* "Polynomial degree too high." */, 27);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -526,7 +526,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         //
         // POLYDG = MAXDEG + 1
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
         *dscale = dscale_value;
         *intlen = intlen_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, Arg(&_i1, 51), cdata, dscale, tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, Arg(&__i1, 51), cdata, dscale, tscale, initjd, initfr);
         dscale_value = *dscale;
         intlen_value = *intlen;
         tscale_value = *tscale;
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -574,7 +574,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263712 /* "Polynomial degree too low." */, 26);
+        _TestUtil.TCASE(__text + 263712 /* "Polynomial degree too low." */, 26);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -589,7 +589,7 @@ public unsafe partial class TSpiceMain
         *dscale = dscale_value;
         *intlen = intlen_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, Arg(&_i1, -1), cdata, dscale, tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, Arg(&__i1, -1), cdata, dscale, tscale, initjd, initfr);
         dscale_value = *dscale;
         intlen_value = *intlen;
         tscale_value = *tscale;
@@ -604,7 +604,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -629,7 +629,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263744 /* "SEGID too long." */, 15);
+        _TestUtil.TCASE(__text + 263744 /* "SEGID too long." */, 15);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -641,9 +641,9 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 263760 /* "1234567890123456789012345678912345678901234567890" */, 49);
+        Assign(segid, 80, __text + 263760 /* "1234567890123456789012345678912345678901234567890" */, 49);
 
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -663,7 +663,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 263816 /* "SPICE(IDSTRINGTOOLONG)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 263816 /* "SPICE(IDSTRINGTOOLONG)" */, 22, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -688,7 +688,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263840 /* "SEGID contains non-printable characters." */, 40);
+        _TestUtil.TCASE(__text + 263840 /* "SEGID contains non-printable characters." */, 40);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -700,7 +700,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 347088 /* DEFSID = "spkw20 test segment" */, 19);
+        Assign(segid, 80, __text + 347088 /* DEFSID = "spkw20 test segment" */, 19);
 
         *(segid + 4) = *ToCharacter(7);
 
@@ -722,7 +722,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -747,7 +747,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263888 /* "Invalid coefficient count" */, 25);
+        _TestUtil.TCASE(__text + 263888 /* "Invalid coefficient count" */, 25);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -759,7 +759,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 347088 /* DEFSID = "spkw20 test segment" */, 19);
+        Assign(segid, 80, __text + 347088 /* DEFSID = "spkw20 test segment" */, 19);
         *n = 0;
 
         *dscale = dscale_value;
@@ -780,7 +780,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -812,7 +812,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -839,7 +839,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263920 /* "Descriptor times out of order" */, 29);
+        _TestUtil.TCASE(__text + 263920 /* "Descriptor times out of order" */, 29);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -871,7 +871,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -902,7 +902,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263952 /* "Gap following last epoch" */, 24);
+        _TestUtil.TCASE(__text + 263952 /* "Gap following last epoch" */, 24);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -934,7 +934,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -968,7 +968,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -999,7 +999,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 263984 /* "Non-positive interval length" */, 28);
+        _TestUtil.TCASE(__text + 263984 /* "Non-positive interval length" */, 28);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1013,7 +1013,7 @@ public unsafe partial class TSpiceMain
 
         *dscale = dscale_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, Arg(&_d1, 0.0), n, polydg, cdata, dscale, tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, Arg(&__d1, 0.0), n, polydg, cdata, dscale, tscale, initjd, initfr);
         dscale_value = *dscale;
         tscale_value = *tscale;
 
@@ -1027,7 +1027,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 264016 /* "SPICE(INTLENNOTPOS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 264016 /* "SPICE(INTLENNOTPOS)" */, 19, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
 
         *dscale = dscale_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, Arg(&_d1, -1.0), n, polydg, cdata, dscale, tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, Arg(&__d1, -1.0), n, polydg, cdata, dscale, tscale, initjd, initfr);
         dscale_value = *dscale;
         tscale_value = *tscale;
 
@@ -1055,7 +1055,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 264016 /* "SPICE(INTLENNOTPOS)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 264016 /* "SPICE(INTLENNOTPOS)" */, 19, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1080,7 +1080,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 264040 /* "Non-positive distance or time scale" */, 35);
+        _TestUtil.TCASE(__text + 264040 /* "Non-positive distance or time scale" */, 35);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1094,7 +1094,7 @@ public unsafe partial class TSpiceMain
 
         *intlen = intlen_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, Arg(&_d1, 0.0), tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, Arg(&__d1, 0.0), tscale, initjd, initfr);
         intlen_value = *intlen;
         tscale_value = *tscale;
 
@@ -1108,7 +1108,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1122,7 +1122,7 @@ public unsafe partial class TSpiceMain
 
         *intlen = intlen_value;
         *tscale = tscale_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, Arg(&_d1, -1.0), tscale, initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, Arg(&__d1, -1.0), tscale, initjd, initfr);
         intlen_value = *intlen;
         tscale_value = *tscale;
 
@@ -1136,7 +1136,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1150,7 +1150,7 @@ public unsafe partial class TSpiceMain
 
         *dscale = dscale_value;
         *intlen = intlen_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, dscale, Arg(&_d1, 0.0), initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, dscale, Arg(&__d1, 0.0), initjd, initfr);
         dscale_value = *dscale;
         intlen_value = *intlen;
 
@@ -1164,7 +1164,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1178,7 +1178,7 @@ public unsafe partial class TSpiceMain
 
         *dscale = dscale_value;
         *intlen = intlen_value;
-        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, dscale, Arg(&_d1, -1.0), initjd, initfr);
+        _SpiceLib.SPKW20(handle, body, center, frame, 32, first, last, segid, 80, intlen, n, polydg, cdata, dscale, Arg(&__d1, -1.0), initjd, initfr);
         dscale_value = *dscale;
         intlen_value = *intlen;
 
@@ -1192,7 +1192,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 264080 /* "SPICE(NONPOSITIVESCALE)" */, 23, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1218,7 +1218,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1251,7 +1251,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 264104 /* "Create segment with coverage gaps at each end." */, 46);
+        _TestUtil.TCASE(__text + 264104 /* "Create segment with coverage gaps at each end." */, 46);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1268,10 +1268,10 @@ public unsafe partial class TSpiceMain
         // interval, and the descriptor coverage will extend an extra
         // 9 ms in each direction.
         //
-        Assign(segid, 80, _text + 264152 /* "Small test segment: type 20" */, 27);
+        Assign(segid, 80, __text + 264152 /* "Small test segment: type 20" */, 27);
         *center = 3;
         *body = 301;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         intlen_value = 2.0;
 
@@ -1288,7 +1288,7 @@ public unsafe partial class TSpiceMain
         //
         // The distance scale is AU; the time scale is Julian days.
         //
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 347112 /* "AU" */, 2, _text + 101296 /* "KM" */, 2, au);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 347112 /* "AU" */, 2, __text + 101296 /* "KM" */, 2, au);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1299,7 +1299,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1314,9 +1314,9 @@ public unsafe partial class TSpiceMain
         dscale_value = *au;
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -1327,7 +1327,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -1340,7 +1340,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -1359,7 +1359,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1382,7 +1382,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1394,7 +1394,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1405,7 +1405,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1430,7 +1430,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 264184 /* "Create segment with long coverage interval and coverage gaps at each end." */, 73);
+        _TestUtil.TCASE(__text + 264184 /* "Create segment with long coverage interval and coverage gaps at each end." */, 73);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1451,10 +1451,10 @@ public unsafe partial class TSpiceMain
         // interval, and the descriptor coverage will extend an extra
         // 40 ms in each direction.
         //
-        Assign(segid, 80, _text + 264152 /* "Small test segment: type 20" */, 27);
+        Assign(segid, 80, __text + 264152 /* "Small test segment: type 20" */, 27);
         *center = 3;
         *body = 301;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         intlen_value = 1000000.0;
 
@@ -1471,7 +1471,7 @@ public unsafe partial class TSpiceMain
         //
         // The distance scale is AU; the time scale is Julian days.
         //
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 347112 /* "AU" */, 2, _text + 101296 /* "KM" */, 2, au);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 347112 /* "AU" */, 2, __text + 101296 /* "KM" */, 2, au);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1482,7 +1482,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1497,9 +1497,9 @@ public unsafe partial class TSpiceMain
         dscale_value = *au;
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -1510,7 +1510,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -1523,7 +1523,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -1542,7 +1542,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1565,7 +1565,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1577,7 +1577,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1617,7 +1617,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 264264 /* "Create segment with long coverage interval and excessive coverage gaps at the left end." */, 87);
+        _TestUtil.TCASE(__text + 264264 /* "Create segment with long coverage interval and excessive coverage gaps at the left end." */, 87);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1638,10 +1638,10 @@ public unsafe partial class TSpiceMain
         // interval, and the descriptor coverage will extend an extra
         // 100 ms in the negative direction.
         //
-        Assign(segid, 80, _text + 264152 /* "Small test segment: type 20" */, 27);
+        Assign(segid, 80, __text + 264152 /* "Small test segment: type 20" */, 27);
         *center = 3;
         *body = 301;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         intlen_value = 1000000.0;
 
@@ -1658,7 +1658,7 @@ public unsafe partial class TSpiceMain
         //
         // The distance scale is AU; the time scale is Julian days.
         //
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 347112 /* "AU" */, 2, _text + 101296 /* "KM" */, 2, au);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 347112 /* "AU" */, 2, __text + 101296 /* "KM" */, 2, au);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1669,7 +1669,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1684,9 +1684,9 @@ public unsafe partial class TSpiceMain
         dscale_value = *au;
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -1697,7 +1697,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -1710,7 +1710,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -1729,7 +1729,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1752,7 +1752,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1764,7 +1764,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1775,7 +1775,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1800,7 +1800,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 264352 /* "Create segment with long coverage interval and excessive coverage gaps at the right end." */, 88);
+        _TestUtil.TCASE(__text + 264352 /* "Create segment with long coverage interval and excessive coverage gaps at the right end." */, 88);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1821,10 +1821,10 @@ public unsafe partial class TSpiceMain
         // interval, and the descriptor coverage will extend an extra
         // 100 ms in the negative direction.
         //
-        Assign(segid, 80, _text + 264152 /* "Small test segment: type 20" */, 27);
+        Assign(segid, 80, __text + 264152 /* "Small test segment: type 20" */, 27);
         *center = 3;
         *body = 301;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         intlen_value = 1000000.0;
 
@@ -1841,7 +1841,7 @@ public unsafe partial class TSpiceMain
         //
         // The distance scale is AU; the time scale is Julian days.
         //
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 347112 /* "AU" */, 2, _text + 101296 /* "KM" */, 2, au);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 347112 /* "AU" */, 2, __text + 101296 /* "KM" */, 2, au);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1852,7 +1852,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1867,9 +1867,9 @@ public unsafe partial class TSpiceMain
         dscale_value = *au;
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -1880,7 +1880,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -1893,7 +1893,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -1912,7 +1912,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1935,7 +1935,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1947,7 +1947,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -1958,7 +1958,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -1989,7 +1989,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 347120 /* "Create SPK with one small type 20 segment." */, 42);
+        _TestUtil.TCASE(__text + 347120 /* "Create SPK with one small type 20 segment." */, 42);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2010,9 +2010,9 @@ public unsafe partial class TSpiceMain
         //
         // Load test SPK to provide data.
         //
-        if (_SpiceLib.EXISTS(_text + 4312 /* SPK0 = "test.bsp" */, 8))
+        if (_SpiceLib.EXISTS(__text + 4312 /* SPK0 = "test.bsp" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+            _SpiceLib.DELFIL(__text + 4312 /* SPK0 = "test.bsp" */, 8);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2023,7 +2023,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2040,7 +2040,7 @@ public unsafe partial class TSpiceMain
         // Create the SPK but don't ask TSTSPK to load it. Use FURNSH
         // instead to simplify cleanup.
         //
-        _TestUtil.TSTSPK(_text + 4312 /* SPK0 = "test.bsp" */, 8, Arg(&_i1, 0), han0);
+        _TestUtil.TSTSPK(__text + 4312 /* SPK0 = "test.bsp" */, 8, Arg(&__i1, 0), han0);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2051,7 +2051,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2063,7 +2063,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.FURNSH(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2074,7 +2074,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2086,10 +2086,10 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 264152 /* "Small test segment: type 20" */, 27);
+        Assign(segid, 80, __text + 264152 /* "Small test segment: type 20" */, 27);
         *center = 3;
         *body = 301;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         //
         // The record covers two days.
@@ -2113,7 +2113,7 @@ public unsafe partial class TSpiceMain
         //
         // The distance scale is AU; the time scale is Julian days.
         //
-        _SpiceLib.CONVRT(Arg(&_d1, 1.0), _text + 347112 /* "AU" */, 2, _text + 101296 /* "KM" */, 2, au);
+        _SpiceLib.CONVRT(Arg(&__d1, 1.0), __text + 347112 /* "AU" */, 2, __text + 101296 /* "KM" */, 2, au);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2124,7 +2124,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2157,7 +2157,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2179,7 +2179,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2224,7 +2224,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2241,8 +2241,8 @@ public unsafe partial class TSpiceMain
         // of DSCALE and velocities in units of DSCALE/TSCALE.
         //
 
-        int _last2 = 3 * nterms_value;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = 3 * nterms_value;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             poscof[*i - 1] = poscof[*i - 1] / dscale_value;
 
@@ -2254,7 +2254,7 @@ public unsafe partial class TSpiceMain
         //
         *midpt = (*first + *last) / 2;
 
-        _SpiceLib.SPKEZP(body, midpt, frame, 32, _text + 5248 /* "NONE" */, 4, center, pos0, lt);
+        _SpiceLib.SPKEZP(body, midpt, frame, 32, __text + 5248 /* "NONE" */, 4, center, pos0, lt);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2265,7 +2265,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2280,7 +2280,7 @@ public unsafe partial class TSpiceMain
         //
         // Scale the midpoint position to units of DSCALE.
         //
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / dscale_value), pos0);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / dscale_value), pos0);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2291,7 +2291,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2320,9 +2320,9 @@ public unsafe partial class TSpiceMain
             k_value = k_value + nterms_value + 1;
         }
 
-        if (_SpiceLib.EXISTS(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2333,7 +2333,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2346,7 +2346,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), handle);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -2365,7 +2365,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2388,7 +2388,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2413,7 +2413,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 347168 /* "Sample states from small SPK." */, 29);
+        _TestUtil.TCASE(__text + 347168 /* "Sample states from small SPK." */, 29);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2433,12 +2433,12 @@ public unsafe partial class TSpiceMain
 
         delta_value = (*last - *first) / (*nsamp - 1);
 
-        int _last4 = *nsamp;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = *nsamp;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
-            *et = _SpiceLib.BRCKTD(Arg(&_d1, *first + (*i - 1) * delta_value), first, last);
+            *et = _SpiceLib.BRCKTD(Arg(&__d1, *first + (*i - 1) * delta_value), first, last);
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2449,7 +2449,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2462,7 +2462,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.UNLOAD(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2473,7 +2473,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2485,7 +2485,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.FURNSH(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2496,7 +2496,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2508,12 +2508,12 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        int _last5 = *nsamp;
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = *nsamp;
+        for (*i = 1; *i <= __last5; *i += 1)
         {
-            *et = _SpiceLib.BRCKTD(Arg(&_d1, *first + (*i - 1) * delta_value), first, last);
+            *et = _SpiceLib.BRCKTD(Arg(&__d1, *first + (*i - 1) * delta_value), first, last);
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2524,7 +2524,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2540,11 +2540,11 @@ public unsafe partial class TSpiceMain
         //
         // Test position results.
         //
-        int _last6 = *nsamp;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = *nsamp;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
-            Assign(label, 80, _text + 347200 /* "Pos(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347200 /* "Pos(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2555,7 +2555,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2577,7 +2577,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&__i1, 3), Arg(&__d1, tight), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2593,11 +2593,11 @@ public unsafe partial class TSpiceMain
         //
         // Test velocity results.
         //
-        int _last7 = *nsamp;
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = *nsamp;
+        for (*i = 1; *i <= __last7; *i += 1)
         {
-            Assign(label, 80, _text + 347208 /* "Vel(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347208 /* "Vel(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2608,7 +2608,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2630,7 +2630,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2643,7 +2643,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2654,7 +2654,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2679,7 +2679,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 347216 /* "Create an SPK with a large type 20 segment having multiple records." */, 67);
+        _TestUtil.TCASE(__text + 347216 /* "Create an SPK with a large type 20 segment having multiple records." */, 67);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2696,7 +2696,7 @@ public unsafe partial class TSpiceMain
         //
         // Load test SPK to provide data.
         //
-        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.FURNSH(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2707,7 +2707,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2719,10 +2719,10 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 264152 /* "Small test segment: type 20" */, 27);
+        Assign(segid, 80, __text + 264152 /* "Small test segment: type 20" */, 27);
         *center = 3;
         *body = 301;
-        Assign(frame, 32, _text /* "J2000" */, 5);
+        Assign(frame, 32, __text /* "J2000" */, 5);
 
         //
         // The interval length has units of Julian days.
@@ -2751,8 +2751,8 @@ public unsafe partial class TSpiceMain
 
         k_value = 1;
 
-        int _last8 = *n;
-        for (recno_value = 1; recno_value <= _last8; recno_value += 1)
+        int __last8 = *n;
+        for (recno_value = 1; recno_value <= __last8; recno_value += 1)
         {
             et0_value = *first + ((recno_value - 1) * intlen_value * _SpiceLib.SPD());
             et1_value = et0_value + (intlen_value * _SpiceLib.SPD());
@@ -2788,7 +2788,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2805,8 +2805,8 @@ public unsafe partial class TSpiceMain
             // of DSCALE and velocities in units of DSCALE/TSCALE.
             //
 
-            int _last9 = 3 * nterms_value;
-            for (*i = 1; *i <= _last9; *i += 1)
+            int __last9 = 3 * nterms_value;
+            for (*i = 1; *i <= __last9; *i += 1)
             {
                 poscof[*i - 1] = poscof[*i - 1] / dscale_value;
 
@@ -2818,7 +2818,7 @@ public unsafe partial class TSpiceMain
             //
             *midpt = (et0_value + et1_value) / 2;
 
-            _SpiceLib.SPKEZP(body, midpt, frame, 32, _text + 5248 /* "NONE" */, 4, center, pos0, lt);
+            _SpiceLib.SPKEZP(body, midpt, frame, 32, __text + 5248 /* "NONE" */, 4, center, pos0, lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2829,7 +2829,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2844,7 +2844,7 @@ public unsafe partial class TSpiceMain
             //
             // Scale the midpoint position to units of DSCALE.
             //
-            _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / dscale_value), pos0);
+            _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / dscale_value), pos0);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2855,7 +2855,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2884,7 +2884,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.UNLOAD(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -2895,7 +2895,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2907,9 +2907,9 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        if (_SpiceLib.EXISTS(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18))
+        if (_SpiceLib.EXISTS(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+            _SpiceLib.DELFIL(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -2920,7 +2920,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -2933,7 +2933,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), han2);
+        _SpiceLib.SPKOPN(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18, __text + 1072 /* " " */, 1, Arg(&__i1, 0), han2);
 
         *dscale = dscale_value;
         *intlen = intlen_value;
@@ -2952,7 +2952,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -2975,7 +2975,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3000,7 +3000,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 347312 /* "Sample states from the large SPK." */, 33);
+        _TestUtil.TCASE(__text + 347312 /* "Sample states from the large SPK." */, 33);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3012,7 +3012,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.FURNSH(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3023,7 +3023,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3043,12 +3043,12 @@ public unsafe partial class TSpiceMain
 
         delta_value = (*last - *first) / (*nsamp - 1);
 
-        int _last11 = *nsamp;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = *nsamp;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             *et = *first + (*i - 1) * delta_value;
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3059,7 +3059,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3072,7 +3072,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.UNLOAD(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3083,7 +3083,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3095,7 +3095,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+        _SpiceLib.FURNSH(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3106,7 +3106,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3118,12 +3118,12 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        int _last12 = *nsamp;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = *nsamp;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             *et = *first + (*i - 1) * delta_value;
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3134,7 +3134,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3150,11 +3150,11 @@ public unsafe partial class TSpiceMain
         //
         // Test position results.
         //
-        int _last13 = *nsamp;
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = *nsamp;
+        for (*i = 1; *i <= __last13; *i += 1)
         {
-            Assign(label, 80, _text + 347200 /* "Pos(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347200 /* "Pos(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3165,7 +3165,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3187,7 +3187,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&_i1, 3), Arg(&_d1, medtol), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&__i1, 3), Arg(&__d1, medtol), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3203,11 +3203,11 @@ public unsafe partial class TSpiceMain
         //
         // Test velocity results.
         //
-        int _last14 = *nsamp;
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = *nsamp;
+        for (*i = 1; *i <= __last14; *i += 1)
         {
-            Assign(label, 80, _text + 347208 /* "Vel(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347208 /* "Vel(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3218,7 +3218,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3240,7 +3240,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&_i1, 3), Arg(&_d1, medtol), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&__i1, 3), Arg(&__d1, medtol), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3253,7 +3253,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3264,7 +3264,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3289,7 +3289,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 347352 /* "SPKS20 test: subset small segment." */, 34);
+        _TestUtil.TCASE(__text + 347352 /* "SPKS20 test: subset small segment." */, 34);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3301,7 +3301,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DAFOPR(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18, handle);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3312,7 +3312,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3335,7 +3335,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3358,7 +3358,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3380,7 +3380,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3403,7 +3403,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3425,7 +3425,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3437,7 +3437,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3448,7 +3448,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3467,9 +3467,9 @@ public unsafe partial class TSpiceMain
         *first = dc[0] + 6400.0;
         *last = dc[1] - 6400.0;
 
-        if (_SpiceLib.EXISTS(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3480,7 +3480,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3493,7 +3493,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13, _text + 1072 /* " " */, 1, Arg(&_i1, 0), hans);
+        _SpiceLib.SPKOPN(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13, __text + 1072 /* " " */, 1, Arg(&__i1, 0), hans);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3504,7 +3504,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3527,7 +3527,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3553,7 +3553,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3579,7 +3579,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3594,7 +3594,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-open subsetted SPK for DAF search.
         //
-        _SpiceLib.DAFOPR(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13, hans);
+        _SpiceLib.DAFOPR(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13, hans);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3605,7 +3605,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3628,7 +3628,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3651,7 +3651,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3673,7 +3673,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3696,7 +3696,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3718,7 +3718,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3730,7 +3730,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3741,7 +3741,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3767,7 +3767,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3779,7 +3779,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3790,7 +3790,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3810,7 +3810,7 @@ public unsafe partial class TSpiceMain
 
         delta_value = (*last - *first) / (*nsamp - 1);
 
-        _SpiceLib.FURNSH(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.FURNSH(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3821,7 +3821,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3836,12 +3836,12 @@ public unsafe partial class TSpiceMain
         //
         // Sample and check states from the new type 20 SPK file.
         //
-        int _last15 = *nsamp;
-        for (*i = 1; *i <= _last15; *i += 1)
+        int __last15 = *nsamp;
+        for (*i = 1; *i <= __last15; *i += 1)
         {
             *et = *first + (*i - 1) * delta_value;
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3852,7 +3852,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3865,7 +3865,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3876,7 +3876,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3891,7 +3891,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-open subsetted SPK for sampling.
         //
-        _SpiceLib.FURNSH(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3902,7 +3902,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3917,12 +3917,12 @@ public unsafe partial class TSpiceMain
         //
         // Sample and check states from the new type 20 SPK file.
         //
-        int _last16 = *nsamp;
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = *nsamp;
+        for (*i = 1; *i <= __last16; *i += 1)
         {
-            *et = _SpiceLib.BRCKTD(Arg(&_d1, *first + (*i - 1) * delta_value), first, last);
+            *et = _SpiceLib.BRCKTD(Arg(&__d1, *first + (*i - 1) * delta_value), first, last);
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3933,7 +3933,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -3946,7 +3946,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -3957,7 +3957,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -3972,11 +3972,11 @@ public unsafe partial class TSpiceMain
         //
         // Test position results.
         //
-        int _last17 = *nsamp;
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = *nsamp;
+        for (*i = 1; *i <= __last17; *i += 1)
         {
-            Assign(label, 80, _text + 347200 /* "Pos(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347200 /* "Pos(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -3987,7 +3987,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4009,7 +4009,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4025,11 +4025,11 @@ public unsafe partial class TSpiceMain
         //
         // Test velocity results.
         //
-        int _last18 = *nsamp;
-        for (*i = 1; *i <= _last18; *i += 1)
+        int __last18 = *nsamp;
+        for (*i = 1; *i <= __last18; *i += 1)
         {
-            Assign(label, 80, _text + 347208 /* "Vel(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347208 /* "Vel(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -4040,7 +4040,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4062,7 +4062,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4091,7 +4091,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 347408 /* "SPKS20 test: subset large segment." */, 34);
+        _TestUtil.TCASE(__text + 347408 /* "SPKS20 test: subset large segment." */, 34);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4107,7 +4107,7 @@ public unsafe partial class TSpiceMain
         // This time, knock off 10 day's worth of data from
         // both ends of the coverage interval.
         //
-        _SpiceLib.UNLOAD(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4118,7 +4118,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4130,7 +4130,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.DELFIL(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4141,7 +4141,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4153,7 +4153,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DAFOPR(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18, han2);
+        _SpiceLib.DAFOPR(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18, han2);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4164,7 +4164,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4187,7 +4187,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4210,7 +4210,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4232,7 +4232,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4255,7 +4255,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4277,7 +4277,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4289,7 +4289,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4300,7 +4300,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4315,9 +4315,9 @@ public unsafe partial class TSpiceMain
         *first = dc[0] + 10 * _SpiceLib.SPD();
         *last = dc[1] - 10 * _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -4328,7 +4328,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4341,7 +4341,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13, _text + 1072 /* " " */, 1, Arg(&_i1, 0), hans);
+        _SpiceLib.SPKOPN(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13, __text + 1072 /* " " */, 1, Arg(&__i1, 0), hans);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4352,7 +4352,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4375,7 +4375,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4401,7 +4401,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4427,7 +4427,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4442,7 +4442,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-open subsetted SPK for DAF search.
         //
-        _SpiceLib.DAFOPR(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13, hans);
+        _SpiceLib.DAFOPR(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13, hans);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4453,7 +4453,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4476,7 +4476,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4499,7 +4499,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4521,7 +4521,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4544,7 +4544,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4566,7 +4566,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4578,7 +4578,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4589,7 +4589,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4615,7 +4615,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4627,7 +4627,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4638,7 +4638,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4657,7 +4657,7 @@ public unsafe partial class TSpiceMain
 
         delta_value = (*last - *first) / (*nsamp - 1);
 
-        _SpiceLib.FURNSH(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+        _SpiceLib.FURNSH(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4668,7 +4668,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4683,12 +4683,12 @@ public unsafe partial class TSpiceMain
         //
         // Sample and check states from the new type 20 SPK file.
         //
-        int _last19 = *nsamp;
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = *nsamp;
+        for (*i = 1; *i <= __last19; *i += 1)
         {
             *et = *first + (*i - 1) * delta_value;
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &xstbuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -4699,7 +4699,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4712,7 +4712,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4723,7 +4723,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4738,7 +4738,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-open subsetted SPK for sampling.
         //
-        _SpiceLib.FURNSH(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.FURNSH(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4749,7 +4749,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4764,12 +4764,12 @@ public unsafe partial class TSpiceMain
         //
         // Sample and check states from the new type 20 SPK file.
         //
-        int _last20 = *nsamp;
-        for (*i = 1; *i <= _last20; *i += 1)
+        int __last20 = *nsamp;
+        for (*i = 1; *i <= __last20; *i += 1)
         {
-            *et = _SpiceLib.BRCKTD(Arg(&_d1, *first + (*i - 1) * delta_value), first, last);
+            *et = _SpiceLib.BRCKTD(Arg(&__d1, *first + (*i - 1) * delta_value), first, last);
 
-            _SpiceLib.SPKEZ(body, et, frame, 32, _text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
+            _SpiceLib.SPKEZ(body, et, frame, 32, __text + 5248 /* "NONE" */, 4, center, &stabuf[*i * 6 - 6], lt);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -4780,7 +4780,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4793,7 +4793,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4804,7 +4804,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4819,11 +4819,11 @@ public unsafe partial class TSpiceMain
         //
         // Test position results.
         //
-        int _last21 = *nsamp;
-        for (*i = 1; *i <= _last21; *i += 1)
+        int __last21 = *nsamp;
+        for (*i = 1; *i <= __last21; *i += 1)
         {
-            Assign(label, 80, _text + 347200 /* "Pos(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347200 /* "Pos(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -4834,7 +4834,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4856,7 +4856,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 6], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 6], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4872,11 +4872,11 @@ public unsafe partial class TSpiceMain
         //
         // Test velocity results.
         //
-        int _last22 = *nsamp;
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = *nsamp;
+        for (*i = 1; *i <= __last22; *i += 1)
         {
-            Assign(label, 80, _text + 347208 /* "Vel(@)" */, 6);
-            _SpiceLib.REPMI(label, 80, _text + 2120 /* "@" */, 1, i, label, 80);
+            Assign(label, 80, __text + 347208 /* "Vel(@)" */, 6);
+            _SpiceLib.REPMI(label, 80, __text + 2120 /* "@" */, 1, i, label, 80);
             *delta = delta_value;
             *dscale = dscale_value;
             *et0 = et0_value;
@@ -4887,7 +4887,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4909,7 +4909,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nterms = nterms_value;
             *recno = recno_value;
-            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], _text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(label, 80, &stabuf[*i * 6 - 3], __text + 3584 /* "~~/" */, 3, &xstbuf[*i * 6 - 3], Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             delta_value = *delta;
             dscale_value = *dscale;
             et0_value = *et0;
@@ -4941,7 +4941,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4956,7 +4956,7 @@ public unsafe partial class TSpiceMain
         //
         // SPK0 has already been unloaded.
         //
-        _SpiceLib.DELFIL(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.DELFIL(__text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4967,7 +4967,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -4979,7 +4979,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -4990,7 +4990,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -5002,7 +5002,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 347064 /* SPK1 = "spk_test_20_v1.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -5013,7 +5013,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -5025,7 +5025,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+        _SpiceLib.UNLOAD(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -5036,7 +5036,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -5048,7 +5048,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
+        _SpiceLib.DELFIL(__text + 347288 /* SPK2 = "spk_test_20_v2.bsp" */, 18);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -5059,7 +5059,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -5071,7 +5071,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.UNLOAD(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -5082,7 +5082,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;
@@ -5094,7 +5094,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
+        _SpiceLib.DELFIL(__text + 347392 /* SPK20S = "test20sub.bsp" */, 13);
         *delta = delta_value;
         *dscale = dscale_value;
         *et0 = et0_value;
@@ -5105,7 +5105,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nterms = nterms_value;
         *recno = recno_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         dscale_value = *dscale;
         et0_value = *et0;

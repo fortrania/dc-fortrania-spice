@@ -291,33 +291,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1104;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1104;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        byte* versn = _locals;
-        byte* arch = _locals + 32;
-        byte* mytype = _locals + 64;
-        byte* termin = _locals + 96;
-        byte* kerlin = _locals + 101;
-        int _i1 = 0;
+        byte* versn = __locals;
+        byte* arch = __locals + 32;
+        byte* mytype = __locals + 64;
+        byte* termin = __locals + 96;
+        byte* kerlin = __locals + 101;
+        int __i1 = 0;
         if (RETURN())
         {
             return;
         }
 
-        _CHKIN_core(_text + 227144 /* "ZZLDKER" */, 7);
+        _CHKIN_core(__text + 227144 /* "ZZLDKER" */, 7);
 
         if (!EXISTS(file, file_len))
         {
             SETMSG(nofile, nofile_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 227152 /* "could not be located." */, 21);
-            SIGERR(_text + 36480 /* "SPICE(NOSUCHFILE)" */, 17);
-            _CHKOUT_core(_text + 227144 /* "ZZLDKER" */, 7);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 227152 /* "could not be located." */, 21);
+            SIGERR(__text + 36480 /* "SPICE(NOSUCHFILE)" */, 17);
+            _CHKOUT_core(__text + 227144 /* "ZZLDKER" */, 7);
             return;
         }
 
@@ -338,22 +338,22 @@ public unsafe partial class SpiceLib
         //
         // Some of these are obviously losers.
         //
-        if (IsEqual(arch, 32, _text + 7312 /* "XFR" */, 3) || IsEqual(arch, 32, _text + 55856 /* "DEC" */, 3))
+        if (IsEqual(arch, 32, __text + 7312 /* "XFR" */, 3) || IsEqual(arch, 32, __text + 55856 /* "DEC" */, 3))
         {
             SETMSG(nofile, nofile_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 227176 /* "is a transfer format file. Transfer format files cannot be loaded. " */, 67);
-            SIGERR(_text + 227248 /* "SPICE(TRANSFERFILE)" */, 19);
-            _CHKOUT_core(_text + 227144 /* "ZZLDKER" */, 7);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 227176 /* "is a transfer format file. Transfer format files cannot be loaded. " */, 67);
+            SIGERR(__text + 227248 /* "SPICE(TRANSFERFILE)" */, 19);
+            _CHKOUT_core(__text + 227144 /* "ZZLDKER" */, 7);
             return;
         }
-        else if (IsEqual(arch, 32, _text + 227272 /* "TE1" */, 3))
+        else if (IsEqual(arch, 32, __text + 227272 /* "TE1" */, 3))
         {
             SETMSG(nofile, nofile_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 227280 /* "is a type 1 text E-kernel.  These files are obsolete and cannot be loaded. " */, 75);
-            SIGERR(_text + 227360 /* "SPICE(TYPE1TEXTEK)" */, 18);
-            _CHKOUT_core(_text + 227144 /* "ZZLDKER" */, 7);
+            _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 227280 /* "is a type 1 text E-kernel.  These files are obsolete and cannot be loaded. " */, 75);
+            SIGERR(__text + 227360 /* "SPICE(TYPE1TEXTEK)" */, 18);
+            _CHKOUT_core(__text + 227144 /* "ZZLDKER" */, 7);
             return;
         }
 
@@ -362,57 +362,57 @@ public unsafe partial class SpiceLib
         // kernel.
         //
         *handle = 0;
-        Assign(filtyp, filtyp_len, _text + 488 /* " " */, 1);
+        Assign(filtyp, filtyp_len, __text + 488 /* " " */, 1);
 
-        if (IsEqual(arch, 32, _text + 7552 /* "DAF" */, 3))
+        if (IsEqual(arch, 32, __text + 7552 /* "DAF" */, 3))
         {
-            if (IsEqual(mytype, 32, _text + 184 /* "SPK" */, 3))
+            if (IsEqual(mytype, 32, __text + 184 /* "SPK" */, 3))
             {
                 SPKLEF(file, file_len, handle);
             }
-            else if (IsEqual(mytype, 32, _text + 7928 /* "CK" */, 2))
+            else if (IsEqual(mytype, 32, __text + 7928 /* "CK" */, 2))
             {
                 CKLPF(file, file_len, handle);
             }
-            else if (IsEqual(mytype, 32, _text + 77904 /* "PCK" */, 3))
+            else if (IsEqual(mytype, 32, __text + 77904 /* "PCK" */, 3))
             {
                 PCKLOF(file, file_len, handle);
             }
             else
             {
-                TKVRSN(_text + 87344 /* "TOOLKIT" */, 7, versn, 32);
+                TKVRSN(__text + 87344 /* "TOOLKIT" */, 7, versn, 32);
                 SETMSG(nofile, nofile_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 227384 /* "is a \"#\" DAF file. This kind of binary file is not supported in version # of the SPICE toolkit. Check with NAIF to see if your toolkit version is up to date. " */, 158);
-                _ERRCH_core(_text + 992 /* "#" */, 1, mytype, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, versn, 32);
-                SIGERR(_text + 227544 /* "SPICE(UNKNOWNKERNELTYPE)" */, 24);
-                _CHKOUT_core(_text + 227144 /* "ZZLDKER" */, 7);
+                _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 227384 /* "is a \"#\" DAF file. This kind of binary file is not supported in version # of the SPICE toolkit. Check with NAIF to see if your toolkit version is up to date. " */, 158);
+                _ERRCH_core(__text + 992 /* "#" */, 1, mytype, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, versn, 32);
+                SIGERR(__text + 227544 /* "SPICE(UNKNOWNKERNELTYPE)" */, 24);
+                _CHKOUT_core(__text + 227144 /* "ZZLDKER" */, 7);
                 return;
             }
 
             Assign(filtyp, filtyp_len, mytype, 32);
         }
-        else if (IsEqual(arch, 32, _text + 26792 /* "DAS" */, 3))
+        else if (IsEqual(arch, 32, __text + 26792 /* "DAS" */, 3))
         {
-            if (IsEqual(mytype, 32, _text + 192 /* "EK" */, 2))
+            if (IsEqual(mytype, 32, __text + 192 /* "EK" */, 2))
             {
                 EKLEF(file, file_len, handle);
             }
-            else if (IsEqual(mytype, 32, _text + 41848 /* "DSK" */, 3))
+            else if (IsEqual(mytype, 32, __text + 41848 /* "DSK" */, 3))
             {
                 ZZDSKLSF(file, file_len, handle);
             }
             else
             {
-                TKVRSN(_text + 87344 /* "TOOLKIT" */, 7, versn, 32);
+                TKVRSN(__text + 87344 /* "TOOLKIT" */, 7, versn, 32);
                 SETMSG(nofile, nofile_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, file, file_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 227576 /* "is a \"#\" DAS file.  This kind of binary file is not supported in version # of the SPICE toolkit. Check with NAIF to see if your toolkit version is up to date. " */, 159);
-                _ERRCH_core(_text + 992 /* "#" */, 1, mytype, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, versn, 32);
-                SIGERR(_text + 227544 /* "SPICE(UNKNOWNKERNELTYPE)" */, 24);
-                _CHKOUT_core(_text + 227144 /* "ZZLDKER" */, 7);
+                _ERRCH_core(__text + 992 /* "#" */, 1, file, file_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 227576 /* "is a \"#\" DAS file.  This kind of binary file is not supported in version # of the SPICE toolkit. Check with NAIF to see if your toolkit version is up to date. " */, 159);
+                _ERRCH_core(__text + 992 /* "#" */, 1, mytype, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, versn, 32);
+                SIGERR(__text + 227544 /* "SPICE(UNKNOWNKERNELTYPE)" */, 24);
+                _CHKOUT_core(__text + 227144 /* "ZZLDKER" */, 7);
                 return;
             }
 
@@ -426,7 +426,7 @@ public unsafe partial class SpiceLib
             // detected with the one native to this platform and will
             // stop if they don't match.
             //
-            ZZASCII(file, file_len, kerlin, 132, Arg(&_i1, 1), termin, 5);
+            ZZASCII(file, file_len, kerlin, 132, Arg(&__i1, 1), termin, 5);
 
             //
             // Load the file using the text file loader.
@@ -435,7 +435,7 @@ public unsafe partial class SpiceLib
 
             if (!FAILED())
             {
-                Assign(filtyp, filtyp_len, _text + 77544 /* "TEXT" */, 4);
+                Assign(filtyp, filtyp_len, __text + 77544 /* "TEXT" */, 4);
 
                 //
                 // Cause the kernel pool mechanism to perform
@@ -446,7 +446,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 227144 /* "ZZLDKER" */, 7);
+        _CHKOUT_core(__text + 227144 /* "ZZLDKER" */, 7);
         return;
     }
 
@@ -454,14 +454,14 @@ public unsafe partial class SpiceLib
     private void _ZZLDKER_scoped(byte* file, int file_len, byte* nofile, int nofile_len, byte* filtyp, int filtyp_len, int* handle)
     {
         // ZZLDKER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZLDKER_core(file, file_len, nofile, nofile_len, filtyp, filtyp_len, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

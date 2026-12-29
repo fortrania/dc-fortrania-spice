@@ -61,14 +61,14 @@ public unsafe partial class BriefMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int i = 0;
         int objsiz = 0;
         int ok = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int comp_value = *comp;
-        OBJCHK(_text + 8184 /* "OBJVAL" */, 6, obj, objlis, &ok);
+        OBJCHK(__text + 8184 /* "OBJVAL" */, 6, obj, objlis, &ok);
 
         if (!(ok != 0))
         {
@@ -77,11 +77,11 @@ public unsafe partial class BriefMain
 
         if (obj[1] == @null)
         {
-            _SpiceLib.CHKIN(_text + 8184 /* "OBJVAL" */, 6);
-            _SpiceLib.SETMSG(_text + 8192 /* "You are attempting to fetch a value of an inactive object.  You can only fetch a value of an active object.  The object pointer has value #. " */, 141);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &obj[0]);
-            _SpiceLib.SIGERR(_text + 7696 /* "SPICE(INACTIVEOBJECT)" */, 21);
-            _SpiceLib.CHKOUT(_text + 8184 /* "OBJVAL" */, 6);
+            _SpiceLib.CHKIN(__text + 8184 /* "OBJVAL" */, 6);
+            _SpiceLib.SETMSG(__text + 8192 /* "You are attempting to fetch a value of an inactive object.  You can only fetch a value of an active object.  The object pointer has value #. " */, 141);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &obj[0]);
+            _SpiceLib.SIGERR(__text + 7696 /* "SPICE(INACTIVEOBJECT)" */, 21);
+            _SpiceLib.CHKOUT(__text + 8184 /* "OBJVAL" */, 6);
             return;
         }
 
@@ -89,13 +89,13 @@ public unsafe partial class BriefMain
 
         if (comp_value < 1 || comp_value > objsiz)
         {
-            _SpiceLib.CHKIN(_text + 8184 /* "OBJVAL" */, 6);
-            _SpiceLib.SETMSG(_text + 7880 /* "Objects in the list supplied have # components. You are attempting to modify component # of the object. " */, 104);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &objsiz);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, comp);
+            _SpiceLib.CHKIN(__text + 8184 /* "OBJVAL" */, 6);
+            _SpiceLib.SETMSG(__text + 7880 /* "Objects in the list supplied have # components. You are attempting to modify component # of the object. " */, 104);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &objsiz);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, comp);
             comp_value = *comp;
-            _SpiceLib.SIGERR(_text + 7992 /* "SPICE(BADCOMPNUMBER)" */, 20);
-            _SpiceLib.CHKOUT(_text + 8184 /* "OBJVAL" */, 6);
+            _SpiceLib.SIGERR(__text + 7992 /* "SPICE(BADCOMPNUMBER)" */, 20);
+            _SpiceLib.CHKOUT(__text + 8184 /* "OBJVAL" */, 6);
             return;
         }
 

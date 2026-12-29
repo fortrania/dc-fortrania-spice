@@ -288,7 +288,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int eq = 1;
         const int cdscsz = 11;
@@ -298,20 +298,20 @@ public unsafe partial class SpiceLib
         const int ge = 2;
         const int ne = 6;
         int zzekrcmp = 0;
-        byte* _locals = _region.Start + 131240;
+        byte* __locals = _region.Start + 131240;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[304];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[304];
+            __locals = __onStack;
         }
-        int* cldscs = (int*)_locals;
+        int* cldscs = (int*)__locals;
         int col = 0;
-        int* elts = (int*)(_locals + 88);
-        int* hans = (int*)(_locals + 96);
+        int* elts = (int*)(__locals + 88);
+        int* hans = (int*)(__locals + 96);
         int rel = 0;
-        int* rows = (int*)(_locals + 104);
-        int* sgdscs = (int*)(_locals + 112);
-        int _i1 = 0;
+        int* rows = (int*)(__locals + 104);
+        int* sgdscs = (int*)(__locals + 112);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int op_value = *op;
         int ncols_value = *ncols;
@@ -337,8 +337,8 @@ public unsafe partial class SpiceLib
         hans[0] = *han1;
         hans[1] = *han2;
 
-        MOVEI(sgdsc1, Arg(&_i1, sdscsz), &sgdscs[0]);
-        MOVEI(sgdsc2, Arg(&_i1, sdscsz), &sgdscs[24]);
+        MOVEI(sgdsc1, Arg(&__i1, sdscsz), &sgdscs[0]);
+        MOVEI(sgdsc2, Arg(&__i1, sdscsz), &sgdscs[24]);
 
         rows[0] = *row1;
         rows[1] = *row2;
@@ -352,8 +352,8 @@ public unsafe partial class SpiceLib
             // Compare the entries in the two rows in the columns indicated
             // by the Nth column descriptor pair.
             //
-            MOVEI(&cdlst1[col * 11 - 11], Arg(&_i1, cdscsz), &cldscs[0]);
-            MOVEI(&cdlst2[col * 11 - 11], Arg(&_i1, cdscsz), &cldscs[11]);
+            MOVEI(&cdlst1[col * 11 - 11], Arg(&__i1, cdscsz), &cldscs[0]);
+            MOVEI(&cdlst2[col * 11 - 11], Arg(&__i1, cdscsz), &cldscs[11]);
 
             elts[0] = elts1[col - 1];
             elts[1] = elts2[col - 1];
@@ -400,12 +400,12 @@ public unsafe partial class SpiceLib
             //
             zzekrcmp = 0;
 
-            _CHKIN_core(_text + 190120 /* "ZZEKRCMP" */, 8);
-            SETMSG(_text + 190136 /* "The relational operator # was not recognized." */, 45);
-            _ERRINT_core(_text + 992 /* "#" */, 1, op);
+            _CHKIN_core(__text + 190120 /* "ZZEKRCMP" */, 8);
+            SETMSG(__text + 190136 /* "The relational operator # was not recognized." */, 45);
+            _ERRINT_core(__text + 992 /* "#" */, 1, op);
             op_value = *op;
-            SIGERR(_text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
-            _CHKOUT_core(_text + 190120 /* "ZZEKRCMP" */, 8);
+            SIGERR(__text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
+            _CHKOUT_core(__text + 190120 /* "ZZEKRCMP" */, 8);
             return zzekrcmp != 0;
         }
 
@@ -416,14 +416,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKRCMP_scoped(int* op, int* ncols, int* han1, int* sgdsc1, int* cdlst1, int* row1, int* elts1, int* han2, int* sgdsc2, int* cdlst2, int* row2, int* elts2)
     {
         // ZZEKRCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKRCMP_core(op, ncols, han1, sgdsc1, cdlst1, row1, elts1, han2, sgdsc2, cdlst2, row2, elts2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

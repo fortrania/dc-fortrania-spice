@@ -33,17 +33,17 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FNDLUN()
     {
-        byte* _state = _stateMemory.Allocate(432);
-        int* last = (int*)(_state + 8);
-        int* first = (int*)(_state + 24);
-        int* resnum = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(432);
+        int* last = (int*)(__state + 8);
+        int* first = (int*)(__state + 24);
+        int* resnum = (int*)(__state + 12);
         last[0] = 1;
         first[0] = 1;
         resnum[0] = 5;
         resnum[1] = 6;
         resnum[2] = 7;
-        _state_FNDLUN = _state;
-        return _state;
+        _state_FNDLUN = __state;
+        return __state;
     }
 
     // $Procedure FNDLUN ( Find a free logical unit )
@@ -558,18 +558,18 @@ public unsafe partial class SpiceLib
         const int minlun = 1;
         const int maxlun = 99;
         const int nresv = 3;
-        byte* _state = _state_FNDLUN;
-        if (_state == null)
+        byte* __state = _state_FNDLUN;
+        if (__state == null)
         {
-            _state = _load_FNDLUN();
+            __state = _load_FNDLUN();
         }
-        int* i = (int*)(_state + 0);
-        int* iostat = (int*)(_state + 4);
-        int* last = (int*)(_state + 8);
-        int* resnum = (int*)(_state + 12);
-        int* first = (int*)(_state + 24);
-        int* opened = (int*)(_state + 28);
-        int* resvd = (int*)(_state + 32);
+        int* i = (int*)(__state + 0);
+        int* iostat = (int*)(__state + 4);
+        int* last = (int*)(__state + 8);
+        int* resnum = (int*)(__state + 12);
+        int* first = (int*)(__state + 24);
+        int* opened = (int*)(__state + 28);
+        int* resvd = (int*)(__state + 32);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -646,8 +646,8 @@ public unsafe partial class SpiceLib
         // the list again, up to the last unit returned. Once again,
         // skip reserved units, INQUIRE about others.
         //
-        int _last4 = last_value;
-        for (i_value = minlun; i_value <= _last4; i_value += 1)
+        int __last4 = last_value;
+        for (i_value = minlun; i_value <= __last4; i_value += 1)
         {
             if (resvd[i_value - 1] != 0)
             {
@@ -708,15 +708,15 @@ public unsafe partial class SpiceLib
         const int minlun = 1;
         const int maxlun = 99;
         const int nresv = 3;
-        byte* _state = _state_FNDLUN;
-        if (_state == null)
+        byte* __state = _state_FNDLUN;
+        if (__state == null)
         {
-            _state = _load_FNDLUN();
+            __state = _load_FNDLUN();
         }
-        int* i = (int*)(_state + 0);
-        int* resnum = (int*)(_state + 12);
-        int* first = (int*)(_state + 24);
-        int* resvd = (int*)(_state + 32);
+        int* i = (int*)(__state + 0);
+        int* resnum = (int*)(__state + 12);
+        int* first = (int*)(__state + 24);
+        int* resvd = (int*)(__state + 32);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -972,15 +972,15 @@ public unsafe partial class SpiceLib
         const int minlun = 1;
         const int maxlun = 99;
         const int nresv = 3;
-        byte* _state = _state_FNDLUN;
-        if (_state == null)
+        byte* __state = _state_FNDLUN;
+        if (__state == null)
         {
-            _state = _load_FNDLUN();
+            __state = _load_FNDLUN();
         }
-        int* i = (int*)(_state + 0);
-        int* resnum = (int*)(_state + 12);
-        int* first = (int*)(_state + 24);
-        int* resvd = (int*)(_state + 32);
+        int* i = (int*)(__state + 0);
+        int* resnum = (int*)(__state + 12);
+        int* first = (int*)(__state + 24);
+        int* resvd = (int*)(__state + 32);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */

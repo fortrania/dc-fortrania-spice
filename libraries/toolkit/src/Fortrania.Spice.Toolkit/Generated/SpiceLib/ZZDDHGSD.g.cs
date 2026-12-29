@@ -33,27 +33,27 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDDHGSD()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(104);
-        byte* clslst = _state + 0;
-        byte* stramh = _state + 24;
-        byte* strarc = _state + 56;
-        byte* strbff = _state + 72;
-        Assign(clslst, 8, _text + 68936 /* "METHOD" */, 6);
-        Assign(clslst + 8, 8, _text + 61928 /* "ARCH" */, 4);
-        Assign(clslst + 16, 8, _text + 157016 /* "BFF" */, 3);
-        Assign(stramh, 8, _text + 6952 /* "READ" */, 4);
-        Assign(stramh + 8, 8, _text + 6944 /* "WRITE" */, 5);
-        Assign(stramh + 16, 8, _text + 29392 /* "SCRATCH" */, 7);
-        Assign(stramh + 24, 8, _text + 20680 /* "NEW" */, 3);
-        Assign(strarc, 8, _text + 7552 /* "DAF" */, 3);
-        Assign(strarc + 8, 8, _text + 26792 /* "DAS" */, 3);
-        Assign(strbff, 8, _text + 158200 /* "BIG-IEEE" */, 8);
-        Assign(strbff + 8, 8, _text + 158216 /* "LTL-IEEE" */, 8);
-        Assign(strbff + 16, 8, _text + 158232 /* "VAX-GFLT" */, 8);
-        Assign(strbff + 24, 8, _text + 158248 /* "VAX-DFLT" */, 8);
-        _state_ZZDDHGSD = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(104);
+        byte* clslst = __state + 0;
+        byte* stramh = __state + 24;
+        byte* strarc = __state + 56;
+        byte* strbff = __state + 72;
+        Assign(clslst, 8, __text + 68936 /* "METHOD" */, 6);
+        Assign(clslst + 8, 8, __text + 61928 /* "ARCH" */, 4);
+        Assign(clslst + 16, 8, __text + 157016 /* "BFF" */, 3);
+        Assign(stramh, 8, __text + 6952 /* "READ" */, 4);
+        Assign(stramh + 8, 8, __text + 6944 /* "WRITE" */, 5);
+        Assign(stramh + 16, 8, __text + 29392 /* "SCRATCH" */, 7);
+        Assign(stramh + 24, 8, __text + 20680 /* "NEW" */, 3);
+        Assign(strarc, 8, __text + 7552 /* "DAF" */, 3);
+        Assign(strarc + 8, 8, __text + 26792 /* "DAS" */, 3);
+        Assign(strbff, 8, __text + 158200 /* "BIG-IEEE" */, 8);
+        Assign(strbff + 8, 8, __text + 158216 /* "LTL-IEEE" */, 8);
+        Assign(strbff + 16, 8, __text + 158232 /* "VAX-GFLT" */, 8);
+        Assign(strbff + 24, 8, __text + 158248 /* "VAX-DFLT" */, 8);
+        _state_ZZDDHGSD = __state;
+        return __state;
     }
 
     // $Procedure ZZDDHGSD ( Private --- DDH Get String Definitions )
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numcls = 3;
         const int method = 1;
         const int numamh = 4;
@@ -229,24 +229,24 @@ public unsafe partial class SpiceLib
         const int numarc = 2;
         const int bff = 3;
         const int numbff = 4;
-        byte* _state = _state_ZZDDHGSD;
-        if (_state == null)
+        byte* __state = _state_ZZDDHGSD;
+        if (__state == null)
         {
-            _state = _load_ZZDDHGSD();
+            __state = _load_ZZDDHGSD();
         }
-        byte* clslst = _state + 0;
-        byte* stramh = _state + 24;
-        byte* strarc = _state + 56;
-        byte* strbff = _state + 72;
-        byte* _locals = _region.Start + 157648;
+        byte* clslst = __state + 0;
+        byte* stramh = __state + 24;
+        byte* strarc = __state + 56;
+        byte* strbff = __state + 72;
+        byte* __locals = _region.Start + 157648;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int clsid = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int id_value = *id;
 
@@ -256,12 +256,12 @@ public unsafe partial class SpiceLib
         LJUST(@class, class_len, tmpstr, 8);
         UCASE(tmpstr, 8, tmpstr, 8);
 
-        clsid = ISRCHC(tmpstr, 8, Arg(&_i1, numcls), clslst, 8);
+        clsid = ISRCHC(tmpstr, 8, Arg(&__i1, numcls), clslst, 8);
 
         //
         // Initialize LABEL to the default response.
         //
-        Assign(label, label_len, _text + 488 /* " " */, 1);
+        Assign(label, label_len, __text + 488 /* " " */, 1);
 
         //
         // Branch on CLSID and return the appropriate label as requested
@@ -287,14 +287,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHGSD_scoped(byte* @class, int class_len, int* id, byte* label, int label_len)
     {
         // ZZDDHGSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHGSD_core(@class, class_len, id, label, label_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

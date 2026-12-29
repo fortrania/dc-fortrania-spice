@@ -352,7 +352,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int eqstr = 0;
         int pa = 0;
         int pb = 0;
@@ -412,9 +412,9 @@ public unsafe partial class SpiceLib
             lena = a_len;
             lenb = b_len;
 
-            lbound = (int)(_text + 8 /* "a" */)[0];
-            ubound = (int)(_text + 53648 /* "z" */)[0];
-            delta = (int)_text /* "A" */[0] - (int)(_text + 8 /* "a" */)[0];
+            lbound = (int)(__text + 8 /* "a" */)[0];
+            ubound = (int)(__text + 53648 /* "z" */)[0];
+            delta = (int)__text /* "A" */[0] - (int)(__text + 8 /* "a" */)[0];
 
             done = 0;
 
@@ -478,7 +478,7 @@ public unsafe partial class SpiceLib
                         {
                             eqstr = 1;
                         }
-                        else if (!IsEqual(b + pb - 1, b_len - pb + 1, _text + 488 /* " " */, 1))
+                        else if (!IsEqual(b + pb - 1, b_len - pb + 1, __text + 488 /* " " */, 1))
                         {
                             eqstr = 0;
                         }
@@ -500,7 +500,7 @@ public unsafe partial class SpiceLib
                         // Whichever of the following tests passes, we're going
                         // to have a verdict at the end of the IF block below.
                         //
-                        if (!IsEqual(a + pa - 1, a_len - pa + 1, _text + 488 /* " " */, 1))
+                        if (!IsEqual(a + pa - 1, a_len - pa + 1, __text + 488 /* " " */, 1))
                         {
                             eqstr = 0;
                         }

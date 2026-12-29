@@ -242,9 +242,9 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int stat = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Executable Code:
@@ -252,18 +252,18 @@ public unsafe partial class SpiceLib
         // This odd-looking function reference resets the error
         // status to indicate "no error":
         //
-        stat = SETERR(Arg(&_i1, 0)) ? 1 : 0;
+        stat = SETERR(Arg(&__i1, 0)) ? 1 : 0;
 
         //
         // Wipe out the short and long error messages:
         //
-        PUTSMS(_text + 488 /* " " */, 1);
-        PUTLMS(_text + 488 /* " " */, 1);
+        PUTSMS(__text + 488 /* " " */, 1);
+        PUTLMS(__text + 488 /* " " */, 1);
 
         //
         // Allow long error message to be updated:
         //
-        stat = ACCEPT(Arg(&_i1, 1)) ? 1 : 0;
+        stat = ACCEPT(Arg(&__i1, 1)) ? 1 : 0;
 
         return;
     }

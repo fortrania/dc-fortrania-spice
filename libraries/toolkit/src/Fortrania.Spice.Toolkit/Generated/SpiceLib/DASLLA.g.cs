@@ -268,21 +268,21 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int free = 0;
         int ncomc = 0;
         int ncomr = 0;
         int nresvc = 0;
         int nresvr = 0;
-        byte* _locals = _region.Start + 140392;
+        byte* __locals = _region.Start + 140392;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* lastla = (int*)_locals;
-        int* lastrc = (int*)(_locals + 12);
-        int* lastwd = (int*)(_locals + 24);
+        int* lastla = (int*)__locals;
+        int* lastrc = (int*)(__locals + 12);
+        int* lastwd = (int*)(__locals + 24);
 
         //
         // Standard SPICE error handling.
@@ -292,7 +292,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 30784 /* "DASLLA" */, 6);
+        _CHKIN_core(__text + 30784 /* "DASLLA" */, 6);
 
         //
         // The file summary for the indicated DAS file contains all of the
@@ -304,7 +304,7 @@ public unsafe partial class SpiceLib
         *lastd = lastla[1];
         *lasti = lastla[2];
 
-        _CHKOUT_core(_text + 30784 /* "DASLLA" */, 6);
+        _CHKOUT_core(__text + 30784 /* "DASLLA" */, 6);
         return;
     }
 
@@ -312,14 +312,14 @@ public unsafe partial class SpiceLib
     private void _DASLLA_scoped(int* handle, int* lastc, int* lastd, int* lasti)
     {
         // DASLLA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASLLA_core(handle, lastc, lastd, lasti);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

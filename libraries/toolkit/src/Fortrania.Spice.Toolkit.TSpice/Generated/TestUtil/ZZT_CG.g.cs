@@ -174,46 +174,46 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxv = 1500;
         const int maxp = 3000;
         const double scale = 5.0;
         double a = 0;
-        byte* _locals = _region.Start + 1184;
+        byte* __locals = _region.Start + 1184;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1208;
+        byte* __large = _region.Start + 1208;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[48144];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[48144];
+            __large = __largeOnStack;
         }
-        double* offset = (double*)_locals;
-        double* vtemp0 = (double*)_large;
-        double* vtemp1 = (double*)(_large + 12048);
-        int* ptemp0 = (int*)(_large + 24096);
-        int* ptemp1 = (int*)(_large + 36120);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* offset = (double*)__locals;
+        double* vtemp0 = (double*)__large;
+        double* vtemp1 = (double*)(__large + 12048);
+        int* ptemp0 = (int*)(__large + 24096);
+        int* ptemp1 = (int*)(__large + 36120);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 204840 /* "ZZT_CG" */, 6);
+        _SpiceLib.CHKIN(__text + 204840 /* "ZZT_CG" */, 6);
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxv), vtemp0);
-        _SpiceLib.SSIZED(Arg(&_i1, maxv), vtemp1);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxp), ptemp0);
-        _SpiceLib.SSIZEI(Arg(&_i1, maxp), ptemp1);
+        _SpiceLib.SSIZED(Arg(&__i1, maxv), vtemp0);
+        _SpiceLib.SSIZED(Arg(&__i1, maxv), vtemp1);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxp), ptemp0);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxp), ptemp1);
 
         a = scale;
 
-        _ZZPSBOX_core(&a, Arg(&_d1, 3 * a), Arg(&_d2, 4 * a), vout, pout);
+        _ZZPSBOX_core(&a, Arg(&__d1, 3 * a), Arg(&__d2, 4 * a), vout, pout);
         _ZZPSBOX_core(&a, &a, &a, vtemp0, ptemp0);
 
         offset[0] = 1.5 * a;
@@ -228,7 +228,7 @@ public unsafe partial class TestUtil
         _SpiceLib.COPYD(vtemp1, vout);
         _SpiceLib.COPYI(ptemp1, pout);
 
-        _ZZPSBOX_core(&a, Arg(&_d1, 5 * a), Arg(&_d2, 3 * a), vtemp0, ptemp0);
+        _ZZPSBOX_core(&a, Arg(&__d1, 5 * a), Arg(&__d2, 3 * a), vtemp0, ptemp0);
 
         offset[0] = 3 * a;
         offset[1] = a;
@@ -242,7 +242,7 @@ public unsafe partial class TestUtil
         _SpiceLib.COPYD(vtemp1, vout);
         _SpiceLib.COPYI(ptemp1, pout);
 
-        _SpiceLib.CHKOUT(_text + 204840 /* "ZZT_CG" */, 6);
+        _SpiceLib.CHKOUT(__text + 204840 /* "ZZT_CG" */, 6);
         return;
     }
 
@@ -250,14 +250,14 @@ public unsafe partial class TestUtil
     private void _ZZT_CG_scoped(double* vout, int* pout)
     {
         // ZZT_CG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZT_CG_core(vout, pout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

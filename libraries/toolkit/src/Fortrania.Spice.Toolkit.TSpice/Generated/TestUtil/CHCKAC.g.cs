@@ -202,25 +202,25 @@ public unsafe partial class TestUtil
         // Local Variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 66848;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 66848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[568];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[568];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 67416;
+        byte* __large = _region.Start + 67416;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[8000];
+            __large = __largeOnStack;
         }
-        byte* messge = _locals;
-        byte* good = _locals + 320;
-        byte* bad = _locals + 440;
-        byte* mycmp = _locals + 560;
-        byte* myval = _large;
-        byte* myexp = _large + 4000;
+        byte* messge = __locals;
+        byte* good = __locals + 320;
+        byte* bad = __locals + 440;
+        byte* mycmp = __locals + 560;
+        byte* myval = __large;
+        byte* myexp = __large + 4000;
         int fail = 0;
         int sn2cas = 0;
         int i = 0;
@@ -233,7 +233,7 @@ public unsafe partial class TestUtil
         // Setup style strings?
         //
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
         //
         // Set FAIL to .FALSE.
@@ -263,10 +263,10 @@ public unsafe partial class TestUtil
         //
         // Do the comparisons.
         //
-        if (IsEqual(mycmp, 2, _text + 112 /* "=" */, 1))
+        if (IsEqual(mycmp, 2, __text + 112 /* "=" */, 1))
         {
-            int _last1 = size_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = size_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (!(sn2cas != 0))
                 {
@@ -283,14 +283,14 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 320, _text + 120 /* "Value # of array # was not the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 114);
+                    Assign(messge, 320, __text + 120 /* "Value # of array # was not the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 114);
 
-                    _SpiceLib.REPMI(messge, 320, _text + 240 /* "#" */, 1, &i, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
+                    _SpiceLib.REPMI(messge, 320, __text + 240 /* "#" */, 1, &i, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
 
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 320, &fail);
                     TSTLGS(good, 120, bad, 120);
 
@@ -300,10 +300,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(mycmp, 2, _text + 256 /* ">" */, 1))
+        else if (IsEqual(mycmp, 2, __text + 256 /* ">" */, 1))
         {
-            int _last2 = size_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = size_value;
+            for (i = 1; i <= __last2; i += 1)
             {
                 if (!(sn2cas != 0))
                 {
@@ -320,14 +320,14 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 320, _text + 264 /* "Value # of array # was not greater than the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 127);
+                    Assign(messge, 320, __text + 264 /* "Value # of array # was not greater than the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 127);
 
-                    _SpiceLib.REPMI(messge, 320, _text + 240 /* "#" */, 1, &i, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
+                    _SpiceLib.REPMI(messge, 320, __text + 240 /* "#" */, 1, &i, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
 
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 320, &fail);
                     TSTLGS(good, 120, bad, 120);
 
@@ -337,10 +337,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(mycmp, 2, _text + 392 /* "<" */, 1))
+        else if (IsEqual(mycmp, 2, __text + 392 /* "<" */, 1))
         {
-            int _last3 = size_value;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = size_value;
+            for (i = 1; i <= __last3; i += 1)
             {
                 if (!(sn2cas != 0))
                 {
@@ -357,14 +357,14 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 320, _text + 400 /* "Value # of array # was not less than the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 124);
+                    Assign(messge, 320, __text + 400 /* "Value # of array # was not less than the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 124);
 
-                    _SpiceLib.REPMI(messge, 320, _text + 240 /* "#" */, 1, &i, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
+                    _SpiceLib.REPMI(messge, 320, __text + 240 /* "#" */, 1, &i, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
 
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 320, &fail);
                     TSTLGS(good, 120, bad, 120);
 
@@ -374,10 +374,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(mycmp, 2, _text + 528 /* ">=" */, 2))
+        else if (IsEqual(mycmp, 2, __text + 528 /* ">=" */, 2))
         {
-            int _last4 = size_value;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = size_value;
+            for (i = 1; i <= __last4; i += 1)
             {
                 if (!(sn2cas != 0))
                 {
@@ -394,14 +394,14 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 320, _text + 536 /* "Value # of array # was not greater than or equal to the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 139);
+                    Assign(messge, 320, __text + 536 /* "Value # of array # was not greater than or equal to the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 139);
 
-                    _SpiceLib.REPMI(messge, 320, _text + 240 /* "#" */, 1, &i, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
+                    _SpiceLib.REPMI(messge, 320, __text + 240 /* "#" */, 1, &i, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
 
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 320, &fail);
                     TSTLGS(good, 120, bad, 120);
 
@@ -411,10 +411,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(mycmp, 2, _text + 680 /* "<=" */, 2))
+        else if (IsEqual(mycmp, 2, __text + 680 /* "<=" */, 2))
         {
-            int _last5 = size_value;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = size_value;
+            for (i = 1; i <= __last5; i += 1)
             {
                 if (!(sn2cas != 0))
                 {
@@ -431,14 +431,14 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 320, _text + 688 /* "Value # of array # was not less than or equal to the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 136);
+                    Assign(messge, 320, __text + 688 /* "Value # of array # was not less than or equal to the value expected. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 136);
 
-                    _SpiceLib.REPMI(messge, 320, _text + 240 /* "#" */, 1, &i, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
+                    _SpiceLib.REPMI(messge, 320, __text + 240 /* "#" */, 1, &i, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
 
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 320, &fail);
                     TSTLGS(good, 120, bad, 120);
 
@@ -448,10 +448,10 @@ public unsafe partial class TestUtil
                 }
             }
         }
-        else if (IsEqual(mycmp, 2, _text + 832 /* "!=" */, 2))
+        else if (IsEqual(mycmp, 2, __text + 832 /* "!=" */, 2))
         {
-            int _last6 = size_value;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = size_value;
+            for (i = 1; i <= __last6; i += 1)
             {
                 if (!(sn2cas != 0))
                 {
@@ -468,14 +468,14 @@ public unsafe partial class TestUtil
 
                 if (fail != 0)
                 {
-                    Assign(messge, 320, _text + 840 /* "Value # of array # should have been different from the expected value. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 138);
+                    Assign(messge, 320, __text + 840 /* "Value # of array # should have been different from the expected value. /cr(3:)/cr The value was:         # /crthe expected value was #./cr" */, 138);
 
-                    _SpiceLib.REPMI(messge, 320, _text + 240 /* "#" */, 1, &i, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
-                    _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
+                    _SpiceLib.REPMI(messge, 320, __text + 240 /* "#" */, 1, &i, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, array + (i - 1) * array_len, array_len, messge, 320);
+                    _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, exp + (i - 1) * exp_len, exp_len, messge, 320);
 
-                    _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                    _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                     _TSTLOG_core(messge, 320, &fail);
                     TSTLGS(good, 120, bad, 120);
 
@@ -489,26 +489,26 @@ public unsafe partial class TestUtil
         {
             fail = 1;
 
-            Assign(messge, 320, _text + 984 /* "The comparison \"#\" is not recognized. " */, 38);
-            _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
+            Assign(messge, 320, __text + 984 /* "The comparison \"#\" is not recognized. " */, 38);
+            _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
         }
 
         if (!(fail != 0))
         {
-            Assign(messge, 320, _text + 1024 /* "The comparison /cr/cr(3:)'# # EXPECTED' /cr/cr(-3:) was satisfied." */, 66);
+            Assign(messge, 320, __text + 1024 /* "The comparison /cr/cr(3:)'# # EXPECTED' /cr/cr(-3:) was satisfied." */, 66);
 
-            _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
-            _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
+            _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+            _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, comp, _SpiceLib.RTRIM(comp, comp_len), messge, 320);
 
             if (VERBOS())
             {
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 320, &fail);
             }
         }
         else
         {
-            _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+            _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
             _TSTLOG_core(messge, 320, &fail);
         }
 
@@ -522,14 +522,14 @@ public unsafe partial class TestUtil
     private void _CHCKAC_scoped(byte* name, int name_len, byte* array, int array_len, byte* comp, int comp_len, byte* exp, int exp_len, int* size, int* ok)
     {
         // CHCKAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKAC_core(name, name_len, array, array_len, comp, comp_len, exp, exp_len, size, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

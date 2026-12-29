@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRAYBOX()
     {
-        byte* _state = _stateMemory.Allocate(720);
-        int* next = (int*)(_state + 680);
+        byte* __state = _stateMemory.Allocate(720);
+        int* next = (int*)(__state + 680);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_F_ZZRAYBOX = _state;
-        return _state;
+        _state_F_ZZRAYBOX = __state;
+        return __state;
     }
 
     // $Procedure F_ZZRAYBOX ( ray-box intercept tests )
@@ -164,47 +164,47 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_ZZRAYBOX;
-        if (_state == null)
+        byte* __state = _state_F_ZZRAYBOX;
+        if (__state == null)
         {
-            _state = _load_F_ZZRAYBOX();
+            __state = _load_F_ZZRAYBOX();
         }
-        byte* label = _state + 0;
-        byte* title = _state + 56;
-        double* bigrad = (double*)(_state + 376);
-        double* boxori = (double*)(_state + 384);
-        double* center = (double*)(_state + 408);
-        double* delta = (double*)(_state + 432);
-        double* extent = (double*)(_state + 456);
-        double* medrad = (double*)(_state + 480);
-        double* raydir = (double*)(_state + 488);
-        double* s = (double*)(_state + 512);
-        double* smlrad = (double*)(_state + 520);
-        double* targ = (double*)(_state + 528);
-        double* tol = (double*)(_state + 552);
-        double* udir = (double*)(_state + 560);
-        double* vertex = (double*)(_state + 584);
-        double* xpt = (double*)(_state + 608);
-        double* xxpt = (double*)(_state + 632);
-        int* h1 = (int*)(_state + 656);
-        int* h2 = (int*)(_state + 660);
-        int* hcidx1 = (int*)(_state + 664);
-        int* hcidx2 = (int*)(_state + 668);
-        int* i = (int*)(_state + 672);
-        int* j = (int*)(_state + 676);
-        int* next = (int*)(_state + 680);
-        int* nstep = (int*)(_state + 692);
-        int* v1 = (int*)(_state + 696);
-        int* v2 = (int*)(_state + 700);
-        int* found = (int*)(_state + 704);
-        int* out1 = (int*)(_state + 708);
-        int* out2 = (int*)(_state + 712);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* label = __state + 0;
+        byte* title = __state + 56;
+        double* bigrad = (double*)(__state + 376);
+        double* boxori = (double*)(__state + 384);
+        double* center = (double*)(__state + 408);
+        double* delta = (double*)(__state + 432);
+        double* extent = (double*)(__state + 456);
+        double* medrad = (double*)(__state + 480);
+        double* raydir = (double*)(__state + 488);
+        double* s = (double*)(__state + 512);
+        double* smlrad = (double*)(__state + 520);
+        double* targ = (double*)(__state + 528);
+        double* tol = (double*)(__state + 552);
+        double* udir = (double*)(__state + 560);
+        double* vertex = (double*)(__state + 584);
+        double* xpt = (double*)(__state + 608);
+        double* xxpt = (double*)(__state + 632);
+        int* h1 = (int*)(__state + 656);
+        int* h2 = (int*)(__state + 660);
+        int* hcidx1 = (int*)(__state + 664);
+        int* hcidx2 = (int*)(__state + 668);
+        int* i = (int*)(__state + 672);
+        int* j = (int*)(__state + 676);
+        int* next = (int*)(__state + 680);
+        int* nstep = (int*)(__state + 692);
+        int* v1 = (int*)(__state + 696);
+        int* v2 = (int*)(__state + 700);
+        int* found = (int*)(__state + 704);
+        int* out1 = (int*)(__state + 708);
+        int* out2 = (int*)(__state + 712);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double bigrad_value = *bigrad;
         double medrad_value = *medrad;
@@ -241,7 +241,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TOPEN(_text + 561320 /* "F_ZZRAYBOX" */, 10);
+        _TestUtil.TOPEN(__text + 561320 /* "F_ZZRAYBOX" */, 10);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -283,7 +283,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 243120 /* "Ray direction is zero vector." */, 29);
+        _TestUtil.TCASE(__text + 243120 /* "Ray direction is zero vector." */, 29);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -301,12 +301,12 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VPACK(Arg(&_d1, 1000.0), Arg(&_d2, 1000.0), Arg(&_d3, 1000.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1000.0), Arg(&__d2, 1000.0), Arg(&__d3, 1000.0), vertex);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -325,7 +325,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 465656 /* "Non-positive extents" */, 20);
+        _TestUtil.TCASE(__text + 465656 /* "Non-positive extents" */, 20);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -379,12 +379,12 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 1000.0), Arg(&_d2, 1000.0), Arg(&_d3, 1000.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 1000.0), Arg(&__d2, 1000.0), Arg(&__d3, 1000.0), vertex);
 
         _SpiceLib.VMINUS(vertex, raydir);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -403,7 +403,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -421,7 +421,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -440,7 +440,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -458,7 +458,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), extent);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -477,7 +477,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -495,7 +495,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -1.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, -1.0), Arg(&__d3, 10.0), extent);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -514,7 +514,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -532,7 +532,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 20.0), Arg(&_d3, 0.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 20.0), Arg(&__d3, 0.0), extent);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -569,7 +569,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 20.0), Arg(&_d3, -1.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 20.0), Arg(&__d3, -1.0), extent);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
         found_value = *found;
@@ -588,7 +588,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -630,7 +630,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561336 /* "Vertex is inside box." */, 21);
+        _TestUtil.TCASE(__text + 561336 /* "Vertex is inside box." */, 21);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -648,10 +648,10 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 10.0), Arg(&_d3, 5.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 10.0), Arg(&__d3, 5.0), vertex);
         _SpiceLib.VEQU(vertex, raydir);
 
         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
@@ -671,7 +671,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -704,7 +704,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -739,7 +739,7 @@ public unsafe partial class TSpiceMain
             *v2 = v2_value;
             *out1 = out1_value;
             *out2 = out2_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 1192 /* "=" */, 1, vertex, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 1192 /* "=" */, 1, vertex, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
             bigrad_value = *bigrad;
             medrad_value = *medrad;
             s_value = *s;
@@ -776,7 +776,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561360 /* "Simple non-intersection case. Vertices are outside the bounding sphere." */, 71);
+        _TestUtil.TCASE(__text + 561360 /* "Simple non-intersection case. Vertices are outside the bounding sphere." */, 71);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -797,10 +797,10 @@ public unsafe partial class TSpiceMain
         //
         // The ray points directly away from the box in each case.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), boxori, Arg(&_d2, 0.5), extent, center);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), boxori, Arg(&__d2, 0.5), extent, center);
         *bigrad = bigrad_value;
         *medrad = medrad_value;
         *s = s_value;
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 10.0), Arg(&_d3, 5.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 10.0), Arg(&__d3, 5.0), vertex);
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
@@ -848,7 +848,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VEQU(center, vertex);
                 vertex[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] * 3;
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
                 raydir[i_value - 1] = s_value;
 
                 _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
@@ -868,7 +868,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -886,12 +886,12 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
+                Assign(label, 50, __text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                 j_value = *j;
                 *bigrad = bigrad_value;
                 *medrad = medrad_value;
@@ -908,7 +908,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 0), ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561448 /* "Simple non-intersection case. Vertices are inside the bounding sphere." */, 70);
+        _TestUtil.TCASE(__text + 561448 /* "Simple non-intersection case. Vertices are inside the bounding sphere." */, 70);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -967,10 +967,10 @@ public unsafe partial class TSpiceMain
         //
         // The ray points directly away from the box in each case.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), boxori, Arg(&_d2, 0.5), extent, center);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), boxori, Arg(&__d2, 0.5), extent, center);
         *bigrad = bigrad_value;
         *medrad = medrad_value;
         *s = s_value;
@@ -986,7 +986,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1004,7 +1004,7 @@ public unsafe partial class TSpiceMain
         out1_value = *out1;
         out2_value = *out2;
 
-        _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 10.0), Arg(&_d3, 5.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 10.0), Arg(&__d3, 5.0), vertex);
         _SpiceLib.VEQU(vertex, raydir);
 
         for (i_value = 1; i_value <= 3; i_value += 1)
@@ -1019,7 +1019,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VEQU(center, vertex);
                 vertex[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] * 0.500001;
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
                 raydir[i_value - 1] = s_value;
 
                 _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
@@ -1039,7 +1039,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -1057,12 +1057,12 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
+                Assign(label, 50, __text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                 j_value = *j;
                 *bigrad = bigrad_value;
                 *medrad = medrad_value;
@@ -1079,7 +1079,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 0), ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -1117,7 +1117,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561520 /* "Simple intersection case" */, 24);
+        _TestUtil.TCASE(__text + 561520 /* "Simple intersection case" */, 24);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1138,10 +1138,10 @@ public unsafe partial class TSpiceMain
         //
         // The ray points directly toward from the box in each case.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), boxori, Arg(&_d2, 0.5), extent, center);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), boxori, Arg(&__d2, 0.5), extent, center);
         *bigrad = bigrad_value;
         *medrad = medrad_value;
         *s = s_value;
@@ -1157,7 +1157,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1190,7 +1190,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VEQU(center, vertex);
                 vertex[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] * 3;
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
                 raydir[i_value - 1] = -s_value;
 
                 _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
@@ -1210,7 +1210,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -1228,12 +1228,12 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
+                Assign(label, 50, __text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                 j_value = *j;
                 *bigrad = bigrad_value;
                 *medrad = medrad_value;
@@ -1250,7 +1250,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 1), ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -1273,12 +1273,12 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.VEQU(center, xxpt);
                     xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                    Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
+                    Assign(label, 50, __text + 561552 /* "XPT # #" */, 7);
                     *i = i_value;
-                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                     j_value = *j;
 
                     *tol = vtight;
@@ -1298,7 +1298,7 @@ public unsafe partial class TSpiceMain
                     *v2 = v2_value;
                     *out1 = out1_value;
                     *out2 = out2_value;
-                    _TestUtil.CHCKAD(label, 50, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(label, 50, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                     bigrad_value = *bigrad;
                     medrad_value = *medrad;
                     s_value = *s;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561560 /* "Simple intersection case; vertex is inside the bounding sphere." */, 63);
+        _TestUtil.TCASE(__text + 561560 /* "Simple intersection case; vertex is inside the bounding sphere." */, 63);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1358,10 +1358,10 @@ public unsafe partial class TSpiceMain
         //
         // The ray points directly toward from the box in each case.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), boxori, Arg(&_d2, 0.5), extent, center);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), boxori, Arg(&__d2, 0.5), extent, center);
         *bigrad = bigrad_value;
         *medrad = medrad_value;
         *s = s_value;
@@ -1377,7 +1377,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1410,7 +1410,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VEQU(center, vertex);
                 vertex[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] * (0.50001);
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
                 raydir[i_value - 1] = -s_value;
 
                 _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
@@ -1430,7 +1430,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -1448,12 +1448,12 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
+                Assign(label, 50, __text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                 j_value = *j;
                 *bigrad = bigrad_value;
                 *medrad = medrad_value;
@@ -1470,7 +1470,7 @@ public unsafe partial class TSpiceMain
                 *v2 = v2_value;
                 *out1 = out1_value;
                 *out2 = out2_value;
-                _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 1), ok);
                 bigrad_value = *bigrad;
                 medrad_value = *medrad;
                 s_value = *s;
@@ -1493,12 +1493,12 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.VEQU(center, xxpt);
                     xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                    Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
+                    Assign(label, 50, __text + 561552 /* "XPT # #" */, 7);
                     *i = i_value;
-                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                     j_value = *j;
 
                     *tol = vtight;
@@ -1518,7 +1518,7 @@ public unsafe partial class TSpiceMain
                     *v2 = v2_value;
                     *out1 = out1_value;
                     *out2 = out2_value;
-                    _TestUtil.CHCKAD(label, 50, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                    _TestUtil.CHCKAD(label, 50, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                     bigrad_value = *bigrad;
                     medrad_value = *medrad;
                     s_value = *s;
@@ -1554,11 +1554,11 @@ public unsafe partial class TSpiceMain
         //
         medrad_value = 100.0;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), boxori);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 2.0), Arg(&__d3, 3.0), boxori);
 
-        _SpiceLib.VPACK(Arg(&_d1, 30.0), Arg(&_d2, 20.0), Arg(&_d3, 10.0), extent);
+        _SpiceLib.VPACK(Arg(&__d1, 30.0), Arg(&__d2, 20.0), Arg(&__d3, 10.0), extent);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), boxori, Arg(&_d2, 0.5), extent, center);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), boxori, Arg(&__d2, 0.5), extent, center);
         *bigrad = bigrad_value;
         *medrad = medrad_value;
         *s = s_value;
@@ -1574,7 +1574,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1629,13 +1629,13 @@ public unsafe partial class TSpiceMain
                 //
                 xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                int _last12 = nstep_value;
-                for (h1_value = 0; h1_value <= _last12; h1_value += 1)
+                int __last12 = nstep_value;
+                for (h1_value = 0; h1_value <= __last12; h1_value += 1)
                 {
                     xxpt[hcidx1_value - 1] = center[hcidx1_value - 1] - extent[hcidx1_value - 1] / 2 + delta[hcidx1_value - 1] * h1_value;
 
-                    int _last13 = nstep_value;
-                    for (h2_value = 0; h2_value <= _last13; h2_value += 1)
+                    int __last13 = nstep_value;
+                    for (h2_value = 0; h2_value <= __last13; h2_value += 1)
                     {
                         xxpt[hcidx2_value - 1] = center[hcidx2_value - 1] - extent[hcidx2_value - 1] / 2 + delta[hcidx2_value - 1] * h2_value;
 
@@ -1643,18 +1643,18 @@ public unsafe partial class TSpiceMain
                         // --- Case: ------------------------------------------------------
                         //
 
-                        Assign(title, 320, _text + 561624 /* "Medium range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 54);
+                        Assign(title, 320, __text + 561624 /* "Medium range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 54);
                         *i = i_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                         j_value = *j;
                         *h1 = h1_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h1, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h1, title, 320);
                         h1_value = *h1;
                         *h2 = h2_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h2, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h2, title, 320);
                         h2_value = *h2;
                         *bigrad = bigrad_value;
                         *medrad = medrad_value;
@@ -1671,7 +1671,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -1730,7 +1730,7 @@ public unsafe partial class TSpiceMain
                         //
                         _SpiceLib.VSUB(center, xxpt, raydir);
                         _SpiceLib.VHAT(raydir, udir);
-                        _SpiceLib.VLCOM(Arg(&_d1, 1.0), center, Arg(&_d2, -medrad_value), udir, vertex);
+                        _SpiceLib.VLCOM(Arg(&__d1, 1.0), center, Arg(&__d2, -medrad_value), udir, vertex);
 
                         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
                         found_value = *found;
@@ -1749,7 +1749,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -1767,18 +1767,18 @@ public unsafe partial class TSpiceMain
                         out1_value = *out1;
                         out2_value = *out2;
 
-                        Assign(label, 50, _text + 561680 /* "FOUND # # # #" */, 13);
+                        Assign(label, 50, __text + 561680 /* "FOUND # # # #" */, 13);
                         *i = i_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                         j_value = *j;
                         *h1 = h1_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                         h1_value = *h1;
                         *h2 = h2_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                         h2_value = *h2;
                         *bigrad = bigrad_value;
                         *medrad = medrad_value;
@@ -1795,7 +1795,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -1827,7 +1827,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 1), ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -1847,18 +1847,18 @@ public unsafe partial class TSpiceMain
 
                         if (found_value != 0)
                         {
-                            Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
+                            Assign(label, 50, __text + 561552 /* "XPT # #" */, 7);
                             *i = i_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                             j_value = *j;
                             *h1 = h1_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                             h1_value = *h1;
                             *h2 = h2_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                             h2_value = *h2;
                             *bigrad = bigrad_value;
                             *medrad = medrad_value;
@@ -1875,7 +1875,7 @@ public unsafe partial class TSpiceMain
                             *v2 = v2_value;
                             *out1 = out1_value;
                             *out2 = out2_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             bigrad_value = *bigrad;
                             medrad_value = *medrad;
                             s_value = *s;
@@ -1910,7 +1910,7 @@ public unsafe partial class TSpiceMain
                             *v2 = v2_value;
                             *out1 = out1_value;
                             *out2 = out2_value;
-                            _TestUtil.CHCKAD(label, 50, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(label, 50, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             bigrad_value = *bigrad;
                             medrad_value = *medrad;
                             s_value = *s;
@@ -1982,13 +1982,13 @@ public unsafe partial class TSpiceMain
                 //
                 xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                int _last17 = nstep_value;
-                for (h1_value = 0; h1_value <= _last17; h1_value += 1)
+                int __last17 = nstep_value;
+                for (h1_value = 0; h1_value <= __last17; h1_value += 1)
                 {
                     xxpt[hcidx1_value - 1] = center[hcidx1_value - 1] - extent[hcidx1_value - 1] / 2 + delta[hcidx1_value - 1] * h1_value;
 
-                    int _last18 = nstep_value;
-                    for (h2_value = 0; h2_value <= _last18; h2_value += 1)
+                    int __last18 = nstep_value;
+                    for (h2_value = 0; h2_value <= __last18; h2_value += 1)
                     {
                         xxpt[hcidx2_value - 1] = center[hcidx2_value - 1] - extent[hcidx2_value - 1] / 2 + delta[hcidx2_value - 1] * h2_value;
 
@@ -1996,18 +1996,18 @@ public unsafe partial class TSpiceMain
                         // --- Case: ------------------------------------------------------
                         //
 
-                        Assign(title, 320, _text + 561696 /* "Long range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 52);
+                        Assign(title, 320, __text + 561696 /* "Long range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 52);
                         *i = i_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                         j_value = *j;
                         *h1 = h1_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h1, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h1, title, 320);
                         h1_value = *h1;
                         *h2 = h2_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h2, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h2, title, 320);
                         h2_value = *h2;
                         *bigrad = bigrad_value;
                         *medrad = medrad_value;
@@ -2024,7 +2024,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2083,7 +2083,7 @@ public unsafe partial class TSpiceMain
                         //
                         _SpiceLib.VSUB(center, xxpt, raydir);
                         _SpiceLib.VHAT(raydir, udir);
-                        _SpiceLib.VLCOM(Arg(&_d1, 1.0), center, Arg(&_d2, -bigrad_value), udir, vertex);
+                        _SpiceLib.VLCOM(Arg(&__d1, 1.0), center, Arg(&__d2, -bigrad_value), udir, vertex);
 
                         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
                         found_value = *found;
@@ -2102,7 +2102,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2120,18 +2120,18 @@ public unsafe partial class TSpiceMain
                         out1_value = *out1;
                         out2_value = *out2;
 
-                        Assign(label, 50, _text + 561680 /* "FOUND # # # #" */, 13);
+                        Assign(label, 50, __text + 561680 /* "FOUND # # # #" */, 13);
                         *i = i_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                         j_value = *j;
                         *h1 = h1_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                         h1_value = *h1;
                         *h2 = h2_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                         h2_value = *h2;
                         *bigrad = bigrad_value;
                         *medrad = medrad_value;
@@ -2148,7 +2148,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2180,7 +2180,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 1), ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2200,18 +2200,18 @@ public unsafe partial class TSpiceMain
 
                         if (found_value != 0)
                         {
-                            Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
+                            Assign(label, 50, __text + 561552 /* "XPT # #" */, 7);
                             *i = i_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                             j_value = *j;
                             *h1 = h1_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                             h1_value = *h1;
                             *h2 = h2_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                             h2_value = *h2;
                             *bigrad = bigrad_value;
                             *medrad = medrad_value;
@@ -2228,7 +2228,7 @@ public unsafe partial class TSpiceMain
                             *v2 = v2_value;
                             *out1 = out1_value;
                             *out2 = out2_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             bigrad_value = *bigrad;
                             medrad_value = *medrad;
                             s_value = *s;
@@ -2261,7 +2261,7 @@ public unsafe partial class TSpiceMain
                             *v2 = v2_value;
                             *out1 = out1_value;
                             *out2 = out2_value;
-                            _TestUtil.CHCKAD(label, 50, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(label, 50, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             bigrad_value = *bigrad;
                             medrad_value = *medrad;
                             s_value = *s;
@@ -2331,13 +2331,13 @@ public unsafe partial class TSpiceMain
                 //
                 xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                int _last22 = nstep_value;
-                for (h1_value = 0; h1_value <= _last22; h1_value += 1)
+                int __last22 = nstep_value;
+                for (h1_value = 0; h1_value <= __last22; h1_value += 1)
                 {
                     xxpt[hcidx1_value - 1] = center[hcidx1_value - 1] - extent[hcidx1_value - 1] / 2 + delta[hcidx1_value - 1] * h1_value;
 
-                    int _last23 = nstep_value;
-                    for (h2_value = 0; h2_value <= _last23; h2_value += 1)
+                    int __last23 = nstep_value;
+                    for (h2_value = 0; h2_value <= __last23; h2_value += 1)
                     {
                         xxpt[hcidx2_value - 1] = center[hcidx2_value - 1] - extent[hcidx2_value - 1] / 2 + delta[hcidx2_value - 1] * h2_value;
 
@@ -2345,18 +2345,18 @@ public unsafe partial class TSpiceMain
                         // --- Case: ------------------------------------------------------
                         //
 
-                        Assign(title, 320, _text + 561752 /* "short range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 53);
+                        Assign(title, 320, __text + 561752 /* "short range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 53);
                         *i = i_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                         j_value = *j;
                         *h1 = h1_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h1, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h1, title, 320);
                         h1_value = *h1;
                         *h2 = h2_value;
-                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h2, title, 320);
+                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h2, title, 320);
                         h2_value = *h2;
                         *bigrad = bigrad_value;
                         *medrad = medrad_value;
@@ -2373,7 +2373,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2433,7 +2433,7 @@ public unsafe partial class TSpiceMain
                         //
                         _SpiceLib.VSUB(center, xxpt, raydir);
                         _SpiceLib.VHAT(raydir, udir);
-                        _SpiceLib.VLCOM(Arg(&_d1, 1.0), xxpt, Arg(&_d2, -smlrad_value), udir, vertex);
+                        _SpiceLib.VLCOM(Arg(&__d1, 1.0), xxpt, Arg(&__d2, -smlrad_value), udir, vertex);
 
                         _SpiceLib.ZZRAYBOX(vertex, raydir, boxori, extent, xpt, found);
                         found_value = *found;
@@ -2452,7 +2452,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2470,18 +2470,18 @@ public unsafe partial class TSpiceMain
                         out1_value = *out1;
                         out2_value = *out2;
 
-                        Assign(label, 50, _text + 561680 /* "FOUND # # # #" */, 13);
+                        Assign(label, 50, __text + 561680 /* "FOUND # # # #" */, 13);
                         *i = i_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                         i_value = *i;
                         *j = j_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                         j_value = *j;
                         *h1 = h1_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                         h1_value = *h1;
                         *h2 = h2_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                         h2_value = *h2;
                         *bigrad = bigrad_value;
                         *medrad = medrad_value;
@@ -2498,7 +2498,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2530,7 +2530,7 @@ public unsafe partial class TSpiceMain
                         *v2 = v2_value;
                         *out1 = out1_value;
                         *out2 = out2_value;
-                        _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 1), ok);
                         bigrad_value = *bigrad;
                         medrad_value = *medrad;
                         s_value = *s;
@@ -2550,18 +2550,18 @@ public unsafe partial class TSpiceMain
 
                         if (found_value != 0)
                         {
-                            Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
+                            Assign(label, 50, __text + 561552 /* "XPT # #" */, 7);
                             *i = i_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                             i_value = *i;
                             *j = j_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                             j_value = *j;
                             *h1 = h1_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                             h1_value = *h1;
                             *h2 = h2_value;
-                            _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                            _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                             h2_value = *h2;
                             *bigrad = bigrad_value;
                             *medrad = medrad_value;
@@ -2578,7 +2578,7 @@ public unsafe partial class TSpiceMain
                             *v2 = v2_value;
                             *out1 = out1_value;
                             *out2 = out2_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             bigrad_value = *bigrad;
                             medrad_value = *medrad;
                             s_value = *s;
@@ -2611,7 +2611,7 @@ public unsafe partial class TSpiceMain
                             *v2 = v2_value;
                             *out1 = out1_value;
                             *out2 = out2_value;
-                            _TestUtil.CHCKAD(label, 50, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+                            _TestUtil.CHCKAD(label, 50, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
                             bigrad_value = *bigrad;
                             medrad_value = *medrad;
                             s_value = *s;
@@ -2692,13 +2692,13 @@ public unsafe partial class TSpiceMain
                 //
                 targ[i_value - 1] = center[i_value - 1] - s_value * extent[i_value - 1] / 2;
 
-                int _last27 = nstep_value;
-                for (h1_value = 0; h1_value <= _last27; h1_value += 1)
+                int __last27 = nstep_value;
+                for (h1_value = 0; h1_value <= __last27; h1_value += 1)
                 {
                     targ[hcidx1_value - 1] = center[hcidx1_value - 1] - extent[hcidx1_value - 1] + delta[hcidx1_value - 1] * h1_value;
 
-                    int _last28 = nstep_value;
-                    for (h2_value = 0; h2_value <= _last28; h2_value += 1)
+                    int __last28 = nstep_value;
+                    for (h2_value = 0; h2_value <= __last28; h2_value += 1)
                     {
                         targ[hcidx2_value - 1] = center[hcidx2_value - 1] - extent[hcidx2_value - 1] + delta[hcidx2_value - 1] * h2_value;
 
@@ -2717,17 +2717,17 @@ public unsafe partial class TSpiceMain
                             // far enough from the box that no "outside"
                             // target point is obscured by the box.
                             //
-                            _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
+                            _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
 
                             vertex[i_value - 1] = 1000.0 * s_value;
 
-                            int _last29 = nstep_value;
-                            for (v1_value = 0; v1_value <= _last29; v1_value += 1)
+                            int __last29 = nstep_value;
+                            for (v1_value = 0; v1_value <= __last29; v1_value += 1)
                             {
                                 vertex[hcidx1_value - 1] = center[hcidx1_value - 1] + v1_value * delta[hcidx1_value - 1];
 
-                                int _last30 = nstep_value;
-                                for (v2_value = 0; v2_value <= _last30; v2_value += 1)
+                                int __last30 = nstep_value;
+                                for (v2_value = 0; v2_value <= __last30; v2_value += 1)
                                 {
                                     vertex[hcidx2_value - 1] = center[hcidx2_value - 1] + v2_value * delta[hcidx2_value - 1];
 
@@ -2735,25 +2735,25 @@ public unsafe partial class TSpiceMain
                                     // --- Case: ------------------------------------------------------
                                     //
 
-                                    Assign(title, 320, _text + 561808 /* "non-intercept: I =  #; J = #; H1 =  #; H2 = #; V1 = #; V2 = #" */, 61);
+                                    Assign(title, 320, __text + 561808 /* "non-intercept: I =  #; J = #; H1 =  #; H2 = #; V1 = #; V2 = #" */, 61);
 
                                     *i = i_value;
-                                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                                     i_value = *i;
                                     *j = j_value;
-                                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                                     j_value = *j;
                                     *h1 = h1_value;
-                                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h1, title, 320);
+                                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h1, title, 320);
                                     h1_value = *h1;
                                     *h2 = h2_value;
-                                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, h2, title, 320);
+                                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, h2, title, 320);
                                     h2_value = *h2;
                                     *v1 = v1_value;
-                                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, v1, title, 320);
+                                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, v1, title, 320);
                                     v1_value = *v1;
                                     *v2 = v2_value;
-                                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, v2, title, 320);
+                                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, v2, title, 320);
                                     v2_value = *v2;
                                     *bigrad = bigrad_value;
                                     *medrad = medrad_value;
@@ -2770,7 +2770,7 @@ public unsafe partial class TSpiceMain
                                     *v2 = v2_value;
                                     *out1 = out1_value;
                                     *out2 = out2_value;
-                                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                     bigrad_value = *bigrad;
                                     medrad_value = *medrad;
                                     s_value = *s;
@@ -2844,7 +2844,7 @@ public unsafe partial class TSpiceMain
                                     *v2 = v2_value;
                                     *out1 = out1_value;
                                     *out2 = out2_value;
-                                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                     bigrad_value = *bigrad;
                                     medrad_value = *medrad;
                                     s_value = *s;
@@ -2862,24 +2862,24 @@ public unsafe partial class TSpiceMain
                                     out1_value = *out1;
                                     out2_value = *out2;
 
-                                    Assign(label, 50, _text + 561872 /* "FOUND # # # # # #" */, 17);
+                                    Assign(label, 50, __text + 561872 /* "FOUND # # # # # #" */, 17);
                                     *i = i_value;
-                                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
+                                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, i, label, 50);
                                     i_value = *i;
                                     *j = j_value;
-                                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, j, label, 50);
+                                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, j, label, 50);
                                     j_value = *j;
                                     *h1 = h1_value;
-                                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h1, label, 50);
+                                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h1, label, 50);
                                     h1_value = *h1;
                                     *h2 = h2_value;
-                                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, h2, label, 50);
+                                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, h2, label, 50);
                                     h2_value = *h2;
                                     *v1 = v1_value;
-                                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, v1, label, 50);
+                                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, v1, label, 50);
                                     v1_value = *v1;
                                     *v2 = v2_value;
-                                    _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, v2, label, 50);
+                                    _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, v2, label, 50);
                                     v2_value = *v2;
                                     *bigrad = bigrad_value;
                                     *medrad = medrad_value;
@@ -2896,7 +2896,7 @@ public unsafe partial class TSpiceMain
                                     *v2 = v2_value;
                                     *out1 = out1_value;
                                     *out2 = out2_value;
-                                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                     bigrad_value = *bigrad;
                                     medrad_value = *medrad;
                                     s_value = *s;
@@ -2932,7 +2932,7 @@ public unsafe partial class TSpiceMain
                                     *v2 = v2_value;
                                     *out1 = out1_value;
                                     *out2 = out2_value;
-                                    _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 0), ok);
+                                    _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 0), ok);
                                     bigrad_value = *bigrad;
                                     medrad_value = *medrad;
                                     s_value = *s;

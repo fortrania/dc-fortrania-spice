@@ -65,37 +65,37 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double lvltol = 1E-11;
         const double dsttol = 1E-11;
         int t_isnpel = 0;
-        byte* _locals = _region.Start + 1688;
+        byte* __locals = _region.Start + 1688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[336];
+            __locals = __onStack;
         }
-        double* axmat = (double*)_locals;
-        double* axpt = (double*)(_locals + 72);
-        double* axview = (double*)(_locals + 96);
-        double* center = (double*)(_locals + 120);
+        double* axmat = (double*)__locals;
+        double* axpt = (double*)(__locals + 72);
+        double* axview = (double*)(__locals + 96);
+        double* center = (double*)(__locals + 120);
         double level = 0;
-        double* offset = (double*)(_locals + 144);
+        double* offset = (double*)(__locals + 144);
         double scale = 0;
         double scla = 0;
         double sclb = 0;
-        double* sclpt = (double*)(_locals + 168);
-        double* smajor = (double*)(_locals + 192);
-        double* sminor = (double*)(_locals + 216);
-        double* tangnt = (double*)(_locals + 240);
-        double* vpax = (double*)(_locals + 264);
-        double* vpscl = (double*)(_locals + 288);
-        double* vtemp = (double*)(_locals + 312);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* sclpt = (double*)(__locals + 168);
+        double* smajor = (double*)(__locals + 192);
+        double* sminor = (double*)(__locals + 216);
+        double* tangnt = (double*)(__locals + 240);
+        double* vpax = (double*)(__locals + 264);
+        double* vpscl = (double*)(__locals + 288);
+        double* vtemp = (double*)(__locals + 312);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Set an initial return value.
@@ -116,13 +116,13 @@ public unsafe partial class TSpiceMain
         //
         scale = Math.Max(Math.Max(_SpiceLib.VNORM(center), _SpiceLib.VNORM(smajor)), _SpiceLib.VNORM(sminor));
 
-        _SpiceLib.VSCL(Arg(&_d1, 1.0 / scale), viewpt, vpscl);
+        _SpiceLib.VSCL(Arg(&__d1, 1.0 / scale), viewpt, vpscl);
 
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), center);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), smajor);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / scale), sminor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), center);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), smajor);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / scale), sminor);
 
-        _SpiceLib.VSCL(Arg(&_d1, 1.0 / scale), pnear, sclpt);
+        _SpiceLib.VSCL(Arg(&__d1, 1.0 / scale), pnear, sclpt);
 
         scla = _SpiceLib.VNORM(smajor);
         sclb = _SpiceLib.VNORM(sminor);
@@ -136,7 +136,7 @@ public unsafe partial class TSpiceMain
         // Create the matrix that maps from the base frame to
         // a frame where the semi-axes are the x and y axes.
         //
-        _SpiceLib.TWOVEC(smajor, Arg(&_i1, 1), sminor, Arg(&_i2, 2), axmat);
+        _SpiceLib.TWOVEC(smajor, Arg(&__i1, 1), sminor, Arg(&__i2, 2), axmat);
 
         //
         // Map the offset vector into the semi-axis frame.
@@ -148,7 +148,7 @@ public unsafe partial class TSpiceMain
         //
         level = (Pow(axpt[0], 2) / (scla * scla)) + (Pow(axpt[1], 2) / (sclb * sclb));
 
-        _TestUtil._CHCKSD_core(_text + 633248 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+        _TestUtil._CHCKSD_core(__text + 633248 /* "LEVEL" */, 5, &level, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, lvltol), ok);
 
         if (!(*ok != 0))
         {
@@ -158,7 +158,7 @@ public unsafe partial class TSpiceMain
         //
         // The z-component of AXPT should be zero.
         //
-        _TestUtil._CHCKSD_core(_text + 633256 /* "AXPT(3)" */, 7, &axpt[2], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, lvltol), ok);
+        _TestUtil._CHCKSD_core(__text + 633256 /* "AXPT(3)" */, 7, &axpt[2], __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, lvltol), ok);
 
         if (!(*ok != 0))
         {
@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
         // AXVIEW should be orthogonal to the tangent vector.
         //
-        _TestUtil._CHCKSD_core(_text + 633264 /* "<AXVIEW,TANGNT>" */, 15, Arg(&_d1, _SpiceLib.VDOT(axview, tangnt)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, dsttol), ok);
+        _TestUtil._CHCKSD_core(__text + 633264 /* "<AXVIEW,TANGNT>" */, 15, Arg(&__d1, _SpiceLib.VDOT(axview, tangnt)), __text + 3432 /* "~" */, 1, Arg(&__d2, 0.0), Arg(&__d3, dsttol), ok);
 
         if (!(*ok != 0))
         {
@@ -201,7 +201,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the distance to the near point.
         //
-        _TestUtil._CHCKSD_core(_text + 633280 /* "Distance" */, 8, d, _text + 3440 /* "~/" */, 2, Arg(&_d1, _SpiceLib.VNORM(axview) * scale), Arg(&_d2, dsttol), ok);
+        _TestUtil._CHCKSD_core(__text + 633280 /* "Distance" */, 8, d, __text + 3440 /* "~/" */, 2, Arg(&__d1, _SpiceLib.VNORM(axview) * scale), Arg(&__d2, dsttol), ok);
 
         if (!(*ok != 0))
         {
@@ -220,14 +220,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISNPEL_scoped(double* viewpt, double* ellips, double* pnear, double* d, int* ok)
     {
         // T_ISNPEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISNPEL_core(viewpt, ellips, pnear, d, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

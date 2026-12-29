@@ -177,7 +177,7 @@ public unsafe partial class Support
         // Local parameters
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -188,7 +188,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53248 /* "PODONI" */, 6);
+            _SpiceLib.CHKIN(__text + 53248 /* "PODONI" */, 6);
         }
 
         //
@@ -199,7 +199,7 @@ public unsafe partial class Support
         DCODEI(&pod[3], offset);
         *number = _SpiceLib.CARDI(pod) - *offset;
 
-        _SpiceLib.CHKOUT(_text + 53248 /* "PODONI" */, 6);
+        _SpiceLib.CHKOUT(__text + 53248 /* "PODONI" */, 6);
         return;
     }
 }

@@ -33,28 +33,28 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_LATSRF()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(19376);
-        byte* refs = _state + 5856;
-        int* nrefs = (int*)(_state + 18460);
-        byte* trgnms = _state + 6304;
-        byte* methds = _state + 3824;
-        Assign(refs, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(refs + 32, 32, _text + 136840 /* "MARS_FIXED" */, 10);
-        Assign(refs + 64, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
-        Assign(refs + 96, 32, _text + 1072 /* " " */, 1);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(19376);
+        byte* refs = __state + 5856;
+        int* nrefs = (int*)(__state + 18460);
+        byte* trgnms = __state + 6304;
+        byte* methds = __state + 3824;
+        Assign(refs, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(refs + 32, 32, __text + 136840 /* "MARS_FIXED" */, 10);
+        Assign(refs + 64, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(refs + 96, 32, __text + 1072 /* " " */, 1);
         nrefs[0] = 2;
         nrefs[1] = 1;
-        Assign(trgnms, 32, _text + 136856 /* "Mars" */, 4);
-        Assign(trgnms + 32, 32, _text + 136864 /* "PHOBOS" */, 6);
-        Assign(methds, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(methds + 500, 500, _text + 137040 /* "dsk/unprioritized/surfaces=\"high-res\"" */, 37);
-        for (var _k = 2; _k < 4; _k++)
+        Assign(trgnms, 32, __text + 136856 /* "Mars" */, 4);
+        Assign(trgnms + 32, 32, __text + 136864 /* "PHOBOS" */, 6);
+        Assign(methds, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(methds + 500, 500, __text + 137040 /* "dsk/unprioritized/surfaces=\"high-res\"" */, 37);
+        for (var __k = 2; __k < 4; __k++)
         {
-            Assign(methds + _k * 500, 500, _text + 137080 /* "UNPRIORITIZED/ dsk /SURFACES =\"LOW-RES\"" */, 39);
+            Assign(methds + __k * 500, 500, __text + 137080 /* "UNPRIORITIZED/ dsk /SURFACES =\"LOW-RES\"" */, 39);
         }
-        _state_F_LATSRF = _state;
-        return _state;
+        _state_F_LATSRF = __state;
+        return __state;
     }
 
     // $Procedure      F_LATSRF ( LATSRF family tests )
@@ -189,7 +189,7 @@ public unsafe partial class TSpiceMain
         // by parsing method string.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ntext = 10;
         const int nmap = 5;
         const int ntarg = 2;
@@ -199,96 +199,96 @@ public unsafe partial class TSpiceMain
         const int latsys = 1;
         const int nsypar = 10;
         const int ixplat = 11;
-        byte* _state = _state_F_LATSRF;
-        if (_state == null)
+        byte* __state = _state_F_LATSRF;
+        if (__state == null)
         {
-            _state = _load_F_LATSRF();
+            __state = _load_F_LATSRF();
         }
-        byte* fixref = _state + 0;
-        byte* frmtxt = _state + 32;
-        byte* kvname = _state + 3232;
-        byte* label = _state + 3264;
-        byte* method = _state + 3320;
-        byte* methds = _state + 3824;
-        byte* pntdef = _state + 5824;
-        byte* refs = _state + 5856;
-        byte* shape = _state + 5984;
-        byte* srfnms = _state + 6016;
-        byte* subtyp = _state + 6176;
-        byte* target = _state + 6208;
-        byte* trmtyp = _state + 6240;
-        byte* trgfrm = _state + 6272;
-        byte* trgnms = _state + 6304;
-        byte* title = _state + 6368;
-        byte* utc = _state + 6688;
-        double* altrad = (double*)(_state + 6744);
-        double* badrad = (double*)(_state + 6768);
-        double* bounds = (double*)(_state + 6792);
-        double* center = (double*)(_state + 6824);
-        double* corpar = (double*)(_state + 6848);
-        double* dirarr = (double*)(_state + 6928);
-        double* dlat = (double*)(_state + 9328);
-        double* dlon = (double*)(_state + 9336);
-        double* et = (double*)(_state + 9344);
-        double* et0 = (double*)(_state + 9352);
-        double* first = (double*)(_state + 9360);
-        double* lat = (double*)(_state + 9368);
-        double* last = (double*)(_state + 9376);
-        double* lon = (double*)(_state + 9384);
-        double* lonlat = (double*)(_state + 9392);
-        double* maxrad = (double*)(_state + 10992);
-        double* normal = (double*)(_state + 11000);
-        double* pntbuf = (double*)(_state + 11024);
-        double* r = (double*)(_state + 13424);
-        double* radii = (double*)(_state + 13432);
-        double* raydir = (double*)(_state + 13456);
-        double* rcross = (double*)(_state + 13480);
-        double* spoint = (double*)(_state + 13488);
-        double* tol = (double*)(_state + 13512);
-        double* vertex = (double*)(_state + 13520);
-        double* vrtarr = (double*)(_state + 13544);
-        double* xpt = (double*)(_state + 15944);
-        double* xptarr = (double*)(_state + 15968);
-        int* bodyid = (int*)(_state + 18368);
-        int* corsys = (int*)(_state + 18372);
-        int* dladsc = (int*)(_state + 18376);
-        int* fixfid = (int*)(_state + 18408);
-        int* handle = (int*)(_state + 18412);
-        int* i = (int*)(_state + 18416);
-        int* j = (int*)(_state + 18420);
-        int* k = (int*)(_state + 18424);
-        int* mix = (int*)(_state + 18428);
-        int* n = (int*)(_state + 18432);
-        int* ncross = (int*)(_state + 18436);
-        int* nlat = (int*)(_state + 18440);
-        int* nlon = (int*)(_state + 18444);
-        int* np = (int*)(_state + 18448);
-        int* npolyv = (int*)(_state + 18452);
-        int* npts = (int*)(_state + 18456);
-        int* nrefs = (int*)(_state + 18460);
-        int* nsflat = (int*)(_state + 18468);
-        int* nsflon = (int*)(_state + 18472);
-        int* nsurf = (int*)(_state + 18476);
-        int* nv = (int*)(_state + 18480);
-        int* pladdr = (int*)(_state + 18484);
-        int* plate = (int*)(_state + 18488);
-        int* ptidx = (int*)(_state + 18500);
-        int* refidx = (int*)(_state + 18504);
-        int* srfbod = (int*)(_state + 18508);
-        int* srfids = (int*)(_state + 18528);
-        int* srflst = (int*)(_state + 18548);
-        int* surfid = (int*)(_state + 18948);
-        int* trgcde = (int*)(_state + 18952);
-        int* trgidx = (int*)(_state + 18956);
-        int* fndarr = (int*)(_state + 18960);
-        int* found = (int*)(_state + 19360);
-        int* isdsk = (int*)(_state + 19364);
-        int* pri = (int*)(_state + 19368);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* fixref = __state + 0;
+        byte* frmtxt = __state + 32;
+        byte* kvname = __state + 3232;
+        byte* label = __state + 3264;
+        byte* method = __state + 3320;
+        byte* methds = __state + 3824;
+        byte* pntdef = __state + 5824;
+        byte* refs = __state + 5856;
+        byte* shape = __state + 5984;
+        byte* srfnms = __state + 6016;
+        byte* subtyp = __state + 6176;
+        byte* target = __state + 6208;
+        byte* trmtyp = __state + 6240;
+        byte* trgfrm = __state + 6272;
+        byte* trgnms = __state + 6304;
+        byte* title = __state + 6368;
+        byte* utc = __state + 6688;
+        double* altrad = (double*)(__state + 6744);
+        double* badrad = (double*)(__state + 6768);
+        double* bounds = (double*)(__state + 6792);
+        double* center = (double*)(__state + 6824);
+        double* corpar = (double*)(__state + 6848);
+        double* dirarr = (double*)(__state + 6928);
+        double* dlat = (double*)(__state + 9328);
+        double* dlon = (double*)(__state + 9336);
+        double* et = (double*)(__state + 9344);
+        double* et0 = (double*)(__state + 9352);
+        double* first = (double*)(__state + 9360);
+        double* lat = (double*)(__state + 9368);
+        double* last = (double*)(__state + 9376);
+        double* lon = (double*)(__state + 9384);
+        double* lonlat = (double*)(__state + 9392);
+        double* maxrad = (double*)(__state + 10992);
+        double* normal = (double*)(__state + 11000);
+        double* pntbuf = (double*)(__state + 11024);
+        double* r = (double*)(__state + 13424);
+        double* radii = (double*)(__state + 13432);
+        double* raydir = (double*)(__state + 13456);
+        double* rcross = (double*)(__state + 13480);
+        double* spoint = (double*)(__state + 13488);
+        double* tol = (double*)(__state + 13512);
+        double* vertex = (double*)(__state + 13520);
+        double* vrtarr = (double*)(__state + 13544);
+        double* xpt = (double*)(__state + 15944);
+        double* xptarr = (double*)(__state + 15968);
+        int* bodyid = (int*)(__state + 18368);
+        int* corsys = (int*)(__state + 18372);
+        int* dladsc = (int*)(__state + 18376);
+        int* fixfid = (int*)(__state + 18408);
+        int* handle = (int*)(__state + 18412);
+        int* i = (int*)(__state + 18416);
+        int* j = (int*)(__state + 18420);
+        int* k = (int*)(__state + 18424);
+        int* mix = (int*)(__state + 18428);
+        int* n = (int*)(__state + 18432);
+        int* ncross = (int*)(__state + 18436);
+        int* nlat = (int*)(__state + 18440);
+        int* nlon = (int*)(__state + 18444);
+        int* np = (int*)(__state + 18448);
+        int* npolyv = (int*)(__state + 18452);
+        int* npts = (int*)(__state + 18456);
+        int* nrefs = (int*)(__state + 18460);
+        int* nsflat = (int*)(__state + 18468);
+        int* nsflon = (int*)(__state + 18472);
+        int* nsurf = (int*)(__state + 18476);
+        int* nv = (int*)(__state + 18480);
+        int* pladdr = (int*)(__state + 18484);
+        int* plate = (int*)(__state + 18488);
+        int* ptidx = (int*)(__state + 18500);
+        int* refidx = (int*)(__state + 18504);
+        int* srfbod = (int*)(__state + 18508);
+        int* srfids = (int*)(__state + 18528);
+        int* srflst = (int*)(__state + 18548);
+        int* surfid = (int*)(__state + 18948);
+        int* trgcde = (int*)(__state + 18952);
+        int* trgidx = (int*)(__state + 18956);
+        int* fndarr = (int*)(__state + 18960);
+        int* found = (int*)(__state + 19360);
+        int* isdsk = (int*)(__state + 19364);
+        int* pri = (int*)(__state + 19368);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -324,7 +324,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TOPEN(_text + 250912 /* "F_LATSRF" */, 8);
+        _TestUtil.TOPEN(__text + 250912 /* "F_LATSRF" */, 8);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -357,7 +357,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 137136 /* "Setup:  create PCK file." */, 24);
+        _TestUtil.TCASE(__text + 137136 /* "Setup:  create PCK file." */, 24);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -376,7 +376,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK file, and load it. Do not delete it.
         //
-        _TestUtil.T_PCK08(_text + 11768 /* PCK = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(__text + 11768 /* PCK = "test_0008.tpc" */, 13, Arg(&__i1, 1), Arg(&__i2, 1));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -391,7 +391,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
         //
         // Set initial time.
         //
-        Assign(utc, 50, _text + 137168 /* "2004 FEB 17" */, 11);
+        Assign(utc, 50, __text + 137168 /* "2004 FEB 17" */, 11);
         _SpiceLib.STR2ET(utc, 50, et0);
         *dlat = dlat_value;
         *dlon = dlon_value;
@@ -462,7 +462,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -485,7 +485,7 @@ public unsafe partial class TSpiceMain
         // Add an incomplete frame definition to the kernel pool;
         // we'll need this later.
         //
-        _SpiceLib.PIPOOL(_text + 137184 /* "FRAME_BAD_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, -666));
+        _SpiceLib.PIPOOL(__text + 137184 /* "FRAME_BAD_NAME" */, 14, Arg(&__i1, 1), Arg(&__i2, -666));
 
         //
         // --- Case: ------------------------------------------------------
@@ -504,7 +504,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 137200 /* "Setup: create alternate Mars-fixed frame." */, 41);
+        _TestUtil.TCASE(__text + 137200 /* "Setup: create alternate Mars-fixed frame." */, 41);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -520,18 +520,18 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(frmtxt, 320, _text + 137248 /* "FRAME_MARS_FIXED         = 1499000" */, 34);
-        Assign(frmtxt + 1 * 320, 320, _text + 137288 /* "FRAME_1499000_NAME       = 'MARS_FIXED' " */, 40);
-        Assign(frmtxt + 2 * 320, 320, _text + 137336 /* "FRAME_1499000_CLASS      = 4" */, 28);
-        Assign(frmtxt + 3 * 320, 320, _text + 137368 /* "FRAME_1499000_CLASS_ID   = 1499000" */, 34);
-        Assign(frmtxt + 4 * 320, 320, _text + 137408 /* "FRAME_1499000_CENTER     = 499" */, 30);
-        Assign(frmtxt + 5 * 320, 320, _text + 137440 /* "TKFRAME_1499000_RELATIVE = 'IAU_MARS' " */, 38);
-        Assign(frmtxt + 6 * 320, 320, _text + 137480 /* "TKFRAME_1499000_SPEC     = 'MATRIX' " */, 36);
-        Assign(frmtxt + 7 * 320, 320, _text + 137520 /* "TKFRAME_1499000_MATRIX   = ( 0, 1, 0," */, 37);
-        Assign(frmtxt + 8 * 320, 320, _text + 139112 /* "                           0, 0, 1," */, 35);
-        Assign(frmtxt + 9 * 320, 320, _text + 139152 /* "                           1, 0, 0, )" */, 37);
+        Assign(frmtxt, 320, __text + 137248 /* "FRAME_MARS_FIXED         = 1499000" */, 34);
+        Assign(frmtxt + 1 * 320, 320, __text + 137288 /* "FRAME_1499000_NAME       = 'MARS_FIXED' " */, 40);
+        Assign(frmtxt + 2 * 320, 320, __text + 137336 /* "FRAME_1499000_CLASS      = 4" */, 28);
+        Assign(frmtxt + 3 * 320, 320, __text + 137368 /* "FRAME_1499000_CLASS_ID   = 1499000" */, 34);
+        Assign(frmtxt + 4 * 320, 320, __text + 137408 /* "FRAME_1499000_CENTER     = 499" */, 30);
+        Assign(frmtxt + 5 * 320, 320, __text + 137440 /* "TKFRAME_1499000_RELATIVE = 'IAU_MARS' " */, 38);
+        Assign(frmtxt + 6 * 320, 320, __text + 137480 /* "TKFRAME_1499000_SPEC     = 'MATRIX' " */, 36);
+        Assign(frmtxt + 7 * 320, 320, __text + 137520 /* "TKFRAME_1499000_MATRIX   = ( 0, 1, 0," */, 37);
+        Assign(frmtxt + 8 * 320, 320, __text + 139112 /* "                           0, 0, 1," */, 35);
+        Assign(frmtxt + 9 * 320, 320, __text + 139152 /* "                           1, 0, 0, )" */, 37);
 
-        _SpiceLib.LMPOOL(frmtxt, 320, Arg(&_i1, ntext));
+        _SpiceLib.LMPOOL(frmtxt, 320, Arg(&__i1, ntext));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -546,7 +546,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -580,7 +580,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 137640 /* "Setup: create DSK files." */, 24);
+        _TestUtil.TCASE(__text + 137640 /* "Setup: create DSK files." */, 24);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -599,21 +599,21 @@ public unsafe partial class TSpiceMain
         //
         // For Mars, surface 1 is the "main" surface.
         //
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
         *trgcde = 499;
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
         *bodyid = *trgcde;
         *surfid = 1;
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -628,7 +628,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
         //
         // Load main Mars DSK.
         //
-        _SpiceLib.FURNSH(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -663,7 +663,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -690,13 +690,13 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         }
 
-        Assign(kvname, 32, _text + 137704 /* "BODY499_RADII" */, 13);
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
+        Assign(kvname, 32, __text + 137704 /* "BODY499_RADII" */, 13);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, radii, found);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -742,7 +742,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKSL(_text + 137720 /* "499 radii FOUND" */, 15, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 137720 /* "499 radii FOUND" */, 15, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -759,9 +759,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.VSCL(Arg(&_d1, 2.0), radii, altrad);
+        _SpiceLib.VSCL(Arg(&__d1, 2.0), radii, altrad);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), altrad);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), altrad);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -776,7 +776,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -796,7 +796,7 @@ public unsafe partial class TSpiceMain
         //
         // Create and load the second DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -811,7 +811,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -828,7 +828,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.FURNSH(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -843,7 +843,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -863,7 +863,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore normal Mars radii.
         //
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), radii);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), radii);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -878,7 +878,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -900,20 +900,20 @@ public unsafe partial class TSpiceMain
         //
         *bodyid = 401;
         *surfid = 1;
-        Assign(fixref, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(fixref, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
 
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
         }
 
         //
         // Create and load the first Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -928,7 +928,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -945,7 +945,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.FURNSH(_text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -984,18 +984,18 @@ public unsafe partial class TSpiceMain
         //
         *bodyid = 401;
         *surfid = 2;
-        Assign(fixref, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
+        Assign(fixref, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
 
         *nlon = 80;
         *nlat = 40;
 
-        if (_SpiceLib.EXISTS(_text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15))
+        if (_SpiceLib.EXISTS(__text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
+            _SpiceLib.DELFIL(__text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
         }
 
-        Assign(kvname, 32, _text + 137768 /* "BODY401_RADII" */, 13);
-        _SpiceLib.GDPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
+        Assign(kvname, 32, __text + 137768 /* "BODY401_RADII" */, 13);
+        _SpiceLib.GDPOOL(kvname, 32, Arg(&__i1, 1), Arg(&__i2, 3), n, radii, found);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1010,7 +1010,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKSL(_text + 137784 /* "401 radii FOUND" */, 15, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 137784 /* "401 radii FOUND" */, 15, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1058,9 +1058,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.VSCL(Arg(&_d1, 3.0), radii, altrad);
+        _SpiceLib.VSCL(Arg(&__d1, 3.0), radii, altrad);
 
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), altrad);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), altrad);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1075,7 +1075,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1095,7 +1095,7 @@ public unsafe partial class TSpiceMain
         //
         // Create and load the second Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, __text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1110,7 +1110,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1130,7 +1130,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore normal Phobos radii.
         //
-        _SpiceLib.PDPOOL(kvname, 32, Arg(&_i1, 3), radii);
+        _SpiceLib.PDPOOL(kvname, 32, Arg(&__i1, 3), radii);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1145,7 +1145,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1165,7 +1165,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the DSK.
         //
-        _SpiceLib.FURNSH(_text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1180,7 +1180,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1214,7 +1214,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 137800 /* "Setup: create surface map." */, 26);
+        _TestUtil.TCASE(__text + 137800 /* "Setup: create surface map." */, 26);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -1235,25 +1235,25 @@ public unsafe partial class TSpiceMain
         //
         srfbod[0] = 499;
         srfids[0] = 1;
-        Assign(srfnms, 32, _text + 137832 /* "high-res" */, 8);
+        Assign(srfnms, 32, __text + 137832 /* "high-res" */, 8);
 
         srfbod[1] = 499;
         srfids[1] = 2;
-        Assign(srfnms + 1 * 32, 32, _text + 137848 /* "low-res" */, 7);
+        Assign(srfnms + 1 * 32, 32, __text + 137848 /* "low-res" */, 7);
 
         srfbod[2] = 499;
         srfids[2] = 3;
-        Assign(srfnms + 2 * 32, 32, _text + 137856 /* "c-g" */, 3);
+        Assign(srfnms + 2 * 32, 32, __text + 137856 /* "c-g" */, 3);
 
         srfbod[3] = 401;
         srfids[3] = 1;
-        Assign(srfnms + 3 * 32, 32, _text + 137832 /* "high-res" */, 8);
+        Assign(srfnms + 3 * 32, 32, __text + 137832 /* "high-res" */, 8);
 
         srfbod[4] = 401;
         srfids[4] = 2;
-        Assign(srfnms + 4 * 32, 32, _text + 137848 /* "low-res" */, 7);
+        Assign(srfnms + 4 * 32, 32, __text + 137848 /* "low-res" */, 7);
 
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nmap), srfnms, 32);
+        _SpiceLib.PCPOOL(__text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nmap), srfnms, 32);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1268,7 +1268,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1285,7 +1285,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, nmap), srfids);
+        _SpiceLib.PIPOOL(__text + 137888 /* "NAIF_SURFACE_CODE" */, 17, Arg(&__i1, nmap), srfids);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1300,7 +1300,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1317,7 +1317,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, nmap), srfbod);
+        _SpiceLib.PIPOOL(__text + 137912 /* "NAIF_SURFACE_BODY" */, 17, Arg(&__i1, nmap), srfbod);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1332,7 +1332,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -1363,8 +1363,8 @@ public unsafe partial class TSpiceMain
 
         k_value = 0;
 
-        int _last1 = *nsflon;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *nsflon;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // We shift the coordinates away from possible plate
@@ -1373,10 +1373,10 @@ public unsafe partial class TSpiceMain
             //
             lon_value = (i_value - 1) * dlon_value + 0.001;
 
-            int _last2 = nsflat_value;
-            for (j_value = 1; j_value <= _last2; j_value += 1)
+            int __last2 = nsflat_value;
+            for (j_value = 1; j_value <= __last2; j_value += 1)
             {
-                lat_value = _SpiceLib.BRCKTD(Arg(&_d1, _SpiceLib.HALFPI() - (j_value - 1) * dlat_value), Arg(&_d2, -_SpiceLib.HALFPI()), Arg(&_d3, _SpiceLib.HALFPI()));
+                lat_value = _SpiceLib.BRCKTD(Arg(&__d1, _SpiceLib.HALFPI() - (j_value - 1) * dlat_value), Arg(&__d2, -_SpiceLib.HALFPI()), Arg(&__d3, _SpiceLib.HALFPI()));
 
                 if (j_value <= nsflat_value / 2)
                 {
@@ -1427,7 +1427,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -1447,7 +1447,7 @@ public unsafe partial class TSpiceMain
             //
             // Get target radii.
             //
-            _SpiceLib.BODVAR(trgcde, _text + 11824 /* "RADII" */, 5, n, radii);
+            _SpiceLib.BODVAR(trgcde, __text + 11824 /* "RADII" */, 5, n, radii);
             *dlat = dlat_value;
             *dlon = dlon_value;
             *lat = lat_value;
@@ -1462,7 +1462,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -1482,8 +1482,8 @@ public unsafe partial class TSpiceMain
             //
             // Loop over the surface point sequence.
             //
-            int _last4 = *npts;
-            for (ptidx_value = 1; ptidx_value <= _last4; ptidx_value += 1)
+            int __last4 = *npts;
+            for (ptidx_value = 1; ptidx_value <= __last4; ptidx_value += 1)
             {
                 lon_value = lonlat[ptidx_value * 2 - 2];
                 lat_value = lonlat[ptidx_value * 2 - 1];
@@ -1491,8 +1491,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Loop over every target body-fixed frame choice.
                 //
-                int _last5 = nrefs[trgidx_value - 1];
-                for (refidx_value = 1; refidx_value <= _last5; refidx_value += 1)
+                int __last5 = nrefs[trgidx_value - 1];
+                for (refidx_value = 1; refidx_value <= __last5; refidx_value += 1)
                 {
                     Assign(trgfrm, 32, refs + (refidx_value + trgidx_value * 2 - 3) * 32, 32);
 
@@ -1511,7 +1511,7 @@ public unsafe partial class TSpiceMain
                     *refidx = refidx_value;
                     *trgidx = trgidx_value;
                     *isdsk = isdsk_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1536,18 +1536,18 @@ public unsafe partial class TSpiceMain
                     {
                         Assign(method, 500, methds + (mix_value - 1) * 500, 500);
 
-                        isdsk_value = _SpiceLib.MATCHI(method, 500, _text + 250992 /* "*DSK*" */, 5, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+                        isdsk_value = _SpiceLib.MATCHI(method, 500, __text + 250992 /* "*DSK*" */, 5, __text + 84000 /* "*" */, 1, __text + 8008 /* "?" */, 1) ? 1 : 0;
 
                         //
                         // - Case: ------------------------------------------------------
                         //
-                        Assign(title, 320, _text + 137936 /* "Target = #; TRGFRM = #; METHOD = #; Longitude (deg) = #; Latitude (deg) = #; ET = #." */, 84);
-                        _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, target, 32, title, 320);
-                        _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
-                        _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, method, 500, title, 320);
-                        _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, Arg(&_d1, lon_value * _SpiceLib.DPR()), Arg(&_i1, 14), title, 320);
-                        _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, Arg(&_d1, lat_value * _SpiceLib.DPR()), Arg(&_i1, 14), title, 320);
-                        _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), title, 320);
+                        Assign(title, 320, __text + 137936 /* "Target = #; TRGFRM = #; METHOD = #; Longitude (deg) = #; Latitude (deg) = #; ET = #." */, 84);
+                        _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, target, 32, title, 320);
+                        _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
+                        _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, method, 500, title, 320);
+                        _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, Arg(&__d1, lon_value * _SpiceLib.DPR()), Arg(&__i1, 14), title, 320);
+                        _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, Arg(&__d1, lat_value * _SpiceLib.DPR()), Arg(&__i1, 14), title, 320);
+                        _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), title, 320);
                         *dlat = dlat_value;
                         *dlon = dlon_value;
                         *lat = lat_value;
@@ -1562,7 +1562,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -1613,7 +1613,7 @@ public unsafe partial class TSpiceMain
                         // Call LATSRF to produce a surface point for the
                         // input coordinates.
                         //
-                        _SpiceLib.LATSRF(method, 500, target, 32, et, trgfrm, 32, Arg(&_i1, 1), &lonlat[ptidx_value * 2 - 2], spoint);
+                        _SpiceLib.LATSRF(method, 500, target, 32, et, trgfrm, 32, Arg(&__i1, 1), &lonlat[ptidx_value * 2 - 2], spoint);
                         *dlat = dlat_value;
                         *dlon = dlon_value;
                         *lat = lat_value;
@@ -1628,7 +1628,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -1649,7 +1649,7 @@ public unsafe partial class TSpiceMain
                         // Check the output point. In order to do this, we'll
                         // extract the surface list from the method string.
                         //
-                        _SpiceLib.ZZPRSMET(trgcde, method, 500, Arg(&_i1, maxsrf), shape, 32, subtyp, 32, pri, nsurf, srflst, pntdef, 32, trmtyp, 32);
+                        _SpiceLib.ZZPRSMET(trgcde, method, 500, Arg(&__i1, maxsrf), shape, 32, subtyp, 32, pri, nsurf, srflst, pntdef, 32, trmtyp, 32);
                         *dlat = dlat_value;
                         *dlon = dlon_value;
                         *lat = lat_value;
@@ -1664,7 +1664,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -1706,7 +1706,7 @@ public unsafe partial class TSpiceMain
                             *refidx = refidx_value;
                             *trgidx = trgidx_value;
                             *isdsk = isdsk_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1740,7 +1740,7 @@ public unsafe partial class TSpiceMain
                             *refidx = refidx_value;
                             *trgidx = trgidx_value;
                             *isdsk = isdsk_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1782,7 +1782,7 @@ public unsafe partial class TSpiceMain
 
                         if (isdsk_value != 0)
                         {
-                            _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, srflst, et, trgfrm, 32, Arg(&_i2, 1), vertex, raydir, xpt, found);
+                            _SpiceLib.DSKXV(Arg(&__i1, 0), target, 32, nsurf, srflst, et, trgfrm, 32, Arg(&__i2, 1), vertex, raydir, xpt, found);
                             *dlat = dlat_value;
                             *dlon = dlon_value;
                             *lat = lat_value;
@@ -1797,7 +1797,7 @@ public unsafe partial class TSpiceMain
                             *refidx = refidx_value;
                             *trgidx = trgidx_value;
                             *isdsk = isdsk_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -1833,7 +1833,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -1869,7 +1869,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), tol, ok);
+                        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), tol, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -1939,7 +1939,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -1959,7 +1959,7 @@ public unsafe partial class TSpiceMain
             //
             // Get target radii.
             //
-            _SpiceLib.BODVAR(trgcde, _text + 11824 /* "RADII" */, 5, n, radii);
+            _SpiceLib.BODVAR(trgcde, __text + 11824 /* "RADII" */, 5, n, radii);
             *dlat = dlat_value;
             *dlon = dlon_value;
             *lat = lat_value;
@@ -1974,7 +1974,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -1994,8 +1994,8 @@ public unsafe partial class TSpiceMain
             //
             // Loop over every target body-fixed frame choice.
             //
-            int _last8 = nrefs[trgidx_value - 1];
-            for (refidx_value = 1; refidx_value <= _last8; refidx_value += 1)
+            int __last8 = nrefs[trgidx_value - 1];
+            for (refidx_value = 1; refidx_value <= __last8; refidx_value += 1)
             {
                 Assign(trgfrm, 32, refs + (refidx_value + trgidx_value * 2 - 3) * 32, 32);
 
@@ -2014,7 +2014,7 @@ public unsafe partial class TSpiceMain
                 *refidx = refidx_value;
                 *trgidx = trgidx_value;
                 *isdsk = isdsk_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -2038,16 +2038,16 @@ public unsafe partial class TSpiceMain
                 {
                     Assign(method, 500, methds + (mix_value - 1) * 500, 500);
 
-                    isdsk_value = _SpiceLib.MATCHI(method, 500, _text + 250992 /* "*DSK*" */, 5, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+                    isdsk_value = _SpiceLib.MATCHI(method, 500, __text + 250992 /* "*DSK*" */, 5, __text + 84000 /* "*" */, 1, __text + 8008 /* "?" */, 1) ? 1 : 0;
 
                     //
                     // - Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 139272 /* "Target = #; TRGFRM = #; METHOD = #; ET = #." */, 43);
-                    _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, target, 32, title, 320);
-                    _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
-                    _SpiceLib.REPMC(title, 320, _text + 1000 /* "#" */, 1, method, 500, title, 320);
-                    _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, et, Arg(&_i1, 14), title, 320);
+                    Assign(title, 320, __text + 139272 /* "Target = #; TRGFRM = #; METHOD = #; ET = #." */, 43);
+                    _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, target, 32, title, 320);
+                    _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, trgfrm, 32, title, 320);
+                    _SpiceLib.REPMC(title, 320, __text + 1000 /* "#" */, 1, method, 500, title, 320);
+                    _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, et, Arg(&__i1, 14), title, 320);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -2062,7 +2062,7 @@ public unsafe partial class TSpiceMain
                     *refidx = refidx_value;
                     *trgidx = trgidx_value;
                     *isdsk = isdsk_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2127,7 +2127,7 @@ public unsafe partial class TSpiceMain
                     *refidx = refidx_value;
                     *trgidx = trgidx_value;
                     *isdsk = isdsk_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2148,7 +2148,7 @@ public unsafe partial class TSpiceMain
                     // Check the output point array. In order to do this, we'll
                     // extract the surface list from the method string.
 
-                    _SpiceLib.ZZPRSMET(trgcde, method, 500, Arg(&_i1, maxsrf), shape, 32, subtyp, 32, pri, nsurf, srflst, pntdef, 32, trmtyp, 32);
+                    _SpiceLib.ZZPRSMET(trgcde, method, 500, Arg(&__i1, maxsrf), shape, 32, subtyp, 32, pri, nsurf, srflst, pntdef, 32, trmtyp, 32);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -2163,7 +2163,7 @@ public unsafe partial class TSpiceMain
                     *refidx = refidx_value;
                     *trgidx = trgidx_value;
                     *isdsk = isdsk_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2205,7 +2205,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -2239,7 +2239,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -2272,8 +2272,8 @@ public unsafe partial class TSpiceMain
                     //
                     *r = 2.0 * maxrad_value;
 
-                    int _last10 = *npts;
-                    for (ptidx_value = 1; ptidx_value <= _last10; ptidx_value += 1)
+                    int __last10 = *npts;
+                    for (ptidx_value = 1; ptidx_value <= __last10; ptidx_value += 1)
                     {
                         lon_value = lonlat[ptidx_value * 2 - 2];
                         lat_value = lonlat[ptidx_value * 2 - 1];
@@ -2288,7 +2288,7 @@ public unsafe partial class TSpiceMain
 
                     if (isdsk_value != 0)
                     {
-                        _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, srflst, et, trgfrm, 32, npts, vrtarr, dirarr, xptarr, fndarr);
+                        _SpiceLib.DSKXV(Arg(&__i1, 0), target, 32, nsurf, srflst, et, trgfrm, 32, npts, vrtarr, dirarr, xptarr, fndarr);
                         *dlat = dlat_value;
                         *dlon = dlon_value;
                         *lat = lat_value;
@@ -2303,7 +2303,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -2322,8 +2322,8 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        int _last11 = *npts;
-                        for (ptidx_value = 1; ptidx_value <= _last11; ptidx_value += 1)
+                        int __last11 = *npts;
+                        for (ptidx_value = 1; ptidx_value <= __last11; ptidx_value += 1)
                         {
                             _SpiceLib.SURFPT(&vrtarr[ptidx_value * 3 - 3], &dirarr[ptidx_value * 3 - 3], &radii[0], &radii[1], &radii[2], &xptarr[ptidx_value * 3 - 3], &fndarr[ptidx_value - 1]);
                             *dlat = dlat_value;
@@ -2340,7 +2340,7 @@ public unsafe partial class TSpiceMain
                             *refidx = refidx_value;
                             *trgidx = trgidx_value;
                             *isdsk = isdsk_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             ok_value = *ok;
                             dlat_value = *dlat;
                             dlon_value = *dlon;
@@ -2362,12 +2362,12 @@ public unsafe partial class TSpiceMain
                     //
                     // Make sure the expected points were computed.
                     //
-                    int _last12 = *npts;
-                    for (ptidx_value = 1; ptidx_value <= _last12; ptidx_value += 1)
+                    int __last12 = *npts;
+                    for (ptidx_value = 1; ptidx_value <= __last12; ptidx_value += 1)
                     {
-                        Assign(label, 50, _text + 136792 /* "FOUND #" */, 7);
+                        Assign(label, 50, __text + 136792 /* "FOUND #" */, 7);
                         *ptidx = ptidx_value;
-                        _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, ptidx, label, 50);
+                        _SpiceLib.REPMI(label, 50, __text + 1000 /* "#" */, 1, ptidx, label, 50);
                         ptidx_value = *ptidx;
                         *dlat = dlat_value;
                         *dlon = dlon_value;
@@ -2383,7 +2383,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -2414,7 +2414,7 @@ public unsafe partial class TSpiceMain
                         *refidx = refidx_value;
                         *trgidx = trgidx_value;
                         *isdsk = isdsk_value;
-                        _TestUtil.CHCKSL(label, 50, found, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(label, 50, found, Arg(&__i1, 1), ok);
                         ok_value = *ok;
                         dlat_value = *dlat;
                         dlon_value = *dlon;
@@ -2472,7 +2472,7 @@ public unsafe partial class TSpiceMain
                     *refidx = refidx_value;
                     *trgidx = trgidx_value;
                     *isdsk = isdsk_value;
-                    _TestUtil.CHCKAD(_text + 251000 /* "PNTBUF" */, 6, pntbuf, _text + 3584 /* "~~/" */, 3, xptarr, Arg(&_i1, 3 * *npts), tol, ok);
+                    _TestUtil.CHCKAD(__text + 251000 /* "PNTBUF" */, 6, pntbuf, __text + 3584 /* "~~/" */, 3, xptarr, Arg(&__i1, 3 * *npts), tol, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2532,7 +2532,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138072 /* "Use integer target name." */, 24);
+        _TestUtil.TCASE(__text + 138072 /* "Use integer target name." */, 24);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -2551,11 +2551,11 @@ public unsafe partial class TSpiceMain
         //
         // Set target and target-fixed frame.
         //
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
-        Assign(method, 500, _text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
+        Assign(method, 500, __text + 179920 /* "ellipsoid" */, 9);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], xpt);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], xpt);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -2570,7 +2570,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2587,7 +2587,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LATSRF(method, 500, _text + 138120 /* "499" */, 3, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, __text + 138120 /* "499" */, 3, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -2602,7 +2602,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2633,7 +2633,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 1192 /* "=" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 1192 /* "=" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2689,7 +2689,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138144 /* "Target name changed to JUPITER for ID code 499." */, 47);
+        _TestUtil.TCASE(__text + 138144 /* "Target name changed to JUPITER for ID code 499." */, 47);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -2710,10 +2710,10 @@ public unsafe partial class TSpiceMain
         //
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, xpt);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, xpt);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -2728,7 +2728,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2759,7 +2759,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2776,7 +2776,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.BODDEF(_text + 11184 /* "JUPITER" */, 7, Arg(&_i1, 499));
+        _SpiceLib.BODDEF(__text + 11184 /* "JUPITER" */, 7, Arg(&__i1, 499));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -2791,7 +2791,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2808,7 +2808,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -2823,173 +2823,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        //
-        // We expect exact matches here.
-        //
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 1192 /* "=" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        //
-        // Restore original mapping.
-        //
-        _SpiceLib.BODDEF(_text + 11184 /* "JUPITER" */, 7, Arg(&_i1, 599));
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 236600 /* "Observer name changed to SUN for ID code 399." */, 45);
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        _SpiceLib.BODDEF(_text + 138264 /* "SUN" */, 3, Arg(&_i1, 399));
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, spoint);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3023,7 +2857,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 1192 /* "=" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 1192 /* "=" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3043,7 +2877,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore original mapping.
         //
-        _SpiceLib.BODDEF(_text + 138264 /* "SUN" */, 3, Arg(&_i1, 10));
+        _SpiceLib.BODDEF(__text + 11184 /* "JUPITER" */, 7, Arg(&__i1, 599));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3058,7 +2892,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3092,7 +2926,173 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 236712 /* "Mars high-res surface name changed to AAAbbb." */, 45);
+        _TestUtil.TCASE(__text + 236600 /* "Observer name changed to SUN for ID code 399." */, 45);
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.BODDEF(__text + 138264 /* "SUN" */, 3, Arg(&__i1, 399));
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, spoint);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        //
+        // We expect exact matches here.
+        //
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 1192 /* "=" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        //
+        // Restore original mapping.
+        //
+        _SpiceLib.BODDEF(__text + 138264 /* "SUN" */, 3, Arg(&__i1, 10));
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.TCASE(__text + 236712 /* "Mars high-res surface name changed to AAAbbb." */, 45);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -3113,12 +3113,12 @@ public unsafe partial class TSpiceMain
         //
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
-        Assign(method, 500, _text + 236760 /* "dsk/unprioritized/surfaces = 1" */, 30);
+        Assign(method, 500, __text + 236760 /* "dsk/unprioritized/surfaces = 1" */, 30);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, xpt);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, xpt);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3133,7 +3133,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3164,7 +3164,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3181,9 +3181,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(srfnms, 32, _text + 236792 /* "AAAbbb" */, 6);
+        Assign(srfnms, 32, __text + 236792 /* "AAAbbb" */, 6);
 
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nmap), srfnms, 32);
+        _SpiceLib.PCPOOL(__text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nmap), srfnms, 32);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3198,7 +3198,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3215,9 +3215,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 236800 /* "dsk/unprioritized/surfaces = AAAbbb" */, 35);
+        Assign(method, 500, __text + 236800 /* "dsk/unprioritized/surfaces = AAAbbb" */, 35);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3232,7 +3232,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3266,7 +3266,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 1192 /* "=" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 1192 /* "=" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3286,9 +3286,9 @@ public unsafe partial class TSpiceMain
         //
         // Restore original mapping.
         //
-        Assign(srfnms, 32, _text + 137832 /* "high-res" */, 8);
+        Assign(srfnms, 32, __text + 137832 /* "high-res" */, 8);
 
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nmap), srfnms, 32);
+        _SpiceLib.PCPOOL(__text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nmap), srfnms, 32);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3303,7 +3303,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3337,7 +3337,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138192 /* "Unload Mars high-res DSK." */, 25);
+        _TestUtil.TCASE(__text + 138192 /* "Unload Mars high-res DSK." */, 25);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -3358,12 +3358,12 @@ public unsafe partial class TSpiceMain
         //
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
-        Assign(method, 500, _text + 138224 /* "dsk/unprioritized/surfaces = low-res" */, 36);
+        Assign(method, 500, __text + 138224 /* "dsk/unprioritized/surfaces = low-res" */, 36);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, xpt);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, xpt);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3378,7 +3378,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3409,7 +3409,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3430,7 +3430,7 @@ public unsafe partial class TSpiceMain
         // Unload the high-res DSK; set METHOD to remove
         // surface specification.
         //
-        _SpiceLib.UNLOAD(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3445,7 +3445,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3462,9 +3462,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 136872 /* "dsk/unprioritized" */, 17);
+        Assign(method, 500, __text + 136872 /* "dsk/unprioritized" */, 17);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3479,7 +3479,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3513,7 +3513,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 1192 /* "=" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 1192 /* "=" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3533,7 +3533,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore original mapping.
         //
-        _SpiceLib.BODDEF(_text + 138264 /* "SUN" */, 3, Arg(&_i1, 10));
+        _SpiceLib.BODDEF(__text + 138264 /* "SUN" */, 3, Arg(&__i1, 10));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3548,7 +3548,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3582,7 +3582,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138272 /* "Unload Mars low-res DSK; reload Mars high-res DSK." */, 50);
+        _TestUtil.TCASE(__text + 138272 /* "Unload Mars low-res DSK; reload Mars high-res DSK." */, 50);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -3601,7 +3601,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore DSK, unload low-res DSK, and repeat computation.
         //
-        _SpiceLib.FURNSH(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3616,7 +3616,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3633,7 +3633,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3648,7 +3648,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3665,9 +3665,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 136872 /* "dsk/unprioritized" */, 17);
+        Assign(method, 500, __text + 136872 /* "dsk/unprioritized" */, 17);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3682,7 +3682,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3703,9 +3703,9 @@ public unsafe partial class TSpiceMain
         // Make sure the result matches that obtained with the
         // high-res DSK specified.
         //
-        Assign(method, 500, _text + 138328 /* "dsk/unprioritized/ SURFACES = \"HIGH-RES\" " */, 41);
+        Assign(method, 500, __text + 138328 /* "dsk/unprioritized/ SURFACES = \"HIGH-RES\" " */, 41);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), lonlat, xpt);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), lonlat, xpt);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3720,7 +3720,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3754,7 +3754,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKAD(_text + 138032 /* "SPOINT" */, 6, spoint, _text + 1192 /* "=" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 138032 /* "SPOINT" */, 6, spoint, __text + 1192 /* "=" */, 1, xpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3794,7 +3794,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 189992 /* "Invalid method." */, 15);
+        _TestUtil.TCASE(__text + 189992 /* "Invalid method." */, 15);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -3811,12 +3811,12 @@ public unsafe partial class TSpiceMain
         isdsk_value = *isdsk;
 
         *et = 0.0;
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
-        Assign(method, 500, _text + 251008 /* "ELLIPSOD" */, 8);
+        Assign(method, 500, __text + 251008 /* "ELLIPSOD" */, 8);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3831,7 +3831,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3848,9 +3848,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 251024 /* "ELLIPSOID/UNPRIORITIZED" */, 23);
+        Assign(method, 500, __text + 251024 /* "ELLIPSOID/UNPRIORITIZED" */, 23);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3865,7 +3865,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3882,9 +3882,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 251048 /* "DSK/unprioritized/intercept" */, 27);
+        Assign(method, 500, __text + 251048 /* "DSK/unprioritized/intercept" */, 27);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3899,7 +3899,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3916,9 +3916,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 251080 /* "DSK/nadir/unprioritized" */, 23);
+        Assign(method, 500, __text + 251080 /* "DSK/nadir/unprioritized" */, 23);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3933,7 +3933,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -3950,9 +3950,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 114856 /* "DSK" */, 3);
+        Assign(method, 500, __text + 114856 /* "DSK" */, 3);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3967,74 +3967,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138504 /* "Invalid target name." */, 20);
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        Assign(method, 500, _text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
-
-        _SpiceLib.LATSRF(method, 500, _text + 131952 /* "XXX" */, 3, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 138424 /* "SPICE(BADPRIORITYSPEC)" */, 22, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4068,7 +4001,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 236920 /* "Invalid reference frame center" */, 30);
+        _TestUtil.TCASE(__text + 138504 /* "Invalid target name." */, 20);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -4084,7 +4017,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, _text + 4456 /* "IAU_EARTH" */, 9, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        Assign(method, 500, __text + 138400 /* "DSK/UNPRIORITIZED" */, 17);
+
+        _SpiceLib.LATSRF(method, 500, __text + 131952 /* "XXX" */, 3, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4099,7 +4034,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4133,7 +4068,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138728 /* "Unrecognized reference frame" */, 28);
+        _TestUtil.TCASE(__text + 236920 /* "Invalid reference frame center" */, 30);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -4149,7 +4084,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, _text + 138760 /* "ZZZ" */, 3, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, __text + 4456 /* "IAU_EARTH" */, 9, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4164,7 +4099,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4198,7 +4133,72 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 138768 /* "No orientation data for target" */, 30);
+        _TestUtil.TCASE(__text + 138728 /* "Unrecognized reference frame" */, 28);
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.LATSRF(method, 500, target, 32, et, __text + 138760 /* "ZZZ" */, 3, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.TCASE(__text + 138768 /* "No orientation data for target" */, 30);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -4217,7 +4217,7 @@ public unsafe partial class TSpiceMain
         //
         // This error applies only to the DSK case.
         //
-        Assign(method, 500, _text + 138800 /* "UNPRIORITIZED  /  DSK" */, 21);
+        Assign(method, 500, __text + 138800 /* "UNPRIORITIZED  /  DSK" */, 21);
 
         _SpiceLib.CLPOOL();
         *dlat = dlat_value;
@@ -4234,7 +4234,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4255,13 +4255,13 @@ public unsafe partial class TSpiceMain
         // Create a class 2 (PCK) frame with no orientation data.
         //
 
-        Assign(frmtxt, 320, _text + 138824 /* "FRAME_MARS_FIXED_PCK     = 1499001" */, 34);
-        Assign(frmtxt + 1 * 320, 320, _text + 138864 /* "FRAME_1499001_NAME       = 'MARS_FIXED_PCK' " */, 44);
-        Assign(frmtxt + 2 * 320, 320, _text + 138912 /* "FRAME_1499001_CLASS      = 2" */, 28);
-        Assign(frmtxt + 3 * 320, 320, _text + 138944 /* "FRAME_1499001_CLASS_ID   = 1499001" */, 34);
-        Assign(frmtxt + 4 * 320, 320, _text + 138984 /* "FRAME_1499001_CENTER     = 499" */, 30);
+        Assign(frmtxt, 320, __text + 138824 /* "FRAME_MARS_FIXED_PCK     = 1499001" */, 34);
+        Assign(frmtxt + 1 * 320, 320, __text + 138864 /* "FRAME_1499001_NAME       = 'MARS_FIXED_PCK' " */, 44);
+        Assign(frmtxt + 2 * 320, 320, __text + 138912 /* "FRAME_1499001_CLASS      = 2" */, 28);
+        Assign(frmtxt + 3 * 320, 320, __text + 138944 /* "FRAME_1499001_CLASS_ID   = 1499001" */, 34);
+        Assign(frmtxt + 4 * 320, 320, __text + 138984 /* "FRAME_1499001_CENTER     = 499" */, 30);
 
-        _SpiceLib.LMPOOL(frmtxt, 320, Arg(&_i1, 5));
+        _SpiceLib.LMPOOL(frmtxt, 320, Arg(&__i1, 5));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4276,7 +4276,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4293,7 +4293,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LMPOOL(frmtxt, 320, Arg(&_i1, ntext));
+        _SpiceLib.LMPOOL(frmtxt, 320, Arg(&__i1, ntext));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4308,7 +4308,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4325,7 +4325,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, _text + 139016 /* "MARS_FIXED_PCK" */, 14, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, __text + 139016 /* "MARS_FIXED_PCK" */, 14, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4340,7 +4340,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4372,7 +4372,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4389,7 +4389,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LDPOOL(_text + 11768 /* PCK = "test_0008.tpc" */, 13);
+        _SpiceLib.LDPOOL(__text + 11768 /* PCK = "test_0008.tpc" */, 13);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4404,138 +4404,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 237184 /* "No radius data for target" */, 25);
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-
-        _SpiceLib.DVPOOL(_text + 137704 /* "BODY499_RADII" */, 13);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        _SpiceLib.LDPOOL(_text + 11768 /* PCK = "test_0008.tpc" */, 13);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4569,7 +4438,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 237216 /* "Bad radius data for target" */, 26);
+        _TestUtil.TCASE(__text + 237184 /* "No radius data for target" */, 25);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -4585,12 +4454,143 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+
+        _SpiceLib.DVPOOL(__text + 137704 /* "BODY499_RADII" */, 13);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.LDPOOL(__text + 11768 /* PCK = "test_0008.tpc" */, 13);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.TCASE(__text + 237216 /* "Bad radius data for target" */, 26);
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
 
         //
         // Fetch original radii.
         //
-        _SpiceLib.BODVCD(Arg(&_i1, 499), _text + 11824 /* "RADII" */, 5, Arg(&_i2, 3), n, radii);
+        _SpiceLib.BODVCD(Arg(&__i1, 499), __text + 11824 /* "RADII" */, 5, Arg(&__i2, 3), n, radii);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4605,7 +4605,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4625,9 +4625,9 @@ public unsafe partial class TSpiceMain
         //
         // Overwrite good radii with bad in the kernel pool.
         //
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 3.0), badrad);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 3.0), badrad);
 
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 3), badrad);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 3), badrad);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4642,7 +4642,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4659,7 +4659,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4674,7 +4674,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4694,7 +4694,7 @@ public unsafe partial class TSpiceMain
         //
         // Replace original radii.
         //
-        _SpiceLib.PDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 3), radii);
+        _SpiceLib.PDPOOL(__text + 137704 /* "BODY499_RADII" */, 13, Arg(&__i1, 3), radii);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4709,7 +4709,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4744,7 +4744,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 139064 /* "No loaded DSKs." */, 15);
+        _TestUtil.TCASE(__text + 139064 /* "No loaded DSKs." */, 15);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -4760,9 +4760,9 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 138800 /* "UNPRIORITIZED  /  DSK" */, 21);
+        Assign(method, 500, __text + 138800 /* "UNPRIORITIZED  /  DSK" */, 21);
 
-        _SpiceLib.UNLOAD(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4777,7 +4777,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4793,7 +4793,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.UNLOAD(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4808,7 +4808,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4824,7 +4824,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.UNLOAD(_text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4839,7 +4839,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4855,7 +4855,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.UNLOAD(_text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4870,7 +4870,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4889,12 +4889,12 @@ public unsafe partial class TSpiceMain
 
         *et = 8 * _SpiceLib.JYEAR();
 
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
-        Assign(fixref, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
+        Assign(fixref, 32, __text + 126888 /* "IAU_MARS" */, 8);
 
-        Assign(method, 500, _text + 136872 /* "dsk/unprioritized" */, 17);
+        Assign(method, 500, __text + 136872 /* "dsk/unprioritized" */, 17);
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&_i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, fixref, 32, Arg(&__i1, 1), &lonlat[*npts / 2 * 2 - 2], spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4909,7 +4909,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139080 /* "SPICE(NOLOADEDDSKFILES)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139080 /* "SPICE(NOLOADEDDSKFILES)" */, 23, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -4944,7 +4944,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 251104 /* "The surface point corresponding to the input coordinates is on the wrong side of the object." */, 92);
+        _TestUtil.TCASE(__text + 251104 /* "The surface point corresponding to the input coordinates is on the wrong side of the object." */, 92);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -4964,14 +4964,14 @@ public unsafe partial class TSpiceMain
         // Create a DSK containing only a section of a tessellated
         // ellipsoid.
         //
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
         *trgcde = 499;
         *surfid = 3;
-        Assign(trgfrm, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(trgfrm, 32, __text + 126888 /* "IAU_MARS" */, 8);
         *first = -(50 * _SpiceLib.JYEAR());
         *last = 50 * _SpiceLib.JYEAR();
         *corsys = latsys;
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         bounds[0] = 150.0 * _SpiceLib.RPD();
         bounds[1] = -(150.0 * _SpiceLib.RPD());
@@ -4981,9 +4981,9 @@ public unsafe partial class TSpiceMain
         *nlon = 50;
         *nlat = 25;
 
-        if (_SpiceLib.EXISTS(_text + 251200 /* DSK4 = "section.bds" */, 11))
+        if (_SpiceLib.EXISTS(__text + 251200 /* DSK4 = "section.bds" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 251200 /* DSK4 = "section.bds" */, 11);
+            _SpiceLib.DELFIL(__text + 251200 /* DSK4 = "section.bds" */, 11);
             *dlat = dlat_value;
             *dlon = dlon_value;
             *lat = lat_value;
@@ -4998,7 +4998,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -5016,7 +5016,7 @@ public unsafe partial class TSpiceMain
             isdsk_value = *isdsk;
         }
 
-        _TestUtil.T_SECDS2(trgcde, surfid, trgfrm, 32, first, last, corsys, corpar, bounds, &radii[0], &radii[1], &radii[2], nlon, nlat, Arg(&_i1, 0), Arg(&_i2, 0), _text + 251200 /* DSK4 = "section.bds" */, 11);
+        _TestUtil.T_SECDS2(trgcde, surfid, trgfrm, 32, first, last, corsys, corpar, bounds, &radii[0], &radii[1], &radii[2], nlon, nlat, Arg(&__i1, 0), Arg(&__i2, 0), __text + 251200 /* DSK4 = "section.bds" */, 11);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5031,7 +5031,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5059,7 +5059,7 @@ public unsafe partial class TSpiceMain
         // Start by getting the DAS integer address of the plate section
         // of the first DLA segment in the file.
         //
-        _SpiceLib.DASOPR(_text + 251200 /* DSK4 = "section.bds" */, 11, handle);
+        _SpiceLib.DASOPR(__text + 251200 /* DSK4 = "section.bds" */, 11, handle);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5074,7 +5074,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5106,7 +5106,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5136,7 +5136,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5170,7 +5170,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5202,7 +5202,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5219,7 +5219,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.DASOPW(_text + 251200 /* DSK4 = "section.bds" */, 11, handle);
+        _SpiceLib.DASOPW(__text + 251200 /* DSK4 = "section.bds" */, 11, handle);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5234,7 +5234,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5251,10 +5251,10 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        int _last13 = *np;
-        for (i_value = 1; i_value <= _last13; i_value += 1)
+        int __last13 = *np;
+        for (i_value = 1; i_value <= __last13; i_value += 1)
         {
-            _SpiceLib.DASRDI(handle, pladdr, Arg(&_i1, *pladdr + 2), plate);
+            _SpiceLib.DASRDI(handle, pladdr, Arg(&__i1, *pladdr + 2), plate);
             *dlat = dlat_value;
             *dlon = dlon_value;
             *lat = lat_value;
@@ -5269,7 +5269,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -5304,7 +5304,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -5320,7 +5320,7 @@ public unsafe partial class TSpiceMain
             refidx_value = *refidx;
             trgidx_value = *trgidx;
             isdsk_value = *isdsk;
-            _SpiceLib.DASUDI(handle, pladdr, Arg(&_i1, *pladdr + 2), plate);
+            _SpiceLib.DASUDI(handle, pladdr, Arg(&__i1, *pladdr + 2), plate);
 
             *pladdr = *pladdr + 3;
         }
@@ -5343,7 +5343,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5360,7 +5360,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.FURNSH(_text + 251200 /* DSK4 = "section.bds" */, 11);
+        _SpiceLib.FURNSH(__text + 251200 /* DSK4 = "section.bds" */, 11);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5375,7 +5375,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5392,7 +5392,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 251216 /* "UNPRIORITIZED/DSK/SURFACES=\"3\"" */, 30);
+        Assign(method, 500, __text + 251216 /* "UNPRIORITIZED/DSK/SURFACES=\"3\"" */, 30);
 
         //
         // Pick a coordinate pair across the origin from the section.
@@ -5401,7 +5401,7 @@ public unsafe partial class TSpiceMain
         lonlat[1] = 0.0;
         *et = 0.0;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, trgfrm, 32, Arg(&_i1, 1), lonlat, spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, trgfrm, 32, Arg(&__i1, 1), lonlat, spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5416,7 +5416,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 191888 /* "SPICE(SHAPENOTSUPPORTED)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 191888 /* "SPICE(SHAPENOTSUPPORTED)" */, 24, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5433,7 +5433,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 251200 /* DSK4 = "section.bds" */, 11);
+        _SpiceLib.UNLOAD(__text + 251200 /* DSK4 = "section.bds" */, 11);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5448,7 +5448,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5483,7 +5483,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.TCASE(_text + 251248 /* "No surface point exists for the given input coordinates." */, 56);
+        _TestUtil.TCASE(__text + 251248 /* "No surface point exists for the given input coordinates." */, 56);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -5502,25 +5502,25 @@ public unsafe partial class TSpiceMain
         //
         // Create a torus DSK.
         //
-        Assign(target, 32, _text + 5176 /* "MARS" */, 4);
+        Assign(target, 32, __text + 5176 /* "MARS" */, 4);
         *trgcde = 499;
         *surfid = 4;
-        Assign(trgfrm, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(trgfrm, 32, __text + 126888 /* "IAU_MARS" */, 8);
         *npolyv = 50;
         *ncross = 100;
         *r = 10;
         *rcross = 3;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), normal);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), center);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), normal);
 
         //
         // The X axis of the IAU_MARS frame is the axis of circular
         // symmetry of the torus.
         //
-        if (_SpiceLib.EXISTS(_text + 251312 /* DSK5 = "torus.bds" */, 9))
+        if (_SpiceLib.EXISTS(__text + 251312 /* DSK5 = "torus.bds" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 251312 /* DSK5 = "torus.bds" */, 9);
+            _SpiceLib.DELFIL(__text + 251312 /* DSK5 = "torus.bds" */, 9);
             *dlat = dlat_value;
             *dlon = dlon_value;
             *lat = lat_value;
@@ -5535,7 +5535,7 @@ public unsafe partial class TSpiceMain
             *refidx = refidx_value;
             *trgidx = trgidx_value;
             *isdsk = isdsk_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             dlat_value = *dlat;
             dlon_value = *dlon;
@@ -5567,7 +5567,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.T_TORUS(trgcde, surfid, trgfrm, 32, npolyv, ncross, r, rcross, center, normal, _text + 251312 /* DSK5 = "torus.bds" */, 9);
+        _TestUtil.T_TORUS(trgcde, surfid, trgfrm, 32, npolyv, ncross, r, rcross, center, normal, __text + 251312 /* DSK5 = "torus.bds" */, 9);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -5596,7 +5596,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5613,7 +5613,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.FURNSH(_text + 251312 /* DSK5 = "torus.bds" */, 9);
+        _SpiceLib.FURNSH(__text + 251312 /* DSK5 = "torus.bds" */, 9);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5628,7 +5628,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5645,13 +5645,13 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        Assign(method, 500, _text + 251328 /* "UNPRIORITIZED/DSK/SURFACES=\"4\"" */, 30);
+        Assign(method, 500, __text + 251328 /* "UNPRIORITIZED/DSK/SURFACES=\"4\"" */, 30);
 
         lonlat[0] = 0.001 * _SpiceLib.RPD();
         lonlat[1] = 0.01 * _SpiceLib.RPD();
         *et = 0.0;
 
-        _SpiceLib.LATSRF(method, 500, target, 32, et, trgfrm, 32, Arg(&_i1, 1), lonlat, spoint);
+        _SpiceLib.LATSRF(method, 500, target, 32, et, trgfrm, 32, Arg(&__i1, 1), lonlat, spoint);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5666,7 +5666,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 251360 /* "SPICE(POINTNOTFOUND)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 251360 /* "SPICE(POINTNOTFOUND)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5683,7 +5683,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 251312 /* DSK5 = "torus.bds" */, 9);
+        _SpiceLib.UNLOAD(__text + 251312 /* DSK5 = "torus.bds" */, 9);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5698,7 +5698,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5722,7 +5722,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 11768 /* PCK = "test_0008.tpc" */, 13);
+        _SpiceLib.DELFIL(__text + 11768 /* PCK = "test_0008.tpc" */, 13);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5737,7 +5737,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5754,7 +5754,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5769,7 +5769,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5785,7 +5785,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.DELFIL(_text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
+        _SpiceLib.DELFIL(__text + 250928 /* DSK0 = "latsrf_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5800,70 +5800,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        _SpiceLib.UNLOAD(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-        _SpiceLib.DELFIL(_text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5880,7 +5817,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5895,7 +5832,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -5911,7 +5848,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.DELFIL(_text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
+        _SpiceLib.DELFIL(__text + 250944 /* DSK1 = "latsrf_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5926,70 +5863,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-
-        _SpiceLib.UNLOAD(_text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        trgidx_value = *trgidx;
-        isdsk_value = *isdsk;
-        _SpiceLib.DELFIL(_text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *maxrad = maxrad_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *trgidx = trgidx_value;
-        *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -6006,7 +5880,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 251200 /* DSK4 = "section.bds" */, 11);
+        _SpiceLib.UNLOAD(__text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -6021,7 +5895,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -6037,7 +5911,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.DELFIL(_text + 251200 /* DSK4 = "section.bds" */, 11);
+        _SpiceLib.DELFIL(__text + 250960 /* DSK2 = "latsrf_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -6052,7 +5926,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -6069,7 +5943,7 @@ public unsafe partial class TSpiceMain
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
 
-        _SpiceLib.UNLOAD(_text + 251312 /* DSK5 = "torus.bds" */, 9);
+        _SpiceLib.UNLOAD(__text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -6084,7 +5958,7 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -6100,7 +5974,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         trgidx_value = *trgidx;
         isdsk_value = *isdsk;
-        _SpiceLib.DELFIL(_text + 251312 /* DSK5 = "torus.bds" */, 9);
+        _SpiceLib.DELFIL(__text + 250976 /* DSK3 = "latsrf_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -6115,7 +5989,133 @@ public unsafe partial class TSpiceMain
         *refidx = refidx_value;
         *trgidx = trgidx_value;
         *isdsk = isdsk_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.UNLOAD(__text + 251200 /* DSK4 = "section.bds" */, 11);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+        _SpiceLib.DELFIL(__text + 251200 /* DSK4 = "section.bds" */, 11);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+
+        _SpiceLib.UNLOAD(__text + 251312 /* DSK5 = "torus.bds" */, 9);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        trgidx_value = *trgidx;
+        isdsk_value = *isdsk;
+        _SpiceLib.DELFIL(__text + 251312 /* DSK5 = "torus.bds" */, 9);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *maxrad = maxrad_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *trgidx = trgidx_value;
+        *isdsk = isdsk_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;

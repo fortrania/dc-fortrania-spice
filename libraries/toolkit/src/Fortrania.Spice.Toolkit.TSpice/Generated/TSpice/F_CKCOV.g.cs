@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CKCOV()
     {
-        byte* _state = _stateMemory.Allocate(4443440);
-        int* inst = (int*)(_state + 4363152);
-        int* nseg = (int*)(_state + 4403284);
-        int* nr = (int*)(_state + 4403308);
-        int* ivln = (int*)(_state + 4363236);
-        int* tikper = (int*)(_state + 4443348);
-        double* z = (double*)(_state + 4323096);
+        byte* __state = _stateMemory.Allocate(4443440);
+        int* inst = (int*)(__state + 4363152);
+        int* nseg = (int*)(__state + 4403284);
+        int* nr = (int*)(__state + 4403308);
+        int* ivln = (int*)(__state + 4363236);
+        int* tikper = (int*)(__state + 4443348);
+        double* z = (double*)(__state + 4323096);
         inst[0] = -1000;
         inst[1] = -2000;
         inst[2] = -3000;
@@ -68,8 +68,8 @@ public unsafe partial class TSpiceMain
         tikper[4] = 32;
         tikper[5] = 32;
         z[2] = 1.0;
-        _state_F_CKCOV = _state;
-        return _state;
+        _state_F_CKCOV = __state;
+        return __state;
     }
 
     // $Procedure F_CKCOV ( CKCOV tests )
@@ -226,7 +226,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nins = 6;
         const int maxcov = 10000;
         const int c05ps0 = 8;
@@ -238,77 +238,77 @@ public unsafe partial class TSpiceMain
         const int c06ps1 = 4;
         const int c06ps2 = 14;
         const int c06ps3 = 7;
-        byte* _state = _state_F_CKCOV;
-        if (_state == null)
+        byte* __state = _state_F_CKCOV;
+        if (__state == null)
         {
-            _state = _load_F_CKCOV();
+            __state = _load_F_CKCOV();
         }
-        byte* cvstat = _state + 0;
-        byte* deftxt = _state + 80;
-        byte* segid = _state + 1280;
-        byte* title = _state + 1320;
-        double* angle = (double*)(_state + 1560);
-        double* avvs = (double*)(_state + 1568);
-        double* cmat = (double*)(_state + 241568);
-        double* cover = (double*)(_state + 241640);
-        double* clend = (double*)(_state + 321688);
-        double* clstrt = (double*)(_state + 401688);
-        double* dc = (double*)(_state + 481688);
-        double* dltang = (double*)(_state + 481704);
-        double* ends = (double*)(_state + 481712);
-        double* epochs = (double*)(_state + 561712);
-        double* et = (double*)(_state + 641712);
-        double* first = (double*)(_state + 641720);
-        double* insets = (double*)(_state + 641728);
-        double* ivlbds = (double*)(_state + 641744);
-        double* last = (double*)(_state + 721752);
-        double* packet = (double*)(_state + 721760);
-        double* pkts = (double*)(_state + 721872);
-        double* quats = (double*)(_state + 1841872);
-        double* rate = (double*)(_state + 2161872);
-        double* rates = (double*)(_state + 2161880);
-        double* starts = (double*)(_state + 2241880);
-        double* t3end = (double*)(_state + 2321880);
-        double* tmpwin = (double*)(_state + 2321888);
-        double* tol = (double*)(_state + 2401936);
-        double* xavint = (double*)(_state + 2401944);
-        double* xavseg = (double*)(_state + 2882232);
-        double* xcvint = (double*)(_state + 3362520);
-        double* xcvseg = (double*)(_state + 3842808);
-        double* z = (double*)(_state + 4323096);
-        int* clkid = (int*)(_state + 4323120);
-        int* defsiz = (int*)(_state + 4323144);
-        int* degree = (int*)(_state + 4323148);
-        int* degres = (int*)(_state + 4323152);
-        int* inst = (int*)(_state + 4363152);
-        int* handle = (int*)(_state + 4363176);
-        int* i = (int*)(_state + 4363180);
-        int* ids = (int*)(_state + 4363184);
-        int* ivln = (int*)(_state + 4363236);
-        int* j = (int*)(_state + 4363260);
-        int* k = (int*)(_state + 4363264);
-        int* l = (int*)(_state + 4363268);
-        int* m = (int*)(_state + 4363272);
-        int* nivrec = (int*)(_state + 4363276);
-        int* nmini = (int*)(_state + 4363280);
-        int* npkts = (int*)(_state + 4363284);
-        int* nseg = (int*)(_state + 4403284);
-        int* nr = (int*)(_state + 4403308);
-        int* nrec = (int*)(_state + 4403332);
-        int* nstart = (int*)(_state + 4403336);
-        int* pktsiz = (int*)(_state + 4403340);
-        int* subtps = (int*)(_state + 4403344);
-        int* subtyp = (int*)(_state + 4443344);
-        int* tikper = (int*)(_state + 4443348);
-        int* xids = (int*)(_state + 4443372);
-        int* xunit = (int*)(_state + 4443424);
-        int* sellst = (int*)(_state + 4443428);
-        int* useav = (int*)(_state + 4443432);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* cvstat = __state + 0;
+        byte* deftxt = __state + 80;
+        byte* segid = __state + 1280;
+        byte* title = __state + 1320;
+        double* angle = (double*)(__state + 1560);
+        double* avvs = (double*)(__state + 1568);
+        double* cmat = (double*)(__state + 241568);
+        double* cover = (double*)(__state + 241640);
+        double* clend = (double*)(__state + 321688);
+        double* clstrt = (double*)(__state + 401688);
+        double* dc = (double*)(__state + 481688);
+        double* dltang = (double*)(__state + 481704);
+        double* ends = (double*)(__state + 481712);
+        double* epochs = (double*)(__state + 561712);
+        double* et = (double*)(__state + 641712);
+        double* first = (double*)(__state + 641720);
+        double* insets = (double*)(__state + 641728);
+        double* ivlbds = (double*)(__state + 641744);
+        double* last = (double*)(__state + 721752);
+        double* packet = (double*)(__state + 721760);
+        double* pkts = (double*)(__state + 721872);
+        double* quats = (double*)(__state + 1841872);
+        double* rate = (double*)(__state + 2161872);
+        double* rates = (double*)(__state + 2161880);
+        double* starts = (double*)(__state + 2241880);
+        double* t3end = (double*)(__state + 2321880);
+        double* tmpwin = (double*)(__state + 2321888);
+        double* tol = (double*)(__state + 2401936);
+        double* xavint = (double*)(__state + 2401944);
+        double* xavseg = (double*)(__state + 2882232);
+        double* xcvint = (double*)(__state + 3362520);
+        double* xcvseg = (double*)(__state + 3842808);
+        double* z = (double*)(__state + 4323096);
+        int* clkid = (int*)(__state + 4323120);
+        int* defsiz = (int*)(__state + 4323144);
+        int* degree = (int*)(__state + 4323148);
+        int* degres = (int*)(__state + 4323152);
+        int* inst = (int*)(__state + 4363152);
+        int* handle = (int*)(__state + 4363176);
+        int* i = (int*)(__state + 4363180);
+        int* ids = (int*)(__state + 4363184);
+        int* ivln = (int*)(__state + 4363236);
+        int* j = (int*)(__state + 4363260);
+        int* k = (int*)(__state + 4363264);
+        int* l = (int*)(__state + 4363268);
+        int* m = (int*)(__state + 4363272);
+        int* nivrec = (int*)(__state + 4363276);
+        int* nmini = (int*)(__state + 4363280);
+        int* npkts = (int*)(__state + 4363284);
+        int* nseg = (int*)(__state + 4403284);
+        int* nr = (int*)(__state + 4403308);
+        int* nrec = (int*)(__state + 4403332);
+        int* nstart = (int*)(__state + 4403336);
+        int* pktsiz = (int*)(__state + 4403340);
+        int* subtps = (int*)(__state + 4403344);
+        int* subtyp = (int*)(__state + 4443344);
+        int* tikper = (int*)(__state + 4443348);
+        int* xids = (int*)(__state + 4443372);
+        int* xunit = (int*)(__state + 4443424);
+        int* sellst = (int*)(__state + 4443428);
+        int* useav = (int*)(__state + 4443432);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dltang_value = *dltang;
         double et_value = *et;
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TOPEN(_text + 95048 /* "F_CKCOV" */, 7);
+        _TestUtil.TOPEN(__text + 95048 /* "F_CKCOV" */, 7);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -397,7 +397,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 95056 /* "Setup:  create and load SCLK definitions for each instrument." */, 61);
+        _TestUtil.TCASE(__text + 95056 /* "Setup:  create and load SCLK definitions for each instrument." */, 61);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -423,23 +423,23 @@ public unsafe partial class TSpiceMain
         {
             clkid[i_value - 1] = inst[i_value - 1] / 1000;
 
-            Assign(deftxt, 80, _text + 95120 /* "SCLK_KERNEL_ID         = ( @03-JAN-2005/02:03 )" */, 47);
-            Assign(deftxt + 1 * 80, 80, _text + 95168 /* "SCLK_DATA_TYPE_#       = ( 1 )" */, 30);
-            Assign(deftxt + 2 * 80, 80, _text + 95200 /* "SCLK01_TIME_SYSTEM_#   = ( 2 )" */, 30);
-            Assign(deftxt + 3 * 80, 80, _text + 95232 /* "SCLK01_N_FIELDS_#      = ( 2 )" */, 30);
-            Assign(deftxt + 4 * 80, 80, _text + 95264 /* "SCLK01_MODULI_#        = ( 4294967296 **  )" */, 43);
-            Assign(deftxt + 5 * 80, 80, _text + 95312 /* "SCLK01_OFFSETS_#       = ( 0          0   )" */, 43);
-            Assign(deftxt + 6 * 80, 80, _text + 95360 /* "SCLK01_OUTPUT_DELIM_#  = ( 1 )" */, 30);
-            Assign(deftxt + 7 * 80, 80, _text + 95392 /* "SCLK_PARTITION_START_# = ( 0 )" */, 30);
-            Assign(deftxt + 8 * 80, 80, _text + 95424 /* "SCLK_PARTITION_END_#   = ( 1.0995116277750E+12 )" */, 48);
-            Assign(deftxt + 9 * 80, 80, _text + 95480 /* "SCLK01_COEFFICIENTS_#  = ( 0  0  1 )" */, 36);
+            Assign(deftxt, 80, __text + 95120 /* "SCLK_KERNEL_ID         = ( @03-JAN-2005/02:03 )" */, 47);
+            Assign(deftxt + 1 * 80, 80, __text + 95168 /* "SCLK_DATA_TYPE_#       = ( 1 )" */, 30);
+            Assign(deftxt + 2 * 80, 80, __text + 95200 /* "SCLK01_TIME_SYSTEM_#   = ( 2 )" */, 30);
+            Assign(deftxt + 3 * 80, 80, __text + 95232 /* "SCLK01_N_FIELDS_#      = ( 2 )" */, 30);
+            Assign(deftxt + 4 * 80, 80, __text + 95264 /* "SCLK01_MODULI_#        = ( 4294967296 **  )" */, 43);
+            Assign(deftxt + 5 * 80, 80, __text + 95312 /* "SCLK01_OFFSETS_#       = ( 0          0   )" */, 43);
+            Assign(deftxt + 6 * 80, 80, __text + 95360 /* "SCLK01_OUTPUT_DELIM_#  = ( 1 )" */, 30);
+            Assign(deftxt + 7 * 80, 80, __text + 95392 /* "SCLK_PARTITION_START_# = ( 0 )" */, 30);
+            Assign(deftxt + 8 * 80, 80, __text + 95424 /* "SCLK_PARTITION_END_#   = ( 1.0995116277750E+12 )" */, 48);
+            Assign(deftxt + 9 * 80, 80, __text + 95480 /* "SCLK01_COEFFICIENTS_#  = ( 0  0  1 )" */, 36);
 
             defsiz_value = 10;
 
-            int _last2 = defsiz_value;
-            for (j_value = 1; j_value <= _last2; j_value += 1)
+            int __last2 = defsiz_value;
+            for (j_value = 1; j_value <= __last2; j_value += 1)
             {
-                _SpiceLib.REPMI(deftxt + (j_value - 1) * 80, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, -clkid[i_value - 1]), deftxt + (j_value - 1) * 80, 80);
+                _SpiceLib.REPMI(deftxt + (j_value - 1) * 80, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, -clkid[i_value - 1]), deftxt + (j_value - 1) * 80, 80);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -459,7 +459,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -486,7 +486,7 @@ public unsafe partial class TSpiceMain
             // Insert the modulus for the second SCLK field for the
             // current instrument.
             //
-            _SpiceLib.REPMI(deftxt + 4 * 80, 80, _text + 95520 /* "**" */, 2, &tikper[i_value - 1], deftxt + 4 * 80, 80);
+            _SpiceLib.REPMI(deftxt + 4 * 80, 80, __text + 95520 /* "**" */, 2, &tikper[i_value - 1], deftxt + 4 * 80, 80);
 
             *defsiz = defsiz_value;
             _SpiceLib.LMPOOL(deftxt, 80, defsiz);
@@ -510,7 +510,7 @@ public unsafe partial class TSpiceMain
             *pktsiz = pktsiz_value;
             *subtyp = subtyp_value;
             *useav = useav_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dltang_value = *dltang;
             et_value = *et;
             first_value = *first;
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -600,7 +600,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 95528 /* "Setup:  create CK file." */, 23);
+        _TestUtil.TCASE(__text + 95528 /* "Setup:  create CK file." */, 23);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -625,9 +625,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a CK file with data for five objects.
         //
-        if (_SpiceLib.EXISTS(_text + 95552 /* CK = "ckcov.bc" */, 8))
+        if (_SpiceLib.EXISTS(__text + 95552 /* CK = "ckcov.bc" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 95552 /* CK = "ckcov.bc" */, 8);
+            _SpiceLib.DELFIL(__text + 95552 /* CK = "ckcov.bc" */, 8);
             *dltang = dltang_value;
             *first = first_value;
             *last = last_value;
@@ -647,7 +647,7 @@ public unsafe partial class TSpiceMain
             *pktsiz = pktsiz_value;
             *subtyp = subtyp_value;
             *useav = useav_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dltang_value = *dltang;
             et_value = *et;
             first_value = *first;
@@ -670,7 +670,7 @@ public unsafe partial class TSpiceMain
             useav_value = *useav;
         }
 
-        _SpiceLib.CKOPN(_text + 95552 /* CK = "ckcov.bc" */, 8, _text + 95552 /* CK = "ckcov.bc" */, 8, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(__text + 95552 /* CK = "ckcov.bc" */, 8, __text + 95552 /* CK = "ckcov.bc" */, 8, Arg(&__i1, 0), handle);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -690,7 +690,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -717,7 +717,7 @@ public unsafe partial class TSpiceMain
         //
         for (i_value = 1; i_value <= nins; i_value += 1)
         {
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), &xavseg[i_value * 10006 - 10006]);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), &xavseg[i_value * 10006 - 10006]);
             *dltang = dltang_value;
             *first = first_value;
             *last = last_value;
@@ -737,7 +737,7 @@ public unsafe partial class TSpiceMain
             *pktsiz = pktsiz_value;
             *subtyp = subtyp_value;
             *useav = useav_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dltang_value = *dltang;
             et_value = *et;
             first_value = *first;
@@ -759,7 +759,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             useav_value = *useav;
 
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), &xavint[i_value * 10006 - 10006]);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), &xavint[i_value * 10006 - 10006]);
             *dltang = dltang_value;
             *first = first_value;
             *last = last_value;
@@ -779,7 +779,7 @@ public unsafe partial class TSpiceMain
             *pktsiz = pktsiz_value;
             *subtyp = subtyp_value;
             *useav = useav_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dltang_value = *dltang;
             et_value = *et;
             first_value = *first;
@@ -801,7 +801,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             useav_value = *useav;
 
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), &xcvseg[i_value * 10006 - 10006]);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), &xcvseg[i_value * 10006 - 10006]);
             *dltang = dltang_value;
             *first = first_value;
             *last = last_value;
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
             *pktsiz = pktsiz_value;
             *subtyp = subtyp_value;
             *useav = useav_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dltang_value = *dltang;
             et_value = *et;
             first_value = *first;
@@ -843,7 +843,7 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             useav_value = *useav;
 
-            _SpiceLib.SSIZED(Arg(&_i1, maxcov), &xcvint[i_value * 10006 - 10006]);
+            _SpiceLib.SSIZED(Arg(&__i1, maxcov), &xcvint[i_value * 10006 - 10006]);
             *dltang = dltang_value;
             *first = first_value;
             *last = last_value;
@@ -863,7 +863,7 @@ public unsafe partial class TSpiceMain
             *pktsiz = pktsiz_value;
             *subtyp = subtyp_value;
             *useav = useav_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dltang_value = *dltang;
             et_value = *et;
             first_value = *first;
@@ -886,7 +886,7 @@ public unsafe partial class TSpiceMain
             useav_value = *useav;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxcov), tmpwin);
+        _SpiceLib.SSIZED(Arg(&__i1, maxcov), tmpwin);
 
         //
         // Initializations to make compilers happy.
@@ -907,8 +907,8 @@ public unsafe partial class TSpiceMain
         //
         for (i_value = 1; i_value <= nins; i_value += 1)
         {
-            int _last5 = nseg[i_value - 1];
-            for (j_value = 1; j_value <= _last5; j_value += 1)
+            int __last5 = nseg[i_value - 1];
+            for (j_value = 1; j_value <= __last5; j_value += 1)
             {
                 //
                 // Create segments for instrument I.  All segments for
@@ -967,8 +967,8 @@ public unsafe partial class TSpiceMain
                     // debugging.  The Kth entry will be a frame rotation
                     // by K milliradians about the Z-axis.
                     //
-                    int _last6 = nrec_value;
-                    for (k_value = 1; k_value <= _last6; k_value += 1)
+                    int __last6 = nrec_value;
+                    for (k_value = 1; k_value <= __last6; k_value += 1)
                     {
                         //
                         // As stated above, records will be 3*J ticks apart.
@@ -1001,7 +1001,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1043,7 +1043,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1071,7 +1071,7 @@ public unsafe partial class TSpiceMain
                         // units are radians/sec, so we must multiply
                         // radians/tick by ticks/second for instrument I.
                         //
-                        _SpiceLib.VSCL(Arg(&_d1, tikper[i_value - 1] * dltang_value / (3 * j_value)), z, &avvs[k_value * 3 - 3]);
+                        _SpiceLib.VSCL(Arg(&__d1, tikper[i_value - 1] * dltang_value / (3 * j_value)), z, &avvs[k_value * 3 - 3]);
                     }
 
                     //
@@ -1107,7 +1107,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1161,7 +1161,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1190,8 +1190,8 @@ public unsafe partial class TSpiceMain
                     // Add the interpolation intervals to our interval-level
                     // expected coverage window for the Ith instrument.
                     //
-                    int _last7 = nrec_value;
-                    for (k_value = 1; k_value <= _last7; k_value += 1)
+                    int __last7 = nrec_value;
+                    for (k_value = 1; k_value <= __last7; k_value += 1)
                     {
                         _SpiceLib.WNINSD(&epochs[k_value - 1], &epochs[k_value - 1], &xcvint[i_value * 10006 - 10006]);
                         *dltang = dltang_value;
@@ -1213,7 +1213,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1244,8 +1244,8 @@ public unsafe partial class TSpiceMain
                     //
                     if (useav_value != 0)
                     {
-                        int _last8 = nrec_value;
-                        for (k_value = 1; k_value <= _last8; k_value += 1)
+                        int __last8 = nrec_value;
+                        for (k_value = 1; k_value <= __last8; k_value += 1)
                         {
                             _SpiceLib.WNINSD(&epochs[k_value - 1], &epochs[k_value - 1], &xavint[i_value * 10006 - 10006]);
                             *dltang = dltang_value;
@@ -1267,7 +1267,7 @@ public unsafe partial class TSpiceMain
                             *pktsiz = pktsiz_value;
                             *subtyp = subtyp_value;
                             *useav = useav_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             dltang_value = *dltang;
                             et_value = *et;
                             first_value = *first;
@@ -1294,13 +1294,13 @@ public unsafe partial class TSpiceMain
                     //
                     // Create segment ID.
                     //
-                    Assign(segid, 40, _text + 95568 /* "Segment # for instrument #." */, 27);
+                    Assign(segid, 40, __text + 95568 /* "Segment # for instrument #." */, 27);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, j, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, j, segid, 40);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, i, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, i, segid, 40);
                     i_value = *i;
                     *dltang = dltang_value;
                     *first = first_value;
@@ -1321,7 +1321,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1350,7 +1350,7 @@ public unsafe partial class TSpiceMain
                     *last = last_value;
                     *nrec = nrec_value;
                     *useav = useav_value;
-                    _SpiceLib.CKW01(handle, first, last, &inst[i_value - 1], _text /* "J2000" */, 5, useav, segid, 40, nrec, epochs, quats, avvs);
+                    _SpiceLib.CKW01(handle, first, last, &inst[i_value - 1], __text /* "J2000" */, 5, useav, segid, 40, nrec, epochs, quats, avvs);
                     first_value = *first;
                     last_value = *last;
                     nrec_value = *nrec;
@@ -1374,7 +1374,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1432,8 +1432,8 @@ public unsafe partial class TSpiceMain
                     // debugging.  The Kth entry will be a frame rotation
                     // by K milliradians about the Z-axis.
                     //
-                    int _last9 = nrec_value;
-                    for (k_value = 1; k_value <= _last9; k_value += 1)
+                    int __last9 = nrec_value;
+                    for (k_value = 1; k_value <= __last9; k_value += 1)
                     {
                         //
                         // As stated above, records will be 2*J ticks apart.
@@ -1471,7 +1471,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1513,7 +1513,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1541,7 +1541,7 @@ public unsafe partial class TSpiceMain
                         // units are radians/sec, so we must multiply
                         // radians/tick by ticks/second for instrument I.
                         //
-                        _SpiceLib.VSCL(Arg(&_d1, tikper[i_value - 1] * dltang_value / (2 * j_value)), z, &avvs[k_value * 3 - 3]);
+                        _SpiceLib.VSCL(Arg(&__d1, tikper[i_value - 1] * dltang_value / (2 * j_value)), z, &avvs[k_value * 3 - 3]);
 
                         //
                         // Set the clock rate in seconds per tick for the
@@ -1584,7 +1584,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1662,8 +1662,8 @@ public unsafe partial class TSpiceMain
                     // Add the interpolation intervals to our interval-level
                     // expected coverage window for the Ith instrument.
                     //
-                    int _last10 = nrec_value;
-                    for (k_value = 1; k_value <= _last10; k_value += 1)
+                    int __last10 = nrec_value;
+                    for (k_value = 1; k_value <= __last10; k_value += 1)
                     {
                         _SpiceLib.WNINSD(&epochs[k_value - 1], &ends[k_value - 1], &xcvint[i_value * 10006 - 10006]);
                         _SpiceLib.WNINSD(&epochs[k_value - 1], &ends[k_value - 1], &xavint[i_value * 10006 - 10006]);
@@ -1672,13 +1672,13 @@ public unsafe partial class TSpiceMain
                     //
                     // Create segment ID.
                     //
-                    Assign(segid, 40, _text + 95568 /* "Segment # for instrument #." */, 27);
+                    Assign(segid, 40, __text + 95568 /* "Segment # for instrument #." */, 27);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, j, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, j, segid, 40);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, i, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, i, segid, 40);
                     i_value = *i;
                     *dltang = dltang_value;
                     *first = first_value;
@@ -1699,7 +1699,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1727,7 +1727,7 @@ public unsafe partial class TSpiceMain
                     *first = first_value;
                     *last = last_value;
                     *nrec = nrec_value;
-                    _SpiceLib.CKW02(handle, first, last, &inst[i_value - 1], _text /* "J2000" */, 5, segid, 40, nrec, epochs, ends, quats, avvs, rates);
+                    _SpiceLib.CKW02(handle, first, last, &inst[i_value - 1], __text /* "J2000" */, 5, segid, 40, nrec, epochs, ends, quats, avvs, rates);
                     first_value = *first;
                     last_value = *last;
                     nrec_value = *nrec;
@@ -1751,7 +1751,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1803,8 +1803,8 @@ public unsafe partial class TSpiceMain
                     // debugging.  The Kth entry will be a frame rotation
                     // by K milliradians about the Z-axis.
                     //
-                    int _last11 = nrec_value;
-                    for (k_value = 1; k_value <= _last11; k_value += 1)
+                    int __last11 = nrec_value;
+                    for (k_value = 1; k_value <= __last11; k_value += 1)
                     {
                         //
                         // As stated above, records will be J ticks apart.
@@ -1837,7 +1837,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1879,7 +1879,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -1907,7 +1907,7 @@ public unsafe partial class TSpiceMain
                         // units are radians/sec, so we must multiply
                         // radians/tick by ticks/second for instrument I.
                         //
-                        _SpiceLib.VSCL(Arg(&_d1, tikper[i_value - 1] * dltang_value / j_value), z, &avvs[k_value * 3 - 3]);
+                        _SpiceLib.VSCL(Arg(&__d1, tikper[i_value - 1] * dltang_value / j_value), z, &avvs[k_value * 3 - 3]);
                     }
 
                     //
@@ -1943,7 +1943,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -1997,7 +1997,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -2028,10 +2028,10 @@ public unsafe partial class TSpiceMain
                     //
                     l_value = 0;
 
-                    int _step12 = nivrec_value;
-                    int _last12 = nrec_value;
+                    int __step12 = nivrec_value;
+                    int __last12 = nrec_value;
                     k_value = 1;
-                    for (int _count12 = (int)((_last12 - k_value + _step12) / _step12); _count12 > 0; _count12--, k_value += _step12)
+                    for (int __count12 = (int)((__last12 - k_value + __step12) / __step12); __count12 > 0; __count12--, k_value += __step12)
                     {
                         //
                         // Increment the interpolation interval; set the
@@ -2068,8 +2068,8 @@ public unsafe partial class TSpiceMain
                     // Add the interpolation intervals to our interval-level
                     // expected coverage window for the Ith instrument.
                     //
-                    int _last13 = nstart_value;
-                    for (k_value = 1; k_value <= _last13; k_value += 1)
+                    int __last13 = nstart_value;
+                    for (k_value = 1; k_value <= __last13; k_value += 1)
                     {
                         _SpiceLib.WNINSD(&starts[k_value - 1], &ends[k_value - 1], &xcvint[i_value * 10006 - 10006]);
                     }
@@ -2082,8 +2082,8 @@ public unsafe partial class TSpiceMain
                     //
                     if (useav_value != 0)
                     {
-                        int _last14 = nstart_value;
-                        for (k_value = 1; k_value <= _last14; k_value += 1)
+                        int __last14 = nstart_value;
+                        for (k_value = 1; k_value <= __last14; k_value += 1)
                         {
                             _SpiceLib.WNINSD(&starts[k_value - 1], &ends[k_value - 1], &xavint[i_value * 10006 - 10006]);
                             *dltang = dltang_value;
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
                             *pktsiz = pktsiz_value;
                             *subtyp = subtyp_value;
                             *useav = useav_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             dltang_value = *dltang;
                             et_value = *et;
                             first_value = *first;
@@ -2132,13 +2132,13 @@ public unsafe partial class TSpiceMain
                     //
                     // Create segment ID.
                     //
-                    Assign(segid, 40, _text + 95568 /* "Segment # for instrument #." */, 27);
+                    Assign(segid, 40, __text + 95568 /* "Segment # for instrument #." */, 27);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, j, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, j, segid, 40);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, i, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, i, segid, 40);
                     i_value = *i;
                     *dltang = dltang_value;
                     *first = first_value;
@@ -2159,7 +2159,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -2189,7 +2189,7 @@ public unsafe partial class TSpiceMain
                     *nrec = nrec_value;
                     *nstart = nstart_value;
                     *useav = useav_value;
-                    _SpiceLib.CKW03(handle, first, last, &inst[i_value - 1], _text /* "J2000" */, 5, useav, segid, 40, nrec, epochs, quats, avvs, nstart, starts);
+                    _SpiceLib.CKW03(handle, first, last, &inst[i_value - 1], __text /* "J2000" */, 5, useav, segid, 40, nrec, epochs, quats, avvs, nstart, starts);
                     first_value = *first;
                     last_value = *last;
                     nrec_value = *nrec;
@@ -2214,7 +2214,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -2274,13 +2274,13 @@ public unsafe partial class TSpiceMain
                     //
                     // Create segment ID.
                     //
-                    Assign(segid, 40, _text + 95568 /* "Segment # for instrument #." */, 27);
+                    Assign(segid, 40, __text + 95568 /* "Segment # for instrument #." */, 27);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, j, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, j, segid, 40);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, i, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, i, segid, 40);
                     i_value = *i;
                     *dltang = dltang_value;
                     *first = first_value;
@@ -2301,7 +2301,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -2328,7 +2328,7 @@ public unsafe partial class TSpiceMain
                     //
                     *first = first_value;
                     *useav = useav_value;
-                    _SpiceLib.CKW04B(handle, first, &inst[i_value - 1], _text /* "J2000" */, 5, useav, segid, 40);
+                    _SpiceLib.CKW04B(handle, first, &inst[i_value - 1], __text /* "J2000" */, 5, useav, segid, 40);
                     first_value = *first;
                     useav_value = *useav;
                     *dltang = dltang_value;
@@ -2350,7 +2350,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -2375,8 +2375,8 @@ public unsafe partial class TSpiceMain
                     //
                     // Define the start epochs for the packets.
                     //
-                    int _last15 = nrec_value;
-                    for (k_value = 1; k_value <= _last15; k_value += 1)
+                    int __last15 = nrec_value;
+                    for (k_value = 1; k_value <= __last15; k_value += 1)
                     {
                         //
                         // Packet starts will be 1000*J ticks apart.
@@ -2394,8 +2394,8 @@ public unsafe partial class TSpiceMain
                     // Define the data packets for the current segment;
                     // add each one to the segment.
                     //
-                    int _last16 = nrec_value;
-                    for (k_value = 1; k_value <= _last16; k_value += 1)
+                    int __last16 = nrec_value;
+                    for (k_value = 1; k_value <= __last16; k_value += 1)
                     {
                         //
                         // Fill in the current packet.  The packet structure
@@ -2491,7 +2491,7 @@ public unsafe partial class TSpiceMain
                         // Add the current packet.
                         //
                         *pktsiz = pktsiz_value;
-                        _SpiceLib.CKW04A(handle, Arg(&_i1, 1), pktsiz, pkts, &epochs[k_value - 1]);
+                        _SpiceLib.CKW04A(handle, Arg(&__i1, 1), pktsiz, pkts, &epochs[k_value - 1]);
                         pktsiz_value = *pktsiz;
                         *dltang = dltang_value;
                         *first = first_value;
@@ -2512,7 +2512,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -2538,7 +2538,7 @@ public unsafe partial class TSpiceMain
                         // Add the interpolation interval to our interval-level
                         // expected coverage window for the Ith instrument.
                         //
-                        _SpiceLib.WNINSD(&epochs[k_value - 1], Arg(&_d1, epochs[k_value - 1] + 2 * pkts[1]), &xcvint[i_value * 10006 - 10006]);
+                        _SpiceLib.WNINSD(&epochs[k_value - 1], Arg(&__d1, epochs[k_value - 1] + 2 * pkts[1]), &xcvint[i_value * 10006 - 10006]);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -2558,7 +2558,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -2588,7 +2588,7 @@ public unsafe partial class TSpiceMain
                         //
                         if (useav_value != 0)
                         {
-                            _SpiceLib.WNINSD(&epochs[k_value - 1], Arg(&_d1, epochs[k_value - 1] + 2 * pkts[1]), &xavint[i_value * 10006 - 10006]);
+                            _SpiceLib.WNINSD(&epochs[k_value - 1], Arg(&__d1, epochs[k_value - 1] + 2 * pkts[1]), &xavint[i_value * 10006 - 10006]);
 
                             *dltang = dltang_value;
                             *first = first_value;
@@ -2609,7 +2609,7 @@ public unsafe partial class TSpiceMain
                             *pktsiz = pktsiz_value;
                             *subtyp = subtyp_value;
                             *useav = useav_value;
-                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                             dltang_value = *dltang;
                             et_value = *et;
                             first_value = *first;
@@ -2658,7 +2658,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -2708,7 +2708,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -2762,7 +2762,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -2794,9 +2794,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (nseg[4] != 4)
                     {
-                        _SpiceLib.SETMSG(_text + 95600 /* "Test cases for CK type 5 segments use a different type 5 subtype for each segment.  The Ith segment is mapped to subtype I-1.  Subtype numbers range from 0 to 3. NSEG(5) was expected to be 4 but was #." */, 201);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &nseg[4]);
-                        _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                        _SpiceLib.SETMSG(__text + 95600 /* "Test cases for CK type 5 segments use a different type 5 subtype for each segment.  The Ith segment is mapped to subtype I-1.  Subtype numbers range from 0 to 3. NSEG(5) was expected to be 4 but was #." */, 201);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &nseg[4]);
+                        _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -2816,7 +2816,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -2960,7 +2960,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3002,7 +3002,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3030,12 +3030,12 @@ public unsafe partial class TSpiceMain
                         // units are radians/sec, so we must multiply
                         // radians/tick by ticks/second for instrument I.
                         //
-                        _SpiceLib.VSCL(Arg(&_d1, tikper[i_value - 1] * dltang_value / m_value), z, &avvs[k_value * 3 - 3]);
+                        _SpiceLib.VSCL(Arg(&__d1, tikper[i_value - 1] * dltang_value / m_value), z, &avvs[k_value * 3 - 3]);
 
                         //
                         // Set packet contents.
                         //
-                        _SpiceLib.CLEARD(Arg(&_i1, maxpkt), packet);
+                        _SpiceLib.CLEARD(Arg(&__i1, maxpkt), packet);
 
                         if (subtyp_value == 0)
                         {
@@ -3043,14 +3043,14 @@ public unsafe partial class TSpiceMain
                             // Packets contain quaternions and quaternion
                             // derivatives.  We'll set the derivatives to zero.
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
                         }
                         else if (subtyp_value == 1)
                         {
                             //
                             // Packets contain quaternions only.
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
                         }
                         else if (subtyp_value == 2)
                         {
@@ -3063,16 +3063,16 @@ public unsafe partial class TSpiceMain
                             // incompatible---subtype 2 is meant to handle
                             // this).
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
-                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&_i1, 3), &packet[8]);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
+                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&__i1, 3), &packet[8]);
                         }
                         else if (subtyp_value == 3)
                         {
                             //
                             // Packets contain quaternions and angular velocity.
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
-                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&_i1, 3), &packet[4]);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
+                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&__i1, 3), &packet[4]);
                         }
 
                         //
@@ -3117,7 +3117,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -3167,7 +3167,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3198,10 +3198,10 @@ public unsafe partial class TSpiceMain
                     //
                     l_value = 0;
 
-                    int _step18 = nivrec_value;
-                    int _last18 = nrec_value;
+                    int __step18 = nivrec_value;
+                    int __last18 = nrec_value;
                     k_value = 1;
-                    for (int _count18 = (int)((_last18 - k_value + _step18) / _step18); _count18 > 0; _count18--, k_value += _step18)
+                    for (int __count18 = (int)((__last18 - k_value + __step18) / __step18); __count18 > 0; __count18--, k_value += __step18)
                     {
                         //
                         // Increment the interpolation interval; set the
@@ -3238,8 +3238,8 @@ public unsafe partial class TSpiceMain
                     // Add the interpolation intervals to our interval-level
                     // expected coverage window for the Ith instrument.
                     //
-                    int _last19 = nstart_value;
-                    for (k_value = 1; k_value <= _last19; k_value += 1)
+                    int __last19 = nstart_value;
+                    for (k_value = 1; k_value <= __last19; k_value += 1)
                     {
                         //
                         // Adjust the interpolation intervals to account for
@@ -3262,8 +3262,8 @@ public unsafe partial class TSpiceMain
                     //
                     if (useav_value != 0)
                     {
-                        int _last20 = nstart_value;
-                        for (k_value = 1; k_value <= _last20; k_value += 1)
+                        int __last20 = nstart_value;
+                        for (k_value = 1; k_value <= __last20; k_value += 1)
                         {
                             //
                             // The interpolation intervals that have been
@@ -3293,7 +3293,7 @@ public unsafe partial class TSpiceMain
                                 *pktsiz = pktsiz_value;
                                 *subtyp = subtyp_value;
                                 *useav = useav_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 dltang_value = *dltang;
                                 et_value = *et;
                                 first_value = *first;
@@ -3321,13 +3321,13 @@ public unsafe partial class TSpiceMain
                     //
                     // Create segment ID.
                     //
-                    Assign(segid, 40, _text + 95568 /* "Segment # for instrument #." */, 27);
+                    Assign(segid, 40, __text + 95568 /* "Segment # for instrument #." */, 27);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, j, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, j, segid, 40);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, i, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, i, segid, 40);
                     i_value = *i;
                     *dltang = dltang_value;
                     *first = first_value;
@@ -3348,7 +3348,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -3383,7 +3383,7 @@ public unsafe partial class TSpiceMain
                     *nstart = nstart_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _SpiceLib.CKW05(handle, subtyp, degree, &dc[0], &dc[1], &inst[i_value - 1], _text /* "J2000" */, 5, useav, segid, 40, nrec, epochs, pkts, rate, nstart, starts);
+                    _SpiceLib.CKW05(handle, subtyp, degree, &dc[0], &dc[1], &inst[i_value - 1], __text /* "J2000" */, 5, useav, segid, 40, nrec, epochs, pkts, rate, nstart, starts);
                     rate_value = *rate;
                     degree_value = *degree;
                     nrec_value = *nrec;
@@ -3410,7 +3410,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -3446,9 +3446,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (nseg[5] != 4)
                     {
-                        _SpiceLib.SETMSG(_text + 95824 /* "Test cases for CK type 6 segments use a different type 6 subtype for each segment.  The Ith segment is mapped to subtype I-1.  Subtype numbers range from 0 to 3. NSEG(6) was expected to be 4 but was #." */, 201);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &nseg[5]);
-                        _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                        _SpiceLib.SETMSG(__text + 95824 /* "Test cases for CK type 6 segments use a different type 6 subtype for each segment.  The Ith segment is mapped to subtype I-1.  Subtype numbers range from 0 to 3. NSEG(6) was expected to be 4 but was #." */, 201);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &nseg[5]);
+                        _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -3468,7 +3468,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3613,7 +3613,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3655,7 +3655,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3683,12 +3683,12 @@ public unsafe partial class TSpiceMain
                         // units are radians/sec, so we must multiply
                         // radians/tick by ticks/second for instrument I.
                         //
-                        _SpiceLib.VSCL(Arg(&_d1, tikper[i_value - 1] * dltang_value / m_value), z, &avvs[k_value * 3 - 3]);
+                        _SpiceLib.VSCL(Arg(&__d1, tikper[i_value - 1] * dltang_value / m_value), z, &avvs[k_value * 3 - 3]);
 
                         //
                         // Set packet contents.
                         //
-                        _SpiceLib.CLEARD(Arg(&_i1, maxpkt), packet);
+                        _SpiceLib.CLEARD(Arg(&__i1, maxpkt), packet);
 
                         if (subtyp_value == 0)
                         {
@@ -3696,14 +3696,14 @@ public unsafe partial class TSpiceMain
                             // Packets contain quaternions and quaternion
                             // derivatives.  We'll set the derivatives to zero.
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
                         }
                         else if (subtyp_value == 1)
                         {
                             //
                             // Packets contain quaternions only.
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
                         }
                         else if (subtyp_value == 2)
                         {
@@ -3716,16 +3716,16 @@ public unsafe partial class TSpiceMain
                             // incompatible---subtype 2 is meant to handle
                             // this).
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
-                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&_i1, 3), &packet[8]);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
+                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&__i1, 3), &packet[8]);
                         }
                         else if (subtyp_value == 3)
                         {
                             //
                             // Packets contain quaternions and angular velocity.
                             //
-                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&_i1, 4), packet);
-                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&_i1, 3), &packet[4]);
+                            _SpiceLib.MOVED(&quats[k_value * 4 - 4], Arg(&__i1, 4), packet);
+                            _SpiceLib.MOVED(&avvs[k_value * 3 - 3], Arg(&__i1, 3), &packet[4]);
                         }
 
                         //
@@ -3770,7 +3770,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -3820,7 +3820,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -3862,10 +3862,10 @@ public unsafe partial class TSpiceMain
                     // Terminate this loop before the last record, so we don't
                     // start an interpolation interval at that record.
                     //
-                    int _step22 = nivrec_value;
-                    int _last22 = nrec_value - 1;
+                    int __step22 = nivrec_value;
+                    int __last22 = nrec_value - 1;
                     k_value = 1;
-                    for (int _count22 = (int)((_last22 - k_value + _step22) / _step22); _count22 > 0; _count22--, k_value += _step22)
+                    for (int __count22 = (int)((__last22 - k_value + __step22) / __step22); __count22 > 0; __count22--, k_value += __step22)
                     {
                         //
                         // Increment the interpolation interval; set the
@@ -3925,8 +3925,8 @@ public unsafe partial class TSpiceMain
                     // Add the interpolation intervals to our interval-level
                     // expected coverage window for the Ith instrument.
                     //
-                    int _last23 = nstart_value;
-                    for (k_value = 1; k_value <= _last23; k_value += 1)
+                    int __last23 = nstart_value;
+                    for (k_value = 1; k_value <= __last23; k_value += 1)
                     {
                         //
                         // Adjust the interpolation intervals to account for
@@ -3949,8 +3949,8 @@ public unsafe partial class TSpiceMain
                     //
                     if (useav_value != 0)
                     {
-                        int _last24 = nstart_value;
-                        for (k_value = 1; k_value <= _last24; k_value += 1)
+                        int __last24 = nstart_value;
+                        for (k_value = 1; k_value <= __last24; k_value += 1)
                         {
                             //
                             // The interpolation intervals that have been
@@ -3980,7 +3980,7 @@ public unsafe partial class TSpiceMain
                                 *pktsiz = pktsiz_value;
                                 *subtyp = subtyp_value;
                                 *useav = useav_value;
-                                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                 dltang_value = *dltang;
                                 et_value = *et;
                                 first_value = *first;
@@ -4008,13 +4008,13 @@ public unsafe partial class TSpiceMain
                     //
                     // Create segment ID.
                     //
-                    Assign(segid, 40, _text + 95568 /* "Segment # for instrument #." */, 27);
+                    Assign(segid, 40, __text + 95568 /* "Segment # for instrument #." */, 27);
 
                     *j = j_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, j, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, j, segid, 40);
                     j_value = *j;
                     *i = i_value;
-                    _SpiceLib.REPMI(segid, 40, _text + 1000 /* "#" */, 1, i, segid, 40);
+                    _SpiceLib.REPMI(segid, 40, __text + 1000 /* "#" */, 1, i, segid, 40);
                     i_value = *i;
                     *dltang = dltang_value;
                     *first = first_value;
@@ -4035,7 +4035,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4062,7 +4062,7 @@ public unsafe partial class TSpiceMain
                     //
                     *nmini = nmini_value;
                     *useav = useav_value;
-                    _SpiceLib.CKW06(handle, &inst[i_value - 1], _text /* "J2000" */, 5, useav, &dc[0], &dc[1], segid, 40, nmini, npkts, subtps, degres, pkts, rates, epochs, ivlbds, sellst);
+                    _SpiceLib.CKW06(handle, &inst[i_value - 1], __text /* "J2000" */, 5, useav, &dc[0], &dc[1], segid, 40, nmini, npkts, subtps, degres, pkts, rates, epochs, ivlbds, sellst);
                     nmini_value = *nmini;
                     useav_value = *useav;
                     *dltang = dltang_value;
@@ -4084,7 +4084,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4111,11 +4111,11 @@ public unsafe partial class TSpiceMain
                     //
                     // Oops.
                     //
-                    _SpiceLib.SETMSG(_text + 96032 /* "Unexpected data type: #" */, 23);
+                    _SpiceLib.SETMSG(__text + 96032 /* "Unexpected data type: #" */, 23);
                     *i = i_value;
-                    _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
+                    _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
                     i_value = *i;
-                    _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
+                    _SpiceLib.SIGERR(__text + 95808 /* "SPICE(BUG)" */, 10);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -4135,7 +4135,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4180,7 +4180,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -4226,7 +4226,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -4277,13 +4277,13 @@ public unsafe partial class TSpiceMain
                 //
                 // We'll set COVER to be empty on input to CKCOV.
                 //
-                _SpiceLib.SCARDD(Arg(&_i1, 0), cover);
+                _SpiceLib.SCARDD(Arg(&__i1, 0), cover);
 
-                Assign(cvstat, 80, _text + 96056 /* "empty" */, 5);
+                Assign(cvstat, 80, __text + 96056 /* "empty" */, 5);
             }
             else
             {
-                Assign(cvstat, 80, _text + 96064 /* "non-empty" */, 9);
+                Assign(cvstat, 80, __text + 96064 /* "non-empty" */, 9);
             }
 
             for (i_value = 1; i_value <= nins; i_value += 1)
@@ -4291,12 +4291,12 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 240, _text + 96080 /* "Check segment-level coverage for instrument #; COVER starts out #. Angular velocity not needed. TOL = 0.D0." */, 107);
+                Assign(title, 240, __text + 96080 /* "Check segment-level coverage for instrument #; COVER starts out #. Angular velocity not needed. TOL = 0.D0." */, 107);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -4341,7 +4341,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -4361,7 +4361,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -4395,7 +4395,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -4415,7 +4415,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4440,7 +4440,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -4460,7 +4460,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4483,7 +4483,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -4504,7 +4504,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -4548,7 +4548,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -4592,7 +4592,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -4616,7 +4616,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -4636,7 +4636,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4663,7 +4663,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -4683,7 +4683,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -4709,7 +4709,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -4729,7 +4729,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4773,7 +4773,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4817,7 +4817,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4846,12 +4846,12 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= nins; i_value += 1)
             {
-                Assign(title, 240, _text + 96224 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: TRUE; TIMSYS: SCLK; TOL: 0.D0; COVER starts out #." */, 85);
+                Assign(title, 240, __text + 96224 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: TRUE; TIMSYS: SCLK; TOL: 0.D0; COVER starts out #." */, 85);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -4896,7 +4896,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -4916,7 +4916,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -4950,7 +4950,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -4970,7 +4970,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -4995,7 +4995,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5015,7 +5015,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5038,7 +5038,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 1), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -5059,7 +5059,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5103,7 +5103,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5147,7 +5147,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5171,7 +5171,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5191,7 +5191,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5218,7 +5218,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -5238,7 +5238,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -5264,7 +5264,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 1), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5284,7 +5284,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5328,7 +5328,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5372,7 +5372,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5401,12 +5401,12 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= nins; i_value += 1)
             {
-                Assign(title, 240, _text + 96312 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: FALSE; TIMSYS: SCLK; TOL: 1.D0; COVER starts out #." */, 86);
+                Assign(title, 240, __text + 96312 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: FALSE; TIMSYS: SCLK; TOL: 1.D0; COVER starts out #." */, 86);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -5451,7 +5451,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -5471,7 +5471,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5515,7 +5515,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5535,7 +5535,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5560,7 +5560,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5580,7 +5580,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5603,7 +5603,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, tol, _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, tol, __text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -5624,7 +5624,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5668,7 +5668,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5712,7 +5712,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -5736,7 +5736,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5756,7 +5756,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5783,7 +5783,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -5803,7 +5803,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -5829,7 +5829,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, tol, _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, tol, __text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5849,7 +5849,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5893,7 +5893,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5937,7 +5937,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -5966,12 +5966,12 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 240, _text + 96400 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: FALSE; TIMSYS: TDB; TOL: 0.D0; COVER: #." */, 75);
+                Assign(title, 240, __text + 96400 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: FALSE; TIMSYS: TDB; TOL: 0.D0; COVER: #." */, 75);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -6016,7 +6016,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -6036,7 +6036,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6066,8 +6066,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Convert the expected window to TDB.
                 //
-                int _last30 = _SpiceLib.CARDD(tmpwin);
-                for (j_value = 1; j_value <= _last30; j_value += 1)
+                int __last30 = _SpiceLib.CARDD(tmpwin);
+                for (j_value = 1; j_value <= __last30; j_value += 1)
                 {
                     _SpiceLib.SCT2E(&clkid[i_value - 1], &tmpwin[j_value + 5], et);
                     et_value = *et;
@@ -6092,7 +6092,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6122,7 +6122,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6142,7 +6142,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6167,7 +6167,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6187,7 +6187,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6210,7 +6210,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -6231,7 +6231,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6275,7 +6275,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6319,7 +6319,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(tmpwin)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(tmpwin)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6343,7 +6343,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6363,7 +6363,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6390,7 +6390,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -6410,7 +6410,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -6436,7 +6436,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6456,7 +6456,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6500,7 +6500,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6544,7 +6544,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6573,12 +6573,12 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 240, _text + 96488 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: FALSE; TIMSYS: TDB; TOL: 1.D0; COVER: #." */, 75);
+                Assign(title, 240, __text + 96488 /* "INST: #;  LEVEL: SEGMENT;  NEEDAV: FALSE; TIMSYS: TDB; TOL: 1.D0; COVER: #." */, 75);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -6623,7 +6623,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -6643,7 +6643,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6683,8 +6683,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Convert the expected window to TDB.
                 //
-                int _last32 = _SpiceLib.CARDD(tmpwin);
-                for (j_value = 1; j_value <= _last32; j_value += 1)
+                int __last32 = _SpiceLib.CARDD(tmpwin);
+                for (j_value = 1; j_value <= __last32; j_value += 1)
                 {
                     _SpiceLib.SCT2E(&clkid[i_value - 1], &tmpwin[j_value + 5], et);
                     et_value = *et;
@@ -6698,7 +6698,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6718,7 +6718,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6743,7 +6743,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6763,7 +6763,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6786,7 +6786,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 1.0), __text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -6807,7 +6807,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6851,7 +6851,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6895,7 +6895,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(tmpwin)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(tmpwin)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -6919,7 +6919,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6939,7 +6939,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -6966,7 +6966,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -6986,7 +6986,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -7012,7 +7012,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 1.0), __text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7032,7 +7032,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7076,7 +7076,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7120,7 +7120,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7157,12 +7157,12 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 240, _text + 96568 /* "INST: #;  LEVEL: INTERVAL;  NEEDAV: FALSE; TIMSYS: SCLK TOL: 0.D0; COVER: #." */, 76);
+                Assign(title, 240, __text + 96568 /* "INST: #;  LEVEL: INTERVAL;  NEEDAV: FALSE; TIMSYS: SCLK TOL: 0.D0; COVER: #." */, 76);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -7207,7 +7207,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -7227,7 +7227,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -7261,7 +7261,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7281,7 +7281,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7306,7 +7306,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7326,7 +7326,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7349,7 +7349,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -7370,7 +7370,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -7414,7 +7414,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -7458,7 +7458,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -7482,7 +7482,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7502,7 +7502,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7529,7 +7529,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -7549,7 +7549,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -7575,7 +7575,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7595,7 +7595,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7639,7 +7639,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7683,7 +7683,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7712,12 +7712,12 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= nins; i_value += 1)
             {
-                Assign(title, 240, _text + 96664 /* "INST: #;  LEVEL: INTERVAL;  NEEDAV: TRUE; TIMSYS: SCLK TOL: 0.D0; COVER: #." */, 75);
+                Assign(title, 240, __text + 96664 /* "INST: #;  LEVEL: INTERVAL;  NEEDAV: TRUE; TIMSYS: SCLK TOL: 0.D0; COVER: #." */, 75);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -7762,7 +7762,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -7782,7 +7782,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -7816,7 +7816,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7836,7 +7836,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7861,7 +7861,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7881,7 +7881,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -7904,7 +7904,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 1), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -7925,7 +7925,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -7969,7 +7969,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8013,7 +8013,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8037,7 +8037,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8057,7 +8057,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8084,7 +8084,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -8104,7 +8104,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -8130,7 +8130,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 1), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8150,7 +8150,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8194,7 +8194,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8238,7 +8238,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8267,12 +8267,12 @@ public unsafe partial class TSpiceMain
             //
             for (i_value = 1; i_value <= nins; i_value += 1)
             {
-                Assign(title, 240, _text + 96744 /* "INST: #;  LEVEL: INTERVAL;  NEEDAV: FALSE; TIMSYS: SCLK TOL: 1.D0; COVER: #." */, 76);
+                Assign(title, 240, __text + 96744 /* "INST: #;  LEVEL: INTERVAL;  NEEDAV: FALSE; TIMSYS: SCLK TOL: 1.D0; COVER: #." */, 76);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -8317,7 +8317,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -8337,7 +8337,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8381,7 +8381,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8401,7 +8401,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8426,7 +8426,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8446,7 +8446,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8469,7 +8469,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, tol, _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, tol, __text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -8490,7 +8490,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8534,7 +8534,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8578,7 +8578,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8602,7 +8602,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8622,7 +8622,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8649,7 +8649,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -8669,7 +8669,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -8695,7 +8695,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, tol, _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, tol, __text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8715,7 +8715,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8759,7 +8759,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8803,7 +8803,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8832,12 +8832,12 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 240, _text + 96824 /* "INST: #;  LEVEL: INTERVAL  NEEDAV: FALSE; TIMSYS: TDB; TOL: 0.D0; COVER: #." */, 75);
+                Assign(title, 240, __text + 96824 /* "INST: #;  LEVEL: INTERVAL  NEEDAV: FALSE; TIMSYS: TDB; TOL: 0.D0; COVER: #." */, 75);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -8882,7 +8882,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -8902,7 +8902,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -8932,8 +8932,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Convert the expected window to TDB.
                 //
-                int _last37 = _SpiceLib.CARDD(tmpwin);
-                for (j_value = 1; j_value <= _last37; j_value += 1)
+                int __last37 = _SpiceLib.CARDD(tmpwin);
+                for (j_value = 1; j_value <= __last37; j_value += 1)
                 {
                     _SpiceLib.SCT2E(&clkid[i_value - 1], &tmpwin[j_value + 5], et);
                     et_value = *et;
@@ -8947,7 +8947,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8967,7 +8967,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -8992,7 +8992,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9012,7 +9012,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9035,7 +9035,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 0.0), __text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -9056,7 +9056,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9100,7 +9100,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9144,7 +9144,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(tmpwin)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(tmpwin)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9168,7 +9168,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9188,7 +9188,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9215,7 +9215,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -9235,7 +9235,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -9261,7 +9261,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 0.0), __text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9281,7 +9281,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9325,7 +9325,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9369,7 +9369,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9398,12 +9398,12 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 240, _text + 96904 /* "INST: #;  LEVEL: INTERVAL  NEEDAV: FALSE; TIMSYS: TDB; TOL: 1.D0; COVER: #." */, 75);
+                Assign(title, 240, __text + 96904 /* "INST: #;  LEVEL: INTERVAL  NEEDAV: FALSE; TIMSYS: TDB; TOL: 1.D0; COVER: #." */, 75);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
+                _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, i, title, 240);
                 i_value = *i;
-                _SpiceLib.REPMC(title, 240, _text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
+                _SpiceLib.REPMC(title, 240, __text + 1000 /* "#" */, 1, cvstat, 80, title, 240);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -9448,7 +9448,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Initialize COVER.
                 //
-                _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
+                _SpiceLib.SSIZED(Arg(&__i1, maxcov), cover);
                 *dltang = dltang_value;
                 *first = first_value;
                 *last = last_value;
@@ -9468,7 +9468,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9508,8 +9508,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Convert the expected window to TDB.
                 //
-                int _last39 = _SpiceLib.CARDD(tmpwin);
-                for (j_value = 1; j_value <= _last39; j_value += 1)
+                int __last39 = _SpiceLib.CARDD(tmpwin);
+                for (j_value = 1; j_value <= __last39; j_value += 1)
                 {
                     _SpiceLib.SCT2E(&clkid[i_value - 1], &tmpwin[j_value + 5], et);
                     et_value = *et;
@@ -9523,7 +9523,7 @@ public unsafe partial class TSpiceMain
                     // must be added to each window containing expected
                     // coverage.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), cover);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9543,7 +9543,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9568,7 +9568,7 @@ public unsafe partial class TSpiceMain
                     //
                     // The same interval is expected to appear in the output.
                     //
-                    _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                    _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9588,7 +9588,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9611,7 +9611,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 1.0), __text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -9632,7 +9632,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9676,7 +9676,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9720,7 +9720,7 @@ public unsafe partial class TSpiceMain
                 *pktsiz = pktsiz_value;
                 *subtyp = subtyp_value;
                 *useav = useav_value;
-                _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(tmpwin)), Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(tmpwin)), Arg(&__d1, 0.0), ok);
                 dltang_value = *dltang;
                 et_value = *et;
                 first_value = *first;
@@ -9744,7 +9744,7 @@ public unsafe partial class TSpiceMain
 
                 if (i_value == 6)
                 {
-                    _SpiceLib.SCARDD(Arg(&_i1, 0), tmpwin);
+                    _SpiceLib.SCARDD(Arg(&__i1, 0), tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9764,7 +9764,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9791,7 +9791,7 @@ public unsafe partial class TSpiceMain
                         //
                         // The same interval is expected to appear in the output.
                         //
-                        _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), tmpwin);
+                        _SpiceLib.WNINSD(Arg(&__d1, 1000000.0), Arg(&__d2, 10000000.0), tmpwin);
                         *dltang = dltang_value;
                         *first = first_value;
                         *last = last_value;
@@ -9811,7 +9811,7 @@ public unsafe partial class TSpiceMain
                         *pktsiz = pktsiz_value;
                         *subtyp = subtyp_value;
                         *useav = useav_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         dltang_value = *dltang;
                         et_value = *et;
                         first_value = *first;
@@ -9837,7 +9837,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&__i1, 0), __text + 96648 /* "INTERVAL" */, 8, Arg(&__d1, 1.0), __text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9857,7 +9857,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9901,7 +9901,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKSI(_text + 96200 /* "CARDD(COVER)" */, 12, Arg(&_i1, _SpiceLib.CARDD(cover)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDD(tmpwin)), Arg(&_i3, 0), ok);
+                    _TestUtil.CHCKSI(__text + 96200 /* "CARDD(COVER)" */, 12, Arg(&__i1, _SpiceLib.CARDD(cover)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDD(tmpwin)), Arg(&__i3, 0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9945,7 +9945,7 @@ public unsafe partial class TSpiceMain
                     *pktsiz = pktsiz_value;
                     *subtyp = subtyp_value;
                     *useav = useav_value;
-                    _TestUtil.CHCKAD(_text + 96216 /* "COVER" */, 5, &cover[6], _text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&_i1, _SpiceLib.CARDD(cover)), Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 96216 /* "COVER" */, 5, &cover[6], __text + 1192 /* "=" */, 1, &tmpwin[6], Arg(&__i1, _SpiceLib.CARDD(cover)), Arg(&__d1, 0.0), ok);
                     dltang_value = *dltang;
                     et_value = *et;
                     first_value = *first;
@@ -9996,7 +9996,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 96984 /* "Try to find coverage using time system UTC." */, 43);
+        _TestUtil.TCASE(__text + 96984 /* "Try to find coverage using time system UTC." */, 43);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10018,7 +10018,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 97032 /* "UTC" */, 3, cover);
+        _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 97032 /* "UTC" */, 3, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10039,94 +10039,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-        dltang_value = *dltang;
-        et_value = *et;
-        first_value = *first;
-        last_value = *last;
-        rate_value = *rate;
-        t3end_value = *t3end;
-        defsiz_value = *defsiz;
-        degree_value = *degree;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        l_value = *l;
-        m_value = *m;
-        nivrec_value = *nivrec;
-        nmini_value = *nmini;
-        nrec_value = *nrec;
-        nstart_value = *nstart;
-        pktsiz_value = *pktsiz;
-        subtyp_value = *subtyp;
-        useav_value = *useav;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dltang = dltang_value;
-        *first = first_value;
-        *last = last_value;
-        *rate = rate_value;
-        *t3end = t3end_value;
-        *defsiz = defsiz_value;
-        *degree = degree_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *l = l_value;
-        *m = m_value;
-        *nivrec = nivrec_value;
-        *nmini = nmini_value;
-        *nrec = nrec_value;
-        *nstart = nstart_value;
-        *pktsiz = pktsiz_value;
-        *subtyp = subtyp_value;
-        *useav = useav_value;
-        _TestUtil.TCASE(_text + 97064 /* "Try to find coverage using negative tolerance." */, 46);
-        dltang_value = *dltang;
-        et_value = *et;
-        first_value = *first;
-        last_value = *last;
-        rate_value = *rate;
-        t3end_value = *t3end;
-        defsiz_value = *defsiz;
-        degree_value = *degree;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        l_value = *l;
-        m_value = *m;
-        nivrec_value = *nivrec;
-        nmini_value = *nmini;
-        nrec_value = *nrec;
-        nstart_value = *nstart;
-        pktsiz_value = *pktsiz;
-        subtyp_value = *subtyp;
-        useav_value = *useav;
-
-        _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, -1.0), _text + 96480 /* "TDB" */, 3, cover);
-
-        *dltang = dltang_value;
-        *first = first_value;
-        *last = last_value;
-        *rate = rate_value;
-        *t3end = t3end_value;
-        *defsiz = defsiz_value;
-        *degree = degree_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *l = l_value;
-        *m = m_value;
-        *nivrec = nivrec_value;
-        *nmini = nmini_value;
-        *nrec = nrec_value;
-        *nstart = nstart_value;
-        *pktsiz = pktsiz_value;
-        *subtyp = subtyp_value;
-        *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10170,7 +10083,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97112 /* "Try to find coverage using level \"file\"." */, 40);
+        _TestUtil.TCASE(__text + 97064 /* "Try to find coverage using negative tolerance." */, 46);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10192,7 +10105,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 97160 /* "FILE" */, 4, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
+        _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, -1.0), __text + 96480 /* "TDB" */, 3, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10213,7 +10126,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10257,7 +10170,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97168 /* "Try to find coverage for a transfer CK." */, 39);
+        _TestUtil.TCASE(__text + 97112 /* "Try to find coverage using level \"file\"." */, 40);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10279,7 +10192,8 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.TXTOPN(_text + 97208 /* XFRCK = "ckcov.xc" */, 8, xunit);
+        _SpiceLib.CKCOV(__text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&__i1, 0), __text + 97160 /* "FILE" */, 4, Arg(&__d1, 0.0), __text + 96480 /* "TDB" */, 3, cover);
+
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10299,7 +10213,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10321,7 +10235,9 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DAFBT(_text + 95552 /* CK = "ckcov.bc" */, 8, xunit);
+        //
+        // --- Case: ------------------------------------------------------
+        //
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10341,7 +10257,91 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TCASE(__text + 97168 /* "Try to find coverage for a transfer CK." */, 39);
+        dltang_value = *dltang;
+        et_value = *et;
+        first_value = *first;
+        last_value = *last;
+        rate_value = *rate;
+        t3end_value = *t3end;
+        defsiz_value = *defsiz;
+        degree_value = *degree;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        l_value = *l;
+        m_value = *m;
+        nivrec_value = *nivrec;
+        nmini_value = *nmini;
+        nrec_value = *nrec;
+        nstart_value = *nstart;
+        pktsiz_value = *pktsiz;
+        subtyp_value = *subtyp;
+        useav_value = *useav;
+
+        _SpiceLib.TXTOPN(__text + 97208 /* XFRCK = "ckcov.xc" */, 8, xunit);
+        *dltang = dltang_value;
+        *first = first_value;
+        *last = last_value;
+        *rate = rate_value;
+        *t3end = t3end_value;
+        *defsiz = defsiz_value;
+        *degree = degree_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *l = l_value;
+        *m = m_value;
+        *nivrec = nivrec_value;
+        *nmini = nmini_value;
+        *nrec = nrec_value;
+        *nstart = nstart_value;
+        *pktsiz = pktsiz_value;
+        *subtyp = subtyp_value;
+        *useav = useav_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        dltang_value = *dltang;
+        et_value = *et;
+        first_value = *first;
+        last_value = *last;
+        rate_value = *rate;
+        t3end_value = *t3end;
+        defsiz_value = *defsiz;
+        degree_value = *degree;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        l_value = *l;
+        m_value = *m;
+        nivrec_value = *nivrec;
+        nmini_value = *nmini;
+        nrec_value = *nrec;
+        nstart_value = *nstart;
+        pktsiz_value = *pktsiz;
+        subtyp_value = *subtyp;
+        useav_value = *useav;
+
+        _SpiceLib.DAFBT(__text + 95552 /* CK = "ckcov.bc" */, 8, xunit);
+        *dltang = dltang_value;
+        *first = first_value;
+        *last = last_value;
+        *rate = rate_value;
+        *t3end = t3end_value;
+        *defsiz = defsiz_value;
+        *degree = degree_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *l = l_value;
+        *m = m_value;
+        *nivrec = nivrec_value;
+        *nmini = nmini_value;
+        *nrec = nrec_value;
+        *nstart = nstart_value;
+        *pktsiz = pktsiz_value;
+        *subtyp = subtyp_value;
+        *useav = useav_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10365,7 +10365,7 @@ public unsafe partial class TSpiceMain
 
         _io.Require(_io.Close(ProgramUnits.F_CKCOV.Value, *xunit));
 
-        _SpiceLib.CKCOV(_text + 97208 /* XFRCK = "ckcov.xc" */, 8, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(__text + 97208 /* XFRCK = "ckcov.xc" */, 8, &inst[0], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10386,7 +10386,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10430,7 +10430,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97248 /* "Try to find coverage for an SPK." */, 32);
+        _TestUtil.TCASE(__text + 97248 /* "Try to find coverage for an SPK." */, 32);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10452,7 +10452,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _TestUtil.TSTSPK(_text + 97288 /* SPK = "ckcov.bsp" */, 9, Arg(&_i1, 0), handle);
+        _TestUtil.TSTSPK(__text + 97288 /* SPK = "ckcov.bsp" */, 9, Arg(&__i1, 0), handle);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10472,7 +10472,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10494,7 +10494,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 97288 /* SPK = "ckcov.bsp" */, 9, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(__text + 97288 /* SPK = "ckcov.bsp" */, 9, &inst[0], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10515,7 +10515,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10559,7 +10559,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97328 /* "Try to find coverage for an EK." */, 31);
+        _TestUtil.TCASE(__text + 97328 /* "Try to find coverage for an EK." */, 31);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10581,7 +10581,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _TestUtil.TSTEK(_text + 97360 /* EK = "ckcov.bes" */, 9, Arg(&_i1, 1), Arg(&_i2, 20), Arg(&_i3, 0), handle);
+        _TestUtil.TSTEK(__text + 97360 /* EK = "ckcov.bes" */, 9, Arg(&__i1, 1), Arg(&__i2, 20), Arg(&__i3, 0), handle);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10601,7 +10601,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10623,7 +10623,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 97360 /* EK = "ckcov.bes" */, 9, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(__text + 97360 /* EK = "ckcov.bes" */, 9, &inst[0], Arg(&__i1, 0), __text + 96192 /* "SEGMENT" */, 7, Arg(&__d1, 0.0), __text + 1584 /* "SCLK" */, 4, cover);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10643,7 +10643,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10695,7 +10695,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97400 /* "Find objects in our test CK." */, 28);
+        _TestUtil.TCASE(__text + 97400 /* "Find objects in our test CK." */, 28);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10717,7 +10717,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nins), ids);
+        _SpiceLib.SSIZEI(Arg(&__i1, nins), ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10737,7 +10737,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10759,7 +10759,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nins), xids);
+        _SpiceLib.SSIZEI(Arg(&__i1, nins), xids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10779,7 +10779,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10806,7 +10806,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.INSRTI(&inst[i_value - 1], xids);
         }
 
-        _SpiceLib.CKOBJ(_text + 95552 /* CK = "ckcov.bc" */, 8, ids);
+        _SpiceLib.CKOBJ(__text + 95552 /* CK = "ckcov.bc" */, 8, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10826,7 +10826,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10870,7 +10870,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKSI(_text + 97432 /* "CARDI(IDS)" */, 10, Arg(&_i1, _SpiceLib.CARDI(ids)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xids)), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 97432 /* "CARDI(IDS)" */, 10, Arg(&__i1, _SpiceLib.CARDI(ids)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xids)), Arg(&__i3, 0), ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10914,7 +10914,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKAI(_text + 97448 /* "IDS" */, 3, &ids[6], _text + 1192 /* "=" */, 1, &xids[6], Arg(&_i1, _SpiceLib.CARDI(xids)), ok);
+        _TestUtil.CHCKAI(__text + 97448 /* "IDS" */, 3, &ids[6], __text + 1192 /* "=" */, 1, &xids[6], Arg(&__i1, _SpiceLib.CARDI(xids)), ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10958,7 +10958,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97456 /* "Find objects in our test CK.  Start with non-empty ID set." */, 58);
+        _TestUtil.TCASE(__text + 97456 /* "Find objects in our test CK.  Start with non-empty ID set." */, 58);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -10980,7 +10980,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nins + 1), ids);
+        _SpiceLib.SSIZEI(Arg(&__i1, nins + 1), ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11000,7 +11000,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11022,7 +11022,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, nins + 1), xids);
+        _SpiceLib.SSIZEI(Arg(&__i1, nins + 1), xids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11042,7 +11042,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11064,16 +11064,16 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.INSRTI(Arg(&_i1, -1000000), xids);
+        _SpiceLib.INSRTI(Arg(&__i1, -1000000), xids);
 
         for (i_value = 1; i_value <= nins; i_value += 1)
         {
             _SpiceLib.INSRTI(&inst[i_value - 1], xids);
         }
 
-        _SpiceLib.INSRTI(Arg(&_i1, -1000000), ids);
+        _SpiceLib.INSRTI(Arg(&__i1, -1000000), ids);
 
-        _SpiceLib.CKOBJ(_text + 95552 /* CK = "ckcov.bc" */, 8, ids);
+        _SpiceLib.CKOBJ(__text + 95552 /* CK = "ckcov.bc" */, 8, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11093,7 +11093,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11137,7 +11137,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKSI(_text + 97432 /* "CARDI(IDS)" */, 10, Arg(&_i1, _SpiceLib.CARDI(ids)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xids)), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 97432 /* "CARDI(IDS)" */, 10, Arg(&__i1, _SpiceLib.CARDI(ids)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xids)), Arg(&__i3, 0), ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11181,7 +11181,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKAI(_text + 97448 /* "IDS" */, 3, &ids[6], _text + 1192 /* "=" */, 1, &xids[6], Arg(&_i1, _SpiceLib.CARDI(xids)), ok);
+        _TestUtil.CHCKAI(__text + 97448 /* "IDS" */, 3, &ids[6], __text + 1192 /* "=" */, 1, &xids[6], Arg(&__i1, _SpiceLib.CARDI(xids)), ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11229,7 +11229,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97520 /* "Try to find objects for a transfer CK." */, 38);
+        _TestUtil.TCASE(__text + 97520 /* "Try to find objects for a transfer CK." */, 38);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11254,7 +11254,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize the IDS set.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, nins), ids);
+        _SpiceLib.SSIZEI(Arg(&__i1, nins), ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11274,7 +11274,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11296,7 +11296,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKOBJ(_text + 97208 /* XFRCK = "ckcov.xc" */, 8, ids);
+        _SpiceLib.CKOBJ(__text + 97208 /* XFRCK = "ckcov.xc" */, 8, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11316,93 +11316,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
-        dltang_value = *dltang;
-        et_value = *et;
-        first_value = *first;
-        last_value = *last;
-        rate_value = *rate;
-        t3end_value = *t3end;
-        defsiz_value = *defsiz;
-        degree_value = *degree;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        l_value = *l;
-        m_value = *m;
-        nivrec_value = *nivrec;
-        nmini_value = *nmini;
-        nrec_value = *nrec;
-        nstart_value = *nstart;
-        pktsiz_value = *pktsiz;
-        subtyp_value = *subtyp;
-        useav_value = *useav;
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        *dltang = dltang_value;
-        *first = first_value;
-        *last = last_value;
-        *rate = rate_value;
-        *t3end = t3end_value;
-        *defsiz = defsiz_value;
-        *degree = degree_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *l = l_value;
-        *m = m_value;
-        *nivrec = nivrec_value;
-        *nmini = nmini_value;
-        *nrec = nrec_value;
-        *nstart = nstart_value;
-        *pktsiz = pktsiz_value;
-        *subtyp = subtyp_value;
-        *useav = useav_value;
-        _TestUtil.TCASE(_text + 97560 /* "Try to find objects for an SPK." */, 31);
-        dltang_value = *dltang;
-        et_value = *et;
-        first_value = *first;
-        last_value = *last;
-        rate_value = *rate;
-        t3end_value = *t3end;
-        defsiz_value = *defsiz;
-        degree_value = *degree;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        l_value = *l;
-        m_value = *m;
-        nivrec_value = *nivrec;
-        nmini_value = *nmini;
-        nrec_value = *nrec;
-        nstart_value = *nstart;
-        pktsiz_value = *pktsiz;
-        subtyp_value = *subtyp;
-        useav_value = *useav;
-
-        _SpiceLib.CKOBJ(_text + 97288 /* SPK = "ckcov.bsp" */, 9, ids);
-        *dltang = dltang_value;
-        *first = first_value;
-        *last = last_value;
-        *rate = rate_value;
-        *t3end = t3end_value;
-        *defsiz = defsiz_value;
-        *degree = degree_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *l = l_value;
-        *m = m_value;
-        *nivrec = nivrec_value;
-        *nmini = nmini_value;
-        *nrec = nrec_value;
-        *nstart = nstart_value;
-        *pktsiz = pktsiz_value;
-        *subtyp = subtyp_value;
-        *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11446,7 +11360,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.TCASE(_text + 97592 /* "Try to find objects for an EK." */, 30);
+        _TestUtil.TCASE(__text + 97560 /* "Try to find objects for an SPK." */, 31);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11468,7 +11382,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKOBJ(_text + 97360 /* EK = "ckcov.bes" */, 9, ids);
+        _SpiceLib.CKOBJ(__text + 97288 /* SPK = "ckcov.bsp" */, 9, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11488,7 +11402,93 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
+        dltang_value = *dltang;
+        et_value = *et;
+        first_value = *first;
+        last_value = *last;
+        rate_value = *rate;
+        t3end_value = *t3end;
+        defsiz_value = *defsiz;
+        degree_value = *degree;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        l_value = *l;
+        m_value = *m;
+        nivrec_value = *nivrec;
+        nmini_value = *nmini;
+        nrec_value = *nrec;
+        nstart_value = *nstart;
+        pktsiz_value = *pktsiz;
+        subtyp_value = *subtyp;
+        useav_value = *useav;
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        *dltang = dltang_value;
+        *first = first_value;
+        *last = last_value;
+        *rate = rate_value;
+        *t3end = t3end_value;
+        *defsiz = defsiz_value;
+        *degree = degree_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *l = l_value;
+        *m = m_value;
+        *nivrec = nivrec_value;
+        *nmini = nmini_value;
+        *nrec = nrec_value;
+        *nstart = nstart_value;
+        *pktsiz = pktsiz_value;
+        *subtyp = subtyp_value;
+        *useav = useav_value;
+        _TestUtil.TCASE(__text + 97592 /* "Try to find objects for an EK." */, 30);
+        dltang_value = *dltang;
+        et_value = *et;
+        first_value = *first;
+        last_value = *last;
+        rate_value = *rate;
+        t3end_value = *t3end;
+        defsiz_value = *defsiz;
+        degree_value = *degree;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        l_value = *l;
+        m_value = *m;
+        nivrec_value = *nivrec;
+        nmini_value = *nmini;
+        nrec_value = *nrec;
+        nstart_value = *nstart;
+        pktsiz_value = *pktsiz;
+        subtyp_value = *subtyp;
+        useav_value = *useav;
+
+        _SpiceLib.CKOBJ(__text + 97360 /* EK = "ckcov.bes" */, 9, ids);
+        *dltang = dltang_value;
+        *first = first_value;
+        *last = last_value;
+        *rate = rate_value;
+        *t3end = t3end_value;
+        *defsiz = defsiz_value;
+        *degree = degree_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *l = l_value;
+        *m = m_value;
+        *nivrec = nivrec_value;
+        *nmini = nmini_value;
+        *nrec = nrec_value;
+        *nstart = nstart_value;
+        *pktsiz = pktsiz_value;
+        *subtyp = subtyp_value;
+        *useav = useav_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11513,7 +11513,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 95552 /* CK = "ckcov.bc" */, 8);
+        _SpiceLib.DELFIL(__text + 95552 /* CK = "ckcov.bc" */, 8);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11533,7 +11533,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11555,7 +11555,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DELFIL(_text + 97208 /* XFRCK = "ckcov.xc" */, 8);
+        _SpiceLib.DELFIL(__text + 97208 /* XFRCK = "ckcov.xc" */, 8);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11575,7 +11575,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11597,7 +11597,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DELFIL(_text + 97288 /* SPK = "ckcov.bsp" */, 9);
+        _SpiceLib.DELFIL(__text + 97288 /* SPK = "ckcov.bsp" */, 9);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11617,7 +11617,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;
@@ -11639,7 +11639,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DELFIL(_text + 97360 /* EK = "ckcov.bes" */, 9);
+        _SpiceLib.DELFIL(__text + 97360 /* EK = "ckcov.bes" */, 9);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11659,7 +11659,7 @@ public unsafe partial class TSpiceMain
         *pktsiz = pktsiz_value;
         *subtyp = subtyp_value;
         *useav = useav_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dltang_value = *dltang;
         et_value = *et;
         first_value = *first;

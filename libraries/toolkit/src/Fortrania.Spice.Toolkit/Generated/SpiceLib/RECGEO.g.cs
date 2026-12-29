@@ -459,18 +459,18 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a = 0;
         double b = 0;
         double c = 0;
-        byte* _locals = _region.Start + 6536;
+        byte* __locals = _region.Start + 6536;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        double* @base = (double*)_locals;
-        double* normal = (double*)(_locals + 24);
+        double* @base = (double*)__locals;
+        double* normal = (double*)(__locals + 24);
         double radius = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double re_value = *re;
@@ -484,7 +484,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 96968 /* "RECGEO" */, 6);
+            _CHKIN_core(__text + 96968 /* "RECGEO" */, 6);
         }
 
         //
@@ -493,11 +493,11 @@ public unsafe partial class SpiceLib
         //
         if (re_value <= 0.0)
         {
-            SETMSG(_text + 61840 /* "Equatorial radius was *." */, 24);
-            _ERRDP_core(_text + 600 /* "*" */, 1, re);
+            SETMSG(__text + 61840 /* "Equatorial radius was *." */, 24);
+            _ERRDP_core(__text + 600 /* "*" */, 1, re);
             re_value = *re;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 96968 /* "RECGEO" */, 6);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 96968 /* "RECGEO" */, 6);
             return;
         }
 
@@ -509,10 +509,10 @@ public unsafe partial class SpiceLib
         //
         if (*f >= 1)
         {
-            SETMSG(_text + 37168 /* "Flattening coefficient was *." */, 29);
-            _ERRDP_core(_text + 600 /* "*" */, 1, f);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 96968 /* "RECGEO" */, 6);
+            SETMSG(__text + 37168 /* "Flattening coefficient was *." */, 29);
+            _ERRDP_core(__text + 600 /* "*" */, 1, f);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 96968 /* "RECGEO" */, 6);
             return;
         }
 
@@ -548,7 +548,7 @@ public unsafe partial class SpiceLib
             *lon = Math.Atan2(rectan[1], rectan[0]);
         }
 
-        _CHKOUT_core(_text + 96968 /* "RECGEO" */, 6);
+        _CHKOUT_core(__text + 96968 /* "RECGEO" */, 6);
         return;
     }
 
@@ -556,14 +556,14 @@ public unsafe partial class SpiceLib
     private void _RECGEO_scoped(double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
         // RECGEO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RECGEO_core(rectan, re, f, lon, lat, alt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

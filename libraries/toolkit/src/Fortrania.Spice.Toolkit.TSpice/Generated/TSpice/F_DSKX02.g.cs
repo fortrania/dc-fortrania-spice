@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DSKX02()
     {
-        byte* _state = _stateMemory.Allocate(2594624);
-        int* systms = (int*)(_state + 473624);
+        byte* __state = _stateMemory.Allocate(2594624);
+        int* systms = (int*)(__state + 473624);
         systms[0] = 1;
         systms[1] = 3;
         systms[2] = 4;
-        _state_F_DSKX02 = _state;
-        return _state;
+        _state_F_DSKX02 = __state;
+        return __state;
     }
 
     // $Procedure F_DSKX02 ( DSKX02 tests )
@@ -189,7 +189,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnvox = 2100;
         const int maxcgr = 100000;
         const int sicgrd = 8;
@@ -202,81 +202,81 @@ public unsafe partial class TSpiceMain
         const int pdtsys = 4;
         const int worksz = 200000;
         const int spaisz = 148100010;
-        byte* _state = _state_F_DSKX02;
-        if (_state == null)
+        byte* __state = _state_F_DSKX02;
+        if (__state == null)
         {
-            _state = _load_F_DSKX02();
+            __state = _load_F_DSKX02();
         }
-        byte* dsk = _state + 0;
-        byte* dsk1 = _state + 256;
-        byte* frame = _state + 512;
-        byte* label = _state + 544;
-        byte* title = _state + 864;
-        double* corpar = (double*)(_state + 1184);
-        double* finscl = (double*)(_state + 1264);
-        double* first = (double*)(_state + 1272);
-        double* last = (double*)(_state + 1280);
-        double* mncor1 = (double*)(_state + 1288);
-        double* mncor2 = (double*)(_state + 1296);
-        double* mncor3 = (double*)(_state + 1304);
-        double* mxcor1 = (double*)(_state + 1312);
-        double* mxcor2 = (double*)(_state + 1320);
-        double* mxcor3 = (double*)(_state + 1328);
-        double* origin = (double*)(_state + 1336);
-        double* raydir = (double*)(_state + 1360);
-        double* spaixd = (double*)(_state + 1384);
-        double* verts = (double*)(_state + 1464);
-        double* vertex = (double*)(_state + 73464);
-        double* voxsiz = (double*)(_state + 73488);
-        double* vtxbds = (double*)(_state + 73496);
-        double* xoff = (double*)(_state + 73544);
-        double* xpt = (double*)(_state + 73552);
-        double* xxpt = (double*)(_state + 73576);
-        double* zoff = (double*)(_state + 73600);
-        int* center = (int*)(_state + 73608);
-        int* cgrptr = (int*)(_state + 73612);
-        int* cgrscl = (int*)(_state + 473612);
-        int* corscl = (int*)(_state + 473616);
-        int* corsys = (int*)(_state + 473620);
-        int* systms = (int*)(_state + 473624);
-        int* dclass = (int*)(_state + 473636);
-        int* dladsc = (int*)(_state + 473640);
-        int* han1 = (int*)(_state + 473672);
-        int* handle = (int*)(_state + 473676);
-        int* i = (int*)(_state + 473680);
-        int* j = (int*)(_state + 473684);
-        int* k = (int*)(_state + 473688);
-        int* n = (int*)(_state + 473692);
-        int* ncvox = (int*)(_state + 473696);
-        int* np = (int*)(_state + 473700);
-        int* nv = (int*)(_state + 473704);
-        int* nvox = (int*)(_state + 473708);
-        int* plate = (int*)(_state + 473712);
-        int* plates = (int*)(_state + 473724);
-        int* plid = (int*)(_state + 497724);
-        int* prvdsc = (int*)(_state + 497728);
-        int* segno = (int*)(_state + 497760);
-        int* spaixi = (int*)(_state + 497764);
-        int* surfce = (int*)(_state + 977764);
-        int* to = (int*)(_state + 977768);
-        int* vgrext = (int*)(_state + 977772);
-        int* vi = (int*)(_state + 977784);
-        int* voxlsz = (int*)(_state + 977788);
-        int* voxnpl = (int*)(_state + 977792);
-        int* voxnpt = (int*)(_state + 977796);
-        int* voxplt = (int*)(_state + 977800);
-        int* voxptr = (int*)(_state + 986200);
-        int* voxpsz = (int*)(_state + 994600);
-        int* work = (int*)(_state + 994604);
-        int* xplate = (int*)(_state + 2594604);
-        int* xplid = (int*)(_state + 2594616);
-        int* found = (int*)(_state + 2594620);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* dsk = __state + 0;
+        byte* dsk1 = __state + 256;
+        byte* frame = __state + 512;
+        byte* label = __state + 544;
+        byte* title = __state + 864;
+        double* corpar = (double*)(__state + 1184);
+        double* finscl = (double*)(__state + 1264);
+        double* first = (double*)(__state + 1272);
+        double* last = (double*)(__state + 1280);
+        double* mncor1 = (double*)(__state + 1288);
+        double* mncor2 = (double*)(__state + 1296);
+        double* mncor3 = (double*)(__state + 1304);
+        double* mxcor1 = (double*)(__state + 1312);
+        double* mxcor2 = (double*)(__state + 1320);
+        double* mxcor3 = (double*)(__state + 1328);
+        double* origin = (double*)(__state + 1336);
+        double* raydir = (double*)(__state + 1360);
+        double* spaixd = (double*)(__state + 1384);
+        double* verts = (double*)(__state + 1464);
+        double* vertex = (double*)(__state + 73464);
+        double* voxsiz = (double*)(__state + 73488);
+        double* vtxbds = (double*)(__state + 73496);
+        double* xoff = (double*)(__state + 73544);
+        double* xpt = (double*)(__state + 73552);
+        double* xxpt = (double*)(__state + 73576);
+        double* zoff = (double*)(__state + 73600);
+        int* center = (int*)(__state + 73608);
+        int* cgrptr = (int*)(__state + 73612);
+        int* cgrscl = (int*)(__state + 473612);
+        int* corscl = (int*)(__state + 473616);
+        int* corsys = (int*)(__state + 473620);
+        int* systms = (int*)(__state + 473624);
+        int* dclass = (int*)(__state + 473636);
+        int* dladsc = (int*)(__state + 473640);
+        int* han1 = (int*)(__state + 473672);
+        int* handle = (int*)(__state + 473676);
+        int* i = (int*)(__state + 473680);
+        int* j = (int*)(__state + 473684);
+        int* k = (int*)(__state + 473688);
+        int* n = (int*)(__state + 473692);
+        int* ncvox = (int*)(__state + 473696);
+        int* np = (int*)(__state + 473700);
+        int* nv = (int*)(__state + 473704);
+        int* nvox = (int*)(__state + 473708);
+        int* plate = (int*)(__state + 473712);
+        int* plates = (int*)(__state + 473724);
+        int* plid = (int*)(__state + 497724);
+        int* prvdsc = (int*)(__state + 497728);
+        int* segno = (int*)(__state + 497760);
+        int* spaixi = (int*)(__state + 497764);
+        int* surfce = (int*)(__state + 977764);
+        int* to = (int*)(__state + 977768);
+        int* vgrext = (int*)(__state + 977772);
+        int* vi = (int*)(__state + 977784);
+        int* voxlsz = (int*)(__state + 977788);
+        int* voxnpl = (int*)(__state + 977792);
+        int* voxnpt = (int*)(__state + 977796);
+        int* voxplt = (int*)(__state + 977800);
+        int* voxptr = (int*)(__state + 986200);
+        int* voxpsz = (int*)(__state + 994600);
+        int* work = (int*)(__state + 994604);
+        int* xplate = (int*)(__state + 2594604);
+        int* xplid = (int*)(__state + 2594616);
+        int* found = (int*)(__state + 2594620);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TOPEN(_text + 136120 /* "F_DSKX02" */, 8);
+        _TestUtil.TOPEN(__text + 136120 /* "F_DSKX02" */, 8);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -349,7 +349,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136136 /* "Create DSK containing type 2 segment" */, 36);
+        _TestUtil.TCASE(__text + 136136 /* "Create DSK containing type 2 segment" */, 36);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -523,8 +523,8 @@ public unsafe partial class TSpiceMain
             vtxbds[i_value * 2 - 1] = _SpiceLib.DPMIN();
         }
 
-        int _last9 = nv_value;
-        for (i_value = 1; i_value <= _last9; i_value += 1)
+        int __last9 = nv_value;
+        for (i_value = 1; i_value <= __last9; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -536,12 +536,12 @@ public unsafe partial class TSpiceMain
         //
         // Set the voxel-plate mapping.
         //
-        _SpiceLib.CLEARI(Arg(&_i1, mxnvox), voxplt);
+        _SpiceLib.CLEARI(Arg(&__i1, mxnvox), voxplt);
 
         //
         // Initialize all pointers to null.
         //
-        _SpiceLib.FILLI(Arg(&_i1, -1), Arg(&_i2, mxnvox), voxptr);
+        _SpiceLib.FILLI(Arg(&__i1, -1), Arg(&__i2, mxnvox), voxptr);
 
         //
         // The voxel pointer list must contain an entry for
@@ -612,7 +612,7 @@ public unsafe partial class TSpiceMain
         //
         // The rest of the coarse grid contains null values.
         //
-        _SpiceLib.FILLI(Arg(&_i1, 0), ncvox, cgrptr);
+        _SpiceLib.FILLI(Arg(&__i1, 0), ncvox, cgrptr);
 
         cgrptr[0] = 1;
         cgrptr[1] = 9;
@@ -624,14 +624,14 @@ public unsafe partial class TSpiceMain
         //
         // Pack the integer component of the spatial index array.
         //
-        _SpiceLib.MOVEI(vgrext, Arg(&_i1, 3), &spaixi[0]);
+        _SpiceLib.MOVEI(vgrext, Arg(&__i1, 3), &spaixi[0]);
 
         spaixi[3] = *cgrscl;
         spaixi[4] = *voxnpt;
         spaixi[5] = voxnpl_value;
         spaixi[6] = 0;
 
-        _SpiceLib.MOVEI(cgrptr, Arg(&_i1, maxcgr), &spaixi[7]);
+        _SpiceLib.MOVEI(cgrptr, Arg(&__i1, maxcgr), &spaixi[7]);
 
         i_value = sicgrd + maxcgr;
 
@@ -646,7 +646,7 @@ public unsafe partial class TSpiceMain
         //
         // Pack the d.p. component of the spatial index array.
         //
-        _SpiceLib.MOVED(vtxbds, Arg(&_i1, 6), &spaixd[0]);
+        _SpiceLib.MOVED(vtxbds, Arg(&__i1, 6), &spaixd[0]);
         _SpiceLib.VEQU(origin, &spaixd[6]);
 
         spaixd[9] = voxsiz_value;
@@ -659,7 +659,7 @@ public unsafe partial class TSpiceMain
         *surfce = 499;
         *center = 4;
         *dclass = 2;
-        Assign(frame, 32, _text + 126888 /* "IAU_MARS" */, 8);
+        Assign(frame, 32, __text + 126888 /* "IAU_MARS" */, 8);
         *corsys = recsys;
         *mncor1 = vtxbds[0];
         *mxcor1 = vtxbds[1];
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
         //
         // Open a new DSK file.
         //
-        Assign(dsk, 255, _text + 136176 /* "dskx02.bds" */, 10);
+        Assign(dsk, 255, __text + 136176 /* "dskx02.bds" */, 10);
 
         if (_SpiceLib.EXISTS(dsk, 255))
         {
@@ -692,7 +692,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -710,7 +710,7 @@ public unsafe partial class TSpiceMain
             found_value = *found;
         }
 
-        _SpiceLib.DSKOPN(dsk, 255, dsk, 255, Arg(&_i1, 0), handle);
+        _SpiceLib.DSKOPN(dsk, 255, dsk, 255, Arg(&__i1, 0), handle);
         *voxsiz = voxsiz_value;
         *xoff = xoff_value;
         *zoff = zoff_value;
@@ -724,7 +724,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -763,7 +763,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -780,7 +780,7 @@ public unsafe partial class TSpiceMain
         voxnpl_value = *voxnpl;
         found_value = *found;
 
-        _SpiceLib.DSKCLS(handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(handle, Arg(&__i1, 1));
         *voxsiz = voxsiz_value;
         *xoff = xoff_value;
         *zoff = zoff_value;
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -827,7 +827,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136192 /* "Find ray intercept on plate 1; ray vertex is on the -X side." */, 60);
+        _TestUtil.TCASE(__text + 136192 /* "Find ray intercept on plate 1; ray vertex is on the -X side." */, 60);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -857,7 +857,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -889,7 +889,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -933,7 +933,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -963,7 +963,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -995,7 +995,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKSI(_text + 136256 /* "PLID" */, 4, plid, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 136256 /* "PLID" */, 4, plid, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -1028,7 +1028,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -1062,7 +1062,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136272 /* "Find ray intercept on plate 4; ray vertex is on the +X side." */, 60);
+        _TestUtil.TCASE(__text + 136272 /* "Find ray intercept on plate 4; ray vertex is on the +X side." */, 60);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -1109,7 +1109,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1139,7 +1139,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1171,7 +1171,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKSI(_text + 136256 /* "PLID" */, 4, plid, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 136256 /* "PLID" */, 4, plid, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -1204,7 +1204,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -1238,7 +1238,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136336 /* "Find ray intercept on plate 5; ray vertex is on the -X side." */, 60);
+        _TestUtil.TCASE(__text + 136336 /* "Find ray intercept on plate 5; ray vertex is on the -X side." */, 60);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -1285,7 +1285,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1315,7 +1315,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1347,7 +1347,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKSI(_text + 136256 /* "PLID" */, 4, plid, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(__text + 136256 /* "PLID" */, 4, plid, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -1380,7 +1380,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -1414,7 +1414,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136400 /* "Shoot a ray through empty voxels in coarse voxel 1." */, 51);
+        _TestUtil.TCASE(__text + 136400 /* "Shoot a ray through empty voxels in coarse voxel 1." */, 51);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -1461,7 +1461,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1491,7 +1491,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1524,7 +1524,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136456 /* "Shoot a ray through empty coarse voxels on the top layer of the grid." */, 69);
+        _TestUtil.TCASE(__text + 136456 /* "Shoot a ray through empty coarse voxels on the top layer of the grid." */, 69);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -1563,7 +1563,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1593,7 +1593,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1630,7 +1630,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136528 /* "Add second segment to DSK." */, 26);
+        _TestUtil.TCASE(__text + 136528 /* "Add second segment to DSK." */, 26);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -1660,7 +1660,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1691,7 +1691,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1729,7 +1729,7 @@ public unsafe partial class TSpiceMain
         //
         // The voxel grid origin coincides with the reference frame center.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 3), origin);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), origin);
 
         //
         // Voxel 1 contains 10 plates.
@@ -1792,7 +1792,7 @@ public unsafe partial class TSpiceMain
         //
         // Set the coarse grid pointers.
         //
-        _SpiceLib.FILLI(Arg(&_i1, -1), ncvox, cgrptr);
+        _SpiceLib.FILLI(Arg(&__i1, -1), ncvox, cgrptr);
 
         cgrptr[0] = 1;
 
@@ -1802,8 +1802,8 @@ public unsafe partial class TSpiceMain
         //
         nvox_value = vgrext[0];
 
-        int _last14 = nvox_value;
-        for (vi_value = 2; vi_value <= _last14; vi_value += 1)
+        int __last14 = nvox_value;
+        for (vi_value = 2; vi_value <= __last14; vi_value += 1)
         {
             //
             // Create vertices and plates for the current voxel.
@@ -1881,8 +1881,8 @@ public unsafe partial class TSpiceMain
             vtxbds[i_value * 2 - 1] = _SpiceLib.DPMIN();
         }
 
-        int _last21 = nv_value;
-        for (i_value = 1; i_value <= _last21; i_value += 1)
+        int __last21 = nv_value;
+        for (i_value = 1; i_value <= __last21; i_value += 1)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -1894,14 +1894,14 @@ public unsafe partial class TSpiceMain
         //
         // Pack the integer component of the spatial index array.
         //
-        _SpiceLib.MOVEI(vgrext, Arg(&_i1, 3), &spaixi[0]);
+        _SpiceLib.MOVEI(vgrext, Arg(&__i1, 3), &spaixi[0]);
 
         spaixi[3] = *cgrscl;
         spaixi[4] = *voxnpt;
         spaixi[5] = voxnpl_value;
         spaixi[6] = 0;
 
-        _SpiceLib.MOVEI(cgrptr, Arg(&_i1, maxcgr), &spaixi[7]);
+        _SpiceLib.MOVEI(cgrptr, Arg(&__i1, maxcgr), &spaixi[7]);
 
         i_value = sicgrd + maxcgr;
 
@@ -1916,7 +1916,7 @@ public unsafe partial class TSpiceMain
         //
         // Pack the d.p. component of the spatial index array.
         //
-        _SpiceLib.MOVED(vtxbds, Arg(&_i1, 6), &spaixd[0]);
+        _SpiceLib.MOVED(vtxbds, Arg(&__i1, 6), &spaixd[0]);
         _SpiceLib.VEQU(origin, &spaixd[6]);
 
         spaixd[9] = voxsiz_value;
@@ -1931,7 +1931,7 @@ public unsafe partial class TSpiceMain
         *surfce = 599;
         *center = 5;
         *dclass = 2;
-        Assign(frame, 32, _text + 136560 /* "IAU_JUPITER" */, 11);
+        Assign(frame, 32, __text + 136560 /* "IAU_JUPITER" */, 11);
         *corsys = recsys;
         *mncor1 = 0.0;
         *mxcor1 = vgrext[0] * voxsiz_value;
@@ -1964,7 +1964,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -1981,7 +1981,7 @@ public unsafe partial class TSpiceMain
         voxnpl_value = *voxnpl;
         found_value = *found;
 
-        _SpiceLib.DSKCLS(handle, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(handle, Arg(&__i1, 1));
         *voxsiz = voxsiz_value;
         *xoff = xoff_value;
         *zoff = zoff_value;
@@ -1995,7 +1995,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2028,7 +2028,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136576 /* "Find ray-plate intercepts in the second segment." */, 48);
+        _TestUtil.TCASE(__text + 136576 /* "Find ray-plate intercepts in the second segment." */, 48);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -2058,7 +2058,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2090,7 +2090,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2107,7 +2107,7 @@ public unsafe partial class TSpiceMain
         voxnpl_value = *voxnpl;
         found_value = *found;
 
-        _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), prvdsc);
+        _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), prvdsc);
         *voxsiz = voxsiz_value;
         *xoff = xoff_value;
         *zoff = zoff_value;
@@ -2121,7 +2121,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2153,7 +2153,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2183,7 +2183,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2200,17 +2200,17 @@ public unsafe partial class TSpiceMain
         voxnpl_value = *voxnpl;
         found_value = *found;
 
-        int _last23 = nvox_value;
-        for (vi_value = 1; vi_value <= _last23; vi_value += 1)
+        int __last23 = nvox_value;
+        for (vi_value = 1; vi_value <= __last23; vi_value += 1)
         {
             for (i_value = 1; i_value <= 10; i_value += 1)
             {
-                Assign(title, 320, _text + 136632 /* "Intercept on plate # of voxel #." */, 32);
+                Assign(title, 320, __text + 136632 /* "Intercept on plate # of voxel #." */, 32);
                 *i = i_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                 i_value = *i;
                 *vi = vi_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, vi, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, vi, title, 320);
                 vi_value = *vi;
 
                 //
@@ -2268,7 +2268,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2316,7 +2316,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2350,7 +2350,7 @@ public unsafe partial class TSpiceMain
                     *to = to_value;
                     *vi = vi_value;
                     *voxnpl = voxnpl_value;
-                    _TestUtil.CHCKSI(_text + 136256 /* "PLID" */, 4, plid, _text + 1192 /* "=" */, 1, xplid, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 136256 /* "PLID" */, 4, plid, __text + 1192 /* "=" */, 1, xplid, Arg(&__i1, 0), ok);
                     ok_value = *ok;
                     voxsiz_value = *voxsiz;
                     xoff_value = *xoff;
@@ -2383,7 +2383,7 @@ public unsafe partial class TSpiceMain
                     *to = to_value;
                     *vi = vi_value;
                     *voxnpl = voxnpl_value;
-                    _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+                    _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
                     ok_value = *ok;
                     voxsiz_value = *voxsiz;
                     xoff_value = *xoff;
@@ -2427,7 +2427,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136672 /* "Test out-of-segment intercept bug fix" */, 37);
+        _TestUtil.TCASE(__text + 136672 /* "Test out-of-segment intercept bug fix" */, 37);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -2462,7 +2462,7 @@ public unsafe partial class TSpiceMain
         // previous version of DSKX02 and the correction in the N0067
         // version.
         //
-        Assign(dsk1, 255, _text + 136712 /* "test_dskx02_fix.bds" */, 19);
+        Assign(dsk1, 255, __text + 136712 /* "test_dskx02_fix.bds" */, 19);
 
         if (_SpiceLib.EXISTS(dsk1, 255))
         {
@@ -2480,7 +2480,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -2501,7 +2501,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the DSK for writing.
         //
-        _SpiceLib.DSKOPN(dsk1, 255, dsk1, 255, Arg(&_i1, 0), han1);
+        _SpiceLib.DSKOPN(dsk1, 255, dsk1, 255, Arg(&__i1, 0), han1);
         *voxsiz = voxsiz_value;
         *xoff = xoff_value;
         *zoff = zoff_value;
@@ -2515,7 +2515,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2604,7 +2604,7 @@ public unsafe partial class TSpiceMain
                 //
                 // There are no coordinate system parameters.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+                _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
                 *voxsiz = voxsiz_value;
                 *xoff = xoff_value;
                 *zoff = zoff_value;
@@ -2618,7 +2618,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2647,7 +2647,7 @@ public unsafe partial class TSpiceMain
                 //
                 // There are no coordinate system parameters.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+                _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
                 *voxsiz = voxsiz_value;
                 *xoff = xoff_value;
                 *zoff = zoff_value;
@@ -2661,7 +2661,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2689,7 +2689,7 @@ public unsafe partial class TSpiceMain
                 corpar[0] = 10.0;
                 corpar[1] = 0.2;
 
-                _SpiceLib.CLEARD(Arg(&_i1, nsypar - 2), &corpar[2]);
+                _SpiceLib.CLEARD(Arg(&__i1, nsypar - 2), &corpar[2]);
                 *voxsiz = voxsiz_value;
                 *xoff = xoff_value;
                 *zoff = zoff_value;
@@ -2703,7 +2703,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2737,9 +2737,9 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 136736 /* "Unexpected coordinate system code: #." */, 37);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &systms[i_value - 1]);
-                _SpiceLib.SIGERR(_text + 136776 /* "SPICE(TESTBUG)" */, 14);
+                _SpiceLib.SETMSG(__text + 136736 /* "Unexpected coordinate system code: #." */, 37);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &systms[i_value - 1]);
+                _SpiceLib.SIGERR(__text + 136776 /* "SPICE(TESTBUG)" */, 14);
                 *voxsiz = voxsiz_value;
                 *xoff = xoff_value;
                 *zoff = zoff_value;
@@ -2753,7 +2753,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2803,7 +2803,7 @@ public unsafe partial class TSpiceMain
 
                 *np = np_value;
                 *nv = nv_value;
-                _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, Arg(&_i1, worksz), voxpsz, voxlsz, Arg(&_i2, 1), Arg(&_i3, spaisz), work, spaixd, spaixi);
+                _SpiceLib.DSKMI2(nv, verts, np, plates, finscl, corscl, Arg(&__i1, worksz), voxpsz, voxlsz, Arg(&__i2, 1), Arg(&__i3, spaisz), work, spaixd, spaixi);
                 np_value = *np;
                 nv_value = *nv;
                 *voxsiz = voxsiz_value;
@@ -2819,7 +2819,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2844,7 +2844,7 @@ public unsafe partial class TSpiceMain
                 *surfce = 499;
                 *center = 4;
                 *dclass = 2;
-                Assign(frame, 32, _text + 126888 /* "IAU_MARS" */, 8);
+                Assign(frame, 32, __text + 126888 /* "IAU_MARS" */, 8);
                 *corsys = systms[i_value - 1];
 
                 //
@@ -2868,7 +2868,7 @@ public unsafe partial class TSpiceMain
                 *to = to_value;
                 *vi = vi_value;
                 *voxnpl = voxnpl_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 voxsiz_value = *voxsiz;
                 xoff_value = *xoff;
@@ -2901,7 +2901,7 @@ public unsafe partial class TSpiceMain
         //
         // Close the DSK.
         //
-        _SpiceLib.DSKCLS(han1, Arg(&_i1, 1));
+        _SpiceLib.DSKCLS(han1, Arg(&__i1, 1));
         *voxsiz = voxsiz_value;
         *xoff = xoff_value;
         *zoff = zoff_value;
@@ -2915,7 +2915,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2950,7 +2950,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -2982,7 +2982,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -3009,8 +3009,8 @@ public unsafe partial class TSpiceMain
             // Create the vertex and direction vector of a ray to be used
             // in a call to DSKX02.
             //
-            _SpiceLib.VPACK(Arg(&_d1, 100.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), vertex);
-            _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+            _SpiceLib.VPACK(Arg(&__d1, 100.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), vertex);
+            _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
             //
             // Compute the ray-surface intercept. We expect the ray to hit
@@ -3031,7 +3031,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3051,9 +3051,9 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the intercept was found.
             //
-            Assign(label, 320, _text + 136792 /* "FOUND #" */, 7);
+            Assign(label, 320, __text + 136792 /* "FOUND #" */, 7);
             *segno = segno_value;
-            _SpiceLib.REPMI(label, 320, _text + 1000 /* "#" */, 1, segno, label, 320);
+            _SpiceLib.REPMI(label, 320, __text + 1000 /* "#" */, 1, segno, label, 320);
             segno_value = *segno;
             *voxsiz = voxsiz_value;
             *xoff = xoff_value;
@@ -3068,7 +3068,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3098,7 +3098,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKSL(label, 320, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 320, found, Arg(&__i1, 1), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3114,14 +3114,14 @@ public unsafe partial class TSpiceMain
             vi_value = *vi;
             voxnpl_value = *voxnpl;
             found_value = *found;
-            _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), xxpt);
+            _SpiceLib.VPACK(Arg(&__d1, 10.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), xxpt);
 
             //
             // Check the intercept.
             //
-            Assign(label, 320, _text + 136800 /* "XPT #" */, 5);
+            Assign(label, 320, __text + 136800 /* "XPT #" */, 5);
             *segno = segno_value;
-            _SpiceLib.REPMI(label, 320, _text + 1000 /* "#" */, 1, segno, label, 320);
+            _SpiceLib.REPMI(label, 320, __text + 1000 /* "#" */, 1, segno, label, 320);
             segno_value = *segno;
             *voxsiz = voxsiz_value;
             *xoff = xoff_value;
@@ -3136,7 +3136,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3166,7 +3166,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKAD(label, 320, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(label, 320, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), Arg(&__d1, vtight), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3187,7 +3187,7 @@ public unsafe partial class TSpiceMain
             // To check the plate ID, we must see whether that ID belongs
             // to the plate lying in the X = 10 plane. Look up the plate.
             //
-            _SpiceLib.DSKP02(han1, dladsc, plid, Arg(&_i1, 1), n, plate);
+            _SpiceLib.DSKP02(han1, dladsc, plid, Arg(&__i1, 1), n, plate);
             *voxsiz = voxsiz_value;
             *xoff = xoff_value;
             *zoff = zoff_value;
@@ -3201,7 +3201,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3226,9 +3226,9 @@ public unsafe partial class TSpiceMain
                 xplate[i_value - 1] = i_value;
             }
 
-            Assign(label, 320, _text + 136808 /* "PLATE #" */, 7);
+            Assign(label, 320, __text + 136808 /* "PLATE #" */, 7);
             *segno = segno_value;
-            _SpiceLib.REPMI(label, 320, _text + 1000 /* "#" */, 1, segno, label, 320);
+            _SpiceLib.REPMI(label, 320, __text + 1000 /* "#" */, 1, segno, label, 320);
             segno_value = *segno;
             *voxsiz = voxsiz_value;
             *xoff = xoff_value;
@@ -3243,7 +3243,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3273,7 +3273,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKAI(label, 320, plate, _text + 1192 /* "=" */, 1, xplate, Arg(&_i1, 3), ok);
+            _TestUtil.CHCKAI(label, 320, plate, __text + 1192 /* "=" */, 1, xplate, Arg(&__i1, 3), ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3293,7 +3293,7 @@ public unsafe partial class TSpiceMain
             //
             // Look up the next DLA segment.
             //
-            _SpiceLib.MOVEI(dladsc, Arg(&_i1, dladsz), prvdsc);
+            _SpiceLib.MOVEI(dladsc, Arg(&__i1, dladsz), prvdsc);
             *voxsiz = voxsiz_value;
             *xoff = xoff_value;
             *zoff = zoff_value;
@@ -3307,7 +3307,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3339,7 +3339,7 @@ public unsafe partial class TSpiceMain
             *to = to_value;
             *vi = vi_value;
             *voxnpl = voxnpl_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             voxsiz_value = *voxsiz;
             xoff_value = *xoff;
@@ -3371,7 +3371,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -3404,7 +3404,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.TCASE(_text + 136816 /* "Clean up kernels." */, 17);
+        _TestUtil.TCASE(__text + 136816 /* "Clean up kernels." */, 17);
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
         zoff_value = *zoff;
@@ -3434,7 +3434,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -3465,7 +3465,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -3496,7 +3496,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;
@@ -3527,7 +3527,7 @@ public unsafe partial class TSpiceMain
         *to = to_value;
         *vi = vi_value;
         *voxnpl = voxnpl_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         voxsiz_value = *voxsiz;
         xoff_value = *xoff;

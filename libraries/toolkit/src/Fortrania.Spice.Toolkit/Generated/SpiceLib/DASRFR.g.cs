@@ -319,7 +319,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -329,17 +329,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 30904 /* "DASRFR" */, 6);
+        CHKIN(__text + 30904 /* "DASRFR" */, 6);
 
         ZZDASRFR(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
 
         if (FAILED())
         {
-            CHKOUT(_text + 30904 /* "DASRFR" */, 6);
+            CHKOUT(__text + 30904 /* "DASRFR" */, 6);
             return;
         }
 
-        CHKOUT(_text + 30904 /* "DASRFR" */, 6);
+        CHKOUT(__text + 30904 /* "DASRFR" */, 6);
         return;
     }
 }

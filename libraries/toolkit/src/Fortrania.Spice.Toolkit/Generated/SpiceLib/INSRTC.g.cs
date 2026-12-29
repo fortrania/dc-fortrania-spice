@@ -296,14 +296,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int i = 0;
         int last = 0;
         int size = 0;
         int slen = 0;
         int @in = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Set up the error processing.
@@ -313,7 +313,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 74528 /* "INSRTC" */, 6);
+        CHKIN(__text + 74528 /* "INSRTC" */, 6);
 
         //
         // What are the size and cardinality of the set?
@@ -361,25 +361,25 @@ public unsafe partial class SpiceLib
             //
             if (card < size)
             {
-                int _last1 = last + 1;
-                for (i = card; i >= _last1; i -= 1)
+                int __last1 = last + 1;
+                for (i = card; i >= __last1; i -= 1)
                 {
                     Assign(a + (i + 1 + 5) * a_len, a_len, a + (i + 5) * a_len, a_len);
                 }
 
                 Assign(a + (last + 1 + 5) * a_len, a_len, item, slen);
 
-                SCARDC(Arg(&_i1, card + 1), a, a_len);
+                SCARDC(Arg(&__i1, card + 1), a, a_len);
             }
             else
             {
-                SETMSG(_text + 74536 /* "An element could not be inserted into the set due to lack of space; set size is #." */, 82);
-                ERRINT(_text + 992 /* "#" */, 1, &size);
-                SIGERR(_text + 37696 /* "SPICE(SETEXCESS)" */, 16);
+                SETMSG(__text + 74536 /* "An element could not be inserted into the set due to lack of space; set size is #." */, 82);
+                ERRINT(__text + 992 /* "#" */, 1, &size);
+                SIGERR(__text + 37696 /* "SPICE(SETEXCESS)" */, 16);
             }
         }
 
-        CHKOUT(_text + 74528 /* "INSRTC" */, 6);
+        CHKOUT(__text + 74528 /* "INSRTC" */, 6);
         return;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_XF2EUL()
     {
-        byte* _state = _stateMemory.Allocate(88);
-        double* delta = (double*)(_state + 0);
-        int* next = (int*)(_state + 72);
+        byte* __state = _stateMemory.Allocate(88);
+        double* delta = (double*)(__state + 0);
+        int* next = (int*)(__state + 72);
         delta[1] = -1.0;
         delta[2] = 1.0;
         delta[3] = 1.0;
@@ -45,8 +45,8 @@ public unsafe partial class SpiceLib
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_XF2EUL = _state;
-        return _state;
+        _state_XF2EUL = __state;
+        return __state;
     }
 
     // $Procedure XF2EUL ( State transformation to Euler angles )
@@ -577,27 +577,27 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_XF2EUL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_XF2EUL;
+        if (__state == null)
         {
-            _state = _load_XF2EUL();
+            __state = _load_XF2EUL();
         }
-        double* delta = (double*)(_state + 0);
+        double* delta = (double*)(__state + 0);
         double ca = 0;
         double d = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[312];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[312];
+            __locals = __onStack;
         }
-        double* drdt = (double*)_locals;
-        double* drdtrt = (double*)(_locals + 72);
-        double* omega = (double*)(_locals + 144);
-        double* r = (double*)(_locals + 168);
+        double* drdt = (double*)__locals;
+        double* drdtrt = (double*)(__locals + 72);
+        double* omega = (double*)(__locals + 144);
+        double* r = (double*)(__locals + 168);
         double sa = 0;
-        double* solutn = (double*)(_locals + 240);
+        double* solutn = (double*)(__locals + 240);
         double u = 0;
         double v = 0;
         int a = 0;
@@ -860,7 +860,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 149928 /* "XF2EUL" */, 6);
+        _CHKIN_core(__text + 149928 /* "XF2EUL" */, 6);
 
         //
         // Get the rotation and derivative of the rotation separately.
@@ -885,7 +885,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 149928 /* "XF2EUL" */, 6);
+            _CHKOUT_core(__text + 149928 /* "XF2EUL" */, 6);
             return;
         }
 
@@ -991,7 +991,7 @@ public unsafe partial class SpiceLib
                 eulang[4] = d * omega[2] / sa;
             }
 
-            _CHKOUT_core(_text + 149928 /* "XF2EUL" */, 6);
+            _CHKOUT_core(__text + 149928 /* "XF2EUL" */, 6);
             return;
         }
 
@@ -1020,7 +1020,7 @@ public unsafe partial class SpiceLib
 
         _MXV_core(solutn, omega, &eulang[3]);
 
-        _CHKOUT_core(_text + 149928 /* "XF2EUL" */, 6);
+        _CHKOUT_core(__text + 149928 /* "XF2EUL" */, 6);
         return;
     }
 
@@ -1028,14 +1028,14 @@ public unsafe partial class SpiceLib
     private void _XF2EUL_scoped(double* xform, int* axisa, int* axisb, int* axisc, double* eulang, int* unique)
     {
         // XF2EUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XF2EUL_core(xform, axisa, axisb, axisc, eulang, unique);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1054,29 +1054,29 @@ public unsafe partial class SpiceLib
     // What EUL2XF does, reached from its entry and from the cores of the project that call it.
     internal void _EUL2XF_core(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_XF2EUL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_XF2EUL;
+        if (__state == null)
         {
-            _state = _load_XF2EUL();
+            __state = _load_XF2EUL();
         }
-        double* delta = (double*)(_state + 0);
-        int* next = (int*)(_state + 72);
+        double* delta = (double*)(__state + 0);
+        int* next = (int*)(__state + 72);
         double ca = 0;
         double d = 0;
-        byte* _locals = _region.Start + 150872;
+        byte* __locals = _region.Start + 150872;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[360];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[360];
+            __locals = __onStack;
         }
-        double* domega = (double*)_locals;
-        double* drdt = (double*)(_locals + 24);
-        double* drdtrt = (double*)(_locals + 96);
-        double* locang = (double*)(_locals + 168);
-        double* r = (double*)(_locals + 216);
+        double* domega = (double*)__locals;
+        double* drdt = (double*)(__locals + 24);
+        double* drdtrt = (double*)(__locals + 96);
+        double* locang = (double*)(__locals + 168);
+        double* r = (double*)(__locals + 216);
         double sa = 0;
-        double* solutn = (double*)(_locals + 288);
+        double* solutn = (double*)(__locals + 288);
         double u = 0;
         double v = 0;
         int a = 0;
@@ -1087,7 +1087,7 @@ public unsafe partial class SpiceLib
         int locaxa = 0;
         int locaxb = 0;
         int locaxc = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int axisa_value = *axisa;
         int axisb_value = *axisb;
@@ -1480,14 +1480,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 149936 /* "EUL2XF" */, 6);
+        _CHKIN_core(__text + 149936 /* "EUL2XF" */, 6);
 
         //
         // We're going to work with a local copy LOCANG of the euler angle
         // state vector EULANG.  We'll also use a local set of axis
         // numbers.
         //
-        MOVED(eulang, Arg(&_i1, 6), locang);
+        MOVED(eulang, Arg(&__i1, 6), locang);
 
         locaxa = axisa_value;
         locaxb = axisb_value;
@@ -1563,7 +1563,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 149936 /* "EUL2XF" */, 6);
+            _CHKOUT_core(__text + 149936 /* "EUL2XF" */, 6);
             return;
         }
 
@@ -1661,7 +1661,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 149936 /* "EUL2XF" */, 6);
+        _CHKOUT_core(__text + 149936 /* "EUL2XF" */, 6);
         return;
     }
 
@@ -1669,14 +1669,14 @@ public unsafe partial class SpiceLib
     private void _EUL2XF_scoped(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
     {
         // EUL2XF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EUL2XF_core(eulang, axisa, axisb, axisc, xform);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

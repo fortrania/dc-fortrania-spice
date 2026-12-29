@@ -159,35 +159,35 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numcas = 1000;
         const double amp = 0.01;
         const double ntol = 1E-14;
         const double dtol = 1E-14;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[576];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[576];
+            __locals = __onStack;
         }
-        byte* title = _locals + 336;
-        double* angle = (double*)_locals;
-        double* axis = (double*)(_locals + 24);
-        double* nearly = (double*)(_locals + 48);
-        double* noise = (double*)(_locals + 120);
-        double* q = (double*)(_locals + 192);
+        byte* title = __locals + 336;
+        double* angle = (double*)__locals;
+        double* axis = (double*)(__locals + 24);
+        double* nearly = (double*)(__locals + 48);
+        double* noise = (double*)(__locals + 120);
+        double* q = (double*)(__locals + 192);
         double qangle = 0;
-        double* r = (double*)(_locals + 264);
+        double* r = (double*)(__locals + 264);
         int @case = 0;
         int i = 0;
         int j = 0;
         int seed = 0;
         int @is = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Saved values
@@ -200,7 +200,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 326824 /* "F_SHARPR" */, 8);
+        _TestUtil.TOPEN(__text + 326824 /* "F_SHARPR" */, 8);
 
         seed = -1;
 
@@ -209,22 +209,22 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 326840 /* "Perturb a rotation matrix; then sharpen; case #." */, 48);
+            Assign(title, 240, __text + 326840 /* "Perturb a rotation matrix; then sharpen; case #." */, 48);
 
-            _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &@case, title, 240);
+            _SpiceLib.REPMI(title, 240, __text + 1000 /* "#" */, 1, &@case, title, 240);
             _TestUtil.TCASE(title, 240);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Construct a rotation matrix from three Euler angles.
             //
-            angle[0] = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
-            angle[1] = _TestUtil.T_RANDD(Arg(&_d1, -(_SpiceLib.PI() / 2.0)), Arg(&_d2, _SpiceLib.PI() / 2.0), &seed);
-            angle[2] = _TestUtil.T_RANDD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), &seed);
+            angle[0] = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
+            angle[1] = _TestUtil.T_RANDD(Arg(&__d1, -(_SpiceLib.PI() / 2.0)), Arg(&__d2, _SpiceLib.PI() / 2.0), &seed);
+            angle[2] = _TestUtil.T_RANDD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), &seed);
 
-            _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&_i1, 3), Arg(&_i2, 2), Arg(&_i3, 3), r);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.EUL2M(&angle[2], &angle[1], &angle[0], Arg(&__i1, 3), Arg(&__i2, 2), Arg(&__i3, 3), r);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Construct a "noise" matrix with which to perturb the
@@ -234,28 +234,28 @@ public unsafe partial class TSpiceMain
             {
                 for (j = 1; j <= 3; j += 1)
                 {
-                    noise[i + j * 3 - 4] = _TestUtil.T_RANDD(Arg(&_d1, -amp), Arg(&_d2, amp), &seed);
+                    noise[i + j * 3 - 4] = _TestUtil.T_RANDD(Arg(&__d1, -amp), Arg(&__d2, amp), &seed);
                 }
             }
 
             //
             // NEARLY is "nearly" a rotation.
             //
-            _SpiceLib.VADDG(r, noise, Arg(&_i1, 9), nearly);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.VADDG(r, noise, Arg(&__i1, 9), nearly);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Now sharpen the rotation.
             //
             _SpiceLib.SHARPR(nearly);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Make sure the result is a rotation.
             //
-            @is = _SpiceLib.ISROT(nearly, Arg(&_d1, ntol), Arg(&_d2, dtol)) ? 1 : 0;
+            @is = _SpiceLib.ISROT(nearly, Arg(&__d1, ntol), Arg(&__d2, dtol)) ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 326896 /* "Is result a rotation?" */, 21, &@is, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 326896 /* "Is result a rotation?" */, 21, &@is, Arg(&__i1, 1), ok);
 
             //
             // Make sure the result is not too different from R.
@@ -266,7 +266,7 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.RAXISA(q, axis, &qangle);
 
-            _TestUtil._CHCKSD_core(_text + 326920 /* "QANGLE" */, 6, &qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 4 * amp), ok);
+            _TestUtil._CHCKSD_core(__text + 326920 /* "QANGLE" */, 6, &qangle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 4 * amp), ok);
         }
 
         //
@@ -275,12 +275,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 326928 /* "SHARPR:  pass in a singular matrix.  All we expect is that the routine doesn't crash." */, 85);
+        _TestUtil.TCASE(__text + 326928 /* "SHARPR:  pass in a singular matrix.  All we expect is that the routine doesn't crash." */, 85);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 9), r);
+        _SpiceLib.CLEARD(Arg(&__i1, 9), r);
 
         _SpiceLib.SHARPR(r);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Close out the test family.
@@ -293,14 +293,14 @@ public unsafe partial class TSpiceMain
     private void _F_SHARPR_scoped(int* ok)
     {
         // F_SHARPR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SHARPR_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

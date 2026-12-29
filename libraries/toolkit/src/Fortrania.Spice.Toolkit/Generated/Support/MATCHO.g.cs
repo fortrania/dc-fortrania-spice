@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MATCHO()
     {
-        byte* _state = _stateMemory.Allocate(5472);
-        int* first = (int*)(_state + 5468);
-        int* uvalue = (int*)(_state + 2228);
+        byte* __state = _stateMemory.Allocate(5472);
+        int* first = (int*)(__state + 5468);
+        int* uvalue = (int*)(__state + 2228);
         first[0] = 1;
         uvalue[1] = 1;
         uvalue[2] = 2;
@@ -292,8 +292,8 @@ public unsafe partial class Support
         uvalue[253] = 253;
         uvalue[254] = 254;
         uvalue[255] = 255;
-        _state_MATCHO = _state;
-        return _state;
+        _state_MATCHO = __state;
+        return __state;
     }
 
     // $Procedure MATCHO ( Match the characters in two words )
@@ -472,42 +472,42 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @base = 1024;
-        byte* _state = _state_MATCHO;
-        if (_state == null)
+        byte* __state = _state_MATCHO;
+        if (__state == null)
         {
-            _state = _load_MATCHO();
+            __state = _load_MATCHO();
         }
-        int* c1 = (int*)(_state + 0);
-        int* c2 = (int*)(_state + 4);
-        int* g2c = (int*)(_state + 8);
-        int* g2seq = (int*)(_state + 12);
-        int* gcount = (int*)(_state + 140);
-        int* gf = (int*)(_state + 144);
-        int* gl = (int*)(_state + 148);
-        int* glen = (int*)(_state + 152);
-        int* gmscor = (int*)(_state + 156);
-        int* gp = (int*)(_state + 160);
-        int* gpairs = (int*)(_state + 164);
-        int* gscore = (int*)(_state + 2212);
-        int* gtally = (int*)(_state + 2216);
-        int* i = (int*)(_state + 2220);
-        int* j = (int*)(_state + 2224);
-        int* uvalue = (int*)(_state + 2228);
-        int* value = (int*)(_state + 3252);
-        int* w2c = (int*)(_state + 3256);
-        int* w2seq = (int*)(_state + 3260);
-        int* wcount = (int*)(_state + 3388);
-        int* wf = (int*)(_state + 3392);
-        int* wl = (int*)(_state + 3396);
-        int* wlen = (int*)(_state + 3400);
-        int* wmscor = (int*)(_state + 3404);
-        int* wp = (int*)(_state + 3408);
-        int* wpairs = (int*)(_state + 3412);
-        int* wscore = (int*)(_state + 5460);
-        int* wtally = (int*)(_state + 5464);
-        int* first = (int*)(_state + 5468);
+        int* c1 = (int*)(__state + 0);
+        int* c2 = (int*)(__state + 4);
+        int* g2c = (int*)(__state + 8);
+        int* g2seq = (int*)(__state + 12);
+        int* gcount = (int*)(__state + 140);
+        int* gf = (int*)(__state + 144);
+        int* gl = (int*)(__state + 148);
+        int* glen = (int*)(__state + 152);
+        int* gmscor = (int*)(__state + 156);
+        int* gp = (int*)(__state + 160);
+        int* gpairs = (int*)(__state + 164);
+        int* gscore = (int*)(__state + 2212);
+        int* gtally = (int*)(__state + 2216);
+        int* i = (int*)(__state + 2220);
+        int* j = (int*)(__state + 2224);
+        int* uvalue = (int*)(__state + 2228);
+        int* value = (int*)(__state + 3252);
+        int* w2c = (int*)(__state + 3256);
+        int* w2seq = (int*)(__state + 3260);
+        int* wcount = (int*)(__state + 3388);
+        int* wf = (int*)(__state + 3392);
+        int* wl = (int*)(__state + 3396);
+        int* wlen = (int*)(__state + 3400);
+        int* wmscor = (int*)(__state + 3404);
+        int* wp = (int*)(__state + 3408);
+        int* wpairs = (int*)(__state + 3412);
+        int* wscore = (int*)(__state + 5460);
+        int* wtally = (int*)(__state + 5464);
+        int* first = (int*)(__state + 5468);
         int matcho = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int c1_value = *c1;
@@ -542,32 +542,32 @@ public unsafe partial class Support
         {
             first_value = 0;
 
-            uvalue[(int)(_text + 38136 /* "a" */)[0]] = (int)(_text + 5128 /* "A" */)[0];
-            uvalue[(int)(_text + 49296 /* "b" */)[0]] = (int)(_text + 5144 /* "B" */)[0];
-            uvalue[(int)(_text + 49304 /* "c" */)[0]] = (int)(_text + 49312 /* "C" */)[0];
-            uvalue[(int)(_text + 49320 /* "d" */)[0]] = (int)(_text + 49328 /* "D" */)[0];
-            uvalue[(int)(_text + 49336 /* "e" */)[0]] = (int)(_text + 49344 /* "E" */)[0];
-            uvalue[(int)(_text + 49352 /* "f" */)[0]] = (int)(_text + 49360 /* "F" */)[0];
-            uvalue[(int)(_text + 49368 /* "g" */)[0]] = (int)(_text + 49376 /* "G" */)[0];
-            uvalue[(int)(_text + 49384 /* "h" */)[0]] = (int)(_text + 49392 /* "H" */)[0];
-            uvalue[(int)(_text + 49400 /* "i" */)[0]] = (int)(_text + 49408 /* "I" */)[0];
-            uvalue[(int)(_text + 49416 /* "j" */)[0]] = (int)(_text + 49424 /* "J" */)[0];
-            uvalue[(int)(_text + 49432 /* "k" */)[0]] = (int)(_text + 49440 /* "K" */)[0];
-            uvalue[(int)(_text + 49448 /* "l" */)[0]] = (int)(_text + 45488 /* "L" */)[0];
-            uvalue[(int)(_text + 49456 /* "m" */)[0]] = (int)(_text + 49464 /* "M" */)[0];
-            uvalue[(int)(_text + 49472 /* "n" */)[0]] = (int)(_text + 3088 /* "N" */)[0];
-            uvalue[(int)(_text + 49480 /* "o" */)[0]] = (int)(_text + 49488 /* "O" */)[0];
-            uvalue[(int)(_text + 49496 /* "p" */)[0]] = (int)(_text + 5136 /* "P" */)[0];
-            uvalue[(int)(_text + 49504 /* "q" */)[0]] = (int)(_text + 49512 /* "Q" */)[0];
-            uvalue[(int)(_text + 49520 /* "r" */)[0]] = (int)(_text + 49528 /* "R" */)[0];
-            uvalue[(int)(_text + 49536 /* "s" */)[0]] = (int)(_text + 36264 /* "S" */)[0];
-            uvalue[(int)(_text + 49544 /* "t" */)[0]] = (int)(_text + 49552 /* "T" */)[0];
-            uvalue[(int)(_text + 49560 /* "u" */)[0]] = (int)(_text + 49568 /* "U" */)[0];
-            uvalue[(int)(_text + 49576 /* "v" */)[0]] = (int)(_text + 49584 /* "V" */)[0];
-            uvalue[(int)(_text + 49592 /* "w" */)[0]] = (int)(_text + 49600 /* "W" */)[0];
-            uvalue[(int)(_text + 49608 /* "x" */)[0]] = (int)(_text + 49616 /* "X" */)[0];
-            uvalue[(int)(_text + 49624 /* "y" */)[0]] = (int)(_text + 3072 /* "Y" */)[0];
-            uvalue[(int)(_text + 38144 /* "z" */)[0]] = (int)(_text + 37304 /* "Z" */)[0];
+            uvalue[(int)(__text + 38136 /* "a" */)[0]] = (int)(__text + 5128 /* "A" */)[0];
+            uvalue[(int)(__text + 49296 /* "b" */)[0]] = (int)(__text + 5144 /* "B" */)[0];
+            uvalue[(int)(__text + 49304 /* "c" */)[0]] = (int)(__text + 49312 /* "C" */)[0];
+            uvalue[(int)(__text + 49320 /* "d" */)[0]] = (int)(__text + 49328 /* "D" */)[0];
+            uvalue[(int)(__text + 49336 /* "e" */)[0]] = (int)(__text + 49344 /* "E" */)[0];
+            uvalue[(int)(__text + 49352 /* "f" */)[0]] = (int)(__text + 49360 /* "F" */)[0];
+            uvalue[(int)(__text + 49368 /* "g" */)[0]] = (int)(__text + 49376 /* "G" */)[0];
+            uvalue[(int)(__text + 49384 /* "h" */)[0]] = (int)(__text + 49392 /* "H" */)[0];
+            uvalue[(int)(__text + 49400 /* "i" */)[0]] = (int)(__text + 49408 /* "I" */)[0];
+            uvalue[(int)(__text + 49416 /* "j" */)[0]] = (int)(__text + 49424 /* "J" */)[0];
+            uvalue[(int)(__text + 49432 /* "k" */)[0]] = (int)(__text + 49440 /* "K" */)[0];
+            uvalue[(int)(__text + 49448 /* "l" */)[0]] = (int)(__text + 45488 /* "L" */)[0];
+            uvalue[(int)(__text + 49456 /* "m" */)[0]] = (int)(__text + 49464 /* "M" */)[0];
+            uvalue[(int)(__text + 49472 /* "n" */)[0]] = (int)(__text + 3088 /* "N" */)[0];
+            uvalue[(int)(__text + 49480 /* "o" */)[0]] = (int)(__text + 49488 /* "O" */)[0];
+            uvalue[(int)(__text + 49496 /* "p" */)[0]] = (int)(__text + 5136 /* "P" */)[0];
+            uvalue[(int)(__text + 49504 /* "q" */)[0]] = (int)(__text + 49512 /* "Q" */)[0];
+            uvalue[(int)(__text + 49520 /* "r" */)[0]] = (int)(__text + 49528 /* "R" */)[0];
+            uvalue[(int)(__text + 49536 /* "s" */)[0]] = (int)(__text + 36264 /* "S" */)[0];
+            uvalue[(int)(__text + 49544 /* "t" */)[0]] = (int)(__text + 49552 /* "T" */)[0];
+            uvalue[(int)(__text + 49560 /* "u" */)[0]] = (int)(__text + 49568 /* "U" */)[0];
+            uvalue[(int)(__text + 49576 /* "v" */)[0]] = (int)(__text + 49584 /* "V" */)[0];
+            uvalue[(int)(__text + 49592 /* "w" */)[0]] = (int)(__text + 49600 /* "W" */)[0];
+            uvalue[(int)(__text + 49608 /* "x" */)[0]] = (int)(__text + 49616 /* "X" */)[0];
+            uvalue[(int)(__text + 49624 /* "y" */)[0]] = (int)(__text + 3072 /* "Y" */)[0];
+            uvalue[(int)(__text + 38144 /* "z" */)[0]] = (int)(__text + 37304 /* "Z" */)[0];
         }
 
         //
@@ -666,8 +666,8 @@ public unsafe partial class Support
         gcount_value = 0;
         g2c_value = 0;
 
-        int _last1 = gl_value - 1;
-        for (i_value = gf_value; i_value <= _last1; i_value += 1)
+        int __last1 = gl_value - 1;
+        for (i_value = gf_value; i_value <= __last1; i_value += 1)
         {
             c1_value = uvalue[(int)(guess + i_value - 1)[0]];
             c2_value = uvalue[(int)(guess + i_value + 1 - 1)[0]];
@@ -675,8 +675,8 @@ public unsafe partial class Support
             g2c_value = g2c_value + 1;
             g2seq[g2c_value - 1] = @base * c1_value + c2_value;
 
-            int _last2 = gl_value;
-            for (j_value = i_value + 1; j_value <= _last2; j_value += 1)
+            int __last2 = gl_value;
+            for (j_value = i_value + 1; j_value <= __last2; j_value += 1)
             {
                 c1_value = uvalue[(int)(guess + i_value - 1)[0]];
                 c2_value = uvalue[(int)(guess + j_value - 1)[0]];
@@ -692,8 +692,8 @@ public unsafe partial class Support
         wcount_value = 0;
         w2c_value = 0;
 
-        int _last3 = wl_value - 1;
-        for (i_value = wf_value; i_value <= _last3; i_value += 1)
+        int __last3 = wl_value - 1;
+        for (i_value = wf_value; i_value <= __last3; i_value += 1)
         {
             c1_value = uvalue[(int)(word + i_value - 1)[0]];
             c2_value = uvalue[(int)(word + i_value + 1 - 1)[0]];
@@ -701,8 +701,8 @@ public unsafe partial class Support
             w2c_value = w2c_value + 1;
             w2seq[w2c_value - 1] = @base * c1_value + c2_value;
 
-            int _last4 = wl_value;
-            for (j_value = i_value + 1; j_value <= _last4; j_value += 1)
+            int __last4 = wl_value;
+            for (j_value = i_value + 1; j_value <= __last4; j_value += 1)
             {
                 c1_value = uvalue[(int)(word + i_value - 1)[0]];
                 c2_value = uvalue[(int)(word + j_value - 1)[0]];

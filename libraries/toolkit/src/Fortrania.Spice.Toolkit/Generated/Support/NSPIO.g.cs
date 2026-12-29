@@ -33,30 +33,30 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPIO()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(2848);
-        byte* ports = _state + 2440;
-        byte* files = _state + 0;
-        int* units = (int*)(_state + 2708);
-        int* active = (int*)(_state + 2740);
-        int* open = (int*)(_state + 2776);
-        Assign(ports, 32, _text + 34336 /* "SCREEN" */, 6);
-        Assign(ports + 32, 32, _text + 33976 /* "LOG" */, 3);
-        Assign(ports + 64, 32, _text + 1416 /* "SAVE" */, 4);
-        Assign(ports + 96, 32, _text + 34160 /* "UTILITY" */, 7);
-        Assign(ports + 128, 32, _text + 51912 /* "ERROR" */, 5);
-        Assign(ports + 160, 32, _text + 51920 /* "AUX1" */, 4);
-        Assign(ports + 192, 32, _text + 51928 /* "AUX2" */, 4);
-        Assign(ports + 224, 32, _text + 51936 /* "AUX3" */, 4);
-        for (var _k = 0; _k < 8; _k++)
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(2848);
+        byte* ports = __state + 2440;
+        byte* files = __state + 0;
+        int* units = (int*)(__state + 2708);
+        int* active = (int*)(__state + 2740);
+        int* open = (int*)(__state + 2776);
+        Assign(ports, 32, __text + 34336 /* "SCREEN" */, 6);
+        Assign(ports + 32, 32, __text + 33976 /* "LOG" */, 3);
+        Assign(ports + 64, 32, __text + 1416 /* "SAVE" */, 4);
+        Assign(ports + 96, 32, __text + 34160 /* "UTILITY" */, 7);
+        Assign(ports + 128, 32, __text + 51912 /* "ERROR" */, 5);
+        Assign(ports + 160, 32, __text + 51920 /* "AUX1" */, 4);
+        Assign(ports + 192, 32, __text + 51928 /* "AUX2" */, 4);
+        Assign(ports + 224, 32, __text + 51936 /* "AUX3" */, 4);
+        for (var __k = 0; __k < 8; __k++)
         {
-            Assign(files + _k * 255, 255, _text + 48 /* " " */, 1);
+            Assign(files + __k * 255, 255, __text + 48 /* " " */, 1);
         }
         units[0] = 6;
         active[0] = 1;
         open[0] = 1;
-        _state_NSPIO = _state;
-        return _state;
+        _state_NSPIO = __state;
+        return __state;
     }
 
     // $Procedure NSPIO (Inspekt I/O Manager)
@@ -344,7 +344,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -355,9 +355,9 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 51944 /* "NSPIO" */, 5);
-            _SpiceLib.SIGERR(_text + 51952 /* "NSPIO(BOGUSENTRY)" */, 17);
-            _SpiceLib.CHKOUT(_text + 51944 /* "NSPIO" */, 5);
+            _SpiceLib.CHKIN(__text + 51944 /* "NSPIO" */, 5);
+            _SpiceLib.SIGERR(__text + 51952 /* "NSPIO(BOGUSENTRY)" */, 17);
+            _SpiceLib.CHKOUT(__text + 51944 /* "NSPIO" */, 5);
         }
 
         return;
@@ -366,26 +366,26 @@ public unsafe partial class Support
     // $Procedure NSPOPN ( Inspekt I/O Manager -- Open Port )
     public void NSPOPN(byte* port, int port_len, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
         const int stdout = 1;
         const int efile = 5;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* files = _state + 0;
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* r = (int*)(_state + 2700);
-        int* units = (int*)(_state + 2708);
-        int* active = (int*)(_state + 2740);
-        int* erropf = (int*)(_state + 2772);
-        int* open = (int*)(_state + 2776);
-        int* openok = (int*)(_state + 2808);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* files = __state + 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* r = (int*)(__state + 2700);
+        int* units = (int*)(__state + 2708);
+        int* active = (int*)(__state + 2740);
+        int* erropf = (int*)(__state + 2772);
+        int* open = (int*)(__state + 2776);
+        int* openok = (int*)(__state + 2808);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
         int r_value = *r;
@@ -538,13 +538,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 51976 /* "NSPOPN" */, 6);
+            _SpiceLib.CHKIN(__text + 51976 /* "NSPOPN" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // See if an error has been signaled. If so, do nothing
@@ -552,7 +552,7 @@ public unsafe partial class Support
         //
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 51976 /* "NSPOPN" */, 6);
+            _SpiceLib.CHKOUT(__text + 51976 /* "NSPOPN" */, 6);
             *id = id_value;
             *r = r_value;
             return;
@@ -564,7 +564,7 @@ public unsafe partial class Support
         //
         if (id_value == stdout)
         {
-            _SpiceLib.CHKOUT(_text + 51976 /* "NSPOPN" */, 6);
+            _SpiceLib.CHKOUT(__text + 51976 /* "NSPOPN" */, 6);
             *id = id_value;
             *r = r_value;
             return;
@@ -588,7 +588,7 @@ public unsafe partial class Support
             active[id_value - 1] = 0;
             open[id_value - 1] = 0;
             suspnd[id_value - 1] = 0;
-            Assign(files + (id_value - 1) * 255, 255, _text + 48 /* " " */, 1);
+            Assign(files + (id_value - 1) * 255, 255, __text + 48 /* " " */, 1);
         }
 
         //
@@ -634,7 +634,7 @@ public unsafe partial class Support
                 //
                 *erropf = 1;
 
-                _SpiceLib.CHKOUT(_text + 51976 /* "NSPOPN" */, 6);
+                _SpiceLib.CHKOUT(__text + 51976 /* "NSPOPN" */, 6);
                 *id = id_value;
                 *r = r_value;
                 return;
@@ -661,8 +661,8 @@ public unsafe partial class Support
                 active[id_value - 1] = 0;
                 open[id_value - 1] = 0;
                 suspnd[id_value - 1] = 0;
-                Assign(files + (id_value - 1) * 255, 255, _text + 48 /* " " */, 1);
-                _SpiceLib.CHKOUT(_text + 51976 /* "NSPOPN" */, 6);
+                Assign(files + (id_value - 1) * 255, 255, __text + 48 /* " " */, 1);
+                _SpiceLib.CHKOUT(__text + 51976 /* "NSPOPN" */, 6);
                 *id = id_value;
                 *r = r_value;
                 return;
@@ -678,7 +678,7 @@ public unsafe partial class Support
         suspnd[id_value - 1] = 0;
         Assign(files + (id_value - 1) * 255, 255, name, name_len);
 
-        _SpiceLib.CHKOUT(_text + 51976 /* "NSPOPN" */, 6);
+        _SpiceLib.CHKOUT(__text + 51976 /* "NSPOPN" */, 6);
         *id = id_value;
         *r = r_value;
         return;
@@ -687,17 +687,17 @@ public unsafe partial class Support
     // $Procedure NSPIOH ( Inspekt I/O Manager -- Inhibit Port )
     public void NSPIOH(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* active = (int*)(_state + 2740);
-        int _i1 = 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* active = (int*)(__state + 2740);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -824,13 +824,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 51984 /* "NSPIOH" */, 6);
+            _SpiceLib.CHKIN(__text + 51984 /* "NSPIOH" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // Inhibit I/O to the port, if no error was signaled. Note - if
@@ -842,7 +842,7 @@ public unsafe partial class Support
             active[id_value - 1] = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 51984 /* "NSPIOH" */, 6);
+        _SpiceLib.CHKOUT(__text + 51984 /* "NSPIOH" */, 6);
         *id = id_value;
         return;
     }
@@ -850,17 +850,17 @@ public unsafe partial class Support
     // $Procedure NSPIOA ( Inspekt I/O Manager -- Activate Port )
     public void NSPIOA(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* active = (int*)(_state + 2740);
-        int _i1 = 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* active = (int*)(__state + 2740);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -987,13 +987,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 51992 /* "NSPIOA" */, 6);
+            _SpiceLib.CHKIN(__text + 51992 /* "NSPIOA" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // Activate the port, if no error was signaled. Note - if PORT was
@@ -1004,7 +1004,7 @@ public unsafe partial class Support
             active[id_value - 1] = 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 51992 /* "NSPIOA" */, 6);
+        _SpiceLib.CHKOUT(__text + 51992 /* "NSPIOA" */, 6);
         *id = id_value;
         return;
     }
@@ -1012,19 +1012,19 @@ public unsafe partial class Support
     // $Procedure NSPGST ( Inspekt I/O Manager -- Get Port Status )
     public void NSPGST(byte* port, int port_len, int* status)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* active = (int*)(_state + 2740);
-        int* open = (int*)(_state + 2776);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* active = (int*)(__state + 2740);
+        int* open = (int*)(__state + 2776);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1166,13 +1166,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52000 /* "NSPGST" */, 6);
+            _SpiceLib.CHKIN(__text + 52000 /* "NSPGST" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // Return the status of the port if no error was signaled.
@@ -1184,7 +1184,7 @@ public unsafe partial class Support
             status[2] = suspnd[id_value - 1] != 0 ? 1 : 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 52000 /* "NSPGST" */, 6);
+        _SpiceLib.CHKOUT(__text + 52000 /* "NSPGST" */, 6);
         *id = id_value;
         return;
     }
@@ -1192,19 +1192,19 @@ public unsafe partial class Support
     // $Procedure NSPPST ( Inspekt I/O Manager -- Put Port Status )
     public void NSPPST(byte* port, int port_len, int* status)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* active = (int*)(_state + 2740);
-        int* open = (int*)(_state + 2776);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* active = (int*)(__state + 2740);
+        int* open = (int*)(__state + 2776);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1347,13 +1347,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52008 /* "NSPPST" */, 6);
+            _SpiceLib.CHKIN(__text + 52008 /* "NSPPST" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // Set the status of the port if no error was signaled.
@@ -1365,7 +1365,7 @@ public unsafe partial class Support
             suspnd[id_value - 1] = status[2] != 0 ? 1 : 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 52008 /* "NSPPST" */, 6);
+        _SpiceLib.CHKOUT(__text + 52008 /* "NSPPST" */, 6);
         *id = id_value;
         return;
     }
@@ -1373,24 +1373,24 @@ public unsafe partial class Support
     // $Procedure NSPIOC ( Inspekt I/O Manager -- Close Port )
     public void NSPIOC(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
         const int stdout = 1;
         const int efile = 5;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* files = _state + 0;
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* units = (int*)(_state + 2708);
-        int* active = (int*)(_state + 2740);
-        int* erropf = (int*)(_state + 2772);
-        int* open = (int*)(_state + 2776);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* files = __state + 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* units = (int*)(__state + 2708);
+        int* active = (int*)(__state + 2740);
+        int* erropf = (int*)(__state + 2772);
+        int* open = (int*)(__state + 2776);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1521,13 +1521,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52016 /* "NSPIOC" */, 6);
+            _SpiceLib.CHKIN(__text + 52016 /* "NSPIOC" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // Check FAILED() to see if an error was signaled, or if
@@ -1536,7 +1536,7 @@ public unsafe partial class Support
         //
         if (_SpiceLib.FAILED() || (id_value == stdout))
         {
-            _SpiceLib.CHKOUT(_text + 52016 /* "NSPIOC" */, 6);
+            _SpiceLib.CHKOUT(__text + 52016 /* "NSPIOC" */, 6);
             *id = id_value;
             return;
         }
@@ -1547,7 +1547,7 @@ public unsafe partial class Support
         //
         if ((!(open[id_value - 1] != 0)) || (id_value == stdout))
         {
-            _SpiceLib.CHKOUT(_text + 52016 /* "NSPIOC" */, 6);
+            _SpiceLib.CHKOUT(__text + 52016 /* "NSPIOC" */, 6);
             *id = id_value;
             return;
         }
@@ -1560,7 +1560,7 @@ public unsafe partial class Support
         active[id_value - 1] = 0;
         open[id_value - 1] = 0;
         suspnd[id_value - 1] = 0;
-        Assign(files + (id_value - 1) * 255, 255, _text + 48 /* " " */, 1);
+        Assign(files + (id_value - 1) * 255, 255, __text + 48 /* " " */, 1);
 
         //
         // If we have closed the error file, then clear ERROPF.
@@ -1570,7 +1570,7 @@ public unsafe partial class Support
             *erropf = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 52016 /* "NSPIOC" */, 6);
+        _SpiceLib.CHKOUT(__text + 52016 /* "NSPIOC" */, 6);
         *id = id_value;
         return;
     }
@@ -1578,17 +1578,17 @@ public unsafe partial class Support
     // $Procedure NSPIOS ( Inspekt I/O Manager -- Suspend Port )
     public void NSPIOS(byte* port, int port_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1717,13 +1717,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52024 /* "NSPIOS" */, 6);
+            _SpiceLib.CHKIN(__text + 52024 /* "NSPIOS" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // Suspend I/O on the port, if no error was signaled. Note - if
@@ -1737,7 +1737,7 @@ public unsafe partial class Support
             suspnd[id_value - 1] = 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 52024 /* "NSPIOS" */, 6);
+        _SpiceLib.CHKOUT(__text + 52024 /* "NSPIOS" */, 6);
         *id = id_value;
         return;
     }
@@ -1745,17 +1745,17 @@ public unsafe partial class Support
     // $Procedure NSPIOR ( Inspekt I/O Manager -- Reopen Port )
     public void NSPIOR(byte* port, int port_len, int* ok)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -1886,13 +1886,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52032 /* "NSPIOR" */, 6);
+            _SpiceLib.CHKIN(__text + 52032 /* "NSPIOR" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // See if an error has been signaled. If so, do nothing
@@ -1900,7 +1900,7 @@ public unsafe partial class Support
         //
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 52032 /* "NSPIOR" */, 6);
+            _SpiceLib.CHKOUT(__text + 52032 /* "NSPIOR" */, 6);
             *id = id_value;
             return;
         }
@@ -1914,7 +1914,7 @@ public unsafe partial class Support
             // If it's not, then set OK to .FALSE. and return
             //
             *ok = 0;
-            _SpiceLib.CHKOUT(_text + 52032 /* "NSPIOR" */, 6);
+            _SpiceLib.CHKOUT(__text + 52032 /* "NSPIOR" */, 6);
             *id = id_value;
             return;
         }
@@ -1924,7 +1924,7 @@ public unsafe partial class Support
         //
         suspnd[id_value - 1] = 0;
 
-        _SpiceLib.CHKOUT(_text + 52032 /* "NSPIOR" */, 6);
+        _SpiceLib.CHKOUT(__text + 52032 /* "NSPIOR" */, 6);
         *id = id_value;
         return;
     }
@@ -1932,21 +1932,21 @@ public unsafe partial class Support
     // $Procedure NSPWLN ( Inspekt I/O Manager -- Write Line )
     public void NSPWLN(byte* line, int line_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
         const int stdout = 1;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* files = _state + 0;
-        int* id = (int*)(_state + 2696);
-        int* to = (int*)(_state + 2704);
-        int* units = (int*)(_state + 2708);
-        int* active = (int*)(_state + 2740);
-        int* open = (int*)(_state + 2776);
-        int* suspnd = (int*)(_state + 2812);
+        byte* files = __state + 0;
+        int* id = (int*)(__state + 2696);
+        int* to = (int*)(__state + 2704);
+        int* units = (int*)(__state + 2708);
+        int* active = (int*)(__state + 2740);
+        int* open = (int*)(__state + 2776);
+        int* suspnd = (int*)(__state + 2812);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -2063,7 +2063,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52040 /* "NSPWLN" */, 6);
+            _SpiceLib.CHKIN(__text + 52040 /* "NSPWLN" */, 6);
         }
 
         //
@@ -2094,12 +2094,12 @@ public unsafe partial class Support
                     active[id_value - 1] = 0;
                     open[id_value - 1] = 0;
                     suspnd[id_value - 1] = 0;
-                    Assign(files + (id_value - 1) * 255, 255, _text + 48 /* " " */, 1);
+                    Assign(files + (id_value - 1) * 255, 255, __text + 48 /* " " */, 1);
                 }
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 52040 /* "NSPWLN" */, 6);
+        _SpiceLib.CHKOUT(__text + 52040 /* "NSPWLN" */, 6);
         *id = id_value;
         return;
     }
@@ -2107,24 +2107,24 @@ public unsafe partial class Support
     // $Procedure NSPEND ( Inspekt I/O Manager -- Finished with I/O )
     public void NSPEND()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int screen = 6;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* files = _state + 0;
-        byte* messge = _state + 2040;
-        int* id = (int*)(_state + 2696);
-        int* r = (int*)(_state + 2700);
-        int* units = (int*)(_state + 2708);
-        int* active = (int*)(_state + 2740);
-        int* erropf = (int*)(_state + 2772);
-        int* open = (int*)(_state + 2776);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* files = __state + 0;
+        byte* messge = __state + 2040;
+        int* id = (int*)(__state + 2696);
+        int* r = (int*)(__state + 2700);
+        int* units = (int*)(__state + 2708);
+        int* active = (int*)(__state + 2740);
+        int* erropf = (int*)(__state + 2772);
+        int* open = (int*)(__state + 2776);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
         int r_value = *r;
@@ -2236,7 +2236,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52048 /* "NSPEND" */, 6);
+            _SpiceLib.CHKIN(__text + 52048 /* "NSPEND" */, 6);
         }
 
         //
@@ -2245,20 +2245,20 @@ public unsafe partial class Support
         //
         if (open[1] != 0)
         {
-            TRNLAT(_text + 52056 /* "LOGFILWRITTENTO" */, 15, messge, 400);
+            TRNLAT(__text + 52056 /* "LOGFILWRITTENTO" */, 15, messge, 400);
 
             if ((!(suspnd[0] != 0)) && active[0] != 0 && open[0] != 0)
             {
                 //
                 // Write the message.
                 //
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(messge, 400);
-                _SpiceLib.WRITLN(messge, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(messge, r_value, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(files + 1 * 255, 255);
-                _SpiceLib.WRITLN(files + 1 * 255, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(files + 1 * 255, r_value, Arg(&__i1, screen));
             }
         }
 
@@ -2268,20 +2268,20 @@ public unsafe partial class Support
         //
         if (open[3] != 0)
         {
-            TRNLAT(_text + 52072 /* "SAVFILWRITTENTO" */, 15, messge, 400);
+            TRNLAT(__text + 52072 /* "SAVFILWRITTENTO" */, 15, messge, 400);
 
             if ((!(suspnd[0] != 0)) && active[0] != 0 && open[0] != 0)
             {
                 //
                 // Write the message.
                 //
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(messge, 400);
-                _SpiceLib.WRITLN(messge, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(messge, r_value, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(files + 3 * 255, 255);
-                _SpiceLib.WRITLN(files + 3 * 255, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(files + 3 * 255, r_value, Arg(&__i1, screen));
             }
         }
 
@@ -2291,38 +2291,38 @@ public unsafe partial class Support
         //
         if (open[4] != 0)
         {
-            TRNLAT(_text + 52088 /* "ERRFILWRITTENTO" */, 15, messge, 400);
+            TRNLAT(__text + 52088 /* "ERRFILWRITTENTO" */, 15, messge, 400);
 
             if ((!(suspnd[0] != 0)) && active[0] != 0 && open[0] != 0)
             {
                 //
                 // Write the message.
                 //
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(messge, 400);
-                _SpiceLib.WRITLN(messge, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(messge, r_value, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(files + 4 * 255, 255);
-                _SpiceLib.WRITLN(files + 4 * 255, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(files + 4 * 255, r_value, Arg(&__i1, screen));
             }
         }
         else if (*erropf != 0)
         {
-            TRNLAT(_text + 52104 /* "ERRFILWRITEFAIL" */, 15, messge, 400);
+            TRNLAT(__text + 52104 /* "ERRFILWRITEFAIL" */, 15, messge, 400);
 
             if ((!(suspnd[0] != 0)) && active[0] != 0 && open[0] != 0)
             {
                 //
                 // Write the message.
                 //
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(messge, 400);
-                _SpiceLib.WRITLN(messge, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(messge, r_value, Arg(&__i1, screen));
 
                 r_value = _SpiceLib.RTRIM(files + 4 * 255, 255);
-                _SpiceLib.WRITLN(files + 4 * 255, r_value, Arg(&_i1, screen));
+                _SpiceLib.WRITLN(files + 4 * 255, r_value, Arg(&__i1, screen));
             }
         }
 
@@ -2351,13 +2351,13 @@ public unsafe partial class Support
             // Restore original port status.
             //
             units[id_value - 1] = 0;
-            Assign(files + (id_value - 1) * 255, 255, _text + 48 /* " " */, 1);
+            Assign(files + (id_value - 1) * 255, 255, __text + 48 /* " " */, 1);
             active[id_value - 1] = 0;
             open[id_value - 1] = 0;
             suspnd[id_value - 1] = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 52048 /* "NSPEND" */, 6);
+        _SpiceLib.CHKOUT(__text + 52048 /* "NSPEND" */, 6);
         *id = id_value;
         *r = r_value;
         return;
@@ -2366,20 +2366,20 @@ public unsafe partial class Support
     // $Procedure NSPPFL ( Inspekt I/O Manager -- Fetch file name )
     public void NSPPFL(byte* port, int port_len, byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nports = 8;
-        byte* _state = _state_NSPIO;
-        if (_state == null)
+        byte* __state = _state_NSPIO;
+        if (__state == null)
         {
-            _state = _load_NSPIO();
+            __state = _load_NSPIO();
         }
-        byte* files = _state + 0;
-        byte* ports = _state + 2440;
-        int* id = (int*)(_state + 2696);
-        int* active = (int*)(_state + 2740);
-        int* open = (int*)(_state + 2776);
-        int* suspnd = (int*)(_state + 2812);
-        int _i1 = 0;
+        byte* files = __state + 0;
+        byte* ports = __state + 2440;
+        int* id = (int*)(__state + 2696);
+        int* active = (int*)(__state + 2740);
+        int* open = (int*)(__state + 2776);
+        int* suspnd = (int*)(__state + 2812);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int id_value = *id;
 
@@ -2512,13 +2512,13 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 52120 /* "NSPPFL" */, 6);
+            _SpiceLib.CHKIN(__text + 52120 /* "NSPPFL" */, 6);
         }
 
         //
         // Find the integer associated with PORT.
         //
-        id_value = ZZNSPPOK(port, port_len, Arg(&_i1, nports), ports, 32);
+        id_value = ZZNSPPOK(port, port_len, Arg(&__i1, nports), ports, 32);
 
         //
         // See if an error has been signaled. If so, clear NAME
@@ -2526,8 +2526,8 @@ public unsafe partial class Support
         //
         if (_SpiceLib.FAILED())
         {
-            Assign(name, name_len, _text + 48 /* " " */, 1);
-            _SpiceLib.CHKOUT(_text + 52120 /* "NSPPFL" */, 6);
+            Assign(name, name_len, __text + 48 /* " " */, 1);
+            _SpiceLib.CHKOUT(__text + 52120 /* "NSPPFL" */, 6);
             *id = id_value;
             return;
         }
@@ -2547,10 +2547,10 @@ public unsafe partial class Support
             // If PORT is inactive, suspended or closed, set NAME to ' '.
             //
 
-            Assign(name, name_len, _text + 48 /* " " */, 1);
+            Assign(name, name_len, __text + 48 /* " " */, 1);
         }
 
-        _SpiceLib.CHKOUT(_text + 52120 /* "NSPPFL" */, 6);
+        _SpiceLib.CHKOUT(__text + 52120 /* "NSPPFL" */, 6);
         *id = id_value;
         return;
     }

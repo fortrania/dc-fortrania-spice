@@ -33,9 +33,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ADDCOM()
     {
-        byte* _state = _stateMemory.Allocate(2552016);
-        _state_ADDCOM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2552016);
+        _state_ADDCOM = __state;
+        return __state;
     }
 
     // $Procedure ADDCOM ( Add comments to DSK file )
@@ -207,23 +207,23 @@ public unsafe partial class MkDskMain
         // some C environments.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxcmnt = 10000;
-        byte* _state = _state_ADDCOM;
-        if (_state == null)
+        byte* __state = _state_ADDCOM;
+        if (__state == null)
         {
-            _state = _load_ADDCOM();
+            __state = _load_ADDCOM();
         }
-        byte* astrln = _state + 0;
-        byte* cmnbuf = _state + 80;
-        byte* line = _state + 2551616;
-        byte* tstamp = _state + 2551872;
-        double* tvec = (double*)(_state + 2551952);
-        int* cmnunt = (int*)(_state + 2552000);
-        int* l = (int*)(_state + 2552004);
-        int* m = (int*)(_state + 2552008);
-        int* eof = (int*)(_state + 2552012);
-        int _i1 = 0;
+        byte* astrln = __state + 0;
+        byte* cmnbuf = __state + 80;
+        byte* line = __state + 2551616;
+        byte* tstamp = __state + 2551872;
+        double* tvec = (double*)(__state + 2551952);
+        int* cmnunt = (int*)(__state + 2552000);
+        int* l = (int*)(__state + 2552004);
+        int* m = (int*)(__state + 2552008);
+        int* eof = (int*)(__state + 2552012);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int l_value = *l;
         int m_value = *m;
@@ -236,24 +236,24 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text /* "ADDCOM" */, 6);
+        _SpiceLib.CHKIN(__text /* "ADDCOM" */, 6);
 
         //
         // Set the maximum size of the comment line buffer.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, mxcmnt), cmnbuf, 255);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxcmnt), cmnbuf, 255);
         l_value = 0;
 
         //
         // Comment area separator line.
         //
-        Assign(astrln, 80, _text + 8 /* "********************************************************************************" */, 80);
+        Assign(astrln, 80, __text + 8 /* "********************************************************************************" */, 80);
 
         //
         // If the comment file was provided we copy its content to the
         // comment area.
         //
-        if (!IsEqual(cmtfil, cmtfil_len, _text + 96 /* " " */, 1))
+        if (!IsEqual(cmtfil, cmtfil_len, __text + 96 /* " " */, 1))
         {
             //
             // We open the comment file, copy text from it to the comment
@@ -265,7 +265,7 @@ public unsafe partial class MkDskMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text /* "ADDCOM" */, 6);
+                _SpiceLib.CHKOUT(__text /* "ADDCOM" */, 6);
                 *l = l_value;
                 *m = m_value;
                 *eof = eof_value;
@@ -276,7 +276,7 @@ public unsafe partial class MkDskMain
             // Insert top comment separator line.
             //
             Assign(cmnbuf + 6 * 255, 255, astrln, 80);
-            Assign(cmnbuf + 7 * 255, 255, _text + 96 /* " " */, 1);
+            Assign(cmnbuf + 7 * 255, 255, __text + 96 /* " " */, 1);
             l_value = 2;
 
             //
@@ -356,34 +356,34 @@ public unsafe partial class MkDskMain
         // setup file name and current CPU time.
         //
         _Support.CPUTIM(tvec);
-        Assign(tstamp, 80, _text + 104 /* "YYYY-MM-DDTHR:MN:SC" */, 19);
+        Assign(tstamp, 80, __text + 104 /* "YYYY-MM-DDTHR:MN:SC" */, 19);
 
-        _SpiceLib.DPFMT(&tvec[0], _text + 128 /* "0YYY" */, 4, tstamp, 4);
-        _SpiceLib.DPFMT(&tvec[1], _text + 136 /* "0M" */, 2, tstamp + 5, 2);
-        _SpiceLib.DPFMT(&tvec[2], _text + 144 /* "0D" */, 2, tstamp + 8, 2);
-        _SpiceLib.DPFMT(&tvec[3], _text + 152 /* "0h" */, 2, tstamp + 11, 2);
-        _SpiceLib.DPFMT(&tvec[4], _text + 160 /* "0m" */, 2, tstamp + 14, 2);
-        _SpiceLib.DPFMT(&tvec[5], _text + 168 /* "0s" */, 2, tstamp + 17, 2);
+        _SpiceLib.DPFMT(&tvec[0], __text + 128 /* "0YYY" */, 4, tstamp, 4);
+        _SpiceLib.DPFMT(&tvec[1], __text + 136 /* "0M" */, 2, tstamp + 5, 2);
+        _SpiceLib.DPFMT(&tvec[2], __text + 144 /* "0D" */, 2, tstamp + 8, 2);
+        _SpiceLib.DPFMT(&tvec[3], __text + 152 /* "0h" */, 2, tstamp + 11, 2);
+        _SpiceLib.DPFMT(&tvec[4], __text + 160 /* "0m" */, 2, tstamp + 14, 2);
+        _SpiceLib.DPFMT(&tvec[5], __text + 168 /* "0s" */, 2, tstamp + 17, 2);
 
-        Assign(cmnbuf + 6 * 255, 255, _text + 96 /* " " */, 1);
+        Assign(cmnbuf + 6 * 255, 255, __text + 96 /* " " */, 1);
         Assign(cmnbuf + 7 * 255, 255, astrln, 80);
-        Assign(cmnbuf + 8 * 255, 255, _text + 176 /* "MKDSK VERSION:       3.0.0, 01-DEC-2020" */, 39);
-        Concat(cmnbuf + 9 * 255, 255).Add(_text + 216 /* "MKDSK RUN DATE/TIME: " */, 21).Add(tstamp, _SpiceLib.RTRIM(tstamp, 80)).Pad();
-        Concat(cmnbuf + 10 * 255, 255).Add(_text + 240 /* "MKDSK SETUP FILE:    " */, 21).Add(cmdfil, _SpiceLib.RTRIM(cmdfil, cmdfil_len)).Pad();
-        Concat(cmnbuf + 11 * 255, 255).Add(_text + 264 /* "MKDSK INPUT FILE:    " */, 21).Add(inpfn, _SpiceLib.RTRIM(inpfn, inpfn_len)).Pad();
-        Concat(cmnbuf + 12 * 255, 255).Add(_text + 288 /* "MKDSK OUTPUT FILE:   " */, 21).Add(outfn, _SpiceLib.RTRIM(outfn, outfn_len)).Pad();
+        Assign(cmnbuf + 8 * 255, 255, __text + 176 /* "MKDSK VERSION:       3.0.0, 01-DEC-2020" */, 39);
+        Concat(cmnbuf + 9 * 255, 255).Add(__text + 216 /* "MKDSK RUN DATE/TIME: " */, 21).Add(tstamp, _SpiceLib.RTRIM(tstamp, 80)).Pad();
+        Concat(cmnbuf + 10 * 255, 255).Add(__text + 240 /* "MKDSK SETUP FILE:    " */, 21).Add(cmdfil, _SpiceLib.RTRIM(cmdfil, cmdfil_len)).Pad();
+        Concat(cmnbuf + 11 * 255, 255).Add(__text + 264 /* "MKDSK INPUT FILE:    " */, 21).Add(inpfn, _SpiceLib.RTRIM(inpfn, inpfn_len)).Pad();
+        Concat(cmnbuf + 12 * 255, 255).Add(__text + 288 /* "MKDSK OUTPUT FILE:   " */, 21).Add(outfn, _SpiceLib.RTRIM(outfn, outfn_len)).Pad();
 
         if (*appflg != 0)
         {
-            Assign(cmnbuf + 13 * 255, 255, _text + 312 /* "OUTPUT FILE STATUS:    EXISTING FILE" */, 36);
+            Assign(cmnbuf + 13 * 255, 255, __text + 312 /* "OUTPUT FILE STATUS:    EXISTING FILE" */, 36);
         }
         else
         {
-            Assign(cmnbuf + 13 * 255, 255, _text + 352 /* "OUTPUT FILE STATUS:    NEW FILE" */, 31);
+            Assign(cmnbuf + 13 * 255, 255, __text + 352 /* "OUTPUT FILE STATUS:    NEW FILE" */, 31);
         }
 
         Assign(cmnbuf + 14 * 255, 255, astrln, 80);
-        Assign(cmnbuf + 15 * 255, 255, _text + 96 /* " " */, 1);
+        Assign(cmnbuf + 15 * 255, 255, __text + 96 /* " " */, 1);
 
         l_value = 10;
 
@@ -453,7 +453,7 @@ public unsafe partial class MkDskMain
         //
         if (l_value <= mxcmnt - 2)
         {
-            Assign(cmnbuf + (l_value + 1 + 5) * 255, 255, _text + 96 /* " " */, 1);
+            Assign(cmnbuf + (l_value + 1 + 5) * 255, 255, __text + 96 /* " " */, 1);
             Assign(cmnbuf + (l_value + 2 + 5) * 255, 255, astrln, 80);
             l_value = l_value + 2;
         }
@@ -470,7 +470,7 @@ public unsafe partial class MkDskMain
             _SpiceLib.DASAC(handle, l, cmnbuf + 6 * 255, 255);
             l_value = *l;
 
-            Assign(cmnbuf + 6 * 255, 255, _text + 96 /* " " */, 1);
+            Assign(cmnbuf + 6 * 255, 255, __text + 96 /* " " */, 1);
             Assign(cmnbuf + 7 * 255, 255, astrln, 80);
             l_value = 2;
         }
@@ -488,7 +488,7 @@ public unsafe partial class MkDskMain
             l_value = *l;
         }
 
-        _SpiceLib.CHKOUT(_text /* "ADDCOM" */, 6);
+        _SpiceLib.CHKOUT(__text /* "ADDCOM" */, 6);
         *l = l_value;
         *m = m_value;
         *eof = eof_value;

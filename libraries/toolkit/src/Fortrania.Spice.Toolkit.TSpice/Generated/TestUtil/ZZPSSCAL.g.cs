@@ -150,11 +150,11 @@ public unsafe partial class TestUtil
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int cv1 = 0;
         int i = 0;
         int nv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double scale_value = *scale;
         if (_SpiceLib.RETURN())
@@ -162,7 +162,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 203272 /* "ZZPSSCAL" */, 8);
+        _SpiceLib.CHKIN(__text + 203272 /* "ZZPSSCAL" */, 8);
 
         //
         // Make sure the cardinality of the input vertex set is a
@@ -174,10 +174,10 @@ public unsafe partial class TestUtil
 
         if ((nv * 3) != cv1)
         {
-            _SpiceLib.SETMSG(_text + 203288 /* "Input vertex set cardinality # is not a multiple of 3." */, 54);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cv1);
-            _SpiceLib.SIGERR(_text + 203344 /* "SPICE(BADVERTEXARRAY)" */, 21);
-            _SpiceLib.CHKOUT(_text + 203272 /* "ZZPSSCAL" */, 8);
+            _SpiceLib.SETMSG(__text + 203288 /* "Input vertex set cardinality # is not a multiple of 3." */, 54);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cv1);
+            _SpiceLib.SIGERR(__text + 203344 /* "SPICE(BADVERTEXARRAY)" */, 21);
+            _SpiceLib.CHKOUT(__text + 203272 /* "ZZPSSCAL" */, 8);
             return;
         }
 
@@ -186,11 +186,11 @@ public unsafe partial class TestUtil
         //
         if (_SpiceLib.SIZED(vout) < cv1)
         {
-            _SpiceLib.SETMSG(_text + 202976 /* "Output vertex array size is #; required space is # elements." */, 60);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZED(vout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cv1);
-            _SpiceLib.SIGERR(_text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
-            _SpiceLib.CHKOUT(_text + 203272 /* "ZZPSSCAL" */, 8);
+            _SpiceLib.SETMSG(__text + 202976 /* "Output vertex array size is #; required space is # elements." */, 60);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZED(vout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cv1);
+            _SpiceLib.SIGERR(__text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
+            _SpiceLib.CHKOUT(__text + 203272 /* "ZZPSSCAL" */, 8);
             return;
         }
 
@@ -199,15 +199,15 @@ public unsafe partial class TestUtil
         // the output plate set. We've already verified there's enough room
         // in the output set.
         //
-        int _last1 = cv1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = cv1;
+        for (i = 1; i <= __last1; i += 1)
         {
             vout[i + 5] = scale_value * v1[i + 5];
         }
 
         _SpiceLib.SCARDD(&cv1, vout);
 
-        _SpiceLib.CHKOUT(_text + 203272 /* "ZZPSSCAL" */, 8);
+        _SpiceLib.CHKOUT(__text + 203272 /* "ZZPSSCAL" */, 8);
         return;
     }
 }

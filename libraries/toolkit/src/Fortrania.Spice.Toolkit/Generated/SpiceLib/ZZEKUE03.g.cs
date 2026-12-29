@@ -174,7 +174,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -185,7 +185,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 196392 /* "ZZEKUE03" */, 8);
+            CHKIN(__text + 196392 /* "ZZEKUE03" */, 8);
         }
 
         //
@@ -195,7 +195,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 196392 /* "ZZEKUE03" */, 8);
+            CHKOUT(__text + 196392 /* "ZZEKUE03" */, 8);
             return;
         }
 
@@ -205,7 +205,7 @@ public unsafe partial class SpiceLib
         //
         ZZEKAD03(handle, segdsc, coldsc, recptr, cval, cval_len, isnull);
 
-        CHKOUT(_text + 196392 /* "ZZEKUE03" */, 8);
+        CHKOUT(__text + 196392 /* "ZZEKUE03" */, 8);
         return;
     }
 }

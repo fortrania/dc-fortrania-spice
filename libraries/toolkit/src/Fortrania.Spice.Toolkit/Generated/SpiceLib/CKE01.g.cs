@@ -393,7 +393,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -404,7 +404,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 8504 /* "CKE01" */, 5);
+            CHKIN(__text + 8504 /* "CKE01" */, 5);
         }
 
         //
@@ -421,7 +421,7 @@ public unsafe partial class SpiceLib
             av[2] = record[7];
         }
 
-        CHKOUT(_text + 8504 /* "CKE01" */, 5);
+        CHKOUT(__text + 8504 /* "CKE01" */, 5);
         return;
     }
 }

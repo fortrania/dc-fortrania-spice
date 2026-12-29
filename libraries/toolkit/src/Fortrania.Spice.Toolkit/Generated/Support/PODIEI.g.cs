@@ -176,11 +176,11 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int number = 0;
         int offset = 0;
         int end = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int loc_value = *loc;
 
@@ -193,7 +193,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53224 /* "PODIEI" */, 6);
+            _SpiceLib.CHKIN(__text + 53224 /* "PODIEI" */, 6);
         }
 
         //
@@ -209,26 +209,26 @@ public unsafe partial class Support
 
         if (*n < 1)
         {
-            _SpiceLib.CHKOUT(_text + 53224 /* "PODIEI" */, 6);
+            _SpiceLib.CHKOUT(__text + 53224 /* "PODIEI" */, 6);
             return;
         }
         else if (_SpiceLib.CARDI(pod) + *n > _SpiceLib.SIZEI(pod))
         {
-            _SpiceLib.SETMSG(_text + 52936 /* "Cannot fit # elements into # spaces." */, 36);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, n);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZEI(pod) - _SpiceLib.CARDI(pod)));
-            _SpiceLib.SIGERR(_text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
-            _SpiceLib.CHKOUT(_text + 53224 /* "PODIEI" */, 6);
+            _SpiceLib.SETMSG(__text + 52936 /* "Cannot fit # elements into # spaces." */, 36);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, n);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZEI(pod) - _SpiceLib.CARDI(pod)));
+            _SpiceLib.SIGERR(__text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
+            _SpiceLib.CHKOUT(__text + 53224 /* "PODIEI" */, 6);
             return;
         }
         else if (loc_value < 1 || loc_value > number + 1)
         {
-            _SpiceLib.SETMSG(_text + 53144 /* "Location (#) must be in the range [1,#]." */, 40);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, loc);
+            _SpiceLib.SETMSG(__text + 53144 /* "Location (#) must be in the range [1,#]." */, 40);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, loc);
             loc_value = *loc;
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, Arg(&_i1, number + 1));
-            _SpiceLib.SIGERR(_text + 53192 /* "SPICE(BADPODLOCATION)" */, 21);
-            _SpiceLib.CHKOUT(_text + 53224 /* "PODIEI" */, 6);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, Arg(&__i1, number + 1));
+            _SpiceLib.SIGERR(__text + 53192 /* "SPICE(BADPODLOCATION)" */, 21);
+            _SpiceLib.CHKOUT(__text + 53224 /* "PODIEI" */, 6);
             return;
         }
 
@@ -238,10 +238,10 @@ public unsafe partial class Support
         //
         end = offset + number;
 
-        _SpiceLib.INSLAI(elems, n, Arg(&_i1, offset + loc_value), &pod[6], &end);
+        _SpiceLib.INSLAI(elems, n, Arg(&__i1, offset + loc_value), &pod[6], &end);
         _SpiceLib.SCARDI(&end, pod);
 
-        _SpiceLib.CHKOUT(_text + 53224 /* "PODIEI" */, 6);
+        _SpiceLib.CHKOUT(__text + 53224 /* "PODIEI" */, 6);
         return;
     }
 }

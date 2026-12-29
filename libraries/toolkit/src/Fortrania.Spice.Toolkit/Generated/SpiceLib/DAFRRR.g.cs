@@ -251,32 +251,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int wpr = 128;
-        byte* _locals = _region.Start + 64;
+        byte* __locals = _region.Start + 64;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4064];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4064];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4128;
+        byte* __large = _region.Start + 4128;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[1024];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[1024];
+            __large = __largeOnStack;
         }
-        byte* crec = _locals + 3000;
-        byte* ifname = _locals + 4000;
-        double* dc = (double*)_locals;
-        double* drec = (double*)_large;
-        double* sum = (double*)(_locals + 1000);
+        byte* crec = __locals + 3000;
+        byte* ifname = __locals + 4000;
+        double* dc = (double*)__locals;
+        double* drec = (double*)__large;
+        double* sum = (double*)(__locals + 1000);
         int begblk = 0;
         int bward = 0;
         int decr = 0;
         int endblk = 0;
         int free = 0;
         int fward = 0;
-        int* ic = (int*)(_locals + 2000);
+        int* ic = (int*)(__locals + 2000);
         int nd = 0;
         int next = 0;
         int ni = 0;
@@ -284,8 +284,8 @@ public unsafe partial class SpiceLib
         int remove = 0;
         int word = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -296,18 +296,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 24224 /* "DAFRRR" */, 6);
+            _CHKIN_core(__text + 24224 /* "DAFRRR" */, 6);
         }
 
         //
         // Before proceeding any further, check that the DAF associated
         // with HANDLE is available for write access.
         //
-        DAFSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DAFSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 24224 /* "DAFRRR" */, 6);
+            _CHKOUT_core(__text + 24224 /* "DAFRRR" */, 6);
             return;
         }
 
@@ -320,7 +320,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 24224 /* "DAFRRR" */, 6);
+            _CHKOUT_core(__text + 24224 /* "DAFRRR" */, 6);
             return;
         }
 
@@ -332,7 +332,7 @@ public unsafe partial class SpiceLib
 
         if (remove < 1)
         {
-            _CHKOUT_core(_text + 24224 /* "DAFRRR" */, 6);
+            _CHKOUT_core(__text + 24224 /* "DAFRRR" */, 6);
             return;
         }
 
@@ -376,7 +376,7 @@ public unsafe partial class SpiceLib
             // otherwise, we won't be able to find the summaries again.
             //
             recno = begblk;
-            DAFRDR(handle, &recno, Arg(&_i1, 1), Arg(&_i2, wpr), drec, &found);
+            DAFRDR(handle, &recno, Arg(&__i1, 1), Arg(&__i2, wpr), drec, &found);
 
             if ((int)drec[0] > 0)
             {
@@ -399,23 +399,23 @@ public unsafe partial class SpiceLib
                 drec[1] = drec[1] - (double)remove;
             }
 
-            DAFWDR(handle, Arg(&_i1, recno - remove), drec);
+            DAFWDR(handle, Arg(&__i1, recno - remove), drec);
 
             //
             // Then the name record.
             //
             recno = begblk + 1;
             DAFRCR(handle, &recno, crec, 1000);
-            DAFWCR(handle, Arg(&_i1, recno - remove), crec, 1000);
+            DAFWCR(handle, Arg(&__i1, recno - remove), crec, 1000);
 
             //
             // Finally, the data records.
             //
-            int _last1 = endblk;
-            for (recno = begblk + 2; recno <= _last1; recno += 1)
+            int __last1 = endblk;
+            for (recno = begblk + 2; recno <= __last1; recno += 1)
             {
-                DAFRDR(handle, &recno, Arg(&_i1, 1), Arg(&_i2, wpr), drec, &found);
-                DAFWDR(handle, Arg(&_i1, recno - remove), drec);
+                DAFRDR(handle, &recno, Arg(&__i1, 1), Arg(&__i2, wpr), drec, &found);
+                DAFWDR(handle, Arg(&__i1, recno - remove), drec);
             }
 
             //
@@ -455,7 +455,7 @@ public unsafe partial class SpiceLib
             DAFFNA(&found);
         }
 
-        _CHKOUT_core(_text + 24224 /* "DAFRRR" */, 6);
+        _CHKOUT_core(__text + 24224 /* "DAFRRR" */, 6);
         return;
     }
 
@@ -463,14 +463,14 @@ public unsafe partial class SpiceLib
     private void _DAFRRR_scoped(int* handle, int* resv)
     {
         // DAFRRR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFRRR_core(handle, resv);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSPKAS0()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(24);
-        int* first = (int*)(_state + 8);
-        byte* prvcor = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(24);
+        int* first = (int*)(__state + 8);
+        byte* prvcor = __state + 0;
         first[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        _state_ZZSPKAS0 = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        _state_ZZSPKAS0 = __state;
+        return __state;
     }
 
     // $Procedure ZZSPKAS0 ( SPK, apparent state )
@@ -652,29 +652,29 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSPKAS0;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSPKAS0;
+        if (__state == null)
         {
-            _state = _load_ZZSPKAS0();
+            __state = _load_ZZSPKAS0();
         }
-        byte* prvcor = _state + 0;
-        int* first = (int*)(_state + 8);
-        int* uselt = (int*)(_state + 12);
-        int* usestl = (int*)(_state + 16);
-        int* xmit = (int*)(_state + 20);
-        byte* _locals = _region.Start + 124960;
+        byte* prvcor = __state + 0;
+        int* first = (int*)(__state + 8);
+        int* uselt = (int*)(__state + 12);
+        int* usestl = (int*)(__state + 16);
+        int* xmit = (int*)(__state + 20);
+        byte* __locals = _region.Start + 124960;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        double* corpos = (double*)_locals;
-        double* corvel = (double*)(_locals + 24);
-        double* dpcorr = (double*)(_locals + 48);
-        double* pcorr = (double*)(_locals + 72);
+        double* corpos = (double*)__locals;
+        double* corvel = (double*)(__locals + 24);
+        double* dpcorr = (double*)(__locals + 48);
+        double* pcorr = (double*)(__locals + 72);
         int refid = 0;
-        int* attblk = (int*)(_locals + 96);
+        int* attblk = (int*)(__locals + 96);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         int uselt_value = *uselt;
@@ -691,7 +691,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+        _CHKIN_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
 
         if (first_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -703,7 +703,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+                _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
                 *first = first_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
@@ -736,10 +736,10 @@ public unsafe partial class SpiceLib
 
             if (usestl_value != 0 && (!(uselt_value != 0)))
             {
-                SETMSG(_text + 243568 /* "Aberration correction flag # calls for stellar aberration but not light time corrections. This combination is not expected." */, 123);
-                _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+                SETMSG(__text + 243568 /* "Aberration correction flag # calls for stellar aberration but not light time corrections. This combination is not expected." */, 123);
+                _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
                 *first = first_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
@@ -747,10 +747,10 @@ public unsafe partial class SpiceLib
             }
             else if (attblk[5] != 0)
             {
-                SETMSG(_text + 243696 /* "Aberration correction flag # calls for relativistic light time correction." */, 74);
-                _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+                SETMSG(__text + 243696 /* "Aberration correction flag # calls for relativistic light time correction." */, 74);
+                _ERRCH_core(__text + 992 /* "#" */, 1, abcorr, abcorr_len);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
                 *first = first_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
@@ -767,10 +767,10 @@ public unsafe partial class SpiceLib
 
         if (refid == 0)
         {
-            SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+            SETMSG(__text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 110056 /* "SPICE(BADFRAME)" */, 15);
+            _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
             *first = first_value;
             *uselt = uselt_value;
             *usestl = usestl_value;
@@ -785,7 +785,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+            _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
             *first = first_value;
             *uselt = uselt_value;
             *usestl = usestl_value;
@@ -798,7 +798,7 @@ public unsafe partial class SpiceLib
         //
         if (!(usestl_value != 0))
         {
-            _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+            _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
             *first = first_value;
             *uselt = uselt_value;
             *usestl = usestl_value;
@@ -824,7 +824,7 @@ public unsafe partial class SpiceLib
         VADD(dpcorr, &starg[3], corvel);
         VEQU(corvel, &starg[3]);
 
-        _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
+        _CHKOUT_core(__text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
         *first = first_value;
         *uselt = uselt_value;
         *usestl = usestl_value;
@@ -835,14 +835,14 @@ public unsafe partial class SpiceLib
     private void _ZZSPKAS0_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* accobs, double* starg, double* lt, double* dlt)
     {
         // ZZSPKAS0 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKAS0_core(targ, et, @ref, ref_len, abcorr, abcorr_len, stobs, accobs, starg, lt, dlt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

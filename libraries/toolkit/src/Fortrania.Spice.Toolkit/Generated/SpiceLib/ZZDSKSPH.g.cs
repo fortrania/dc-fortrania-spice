@@ -33,20 +33,20 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDSKSPH()
     {
-        byte* _state = _stateMemory.Allocate(440);
-        int* ctr = (int*)(_state + 16);
-        int* first = (int*)(_state + 436);
-        int* prvnls = (int*)(_state + 432);
-        double* svmaxr = (double*)(_state + 0);
-        double* svminr = (double*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(440);
+        int* ctr = (int*)(__state + 16);
+        int* first = (int*)(__state + 436);
+        int* prvnls = (int*)(__state + 432);
+        double* svmaxr = (double*)(__state + 0);
+        double* svminr = (double*)(__state + 8);
         ctr[0] = -1;
         ctr[1] = -1;
         first[0] = 1;
         prvnls[0] = -1;
         svmaxr[0] = -1.0;
         svminr[0] = -1.0;
-        _state_ZZDSKSPH = _state;
-        return _state;
+        _state_ZZDSKSPH = __state;
+        return __state;
     }
 
     private static bool _ZZDSKSPH_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
@@ -296,35 +296,35 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
-        byte* _state = _state_ZZDSKSPH;
-        if (_state == null)
+        byte* __state = _state_ZZDSKSPH;
+        if (__state == null)
         {
-            _state = _load_ZZDSKSPH();
+            __state = _load_ZZDSKSPH();
         }
-        double* svmaxr = (double*)(_state + 0);
-        double* svminr = (double*)(_state + 8);
-        int* ctr = (int*)(_state + 16);
-        int* prvbod = (int*)(_state + 24);
-        int* prvfid = (int*)(_state + 28);
-        int* prvlst = (int*)(_state + 32);
-        int* prvnls = (int*)(_state + 432);
-        int* first = (int*)(_state + 436);
-        byte* _locals = _region.Start + 105112;
+        double* svmaxr = (double*)(__state + 0);
+        double* svminr = (double*)(__state + 8);
+        int* ctr = (int*)(__state + 16);
+        int* prvbod = (int*)(__state + 24);
+        int* prvfid = (int*)(__state + 28);
+        int* prvlst = (int*)(__state + 32);
+        int* prvnls = (int*)(__state + 432);
+        int* first = (int*)(__state + 436);
+        byte* __locals = _region.Start + 105112;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2144];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals + 272;
-        byte* frname = _locals + 2112;
-        double* boxctr = (double*)_locals;
+        byte* errmsg = __locals + 272;
+        byte* frname = __locals + 2112;
+        double* boxctr = (double*)__locals;
         double boxrad = 0;
         double ctrmnr = 0;
-        double* dskdsc = (double*)(_locals + 24);
+        double* dskdsc = (double*)(__locals + 24);
         double f = 0;
         double lt = 0;
         double lx = 0;
@@ -334,13 +334,13 @@ public unsafe partial class SpiceLib
         double midtim = 0;
         double minr = 0;
         double offmag = 0;
-        double* offset = (double*)(_locals + 216);
+        double* offset = (double*)(__locals + 216);
         double re = 0;
         double rp = 0;
         double sgmaxr = 0;
         double sgminr = 0;
         int corsys = 0;
-        int* dladsc = (int*)(_locals + 240);
+        int* dladsc = (int*)(__locals + 240);
         int framid = 0;
         int frcent = 0;
         int frclid = 0;
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
         int same = 0;
         int segfnd = 0;
         int update = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bodyid_value = *bodyid;
         int nsurf_value = *nsurf;
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+        _CHKIN_core(__text + 166080 /* "ZZDSKSPH" */, 8);
 
         if (*first != 0)
         {
@@ -377,11 +377,11 @@ public unsafe partial class SpiceLib
         //
         if (nsurf_value < 0)
         {
-            SETMSG(_text + 166096 /* "NSURF must be non-negative but was #." */, 37);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nsurf);
+            SETMSG(__text + 166096 /* "NSURF must be non-negative but was #." */, 37);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nsurf);
             nsurf_value = *nsurf;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
             *prvfid = prvfid_value;
             return;
         }
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                 *prvfid = prvfid_value;
                 return;
             }
@@ -464,7 +464,7 @@ public unsafe partial class SpiceLib
             // surface list.
             //
             prvfid_value = 0;
-            CLEARD(Arg(&_i1, 3), offset);
+            CLEARD(Arg(&__i1, 3), offset);
 
             //
             // Re-initialize MINR and MAXR.
@@ -486,7 +486,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                 *prvfid = prvfid_value;
                 return;
             }
@@ -526,10 +526,10 @@ public unsafe partial class SpiceLib
 
                         if (!(found != 0))
                         {
-                            SETMSG(_text + 166136 /* "No frame specification was found for frame ID #." */, 48);
-                            _ERRINT_core(_text + 992 /* "#" */, 1, &framid);
-                            SIGERR(_text + 166192 /* "SPICE(NOFRAMEDATA)" */, 18);
-                            _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                            SETMSG(__text + 166136 /* "No frame specification was found for frame ID #." */, 48);
+                            _ERRINT_core(__text + 992 /* "#" */, 1, &framid);
+                            SIGERR(__text + 166192 /* "SPICE(NOFRAMEDATA)" */, 18);
+                            _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                             *prvfid = prvfid_value;
                             return;
                         }
@@ -548,17 +548,17 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                                _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                                 *prvfid = prvfid_value;
                                 return;
                             }
 
-                            if (IsEqual(frname, 32, _text + 488 /* " " */, 1))
+                            if (IsEqual(frname, 32, __text + 488 /* " " */, 1))
                             {
-                                SETMSG(_text + 166216 /* "No frame name was found for frame ID #." */, 39);
-                                _ERRINT_core(_text + 992 /* "#" */, 1, &framid);
-                                SIGERR(_text + 166256 /* "SPICE(FRAMENAMENOTFOUND)" */, 24);
-                                _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                                SETMSG(__text + 166216 /* "No frame name was found for frame ID #." */, 39);
+                                _ERRINT_core(__text + 992 /* "#" */, 1, &framid);
+                                SIGERR(__text + 166256 /* "SPICE(FRAMENAMENOTFOUND)" */, 24);
+                                _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                                 *prvfid = prvfid_value;
                                 return;
                             }
@@ -570,7 +570,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                                _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                                 *prvfid = prvfid_value;
                                 return;
                             }
@@ -644,10 +644,10 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        SETMSG(_text + 166288 /* "Coordinate system # is not currently supported." */, 47);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &corsys);
-                        SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                        SETMSG(__text + 166288 /* "Coordinate system # is not currently supported." */, 47);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &corsys);
+                        SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                        _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                         *prvfid = prvfid_value;
                         return;
                     }
@@ -709,7 +709,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+                    _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
                     *prvfid = prvfid_value;
                     return;
                 }
@@ -735,27 +735,27 @@ public unsafe partial class SpiceLib
             //
             if (nsurf_value == 0)
             {
-                Assign(errmsg, 1840, _text + 166336 /* "No segments were found matching the body ID #." */, 46);
+                Assign(errmsg, 1840, __text + 166336 /* "No segments were found matching the body ID #." */, 46);
             }
             else
             {
-                Assign(errmsg, 1840, _text + 166384 /* "No segments were found matching the body ID # and the surface list <@>." */, 71);
+                Assign(errmsg, 1840, __text + 166384 /* "No segments were found matching the body ID # and the surface list <@>." */, 71);
 
-                int _last1 = nsurf_value - 1;
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = nsurf_value - 1;
+                for (i = 1; i <= __last1; i += 1)
                 {
-                    REPMC(errmsg, 1840, _text + 76384 /* "@" */, 1, _text + 166456 /* "*, @" */, 4, errmsg, 1840);
-                    _REPMI_core(errmsg, 1840, _text + 600 /* "*" */, 1, &srflst[i - 1], errmsg, 1840);
+                    REPMC(errmsg, 1840, __text + 76384 /* "@" */, 1, __text + 166456 /* "*, @" */, 4, errmsg, 1840);
+                    _REPMI_core(errmsg, 1840, __text + 600 /* "*" */, 1, &srflst[i - 1], errmsg, 1840);
                 }
 
-                _REPMI_core(errmsg, 1840, _text + 76384 /* "@" */, 1, &srflst[nsurf_value - 1], errmsg, 1840);
+                _REPMI_core(errmsg, 1840, __text + 76384 /* "@" */, 1, &srflst[nsurf_value - 1], errmsg, 1840);
             }
 
             SETMSG(errmsg, 1840);
-            _ERRINT_core(_text + 992 /* "#" */, 1, bodyid);
+            _ERRINT_core(__text + 992 /* "#" */, 1, bodyid);
             bodyid_value = *bodyid;
-            SIGERR(_text + 166464 /* "SPICE(DSKDATANOTFOUND)" */, 22);
-            _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+            SIGERR(__text + 166464 /* "SPICE(DSKDATANOTFOUND)" */, 22);
+            _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
             *prvfid = prvfid_value;
             return;
         }
@@ -777,7 +777,7 @@ public unsafe partial class SpiceLib
             *minrad = *svminr;
         }
 
-        _CHKOUT_core(_text + 166080 /* "ZZDSKSPH" */, 8);
+        _CHKOUT_core(__text + 166080 /* "ZZDSKSPH" */, 8);
         *prvfid = prvfid_value;
         return;
     }
@@ -786,14 +786,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKSPH_scoped(int* bodyid, int* nsurf, int* srflst, double* minrad, double* maxrad)
     {
         // ZZDSKSPH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKSPH_core(bodyid, nsurf, srflst, minrad, maxrad);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

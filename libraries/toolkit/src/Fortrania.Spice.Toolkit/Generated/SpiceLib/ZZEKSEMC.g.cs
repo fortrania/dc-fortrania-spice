@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKSEMC()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(128);
-        byte* typstr = _state + 0;
-        Assign(typstr, 32, _text + 188000 /* "CHARACTER" */, 9);
-        Assign(typstr + 32, 32, _text + 187976 /* "DOUBLE PRECISION" */, 16);
-        Assign(typstr + 64, 32, _text + 187968 /* "INTEGER" */, 7);
-        Assign(typstr + 96, 32, _text + 18352 /* "TIME" */, 4);
-        _state_ZZEKSEMC = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(128);
+        byte* typstr = __state + 0;
+        Assign(typstr, 32, __text + 188000 /* "CHARACTER" */, 9);
+        Assign(typstr + 32, 32, __text + 187976 /* "DOUBLE PRECISION" */, 16);
+        Assign(typstr + 64, 32, __text + 187968 /* "INTEGER" */, 7);
+        Assign(typstr + 96, 32, __text + 18352 /* "TIME" */, 4);
+        _state_ZZEKSEMC = __state;
+        return __state;
     }
 
     // $Procedure  ZZEKSEMC ( Private: EK, semantically check encoded query )
@@ -256,7 +256,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int eqvbas = 19;
         const int eqvdsz = 6;
@@ -283,24 +283,24 @@ public unsafe partial class SpiceLib
         const int eqodsz = 13;
         const int eqocol = 7;
         const int itrue = 1;
-        byte* _state = _state_ZZEKSEMC;
-        if (_state == null)
+        byte* __state = _state_ZZEKSEMC;
+        if (__state == null)
         {
-            _state = _load_ZZEKSEMC();
+            __state = _load_ZZEKSEMC();
         }
-        byte* typstr = _state + 0;
-        byte* _locals = _region.Start + 131152;
+        byte* typstr = __state + 0;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[328];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[328];
+            __locals = __onStack;
         }
-        byte* alias = _locals + 40;
-        byte* colnam = _locals + 104;
-        byte* lhstab = _locals + 136;
-        byte* ordtab = _locals + 200;
-        byte* rhstab = _locals + 264;
-        int* attdsc = (int*)_locals;
+        byte* alias = __locals + 40;
+        byte* colnam = __locals + 104;
+        byte* lhstab = __locals + 136;
+        byte* ordtab = __locals + 200;
+        byte* rhstab = __locals + 264;
+        int* attdsc = (int*)__locals;
         int @base = 0;
         int cnstyp = 0;
         int colidx = 0;
@@ -308,8 +308,8 @@ public unsafe partial class SpiceLib
         int irsolv = 0;
         int lhssiz = 0;
         int lhstyp = 0;
-        int* lxb = (int*)(_locals + 24);
-        int* lxe = (int*)(_locals + 32);
+        int* lxb = (int*)(__locals + 24);
+        int* lxe = (int*)(__locals + 32);
         int ncnj = 0;
         int ncns = 0;
         int nord = 0;
@@ -321,16 +321,16 @@ public unsafe partial class SpiceLib
         int trsolv = 0;
         int likeop = 0;
         int nulval = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
         //
         *error = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         *errptr = 0;
 
-        ZZEKREQI(eqryi, _text + 183568 /* "NAMES_RESOLVED" */, 14, &irsolv);
+        ZZEKREQI(eqryi, __text + 183568 /* "NAMES_RESOLVED" */, 14, &irsolv);
 
         if (FAILED())
         {
@@ -339,14 +339,14 @@ public unsafe partial class SpiceLib
 
         if (irsolv == ifalse)
         {
-            _CHKIN_core(_text + 193088 /* "ZZEKSEMC" */, 8);
-            SETMSG(_text + 193104 /* "Encoded query has not had names resolved." */, 41);
-            SIGERR(_text + 193152 /* "SPICE(UNRESOLVEDNAMES)" */, 22);
-            _CHKOUT_core(_text + 193088 /* "ZZEKSEMC" */, 8);
+            _CHKIN_core(__text + 193088 /* "ZZEKSEMC" */, 8);
+            SETMSG(__text + 193104 /* "Encoded query has not had names resolved." */, 41);
+            SIGERR(__text + 193152 /* "SPICE(UNRESOLVEDNAMES)" */, 22);
+            _CHKOUT_core(__text + 193088 /* "ZZEKSEMC" */, 8);
             return;
         }
 
-        ZZEKREQI(eqryi, _text + 190816 /* "TIMES_RESOLVED" */, 14, &trsolv);
+        ZZEKREQI(eqryi, __text + 190816 /* "TIMES_RESOLVED" */, 14, &trsolv);
 
         if (FAILED())
         {
@@ -355,26 +355,26 @@ public unsafe partial class SpiceLib
 
         if (trsolv == ifalse)
         {
-            _CHKIN_core(_text + 193088 /* "ZZEKSEMC" */, 8);
-            SETMSG(_text + 193176 /* "Encoded query has not had time values resolved." */, 47);
-            SIGERR(_text + 193224 /* "SPICE(UNRESOLVEDTIMES)" */, 22);
-            _CHKOUT_core(_text + 193088 /* "ZZEKSEMC" */, 8);
+            _CHKIN_core(__text + 193088 /* "ZZEKSEMC" */, 8);
+            SETMSG(__text + 193176 /* "Encoded query has not had time values resolved." */, 47);
+            SIGERR(__text + 193224 /* "SPICE(UNRESOLVEDTIMES)" */, 22);
+            _CHKOUT_core(__text + 193088 /* "ZZEKSEMC" */, 8);
             return;
         }
 
         //
         // Get the important counts from the query.
         //
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, &ntab);
-        ZZEKREQI(eqryi, _text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
-        ZZEKREQI(eqryi, _text + 52256 /* "NUM_CONJUNCTIONS" */, 16, &ncnj);
-        ZZEKREQI(eqryi, _text + 52208 /* "NUM_ORDERBY_COLS" */, 16, &nord);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, &ntab);
+        ZZEKREQI(eqryi, __text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
+        ZZEKREQI(eqryi, __text + 52256 /* "NUM_CONJUNCTIONS" */, 16, &ncnj);
+        ZZEKREQI(eqryi, __text + 52208 /* "NUM_ORDERBY_COLS" */, 16, &nord);
 
         //
         // Perform semantic checks applicable to constraints.
         //
-        int _last1 = ncns;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncns;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Calculate the base address of the constraint.
@@ -410,9 +410,9 @@ public unsafe partial class SpiceLib
             if (lhssiz != 1)
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 193248 /* "Non-scalar column <#> having size # found in query constraint." */, 62);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[1] - lxb[0] + 1, errmsg, errmsg_len);
-                _REPMI_core(errmsg, errmsg_len, _text + 992 /* "#" */, 1, &lhssiz, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 193248 /* "Non-scalar column <#> having size # found in query constraint." */, 62);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[1] - lxb[0] + 1, errmsg, errmsg_len);
+                _REPMI_core(errmsg, errmsg_len, __text + 992 /* "#" */, 1, &lhssiz, errmsg, errmsg_len);
 
                 *errptr = lxb[0];
                 return;
@@ -439,10 +439,10 @@ public unsafe partial class SpiceLib
             if (likeop != 0 && (lhstyp != chr))
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 193312 /* "LIKE and NOT LIKE operators may be used only with character columns.  Column <#> has type #." */, 92);
+                Assign(errmsg, errmsg_len, __text + 193312 /* "LIKE and NOT LIKE operators may be used only with character columns.  Column <#> has type #." */, 92);
 
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[0] - lxb[0] + 1, errmsg, errmsg_len);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, typstr + (lhstyp - 1) * 32, 32, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[0] - lxb[0] + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, typstr + (lhstyp - 1) * 32, 32, errmsg, errmsg_len);
 
                 *errptr = lxb[0];
                 return;
@@ -473,9 +473,9 @@ public unsafe partial class SpiceLib
                 if (rhssiz != 1)
                 {
                     *error = 1;
-                    Assign(errmsg, errmsg_len, _text + 193248 /* "Non-scalar column <#> having size # found in query constraint." */, 62);
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[1] - lxb[0] + 1, errmsg, errmsg_len);
-                    _REPMI_core(errmsg, errmsg_len, _text + 992 /* "#" */, 1, &rhssiz, errmsg, errmsg_len);
+                    Assign(errmsg, errmsg_len, __text + 193248 /* "Non-scalar column <#> having size # found in query constraint." */, 62);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[1] - lxb[0] + 1, errmsg, errmsg_len);
+                    _REPMI_core(errmsg, errmsg_len, __text + 992 /* "#" */, 1, &rhssiz, errmsg, errmsg_len);
 
                     *errptr = lxb[1];
                     return;
@@ -493,12 +493,12 @@ public unsafe partial class SpiceLib
                     if ((lhstyp == time) || (lhstyp == chr) || (rhstyp == time) || (rhstyp == chr))
                     {
                         *error = 1;
-                        Assign(errmsg, errmsg_len, _text + 193408 /* "Data type mismatch: column <#> has data type #; column <#> has data type #." */, 75);
+                        Assign(errmsg, errmsg_len, __text + 193408 /* "Data type mismatch: column <#> has data type #; column <#> has data type #." */, 75);
 
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[0] - lxb[0] + 1, errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, typstr + (lhstyp - 1) * 32, 32, errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[1] - 1, lxe[1] - lxb[1] + 1, errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, typstr + (rhstyp - 1) * 32, 32, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[0] - lxb[0] + 1, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, typstr + (lhstyp - 1) * 32, 32, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[1] - 1, lxe[1] - lxb[1] + 1, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, typstr + (rhstyp - 1) * 32, 32, errmsg, errmsg_len);
 
                         *errptr = lxb[1];
                         return;
@@ -533,12 +533,12 @@ public unsafe partial class SpiceLib
                     if ((lhstyp == time) || (lhstyp == chr) || (rhstyp == time) || (rhstyp == chr))
                     {
                         *error = 1;
-                        Assign(errmsg, errmsg_len, _text + 193488 /* "Data type mismatch: column <#> has data type #; value <#> has data type #." */, 74);
+                        Assign(errmsg, errmsg_len, __text + 193488 /* "Data type mismatch: column <#> has data type #; value <#> has data type #." */, 74);
 
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[0] - lxb[0] + 1, errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, typstr + (lhstyp - 1) * 32, 32, errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[1] - 1, lxe[1] - lxb[1] + 1, errmsg, errmsg_len);
-                        REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, typstr + (rhstyp - 1) * 32, 32, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[0] - lxb[0] + 1, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, typstr + (lhstyp - 1) * 32, 32, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[1] - 1, lxe[1] - lxb[1] + 1, errmsg, errmsg_len);
+                        REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, typstr + (rhstyp - 1) * 32, 32, errmsg, errmsg_len);
 
                         *errptr = lxb[1];
                         return;
@@ -555,8 +555,8 @@ public unsafe partial class SpiceLib
         // Now check the order-by columns, if any are present.  These
         // columns must have scalar type.
         //
-        int _last2 = nord;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nord;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Get the query column descriptor for the Ith order-by column.
@@ -579,9 +579,9 @@ public unsafe partial class SpiceLib
             if (attdsc[3] != 1)
             {
                 *error = 1;
-                Assign(errmsg, errmsg_len, _text + 193568 /* "Non-scalar column <#> having size # found in order-by column." */, 61);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[1] - lxb[0] + 1, errmsg, errmsg_len);
-                _REPMI_core(errmsg, errmsg_len, _text + 992 /* "#" */, 1, &attdsc[3], errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 193568 /* "Non-scalar column <#> having size # found in order-by column." */, 61);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb[0] - 1, lxe[1] - lxb[0] + 1, errmsg, errmsg_len);
+                _REPMI_core(errmsg, errmsg_len, __text + 992 /* "#" */, 1, &attdsc[3], errmsg, errmsg_len);
 
                 *errptr = lxb[0];
                 return;
@@ -591,7 +591,7 @@ public unsafe partial class SpiceLib
         //
         // Indicate completion of semantic checking.
         //
-        ZZEKWEQI(_text + 187000 /* "SEM_CHECKED" */, 11, Arg(&_i1, itrue), eqryi);
+        ZZEKWEQI(__text + 187000 /* "SEM_CHECKED" */, 11, Arg(&__i1, itrue), eqryi);
 
         return;
     }
@@ -600,14 +600,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKSEMC_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKSEMC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKSEMC_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

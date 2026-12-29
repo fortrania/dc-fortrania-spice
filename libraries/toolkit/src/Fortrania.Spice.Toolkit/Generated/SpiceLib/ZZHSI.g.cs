@@ -436,7 +436,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -447,14 +447,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 215920 /* "ZZHSI" */, 5);
+            CHKIN(__text + 215920 /* "ZZHSI" */, 5);
         }
 
         //
         // Signal bogus entry error and check out.
         //
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 215920 /* "ZZHSI" */, 5);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 215920 /* "ZZHSI" */, 5);
 
         return;
     }
@@ -462,9 +462,9 @@ public unsafe partial class SpiceLib
     // $Procedure ZZHSIINI ( Private---Initialize Add-only Integer Hash )
     public void ZZHSIINI(int* hashsz, int* hedlst, int* collst)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int hashsz_value = *hashsz;
 
@@ -601,22 +601,22 @@ public unsafe partial class SpiceLib
         //
         // Standard SPICE error handling.
         //
-        CHKIN(_text + 215928 /* "ZZHSIINI" */, 8);
+        CHKIN(__text + 215928 /* "ZZHSIINI" */, 8);
 
         if (hashsz_value > 0)
         {
             //
             // Wipe out head node pointer list.
             //
-            int _last1 = hashsz_value;
+            int __last1 = hashsz_value;
             /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-            if (_last1 >= LongRun)
+            if (__last1 >= LongRun)
             {
-                i = FillElements(hedlst, _last1, 0);
+                i = FillElements(hedlst, __last1, 0);
             }
             else
             {
-                for (i = 1; i <= _last1; i += 1)
+                for (i = 1; i <= __last1; i += 1)
                 {
                     hedlst[i - 1] = 0;
                 }
@@ -633,16 +633,16 @@ public unsafe partial class SpiceLib
         // The requested number of nodes must be valid. ZZHASHI will check
         // that.
         //
-        i = ZZHASHI(Arg(&_i1, 1), hashsz);
+        i = ZZHASHI(Arg(&__i1, 1), hashsz);
         hashsz_value = *hashsz;
 
         if (FAILED())
         {
-            CHKOUT(_text + 215928 /* "ZZHSIINI" */, 8);
+            CHKOUT(__text + 215928 /* "ZZHSIINI" */, 8);
             return;
         }
 
-        CHKOUT(_text + 215928 /* "ZZHSIINI" */, 8);
+        CHKOUT(__text + 215928 /* "ZZHSIINI" */, 8);
 
         return;
     }
@@ -650,7 +650,7 @@ public unsafe partial class SpiceLib
     // $Procedure ZZHSIADD ( Private---Add an Item to Add-only Integer Hash )
     public void ZZHSIADD(int* hedlst, int* collst, int* items, int* item, int* itemat, int* @new)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int lookat = 0;
         int node = 0;
         int full = 0;
@@ -816,11 +816,11 @@ public unsafe partial class SpiceLib
         //
         if (collst[5] < 1)
         {
-            CHKIN(_text + 215944 /* "ZZHSIADD" */, 8);
-            SETMSG(_text + 215960 /* "Uninitialized hash. Size was #." */, 31);
-            ERRINT(_text + 992 /* "#" */, 1, &collst[5]);
-            SIGERR(_text + 215992 /* "SPICE(UNINITIALIZEDHASH)" */, 24);
-            CHKOUT(_text + 215944 /* "ZZHSIADD" */, 8);
+            CHKIN(__text + 215944 /* "ZZHSIADD" */, 8);
+            SETMSG(__text + 215960 /* "Uninitialized hash. Size was #." */, 31);
+            ERRINT(__text + 992 /* "#" */, 1, &collst[5]);
+            SIGERR(__text + 215992 /* "SPICE(UNINITIALIZEDHASH)" */, 24);
+            CHKOUT(__text + 215944 /* "ZZHSIADD" */, 8);
             *itemat = itemat_value;
             return;
         }
@@ -945,12 +945,12 @@ public unsafe partial class SpiceLib
         //
         if (full != 0 && !(lfound != 0))
         {
-            CHKIN(_text + 215944 /* "ZZHSIADD" */, 8);
+            CHKIN(__text + 215944 /* "ZZHSIADD" */, 8);
 
-            SETMSG(_text + 215632 /* "The hash has no room for any more items." */, 40);
-            SIGERR(_text + 215680 /* "SPICE(HASHISFULL)" */, 17);
+            SETMSG(__text + 215632 /* "The hash has no room for any more items." */, 40);
+            SIGERR(__text + 215680 /* "SPICE(HASHISFULL)" */, 17);
 
-            CHKOUT(_text + 215944 /* "ZZHSIADD" */, 8);
+            CHKOUT(__text + 215944 /* "ZZHSIADD" */, 8);
             *itemat = itemat_value;
             return;
         }
@@ -962,7 +962,7 @@ public unsafe partial class SpiceLib
     // $Procedure ZZHSICHK ( Private---Find an Item in Add-only Integer Hash )
     public void ZZHSICHK(int* hedlst, int* collst, int* items, int* item, int* itemat)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int lookat = 0;
         int node = 0;
         int lfound = 0;
@@ -1112,11 +1112,11 @@ public unsafe partial class SpiceLib
         //
         if (collst[5] < 1)
         {
-            CHKIN(_text + 216024 /* "ZZHSICHK" */, 8);
-            SETMSG(_text + 215960 /* "Uninitialized hash. Size was #." */, 31);
-            ERRINT(_text + 992 /* "#" */, 1, &collst[5]);
-            SIGERR(_text + 215992 /* "SPICE(UNINITIALIZEDHASH)" */, 24);
-            CHKOUT(_text + 216024 /* "ZZHSICHK" */, 8);
+            CHKIN(__text + 216024 /* "ZZHSICHK" */, 8);
+            SETMSG(__text + 215960 /* "Uninitialized hash. Size was #." */, 31);
+            ERRINT(__text + 992 /* "#" */, 1, &collst[5]);
+            SIGERR(__text + 215992 /* "SPICE(UNINITIALIZEDHASH)" */, 24);
+            CHKOUT(__text + 216024 /* "ZZHSICHK" */, 8);
             return;
         }
 
@@ -1285,7 +1285,7 @@ public unsafe partial class SpiceLib
     // $Procedure ZZHSIINF ( Private---Get Information about Add-only Hash )
     public void ZZHSIINF(int* hedlst, int* collst, int* items, byte* param, int param_len, int* avail)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int lookat = 0;
         int node = 0;
@@ -1424,19 +1424,19 @@ public unsafe partial class SpiceLib
         //
         // Get the hash size.
         //
-        if (IsEqual(param, param_len, _text + 215704 /* "HASH SIZE" */, 9))
+        if (IsEqual(param, param_len, __text + 215704 /* "HASH SIZE" */, 9))
         {
             avail_value = collst[5];
         }
-        else if (IsEqual(param, param_len, _text + 215720 /* "USED HEADNODE COUNT" */, 19))
+        else if (IsEqual(param, param_len, __text + 215720 /* "USED HEADNODE COUNT" */, 19))
         {
             //
             // Get the count of used nodes in the head list.
             //
 
             avail_value = 0;
-            int _last1 = collst[5];
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = collst[5];
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (hedlst[i - 1] != 0)
                 {
@@ -1444,15 +1444,15 @@ public unsafe partial class SpiceLib
                 }
             }
         }
-        else if (IsEqual(param, param_len, _text + 215744 /* "UNUSED HEADNODE COUNT" */, 21))
+        else if (IsEqual(param, param_len, __text + 215744 /* "UNUSED HEADNODE COUNT" */, 21))
         {
             //
             // Get the count of unused nodes in the head list.
             //
 
             avail_value = 0;
-            int _last2 = collst[5];
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = collst[5];
+            for (i = 1; i <= __last2; i += 1)
             {
                 if (hedlst[i - 1] == 0)
                 {
@@ -1460,7 +1460,7 @@ public unsafe partial class SpiceLib
                 }
             }
         }
-        else if (IsEqual(param, param_len, _text + 215768 /* "USED ITEM COUNT" */, 15))
+        else if (IsEqual(param, param_len, __text + 215768 /* "USED ITEM COUNT" */, 15))
         {
             //
             // Get the count of used slots in the item list.
@@ -1468,7 +1468,7 @@ public unsafe partial class SpiceLib
 
             avail_value = collst[4] - 1;
         }
-        else if (IsEqual(param, param_len, _text + 215784 /* "UNUSED ITEM COUNT" */, 17))
+        else if (IsEqual(param, param_len, __text + 215784 /* "UNUSED ITEM COUNT" */, 17))
         {
             //
             // Get the count of unused slots in the item list.
@@ -1476,15 +1476,15 @@ public unsafe partial class SpiceLib
 
             avail_value = collst[5] - collst[4] + 1;
         }
-        else if (IsEqual(param, param_len, _text + 215808 /* "LONGEST LIST SIZE" */, 17))
+        else if (IsEqual(param, param_len, __text + 215808 /* "LONGEST LIST SIZE" */, 17))
         {
             //
             // Get the size of the longest item list for any hash value.
             //
 
             avail_value = 0;
-            int _last3 = collst[5];
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = collst[5];
+            for (i = 1; i <= __last3; i += 1)
             {
                 node = hedlst[i - 1];
                 lookat = 0;
@@ -1504,11 +1504,11 @@ public unsafe partial class SpiceLib
 
             avail_value = 0;
 
-            CHKIN(_text + 216040 /* "ZZHSIINF" */, 8);
-            SETMSG(_text + 215848 /* "Parameter '#' is not recognized." */, 32);
-            ERRCH(_text + 992 /* "#" */, 1, param, param_len);
-            SIGERR(_text + 215888 /* "SPICE(ITEMNOTRECOGNIZED)" */, 24);
-            CHKOUT(_text + 216040 /* "ZZHSIINF" */, 8);
+            CHKIN(__text + 216040 /* "ZZHSIINF" */, 8);
+            SETMSG(__text + 215848 /* "Parameter '#' is not recognized." */, 32);
+            ERRCH(__text + 992 /* "#" */, 1, param, param_len);
+            SIGERR(__text + 215888 /* "SPICE(ITEMNOTRECOGNIZED)" */, 24);
+            CHKOUT(__text + 216040 /* "ZZHSIINF" */, 8);
         }
 
         *avail = avail_value;

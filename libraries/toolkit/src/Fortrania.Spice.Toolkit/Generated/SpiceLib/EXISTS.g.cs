@@ -278,7 +278,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int exists = 0;
         int iostat = 0;
         int r = 0;
@@ -294,7 +294,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 56696 /* "EXISTS" */, 6);
+            CHKIN(__text + 56696 /* "EXISTS" */, 6);
         }
 
         //
@@ -305,12 +305,12 @@ public unsafe partial class SpiceLib
         //
         // First we test to see if the filename is blank.
         //
-        if (IsEqual(fname, fname_len, _text + 488 /* " " */, 1))
+        if (IsEqual(fname, fname_len, __text + 488 /* " " */, 1))
         {
             exists = 0;
-            SETMSG(_text + 28824 /* "The file name is blank. " */, 24);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 56696 /* "EXISTS" */, 6);
+            SETMSG(__text + 28824 /* "The file name is blank. " */, 24);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 56696 /* "EXISTS" */, 6);
             return exists != 0;
         }
 
@@ -324,10 +324,10 @@ public unsafe partial class SpiceLib
         if (iostat != 0)
         {
             exists = 0;
-            SETMSG(_text + 56704 /* "Value of IOSTAT was *." */, 22);
-            ERRINT(_text + 600 /* "*" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 56696 /* "EXISTS" */, 6);
+            SETMSG(__text + 56704 /* "Value of IOSTAT was *." */, 22);
+            ERRINT(__text + 600 /* "*" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 56696 /* "EXISTS" */, 6);
             return exists != 0;
         }
 
@@ -336,7 +336,7 @@ public unsafe partial class SpiceLib
         //
         exists = myexst != 0 ? 1 : 0;
 
-        CHKOUT(_text + 56696 /* "EXISTS" */, 6);
+        CHKOUT(__text + 56696 /* "EXISTS" */, 6);
         return exists != 0;
     }
 }

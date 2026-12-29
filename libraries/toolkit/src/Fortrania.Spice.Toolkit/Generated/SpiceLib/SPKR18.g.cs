@@ -266,7 +266,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ctrlsz = 3;
         const int s18tp0 = 0;
         const int s18ps0 = 12;
@@ -274,15 +274,15 @@ public unsafe partial class SpiceLib
         const int s18ps1 = 6;
         const int maxdeg = 15;
         const int dirsiz = 100;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[872];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[872];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
-        double* contrl = (double*)(_locals + 808);
-        double* dc = (double*)(_locals + 832);
+        double* buffer = (double*)__locals;
+        double* contrl = (double*)(__locals + 808);
+        double* dc = (double*)(__locals + 832);
         int begidx = 0;
         int begin = 0;
         int bufbas = 0;
@@ -293,7 +293,7 @@ public unsafe partial class SpiceLib
         int group = 0;
         int high = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 848);
+        int* ic = (int*)(__locals + 848);
         int last = 0;
         int lsize = 0;
         int low = 0;
@@ -309,8 +309,8 @@ public unsafe partial class SpiceLib
         int timbas = 0;
         int type = 0;
         int wndsiz = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         if (RETURN())
@@ -318,13 +318,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 118272 /* "SPKR18" */, 6);
+        _CHKIN_core(__text + 118272 /* "SPKR18" */, 6);
 
         //
         // Unpack the segment descriptor, and get the start and end addresses
         // of the segment.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         type = ic[3];
         begin = ic[4];
@@ -335,10 +335,10 @@ public unsafe partial class SpiceLib
         //
         if (type != 18)
         {
-            SETMSG(_text + 118280 /* "You are attempting to locate type * data in a type 18 data segment." */, 67);
-            _ERRINT_core(_text + 600 /* "*" */, 1, &type);
-            SIGERR(_text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            SETMSG(__text + 118280 /* "You are attempting to locate type * data in a type 18 data segment." */, 67);
+            _ERRINT_core(__text + 600 /* "*" */, 1, &type);
+            SIGERR(__text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
@@ -348,20 +348,20 @@ public unsafe partial class SpiceLib
         //
         if ((et_value < dc[0]) || (et_value > dc[1]))
         {
-            SETMSG(_text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
-            _ERRDP_core(_text + 992 /* "#" */, 1, et);
+            SETMSG(__text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
+            _ERRDP_core(__text + 992 /* "#" */, 1, et);
             et_value = *et;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[1]);
-            SIGERR(_text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[1]);
+            SIGERR(__text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
         // We'll need the last two items before we can determine which
         // packets make up our output record.
         //
-        DAFGDA(handle, Arg(&_i1, end - ctrlsz + 1), &end, contrl);
+        DAFGDA(handle, Arg(&__i1, end - ctrlsz + 1), &end, contrl);
 
         //
         // Check the FAILED flag just in case HANDLE is not attached to
@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
@@ -380,10 +380,10 @@ public unsafe partial class SpiceLib
 
         if (n < 2)
         {
-            SETMSG(_text + 118352 /* "Packet count # is less than the minimum valid value, which is 2." */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &n);
-            SIGERR(_text + 118424 /* "SPICE(TOOFEWSTATES)" */, 19);
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            SETMSG(__text + 118352 /* "Packet count # is less than the minimum valid value, which is 2." */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &n);
+            SIGERR(__text + 118424 /* "SPICE(TOOFEWSTATES)" */, 19);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
@@ -420,10 +420,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 118448 /* "Unexpected SPK type 18 subtype # found in type 18 segment." */, 58);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            SETMSG(__text + 118448 /* "Unexpected SPK type 18 subtype # found in type 18 segment." */, 58);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
@@ -432,10 +432,10 @@ public unsafe partial class SpiceLib
         //
         if (wndsiz <= 0)
         {
-            SETMSG(_text + 118512 /* "Window size in type 18 segment was #; must be positive." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            SETMSG(__text + 118512 /* "Window size in type 18 segment was #; must be positive." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
@@ -445,20 +445,20 @@ public unsafe partial class SpiceLib
 
             if (wndsiz > maxwnd)
             {
-                SETMSG(_text + 118568 /* "Window size in type 18 segment was #; max allowed value is # for subtype 0 (Hermite, 12-element packets)." */, 105);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &wndsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &maxwnd);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+                SETMSG(__text + 118568 /* "Window size in type 18 segment was #; max allowed value is # for subtype 0 (Hermite, 12-element packets)." */, 105);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &wndsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &maxwnd);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
                 return;
             }
 
             if (ODD(&wndsiz))
             {
-                SETMSG(_text + 118680 /* "Window size in type 18 segment was #; must be even for subtype 0 (Hermite, 12-element packets)." */, 95);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &wndsiz);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+                SETMSG(__text + 118680 /* "Window size in type 18 segment was #; must be even for subtype 0 (Hermite, 12-element packets)." */, 95);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &wndsiz);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
                 return;
             }
         }
@@ -468,28 +468,28 @@ public unsafe partial class SpiceLib
 
             if (wndsiz > maxwnd)
             {
-                SETMSG(_text + 118776 /* "Window size in type 18 segment was #; max allowed value is # for subtype 1 (Lagrange, 6-element packets)." */, 105);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &wndsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &maxwnd);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+                SETMSG(__text + 118776 /* "Window size in type 18 segment was #; max allowed value is # for subtype 1 (Lagrange, 6-element packets)." */, 105);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &wndsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &maxwnd);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
                 return;
             }
 
             if (ODD(&wndsiz))
             {
-                SETMSG(_text + 118888 /* "Window size in type 18 segment was #; must be even for subtype 1 (Lagrange, 6-element packets)." */, 95);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &wndsiz);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+                SETMSG(__text + 118888 /* "Window size in type 18 segment was #; must be even for subtype 1 (Lagrange, 6-element packets)." */, 95);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &wndsiz);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
                 return;
             }
         }
         else
         {
-            SETMSG(_text + 118984 /* "This point should not be reached. Getting here may indicate that the code needs to updated to handle new subtypes." */, 114);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+            SETMSG(__text + 118984 /* "This point should not be reached. Getting here may indicate that the code needs to updated to handle new subtypes." */, 114);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
             return;
         }
 
@@ -524,7 +524,7 @@ public unsafe partial class SpiceLib
             nread = Math.Min(ndir, dirsiz);
             remain = ndir - nread;
 
-            DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+            DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
             while ((buffer[nread - 1] < et_value) && (remain > 0))
             {
@@ -535,7 +535,7 @@ public unsafe partial class SpiceLib
                 //
                 // Note:  NREAD is always > 0 here.
                 //
-                DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
             }
 
             //
@@ -577,14 +577,14 @@ public unsafe partial class SpiceLib
 
         timbas = dirbas - n;
 
-        DAFGDA(handle, Arg(&_i1, timbas + begidx), Arg(&_i2, timbas + endidx), buffer);
+        DAFGDA(handle, Arg(&__i1, timbas + begidx), Arg(&__i2, timbas + endidx), buffer);
 
         //
         // Find two adjacent epochs bounding the request epoch.  The request
         // time cannot be greater than all of epochs in the group, and it
         // cannot precede the first element of the group.
         //
-        i = LSTLTD(et, Arg(&_i1, endidx - begidx + 1), buffer);
+        i = LSTLTD(et, Arg(&__i1, endidx - begidx + 1), buffer);
         et_value = *et;
 
         //
@@ -653,16 +653,16 @@ public unsafe partial class SpiceLib
         //
         // Read the packets.
         //
-        DAFGDA(handle, Arg(&_i1, begin + (first - 1) * packsz), Arg(&_i2, begin + last * packsz - 1), &record[2]);
+        DAFGDA(handle, Arg(&__i1, begin + (first - 1) * packsz), Arg(&__i2, begin + last * packsz - 1), &record[2]);
 
         //
         // Finally, add the epochs to the output record.
         //
         start = begin + n * packsz + first - 2;
 
-        DAFGDA(handle, Arg(&_i1, start + 1), Arg(&_i2, start + wndsiz), &record[3 + wndsiz * packsz - 1]);
+        DAFGDA(handle, Arg(&__i1, start + 1), Arg(&__i2, start + wndsiz), &record[3 + wndsiz * packsz - 1]);
 
-        _CHKOUT_core(_text + 118272 /* "SPKR18" */, 6);
+        _CHKOUT_core(__text + 118272 /* "SPKR18" */, 6);
         return;
     }
 
@@ -670,14 +670,14 @@ public unsafe partial class SpiceLib
     private void _SPKR18_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR18 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR18_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

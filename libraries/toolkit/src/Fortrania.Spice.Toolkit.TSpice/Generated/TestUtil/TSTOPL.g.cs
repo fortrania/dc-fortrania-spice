@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTOPL()
     {
-        byte* _state = _stateMemory.Allocate(552);
-        _state_TSTOPL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(552);
+        _state_TSTOPL = __state;
+        return __state;
     }
 
     // $ Disclaimer
@@ -97,36 +97,36 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int room = 2;
-        byte* _state = _state_TSTOPL;
-        if (_state == null)
+        byte* __state = _state_TSTOPL;
+        if (__state == null)
         {
-            _state = _load_TSTOPL();
+            __state = _load_TSTOPL();
         }
-        byte* logfil = _state + 0;
-        byte* env = _state + 256;
-        byte* attr = _state + 416;
-        byte* time = _state + 480;
-        byte* tkv = _state + 512;
-        int* n = (int*)(_state + 544);
-        int _i1 = 0;
+        byte* logfil = __state + 0;
+        byte* env = __state + 256;
+        byte* attr = __state + 416;
+        byte* time = __state + 480;
+        byte* tkv = __state + 512;
+        int* n = (int*)(__state + 544);
+        int __i1 = 0;
 
         //
         // Empty out the internal error buffers.
         //
 
-        TSTFIL(lognam, lognam_len, _text + 22936 /* "LOG" */, 3, logfil, 255);
+        TSTFIL(lognam, lognam_len, __text + 22936 /* "LOG" */, 3, logfil, 255);
 
         if (_SpiceLib.FAILED())
         {
-            var _writer1 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
-            _io.Require(_writer1.End());
-            var _writer2 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
-            _writer2.Write(_text + 30432 /* "A log file cannot be opened." */, 28);
-            _io.Require(_writer2.End());
-            var _writer3 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
-            _io.Require(_writer3.End());
+            var __writer1 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
+            _io.Require(__writer1.End());
+            var __writer2 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
+            __writer2.Write(__text + 30432 /* "A log file cannot be opened." */, 28);
+            _io.Require(__writer2.End());
+            var __writer3 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
+            _io.Require(__writer3.End());
             throw new FortranStopException(this, ProgramUnits.TSTOPL.Value, 0);
         }
 
@@ -134,21 +134,21 @@ public unsafe partial class TestUtil
         // Fetch the current time and the current platform information.
         //
         _Support.CURTIM(time, 32);
-        _Support.PLTFRM(Arg(&_i1, room), n, attr, 32);
-        _SpiceLib.TKVRSN(_text + 30464 /* "TOOLKIT" */, 7, tkv, 32);
+        _Support.PLTFRM(Arg(&__i1, room), n, attr, 32);
+        _SpiceLib.TKVRSN(__text + 30464 /* "TOOLKIT" */, 7, tkv, 32);
 
-        Assign(env, 80, _text + 30472 /* "--" */, 2);
-        Assign(env + 1 * 80, 80, _text + 30472 /* "--" */, 2);
-        _SpiceLib.SUFFIX(attr, 32, Arg(&_i1, 1), env, 80);
-        _SpiceLib.SUFFIX(_text + 30472 /* "--" */, 2, Arg(&_i1, 1), env, 80);
-        _SpiceLib.SUFFIX(attr + 1 * 32, 32, Arg(&_i1, 1), env + 1 * 80, 80);
-        _SpiceLib.SUFFIX(_text + 30472 /* "--" */, 2, Arg(&_i1, 1), env + 1 * 80, 80);
+        Assign(env, 80, __text + 30472 /* "--" */, 2);
+        Assign(env + 1 * 80, 80, __text + 30472 /* "--" */, 2);
+        _SpiceLib.SUFFIX(attr, 32, Arg(&__i1, 1), env, 80);
+        _SpiceLib.SUFFIX(__text + 30472 /* "--" */, 2, Arg(&__i1, 1), env, 80);
+        _SpiceLib.SUFFIX(attr + 1 * 32, 32, Arg(&__i1, 1), env + 1 * 80, 80);
+        _SpiceLib.SUFFIX(__text + 30472 /* "--" */, 2, Arg(&__i1, 1), env + 1 * 80, 80);
 
-        TSTLOG(env, 80, Arg(&_i1, 0));
-        TSTLOG(env + 1 * 80, 80, Arg(&_i1, 0));
-        TSTLOG(versn, versn_len, Arg(&_i1, 0));
-        TSTLOG(tkv, 32, Arg(&_i1, 0));
-        TSTLOG(time, 32, Arg(&_i1, 0));
+        TSTLOG(env, 80, Arg(&__i1, 0));
+        TSTLOG(env + 1 * 80, 80, Arg(&__i1, 0));
+        TSTLOG(versn, versn_len, Arg(&__i1, 0));
+        TSTLOG(tkv, 32, Arg(&__i1, 0));
+        TSTLOG(time, 32, Arg(&__i1, 0));
 
         //
         // Save the Environment, Version and Time so that it may be used
@@ -163,14 +163,14 @@ public unsafe partial class TestUtil
     private void _TSTOPL_scoped(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
         // TSTOPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _TSTOPL_core(lognam, lognam_len, versn, versn_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

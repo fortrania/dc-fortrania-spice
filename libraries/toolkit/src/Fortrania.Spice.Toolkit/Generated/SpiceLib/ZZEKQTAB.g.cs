@@ -168,7 +168,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int eqvbas = 19;
         const int eqvdsz = 6;
@@ -187,7 +187,7 @@ public unsafe partial class SpiceLib
         // Use discovery check-in.
         //
 
-        ZZEKREQI(eqryi, _text + 179704 /* "PARSED" */, 6, &iparse);
+        ZZEKREQI(eqryi, __text + 179704 /* "PARSED" */, 6, &iparse);
 
         if (FAILED())
         {
@@ -196,24 +196,24 @@ public unsafe partial class SpiceLib
 
         if (iparse == ifalse)
         {
-            CHKIN(_text + 190008 /* "ZZEKQTAB" */, 8);
-            SETMSG(_text + 189304 /* "Encoded query has not yet been parsed." */, 38);
-            SIGERR(_text + 189344 /* "SPICE(UNPARSEDQUERY)" */, 20);
-            CHKOUT(_text + 190008 /* "ZZEKQTAB" */, 8);
+            CHKIN(__text + 190008 /* "ZZEKQTAB" */, 8);
+            SETMSG(__text + 189304 /* "Encoded query has not yet been parsed." */, 38);
+            SIGERR(__text + 189344 /* "SPICE(UNPARSEDQUERY)" */, 20);
+            CHKOUT(__text + 190008 /* "ZZEKQTAB" */, 8);
             return;
         }
 
-        ZZEKREQI(eqryi, _text + 182096 /* "CHR_BUF_SIZE" */, 12, &buflen);
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, &ntab);
+        ZZEKREQI(eqryi, __text + 182096 /* "CHR_BUF_SIZE" */, 12, &buflen);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, &ntab);
 
         if ((*n < 1) || (*n > ntab))
         {
-            CHKIN(_text + 190008 /* "ZZEKQTAB" */, 8);
-            SETMSG(_text + 189368 /* "Table index # is out of valid range 1:#." */, 40);
-            ERRINT(_text + 992 /* "#" */, 1, n);
-            ERRINT(_text + 992 /* "#" */, 1, &ntab);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            CHKOUT(_text + 190008 /* "ZZEKQTAB" */, 8);
+            CHKIN(__text + 190008 /* "ZZEKQTAB" */, 8);
+            SETMSG(__text + 189368 /* "Table index # is out of valid range 1:#." */, 40);
+            ERRINT(__text + 992 /* "#" */, 1, n);
+            ERRINT(__text + 992 /* "#" */, 1, &ntab);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            CHKOUT(__text + 190008 /* "ZZEKQTAB" */, 8);
             return;
         }
 
@@ -238,13 +238,13 @@ public unsafe partial class SpiceLib
             // We should never see invalid pointers in a parsed, encoded
             // query, but let's not take chances.
             //
-            CHKIN(_text + 190008 /* "ZZEKQTAB" */, 8);
-            SETMSG(_text + 190024 /* "Invalid string bounds #:# for table #." */, 38);
-            ERRINT(_text + 992 /* "#" */, 1, &tb);
-            ERRINT(_text + 992 /* "#" */, 1, &te);
-            ERRINT(_text + 992 /* "#" */, 1, n);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 190008 /* "ZZEKQTAB" */, 8);
+            CHKIN(__text + 190008 /* "ZZEKQTAB" */, 8);
+            SETMSG(__text + 190024 /* "Invalid string bounds #:# for table #." */, 38);
+            ERRINT(__text + 992 /* "#" */, 1, &tb);
+            ERRINT(__text + 992 /* "#" */, 1, &te);
+            ERRINT(__text + 992 /* "#" */, 1, n);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 190008 /* "ZZEKQTAB" */, 8);
             return;
         }
 
@@ -267,13 +267,13 @@ public unsafe partial class SpiceLib
                 // If the first pointer is non-zero, both pointers should have
                 // been valid.
                 //
-                CHKIN(_text + 190008 /* "ZZEKQTAB" */, 8);
-                SETMSG(_text + 190064 /* "Invalid string bounds #:# for the alias of table #." */, 51);
-                ERRINT(_text + 992 /* "#" */, 1, &ab);
-                ERRINT(_text + 992 /* "#" */, 1, &ae);
-                ERRINT(_text + 992 /* "#" */, 1, n);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                CHKOUT(_text + 190008 /* "ZZEKQTAB" */, 8);
+                CHKIN(__text + 190008 /* "ZZEKQTAB" */, 8);
+                SETMSG(__text + 190064 /* "Invalid string bounds #:# for the alias of table #." */, 51);
+                ERRINT(__text + 992 /* "#" */, 1, &ab);
+                ERRINT(__text + 992 /* "#" */, 1, &ae);
+                ERRINT(__text + 992 /* "#" */, 1, n);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                CHKOUT(__text + 190008 /* "ZZEKQTAB" */, 8);
                 return;
             }
         }
@@ -282,7 +282,7 @@ public unsafe partial class SpiceLib
             //
             // No alias was supplied.
             //
-            Assign(alias, alias_len, _text + 488 /* " " */, 1);
+            Assign(alias, alias_len, __text + 488 /* " " */, 1);
         }
 
         return;

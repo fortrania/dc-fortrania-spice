@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2TIME()
     {
-        byte* _state = _stateMemory.Allocate(1136);
-        int* first = (int*)(_state + 1116);
+        byte* __state = _stateMemory.Allocate(1136);
+        int* first = (int*)(__state + 1116);
         first[0] = 1;
-        _state_M2TIME = _state;
-        return _state;
+        _state_M2TIME = __state;
+        return __state;
     }
 
     // $Procedure      M2TIME ( Determine whether or not a word is a time )
@@ -184,30 +184,30 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int other = 4;
         const int digit = 1;
         const int colon = 2;
         const int point = 3;
-        byte* _state = _state_M2TIME;
-        if (_state == null)
+        byte* __state = _state_M2TIME;
+        if (__state == null)
         {
-            _state = _load_M2TIME();
+            __state = _load_M2TIME();
         }
-        int* @class = (int*)(_state + 0);
-        int* comp = (int*)(_state + 1024);
-        int* count = (int*)(_state + 1028);
-        int* end = (int*)(_state + 1032);
-        int* factor = (int*)(_state + 1036);
-        int* i = (int*)(_state + 1052);
-        int* limit = (int*)(_state + 1056);
-        int* n = (int*)(_state + 1072);
-        int* start = (int*)(_state + 1076);
-        int* ubnd = (int*)(_state + 1080);
-        int* zero = (int*)(_state + 1096);
-        int* colok = (int*)(_state + 1100);
-        int* first = (int*)(_state + 1116);
-        int* pntok = (int*)(_state + 1120);
+        int* @class = (int*)(__state + 0);
+        int* comp = (int*)(__state + 1024);
+        int* count = (int*)(__state + 1028);
+        int* end = (int*)(__state + 1032);
+        int* factor = (int*)(__state + 1036);
+        int* i = (int*)(__state + 1052);
+        int* limit = (int*)(__state + 1056);
+        int* n = (int*)(__state + 1072);
+        int* start = (int*)(__state + 1076);
+        int* ubnd = (int*)(__state + 1080);
+        int* zero = (int*)(__state + 1096);
+        int* colok = (int*)(__state + 1100);
+        int* first = (int*)(__state + 1116);
+        int* pntok = (int*)(__state + 1120);
         int m2time = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int comp_value = *comp;
@@ -226,18 +226,18 @@ public unsafe partial class Support
                 @class[i_value] = other;
             }
 
-            @class[(int)(_text + 4968 /* "0" */)[0]] = digit;
-            @class[(int)(_text + 1768 /* "1" */)[0]] = digit;
-            @class[(int)(_text + 38152 /* "2" */)[0]] = digit;
-            @class[(int)(_text + 38160 /* "3" */)[0]] = digit;
-            @class[(int)(_text + 38168 /* "4" */)[0]] = digit;
-            @class[(int)(_text + 38176 /* "5" */)[0]] = digit;
-            @class[(int)(_text + 38184 /* "6" */)[0]] = digit;
-            @class[(int)(_text + 38192 /* "7" */)[0]] = digit;
-            @class[(int)(_text + 38200 /* "8" */)[0]] = digit;
-            @class[(int)(_text + 37296 /* "9" */)[0]] = digit;
-            @class[(int)(_text + 4984 /* ":" */)[0]] = colon;
-            @class[(int)(_text + 888 /* "." */)[0]] = point;
+            @class[(int)(__text + 4968 /* "0" */)[0]] = digit;
+            @class[(int)(__text + 1768 /* "1" */)[0]] = digit;
+            @class[(int)(__text + 38152 /* "2" */)[0]] = digit;
+            @class[(int)(__text + 38160 /* "3" */)[0]] = digit;
+            @class[(int)(__text + 38168 /* "4" */)[0]] = digit;
+            @class[(int)(__text + 38176 /* "5" */)[0]] = digit;
+            @class[(int)(__text + 38184 /* "6" */)[0]] = digit;
+            @class[(int)(__text + 38192 /* "7" */)[0]] = digit;
+            @class[(int)(__text + 38200 /* "8" */)[0]] = digit;
+            @class[(int)(__text + 37296 /* "9" */)[0]] = digit;
+            @class[(int)(__text + 4984 /* ":" */)[0]] = colon;
+            @class[(int)(__text + 888 /* "." */)[0]] = point;
 
             //
             // The following are the maximum values that are allowed
@@ -288,7 +288,7 @@ public unsafe partial class Support
             factor[2] = 10;
             factor[3] = 0;
 
-            zero_value = (int)(_text + 4968 /* "0" */)[0];
+            zero_value = (int)(__text + 4968 /* "0" */)[0];
         }
 
         start_value = _SpiceLib.LTRIM(word, word_len);

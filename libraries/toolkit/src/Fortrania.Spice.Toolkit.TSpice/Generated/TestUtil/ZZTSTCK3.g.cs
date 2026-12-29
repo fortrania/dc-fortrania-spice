@@ -233,33 +233,33 @@ public unsafe partial class TestUtil
         // Definitions of inline functions.
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1864];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 1864;
+        byte* __large = _region.Start + 1864;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[11480];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[11480];
+            __large = __largeOnStack;
         }
-        byte* @ref = _locals + 1720;
-        byte* segid = _locals + 1752;
-        byte* error = _locals + 1784;
+        byte* @ref = __locals + 1720;
+        byte* segid = __locals + 1752;
+        byte* error = __locals + 1784;
         double begtim = 0;
         double endtim = 0;
         double et = 0;
         double tk = 0;
         double zeropt = 0;
         double maxet = 0;
-        double* rot = (double*)_locals;
-        double* starts = (double*)(_locals + 72);
-        double* tick = (double*)(_locals + 80);
-        double* quatrn = (double*)_large;
-        double* angvel = (double*)(_large + 6560);
+        double* rot = (double*)__locals;
+        double* starts = (double*)(__locals + 72);
+        double* tick = (double*)(__locals + 80);
+        double* quatrn = (double*)__large;
+        double* angvel = (double*)(__large + 6560);
         int i = 0;
         int inst = 0;
         int j = 0;
@@ -281,7 +281,7 @@ public unsafe partial class TestUtil
         // ET and encoded SCLK ticks.  There are 10000 ticks/second.
         // The zero point of the clock is 1 Jan 1980 TDB.
         //
-        _SpiceLib.TPARSE(_text + 27176 /* "1 Jan 1980" */, 10, &zeropt, error, 80);
+        _SpiceLib.TPARSE(__text + 27176 /* "1 Jan 1980" */, 10, &zeropt, error, 80);
 
         maxet = zeropt + 1000000000.0;
         et = 0.0;
@@ -328,12 +328,12 @@ public unsafe partial class TestUtil
         endtim = tick[nticks - 1];
 
         inst = -9999;
-        Assign(@ref, 32, _text + 27192 /* "GALACTIC" */, 8);
+        Assign(@ref, 32, __text + 27192 /* "GALACTIC" */, 8);
         avflg = 1;
-        Assign(segid, 32, _text + 27208 /* "Test Segment for object -9999" */, 29);
+        Assign(segid, 32, __text + 27208 /* "Test Segment for object -9999" */, 29);
 
-        int _last1 = nticks;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nticks;
+        for (i = 1; i <= __last1; i += 1)
         {
             tk = tick[i - 1];
             et = secnds(tk, zeropt);
@@ -344,7 +344,7 @@ public unsafe partial class TestUtil
         nints = 1;
         starts[0] = 0.0;
 
-        _SpiceLib.SPCOPN(ck, ck_len, _text + 27240 /* "Test C-kernel" */, 13, &handle);
+        _SpiceLib.SPCOPN(ck, ck_len, __text + 27240 /* "Test C-kernel" */, 13, &handle);
         _SpiceLib.CKW03(&handle, &begtim, &endtim, &inst, @ref, 32, &avflg, segid, 32, &nticks, tick, quatrn, angvel, &nints, starts);
 
         //
@@ -355,12 +355,12 @@ public unsafe partial class TestUtil
         endtim = tick[nticks - 1];
 
         inst = -10000;
-        Assign(@ref, 32, _text + 27256 /* "FK4" */, 3);
+        Assign(@ref, 32, __text + 27256 /* "FK4" */, 3);
         avflg = 1;
-        Assign(segid, 32, _text + 27264 /* "Object -10000" */, 13);
+        Assign(segid, 32, __text + 27264 /* "Object -10000" */, 13);
 
-        int _last2 = nticks;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nticks;
+        for (i = 1; i <= __last2; i += 1)
         {
             tk = tick[i - 1];
             et = secnds(tk, zeropt);
@@ -381,12 +381,12 @@ public unsafe partial class TestUtil
         endtim = tick[nticks - 1];
 
         inst = -10001;
-        Assign(@ref, 32, _text + 22472 /* "J2000" */, 5);
+        Assign(@ref, 32, __text + 22472 /* "J2000" */, 5);
         avflg = 1;
-        Assign(segid, 32, _text + 27280 /* "Test Segment for object -10001" */, 30);
+        Assign(segid, 32, __text + 27280 /* "Test Segment for object -10001" */, 30);
 
-        int _last3 = nticks;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nticks;
+        for (i = 1; i <= __last3; i += 1)
         {
             tk = tick[i - 1];
             et = secnds(tk, zeropt);
@@ -411,14 +411,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTCK3_scoped(byte* ck, int ck_len)
     {
         // ZZTSTCK3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTSTCK3_core(ck, ck_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -190,7 +190,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int dp = 2;
         const int time = 4;
@@ -218,7 +218,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 181920 /* "ZZEKILLT" */, 8);
+            CHKIN(__text + 181920 /* "ZZEKILLT" */, 8);
         }
 
         //
@@ -231,10 +231,10 @@ public unsafe partial class SpiceLib
             // to compare against.  Zero is the only sensible thing to return.
             //
             zzekillt = 0;
-            SETMSG(_text + 181840 /* "Number of rows must be positive; was #." */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, nrows);
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 181920 /* "ZZEKILLT" */, 8);
+            SETMSG(__text + 181840 /* "Number of rows must be positive; was #." */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, nrows);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 181920 /* "ZZEKILLT" */, 8);
             return zzekillt;
         }
 
@@ -279,14 +279,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 181880 /* "The data type # is not supported." */, 33);
-            ERRINT(_text + 992 /* "#" */, 1, &coltyp);
-            SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            CHKOUT(_text + 181920 /* "ZZEKILLT" */, 8);
+            SETMSG(__text + 181880 /* "The data type # is not supported." */, 33);
+            ERRINT(__text + 992 /* "#" */, 1, &coltyp);
+            SIGERR(__text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
+            CHKOUT(__text + 181920 /* "ZZEKILLT" */, 8);
             return zzekillt;
         }
 
-        CHKOUT(_text + 181920 /* "ZZEKILLT" */, 8);
+        CHKOUT(__text + 181920 /* "ZZEKILLT" */, 8);
         return zzekillt;
     }
 }

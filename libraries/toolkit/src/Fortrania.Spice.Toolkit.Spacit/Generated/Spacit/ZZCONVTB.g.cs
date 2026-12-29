@@ -204,21 +204,21 @@ public unsafe partial class SpacitMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int resrec = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* line = _locals;
+        byte* line = __locals;
         int handle = 0;
         int iostat = 0;
         int scrlun = 0;
         int havcom = 0;
         int eoc = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int number_value = *number;
 
@@ -231,13 +231,13 @@ public unsafe partial class SpacitMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 7288 /* "ZZCONVTB" */, 8);
+            _SpiceLib.CHKIN(__text + 7288 /* "ZZCONVTB" */, 8);
         }
 
         //
         // Process the file based on the derived architecture and type.
         //
-        if ((IsEqual(arch, arch_len, _text + 3736 /* "XFR" */, 3)) && (IsEqual(type, type_len, _text + 1432 /* "DAF" */, 3)))
+        if ((IsEqual(arch, arch_len, __text + 3736 /* "XFR" */, 3)) && (IsEqual(type, type_len, __text + 1432 /* "DAF" */, 3)))
         {
             //
             // We got a DAF file.
@@ -263,11 +263,11 @@ public unsafe partial class SpacitMain
                 // caller.
                 //
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
         }
-        else if ((IsEqual(arch, arch_len, _text + 3736 /* "XFR" */, 3)) && (IsEqual(type, type_len, _text + 1440 /* "DAS" */, 3)))
+        else if ((IsEqual(arch, arch_len, __text + 3736 /* "XFR" */, 3)) && (IsEqual(type, type_len, __text + 1440 /* "DAS" */, 3)))
         {
             //
             // We got a DAS file. So we should begin converting it to binary.
@@ -292,48 +292,48 @@ public unsafe partial class SpacitMain
                 // caller.
                 //
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
         }
-        else if (IsEqual(arch, arch_len, _text + 1440 /* "DAS" */, 3))
+        else if (IsEqual(arch, arch_len, __text + 1440 /* "DAS" */, 3))
         {
             //
             // This is an error case, most likely caused by reading a binary
             // DAS file by accident. So signal an appropriate error.
             //
-            _SpiceLib.SETMSG(_text + 7304 /* "The file '#' appears to be a binary DAS file and not a transfer file." */, 69);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, txtfil, txtfil_len);
-            _SpiceLib.SIGERR(_text + 7376 /* "SPICE(NOTATRANSFERFILE)" */, 23);
-            _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+            _SpiceLib.SETMSG(__text + 7304 /* "The file '#' appears to be a binary DAS file and not a transfer file." */, 69);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, txtfil, txtfil_len);
+            _SpiceLib.SIGERR(__text + 7376 /* "SPICE(NOTATRANSFERFILE)" */, 23);
+            _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
             return;
         }
-        else if ((IsEqual(arch, arch_len, _text + 1440 /* "DAS" */, 3)) && (IsEqual(type, type_len, _text + 2960 /* "PRE" */, 3)))
+        else if ((IsEqual(arch, arch_len, __text + 1440 /* "DAS" */, 3)) && (IsEqual(type, type_len, __text + 2960 /* "PRE" */, 3)))
         {
             //
             // This is an error case, most likely caused by reading a binary
             // DAS file by accident. So signal an appropriate error.
             //
             _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-            _SpiceLib.SETMSG(_text + 7400 /* "The file '#' appears to be a pre-release binary DAS file and not a transfer file." */, 81);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, txtfil, txtfil_len);
-            _SpiceLib.SIGERR(_text + 7376 /* "SPICE(NOTATRANSFERFILE)" */, 23);
-            _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+            _SpiceLib.SETMSG(__text + 7400 /* "The file '#' appears to be a pre-release binary DAS file and not a transfer file." */, 81);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, txtfil, txtfil_len);
+            _SpiceLib.SIGERR(__text + 7376 /* "SPICE(NOTATRANSFERFILE)" */, 23);
+            _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
             return;
         }
-        else if (IsEqual(arch, arch_len, _text + 1432 /* "DAF" */, 3))
+        else if (IsEqual(arch, arch_len, __text + 1432 /* "DAF" */, 3))
         {
             //
             // This is an error case, most likely caused by reading a binary
             // DAF file by accident. So signal an appropriate error.
             //
-            _SpiceLib.SETMSG(_text + 7488 /* "The file '#' appears to be a binary DAF file and not a transfer file." */, 69);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, txtfil, txtfil_len);
-            _SpiceLib.SIGERR(_text + 7376 /* "SPICE(NOTATRANSFERFILE)" */, 23);
-            _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+            _SpiceLib.SETMSG(__text + 7488 /* "The file '#' appears to be a binary DAF file and not a transfer file." */, 69);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, txtfil, txtfil_len);
+            _SpiceLib.SIGERR(__text + 7376 /* "SPICE(NOTATRANSFERFILE)" */, 23);
+            _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
             return;
         }
-        else if ((IsEqual(arch, arch_len, _text + 3744 /* "DEC" */, 3)) && (IsEqual(type, type_len, _text + 1432 /* "DAF" */, 3)))
+        else if ((IsEqual(arch, arch_len, __text + 3744 /* "DEC" */, 3)) && (IsEqual(type, type_len, __text + 1432 /* "DAF" */, 3)))
         {
             //
             // This is the case for the old text file format. It has no
@@ -353,7 +353,7 @@ public unsafe partial class SpacitMain
             //
             // Convert it.
             //
-            _SpiceLib.DAFT2B(number, binfil, binfil_len, Arg(&_i1, resrec));
+            _SpiceLib.DAFT2B(number, binfil, binfil_len, Arg(&__i1, resrec));
             number_value = *number;
 
             if (_SpiceLib.FAILED())
@@ -363,7 +363,7 @@ public unsafe partial class SpacitMain
                 // file, and then check out and return to the caller.
                 //
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
         }
@@ -375,10 +375,10 @@ public unsafe partial class SpacitMain
             // recognized. So, we toss our hands in the air and signal an
             // error.
             //
-            _SpiceLib.SETMSG(_text + 7560 /* "The architecture and type of the file '#'could not be determined." */, 65);
-            _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, txtfil, txtfil_len);
-            _SpiceLib.SIGERR(_text + 7632 /* "SPICE(UNRECOGNIZABLEFILE)" */, 25);
-            _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+            _SpiceLib.SETMSG(__text + 7560 /* "The architecture and type of the file '#'could not be determined." */, 65);
+            _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, txtfil, txtfil_len);
+            _SpiceLib.SIGERR(__text + 7632 /* "SPICE(UNRECOGNIZABLEFILE)" */, 25);
+            _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
             return;
         }
 
@@ -408,9 +408,9 @@ public unsafe partial class SpacitMain
             // So, we need to look out for and deal with each of these
             // possibilities.
             //
-            var _reader1 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
-            _reader1.Read(line, 255);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
+            __reader1.Read(line, 255);
+            iostat = __reader1.End();
 
             if (iostat > 0)
             {
@@ -419,11 +419,11 @@ public unsafe partial class SpacitMain
                 // file, and then check out and return to the caller.
                 //
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.SETMSG(_text + 7664 /* "Error reading the text file: #. IOSTAT = #." */, 43);
-                _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, txtfil, txtfil_len);
-                _SpiceLib.ERRINT(_text + 656 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 7712 /* "SPICE(FILEREADFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.SETMSG(__text + 7664 /* "Error reading the text file: #. IOSTAT = #." */, 43);
+                _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, txtfil, txtfil_len);
+                _SpiceLib.ERRINT(__text + 656 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 7712 /* "SPICE(FILEREADFAILED)" */, 21);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
 
@@ -433,7 +433,7 @@ public unsafe partial class SpacitMain
             //
             if (iostat < 0)
             {
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
 
@@ -443,10 +443,10 @@ public unsafe partial class SpacitMain
             // command to reposition the file pointer to be ready to read the
             // line we just read.
             //
-            if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 7736 /* BCMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25))
+            if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, __text + 7736 /* BCMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25))
             {
                 _io.Require(_io.Backspace(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
 
@@ -471,10 +471,10 @@ public unsafe partial class SpacitMain
                 //
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, scrlun));
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.SETMSG(_text + 7768 /* "Error opening temporary file. IOSTAT = #." */, 41);
-                _SpiceLib.ERRINT(_text + 656 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 7816 /* "SPICE(FILEOPENERROR)" */, 20);
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.SETMSG(__text + 7768 /* "Error opening temporary file. IOSTAT = #." */, 41);
+                _SpiceLib.ERRINT(__text + 656 /* "#" */, 1, &iostat);
+                _SpiceLib.SIGERR(__text + 7816 /* "SPICE(FILEOPENERROR)" */, 20);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
 
@@ -488,9 +488,9 @@ public unsafe partial class SpacitMain
 
             while (!(eoc != 0))
             {
-                var _reader2 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
-                _reader2.Read(line, 255);
-                iostat = _reader2.End();
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
+                __reader2.Read(line, 255);
+                iostat = __reader2.End();
 
                 if (iostat != 0)
                 {
@@ -501,11 +501,11 @@ public unsafe partial class SpacitMain
                     //
                     _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, scrlun));
                     _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                    _SpiceLib.SETMSG(_text + 7664 /* "Error reading the text file: #. IOSTAT = #." */, 43);
-                    _SpiceLib.ERRCH(_text + 656 /* "#" */, 1, txtfil, txtfil_len);
-                    _SpiceLib.ERRINT(_text + 656 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 7712 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                    _SpiceLib.SETMSG(__text + 7664 /* "Error reading the text file: #. IOSTAT = #." */, 43);
+                    _SpiceLib.ERRCH(__text + 656 /* "#" */, 1, txtfil, txtfil_len);
+                    _SpiceLib.ERRINT(__text + 656 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 7712 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                     return;
                 }
 
@@ -514,11 +514,11 @@ public unsafe partial class SpacitMain
                 // line ot the scratch file. Otherwise set the end of comments
                 // flag to .TRUE..
                 //
-                if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 7840 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
+                if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, __text + 7840 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
                 {
-                    var _writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZCONVTB.Value, scrlun, "(A)"u8);
-                    _writer3.Write(line, _SpiceLib.RTRIM(line, 255));
-                    iostat = _writer3.End();
+                    var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZCONVTB.Value, scrlun, "(A)"u8);
+                    __writer3.Write(line, _SpiceLib.RTRIM(line, 255));
+                    iostat = __writer3.End();
 
                     if (iostat != 0)
                     {
@@ -529,10 +529,10 @@ public unsafe partial class SpacitMain
                         //
                         _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, scrlun));
                         _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                        _SpiceLib.SETMSG(_text + 7864 /* "Error writing to temporary file. IOSTAT = #." */, 44);
-                        _SpiceLib.ERRINT(_text + 656 /* "#" */, 1, &iostat);
-                        _SpiceLib.SIGERR(_text + 7912 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                        _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                        _SpiceLib.SETMSG(__text + 7864 /* "Error writing to temporary file. IOSTAT = #." */, 44);
+                        _SpiceLib.ERRINT(__text + 656 /* "#" */, 1, &iostat);
+                        _SpiceLib.SIGERR(__text + 7912 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                        _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                         return;
                     }
                 }
@@ -557,11 +557,11 @@ public unsafe partial class SpacitMain
                 //
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, scrlun));
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
 
-            _SpiceLib.SPCAC(&handle, &scrlun, _text + 696 /* " " */, 1, _text + 696 /* " " */, 1);
+            _SpiceLib.SPCAC(&handle, &scrlun, __text + 696 /* " " */, 1, __text + 696 /* " " */, 1);
 
             if (_SpiceLib.FAILED())
             {
@@ -573,7 +573,7 @@ public unsafe partial class SpacitMain
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, scrlun));
                 _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
                 _SpiceLib.DAFCLS(&handle);
-                _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+                _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
                 return;
             }
 
@@ -590,7 +590,7 @@ public unsafe partial class SpacitMain
         //
         _io.Require(_io.Close(ProgramUnits.ZZCONVTB.Value, number_value));
 
-        _SpiceLib.CHKOUT(_text + 7288 /* "ZZCONVTB" */, 8);
+        _SpiceLib.CHKOUT(__text + 7288 /* "ZZCONVTB" */, 8);
         return;
     }
 
@@ -598,14 +598,14 @@ public unsafe partial class SpacitMain
     private void _ZZCONVTB_scoped(byte* txtfil, int txtfil_len, byte* arch, int arch_len, byte* type, int type_len, byte* binfil, int binfil_len, int* number)
     {
         // ZZCONVTB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZCONVTB_core(txtfil, txtfil_len, arch, arch_len, type, type_len, binfil, binfil_len, number);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

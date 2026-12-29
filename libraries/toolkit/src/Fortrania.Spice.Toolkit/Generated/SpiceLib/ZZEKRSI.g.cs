@@ -207,15 +207,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
-        byte* _locals = _region.Start + 140232;
+        byte* __locals = _region.Start + 140232;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* column = _locals;
+        byte* column = __locals;
         int @class = 0;
         int dtype = 0;
         int recno = 0;
@@ -240,15 +240,15 @@ public unsafe partial class SpiceLib
             segno = segdsc[1];
             recno = _ZZEKRP2N_core(handle, &segdsc[1], recptr);
 
-            _CHKIN_core(_text + 191280 /* "ZZEKRSI" */, 7);
-            SETMSG(_text + 191288 /* "Column # is of type #; ZZEKRSI only works with integer columns.  RECNO = #; SEGNO = #; EK = #." */, 94);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 191280 /* "ZZEKRSI" */, 7);
+            _CHKIN_core(__text + 191280 /* "ZZEKRSI" */, 7);
+            SETMSG(__text + 191288 /* "Column # is of type #; ZZEKRSI only works with integer columns.  RECNO = #; SEGNO = #; EK = #." */, 94);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 191280 /* "ZZEKRSI" */, 7);
             return;
         }
 
@@ -294,15 +294,15 @@ public unsafe partial class SpiceLib
             segno = segdsc[1];
             recno = _ZZEKRP2N_core(handle, &segdsc[1], recptr);
 
-            _CHKIN_core(_text + 191280 /* "ZZEKRSI" */, 7);
-            SETMSG(_text + 48888 /* "Class # from input column descriptor is not a supported integer class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 113);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segno);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-            _CHKOUT_core(_text + 191280 /* "ZZEKRSI" */, 7);
+            _CHKIN_core(__text + 191280 /* "ZZEKRSI" */, 7);
+            SETMSG(__text + 48888 /* "Class # from input column descriptor is not a supported integer class.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 113);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segno);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+            _CHKOUT_core(__text + 191280 /* "ZZEKRSI" */, 7);
             return;
         }
 
@@ -313,14 +313,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKRSI_scoped(int* handle, int* segdsc, int* coldsc, int* recptr, int* eltidx, int* ival, int* isnull, int* found)
     {
         // ZZEKRSI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKRSI_core(handle, segdsc, coldsc, recptr, eltidx, ival, isnull, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

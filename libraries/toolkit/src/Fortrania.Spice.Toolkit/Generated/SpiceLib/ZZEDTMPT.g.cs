@@ -254,7 +254,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double atol = 1E-14;
         const double cnvlim = 1E-15;
         const int maxitr = 20;
@@ -263,36 +263,36 @@ public unsafe partial class SpiceLib
         double @const = 0;
         double d = 0;
         double h = 0;
-        byte* _locals = _region.Start + 16640;
+        byte* __locals = _region.Start + 16640;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[312];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[312];
+            __locals = __onStack;
         }
-        double* hplnml = (double*)_locals;
+        double* hplnml = (double*)__locals;
         double maxr = 0;
-        double* normal = (double*)(_locals + 24);
-        double* proj = (double*)(_locals + 48);
+        double* normal = (double*)(__locals + 24);
+        double* proj = (double*)(__locals + 48);
         double s = 0;
-        double* sgnnml = (double*)(_locals + 72);
-        double* srcpnt = (double*)(_locals + 96);
+        double* sgnnml = (double*)(__locals + 72);
+        double* srcpnt = (double*)(__locals + 96);
         double ta = 0;
-        double* targpt = (double*)(_locals + 120);
-        double* taxis = (double*)(_locals + 144);
+        double* targpt = (double*)(__locals + 120);
+        double* taxis = (double*)(__locals + 144);
         double tb = 0;
         double tc = 0;
         double theta = 0;
-        double* tmpvec = (double*)(_locals + 168);
-        double* tplnvc = (double*)(_locals + 192);
-        double* trans = (double*)(_locals + 216);
-        double* utaxis = (double*)(_locals + 288);
+        double* tmpvec = (double*)(__locals + 168);
+        double* tplnvc = (double*)(__locals + 192);
+        double* trans = (double*)(__locals + 216);
+        double* utaxis = (double*)(__locals + 288);
         double xa = 0;
         double xb = 0;
         double xc = 0;
         int nitr = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -303,32 +303,32 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+        _CHKIN_core(__text + 177480 /* "ZZEDTMPT" */, 8);
 
         //
         // Check A, B, C, and R.
         //
         if ((a_value <= 0.0) || (b_value <= 0.0) || (c_value <= 0.0))
         {
-            SETMSG(_text + 177496 /* "Target radii must be strictly positive but were #, #, #." */, 56);
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
+            SETMSG(__text + 177496 /* "Target radii must be strictly positive but were #, #, #." */, 56);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
             c_value = *c;
-            SIGERR(_text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
-            _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+            SIGERR(__text + 46912 /* "SPICE(INVALIDAXISLENGTH)" */, 24);
+            _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
             return;
         }
 
         if (r_value <= 0.0)
         {
-            SETMSG(_text + 177560 /* "Source radius must be strictly positive but was #." */, 50);
-            _ERRDP_core(_text + 992 /* "#" */, 1, r);
+            SETMSG(__text + 177560 /* "Source radius must be strictly positive but was #." */, 50);
+            _ERRDP_core(__text + 992 /* "#" */, 1, r);
             r_value = *r;
-            SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-            _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+            SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+            _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
             return;
         }
 
@@ -337,34 +337,34 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(axis))
         {
-            SETMSG(_text + 177616 /* "AXIS must be a non-zero vector but is in fact zero." */, 51);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+            SETMSG(__text + 177616 /* "AXIS must be a non-zero vector but is in fact zero." */, 51);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
             return;
         }
 
         if (r_value + Math.Max(Math.Max(a_value, b_value), c_value) >= VNORM(axis))
         {
-            SETMSG(_text + 177672 /* "Centers of source and target are too close together; distance is #. Radius of source is #; semi-axis lengths are #, #, #." */, 121);
-            _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, VNORM(axis)));
-            _ERRDP_core(_text + 992 /* "#" */, 1, r);
+            SETMSG(__text + 177672 /* "Centers of source and target are too close together; distance is #. Radius of source is #; semi-axis lengths are #, #, #." */, 121);
+            _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, VNORM(axis)));
+            _ERRDP_core(__text + 992 /* "#" */, 1, r);
             r_value = *r;
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
             c_value = *c;
-            SIGERR(_text + 177456 /* "SPICE(OBJECTSTOOCLOSE)" */, 22);
-            _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+            SIGERR(__text + 177456 /* "SPICE(OBJECTSTOOCLOSE)" */, 22);
+            _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
             return;
         }
 
         if (VZERO(plnvec))
         {
-            SETMSG(_text + 177800 /* "PLNVEC must be a non-zero vector but is in fact zero." */, 53);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+            SETMSG(__text + 177800 /* "PLNVEC must be a non-zero vector but is in fact zero." */, 53);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
             return;
         }
 
@@ -372,7 +372,7 @@ public unsafe partial class SpiceLib
         // Transform the source, target, axis, and plane vector
         // so that the target becomes a unit sphere.
         //
-        CLEARD(Arg(&_i1, 9), trans);
+        CLEARD(Arg(&__i1, 9), trans);
 
         ta = 1.0 / a_value;
         tb = 1.0 / b_value;
@@ -402,9 +402,9 @@ public unsafe partial class SpiceLib
 
         if (VZERO(hplnml))
         {
-            SETMSG(_text + 177856 /* "Plane reference vector and axis are linearly dependent." */, 55);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+            SETMSG(__text + 177856 /* "Plane reference vector and axis are linearly dependent." */, 55);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
             return;
         }
 
@@ -427,11 +427,11 @@ public unsafe partial class SpiceLib
             // TPLNVC, and bounded by the line containing TNEGAX. The
             // tangent ray does not cross the line containing TNEGAX.
             //
-            angle = DASINE(Arg(&_d1, (maxr - 1.0) / d), Arg(&_d2, atol));
+            angle = DASINE(Arg(&__d1, (maxr - 1.0) / d), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+                _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
                 return;
             }
 
@@ -457,11 +457,11 @@ public unsafe partial class SpiceLib
             // The tangent line always slopes downward (toward AXIS)
             // toward the light source.
             //
-            angle = DASINE(Arg(&_d1, (maxr + 1.0) / d), Arg(&_d2, atol));
+            angle = DASINE(Arg(&__d1, (maxr + 1.0) / d), Arg(&__d2, atol));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+                _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
                 return;
             }
 
@@ -513,7 +513,7 @@ public unsafe partial class SpiceLib
         //
         h = VDOT(srcpnt, normal) - @const;
 
-        angerr = TOUCHD(Arg(&_d1, -(h / d)));
+        angerr = TOUCHD(Arg(&__d1, -(h / d)));
 
         nitr = 0;
 
@@ -556,16 +556,16 @@ public unsafe partial class SpiceLib
             _VPERP_core(srcpnt, hplnml, proj);
 
             d = _VDIST_core(proj, targpt);
-            angerr = TOUCHD(Arg(&_d1, -(h / d)));
+            angerr = TOUCHD(Arg(&__d1, -(h / d)));
 
             nitr = nitr + 1;
 
             if (nitr > maxitr)
             {
-                SETMSG(_text + 177912 /* "Tangent finding loop failed to converge. Iteration count = #." */, 61);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &nitr);
-                SIGERR(_text + 177976 /* "SPICE(NOCONVERGENCE)" */, 20);
-                _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+                SETMSG(__text + 177912 /* "Tangent finding loop failed to converge. Iteration count = #." */, 61);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &nitr);
+                SIGERR(__text + 177976 /* "SPICE(NOCONVERGENCE)" */, 20);
+                _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
                 return;
             }
         }
@@ -578,7 +578,7 @@ public unsafe partial class SpiceLib
         point[1] = b_value * targpt[1];
         point[2] = c_value * targpt[2];
 
-        _CHKOUT_core(_text + 177480 /* "ZZEDTMPT" */, 8);
+        _CHKOUT_core(__text + 177480 /* "ZZEDTMPT" */, 8);
         return;
     }
 
@@ -586,14 +586,14 @@ public unsafe partial class SpiceLib
     private void _ZZEDTMPT_scoped(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
         // ZZEDTMPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEDTMPT_core(umbral, a, b, c, r, axis, plnvec, point);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

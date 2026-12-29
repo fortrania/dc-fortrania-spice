@@ -333,7 +333,7 @@ public unsafe partial class SpiceLib
         // SPICELIB routines.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double ainv2 = 0;
         double aonv = 0;
         double cosisq = 0;
@@ -441,7 +441,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 163312 /* "ZZDSIN" */, 6);
+        CHKIN(__text + 163312 /* "ZZDSIN" */, 6);
 
         //
         // Constants
@@ -692,7 +692,7 @@ public unsafe partial class SpiceLib
             xn_value = no_value + dndt_value;
         }
 
-        CHKOUT(_text + 163312 /* "ZZDSIN" */, 6);
+        CHKOUT(__text + 163312 /* "ZZDSIN" */, 6);
 
         *emsq = emsq_value;
         *eccm = eccm_value;

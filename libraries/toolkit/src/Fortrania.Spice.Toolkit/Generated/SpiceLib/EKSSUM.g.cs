@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EKSSUM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(16);
-        byte* typstr = _state + 0;
-        Assign(typstr, 4, _text + 50048 /* "CHR" */, 3);
-        Assign(typstr + 4, 4, _text + 50056 /* "DP" */, 2);
-        Assign(typstr + 8, 4, _text + 50064 /* "INT" */, 3);
-        Assign(typstr + 12, 4, _text + 18352 /* "TIME" */, 4);
-        _state_EKSSUM = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(16);
+        byte* typstr = __state + 0;
+        Assign(typstr, 4, __text + 50048 /* "CHR" */, 3);
+        Assign(typstr + 4, 4, __text + 50056 /* "DP" */, 2);
+        Assign(typstr + 8, 4, __text + 50064 /* "INT" */, 3);
+        Assign(typstr + 12, 4, __text + 18352 /* "TIME" */, 4);
+        _state_EKSSUM = __state;
+        return __state;
     }
 
     // $Procedure EKSSUM ( EK, return segment summary )
@@ -356,30 +356,30 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int ifalse = -1;
-        byte* _state = _state_EKSSUM;
-        if (_state == null)
+        byte* __state = _state_EKSSUM;
+        if (__state == null)
         {
-            _state = _load_EKSSUM();
+            __state = _load_EKSSUM();
         }
-        byte* typstr = _state + 0;
-        byte* _locals = _region.Start + 552;
+        byte* typstr = __state + 0;
+        byte* __locals = _region.Start + 552;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 648;
+        byte* __large = _region.Start + 648;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4400];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4400];
+            __large = __largeOnStack;
         }
-        int* cdscrs = (int*)_large;
+        int* cdscrs = (int*)__large;
         int i = 0;
-        int* segdsc = (int*)_locals;
+        int* segdsc = (int*)__locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ncols_value = *ncols;
 
@@ -393,7 +393,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 52888 /* "EKSSUM" */, 6);
+            _CHKIN_core(__text + 52888 /* "EKSSUM" */, 6);
         }
 
         //
@@ -403,7 +403,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 52888 /* "EKSSUM" */, 6);
+            _CHKOUT_core(__text + 52888 /* "EKSSUM" */, 6);
             *ncols = ncols_value;
             return;
         }
@@ -411,8 +411,8 @@ public unsafe partial class SpiceLib
         *nrows = segdsc[5];
         ncols_value = segdsc[4];
 
-        int _last1 = ncols_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncols_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             Assign(dtypes + (i - 1) * dtypes_len, dtypes_len, typstr + (cdscrs[i * 11 - 10] - 1) * 4, 4);
 
@@ -431,7 +431,7 @@ public unsafe partial class SpiceLib
             nullok[i - 1] = cdscrs[i * 11 - 4] != ifalse ? 1 : 0;
         }
 
-        _CHKOUT_core(_text + 52888 /* "EKSSUM" */, 6);
+        _CHKOUT_core(__text + 52888 /* "EKSSUM" */, 6);
         *ncols = ncols_value;
         return;
     }
@@ -440,14 +440,14 @@ public unsafe partial class SpiceLib
     private void _EKSSUM_scoped(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
         // EKSSUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKSSUM_core(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

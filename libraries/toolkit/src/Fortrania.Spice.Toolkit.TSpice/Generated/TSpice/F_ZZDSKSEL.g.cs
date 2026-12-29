@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZDSKSEL()
     {
-        byte* _state = _stateMemory.Allocate(808);
-        _state_F_ZZDSKSEL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(808);
+        _state_F_ZZDSKSEL = __state;
+        return __state;
     }
 
     // $Procedure      F_ZZDSKSEL ( Test the entry points of ZZDSKSEL )
@@ -198,43 +198,43 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dladsz = 8;
         const int dskdsz = 24;
         const int maxsrf = 100;
         const int latsys = 1;
-        byte* _state = _state_F_ZZDSKSEL;
-        if (_state == null)
+        byte* __state = _state_F_ZZDSKSEL;
+        if (__state == null)
         {
-            _state = _load_F_ZZDSKSEL();
+            __state = _load_F_ZZDSKSEL();
         }
-        double* btime = (double*)(_state + 0);
-        double* cor1 = (double*)(_state + 8);
-        double* cor2 = (double*)(_state + 16);
-        double* corpar = (double*)(_state + 24);
-        double* dskdsc = (double*)(_state + 104);
-        double* et = (double*)(_state + 296);
-        double* etime = (double*)(_state + 304);
-        double* pos = (double*)(_state + 312);
-        int* bodyid = (int*)(_state + 336);
-        int* corsys = (int*)(_state + 340);
-        int* dclass = (int*)(_state + 344);
-        int* dladsc = (int*)(_state + 348);
-        int* framid = (int*)(_state + 380);
-        int* handle = (int*)(_state + 384);
-        int* nsurf = (int*)(_state + 388);
-        int* surfid = (int*)(_state + 392);
-        int* srflst = (int*)(_state + 396);
-        int* ismtch = (int*)(_state + 796);
-        int* lgretv = (int*)(_state + 800);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        double* btime = (double*)(__state + 0);
+        double* cor1 = (double*)(__state + 8);
+        double* cor2 = (double*)(__state + 16);
+        double* corpar = (double*)(__state + 24);
+        double* dskdsc = (double*)(__state + 104);
+        double* et = (double*)(__state + 296);
+        double* etime = (double*)(__state + 304);
+        double* pos = (double*)(__state + 312);
+        int* bodyid = (int*)(__state + 336);
+        int* corsys = (int*)(__state + 340);
+        int* dclass = (int*)(__state + 344);
+        int* dladsc = (int*)(__state + 348);
+        int* framid = (int*)(__state + 380);
+        int* handle = (int*)(__state + 384);
+        int* nsurf = (int*)(__state + 388);
+        int* surfid = (int*)(__state + 392);
+        int* srflst = (int*)(__state + 396);
+        int* ismtch = (int*)(__state + 796);
+        int* lgretv = (int*)(__state + 800);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 502184 /* "F_ZZDSKSEL" */, 10);
+        _TestUtil.TOPEN(__text + 502184 /* "F_ZZDSKSEL" */, 10);
 
         // ***********************************************************************
         //
@@ -245,11 +245,11 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502200 /* "Direct call to ZZDSKSEL" */, 23);
+        _TestUtil.TCASE(__text + 502200 /* "Direct call to ZZDSKSEL" */, 23);
 
         *lgretv = _SpiceLib.ZZDSKSEL(surfid, nsurf, srflst, bodyid, dclass, corsys, corpar, cor1, cor2, framid, pos, et, handle, dladsc, dskdsc) ? 1 : 0;
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
 
         // ***********************************************************************
         //
@@ -266,24 +266,24 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502224 /* "ZZDSKSBD/ZZDSKBDC: match case" */, 29);
+        _TestUtil.TCASE(__text + 502224 /* "ZZDSKSBD/ZZDSKBDC: match case" */, 29);
 
         //
         // Initialize handle and DLA descriptor. Neither are
         // used for this comparison.
         //
         *handle = 0;
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), dladsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), dladsc);
 
         *bodyid = 599;
 
         *lgretv = _SpiceLib.ZZDSKSBD(bodyid) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The DSK descriptor must have a matching body ID code.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         //
         // The body ID index in a DSK descriptor is called 'CTRIDX'.
@@ -291,21 +291,21 @@ public unsafe partial class TSpiceMain
         dskdsc[1] = (double)*bodyid;
 
         *ismtch = _SpiceLib.ZZDSKBDC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502264 /* "ZZDSKSBD/ZZDSKBDC: non-match case" */, 33);
+        _TestUtil.TCASE(__text + 502264 /* "ZZDSKSBD/ZZDSKBDC: non-match case" */, 33);
 
         dskdsc[1] = (double)(*bodyid + 1);
 
         *ismtch = _SpiceLib.ZZDSKBDC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // No error cases exist for these routines.
@@ -326,29 +326,29 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502304 /* "ZZDSKSBD/ZZDSKBDC: match case, empty surface list." */, 50);
+        _TestUtil.TCASE(__text + 502304 /* "ZZDSKSBD/ZZDSKBDC: match case, empty surface list." */, 50);
 
         //
         // Initialize handle and DLA descriptor. Neither are
         // used for this comparison.
         //
         *handle = 0;
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), dladsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), dladsc);
 
         *bodyid = 599;
         *nsurf = 0;
 
-        _SpiceLib.CLEARI(Arg(&_i1, maxsrf), srflst);
+        _SpiceLib.CLEARI(Arg(&__i1, maxsrf), srflst);
 
         *et = 10.0;
 
         *lgretv = _SpiceLib.ZZDSKSIT(bodyid, nsurf, srflst, et) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The DSK descriptor must have a matching body ID code.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         dskdsc[1] = (double)*bodyid;
 
@@ -366,25 +366,25 @@ public unsafe partial class TSpiceMain
         //
 
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502360 /* "ZZDSKSBD/ZZDSKBDC: match case, non-empty surface list." */, 54);
+        _TestUtil.TCASE(__text + 502360 /* "ZZDSKSBD/ZZDSKBDC: match case, non-empty surface list." */, 54);
 
         //
         // Initialize handle and DLA descriptor. Neither are
         // used for this comparison.
         //
         *handle = 0;
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), dladsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), dladsc);
 
         *bodyid = 599;
 
-        _SpiceLib.CLEARI(Arg(&_i1, maxsrf), srflst);
+        _SpiceLib.CLEARI(Arg(&__i1, maxsrf), srflst);
         *nsurf = 2;
         srflst[0] = -1;
         srflst[1] = -2;
@@ -392,12 +392,12 @@ public unsafe partial class TSpiceMain
         *et = 10.0;
 
         *lgretv = _SpiceLib.ZZDSKSIT(bodyid, nsurf, srflst, et) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The DSK descriptor must have a matching body ID code.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         //
         // Set the surface ID code.
@@ -419,9 +419,9 @@ public unsafe partial class TSpiceMain
         // Look for a match.
         //
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502416 /* "ISMTCH (-1)" */, 11, ismtch, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 502416 /* "ISMTCH (-1)" */, 11, ismtch, Arg(&__i1, 1), ok);
 
         //
         // Try again with the other surface.
@@ -429,14 +429,14 @@ public unsafe partial class TSpiceMain
         dskdsc[0] = srflst[1];
 
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502432 /* "ISMTCH (-2)" */, 11, ismtch, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 502432 /* "ISMTCH (-2)" */, 11, ismtch, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502448 /* "ZZDSKSBD/ZZDSKBDC: non-match case, body mismatch." */, 49);
+        _TestUtil.TCASE(__text + 502448 /* "ZZDSKSBD/ZZDSKBDC: non-match case, body mismatch." */, 49);
 
         //
         // Save body ID.
@@ -446,9 +446,9 @@ public unsafe partial class TSpiceMain
         dskdsc[1] = 0;
 
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // Restore body ID.
@@ -458,41 +458,41 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502504 /* "ZZDSKSBD/ZZDSKBDC: non-match case, time too early." */, 50);
+        _TestUtil.TCASE(__text + 502504 /* "ZZDSKSBD/ZZDSKBDC: non-match case, time too early." */, 50);
 
-        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, nsurf, srflst, Arg(&_d1, *btime - 1.0)) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, nsurf, srflst, Arg(&__d1, *btime - 1.0)) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502560 /* "ZZDSKSBD/ZZDSKBDC: non-match case, time too late." */, 49);
+        _TestUtil.TCASE(__text + 502560 /* "ZZDSKSBD/ZZDSKBDC: non-match case, time too late." */, 49);
 
-        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, nsurf, srflst, Arg(&_d1, *etime + 1.0)) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, nsurf, srflst, Arg(&__d1, *etime + 1.0)) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502616 /* "ZZDSKSBD/ZZDSKBDC: non-match case, surface not in list." */, 55);
+        _TestUtil.TCASE(__text + 502616 /* "ZZDSKSBD/ZZDSKBDC: non-match case, surface not in list." */, 55);
 
-        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, Arg(&_i1, 1), Arg(&_i2, -3), et) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, Arg(&__i1, 1), Arg(&__i2, -3), et) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKCIT(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -503,10 +503,10 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502672 /* "ZZDSKSBD/ZZDSKBDC: surface list too big." */, 40);
+        _TestUtil.TCASE(__text + 502672 /* "ZZDSKSBD/ZZDSKBDC: surface list too big." */, 40);
 
-        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, Arg(&_i1, maxsrf + 1), srflst, et) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        *lgretv = _SpiceLib.ZZDSKSIT(bodyid, Arg(&__i1, maxsrf + 1), srflst, et) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // ***********************************************************************
         //
@@ -523,14 +523,14 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502720 /* "ZZDSKUSC/ZZDSKUMC: match case." */, 30);
+        _TestUtil.TCASE(__text + 502720 /* "ZZDSKUSC/ZZDSKUMC: match case." */, 30);
 
         //
         // Initialize handle and DLA descriptor. Neither are
         // used for this comparison.
         //
         *handle = 0;
-        _SpiceLib.CLEARI(Arg(&_i1, dladsz), dladsc);
+        _SpiceLib.CLEARI(Arg(&__i1, dladsz), dladsc);
 
         *bodyid = 599;
 
@@ -540,12 +540,12 @@ public unsafe partial class TSpiceMain
         *cor2 = -(5.0 * _SpiceLib.RPD());
 
         *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, cor1, cor2) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The DSK descriptor must have a matching body ID code.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
+        _SpiceLib.CLEARD(Arg(&__i1, dskdsz), dskdsc);
 
         dskdsc[1] = (double)*bodyid;
 
@@ -570,14 +570,14 @@ public unsafe partial class TSpiceMain
         dskdsc[19] = 45.0 * _SpiceLib.RPD();
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502752 /* "ZZDSKUSC/ZZDSKUMC: non-match case, body mismatch." */, 49);
+        _TestUtil.TCASE(__text + 502752 /* "ZZDSKUSC/ZZDSKUMC: non-match case, body mismatch." */, 49);
 
         //
         // Save body ID.
@@ -587,9 +587,9 @@ public unsafe partial class TSpiceMain
         dskdsc[1] = 0;
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // Restore body ID.
@@ -599,80 +599,80 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502808 /* "ZZDSKUSC/ZZDSKUMC: non-match case, time too early." */, 50);
+        _TestUtil.TCASE(__text + 502808 /* "ZZDSKUSC/ZZDSKUMC: non-match case, time too early." */, 50);
 
-        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, Arg(&_d1, *btime - 1), cor1, cor2) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, Arg(&__d1, *btime - 1), cor1, cor2) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502864 /* "ZZDSKUSC/ZZDSKUMC: non-match case, time too late." */, 49);
+        _TestUtil.TCASE(__text + 502864 /* "ZZDSKUSC/ZZDSKUMC: non-match case, time too late." */, 49);
 
-        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, Arg(&_d1, *etime + 1), cor1, cor2) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, Arg(&__d1, *etime + 1), cor1, cor2) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502920 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 1 too small" */, 57);
+        _TestUtil.TCASE(__text + 502920 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 1 too small" */, 57);
 
-        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, Arg(&_d1, dskdsc[16] - 0.1), cor2) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, Arg(&__d1, dskdsc[16] - 0.1), cor2) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 502984 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 1 too large" */, 57);
+        _TestUtil.TCASE(__text + 502984 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 1 too large" */, 57);
 
-        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, Arg(&_d1, dskdsc[17] + 0.1), cor2) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, Arg(&__d1, dskdsc[17] + 0.1), cor2) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503048 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 2 too small" */, 57);
+        _TestUtil.TCASE(__text + 503048 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 2 too small" */, 57);
 
-        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, cor1, Arg(&_d1, dskdsc[18] - 0.1)) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, cor1, Arg(&__d1, dskdsc[18] - 0.1)) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503112 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 2 too large" */, 57);
+        _TestUtil.TCASE(__text + 503112 /* "ZZDSKUSC/ZZDSKUMC: non-match case, coordinate 2 too large" */, 57);
 
-        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, cor1, Arg(&_d1, dskdsc[19] + 0.1)) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        *lgretv = _SpiceLib.ZZDSKUSC(bodyid, et, cor1, Arg(&__d1, dskdsc[19] + 0.1)) ? 1 : 0;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *ismtch = _SpiceLib.ZZDSKUMC(handle, dladsc, dskdsc) ? 1 : 0;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 502256 /* "ISMTCH" */, 6, ismtch, Arg(&__i1, 0), ok);
 
         //
         // No error cases exist for these routines.

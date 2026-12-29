@@ -96,20 +96,20 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1112];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1112];
+            __locals = __onStack;
         }
-        byte* error = _locals + 1032;
+        byte* error = __locals + 1032;
         double angle = 0;
-        double* angvel = (double*)_locals;
-        double* av = (double*)(_locals + 24);
-        double* av1 = (double*)(_locals + 48);
-        double* av2 = (double*)(_locals + 72);
-        double* axis = (double*)(_locals + 96);
+        double* angvel = (double*)__locals;
+        double* av = (double*)(__locals + 24);
+        double* av1 = (double*)(__locals + 48);
+        double* av2 = (double*)(__locals + 72);
+        double* axis = (double*)(__locals + 96);
         double cout = 0;
         double cout1 = 0;
         double cout2 = 0;
@@ -117,67 +117,67 @@ public unsafe partial class TSpiceMain
         double et = 0;
         double et1 = 0;
         double et2 = 0;
-        double* matrix = (double*)(_locals + 576);
+        double* matrix = (double*)(__locals + 576);
         double maxang = 0;
         double minang = 0;
         double off = 0;
         double rate = 0;
-        double* rot = (double*)(_locals + 648);
-        double* rot1 = (double*)(_locals + 720);
-        double* rot2 = (double*)(_locals + 792);
+        double* rot = (double*)(__locals + 648);
+        double* rot1 = (double*)(__locals + 720);
+        double* rot2 = (double*)(__locals + 792);
         double sclk1 = 0;
         double sclk2 = 0;
         double sclkdp = 0;
-        double* taxis = (double*)(_locals + 864);
-        double* temp = (double*)(_locals + 888);
-        double* uav1 = (double*)(_locals + 960);
-        double* uaxis = (double*)(_locals + 984);
-        double* utaxis = (double*)(_locals + 1008);
+        double* taxis = (double*)(__locals + 864);
+        double* temp = (double*)(__locals + 888);
+        double* uav1 = (double*)(__locals + 960);
+        double* uaxis = (double*)(__locals + 984);
+        double* utaxis = (double*)(__locals + 1008);
         double zeropt = 0;
         int i = 0;
         int ckhand = 0;
         int fnd = 0;
         int fnd1 = 0;
         int fnd2 = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 456080 /* "F_TSTCK3" */, 8);
+        _TestUtil.TOPEN(__text + 456080 /* "F_TSTCK3" */, 8);
 
-        _TestUtil.TCASE(_text + 456096 /* "Check to make sure that we can get an attitude back from the C-kernel. " */, 71);
+        _TestUtil.TCASE(__text + 456096 /* "Check to make sure that we can get an attitude back from the C-kernel. " */, 71);
 
-        _TestUtil.TSTCK3(_text + 97640 /* "TEST.CK" */, 7, _text + 97648 /* "TEST.SCLK" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &ckhand);
+        _TestUtil.TSTCK3(__text + 97640 /* "TEST.CK" */, 7, __text + 97648 /* "TEST.SCLK" */, 9, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__i3, 0), &ckhand);
         sclkdp = 0.0;
 
-        _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot, av, &cout, &fnd);
+        _SpiceLib.CKGPAV(Arg(&__i1, -9999), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, rot, av, &cout, &fnd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &fnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &cout, _text + 1192 /* "=" */, 1, &sclkdp, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &fnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &cout, __text + 1192 /* "=" */, 1, &sclkdp, Arg(&__d1, 0.0), ok);
 
         sclkdp = 1000000000.0;
 
-        _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot, av, &cout, &fnd);
+        _SpiceLib.CKGPAV(Arg(&__i1, -9999), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, rot, av, &cout, &fnd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &fnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &cout, _text + 1192 /* "=" */, 1, &sclkdp, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &fnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &cout, __text + 1192 /* "=" */, 1, &sclkdp, Arg(&__d1, 0.0), ok);
 
         sclkdp = 10000000000000.0;
 
-        _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot, av, &cout, &fnd);
+        _SpiceLib.CKGPAV(Arg(&__i1, -9999), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, rot, av, &cout, &fnd);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &fnd, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &cout, _text + 1192 /* "=" */, 1, &sclkdp, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &fnd, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &cout, __text + 1192 /* "=" */, 1, &sclkdp, Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 456168 /* "Check to see that the rotations returned by TSTATD behave as advertised. " */, 73);
+        _TestUtil.TCASE(__text + 456168 /* "Check to see that the rotations returned by TSTATD behave as advertised. " */, 73);
 
         axis[0] = 1.0;
         axis[1] = 2.0;
@@ -269,7 +269,7 @@ public unsafe partial class TSpiceMain
             // Compute the rotation of the structure over a 1 million
             // second interval.
             //
-            _TestUtil.TSTATD(Arg(&_d1, et - dt), rot1, av1);
+            _TestUtil.TSTATD(Arg(&__d1, et - dt), rot1, av1);
             _TestUtil.TSTATD(&et, rot2, av2);
 
             _SpiceLib.MTXM(rot2, rot1, matrix);
@@ -279,23 +279,23 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VHAT(av1, uav1);
             _SpiceLib.VHAT(&axis[i * 3 - 3], uaxis);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 456248 /* "AV1" */, 3, av1, _text + 1192 /* "=" */, 1, av2, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3440 /* "~/" */, 2, Arg(&_d1, 0.1), Arg(&_d2, 1E-13), ok);
-            _TestUtil._CHCKAD_core(_text + 456256 /* "UAV1" */, 4, uav1, _text + 3432 /* "~" */, 1, uaxis, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
-            _TestUtil._CHCKAD_core(_text + 456264 /* "UTAXIS" */, 6, utaxis, _text + 3432 /* "~" */, 1, uaxis, Arg(&_i1, 3), Arg(&_d1, 1E-13), ok);
-            _TestUtil._CHCKAD_core(_text + 456256 /* "UAV1" */, 4, uav1, _text + 98040 /* "||" */, 2, uaxis, Arg(&_i1, 3), Arg(&_d1, 1E-13), ok);
-            _TestUtil._CHCKAD_core(_text + 456264 /* "UTAXIS" */, 6, utaxis, _text + 98040 /* "||" */, 2, uaxis, Arg(&_i1, 3), Arg(&_d1, 1E-13), ok);
+            _TestUtil._CHCKAD_core(__text + 456248 /* "AV1" */, 3, av1, __text + 1192 /* "=" */, 1, av2, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3440 /* "~/" */, 2, Arg(&__d1, 0.1), Arg(&__d2, 1E-13), ok);
+            _TestUtil._CHCKAD_core(__text + 456256 /* "UAV1" */, 4, uav1, __text + 3432 /* "~" */, 1, uaxis, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
+            _TestUtil._CHCKAD_core(__text + 456264 /* "UTAXIS" */, 6, utaxis, __text + 3432 /* "~" */, 1, uaxis, Arg(&__i1, 3), Arg(&__d1, 1E-13), ok);
+            _TestUtil._CHCKAD_core(__text + 456256 /* "UAV1" */, 4, uav1, __text + 98040 /* "||" */, 2, uaxis, Arg(&__i1, 3), Arg(&__d1, 1E-13), ok);
+            _TestUtil._CHCKAD_core(__text + 456264 /* "UTAXIS" */, 6, utaxis, __text + 98040 /* "||" */, 2, uaxis, Arg(&__i1, 3), Arg(&__d1, 1E-13), ok);
 
             et = et + 100000000.0;
         }
 
-        _TestUtil.TCASE(_text + 456272 /* "Check for continuity of the C-kernel and TSTATD across the 100 million second boundaries refered to in TSTATD. " */, 111);
+        _TestUtil.TCASE(__text + 456272 /* "Check for continuity of the C-kernel and TSTATD across the 100 million second boundaries refered to in TSTATD. " */, 111);
 
         et = -900000000.0;
 
-        _SpiceLib.TPARSE(_text + 456384 /* "1-JAN-1980" */, 10, &zeropt, error, 80);
+        _SpiceLib.TPARSE(__text + 456384 /* "1-JAN-1980" */, 10, &zeropt, error, 80);
 
         while (et < zeropt)
         {
@@ -311,21 +311,21 @@ public unsafe partial class TSpiceMain
             et1 = et - 1.0;
             et2 = et + 1.0;
 
-            _SpiceLib.SCE2T(Arg(&_i1, -9), &et1, &sclk1);
-            _SpiceLib.SCE2T(Arg(&_i1, -9), &et2, &sclk2);
-            _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclk1, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot1, av1, &cout1, &fnd1);
-            _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclk2, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot2, av2, &cout2, &fnd2);
+            _SpiceLib.SCE2T(Arg(&__i1, -9), &et1, &sclk1);
+            _SpiceLib.SCE2T(Arg(&__i1, -9), &et2, &sclk2);
+            _SpiceLib.CKGPAV(Arg(&__i1, -9999), &sclk1, Arg(&__d1, 0.0), __text /* "J2000" */, 5, rot1, av1, &cout1, &fnd1);
+            _SpiceLib.CKGPAV(Arg(&__i1, -9999), &sclk2, Arg(&__d1, 0.0), __text /* "J2000" */, 5, rot2, av2, &cout2, &fnd2);
 
             _SpiceLib.MTXM(rot2, rot1, temp);
             _SpiceLib.RAXISA(temp, taxis, &angle);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 456400 /* "FND1" */, 4, &fnd1, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSL_core(_text + 456408 /* "FND2" */, 4, &fnd2, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSD_core(_text + 456416 /* "COUT1" */, 5, &cout1, _text + 1192 /* "=" */, 1, &sclk1, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 456424 /* "COUT2" */, 5, &cout2, _text + 1192 /* "=" */, 1, &sclk2, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 7344 /* ">" */, 1, &minang, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 456432 /* "ANGEL" */, 5, &angle, _text + 7688 /* "<" */, 1, &maxang, Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 456400 /* "FND1" */, 4, &fnd1, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 456408 /* "FND2" */, 4, &fnd2, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSD_core(__text + 456416 /* "COUT1" */, 5, &cout1, __text + 1192 /* "=" */, 1, &sclk1, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 456424 /* "COUT2" */, 5, &cout2, __text + 1192 /* "=" */, 1, &sclk2, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 7344 /* ">" */, 1, &minang, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 456432 /* "ANGEL" */, 5, &angle, __text + 7688 /* "<" */, 1, &maxang, Arg(&__d1, 0.0), ok);
 
             _TestUtil.TSTATD(&et1, rot1, av1);
             _TestUtil.TSTATD(&et2, rot2, av2);
@@ -333,42 +333,42 @@ public unsafe partial class TSpiceMain
             _SpiceLib.MTXM(rot2, rot1, temp);
             _SpiceLib.RAXISA(temp, taxis, &angle);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 7344 /* ">" */, 1, &minang, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 456432 /* "ANGEL" */, 5, &angle, _text + 7688 /* "<" */, 1, &maxang, Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 7344 /* ">" */, 1, &minang, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 456432 /* "ANGEL" */, 5, &angle, __text + 7688 /* "<" */, 1, &maxang, Arg(&__d1, 0.0), ok);
 
             et = et + 100000000.0;
         }
 
-        _TestUtil.TCASE(_text + 456440 /* "Make sure the conversion between ET and ticks works as expected. " */, 65);
+        _TestUtil.TCASE(__text + 456440 /* "Make sure the conversion between ET and ticks works as expected. " */, 65);
 
-        _SpiceLib.TPARSE(_text + 456384 /* "1-JAN-1980" */, 10, &zeropt, error, 80);
+        _SpiceLib.TPARSE(__text + 456384 /* "1-JAN-1980" */, 10, &zeropt, error, 80);
 
         et = zeropt;
 
         for (i = 1; i <= 999; i += 1)
         {
-            _SpiceLib.SCE2T(Arg(&_i1, -9), &et, &sclkdp);
+            _SpiceLib.SCE2T(Arg(&__i1, -9), &et, &sclkdp);
 
             cout = (et - zeropt) * 10000.0;
 
-            _TestUtil._CHCKSD_core(_text + 81784 /* "SCLKDP" */, 6, &sclkdp, _text + 1192 /* "=" */, 1, &cout, Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(__text + 81784 /* "SCLKDP" */, 6, &sclkdp, __text + 1192 /* "=" */, 1, &cout, Arg(&__d1, 0.0), ok);
 
             et = et + 10000000.0;
         }
 
-        _TestUtil.TCASE(_text + 456512 /* "Check to see if attitudes returned by the C-kernel for are very nearly the same as that returned by TSTATD (for body -9999). " */, 125);
+        _TestUtil.TCASE(__text + 456512 /* "Check to see if attitudes returned by the C-kernel for are very nearly the same as that returned by TSTATD (for body -9999). " */, 125);
 
-        _SpiceLib.TPARSE(_text + 456384 /* "1-JAN-1980" */, 10, &et, error, 80);
+        _SpiceLib.TPARSE(__text + 456384 /* "1-JAN-1980" */, 10, &et, error, 80);
 
         for (i = 1; i <= 100; i += 1)
         {
-            _SpiceLib.SCE2T(Arg(&_i1, -9), &et, &sclkdp);
+            _SpiceLib.SCE2T(Arg(&__i1, -9), &et, &sclkdp);
 
             _TestUtil.TSTATD(&et, matrix, angvel);
-            _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), _text + 328 /* "GALACTIC" */, 8, rot, av, &cout, &fnd);
+            _SpiceLib.CKGPAV(Arg(&__i1, -9999), &sclkdp, Arg(&__d1, 0.0), __text + 328 /* "GALACTIC" */, 8, rot, av, &cout, &fnd);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 456640 /* "Subcase: #. Angle between rotations: #  " */, 40);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 456640 /* "Subcase: #. Angle between rotations: #  " */, 40);
 
             _SpiceLib.MXMT(matrix, rot, temp);
             _SpiceLib.RAXISA(temp, taxis, &angle);
@@ -376,33 +376,33 @@ public unsafe partial class TSpiceMain
             _TestUtil.TSTMSI(&i);
             _TestUtil.TSTMSD(&angle);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &fnd, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-14), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &fnd, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-14), ok);
 
-            _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &cout, _text + 1192 /* "=" */, 1, &sclkdp, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 441976 /* "ROT" */, 3, rot, _text + 3440 /* "~/" */, 2, matrix, Arg(&_i1, 9), Arg(&_d1, 1E-11), ok);
-            _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 98040 /* "||" */, 2, angvel, Arg(&_i1, 3), Arg(&_d1, 1E-11), ok);
-            _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 3440 /* "~/" */, 2, angvel, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &cout, __text + 1192 /* "=" */, 1, &sclkdp, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 441976 /* "ROT" */, 3, rot, __text + 3440 /* "~/" */, 2, matrix, Arg(&__i1, 9), Arg(&__d1, 1E-11), ok);
+            _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 98040 /* "||" */, 2, angvel, Arg(&__i1, 3), Arg(&__d1, 1E-11), ok);
+            _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 3440 /* "~/" */, 2, angvel, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
             et = et + 10000000.0;
         }
 
-        _TestUtil.TCASE(_text + 456688 /* "Check to see if attitudes returned by the C-kernel for agree with those returned by TSTATD (for body -10000). " */, 110);
+        _TestUtil.TCASE(__text + 456688 /* "Check to see if attitudes returned by the C-kernel for agree with those returned by TSTATD (for body -10000). " */, 110);
 
-        _SpiceLib.TPARSE(_text + 456384 /* "1-JAN-1980" */, 10, &et, error, 80);
+        _SpiceLib.TPARSE(__text + 456384 /* "1-JAN-1980" */, 10, &et, error, 80);
 
         off = 0.0;
 
         for (i = 1; i <= 100; i += 1)
         {
-            _SpiceLib.SCE2T(Arg(&_i1, -9), &et, &sclkdp);
+            _SpiceLib.SCE2T(Arg(&__i1, -9), &et, &sclkdp);
 
-            _TestUtil.TSTATD(Arg(&_d1, et + off), matrix, angvel);
-            _SpiceLib.CKGPAV(Arg(&_i1, -10000), &sclkdp, Arg(&_d1, 0.0), _text + 88 /* "FK4" */, 3, rot, av, &cout, &fnd);
+            _TestUtil.TSTATD(Arg(&__d1, et + off), matrix, angvel);
+            _SpiceLib.CKGPAV(Arg(&__i1, -10000), &sclkdp, Arg(&__d1, 0.0), __text + 88 /* "FK4" */, 3, rot, av, &cout, &fnd);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 456640 /* "Subcase: #. Angle between rotations: #  " */, 40);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 456640 /* "Subcase: #. Angle between rotations: #  " */, 40);
 
             _SpiceLib.MXMT(matrix, rot, temp);
             _SpiceLib.RAXISA(temp, taxis, &angle);
@@ -410,33 +410,33 @@ public unsafe partial class TSpiceMain
             _TestUtil.TSTMSI(&i);
             _TestUtil.TSTMSD(&angle);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &fnd, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-14), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &fnd, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-14), ok);
 
-            _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &cout, _text + 1192 /* "=" */, 1, &sclkdp, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 441976 /* "ROT" */, 3, rot, _text + 3440 /* "~/" */, 2, matrix, Arg(&_i1, 9), Arg(&_d1, 1E-11), ok);
-            _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 98040 /* "||" */, 2, angvel, Arg(&_i1, 3), Arg(&_d1, 1E-11), ok);
-            _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 3440 /* "~/" */, 2, angvel, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &cout, __text + 1192 /* "=" */, 1, &sclkdp, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 441976 /* "ROT" */, 3, rot, __text + 3440 /* "~/" */, 2, matrix, Arg(&__i1, 9), Arg(&__d1, 1E-11), ok);
+            _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 98040 /* "||" */, 2, angvel, Arg(&__i1, 3), Arg(&__d1, 1E-11), ok);
+            _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 3440 /* "~/" */, 2, angvel, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
             et = et + 10000000.0;
         }
 
-        _TestUtil.TCASE(_text + 456800 /* "Check to see if attitudes returned by the C-kernel for agree with those returned by TSTATD (for body -10001 ). " */, 111);
+        _TestUtil.TCASE(__text + 456800 /* "Check to see if attitudes returned by the C-kernel for agree with those returned by TSTATD (for body -10001 ). " */, 111);
 
-        _SpiceLib.TPARSE(_text + 456384 /* "1-JAN-1980" */, 10, &et, error, 80);
+        _SpiceLib.TPARSE(__text + 456384 /* "1-JAN-1980" */, 10, &et, error, 80);
 
         off = 0.0;
 
         for (i = 1; i <= 100; i += 1)
         {
-            _SpiceLib.SCE2T(Arg(&_i1, -9), &et, &sclkdp);
+            _SpiceLib.SCE2T(Arg(&__i1, -9), &et, &sclkdp);
 
-            _TestUtil.TSTATD(Arg(&_d1, et + off), matrix, angvel);
-            _SpiceLib.CKGPAV(Arg(&_i1, -10001), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot, av, &cout, &fnd);
+            _TestUtil.TSTATD(Arg(&__d1, et + off), matrix, angvel);
+            _SpiceLib.CKGPAV(Arg(&__i1, -10001), &sclkdp, Arg(&__d1, 0.0), __text /* "J2000" */, 5, rot, av, &cout, &fnd);
 
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 456640 /* "Subcase: #. Angle between rotations: #  " */, 40);
+            _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 456640 /* "Subcase: #. Angle between rotations: #  " */, 40);
 
             _SpiceLib.MXMT(matrix, rot, temp);
             _SpiceLib.RAXISA(temp, taxis, &angle);
@@ -444,21 +444,21 @@ public unsafe partial class TSpiceMain
             _TestUtil.TSTMSI(&i);
             _TestUtil.TSTMSD(&angle);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &fnd, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSD_core(_text + 78104 /* "ANGLE" */, 5, &angle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 1E-14), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &fnd, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSD_core(__text + 78104 /* "ANGLE" */, 5, &angle, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 1E-14), ok);
 
-            _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &cout, _text + 1192 /* "=" */, 1, &sclkdp, Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 441976 /* "ROT" */, 3, rot, _text + 3440 /* "~/" */, 2, matrix, Arg(&_i1, 9), Arg(&_d1, 1E-11), ok);
-            _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 98040 /* "||" */, 2, angvel, Arg(&_i1, 3), Arg(&_d1, 1E-11), ok);
-            _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 3440 /* "~/" */, 2, angvel, Arg(&_i1, 3), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &cout, __text + 1192 /* "=" */, 1, &sclkdp, Arg(&__d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(__text + 441976 /* "ROT" */, 3, rot, __text + 3440 /* "~/" */, 2, matrix, Arg(&__i1, 9), Arg(&__d1, 1E-11), ok);
+            _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 98040 /* "||" */, 2, angvel, Arg(&__i1, 3), Arg(&__d1, 1E-11), ok);
+            _TestUtil._CHCKAD_core(__text + 79992 /* "AV" */, 2, av, __text + 3440 /* "~/" */, 2, angvel, Arg(&__i1, 3), Arg(&__d1, 1E-14), ok);
 
             et = et + 10000000.0;
         }
 
         _SpiceLib.CKUPF(&ckhand);
-        _TestUtil.KILFIL(_text + 97640 /* "TEST.CK" */, 7);
+        _TestUtil.KILFIL(__text + 97640 /* "TEST.CK" */, 7);
         _TestUtil.T_SUCCESS(ok);
         return;
     }
@@ -467,14 +467,14 @@ public unsafe partial class TSpiceMain
     private void _F_TSTCK3_scoped(int* ok)
     {
         // F_TSTCK3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TSTCK3_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

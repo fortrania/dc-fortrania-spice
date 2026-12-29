@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKTRIT()
     {
-        byte* _state = _stateMemory.Allocate(1024);
-        _state_ZZEKTRIT = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1024);
+        _state_ZZEKTRIT = __state;
+        return __state;
     }
 
     // $Procedure      ZZEKTRIT ( EK tree, initialize )
@@ -169,20 +169,20 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @int = 3;
         const int trvers = 1;
         const int mxkeyr = 82;
         const int mxkidr = 83;
-        byte* _state = _state_ZZEKTRIT;
-        if (_state == null)
+        byte* __state = _state_ZZEKTRIT;
+        if (__state == null)
         {
-            _state = _load_ZZEKTRIT();
+            __state = _load_ZZEKTRIT();
         }
-        int* page = (int*)(_state + 0);
+        int* page = (int*)(__state + 0);
         int @base = 0;
         int p = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -192,13 +192,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 195440 /* "ZZEKTRIT" */, 8);
+        CHKIN(__text + 195440 /* "ZZEKTRIT" */, 8);
 
         //
         // Start out by allocating a DAS integer page.  We'll write the root
         // node out to this page.
         //
-        ZZEKPGAL(handle, Arg(&_i1, @int), &p, &@base);
+        ZZEKPGAL(handle, Arg(&__i1, @int), &p, &@base);
 
         page[0] = trvers;
         page[1] = 1;
@@ -209,9 +209,9 @@ public unsafe partial class SpiceLib
         //
         // Set all keys to zero; set all child and data pointers to null.
         //
-        CLEARI(Arg(&_i1, mxkeyr), &page[5]);
-        CLEARI(Arg(&_i1, mxkeyr), &page[172]);
-        CLEARI(Arg(&_i1, mxkidr), &page[88]);
+        CLEARI(Arg(&__i1, mxkeyr), &page[5]);
+        CLEARI(Arg(&__i1, mxkeyr), &page[172]);
+        CLEARI(Arg(&__i1, mxkidr), &page[88]);
 
         //
         // Write out the page.
@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
         //
         *tree = p;
 
-        CHKOUT(_text + 195440 /* "ZZEKTRIT" */, 8);
+        CHKOUT(__text + 195440 /* "ZZEKTRIT" */, 8);
         return;
     }
 }

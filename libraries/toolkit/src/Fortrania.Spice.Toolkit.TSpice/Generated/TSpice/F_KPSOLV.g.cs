@@ -89,14 +89,14 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* evec = (double*)_locals;
+        double* evec = (double*)__locals;
         double fx = 0;
         double h = 0;
         double k = 0;
@@ -105,15 +105,15 @@ public unsafe partial class TSpiceMain
         double x = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 249616 /* "F_KPSOLV" */, 8);
+        _TestUtil.TOPEN(__text + 249616 /* "F_KPSOLV" */, 8);
 
-        _TestUtil.TCASE(_text + 249632 /* "Determine how well the solution fits h,k whose polar coordinates are r = {0, .05, .1, ... .9} and theta = { 0, .1 ... pi*2 } " */, 125);
+        _TestUtil.TCASE(__text + 249632 /* "Determine how well the solution fits h,k whose polar coordinates are r = {0, .05, .1, ... .9} and theta = { 0, .1 ... pi*2 } " */, 125);
 
         r = 0.0;
 
@@ -123,7 +123,7 @@ public unsafe partial class TSpiceMain
 
             for (j = 1; j <= 63; j += 1)
             {
-                _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 249760 /* "Failure for R = # and THETA = #" */, 31);
+                _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 249760 /* "Failure for R = # and THETA = #" */, 31);
                 _TestUtil.TSTMSF(&r);
                 _TestUtil.TSTMSF(&theta);
 
@@ -135,8 +135,8 @@ public unsafe partial class TSpiceMain
                 x = _SpiceLib.KPSOLV(evec);
                 fx = h * Math.Cos(x) + k * Math.Sin(x);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKSD_core(_text + 249792 /* "FX" */, 2, &fx, _text + 3432 /* "~" */, 1, &x, Arg(&_d1, 1E-15), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKSD_core(__text + 249792 /* "FX" */, 2, &fx, __text + 3432 /* "~" */, 1, &x, Arg(&__d1, 1E-15), ok);
 
                 theta = theta + 0.1;
             }
@@ -152,14 +152,14 @@ public unsafe partial class TSpiceMain
     private void _F_KPSOLV_scoped(int* ok)
     {
         // F_KPSOLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_KPSOLV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

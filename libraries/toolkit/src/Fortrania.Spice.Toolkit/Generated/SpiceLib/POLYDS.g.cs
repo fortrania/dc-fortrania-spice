@@ -384,8 +384,8 @@ public unsafe partial class SpiceLib
         // Initialize the polynomial value (and all of its derivatives) to be
         // zero.
         //
-        int _last1 = nderiv_value;
-        for (i = 0; i <= _last1; i += 1)
+        int __last1 = nderiv_value;
+        for (i = 0; i <= __last1; i += 1)
         {
             p[i] = 0.0;
         }

@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTST()
     {
-        byte* _state = _stateMemory.Allocate(344);
-        int* first = (int*)(_state + 336);
+        byte* __state = _stateMemory.Allocate(344);
+        int* first = (int*)(__state + 336);
         first[0] = 1;
-        _state_TSTST = _state;
-        return _state;
+        _state_TSTST = __state;
+        return __state;
     }
 
     // $Procedure      TSTST ( Test States )
@@ -202,20 +202,20 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTST;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTST;
+        if (__state == null)
         {
-            _state = _load_TSTST();
+            __state = _load_TSTST();
         }
-        double* dt = (double*)(_state + 0);
-        double* elems = (double*)(_state + 8);
-        double* epoch = (double*)(_state + 72);
-        double* incnd = (double*)(_state + 80);
-        double* lat = (double*)(_state + 128);
-        double* @long = (double*)(_state + 136);
-        double* rad = (double*)(_state + 144);
-        double _d1 = 0;
+        double* dt = (double*)(__state + 0);
+        double* elems = (double*)(__state + 8);
+        double* epoch = (double*)(__state + 72);
+        double* incnd = (double*)(__state + 80);
+        double* lat = (double*)(__state + 128);
+        double* @long = (double*)(__state + 136);
+        double* rad = (double*)(__state + 144);
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int body_value = *body;
         double et_value = *et;
@@ -228,7 +228,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 1;
-            Assign(segid, segid_len, _text + 53552 /* "MERCURY BARYCENTER" */, 18);
+            Assign(segid, segid_len, __text + 53552 /* "MERCURY BARYCENTER" */, 18);
             gm_value = 132712439812.232;
             incnd[0] = 6207609.7897357;
             incnd[1] = -60298891.717493;
@@ -247,7 +247,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 2;
-            Assign(segid, segid_len, _text + 53576 /* "VENUS BARYCENTER" */, 16);
+            Assign(segid, segid_len, __text + 53576 /* "VENUS BARYCENTER" */, 16);
             gm_value = 132712439812.232;
             incnd[0] = 1312825.17425851;
             incnd[1] = -99125997.5689186;
@@ -266,7 +266,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 3;
-            Assign(segid, segid_len, _text + 53600 /* "EARTH BARYCENTER" */, 16);
+            Assign(segid, segid_len, __text + 53600 /* "EARTH BARYCENTER" */, 16);
             gm_value = 132712439812.232;
             incnd[0] = -24848019.402164;
             incnd[1] = 133025176.220672;
@@ -285,7 +285,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 4;
-            Assign(segid, segid_len, _text + 53624 /* "MARS BARYCENTER" */, 15);
+            Assign(segid, segid_len, __text + 53624 /* "MARS BARYCENTER" */, 15);
             gm_value = 132712439812.232;
             incnd[0] = 28451451.7577781;
             incnd[1] = -193607199.534214;
@@ -304,7 +304,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 5;
-            Assign(segid, segid_len, _text + 53640 /* "JUPITER BARYCENTER" */, 18);
+            Assign(segid, segid_len, __text + 53640 /* "JUPITER BARYCENTER" */, 18);
             gm_value = 132712439812.232;
             incnd[0] = -704576067.694724;
             incnd[1] = -381531065.492479;
@@ -323,7 +323,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 6;
-            Assign(segid, segid_len, _text + 53664 /* "SATURN BARYCENTER" */, 17);
+            Assign(segid, segid_len, __text + 53664 /* "SATURN BARYCENTER" */, 17);
             gm_value = 132712439812.232;
             incnd[0] = 1273788376.1546;
             incnd[1] = -643544424.24411;
@@ -342,7 +342,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 7;
-            Assign(segid, segid_len, _text + 53688 /* "URANUS BARYCENTER" */, 17);
+            Assign(segid, segid_len, __text + 53688 /* "URANUS BARYCENTER" */, 17);
             gm_value = 132712439812.232;
             incnd[0] = 1077677273.8789;
             incnd[1] = -2496912503.08958;
@@ -361,7 +361,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 8;
-            Assign(segid, segid_len, _text + 53712 /* "NEPTUNE BARYCENTER" */, 18);
+            Assign(segid, segid_len, __text + 53712 /* "NEPTUNE BARYCENTER" */, 18);
             gm_value = 132712439812.232;
             incnd[0] = 1557167603.67853;
             incnd[1] = -3907790548.02631;
@@ -380,7 +380,7 @@ public unsafe partial class TestUtil
         {
             *center = 10;
             *frame = 9;
-            Assign(segid, segid_len, _text + 53736 /* "PLUTO BARYCENTER" */, 16);
+            Assign(segid, segid_len, __text + 53736 /* "PLUTO BARYCENTER" */, 16);
             gm_value = 132712439812.232;
             incnd[0] = -2469292714.21367;
             incnd[1] = -3681472580.33229;
@@ -399,7 +399,7 @@ public unsafe partial class TestUtil
         {
             *center = 399;
             *frame = 11;
-            Assign(segid, segid_len, _text + 53760 /* "MOON" */, 4);
+            Assign(segid, segid_len, __text + 53760 /* "MOON" */, 4);
             gm_value = 398600.447703261;
             incnd[0] = -276834.343369683;
             incnd[1] = 244566.81570172;
@@ -418,7 +418,7 @@ public unsafe partial class TestUtil
         {
             *center = 499;
             *frame = 12;
-            Assign(segid, segid_len, _text + 53768 /* "PHOBOS" */, 6);
+            Assign(segid, segid_len, __text + 53768 /* "PHOBOS" */, 6);
             gm_value = 42826.2865489937;
             incnd[0] = 5791.99461342131;
             incnd[1] = -4660.30566140624;
@@ -437,7 +437,7 @@ public unsafe partial class TestUtil
         {
             *center = 499;
             *frame = 13;
-            Assign(segid, segid_len, _text + 53776 /* "DEIMOS" */, 6);
+            Assign(segid, segid_len, __text + 53776 /* "DEIMOS" */, 6);
             gm_value = 42826.2865489937;
             incnd[0] = 11967.6502996;
             incnd[1] = 1968.17389762766;
@@ -456,7 +456,7 @@ public unsafe partial class TestUtil
         {
             *center = 599;
             *frame = 14;
-            Assign(segid, segid_len, _text + 53784 /* "IO" */, 2);
+            Assign(segid, segid_len, __text + 53784 /* "IO" */, 2);
             gm_value = 126686531.827629;
             incnd[0] = -156343.978772058;
             incnd[1] = 355461.582129399;
@@ -475,7 +475,7 @@ public unsafe partial class TestUtil
         {
             *center = 599;
             *frame = 15;
-            Assign(segid, segid_len, _text + 53792 /* "EUROPA" */, 6);
+            Assign(segid, segid_len, __text + 53792 /* "EUROPA" */, 6);
             gm_value = 126686531.827629;
             incnd[0] = -665935.363781086;
             incnd[1] = 102197.012487387;
@@ -494,7 +494,7 @@ public unsafe partial class TestUtil
         {
             *center = 599;
             *frame = 16;
-            Assign(segid, segid_len, _text + 53800 /* "GANYMEDE" */, 8);
+            Assign(segid, segid_len, __text + 53800 /* "GANYMEDE" */, 8);
             gm_value = 126686531.827629;
             incnd[0] = 445009.819719306;
             incnd[1] = 958239.206929093;
@@ -513,7 +513,7 @@ public unsafe partial class TestUtil
         {
             *center = 599;
             *frame = 17;
-            Assign(segid, segid_len, _text + 53816 /* "CALLISTO" */, 8);
+            Assign(segid, segid_len, __text + 53816 /* "CALLISTO" */, 8);
             gm_value = 126686531.827629;
             incnd[0] = 1547991.4905258;
             incnd[1] = -1048659.29881788;
@@ -532,7 +532,7 @@ public unsafe partial class TestUtil
         {
             *center = 699;
             *frame = 18;
-            Assign(segid, segid_len, _text + 53832 /* "TETHYS" */, 6);
+            Assign(segid, segid_len, __text + 53832 /* "TETHYS" */, 6);
             gm_value = 37931155.3789196;
             incnd[0] = 292490.649450078;
             incnd[1] = -5308.30689534882;
@@ -551,7 +551,7 @@ public unsafe partial class TestUtil
         {
             *center = 699;
             *frame = 19;
-            Assign(segid, segid_len, _text + 53840 /* "DIONE" */, 5);
+            Assign(segid, segid_len, __text + 53840 /* "DIONE" */, 5);
             gm_value = 37931155.3789196;
             incnd[0] = 251050.720397599;
             incnd[1] = 278878.775217632;
@@ -570,7 +570,7 @@ public unsafe partial class TestUtil
         {
             *center = 699;
             *frame = 20;
-            Assign(segid, segid_len, _text + 53848 /* "RHEA" */, 4);
+            Assign(segid, segid_len, __text + 53848 /* "RHEA" */, 4);
             gm_value = 37931155.3789196;
             incnd[0] = -412045.348984376;
             incnd[1] = 329704.135818218;
@@ -589,7 +589,7 @@ public unsafe partial class TestUtil
         {
             *center = 699;
             *frame = 2;
-            Assign(segid, segid_len, _text + 53856 /* "TITAN" */, 5);
+            Assign(segid, segid_len, __text + 53856 /* "TITAN" */, 5);
             gm_value = 37931155.3789196;
             incnd[0] = 1116223.22368248;
             incnd[1] = -396622.004714643;
@@ -608,7 +608,7 @@ public unsafe partial class TestUtil
         {
             *center = 699;
             *frame = 3;
-            Assign(segid, segid_len, _text + 53864 /* "HYPERION" */, 8);
+            Assign(segid, segid_len, __text + 53864 /* "HYPERION" */, 8);
             gm_value = 37931155.3789196;
             incnd[0] = 1012186.14004221;
             incnd[1] = 981982.837615797;
@@ -627,7 +627,7 @@ public unsafe partial class TestUtil
         {
             *center = 699;
             *frame = 4;
-            Assign(segid, segid_len, _text + 53880 /* "IAPETUS" */, 7);
+            Assign(segid, segid_len, __text + 53880 /* "IAPETUS" */, 7);
             gm_value = 37931155.3789196;
             incnd[0] = 3365669.21755382;
             incnd[1] = -340417.567250275;
@@ -646,7 +646,7 @@ public unsafe partial class TestUtil
         {
             *center = 799;
             *frame = 5;
-            Assign(segid, segid_len, _text + 53888 /* "ARIEL" */, 5);
+            Assign(segid, segid_len, __text + 53888 /* "ARIEL" */, 5);
             gm_value = 5788511.27856709;
             incnd[0] = -179058.782466409;
             incnd[1] = 26052.4008543776;
@@ -665,7 +665,7 @@ public unsafe partial class TestUtil
         {
             *center = 799;
             *frame = 6;
-            Assign(segid, segid_len, _text + 53896 /* "UMBRIEL" */, 7);
+            Assign(segid, segid_len, __text + 53896 /* "UMBRIEL" */, 7);
             gm_value = 5788511.27856709;
             incnd[0] = -181894.849454923;
             incnd[1] = 90817.6994578275;
@@ -684,7 +684,7 @@ public unsafe partial class TestUtil
         {
             *center = 799;
             *frame = 7;
-            Assign(segid, segid_len, _text + 53904 /* "TITANIA" */, 7);
+            Assign(segid, segid_len, __text + 53904 /* "TITANIA" */, 7);
             gm_value = 5788511.27856709;
             incnd[0] = -408091.863866807;
             incnd[1] = 56862.0566637421;
@@ -703,7 +703,7 @@ public unsafe partial class TestUtil
         {
             *center = 799;
             *frame = 8;
-            Assign(segid, segid_len, _text + 53912 /* "OBERON" */, 6);
+            Assign(segid, segid_len, __text + 53912 /* "OBERON" */, 6);
             gm_value = 5788511.27856709;
             incnd[0] = -197133.527861026;
             incnd[1] = -101978.461776863;
@@ -722,7 +722,7 @@ public unsafe partial class TestUtil
         {
             *center = 799;
             *frame = 9;
-            Assign(segid, segid_len, _text + 53920 /* "MIRANDA" */, 7);
+            Assign(segid, segid_len, __text + 53920 /* "MIRANDA" */, 7);
             gm_value = 5788511.27856709;
             incnd[0] = 123194.232663384;
             incnd[1] = -39655.2816164707;
@@ -741,7 +741,7 @@ public unsafe partial class TestUtil
         {
             *center = 899;
             *frame = 10;
-            Assign(segid, segid_len, _text + 53928 /* "TRITON" */, 6);
+            Assign(segid, segid_len, __text + 53928 /* "TRITON" */, 6);
             gm_value = 6822317.25434592;
             incnd[0] = -29804.0635385521;
             incnd[1] = 121869.821676598;
@@ -760,7 +760,7 @@ public unsafe partial class TestUtil
         {
             *center = 899;
             *frame = 11;
-            Assign(segid, segid_len, _text + 53936 /* "NERIED" */, 6);
+            Assign(segid, segid_len, __text + 53936 /* "NERIED" */, 6);
             gm_value = 6822317.25434592;
             incnd[0] = 2169661.50023747;
             incnd[1] = 8308261.24967138;
@@ -779,7 +779,7 @@ public unsafe partial class TestUtil
         {
             *center = 999;
             *frame = 12;
-            Assign(segid, segid_len, _text + 53944 /* "CHARON" */, 6);
+            Assign(segid, segid_len, __text + 53944 /* "CHARON" */, 6);
             gm_value = 825.510499463536;
             incnd[0] = 3194.09001334327;
             incnd[1] = -1184.3591754164;
@@ -797,7 +797,7 @@ public unsafe partial class TestUtil
         else if (body_value == 199)
         {
             *center = 1;
-            Assign(segid, segid_len, _text + 53952 /* "MERCURY" */, 7);
+            Assign(segid, segid_len, __text + 53952 /* "MERCURY" */, 7);
             *frame = 1;
 
             state[0] = 10.0;
@@ -810,7 +810,7 @@ public unsafe partial class TestUtil
         else if (body_value == 299)
         {
             *center = 2;
-            Assign(segid, segid_len, _text + 53960 /* "VENUS" */, 5);
+            Assign(segid, segid_len, __text + 53960 /* "VENUS" */, 5);
             *frame = 2;
 
             state[0] = 20.0;
@@ -823,7 +823,7 @@ public unsafe partial class TestUtil
         else if (body_value == 399)
         {
             *center = 3;
-            Assign(segid, segid_len, _text + 53968 /* "EARTH" */, 5);
+            Assign(segid, segid_len, __text + 53968 /* "EARTH" */, 5);
             *frame = 3;
 
             state[0] = 30.0;
@@ -836,7 +836,7 @@ public unsafe partial class TestUtil
         else if (body_value == 499)
         {
             *center = 4;
-            Assign(segid, segid_len, _text + 53976 /* "MARS" */, 4);
+            Assign(segid, segid_len, __text + 53976 /* "MARS" */, 4);
             *frame = 4;
 
             state[0] = 40.0;
@@ -849,7 +849,7 @@ public unsafe partial class TestUtil
         else if (body_value == 599)
         {
             *center = 5;
-            Assign(segid, segid_len, _text + 53984 /* "JUPITER" */, 7);
+            Assign(segid, segid_len, __text + 53984 /* "JUPITER" */, 7);
             *frame = 5;
 
             state[0] = 50.0;
@@ -862,7 +862,7 @@ public unsafe partial class TestUtil
         else if (body_value == 699)
         {
             *center = 6;
-            Assign(segid, segid_len, _text + 53992 /* "SATURN" */, 6);
+            Assign(segid, segid_len, __text + 53992 /* "SATURN" */, 6);
             *frame = 6;
 
             state[0] = 60.0;
@@ -875,7 +875,7 @@ public unsafe partial class TestUtil
         else if (body_value == 799)
         {
             *center = 7;
-            Assign(segid, segid_len, _text + 54000 /* "URANUS" */, 6);
+            Assign(segid, segid_len, __text + 54000 /* "URANUS" */, 6);
             *frame = 7;
 
             state[0] = 70.0;
@@ -888,7 +888,7 @@ public unsafe partial class TestUtil
         else if (body_value == 899)
         {
             *center = 8;
-            Assign(segid, segid_len, _text + 54008 /* "NEPTUNE" */, 7);
+            Assign(segid, segid_len, __text + 54008 /* "NEPTUNE" */, 7);
             *frame = 8;
 
             state[0] = 80.0;
@@ -901,7 +901,7 @@ public unsafe partial class TestUtil
         else if (body_value == 999)
         {
             *center = 9;
-            Assign(segid, segid_len, _text + 54016 /* "PLUTO" */, 5);
+            Assign(segid, segid_len, __text + 54016 /* "PLUTO" */, 5);
             *frame = 9;
 
             state[0] = 90.0;
@@ -914,7 +914,7 @@ public unsafe partial class TestUtil
         else if (body_value == 10)
         {
             *center = 0;
-            Assign(segid, segid_len, _text + 6968 /* "SUN" */, 3);
+            Assign(segid, segid_len, __text + 6968 /* "SUN" */, 3);
             *frame = 1;
             state[0] = 10.0;
             state[1] = 10.0;
@@ -926,9 +926,9 @@ public unsafe partial class TestUtil
         else if (body_value == 399001)
         {
             *center = 399;
-            Assign(segid, segid_len, _text + 54024 /* "GOLDSTONE" */, 9);
+            Assign(segid, segid_len, __text + 54024 /* "GOLDSTONE" */, 9);
 
-            _SpiceLib.NAMFRM(_text + 54040 /* "IAU_EARTH" */, 9, frame);
+            _SpiceLib.NAMFRM(__text + 54040 /* "IAU_EARTH" */, 9, frame);
 
             state[0] = -2356.1565;
             state[1] = -4646.8408;
@@ -940,9 +940,9 @@ public unsafe partial class TestUtil
         else if (body_value == 399002)
         {
             *center = 399;
-            Assign(segid, segid_len, _text + 54056 /* "CANBERRA" */, 8);
+            Assign(segid, segid_len, __text + 54056 /* "CANBERRA" */, 8);
 
-            _SpiceLib.NAMFRM(_text + 54040 /* "IAU_EARTH" */, 9, frame);
+            _SpiceLib.NAMFRM(__text + 54040 /* "IAU_EARTH" */, 9, frame);
 
             state[0] = -4450.9405;
             state[1] = 2676.8718;
@@ -954,9 +954,9 @@ public unsafe partial class TestUtil
         else if (body_value == 399003)
         {
             *center = 399;
-            Assign(segid, segid_len, _text + 54072 /* "MADRID" */, 6);
+            Assign(segid, segid_len, __text + 54072 /* "MADRID" */, 6);
 
-            _SpiceLib.NAMFRM(_text + 54040 /* "IAU_EARTH" */, 9, frame);
+            _SpiceLib.NAMFRM(__text + 54040 /* "IAU_EARTH" */, 9, frame);
 
             state[0] = 4847.9106;
             state[1] = -353.3451;
@@ -968,8 +968,8 @@ public unsafe partial class TestUtil
         else if (body_value == -9)
         {
             *center = 301;
-            _SpiceLib.NAMFRM(_text + 54080 /* "ECLIPJ2000" */, 10, frame);
-            Assign(segid, segid_len, _text + 54096 /* "PHOENIX SPACECRAFT" */, 18);
+            _SpiceLib.NAMFRM(__text + 54080 /* "ECLIPJ2000" */, 10, frame);
+            Assign(segid, segid_len, __text + 54096 /* "PHOENIX SPACECRAFT" */, 18);
             epoch_value = -189345600.0;
             gm_value = 4902.79906388137;
 
@@ -987,15 +987,15 @@ public unsafe partial class TestUtil
             epoch_value = *epoch;
 
             *gm = gm_value;
-            _SpiceLib.PROP2B(gm, incnd, Arg(&_d1, et_value - epoch_value), state);
+            _SpiceLib.PROP2B(gm, incnd, Arg(&__d1, et_value - epoch_value), state);
             gm_value = *gm;
         }
         else if (body_value == 401001)
         {
             *center = 401;
-            Assign(segid, segid_len, _text + 54120 /* "PHOBOS BASECAMP" */, 15);
+            Assign(segid, segid_len, __text + 54120 /* "PHOBOS BASECAMP" */, 15);
 
-            _SpiceLib.NAMFRM(_text + 54136 /* "IAU_PHOBOS" */, 10, frame);
+            _SpiceLib.NAMFRM(__text + 54136 /* "IAU_PHOBOS" */, 10, frame);
 
             state[0] = 13.502;
             state[1] = 0.0;
@@ -1007,9 +1007,9 @@ public unsafe partial class TestUtil
         else if (body_value == 301001)
         {
             *center = 301;
-            Assign(segid, segid_len, _text + 54152 /* "TRANQUILITY BASE" */, 16);
+            Assign(segid, segid_len, __text + 54152 /* "TRANQUILITY BASE" */, 16);
 
-            _SpiceLib.NAMFRM(_text + 54176 /* "IAU_MOON" */, 8, frame);
+            _SpiceLib.NAMFRM(__text + 54176 /* "IAU_MOON" */, 8, frame);
 
             *lat = 5.0 * _SpiceLib.DPR();
             *@long = -(25.0 * _SpiceLib.DPR());
@@ -1029,13 +1029,13 @@ public unsafe partial class TestUtil
 
     public void TSTSTC(int* body, int* center)
     {
-        byte* _state = _state_TSTST;
-        if (_state == null)
+        byte* __state = _state_TSTST;
+        if (__state == null)
         {
-            _state = _load_TSTST();
+            __state = _load_TSTST();
         }
-        int* bodcod = (int*)(_state + 152);
-        int* first = (int*)(_state + 336);
+        int* bodcod = (int*)(__state + 152);
+        int* first = (int*)(__state + 336);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int body_value = *body;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */

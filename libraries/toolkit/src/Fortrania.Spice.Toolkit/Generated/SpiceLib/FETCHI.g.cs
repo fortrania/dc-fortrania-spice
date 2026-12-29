@@ -220,7 +220,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int fetchi = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nth_value = *nth;
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 60064 /* "FETCHI" */, 6);
+            CHKIN(__text + 60064 /* "FETCHI" */, 6);
         }
 
         //
@@ -244,10 +244,10 @@ public unsafe partial class SpiceLib
         if (nth_value < 1 || nth_value > CARDI(set))
         {
             fetchi = 0;
-            SETMSG(_text + 60016 /* "NTH element does not exist. NTH was *." */, 38);
-            ERRINT(_text + 600 /* "*" */, 1, nth);
+            SETMSG(__text + 60016 /* "NTH element does not exist. NTH was *." */, 38);
+            ERRINT(__text + 600 /* "*" */, 1, nth);
             nth_value = *nth;
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
         }
         else
         {
@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
             fetchi = nth_value;
         }
 
-        CHKOUT(_text + 60064 /* "FETCHI" */, 6);
+        CHKOUT(__text + 60064 /* "FETCHI" */, 6);
         return fetchi;
     }
 }

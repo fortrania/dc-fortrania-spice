@@ -254,35 +254,35 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxdeg = 23;
         const int mdasiz = 25;
         const int mdaoff = 32;
         const int maxdim = 25;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1936];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1936];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2960;
+        byte* __large = _region.Start + 2960;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[724608];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[724608];
+            __large = __largeOnStack;
         }
-        double* accder = (double*)_locals;
+        double* accder = (double*)__locals;
         double d = 0;
-        double* dbuff = (double*)(_locals + 200);
-        double* derivs = (double*)(_locals + 776);
-        double* dt = (double*)(_locals + 968);
-        double* mbuff = (double*)_large;
-        double* rsys = (double*)(_locals + 1168);
+        double* dbuff = (double*)(__locals + 200);
+        double* derivs = (double*)(__locals + 776);
+        double* dt = (double*)(__locals + 968);
+        double* mbuff = (double*)__large;
+        double* rsys = (double*)(__locals + 1168);
         double s = 0;
         double span = 0;
         double shrink = 0;
-        double* tvals = (double*)(_locals + 1744);
-        double* work = (double*)(_large + 4608);
+        double* tvals = (double*)(__locals + 1744);
+        double* work = (double*)(__large + 4608);
         double x = 0;
         int degp = 0;
         int dlsize = 0;
@@ -295,8 +295,8 @@ public unsafe partial class TestUtil
         int n = 0;
         int to = 0;
         int tstart = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double mdaend_value = *mdaend;
         if (_SpiceLib.RETURN())
@@ -304,7 +304,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 197232 /* "T_T13XMD" */, 8);
+        _SpiceLib.CHKIN(__text + 197232 /* "T_T13XMD" */, 8);
 
         //
         // Nothing found yet.
@@ -322,10 +322,10 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.ODD(&n))
         {
-            _SpiceLib.SETMSG(_text + 197248 /* "Window size is #; must be even" */, 30);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &n);
-            _SpiceLib.SIGERR(_text + 197280 /* "SPICE(INVALIDSIZE)" */, 18);
-            _SpiceLib.CHKOUT(_text + 197232 /* "T_T13XMD" */, 8);
+            _SpiceLib.SETMSG(__text + 197248 /* "Window size is #; must be even" */, 30);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &n);
+            _SpiceLib.SIGERR(__text + 197280 /* "SPICE(INVALIDSIZE)" */, 18);
+            _SpiceLib.CHKOUT(__text + 197232 /* "T_T13XMD" */, 8);
             return;
         }
 
@@ -333,11 +333,11 @@ public unsafe partial class TestUtil
 
         if ((degp < 1) || (degp > maxdeg))
         {
-            _SpiceLib.SETMSG(_text + 197304 /* "Polynomial degree is #; must be in range 1:#." */, 45);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &degp);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxdeg));
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 197232 /* "T_T13XMD" */, 8);
+            _SpiceLib.SETMSG(__text + 197304 /* "Polynomial degree is #; must be in range 1:#." */, 45);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &degp);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxdeg));
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 197232 /* "T_T13XMD" */, 8);
             return;
         }
 
@@ -360,23 +360,23 @@ public unsafe partial class TestUtil
 
         if (lidx == 0)
         {
-            _SpiceLib.SETMSG(_text + 197352 /* "Input time MDAEND = #; is not greater than first epoch in type 13 record #." */, 75);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, mdaend);
+            _SpiceLib.SETMSG(__text + 197352 /* "Input time MDAEND = #; is not greater than first epoch in type 13 record #." */, 75);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, mdaend);
             mdaend_value = *mdaend;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &t13rec[tstart - 1]);
-            _SpiceLib.SIGERR(_text + 197432 /* "SPICE(TIMEOUTOFRANGE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 197232 /* "T_T13XMD" */, 8);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &t13rec[tstart - 1]);
+            _SpiceLib.SIGERR(__text + 197432 /* "SPICE(TIMEOUTOFRANGE)" */, 21);
+            _SpiceLib.CHKOUT(__text + 197232 /* "T_T13XMD" */, 8);
             return;
         }
 
         if (mdaend_value > t13rec[tstart + n - 1 - 1])
         {
-            _SpiceLib.SETMSG(_text + 197456 /* "Input time MDAEND = #; exceeds last epoch in type 13 record #." */, 62);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, mdaend);
+            _SpiceLib.SETMSG(__text + 197456 /* "Input time MDAEND = #; exceeds last epoch in type 13 record #." */, 62);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, mdaend);
             mdaend_value = *mdaend;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, &t13rec[tstart + n - 1 - 1]);
-            _SpiceLib.SIGERR(_text + 197432 /* "SPICE(TIMEOUTOFRANGE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 197232 /* "T_T13XMD" */, 8);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, &t13rec[tstart + n - 1 - 1]);
+            _SpiceLib.SIGERR(__text + 197432 /* "SPICE(TIMEOUTOFRANGE)" */, 21);
+            _SpiceLib.CHKOUT(__text + 197232 /* "T_T13XMD" */, 8);
             return;
         }
 
@@ -386,8 +386,8 @@ public unsafe partial class TestUtil
         // make the width of the interval from first to last
         // transformed tag equal to 1.
         //
-        int _last1 = n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = n;
+        for (i = 1; i <= __last1; i += 1)
         {
             tvals[i - 1] = (t13rec[tstart - 1 + i - 1] - mdaend_value) / span;
         }
@@ -427,8 +427,8 @@ public unsafe partial class TestUtil
         {
             to = 1 + 2 * n * (i - 1);
 
-            int _last3 = n;
-            for (j = 1; j <= _last3; j += 1)
+            int __last3 = n;
+            for (j = 1; j <= __last3; j += 1)
             {
                 from = 1 + (j - 1) * 6 + i;
                 rsys[to - 1] = t13rec[from - 1];
@@ -450,11 +450,11 @@ public unsafe partial class TestUtil
         // Solve for the Taylor coefficients at X, and compute derivatives
         // for all three vector components.
         //
-        T_TAYHRM(&n, Arg(&_i1, 3), mbuff, rsys, dbuff, found);
+        T_TAYHRM(&n, Arg(&__i1, 3), mbuff, rsys, dbuff, found);
 
         if (!(*found != 0))
         {
-            _SpiceLib.CHKOUT(_text + 197232 /* "T_T13XMD" */, 8);
+            _SpiceLib.CHKOUT(__text + 197232 /* "T_T13XMD" */, 8);
             return;
         }
 
@@ -465,7 +465,7 @@ public unsafe partial class TestUtil
             //
             from = 1 + (2 * n * (i - 1));
 
-            _SpiceLib.MOVED(&dbuff[from - 1], Arg(&_i1, 2 * n), derivs);
+            _SpiceLib.MOVED(&dbuff[from - 1], Arg(&__i1, 2 * n), derivs);
 
             //
             // Now that we have the derivatives, obtain the corresponding
@@ -502,34 +502,34 @@ public unsafe partial class TestUtil
             // we must do this carefully.  We arrange our multiplications so
             // that we never compute a large power of S directly.
             //
-            _SpiceLib.CLEARD(Arg(&_i1, mdasiz), accder);
+            _SpiceLib.CLEARD(Arg(&__i1, mdasiz), accder);
 
-            _SpiceLib.MOVED(&derivs[3], Arg(&_i1, degp - 2), accder);
+            _SpiceLib.MOVED(&derivs[3], Arg(&__i1, degp - 2), accder);
 
-            int _last5 = degp - 2;
-            for (j = 1; j <= _last5; j += 1)
+            int __last5 = degp - 2;
+            for (j = 1; j <= __last5; j += 1)
             {
                 accder[j - 1] = accder[j - 1] * s * (shrink * shrink);
 
-                int _last6 = j - 1;
-                for (k = 1; k <= _last6; k += 1)
+                int __last6 = j - 1;
+                for (k = 1; k <= __last6; k += 1)
                 {
                     accder[j - 1] = accder[j - 1] * s;
                 }
             }
 
-            _SpiceLib.MOVED(accder, Arg(&_i1, degp - 2), &derivs[3]);
+            _SpiceLib.MOVED(accder, Arg(&__i1, degp - 2), &derivs[3]);
 
-            _SpiceLib.CLEARD(Arg(&_i1, mdasiz), dt);
+            _SpiceLib.CLEARD(Arg(&__i1, mdasiz), dt);
 
             //
             // Compute the difference table for the current polynomial:
             //
-            T_PD2DT(Arg(&_i1, degp - 2), &derivs[2], work, dt);
+            T_PD2DT(Arg(&__i1, degp - 2), &derivs[2], work, dt);
 
             mdaloc = mdaoff + 1 + (i - 1) * mdasiz;
 
-            _SpiceLib.MOVED(dt, Arg(&_i1, mdasiz), &t21rec[mdaloc - 1]);
+            _SpiceLib.MOVED(dt, Arg(&__i1, mdasiz), &t21rec[mdaloc - 1]);
 
             //
             // Put into the output array the reference position and velocity
@@ -555,7 +555,7 @@ public unsafe partial class TestUtil
         //
         // Stepsize values:
         //
-        _SpiceLib.FILLD(&d, Arg(&_i1, mdasiz), &t21rec[1]);
+        _SpiceLib.FILLD(&d, Arg(&__i1, mdasiz), &t21rec[1]);
 
         //
         // Maximum integration order plus 1:
@@ -569,7 +569,7 @@ public unsafe partial class TestUtil
         //
         mdaloc = mdaloc + 1;
 
-        _SpiceLib.FILLD(Arg(&_d1, (double)mdasiz), Arg(&_i1, 3), &t21rec[mdaloc - 1]);
+        _SpiceLib.FILLD(Arg(&__d1, (double)mdasiz), Arg(&__i1, 3), &t21rec[mdaloc - 1]);
 
         //
         // Shift the record to make room for the initial size value.
@@ -586,7 +586,7 @@ public unsafe partial class TestUtil
         //
         // FOUND is set; it was set by TAYHRM.
         //
-        _SpiceLib.CHKOUT(_text + 197232 /* "T_T13XMD" */, 8);
+        _SpiceLib.CHKOUT(__text + 197232 /* "T_T13XMD" */, 8);
         return;
     }
 
@@ -594,14 +594,14 @@ public unsafe partial class TestUtil
     private void _T_T13XMD_scoped(double* t13rec, double* mdabeg, double* mdaend, double* t21rec, int* found)
     {
         // T_T13XMD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_T13XMD_core(t13rec, mdabeg, mdaend, t21rec, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

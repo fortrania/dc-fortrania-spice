@@ -215,7 +215,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int chrcod = 0;
         int i = 0;
         int l = 0;
@@ -229,7 +229,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 4632 /* "CHCKID" */, 6);
+            CHKIN(__text + 4632 /* "CHCKID" */, 6);
         }
 
         //
@@ -241,12 +241,12 @@ public unsafe partial class SpiceLib
         {
             chrcod = (int)(@class + i - 1)[0];
 
-            SETMSG(_text + 4640 /* "The class string '#' is invalid; this string contains a non-printing character (ICHAR = #) at position #." */, 105);
-            ERRCH(_text + 992 /* "#" */, 1, @class, class_len);
-            ERRINT(_text + 992 /* "#" */, 1, &chrcod);
-            ERRINT(_text + 992 /* "#" */, 1, &i);
-            SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-            CHKOUT(_text + 4632 /* "CHCKID" */, 6);
+            SETMSG(__text + 4640 /* "The class string '#' is invalid; this string contains a non-printing character (ICHAR = #) at position #." */, 105);
+            ERRCH(__text + 992 /* "#" */, 1, @class, class_len);
+            ERRINT(__text + 992 /* "#" */, 1, &chrcod);
+            ERRINT(__text + 992 /* "#" */, 1, &i);
+            SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+            CHKOUT(__text + 4632 /* "CHCKID" */, 6);
             return;
         }
 
@@ -255,10 +255,10 @@ public unsafe partial class SpiceLib
         //
         if (*maxlen < 1)
         {
-            SETMSG(_text + 4784 /* "Non-blank length limit MAXLEN should be positive but was #." */, 59);
-            ERRINT(_text + 992 /* "#" */, 1, maxlen);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 4632 /* "CHCKID" */, 6);
+            SETMSG(__text + 4784 /* "Non-blank length limit MAXLEN should be positive but was #." */, 59);
+            ERRINT(__text + 992 /* "#" */, 1, maxlen);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 4632 /* "CHCKID" */, 6);
             return;
         }
 
@@ -269,22 +269,22 @@ public unsafe partial class SpiceLib
         //
         if (l > *maxlen)
         {
-            SETMSG(_text + 4872 /* "The # '#' is invalid; the last non-blank character is located at position #; the maximum allowed length is #." */, 109);
+            SETMSG(__text + 4872 /* "The # '#' is invalid; the last non-blank character is located at position #; the maximum allowed length is #." */, 109);
 
-            if (!IsEqual(@class, class_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(@class, class_len, __text + 488 /* " " */, 1))
             {
-                ERRCH(_text + 992 /* "#" */, 1, @class, class_len);
+                ERRCH(__text + 992 /* "#" */, 1, @class, class_len);
             }
             else
             {
-                ERRCH(_text + 992 /* "#" */, 1, _text + 4984 /* "ID" */, 2);
+                ERRCH(__text + 992 /* "#" */, 1, __text + 4984 /* "ID" */, 2);
             }
 
-            ERRCH(_text + 992 /* "#" */, 1, id, id_len);
-            ERRINT(_text + 992 /* "#" */, 1, &l);
-            ERRINT(_text + 992 /* "#" */, 1, maxlen);
-            SIGERR(_text + 4992 /* "SPICE(IDSTRINGTOOLONG)" */, 22);
-            CHKOUT(_text + 4632 /* "CHCKID" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, id, id_len);
+            ERRINT(__text + 992 /* "#" */, 1, &l);
+            ERRINT(__text + 992 /* "#" */, 1, maxlen);
+            SIGERR(__text + 4992 /* "SPICE(IDSTRINGTOOLONG)" */, 22);
+            CHKOUT(__text + 4632 /* "CHCKID" */, 6);
             return;
         }
 
@@ -297,26 +297,26 @@ public unsafe partial class SpiceLib
         {
             chrcod = (int)(id + i - 1)[0];
 
-            SETMSG(_text + 5016 /* "The # '#' is invalid; this string contains a non-printing character (ICHAR = #) at position #." */, 94);
+            SETMSG(__text + 5016 /* "The # '#' is invalid; this string contains a non-printing character (ICHAR = #) at position #." */, 94);
 
-            if (!IsEqual(@class, class_len, _text + 488 /* " " */, 1))
+            if (!IsEqual(@class, class_len, __text + 488 /* " " */, 1))
             {
-                ERRCH(_text + 992 /* "#" */, 1, @class, class_len);
+                ERRCH(__text + 992 /* "#" */, 1, @class, class_len);
             }
             else
             {
-                ERRCH(_text + 992 /* "#" */, 1, _text + 4984 /* "ID" */, 2);
+                ERRCH(__text + 992 /* "#" */, 1, __text + 4984 /* "ID" */, 2);
             }
 
-            ERRCH(_text + 992 /* "#" */, 1, id, id_len);
-            ERRINT(_text + 992 /* "#" */, 1, &chrcod);
-            ERRINT(_text + 992 /* "#" */, 1, &i);
-            SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-            CHKOUT(_text + 4632 /* "CHCKID" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, id, id_len);
+            ERRINT(__text + 992 /* "#" */, 1, &chrcod);
+            ERRINT(__text + 992 /* "#" */, 1, &i);
+            SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+            CHKOUT(__text + 4632 /* "CHCKID" */, 6);
             return;
         }
 
-        CHKOUT(_text + 4632 /* "CHCKID" */, 6);
+        CHKOUT(__text + 4632 /* "CHCKID" */, 6);
         return;
     }
 }

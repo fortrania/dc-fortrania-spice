@@ -33,11 +33,11 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_TORUTL()
     {
-        byte* _state = _stateMemory.Allocate(80);
-        double* savr = (double*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(80);
+        double* savr = (double*)(__state + 24);
         savr[0] = -1.0;
-        _state_T_TORUTL = _state;
-        return _state;
+        _state_T_TORUTL = __state;
+        return __state;
     }
 
     // $Procedure T_TORUTL ( Torus utility package )
@@ -176,30 +176,30 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 198312 /* "T_TORUTL" */, 8);
-        _SpiceLib.SIGERR(_text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 198312 /* "T_TORUTL" */, 8);
+        byte* __text = _textBlock;
+        _SpiceLib.CHKIN(__text + 198312 /* "T_TORUTL" */, 8);
+        _SpiceLib.SIGERR(__text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 198312 /* "T_TORUTL" */, 8);
         return;
     }
 
     // $Procedure T_TORCRV ( Torus curve )
     public void T_TORCRV(double* t, double* curve, double* deriv, double* twist)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_TORUTL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_TORUTL;
+        if (__state == null)
         {
-            _state = _load_T_TORUTL();
+            __state = _load_T_TORUTL();
         }
-        double* savctr = (double*)(_state + 0);
-        double* savr = (double*)(_state + 24);
-        double* savx = (double*)(_state + 32);
-        double* savy = (double*)(_state + 56);
+        double* savctr = (double*)(__state + 0);
+        double* savr = (double*)(__state + 24);
+        double* savx = (double*)(__state + 32);
+        double* savy = (double*)(__state + 56);
         double c = 0;
         double s = 0;
         double theta = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double t_value = *t;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -344,12 +344,12 @@ public unsafe partial class TestUtil
 
         if ((t_value < 0.0) || (t_value > 1.0))
         {
-            _SpiceLib.CHKIN(_text + 198328 /* "T_TORCRV" */, 8);
-            _SpiceLib.SETMSG(_text + 198344 /* "Parameter T was # but must be in the range [0, 1]." */, 50);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, t);
+            _SpiceLib.CHKIN(__text + 198328 /* "T_TORCRV" */, 8);
+            _SpiceLib.SETMSG(__text + 198344 /* "Parameter T was # but must be in the range [0, 1]." */, 50);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, t);
             t_value = *t;
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 198328 /* "T_TORCRV" */, 8);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 198328 /* "T_TORCRV" */, 8);
             return;
         }
 
@@ -358,8 +358,8 @@ public unsafe partial class TestUtil
         c = savr_value * Math.Cos(theta);
         s = savr_value * Math.Sin(theta);
 
-        _SpiceLib.VLCOM3(&c, savx, &s, savy, Arg(&_d1, 1.0), savctr, curve);
-        _SpiceLib.VLCOM(Arg(&_d1, -s), savx, &c, savy, deriv);
+        _SpiceLib.VLCOM3(&c, savx, &s, savy, Arg(&__d1, 1.0), savctr, curve);
+        _SpiceLib.VLCOM(Arg(&__d1, -s), savx, &c, savy, deriv);
 
         *twist = 0.0;
 
@@ -369,16 +369,16 @@ public unsafe partial class TestUtil
     // $Procedure T_TORSET ( Torus set-up )
     public void T_TORSET(double* r, double* center, double* normal)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_TORUTL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_TORUTL;
+        if (__state == null)
         {
-            _state = _load_T_TORUTL();
+            __state = _load_T_TORUTL();
         }
-        double* savctr = (double*)(_state + 0);
-        double* savr = (double*)(_state + 24);
-        double* savx = (double*)(_state + 32);
-        double* savy = (double*)(_state + 56);
+        double* savctr = (double*)(__state + 0);
+        double* savr = (double*)(__state + 24);
+        double* savx = (double*)(__state + 32);
+        double* savy = (double*)(__state + 56);
 
         // $ Abstract
         //
@@ -508,7 +508,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 198400 /* "T_TORSET" */, 8);
+        _SpiceLib.CHKIN(__text + 198400 /* "T_TORSET" */, 8);
 
         *savr = *r;
         _SpiceLib.VEQU(center, savctr);
@@ -519,7 +519,7 @@ public unsafe partial class TestUtil
         //
         _SpiceLib.FRAME(normal, savx, savy);
 
-        _SpiceLib.CHKOUT(_text + 198400 /* "T_TORSET" */, 8);
+        _SpiceLib.CHKOUT(__text + 198400 /* "T_TORSET" */, 8);
         return;
     }
 }

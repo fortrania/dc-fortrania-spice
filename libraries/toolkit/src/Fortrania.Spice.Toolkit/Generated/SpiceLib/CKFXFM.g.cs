@@ -406,33 +406,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         int handle = 0;
-        byte* _locals = _region.Start + 149328;
+        byte* __locals = _region.Start + 149328;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[504];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[504];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 440);
+        int* icd = (int*)(__locals + 440);
         int sclkid = 0;
-        double* av = (double*)_locals;
+        double* av = (double*)__locals;
         double clkout = 0;
-        double* descr = (double*)(_locals + 24);
-        double* dcd = (double*)(_locals + 64);
-        double* rot = (double*)(_locals + 80);
-        double* ref2in = (double*)(_locals + 152);
+        double* descr = (double*)(__locals + 24);
+        double* dcd = (double*)(__locals + 64);
+        double* rot = (double*)(__locals + 80);
+        double* ref2in = (double*)(__locals + 152);
         double time = 0;
         double tol = 0;
-        byte* segid = _locals + 464;
+        byte* segid = __locals + 464;
         int needav = 0;
         int sfnd = 0;
         int pfnd = 0;
         int have = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Set FOUND to .FALSE. right now in case we end up
@@ -449,7 +449,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 9088 /* "CKFXFM" */, 6);
+        _CHKIN_core(__text + 9088 /* "CKFXFM" */, 6);
 
         //
         // Need angular velocity data.
@@ -462,17 +462,17 @@ public unsafe partial class SpiceLib
         // Begin a search for this instrument and time, and get the first
         // applicable segment.
         //
-        CKMETA(inst, _text + 208 /* "SCLK" */, 4, &sclkid);
+        CKMETA(inst, __text + 208 /* "SCLK" */, 4, &sclkid);
         CKHAVE(&have);
 
         if (!(have != 0))
         {
-            _CHKOUT_core(_text + 9088 /* "CKFXFM" */, 6);
+            _CHKOUT_core(__text + 9088 /* "CKFXFM" */, 6);
             return;
         }
         else if (!_ZZSCLK_core(inst, &sclkid))
         {
-            _CHKOUT_core(_text + 9088 /* "CKFXFM" */, 6);
+            _CHKOUT_core(__text + 9088 /* "CKFXFM" */, 6);
             return;
         }
 
@@ -504,7 +504,7 @@ public unsafe partial class SpiceLib
                 // Found one. Fetch the ID code of the reference frame
                 // from the descriptor.
                 //
-                _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+                _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
                 *@ref = icd[1];
                 *found = 1;
 
@@ -521,14 +521,14 @@ public unsafe partial class SpiceLib
                 //
                 INVSTM(ref2in, xform);
 
-                _CHKOUT_core(_text + 9088 /* "CKFXFM" */, 6);
+                _CHKOUT_core(__text + 9088 /* "CKFXFM" */, 6);
                 return;
             }
 
             _CKSNS_core(&handle, descr, segid, 40, &sfnd);
         }
 
-        _CHKOUT_core(_text + 9088 /* "CKFXFM" */, 6);
+        _CHKOUT_core(__text + 9088 /* "CKFXFM" */, 6);
         return;
     }
 
@@ -536,14 +536,14 @@ public unsafe partial class SpiceLib
     private void _CKFXFM_scoped(int* inst, double* et, double* xform, int* @ref, int* found)
     {
         // CKFXFM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKFXFM_core(inst, et, xform, @ref, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,26 +33,26 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TIMOUT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(7296);
-        byte* months = _state + 6984;
-        int* mlen = (int*)(_state + 7116);
-        byte* wkdays = _state + 7168;
-        int* wklen = (int*)(_state + 7244);
-        int* first = (int*)(_state + 0);
-        double* power = (double*)(_state + 6816);
-        Assign(months, 9, _text + 127888 /* "January" */, 7);
-        Assign(months + 9, 9, _text + 127896 /* "February" */, 8);
-        Assign(months + 18, 9, _text + 127912 /* "March" */, 5);
-        Assign(months + 27, 9, _text + 127920 /* "April" */, 5);
-        Assign(months + 36, 9, _text + 127928 /* "May" */, 3);
-        Assign(months + 45, 9, _text + 127936 /* "June" */, 4);
-        Assign(months + 54, 9, _text + 127944 /* "July" */, 4);
-        Assign(months + 63, 9, _text + 127952 /* "August" */, 6);
-        Assign(months + 72, 9, _text + 127960 /* "September" */, 9);
-        Assign(months + 81, 9, _text + 127976 /* "October" */, 7);
-        Assign(months + 90, 9, _text + 127984 /* "November" */, 8);
-        Assign(months + 99, 9, _text + 128000 /* "December" */, 8);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(7296);
+        byte* months = __state + 6984;
+        int* mlen = (int*)(__state + 7116);
+        byte* wkdays = __state + 7168;
+        int* wklen = (int*)(__state + 7244);
+        int* first = (int*)(__state + 0);
+        double* power = (double*)(__state + 6816);
+        Assign(months, 9, __text + 127888 /* "January" */, 7);
+        Assign(months + 9, 9, __text + 127896 /* "February" */, 8);
+        Assign(months + 18, 9, __text + 127912 /* "March" */, 5);
+        Assign(months + 27, 9, __text + 127920 /* "April" */, 5);
+        Assign(months + 36, 9, __text + 127928 /* "May" */, 3);
+        Assign(months + 45, 9, __text + 127936 /* "June" */, 4);
+        Assign(months + 54, 9, __text + 127944 /* "July" */, 4);
+        Assign(months + 63, 9, __text + 127952 /* "August" */, 6);
+        Assign(months + 72, 9, __text + 127960 /* "September" */, 9);
+        Assign(months + 81, 9, __text + 127976 /* "October" */, 7);
+        Assign(months + 90, 9, __text + 127984 /* "November" */, 8);
+        Assign(months + 99, 9, __text + 128000 /* "December" */, 8);
         mlen[0] = 7;
         mlen[1] = 8;
         mlen[2] = 5;
@@ -65,13 +65,13 @@ public unsafe partial class SpiceLib
         mlen[9] = 7;
         mlen[10] = 8;
         mlen[11] = 8;
-        Assign(wkdays, 9, _text + 140552 /* "Sunday" */, 6);
-        Assign(wkdays + 9, 9, _text + 140560 /* "Monday" */, 6);
-        Assign(wkdays + 18, 9, _text + 140568 /* "Tuesday" */, 7);
-        Assign(wkdays + 27, 9, _text + 140576 /* "Wednesday" */, 9);
-        Assign(wkdays + 36, 9, _text + 140592 /* "Thursday" */, 8);
-        Assign(wkdays + 45, 9, _text + 140608 /* "Friday" */, 6);
-        Assign(wkdays + 54, 9, _text + 140616 /* "Saturday" */, 8);
+        Assign(wkdays, 9, __text + 140552 /* "Sunday" */, 6);
+        Assign(wkdays + 9, 9, __text + 140560 /* "Monday" */, 6);
+        Assign(wkdays + 18, 9, __text + 140568 /* "Tuesday" */, 7);
+        Assign(wkdays + 27, 9, __text + 140576 /* "Wednesday" */, 9);
+        Assign(wkdays + 36, 9, __text + 140592 /* "Thursday" */, 8);
+        Assign(wkdays + 45, 9, __text + 140608 /* "Friday" */, 6);
+        Assign(wkdays + 54, 9, __text + 140616 /* "Saturday" */, 8);
         wklen[0] = 6;
         wklen[1] = 6;
         wklen[2] = 7;
@@ -95,8 +95,8 @@ public unsafe partial class SpiceLib
         power[12] = 1000000000000.0;
         power[13] = 10000000000000.0;
         power[14] = 100000000000000.0;
-        _state_TIMOUT = _state;
-        return _state;
+        _state_TIMOUT = __state;
+        return __state;
     }
 
     // $Procedure TIMOUT ( Time Output )
@@ -959,7 +959,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int noname = 2;
         const int year = 3;
         const int yr = 4;
@@ -991,105 +991,105 @@ public unsafe partial class SpiceLib
         const int room = 100;
         const int contin = 2;
         const int ymd = 1;
-        byte* _state = _state_TIMOUT;
-        if (_state == null)
+        byte* __state = _state_TIMOUT;
+        if (__state == null)
         {
-            _state = _load_TIMOUT();
+            __state = _load_TIMOUT();
         }
-        int* first = (int*)(_state + 0);
-        byte* marks = _state + 8;
-        int* @class = (int*)(_state + 352);
-        int* nmarks = (int*)(_state + 528);
-        int* mrklen = (int*)(_state + 532);
-        int* pntrs = (int*)(_state + 704);
-        int* dump = (int*)(_state + 1104);
-        int* ndump = (int*)(_state + 1148);
-        int* timfmt = (int*)(_state + 1152);
-        int* type = (int*)(_state + 1156);
-        int* numtyp = (int*)(_state + 1160);
-        byte* orignl = _state + 1168;
-        double* values = (double*)(_state + 2832);
-        double* pad = (double*)(_state + 3248);
-        int* length = (int*)(_state + 3664);
-        int* id = (int*)(_state + 3872);
-        int* have = (int*)(_state + 4080);
-        int* compnt = (int*)(_state + 4288);
-        byte* mystr = _state + 4352;
-        byte* substr = _state + 4608;
-        byte* @string = _state + 4864;
-        double* myet = (double*)(_state + 5120);
-        int* b = (int*)(_state + 5128);
-        int* e = (int*)(_state + 5132);
-        int* start = (int*)(_state + 5136);
-        int* ntokns = (int*)(_state + 5140);
-        int* ident = (int*)(_state + 5144);
-        int* beg = (int*)(_state + 5544);
-        int* end = (int*)(_state + 5944);
-        byte* fmt = _state + 6344;
-        int* width = (int*)(_state + 6376);
-        int* appnd = (int*)(_state + 6380);
-        int* timtyp = (int*)(_state + 6384);
-        byte* ymdfmt = _state + 6392;
-        byte* ywfmt = _state + 6400;
-        byte* bastyp = _state + 6408;
-        byte* intyp = _state + 6424;
-        byte* tsys = _state + 6440;
-        byte* cal = _state + 6456;
-        byte* zon = _state + 6472;
-        double* hoff = (double*)(_state + 6504);
-        double* moff = (double*)(_state + 6512);
-        int* caltyp = (int*)(_state + 6520);
-        int* last = (int*)(_state + 6524);
-        int* ok = (int*)(_state + 6528);
-        int* doera = (int*)(_state + 6532);
-        int* dozone = (int*)(_state + 6536);
-        int* i = (int*)(_state + 6540);
-        int* j = (int*)(_state + 6544);
-        int* part = (int*)(_state + 6548);
-        int* stopat = (int*)(_state + 6552);
-        int* trncat = (int*)(_state + 6556);
-        double* delta = (double*)(_state + 6560);
-        double* factor = (double*)(_state + 6568);
-        double* frac = (double*)(_state + 6576);
-        double* incr = (double*)(_state + 6584);
-        double* intmed = (double*)(_state + 6592);
-        double* ntvec = (double*)(_state + 6600);
-        double* ptvec = (double*)(_state + 6664);
-        double* tempd = (double*)(_state + 6728);
-        double* timpad = (double*)(_state + 6736);
-        double* tvec = (double*)(_state + 6744);
-        double* value = (double*)(_state + 6808);
-        double* power = (double*)(_state + 6816);
-        double* x = (double*)(_state + 6936);
-        int* jyear = (int*)(_state + 6944);
-        int* jmonth = (int*)(_state + 6948);
-        int* jday = (int*)(_state + 6952);
-        int* jdoy = (int*)(_state + 6956);
-        int* gyear = (int*)(_state + 6960);
-        int* gmonth = (int*)(_state + 6964);
-        int* gday = (int*)(_state + 6968);
-        int* gdoy = (int*)(_state + 6972);
-        int* go2jul = (int*)(_state + 6976);
-        byte* months = _state + 6984;
-        byte* mymon = _state + 7096;
-        int* mylen = (int*)(_state + 7108);
-        int* montyp = (int*)(_state + 7112);
-        int* mlen = (int*)(_state + 7116);
-        byte* wkdays = _state + 7168;
-        byte* mywkd = _state + 7232;
-        int* wklen = (int*)(_state + 7244);
-        int* wktyp = (int*)(_state + 7272);
-        int* indx = (int*)(_state + 7276);
-        int* unknwn = (int*)(_state + 7280);
-        int* making = (int*)(_state + 7284);
-        int* pumpup = (int*)(_state + 7288);
-        int* vanish = (int*)(_state + 7292);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int* first = (int*)(__state + 0);
+        byte* marks = __state + 8;
+        int* @class = (int*)(__state + 352);
+        int* nmarks = (int*)(__state + 528);
+        int* mrklen = (int*)(__state + 532);
+        int* pntrs = (int*)(__state + 704);
+        int* dump = (int*)(__state + 1104);
+        int* ndump = (int*)(__state + 1148);
+        int* timfmt = (int*)(__state + 1152);
+        int* type = (int*)(__state + 1156);
+        int* numtyp = (int*)(__state + 1160);
+        byte* orignl = __state + 1168;
+        double* values = (double*)(__state + 2832);
+        double* pad = (double*)(__state + 3248);
+        int* length = (int*)(__state + 3664);
+        int* id = (int*)(__state + 3872);
+        int* have = (int*)(__state + 4080);
+        int* compnt = (int*)(__state + 4288);
+        byte* mystr = __state + 4352;
+        byte* substr = __state + 4608;
+        byte* @string = __state + 4864;
+        double* myet = (double*)(__state + 5120);
+        int* b = (int*)(__state + 5128);
+        int* e = (int*)(__state + 5132);
+        int* start = (int*)(__state + 5136);
+        int* ntokns = (int*)(__state + 5140);
+        int* ident = (int*)(__state + 5144);
+        int* beg = (int*)(__state + 5544);
+        int* end = (int*)(__state + 5944);
+        byte* fmt = __state + 6344;
+        int* width = (int*)(__state + 6376);
+        int* appnd = (int*)(__state + 6380);
+        int* timtyp = (int*)(__state + 6384);
+        byte* ymdfmt = __state + 6392;
+        byte* ywfmt = __state + 6400;
+        byte* bastyp = __state + 6408;
+        byte* intyp = __state + 6424;
+        byte* tsys = __state + 6440;
+        byte* cal = __state + 6456;
+        byte* zon = __state + 6472;
+        double* hoff = (double*)(__state + 6504);
+        double* moff = (double*)(__state + 6512);
+        int* caltyp = (int*)(__state + 6520);
+        int* last = (int*)(__state + 6524);
+        int* ok = (int*)(__state + 6528);
+        int* doera = (int*)(__state + 6532);
+        int* dozone = (int*)(__state + 6536);
+        int* i = (int*)(__state + 6540);
+        int* j = (int*)(__state + 6544);
+        int* part = (int*)(__state + 6548);
+        int* stopat = (int*)(__state + 6552);
+        int* trncat = (int*)(__state + 6556);
+        double* delta = (double*)(__state + 6560);
+        double* factor = (double*)(__state + 6568);
+        double* frac = (double*)(__state + 6576);
+        double* incr = (double*)(__state + 6584);
+        double* intmed = (double*)(__state + 6592);
+        double* ntvec = (double*)(__state + 6600);
+        double* ptvec = (double*)(__state + 6664);
+        double* tempd = (double*)(__state + 6728);
+        double* timpad = (double*)(__state + 6736);
+        double* tvec = (double*)(__state + 6744);
+        double* value = (double*)(__state + 6808);
+        double* power = (double*)(__state + 6816);
+        double* x = (double*)(__state + 6936);
+        int* jyear = (int*)(__state + 6944);
+        int* jmonth = (int*)(__state + 6948);
+        int* jday = (int*)(__state + 6952);
+        int* jdoy = (int*)(__state + 6956);
+        int* gyear = (int*)(__state + 6960);
+        int* gmonth = (int*)(__state + 6964);
+        int* gday = (int*)(__state + 6968);
+        int* gdoy = (int*)(__state + 6972);
+        int* go2jul = (int*)(__state + 6976);
+        byte* months = __state + 6984;
+        byte* mymon = __state + 7096;
+        int* mylen = (int*)(__state + 7108);
+        int* montyp = (int*)(__state + 7112);
+        int* mlen = (int*)(__state + 7116);
+        byte* wkdays = __state + 7168;
+        byte* mywkd = __state + 7232;
+        int* wklen = (int*)(__state + 7244);
+        int* wktyp = (int*)(__state + 7272);
+        int* indx = (int*)(__state + 7276);
+        int* unknwn = (int*)(__state + 7280);
+        int* making = (int*)(__state + 7284);
+        int* pumpup = (int*)(__state + 7288);
+        int* vanish = (int*)(__state + 7292);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         int timfmt_value = *timfmt;
@@ -1184,7 +1184,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 140632 /* "TIMOUT" */, 6);
+        CHKIN(__text + 140632 /* "TIMOUT" */, 6);
 
         //
         // Chapter 1. Initializations.
@@ -1198,49 +1198,49 @@ public unsafe partial class SpiceLib
         {
             first_value = 0;
 
-            Assign(marks, 8, _text + 140640 /* "YYYY" */, 4);
-            Assign(marks + 1 * 8, 8, _text + 140648 /* "YR" */, 2);
-            Assign(marks + 2 * 8, 8, _text + 140656 /* "MON" */, 3);
-            Assign(marks + 3 * 8, 8, _text + 140664 /* "Mon" */, 3);
-            Assign(marks + 4 * 8, 8, _text + 140672 /* "mon" */, 3);
-            Assign(marks + 5 * 8, 8, _text + 140680 /* "MONTH" */, 5);
-            Assign(marks + 6 * 8, 8, _text + 140688 /* "Month" */, 5);
-            Assign(marks + 7 * 8, 8, _text + 140696 /* "month" */, 5);
-            Assign(marks + 8 * 8, 8, _text + 18104 /* "MM" */, 2);
-            Assign(marks + 9 * 8, 8, _text + 140704 /* "DOY" */, 3);
-            Assign(marks + 10 * 8, 8, _text + 140712 /* "WKD" */, 3);
-            Assign(marks + 11 * 8, 8, _text + 140720 /* "Wkd" */, 3);
-            Assign(marks + 12 * 8, 8, _text + 140728 /* "wkd" */, 3);
-            Assign(marks + 13 * 8, 8, _text + 140736 /* "WEEKDAY" */, 7);
-            Assign(marks + 14 * 8, 8, _text + 140744 /* "Weekday" */, 7);
-            Assign(marks + 15 * 8, 8, _text + 140752 /* "weekday" */, 7);
-            Assign(marks + 16 * 8, 8, _text + 140760 /* "DD" */, 2);
-            Assign(marks + 17 * 8, 8, _text + 140768 /* "MN" */, 2);
-            Assign(marks + 18 * 8, 8, _text + 140776 /* "HR" */, 2);
-            Assign(marks + 19 * 8, 8, _text + 140784 /* "SC" */, 2);
-            Assign(marks + 20 * 8, 8, _text + 140792 /* ".#" */, 2);
-            Assign(marks + 21 * 8, 8, _text + 992 /* "#" */, 1);
-            Assign(marks + 22 * 8, 8, _text + 140800 /* "JULIAND" */, 7);
-            Assign(marks + 23 * 8, 8, _text + 140808 /* "::UTC" */, 5);
-            Assign(marks + 24 * 8, 8, _text + 140816 /* "::TDB" */, 5);
-            Assign(marks + 25 * 8, 8, _text + 140824 /* "::TDT" */, 5);
-            Assign(marks + 26 * 8, 8, _text + 140832 /* "::TT" */, 4);
-            Assign(marks + 27 * 8, 8, _text + 140840 /* "SP2000" */, 6);
-            Assign(marks + 28 * 8, 8, _text + 140848 /* "SP1950" */, 6);
-            Assign(marks + 29 * 8, 8, _text + 140856 /* "::RND" */, 5);
-            Assign(marks + 30 * 8, 8, _text + 140864 /* "::TRNC" */, 6);
-            Assign(marks + 31 * 8, 8, _text + 140872 /* "ERA" */, 3);
-            Assign(marks + 32 * 8, 8, _text + 140880 /* "era" */, 3);
-            Assign(marks + 33 * 8, 8, _text + 140888 /* "AMPM" */, 4);
-            Assign(marks + 34 * 8, 8, _text + 140896 /* "ampm" */, 4);
-            Assign(marks + 35 * 8, 8, _text + 140904 /* "::UTC+" */, 6);
-            Assign(marks + 36 * 8, 8, _text + 140912 /* "::UTC-" */, 6);
-            Assign(marks + 37 * 8, 8, _text + 140920 /* "::JCAL" */, 6);
-            Assign(marks + 38 * 8, 8, _text + 140928 /* "::GCAL" */, 6);
-            Assign(marks + 39 * 8, 8, _text + 140936 /* "::MCAL" */, 6);
-            Assign(marks + 40 * 8, 8, _text + 140944 /* "AP" */, 2);
-            Assign(marks + 41 * 8, 8, _text + 140952 /* "?ERA?" */, 5);
-            Assign(marks + 42 * 8, 8, _text + 140960 /* "?era?" */, 5);
+            Assign(marks, 8, __text + 140640 /* "YYYY" */, 4);
+            Assign(marks + 1 * 8, 8, __text + 140648 /* "YR" */, 2);
+            Assign(marks + 2 * 8, 8, __text + 140656 /* "MON" */, 3);
+            Assign(marks + 3 * 8, 8, __text + 140664 /* "Mon" */, 3);
+            Assign(marks + 4 * 8, 8, __text + 140672 /* "mon" */, 3);
+            Assign(marks + 5 * 8, 8, __text + 140680 /* "MONTH" */, 5);
+            Assign(marks + 6 * 8, 8, __text + 140688 /* "Month" */, 5);
+            Assign(marks + 7 * 8, 8, __text + 140696 /* "month" */, 5);
+            Assign(marks + 8 * 8, 8, __text + 18104 /* "MM" */, 2);
+            Assign(marks + 9 * 8, 8, __text + 140704 /* "DOY" */, 3);
+            Assign(marks + 10 * 8, 8, __text + 140712 /* "WKD" */, 3);
+            Assign(marks + 11 * 8, 8, __text + 140720 /* "Wkd" */, 3);
+            Assign(marks + 12 * 8, 8, __text + 140728 /* "wkd" */, 3);
+            Assign(marks + 13 * 8, 8, __text + 140736 /* "WEEKDAY" */, 7);
+            Assign(marks + 14 * 8, 8, __text + 140744 /* "Weekday" */, 7);
+            Assign(marks + 15 * 8, 8, __text + 140752 /* "weekday" */, 7);
+            Assign(marks + 16 * 8, 8, __text + 140760 /* "DD" */, 2);
+            Assign(marks + 17 * 8, 8, __text + 140768 /* "MN" */, 2);
+            Assign(marks + 18 * 8, 8, __text + 140776 /* "HR" */, 2);
+            Assign(marks + 19 * 8, 8, __text + 140784 /* "SC" */, 2);
+            Assign(marks + 20 * 8, 8, __text + 140792 /* ".#" */, 2);
+            Assign(marks + 21 * 8, 8, __text + 992 /* "#" */, 1);
+            Assign(marks + 22 * 8, 8, __text + 140800 /* "JULIAND" */, 7);
+            Assign(marks + 23 * 8, 8, __text + 140808 /* "::UTC" */, 5);
+            Assign(marks + 24 * 8, 8, __text + 140816 /* "::TDB" */, 5);
+            Assign(marks + 25 * 8, 8, __text + 140824 /* "::TDT" */, 5);
+            Assign(marks + 26 * 8, 8, __text + 140832 /* "::TT" */, 4);
+            Assign(marks + 27 * 8, 8, __text + 140840 /* "SP2000" */, 6);
+            Assign(marks + 28 * 8, 8, __text + 140848 /* "SP1950" */, 6);
+            Assign(marks + 29 * 8, 8, __text + 140856 /* "::RND" */, 5);
+            Assign(marks + 30 * 8, 8, __text + 140864 /* "::TRNC" */, 6);
+            Assign(marks + 31 * 8, 8, __text + 140872 /* "ERA" */, 3);
+            Assign(marks + 32 * 8, 8, __text + 140880 /* "era" */, 3);
+            Assign(marks + 33 * 8, 8, __text + 140888 /* "AMPM" */, 4);
+            Assign(marks + 34 * 8, 8, __text + 140896 /* "ampm" */, 4);
+            Assign(marks + 35 * 8, 8, __text + 140904 /* "::UTC+" */, 6);
+            Assign(marks + 36 * 8, 8, __text + 140912 /* "::UTC-" */, 6);
+            Assign(marks + 37 * 8, 8, __text + 140920 /* "::JCAL" */, 6);
+            Assign(marks + 38 * 8, 8, __text + 140928 /* "::GCAL" */, 6);
+            Assign(marks + 39 * 8, 8, __text + 140936 /* "::MCAL" */, 6);
+            Assign(marks + 40 * 8, 8, __text + 140944 /* "AP" */, 2);
+            Assign(marks + 41 * 8, 8, __text + 140952 /* "?ERA?" */, 5);
+            Assign(marks + 42 * 8, 8, __text + 140960 /* "?era?" */, 5);
 
             *nmarks = 43;
 
@@ -1253,49 +1253,49 @@ public unsafe partial class SpiceLib
             // substrings.
             //
             id[1] = 0;
-            id[2] = BSRCHC(_text + 140640 /* "YYYY" */, 4, nmarks, marks, 8);
-            id[3] = BSRCHC(_text + 140648 /* "YR" */, 2, nmarks, marks, 8);
-            id[4] = BSRCHC(_text + 140656 /* "MON" */, 3, nmarks, marks, 8);
-            id[5] = BSRCHC(_text + 140664 /* "Mon" */, 3, nmarks, marks, 8);
-            id[6] = BSRCHC(_text + 140672 /* "mon" */, 3, nmarks, marks, 8);
-            id[7] = BSRCHC(_text + 140680 /* "MONTH" */, 5, nmarks, marks, 8);
-            id[8] = BSRCHC(_text + 140688 /* "Month" */, 5, nmarks, marks, 8);
-            id[9] = BSRCHC(_text + 140696 /* "month" */, 5, nmarks, marks, 8);
-            id[10] = BSRCHC(_text + 18104 /* "MM" */, 2, nmarks, marks, 8);
-            id[11] = BSRCHC(_text + 140704 /* "DOY" */, 3, nmarks, marks, 8);
-            id[12] = BSRCHC(_text + 140712 /* "WKD" */, 3, nmarks, marks, 8);
-            id[13] = BSRCHC(_text + 140720 /* "Wkd" */, 3, nmarks, marks, 8);
-            id[14] = BSRCHC(_text + 140728 /* "wkd" */, 3, nmarks, marks, 8);
-            id[15] = BSRCHC(_text + 140736 /* "WEEKDAY" */, 7, nmarks, marks, 8);
-            id[16] = BSRCHC(_text + 140744 /* "Weekday" */, 7, nmarks, marks, 8);
-            id[17] = BSRCHC(_text + 140752 /* "weekday" */, 7, nmarks, marks, 8);
-            id[18] = BSRCHC(_text + 140760 /* "DD" */, 2, nmarks, marks, 8);
-            id[19] = BSRCHC(_text + 140768 /* "MN" */, 2, nmarks, marks, 8);
-            id[20] = BSRCHC(_text + 140776 /* "HR" */, 2, nmarks, marks, 8);
-            id[21] = BSRCHC(_text + 140784 /* "SC" */, 2, nmarks, marks, 8);
-            id[22] = BSRCHC(_text + 140792 /* ".#" */, 2, nmarks, marks, 8);
-            id[23] = BSRCHC(_text + 992 /* "#" */, 1, nmarks, marks, 8);
-            id[24] = BSRCHC(_text + 140800 /* "JULIAND" */, 7, nmarks, marks, 8);
-            id[25] = BSRCHC(_text + 140808 /* "::UTC" */, 5, nmarks, marks, 8);
-            id[26] = BSRCHC(_text + 140816 /* "::TDB" */, 5, nmarks, marks, 8);
-            id[27] = BSRCHC(_text + 140824 /* "::TDT" */, 5, nmarks, marks, 8);
-            id[28] = BSRCHC(_text + 140832 /* "::TT" */, 4, nmarks, marks, 8);
-            id[29] = BSRCHC(_text + 140840 /* "SP2000" */, 6, nmarks, marks, 8);
-            id[30] = BSRCHC(_text + 140848 /* "SP1950" */, 6, nmarks, marks, 8);
-            id[31] = BSRCHC(_text + 140856 /* "::RND" */, 5, nmarks, marks, 8);
-            id[32] = BSRCHC(_text + 140864 /* "::TRNC" */, 6, nmarks, marks, 8);
-            id[33] = BSRCHC(_text + 140872 /* "ERA" */, 3, nmarks, marks, 8);
-            id[34] = BSRCHC(_text + 140880 /* "era" */, 3, nmarks, marks, 8);
-            id[35] = BSRCHC(_text + 140952 /* "?ERA?" */, 5, nmarks, marks, 8);
-            id[36] = BSRCHC(_text + 140960 /* "?era?" */, 5, nmarks, marks, 8);
-            id[37] = BSRCHC(_text + 140888 /* "AMPM" */, 4, nmarks, marks, 8);
-            id[38] = BSRCHC(_text + 140896 /* "ampm" */, 4, nmarks, marks, 8);
-            id[39] = BSRCHC(_text + 140904 /* "::UTC+" */, 6, nmarks, marks, 8);
-            id[40] = BSRCHC(_text + 140912 /* "::UTC-" */, 6, nmarks, marks, 8);
-            id[41] = BSRCHC(_text + 140920 /* "::JCAL" */, 6, nmarks, marks, 8);
-            id[42] = BSRCHC(_text + 140928 /* "::GCAL" */, 6, nmarks, marks, 8);
-            id[43] = BSRCHC(_text + 140936 /* "::MCAL" */, 6, nmarks, marks, 8);
-            id[46] = BSRCHC(_text + 140944 /* "AP" */, 2, nmarks, marks, 8);
+            id[2] = BSRCHC(__text + 140640 /* "YYYY" */, 4, nmarks, marks, 8);
+            id[3] = BSRCHC(__text + 140648 /* "YR" */, 2, nmarks, marks, 8);
+            id[4] = BSRCHC(__text + 140656 /* "MON" */, 3, nmarks, marks, 8);
+            id[5] = BSRCHC(__text + 140664 /* "Mon" */, 3, nmarks, marks, 8);
+            id[6] = BSRCHC(__text + 140672 /* "mon" */, 3, nmarks, marks, 8);
+            id[7] = BSRCHC(__text + 140680 /* "MONTH" */, 5, nmarks, marks, 8);
+            id[8] = BSRCHC(__text + 140688 /* "Month" */, 5, nmarks, marks, 8);
+            id[9] = BSRCHC(__text + 140696 /* "month" */, 5, nmarks, marks, 8);
+            id[10] = BSRCHC(__text + 18104 /* "MM" */, 2, nmarks, marks, 8);
+            id[11] = BSRCHC(__text + 140704 /* "DOY" */, 3, nmarks, marks, 8);
+            id[12] = BSRCHC(__text + 140712 /* "WKD" */, 3, nmarks, marks, 8);
+            id[13] = BSRCHC(__text + 140720 /* "Wkd" */, 3, nmarks, marks, 8);
+            id[14] = BSRCHC(__text + 140728 /* "wkd" */, 3, nmarks, marks, 8);
+            id[15] = BSRCHC(__text + 140736 /* "WEEKDAY" */, 7, nmarks, marks, 8);
+            id[16] = BSRCHC(__text + 140744 /* "Weekday" */, 7, nmarks, marks, 8);
+            id[17] = BSRCHC(__text + 140752 /* "weekday" */, 7, nmarks, marks, 8);
+            id[18] = BSRCHC(__text + 140760 /* "DD" */, 2, nmarks, marks, 8);
+            id[19] = BSRCHC(__text + 140768 /* "MN" */, 2, nmarks, marks, 8);
+            id[20] = BSRCHC(__text + 140776 /* "HR" */, 2, nmarks, marks, 8);
+            id[21] = BSRCHC(__text + 140784 /* "SC" */, 2, nmarks, marks, 8);
+            id[22] = BSRCHC(__text + 140792 /* ".#" */, 2, nmarks, marks, 8);
+            id[23] = BSRCHC(__text + 992 /* "#" */, 1, nmarks, marks, 8);
+            id[24] = BSRCHC(__text + 140800 /* "JULIAND" */, 7, nmarks, marks, 8);
+            id[25] = BSRCHC(__text + 140808 /* "::UTC" */, 5, nmarks, marks, 8);
+            id[26] = BSRCHC(__text + 140816 /* "::TDB" */, 5, nmarks, marks, 8);
+            id[27] = BSRCHC(__text + 140824 /* "::TDT" */, 5, nmarks, marks, 8);
+            id[28] = BSRCHC(__text + 140832 /* "::TT" */, 4, nmarks, marks, 8);
+            id[29] = BSRCHC(__text + 140840 /* "SP2000" */, 6, nmarks, marks, 8);
+            id[30] = BSRCHC(__text + 140848 /* "SP1950" */, 6, nmarks, marks, 8);
+            id[31] = BSRCHC(__text + 140856 /* "::RND" */, 5, nmarks, marks, 8);
+            id[32] = BSRCHC(__text + 140864 /* "::TRNC" */, 6, nmarks, marks, 8);
+            id[33] = BSRCHC(__text + 140872 /* "ERA" */, 3, nmarks, marks, 8);
+            id[34] = BSRCHC(__text + 140880 /* "era" */, 3, nmarks, marks, 8);
+            id[35] = BSRCHC(__text + 140952 /* "?ERA?" */, 5, nmarks, marks, 8);
+            id[36] = BSRCHC(__text + 140960 /* "?era?" */, 5, nmarks, marks, 8);
+            id[37] = BSRCHC(__text + 140888 /* "AMPM" */, 4, nmarks, marks, 8);
+            id[38] = BSRCHC(__text + 140896 /* "ampm" */, 4, nmarks, marks, 8);
+            id[39] = BSRCHC(__text + 140904 /* "::UTC+" */, 6, nmarks, marks, 8);
+            id[40] = BSRCHC(__text + 140912 /* "::UTC-" */, 6, nmarks, marks, 8);
+            id[41] = BSRCHC(__text + 140920 /* "::JCAL" */, 6, nmarks, marks, 8);
+            id[42] = BSRCHC(__text + 140928 /* "::GCAL" */, 6, nmarks, marks, 8);
+            id[43] = BSRCHC(__text + 140936 /* "::MCAL" */, 6, nmarks, marks, 8);
+            id[46] = BSRCHC(__text + 140944 /* "AP" */, 2, nmarks, marks, 8);
 
             @class[id[1]] = noname;
             @class[id[2]] = year;
@@ -1383,40 +1383,40 @@ public unsafe partial class SpiceLib
             //
             // Set up the default formats for the various time components
             //
-            Assign(orignl + 2 * 32, 32, _text + 140640 /* "YYYY" */, 4);
+            Assign(orignl + 2 * 32, 32, __text + 140640 /* "YYYY" */, 4);
             length[2] = 4;
 
-            Assign(orignl + 3 * 32, 32, _text + 140968 /* "0Y" */, 2);
+            Assign(orignl + 3 * 32, 32, __text + 140968 /* "0Y" */, 2);
             length[3] = 2;
 
-            Assign(orignl + 11 * 32, 32, _text + 140976 /* "0DD" */, 3);
+            Assign(orignl + 11 * 32, 32, __text + 140976 /* "0DD" */, 3);
             length[11] = 3;
 
-            Assign(orignl + 18 * 32, 32, _text + 107696 /* "0D" */, 2);
+            Assign(orignl + 18 * 32, 32, __text + 107696 /* "0D" */, 2);
             length[18] = 2;
 
-            Assign(orignl + 10 * 32, 32, _text + 140984 /* "0M" */, 2);
+            Assign(orignl + 10 * 32, 32, __text + 140984 /* "0M" */, 2);
             length[10] = 2;
 
-            Assign(orignl + 20 * 32, 32, _text + 140992 /* "0H" */, 2);
+            Assign(orignl + 20 * 32, 32, __text + 140992 /* "0H" */, 2);
             length[20] = 2;
 
-            Assign(orignl + 46 * 32, 32, _text + 140992 /* "0H" */, 2);
+            Assign(orignl + 46 * 32, 32, __text + 140992 /* "0H" */, 2);
             length[46] = 2;
 
-            Assign(orignl + 19 * 32, 32, _text + 140984 /* "0M" */, 2);
+            Assign(orignl + 19 * 32, 32, __text + 140984 /* "0M" */, 2);
             length[19] = 2;
 
-            Assign(orignl + 21 * 32, 32, _text + 141000 /* "0S" */, 2);
+            Assign(orignl + 21 * 32, 32, __text + 141000 /* "0S" */, 2);
             length[21] = 2;
 
-            Assign(orignl + 24 * 32, 32, _text + 141008 /* "XXXXXXX" */, 7);
+            Assign(orignl + 24 * 32, 32, __text + 141008 /* "XXXXXXX" */, 7);
             length[24] = 7;
 
-            Assign(orignl + 29 * 32, 32, _text + 141016 /* "XXXXXXXXXXX" */, 11);
+            Assign(orignl + 29 * 32, 32, __text + 141016 /* "XXXXXXXXXXX" */, 11);
             length[29] = 11;
 
-            Assign(orignl + 30 * 32, 32, _text + 141016 /* "XXXXXXXXXXX" */, 11);
+            Assign(orignl + 30 * 32, 32, __text + 141016 /* "XXXXXXXXXXX" */, 11);
             length[30] = 11;
 
             //
@@ -1442,7 +1442,7 @@ public unsafe partial class SpiceLib
         // output string will terminate with no unfinished business
         // left to resolve).
         //
-        Assign(mystr, 256, _text + 488 /* " " */, 1);
+        Assign(mystr, 256, __text + 488 /* " " */, 1);
         LJUST(pictur, pictur_len, mystr, 255);
         e_value = RTRIM(mystr, 256) + 1;
         *start = 1;
@@ -1450,7 +1450,7 @@ public unsafe partial class SpiceLib
         //
         // Scan the input string.
         //
-        SCAN(mystr, e_value, marks, 8, mrklen, pntrs, Arg(&_i1, room), start, ntokns, ident, beg, end);
+        SCAN(mystr, e_value, marks, 8, mrklen, pntrs, Arg(&__i1, room), start, ntokns, ident, beg, end);
         ntokns_value = *ntokns;
 
         //
@@ -1467,17 +1467,17 @@ public unsafe partial class SpiceLib
         //
         // Get the default time type from TIMDEF
         //
-        TIMDEF(_text + 54176 /* "GET" */, 3, _text + 128024 /* "SYSTEM" */, 6, tsys, 16);
+        TIMDEF(__text + 54176 /* "GET" */, 3, __text + 128024 /* "SYSTEM" */, 6, tsys, 16);
 
-        if (IsEqual(tsys, 16, _text + 37096 /* "UTC" */, 3))
+        if (IsEqual(tsys, 16, __text + 37096 /* "UTC" */, 3))
         {
             timtyp_value = id[25];
         }
-        else if (IsEqual(tsys, 16, _text + 8264 /* "TDB" */, 3))
+        else if (IsEqual(tsys, 16, __text + 8264 /* "TDB" */, 3))
         {
             timtyp_value = id[26];
         }
-        else if ((IsEqual(tsys, 16, _text + 98432 /* "TDT" */, 3)) || (IsEqual(tsys, 16, _text + 139728 /* "TT" */, 2)))
+        else if ((IsEqual(tsys, 16, __text + 98432 /* "TDT" */, 3)) || (IsEqual(tsys, 16, __text + 139728 /* "TT" */, 2)))
         {
             timtyp_value = id[27];
         }
@@ -1485,12 +1485,12 @@ public unsafe partial class SpiceLib
         {
             timtyp_value = id[39];
 
-            TIMDEF(_text + 54176 /* "GET" */, 3, _text + 128032 /* "ZONE" */, 4, zon, 32);
+            TIMDEF(__text + 54176 /* "GET" */, 3, __text + 128032 /* "ZONE" */, 4, zon, 32);
 
-            PREFIX(_text + 128056 /* "::" */, 2, Arg(&_i1, 0), zon, 32);
+            PREFIX(__text + 128056 /* "::" */, 2, Arg(&__i1, 0), zon, 32);
             *hoff = hoff_value;
             *moff = moff_value;
-            ZZUTCPM(zon, 32, Arg(&_i1, 1), hoff, moff, last, ok);
+            ZZUTCPM(zon, 32, Arg(&__i1, 1), hoff, moff, last, ok);
             hoff_value = *hoff;
             moff_value = *moff;
             last_value = *last;
@@ -1576,13 +1576,13 @@ public unsafe partial class SpiceLib
         //
         // Get the default calendar from TIMDEF.
         //
-        TIMDEF(_text + 54176 /* "GET" */, 3, _text + 128040 /* "CALENDAR" */, 8, cal, 16);
+        TIMDEF(__text + 54176 /* "GET" */, 3, __text + 128040 /* "CALENDAR" */, 8, cal, 16);
 
-        if (IsEqual(cal, 16, _text + 127872 /* "GREGORIAN" */, 9))
+        if (IsEqual(cal, 16, __text + 127872 /* "GREGORIAN" */, 9))
         {
             caltyp_value = id[42];
         }
-        else if (IsEqual(cal, 16, _text + 127864 /* "JULIAN" */, 6))
+        else if (IsEqual(cal, 16, __text + 127864 /* "JULIAN" */, 6))
         {
             caltyp_value = id[41];
         }
@@ -1741,13 +1741,13 @@ public unsafe partial class SpiceLib
             myet_value = myet_value + timpad_value;
             values[29] = myet_value;
             *myet = myet_value;
-            values[24] = UNITIM(myet, _text + 8264 /* "TDB" */, 3, _text + 128336 /* "JDTDB" */, 5);
+            values[24] = UNITIM(myet, __text + 8264 /* "TDB" */, 3, __text + 128336 /* "JDTDB" */, 5);
             myet_value = *myet;
             values[30] = values[29] + SPD() * (J2000() - J1950());
 
-            Assign(bastyp, 16, _text + 128584 /* "FORMAL" */, 6);
-            Assign(ymdfmt, 8, _text + 128360 /* "YMDF" */, 4);
-            Assign(ywfmt, 8, _text + 141032 /* "YMWDF" */, 5);
+            Assign(bastyp, 16, __text + 128584 /* "FORMAL" */, 6);
+            Assign(ymdfmt, 8, __text + 128360 /* "YMDF" */, 4);
+            Assign(ywfmt, 8, __text + 141032 /* "YMWDF" */, 5);
             have[29] = 1;
             have[30] = 1;
             have[24] = 1;
@@ -1755,16 +1755,16 @@ public unsafe partial class SpiceLib
         else if ((timtyp_value == id[27]) || (timtyp_value == id[28]))
         {
             *myet = myet_value;
-            myet_value = UNITIM(myet, _text + 8264 /* "TDB" */, 3, _text + 98432 /* "TDT" */, 3) + timpad_value;
+            myet_value = UNITIM(myet, __text + 8264 /* "TDB" */, 3, __text + 98432 /* "TDT" */, 3) + timpad_value;
             values[29] = myet_value;
             *myet = myet_value;
-            values[24] = UNITIM(myet, _text + 98432 /* "TDT" */, 3, _text + 128344 /* "JDTDT" */, 5);
+            values[24] = UNITIM(myet, __text + 98432 /* "TDT" */, 3, __text + 128344 /* "JDTDT" */, 5);
             myet_value = *myet;
             values[30] = values[29] + SPD() * (J2000() - J1950());
 
-            Assign(bastyp, 16, _text + 128584 /* "FORMAL" */, 6);
-            Assign(ymdfmt, 8, _text + 128360 /* "YMDF" */, 4);
-            Assign(ywfmt, 8, _text + 141032 /* "YMWDF" */, 5);
+            Assign(bastyp, 16, __text + 128584 /* "FORMAL" */, 6);
+            Assign(ymdfmt, 8, __text + 128360 /* "YMDF" */, 4);
+            Assign(ywfmt, 8, __text + 141032 /* "YMWDF" */, 5);
             have[29] = 1;
             have[30] = 1;
             have[24] = 1;
@@ -1777,10 +1777,10 @@ public unsafe partial class SpiceLib
             // fractional components.
             //
             *myet = myet_value;
-            myet_value = UNITIM(myet, _text + 8264 /* "TDB" */, 3, _text + 98432 /* "TDT" */, 3) + timpad_value;
-            Assign(bastyp, 16, _text + 98432 /* "TDT" */, 3);
-            Assign(ymdfmt, 8, _text + 56112 /* "YMD" */, 3);
-            Assign(ywfmt, 8, _text + 141040 /* "YMWD" */, 4);
+            myet_value = UNITIM(myet, __text + 8264 /* "TDB" */, 3, __text + 98432 /* "TDT" */, 3) + timpad_value;
+            Assign(bastyp, 16, __text + 98432 /* "TDT" */, 3);
+            Assign(ymdfmt, 8, __text + 56112 /* "YMD" */, 3);
+            Assign(ywfmt, 8, __text + 141040 /* "YMWD" */, 4);
         }
 
         //
@@ -1796,8 +1796,8 @@ public unsafe partial class SpiceLib
         appnd_value = 1;
         making_value = 0;
 
-        int _last3 = ntokns_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = ntokns_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             type_value = @class[ident[i_value - 1]];
             tvec[0] = myet_value;
@@ -1821,7 +1821,7 @@ public unsafe partial class SpiceLib
                     // We are going to truncate the number to the number of
                     // places requested NOT round.
                     //
-                    trncat_value = BRCKTI(Arg(&_i1, width_value - length[numtyp_value - 1] - 1), Arg(&_i2, 0), Arg(&_i3, 14));
+                    trncat_value = BRCKTI(Arg(&__i1, width_value - length[numtyp_value - 1] - 1), Arg(&__i2, 0), Arg(&__i3, 14));
                     frac_value = value_value - Math.Truncate(value_value);
 
                     if (frac_value < 0)
@@ -1832,7 +1832,7 @@ public unsafe partial class SpiceLib
 
                     *intmed = (Math.Truncate(frac_value * power[trncat_value]) - 0.125) / power[trncat_value];
 
-                    frac_value = BRCKTD(intmed, Arg(&_d1, 0.0), Arg(&_d2, 1.0));
+                    frac_value = BRCKTD(intmed, Arg(&__d1, 0.0), Arg(&__d2, 1.0));
 
                     value_value = Math.Truncate(value_value) + frac_value;
 
@@ -1946,7 +1946,7 @@ public unsafe partial class SpiceLib
                     TTRANS(intyp, 16, bastyp, 16, ntvec);
 
                     delta_value = Math.Max(1.0, ntvec[0] - ptvec[0]);
-                    frac_value = BRCKTD(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, (myet_value - ptvec[0]) / delta_value));
+                    frac_value = BRCKTD(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, (myet_value - ptvec[0]) / delta_value));
 
                     value_value = value_value + frac_value;
                 }
@@ -1995,7 +1995,7 @@ public unsafe partial class SpiceLib
                             tvec[4] = tvec[4] + moff_value;
                             tvec[5] = 0.0;
 
-                            TTRANS(_text + 128360 /* "YMDF" */, 4, _text + 128360 /* "YMDF" */, 4, tvec);
+                            TTRANS(__text + 128360 /* "YMDF" */, 4, __text + 128360 /* "YMDF" */, 4, tvec);
                         }
 
                         //
@@ -2136,7 +2136,7 @@ public unsafe partial class SpiceLib
                         //
                         // Fetch the last two digits of the year.
                         //
-                        RMAIND(&values[2], Arg(&_d1, 100.0), x, tempd);
+                        RMAIND(&values[2], Arg(&__d1, 100.0), x, tempd);
                         tempd_value = *tempd;
                         values[3] = tempd_value;
 
@@ -2168,7 +2168,7 @@ public unsafe partial class SpiceLib
                             tvec[5] = tvec[5] + moff_value;
                             tvec[6] = 0.0;
 
-                            TTRANS(_text + 141032 /* "YMWDF" */, 5, _text + 141032 /* "YMWDF" */, 5, tvec);
+                            TTRANS(__text + 141032 /* "YMWDF" */, 5, __text + 141032 /* "YMWDF" */, 5, tvec);
                         }
 
                         values[48] = tvec[3];
@@ -2183,7 +2183,7 @@ public unsafe partial class SpiceLib
                         //
                         tvec[0] = myet_value;
 
-                        TTRANS(bastyp, 16, _text + 128584 /* "FORMAL" */, 6, tvec);
+                        TTRANS(bastyp, 16, __text + 128584 /* "FORMAL" */, 6, tvec);
 
                         values[29] = tvec[0];
                         values[30] = values[29] + SPD() * (J2000() - J1950());
@@ -2200,7 +2200,7 @@ public unsafe partial class SpiceLib
                         //
                         tvec[0] = myet_value;
 
-                        TTRANS(bastyp, 16, _text + 56088 /* "JDUTC" */, 5, tvec);
+                        TTRANS(bastyp, 16, __text + 56088 /* "JDUTC" */, 5, tvec);
 
                         values[24] = tvec[0];
                         have[24] = 1;
@@ -2229,18 +2229,18 @@ public unsafe partial class SpiceLib
                     if (montyp_value == id[4])
                     {
                         UCASE(mymon, 9, mymon, 9);
-                        Assign(mymon + 3, 6, _text + 488 /* " " */, 1);
+                        Assign(mymon + 3, 6, __text + 488 /* " " */, 1);
                         mylen_value = 3;
                     }
                     else if (montyp_value == id[5])
                     {
-                        Assign(mymon + 3, 6, _text + 488 /* " " */, 1);
+                        Assign(mymon + 3, 6, __text + 488 /* " " */, 1);
                         mylen_value = 3;
                     }
                     else if (montyp_value == id[6])
                     {
                         LCASE(mymon, 9, mymon, 9);
-                        Assign(mymon + 3, 6, _text + 488 /* " " */, 1);
+                        Assign(mymon + 3, 6, __text + 488 /* " " */, 1);
                         mylen_value = 3;
                     }
                     else if (montyp_value == id[8])
@@ -2275,18 +2275,18 @@ public unsafe partial class SpiceLib
                     if (wktyp_value == id[12])
                     {
                         UCASE(mywkd, 9, mywkd, 9);
-                        Assign(mywkd + 3, 6, _text + 488 /* " " */, 1);
+                        Assign(mywkd + 3, 6, __text + 488 /* " " */, 1);
                         mylen_value = 3;
                     }
                     else if (wktyp_value == id[13])
                     {
-                        Assign(mywkd + 3, 6, _text + 488 /* " " */, 1);
+                        Assign(mywkd + 3, 6, __text + 488 /* " " */, 1);
                         mylen_value = 3;
                     }
                     else if (wktyp_value == id[14])
                     {
                         LCASE(mywkd, 9, mywkd, 9);
-                        Assign(mywkd + 3, 6, _text + 488 /* " " */, 1);
+                        Assign(mywkd + 3, 6, __text + 488 /* " " */, 1);
                         mylen_value = 3;
                     }
                     else if (wktyp_value == id[16])
@@ -2312,19 +2312,19 @@ public unsafe partial class SpiceLib
                 {
                     if (values[49] == 2.0 && (ident[i_value - 1] == id[33] || ident[i_value - 1] == id[35]))
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 141048 /* " A.D." */, 5);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 141048 /* " A.D." */, 5);
                     }
                     else if (values[49] == 2.0 && (ident[i_value - 1] == id[34] || ident[i_value - 1] == id[36]))
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 141056 /* " a.d." */, 5);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 141056 /* " a.d." */, 5);
                     }
                     else if (values[49] == 1.0 && (ident[i_value - 1] == id[33] || ident[i_value - 1] == id[35]))
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 141064 /* " B.C." */, 5);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 141064 /* " B.C." */, 5);
                     }
                     else
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 141072 /* " b.c." */, 5);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 141072 /* " b.c." */, 5);
                     }
 
                     //
@@ -2337,7 +2337,7 @@ public unsafe partial class SpiceLib
                     {
                         if (vanish_value != 0)
                         {
-                            Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 488 /* " " */, 1);
+                            Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 488 /* " " */, 1);
                             appnd_value = appnd_value + 1;
                         }
                         else
@@ -2357,19 +2357,19 @@ public unsafe partial class SpiceLib
                 {
                     if (ident[i_value - 1] == id[37] && values[20] >= 12.0)
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 55744 /* "P.M." */, 4);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 55744 /* "P.M." */, 4);
                     }
                     else if (ident[i_value - 1] == id[37] && values[20] < 12.0)
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 55736 /* "A.M." */, 4);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 55736 /* "A.M." */, 4);
                     }
                     else if (ident[i_value - 1] == id[38] && values[20] >= 12.0)
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 141080 /* "p.m." */, 4);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 141080 /* "p.m." */, 4);
                     }
                     else
                     {
-                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, _text + 141088 /* "a.m." */, 4);
+                        Assign(@string + appnd_value - 1, 256 - appnd_value + 1, __text + 141088 /* "a.m." */, 4);
                     }
 
                     appnd_value = appnd_value + 4;
@@ -2477,15 +2477,15 @@ public unsafe partial class SpiceLib
 
                         if ((timtyp_value == id[27]) || (timtyp_value == id[28]))
                         {
-                            Assign(intyp, 16, _text + 128344 /* "JDTDT" */, 5);
+                            Assign(intyp, 16, __text + 128344 /* "JDTDT" */, 5);
                         }
                         else if (timtyp_value == id[26])
                         {
-                            Assign(intyp, 16, _text + 128336 /* "JDTDB" */, 5);
+                            Assign(intyp, 16, __text + 128336 /* "JDTDB" */, 5);
                         }
                         else if (timtyp_value == id[25] || timtyp_value == id[39])
                         {
-                            Assign(intyp, 16, _text + 56088 /* "JDUTC" */, 5);
+                            Assign(intyp, 16, __text + 56088 /* "JDUTC" */, 5);
                         }
                     }
                     else
@@ -2504,8 +2504,8 @@ public unsafe partial class SpiceLib
                     // Ok.  We are now ready to construct the previous
                     // and next time vectors.
                     //
-                    int _last5 = stopat_value;
-                    for (j_value = 1; j_value <= _last5; j_value += 1)
+                    int __last5 = stopat_value;
+                    for (j_value = 1; j_value <= __last5; j_value += 1)
                     {
                         ptvec[j_value - 1] = values[compnt[j_value + timfmt_value * 8 - 9] - 1];
                         ntvec[j_value - 1] = ptvec[j_value - 1];
@@ -2587,8 +2587,8 @@ public unsafe partial class SpiceLib
                         ptvec[5] = 0.0;
                         ntvec[5] = 0.0;
 
-                        TTRANS(_text + 128360 /* "YMDF" */, 4, _text + 128360 /* "YMDF" */, 4, ptvec);
-                        TTRANS(_text + 128360 /* "YMDF" */, 4, _text + 128360 /* "YMDF" */, 4, ntvec);
+                        TTRANS(__text + 128360 /* "YMDF" */, 4, __text + 128360 /* "YMDF" */, 4, ptvec);
+                        TTRANS(__text + 128360 /* "YMDF" */, 4, __text + 128360 /* "YMDF" */, 4, ntvec);
 
                         if (type_value == sec)
                         {
@@ -2606,7 +2606,7 @@ public unsafe partial class SpiceLib
         //
         Assign(output, output_len, @string, 256);
 
-        CHKOUT(_text + 140632 /* "TIMOUT" */, 6);
+        CHKOUT(__text + 140632 /* "TIMOUT" */, 6);
         *first = first_value;
         *timfmt = timfmt_value;
         *type = type_value;

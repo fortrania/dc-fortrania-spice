@@ -218,16 +218,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int chr = 1;
-        byte* _locals = _region.Start + 1200;
+        byte* __locals = _region.Start + 1200;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* column = _locals;
+        byte* column = __locals;
         int dtype = 0;
         int itype = 0;
         int indexd = 0;
@@ -249,11 +249,11 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 183216 /* "ZZEKLERC " */, 9);
-            SETMSG(_text + 181576 /* "Column # is not indexed." */, 24);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            SIGERR(_text + 181608 /* "SPICE(NOTINDEXED)" */, 17);
-            _CHKOUT_core(_text + 183216 /* "ZZEKLERC " */, 9);
+            _CHKIN_core(__text + 183216 /* "ZZEKLERC " */, 9);
+            SETMSG(__text + 181576 /* "Column # is not indexed." */, 24);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            SIGERR(__text + 181608 /* "SPICE(NOTINDEXED)" */, 17);
+            _CHKOUT_core(__text + 183216 /* "ZZEKLERC " */, 9);
             return;
         }
 
@@ -266,12 +266,12 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 183216 /* "ZZEKLERC " */, 9);
-            SETMSG(_text + 181632 /* "Column # should be CHR but has type #." */, 38);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dtype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            _CHKOUT_core(_text + 183216 /* "ZZEKLERC " */, 9);
+            _CHKIN_core(__text + 183216 /* "ZZEKLERC " */, 9);
+            SETMSG(__text + 181632 /* "Column # should be CHR but has type #." */, 38);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dtype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            _CHKOUT_core(__text + 183216 /* "ZZEKLERC " */, 9);
             return;
         }
 
@@ -289,12 +289,12 @@ public unsafe partial class SpiceLib
         {
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 183216 /* "ZZEKLERC " */, 9);
-            SETMSG(_text + 181672 /* "Column # has index type #." */, 26);
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &itype);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            _CHKOUT_core(_text + 183216 /* "ZZEKLERC " */, 9);
+            _CHKIN_core(__text + 183216 /* "ZZEKLERC " */, 9);
+            SETMSG(__text + 181672 /* "Column # has index type #." */, 26);
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &itype);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            _CHKOUT_core(__text + 183216 /* "ZZEKLERC " */, 9);
             return;
         }
 
@@ -305,14 +305,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKLERC_scoped(int* handle, int* segdsc, int* coldsc, byte* ckey, int ckey_len, int* recptr, int* @null, int* prvidx, int* prvptr)
     {
         // ZZEKLERC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKLERC_core(handle, segdsc, coldsc, ckey, ckey_len, recptr, @null, prvidx, prvptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -66,20 +66,20 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 56552;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 56552;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* pictur = _locals;
+        byte* pictur = __locals;
         int i = 0;
         int npad = 0;
         int npict = 0;
         int slen = 0;
         int ndigit = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // Get the length of the output name.
@@ -94,16 +94,16 @@ public unsafe partial class TSpiceMain
         //
         // Create the format picture for the names.
         //
-        Assign(pictur, 11, _text + 313840 /* "0" */, 1);
+        Assign(pictur, 11, __text + 313840 /* "0" */, 1);
         npict = Math.Min(slen, ndigit);
 
-        int _last1 = npict;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = npict;
+        for (i = 2; i <= __last1; i += 1)
         {
             *(pictur + i - 1) = (byte)'X';
         }
 
-        _SpiceLib.DPFMT(Arg(&_d1, (double)*n), pictur, 11, name, name_len);
+        _SpiceLib.DPFMT(Arg(&__d1, (double)*n), pictur, 11, name, name_len);
 
         //
         // Add non-blank leading padding to the name.
@@ -114,8 +114,8 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.RJUST(name, name_len, name, name_len);
 
-            int _last2 = npad;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = npad;
+            for (i = 1; i <= __last2; i += 1)
             {
                 *(name + i - 1) = (byte)'X';
             }
@@ -126,14 +126,14 @@ public unsafe partial class TSpiceMain
     private void _T_ITHSYM_scoped(int* n, int* nmax, byte* name, int name_len)
     {
         // T_ITHSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ITHSYM_core(n, nmax, name, name_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

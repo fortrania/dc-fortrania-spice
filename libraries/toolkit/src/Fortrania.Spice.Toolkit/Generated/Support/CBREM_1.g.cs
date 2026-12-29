@@ -165,7 +165,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int buflen = 0;
         int endbuf = 0;
         int l = 0;
@@ -173,7 +173,7 @@ public unsafe partial class Support
         int nl = 0;
         int nb = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int begin_value = *begin;
         int end_value = *end;
@@ -187,18 +187,18 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 1680 /* "CBREM_1" */, 7);
+            _SpiceLib.CHKIN(__text + 1680 /* "CBREM_1" */, 7);
 
             if (begin_value < 1 || end_value > SIZECB_1(buffer, buffer_len) || begin_value > end_value)
             {
-                _SpiceLib.SETMSG(_text + 1544 /* "Tried to access locations #:#." */, 30);
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, begin);
+                _SpiceLib.SETMSG(__text + 1544 /* "Tried to access locations #:#." */, 30);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, begin);
                 begin_value = *begin;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, end);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, end);
                 end_value = *end;
 
-                _SpiceLib.SIGERR(_text + 1576 /* "SPICE(CBNOSUCHSTR)" */, 18);
-                _SpiceLib.CHKOUT(_text + 1680 /* "CBREM_1" */, 7);
+                _SpiceLib.SIGERR(__text + 1576 /* "SPICE(CBNOSUCHSTR)" */, 18);
+                _SpiceLib.CHKOUT(__text + 1680 /* "CBREM_1" */, 7);
                 return;
             }
         }
@@ -219,8 +219,8 @@ public unsafe partial class Support
         nl = (begin_value - 1) / buflen + 1;
         nb = (begin_value - 1) % buflen + 1;
 
-        int _last1 = endbuf;
-        for (i = end_value + 1; i <= _last1; i += 1)
+        int __last1 = endbuf;
+        for (i = end_value + 1; i <= __last1; i += 1)
         {
             *(buffer + nl * buffer_len + nb - 1) = *(buffer + l * buffer_len + b - 1);
 
@@ -248,9 +248,9 @@ public unsafe partial class Support
         //
         // Now we can just overwrite the vacated space at the end.
         //
-        CBPUT_1(Arg(&_i1, endbuf - (end_value - begin_value)), &endbuf, _text + 48 /* " " */, 1, buffer, buffer_len);
+        CBPUT_1(Arg(&__i1, endbuf - (end_value - begin_value)), &endbuf, __text + 48 /* " " */, 1, buffer, buffer_len);
 
-        _SpiceLib.CHKOUT(_text + 1680 /* "CBREM_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 1680 /* "CBREM_1" */, 7);
         return;
     }
 }

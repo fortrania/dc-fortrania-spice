@@ -302,33 +302,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int resrec = 0;
         const int bufsiz = 1024;
-        byte* _locals = _region.Start + 264;
+        byte* __locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[4176];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4440;
+        byte* __large = _region.Start + 4440;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[9192];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[9192];
+            __large = __largeOnStack;
         }
-        byte* idword = _locals + 2000;
-        byte* ifname = _locals + 2008;
-        byte* errmsg = _locals + 2068;
-        byte* line = _locals + 2388;
-        byte* name = _locals + 2643;
-        byte* rest = _locals + 3643;
-        byte* tarch = _locals + 3898;
-        byte* ttype = _locals + 3906;
-        byte* word = _locals + 3914;
-        double* buffer = (double*)_large;
-        double* dsumry = (double*)_locals;
-        double* summry = (double*)(_locals + 1000);
+        byte* idword = __locals + 2000;
+        byte* ifname = __locals + 2008;
+        byte* errmsg = __locals + 2068;
+        byte* line = __locals + 2388;
+        byte* name = __locals + 2643;
+        byte* rest = __locals + 3643;
+        byte* tarch = __locals + 3898;
+        byte* ttype = __locals + 3906;
+        byte* word = __locals + 3914;
+        double* buffer = (double*)__large;
+        double* dsumry = (double*)__locals;
+        double* summry = (double*)(__locals + 1000);
         int arrcnt = 0;
         int barr = 0;
         int bcnt = 0;
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         int ecnt = 0;
         int errptr = 0;
         int iostat = 0;
-        int* isumry = (int*)(_large + 8192);
+        int* isumry = (int*)(__large + 8192);
         int lftovr = 0;
         int nd = 0;
         int ni = 0;
@@ -348,7 +348,7 @@ public unsafe partial class SpiceLib
         int snmlen = 0;
         int inarr = 0;
         int more = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int xfrlun_value = *xfrlun;
 
@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 24840 /* "DAFTB" */, 5);
+            _CHKIN_core(__text + 24840 /* "DAFTB" */, 5);
         }
 
         //
@@ -476,9 +476,9 @@ public unsafe partial class SpiceLib
         //
         //  Initialize a few things.
         //
-        Assign(tarch, 8, _text + 488 /* " " */, 1);
-        Assign(ttype, 8, _text + 488 /* " " */, 1);
-        Assign(idword, 8, _text + 488 /* " " */, 1);
+        Assign(tarch, 8, __text + 488 /* " " */, 1);
+        Assign(ttype, 8, __text + 488 /* " " */, 1);
+        Assign(idword, 8, __text + 488 /* " " */, 1);
 
         //
         // We begin by reading the DAF file ID word from the DAF transfer
@@ -486,18 +486,18 @@ public unsafe partial class SpiceLib
         // error occurs, set an appropriate error message and signal the
         // error.
         //
-        var _reader1 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
-        _reader1.Read(idword, 8);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+        __reader1.Read(idword, 8);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 24848 /* "Error reading the file ID word from the DAF transfer file '#'. IOSTAT = #." */, 74);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 24848 /* "Error reading the file ID word from the DAF transfer file '#'. IOSTAT = #." */, 74);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
             return;
         }
 
@@ -508,13 +508,13 @@ public unsafe partial class SpiceLib
         //
         _IDW2AT_core(idword, 8, tarch, 8, ttype, 8);
 
-        if (!IsEqual(tarch, 8, _text + 7552 /* "DAF" */, 3))
+        if (!IsEqual(tarch, 8, __text + 7552 /* "DAF" */, 3))
         {
-            SETMSG(_text + 24584 /* "File architecture is not 'DAF' for file '#'" */, 43);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 24584 /* "File architecture is not 'DAF' for file '#'" */, 43);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            SIGERR(_text + 24632 /* "SPICE(NOTADAFFILE)" */, 18);
-            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+            SIGERR(__text + 24632 /* "SPICE(NOTADAFFILE)" */, 18);
+            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
             return;
         }
 
@@ -525,12 +525,12 @@ public unsafe partial class SpiceLib
         //
         // Read in the ND and NI values for the DAF file.
         //
-        RDENCI(xfrlun, Arg(&_i1, 2), isumry);
+        RDENCI(xfrlun, Arg(&__i1, 2), isumry);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
             return;
         }
 
@@ -540,18 +540,18 @@ public unsafe partial class SpiceLib
         //
         // Read the internal filename for the DAF file.
         //
-        var _reader2 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
-        _reader2.Read(ifname, 60);
-        iostat = _reader2.End();
+        var __reader2 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+        __reader2.Read(ifname, 60);
+        iostat = __reader2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 24928 /* "Error reading the internal filename from the DAF transfer file '#'. IOSTAT = #." */, 79);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+            SETMSG(__text + 24928 /* "Error reading the internal filename from the DAF transfer file '#'. IOSTAT = #." */, 79);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
             xfrlun_value = *xfrlun;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
             return;
         }
 
@@ -559,18 +559,18 @@ public unsafe partial class SpiceLib
         // Open a new binary DAF file. Call the proper open routine,
         // depending on whether it's a new file or an old file.
         //
-        if (!IsEqual(ttype, 8, _text + 6624 /* "?" */, 1))
+        if (!IsEqual(ttype, 8, __text + 6624 /* "?" */, 1))
         {
-            DAFONW(binfil, binfil_len, ttype, 8, &nd, &ni, ifname, 60, Arg(&_i1, resrec), &binhdl);
+            DAFONW(binfil, binfil_len, ttype, 8, &nd, &ni, ifname, 60, Arg(&__i1, resrec), &binhdl);
         }
         else
         {
-            DAFOPN(binfil, binfil_len, &nd, &ni, ifname, 60, Arg(&_i1, resrec), &binhdl);
+            DAFOPN(binfil, binfil_len, &nd, &ni, ifname, 60, Arg(&__i1, resrec), &binhdl);
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
             return;
         }
 
@@ -601,18 +601,18 @@ public unsafe partial class SpiceLib
         //
         while (more != 0)
         {
-            var _reader3 = _io.BeginFormattedRead(ProgramUnits.DAFTB.Value, xfrlun_value, "(A)"u8);
-            _reader3.Read(line, 255);
-            iostat = _reader3.End();
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.DAFTB.Value, xfrlun_value, "(A)"u8);
+            __reader3.Read(line, 255);
+            iostat = __reader3.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 25008 /* "Error reading from the DAF transfer file '#'. IOSTAT = #." */, 57);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                SETMSG(__text + 25008 /* "Error reading from the DAF transfer file '#'. IOSTAT = #." */, 57);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                 xfrlun_value = *xfrlun;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                 return;
             }
 
@@ -623,7 +623,7 @@ public unsafe partial class SpiceLib
             //
             NEXTWD(line, 255, word, 255, rest, 255);
 
-            if (IsEqual(word, 255, _text + 25072 /* BEGARR = "BEGIN_ARRAY" */, 11))
+            if (IsEqual(word, 255, __text + 25072 /* BEGARR = "BEGIN_ARRAY" */, 11))
             {
                 //
                 // Get the array number.
@@ -631,14 +631,14 @@ public unsafe partial class SpiceLib
                 NEXTWD(rest, 255, word, 255, rest, 255);
                 NPARSI(word, 255, &barr, errmsg, 320, &errptr);
 
-                if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 25088 /* "Begin array error, could not parse array number. Error: # File: #" */, 65);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25088 /* "Begin array error, could not parse array number. Error: # File: #" */, 65);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -648,15 +648,15 @@ public unsafe partial class SpiceLib
                 NEXTWD(rest, 255, word, 255, rest, 255);
                 NPARSI(word, 255, &bcnt, errmsg, 320, &errptr);
 
-                if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 25192 /* "Begin array error, could not parse the data count for array: #. Error: # File: #" */, 80);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &barr);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25192 /* "Begin array error, could not parse the data count for array: #. Error: # File: #" */, 80);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &barr);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -668,7 +668,7 @@ public unsafe partial class SpiceLib
                 inarr = 1;
                 arrcnt = arrcnt + 1;
             }
-            else if (IsEqual(word, 255, _text + 25280 /* ENDARR = "END_ARRAY" */, 9))
+            else if (IsEqual(word, 255, __text + 25280 /* ENDARR = "END_ARRAY" */, 9))
             {
                 //
                 // Get the array number.
@@ -676,14 +676,14 @@ public unsafe partial class SpiceLib
                 NEXTWD(rest, 255, word, 255, rest, 255);
                 NPARSI(word, 255, &earr, errmsg, 320, &errptr);
 
-                if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 25296 /* "End array error, could not parse array number. Error: # File: #" */, 63);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25296 /* "End array error, could not parse array number. Error: # File: #" */, 63);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -693,15 +693,15 @@ public unsafe partial class SpiceLib
                 NEXTWD(rest, 255, word, 255, rest, 255);
                 NPARSI(word, 255, &ecnt, errmsg, 320, &errptr);
 
-                if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 25360 /* "End array error, could not parse the data count for array: #. Error: # File: #" */, 78);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &earr);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25360 /* "End array error, could not parse the data count for array: #. Error: # File: #" */, 78);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &earr);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -711,13 +711,13 @@ public unsafe partial class SpiceLib
                 //
                 if (earr != barr)
                 {
-                    SETMSG(_text + 25440 /* "Data array number mismatch: Beginning number: #; Ending number: #. File: #" */, 74);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &barr);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &earr);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25440 /* "Data array number mismatch: Beginning number: #; Ending number: #. File: #" */, 74);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &barr);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &earr);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -727,13 +727,13 @@ public unsafe partial class SpiceLib
                 //
                 if (ecnt != bcnt)
                 {
-                    SETMSG(_text + 25520 /* "Data array count mismatch: Beginning count: #; Ending count: #. File: #" */, 71);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &bcnt);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &ecnt);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25520 /* "Data array count mismatch: Beginning count: #; Ending count: #. File: #" */, 71);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &bcnt);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &ecnt);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -744,7 +744,7 @@ public unsafe partial class SpiceLib
                 //
                 inarr = 0;
             }
-            else if (IsEqual(word, 255, _text + 25592 /* TOTARR = "TOTAL_ARRAYS" */, 12))
+            else if (IsEqual(word, 255, __text + 25592 /* TOTARR = "TOTAL_ARRAYS" */, 12))
             {
                 //
                 // We have the total arrays keyword to parse, so get
@@ -753,26 +753,26 @@ public unsafe partial class SpiceLib
                 NEXTWD(rest, 255, word, 255, rest, 255);
                 NPARSI(word, 255, &numarr, errmsg, 320, &errptr);
 
-                if (!IsEqual(errmsg, 320, _text + 488 /* " " */, 1))
+                if (!IsEqual(errmsg, 320, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 25608 /* "Array count error, could not parse the total number of arrays: #. File: #" */, 73);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, errmsg, 320);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25608 /* "Array count error, could not parse the total number of arrays: #. File: #" */, 73);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, errmsg, 320);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
                 if (arrcnt != numarr)
                 {
-                    SETMSG(_text + 25688 /* "The number of data arrays processed (#) was not equal to the number of data arrays placed in the DAF transfer file (#). File: #" */, 127);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &arrcnt);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &numarr);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25688 /* "The number of data arrays processed (#) was not equal to the number of data arrays placed in the DAF transfer file (#). File: #" */, 127);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &arrcnt);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &numarr);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -785,12 +785,12 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                SETMSG(_text + 25816 /* "Unknown keyword '#' encountered while processing the DAF transfer file #." */, 73);
-                _ERRCH_core(_text + 992 /* "#" */, 1, word, 255);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                SETMSG(__text + 25816 /* "Unknown keyword '#' encountered while processing the DAF transfer file #." */, 73);
+                _ERRCH_core(__text + 992 /* "#" */, 1, word, 255);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                 xfrlun_value = *xfrlun;
-                SIGERR(_text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
-                _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                SIGERR(__text + 25160 /* "SPICE(BADDAFTRANSFERFILE)" */, 25);
+                _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                 return;
             }
 
@@ -802,18 +802,18 @@ public unsafe partial class SpiceLib
             {
                 dtacnt = 0;
 
-                var _reader4 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
-                _reader4.Read(name, snmlen);
-                iostat = _reader4.End();
+                var __reader4 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+                __reader4.Read(name, snmlen);
+                iostat = __reader4.End();
 
                 if (iostat != 0)
                 {
-                    SETMSG(_text + 25896 /* "Error reading the array name from the DAF transfer file #. IOSTAT = #." */, 70);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                    SETMSG(__text + 25896 /* "Error reading the array name from the DAF transfer file #. IOSTAT = #." */, 70);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                     xfrlun_value = *xfrlun;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -825,7 +825,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -835,12 +835,12 @@ public unsafe partial class SpiceLib
                 // array are not known currently. They will be filled in when
                 // the array is actually written to the DAF file.
                 //
-                RDENCI(xfrlun, Arg(&_i1, ni - 2), isumry);
+                RDENCI(xfrlun, Arg(&__i1, ni - 2), isumry);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -856,7 +856,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
 
@@ -874,18 +874,18 @@ public unsafe partial class SpiceLib
                     // First, read in the count of encoded numbers in the
                     // current data block.
                     //
-                    var _reader5 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
-                    _reader5.Read(&numdta);
-                    iostat = _reader5.End();
+                    var __reader5 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+                    __reader5.Read(&numdta);
+                    iostat = __reader5.End();
 
                     if (iostat != 0)
                     {
-                        SETMSG(_text + 25968 /* "Error reading array data from the DAF transfer file #. IOSTAT = #." */, 66);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, xfrlun);
+                        SETMSG(__text + 25968 /* "Error reading array data from the DAF transfer file #. IOSTAT = #." */, 66);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, xfrlun);
                         xfrlun_value = *xfrlun;
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                        SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                        _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                        SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                        _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                         return;
                     }
 
@@ -916,7 +916,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                             return;
                         }
 
@@ -928,7 +928,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                            _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                             return;
                         }
 
@@ -964,7 +964,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+                    _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
                     return;
                 }
             }
@@ -975,7 +975,7 @@ public unsafe partial class SpiceLib
         //
         DAFCLS(&binhdl);
 
-        _CHKOUT_core(_text + 24840 /* "DAFTB" */, 5);
+        _CHKOUT_core(__text + 24840 /* "DAFTB" */, 5);
         return;
     }
 
@@ -983,14 +983,14 @@ public unsafe partial class SpiceLib
     private void _DAFTB_scoped(int* xfrlun, byte* binfil, int binfil_len)
     {
         // DAFTB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFTB_core(xfrlun, binfil, binfil_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

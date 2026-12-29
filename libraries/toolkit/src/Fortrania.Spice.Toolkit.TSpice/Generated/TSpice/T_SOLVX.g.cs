@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_SOLVX()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        _state_T_SOLVX = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16);
+        _state_T_SOLVX = __state;
+        return __state;
     }
 
     // $Procedure T_SOLVX ( Test utilities )
@@ -138,10 +138,10 @@ public unsafe partial class TSpiceMain
         // -&
 
 
-        byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 635384 /* "T_SOLVX" */, 7);
-        _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 635384 /* "T_SOLVX" */, 7);
+        byte* __text = _textBlock;
+        _SpiceLib.CHKIN(__text + 635384 /* "T_SOLVX" */, 7);
+        _SpiceLib.SIGERR(__text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 635384 /* "T_SOLVX" */, 7);
 
         return;
     }
@@ -153,12 +153,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_UDQLTX(delegate*<object, double*, double*, void> udfuncx, object udfuncx_target, double* et, int* in_con)
     {
-        byte* _state = _state_T_SOLVX;
-        if (_state == null)
+        byte* __state = _state_T_SOLVX;
+        if (__state == null)
         {
-            _state = _load_T_SOLVX();
+            __state = _load_T_SOLVX();
         }
-        double* crit = (double*)(_state + 0);
+        double* crit = (double*)(__state + 0);
         double x = 0;
         *in_con = 0;
 
@@ -189,12 +189,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZCRITSX(double* val)
     {
-        byte* _state = _state_T_SOLVX;
-        if (_state == null)
+        byte* __state = _state_T_SOLVX;
+        if (__state == null)
         {
-            _state = _load_T_SOLVX();
+            __state = _load_T_SOLVX();
         }
-        double* crit = (double*)(_state + 0);
+        double* crit = (double*)(__state + 0);
         *crit = *val;
 
         return;
@@ -205,12 +205,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZCRITGX(double* val)
     {
-        byte* _state = _state_T_SOLVX;
-        if (_state == null)
+        byte* __state = _state_T_SOLVX;
+        if (__state == null)
         {
-            _state = _load_T_SOLVX();
+            __state = _load_T_SOLVX();
         }
-        double* crit = (double*)(_state + 0);
+        double* crit = (double*)(__state + 0);
         *val = *crit;
 
         return;
@@ -221,12 +221,12 @@ public unsafe partial class TSpiceMain
     //
     public void T_REPUX(double* ivbeg, double* ivend, double* et)
     {
-        byte* _state = _state_T_SOLVX;
-        if (_state == null)
+        byte* __state = _state_T_SOLVX;
+        if (__state == null)
         {
-            _state = _load_T_SOLVX();
+            __state = _load_T_SOLVX();
         }
-        int* nrpt = (int*)(_state + 8);
+        int* nrpt = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nrpt_value = *nrpt;
 
@@ -245,12 +245,12 @@ public unsafe partial class TSpiceMain
     //
     public void ZZNRPTGX(int* nval)
     {
-        byte* _state = _state_T_SOLVX;
-        if (_state == null)
+        byte* __state = _state_T_SOLVX;
+        if (__state == null)
         {
-            _state = _load_T_SOLVX();
+            __state = _load_T_SOLVX();
         }
-        int* nrpt = (int*)(_state + 8);
+        int* nrpt = (int*)(__state + 8);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nrpt_value = *nrpt;
         *nval = nrpt_value;
@@ -262,12 +262,12 @@ public unsafe partial class TSpiceMain
 
     public void ZZRPTIX()
     {
-        byte* _state = _state_T_SOLVX;
-        if (_state == null)
+        byte* __state = _state_T_SOLVX;
+        if (__state == null)
         {
-            _state = _load_T_SOLVX();
+            __state = _load_T_SOLVX();
         }
-        int* nrpt = (int*)(_state + 8);
+        int* nrpt = (int*)(__state + 8);
         *nrpt = 0;
 
         return;

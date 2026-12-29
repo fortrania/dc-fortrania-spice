@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TWOVEC()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* seqnce = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* seqnce = (int*)(__state + 0);
         seqnce[0] = 1;
         seqnce[1] = 2;
         seqnce[2] = 3;
         seqnce[3] = 1;
         seqnce[4] = 2;
-        _state_TWOVEC = _state;
-        return _state;
+        _state_TWOVEC = __state;
+        return __state;
     }
 
     // $Procedure TWOVEC ( Two vectors defining an orthonormal frame )
@@ -259,24 +259,24 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TWOVEC;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TWOVEC;
+        if (__state == null)
         {
-            _state = _load_TWOVEC();
+            __state = _load_TWOVEC();
         }
-        int* seqnce = (int*)(_state + 0);
-        byte* _locals = _region.Start + 124728;
+        int* seqnce = (int*)(__state + 0);
+        byte* __locals = _region.Start + 124728;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[72];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[72];
+            __locals = __onStack;
         }
-        double* mtemp = (double*)_locals;
+        double* mtemp = (double*)__locals;
         int i1 = 0;
         int i2 = 0;
         int i3 = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int indexa_value = *indexa;
         int indexp_value = *indexp;
@@ -290,7 +290,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 146008 /* "TWOVEC" */, 6);
+            _CHKIN_core(__text + 146008 /* "TWOVEC" */, 6);
         }
 
         //
@@ -298,24 +298,24 @@ public unsafe partial class SpiceLib
         //
         if ((Math.Max(indexp_value, indexa_value) > 3) || (Math.Min(indexp_value, indexa_value) < 1))
         {
-            SETMSG(_text + 146016 /* "The definition indexes must lie in the range from 1 to 3.  The value of INDEXA was #. The value of INDEXP was #. " */, 113);
+            SETMSG(__text + 146016 /* "The definition indexes must lie in the range from 1 to 3.  The value of INDEXA was #. The value of INDEXP was #. " */, 113);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, indexa);
+            _ERRINT_core(__text + 992 /* "#" */, 1, indexa);
             indexa_value = *indexa;
-            _ERRINT_core(_text + 992 /* "#" */, 1, indexp);
+            _ERRINT_core(__text + 992 /* "#" */, 1, indexp);
             indexp_value = *indexp;
-            SIGERR(_text + 146136 /* "SPICE(BADINDEX)" */, 15);
-            _CHKOUT_core(_text + 146008 /* "TWOVEC" */, 6);
+            SIGERR(__text + 146136 /* "SPICE(BADINDEX)" */, 15);
+            _CHKOUT_core(__text + 146008 /* "TWOVEC" */, 6);
             return;
         }
         else if (indexa_value == indexp_value)
         {
-            SETMSG(_text + 146152 /* "The values of INDEXA and INDEXP were the same, namely #.  They are required to be different." */, 92);
+            SETMSG(__text + 146152 /* "The values of INDEXA and INDEXP were the same, namely #.  They are required to be different." */, 92);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, indexa);
+            _ERRINT_core(__text + 992 /* "#" */, 1, indexa);
             indexa_value = *indexa;
-            SIGERR(_text + 146248 /* "SPICE(UNDEFINEDFRAME)" */, 21);
-            _CHKOUT_core(_text + 146008 /* "TWOVEC" */, 6);
+            SIGERR(__text + 146248 /* "SPICE(UNDEFINEDFRAME)" */, 21);
+            _CHKOUT_core(__text + 146008 /* "TWOVEC" */, 6);
             return;
         }
 
@@ -360,17 +360,17 @@ public unsafe partial class SpiceLib
         //
         if ((mout[i2 * 3 - 3] == 0.0) && (mout[i2 * 3 - 2] == 0.0) && (mout[i2 * 3 - 1] == 0.0))
         {
-            SETMSG(_text + 146272 /* "The input vectors AXDEF and PLNDEF are linearly dependent." */, 58);
-            SIGERR(_text + 146336 /* "SPICE(DEPENDENTVECTORS)" */, 23);
+            SETMSG(__text + 146272 /* "The input vectors AXDEF and PLNDEF are linearly dependent." */, 58);
+            SIGERR(__text + 146336 /* "SPICE(DEPENDENTVECTORS)" */, 23);
         }
 
         //
         // Transpose MOUT.
         //
         XPOSE(mout, mtemp);
-        MOVED(mtemp, Arg(&_i1, 9), mout);
+        MOVED(mtemp, Arg(&__i1, 9), mout);
 
-        _CHKOUT_core(_text + 146008 /* "TWOVEC" */, 6);
+        _CHKOUT_core(__text + 146008 /* "TWOVEC" */, 6);
         return;
     }
 
@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
     private void _TWOVEC_scoped(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
     {
         // TWOVEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TWOVEC_core(axdef, indexa, plndef, indexp, mout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

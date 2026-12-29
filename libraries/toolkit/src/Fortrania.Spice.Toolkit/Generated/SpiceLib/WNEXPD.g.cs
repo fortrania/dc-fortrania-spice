@@ -202,12 +202,12 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int gone = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double left_value = *left;
         double right_value = *right;
@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 148560 /* "WNEXPD" */, 6);
+            CHKIN(__text + 148560 /* "WNEXPD" */, 6);
         }
 
         //
@@ -237,8 +237,8 @@ public unsafe partial class SpiceLib
         //
         gone = 0;
 
-        int _last1 = card;
-        for (i = 1; i <= _last1; i += 2)
+        int __last1 = card;
+        for (i = 1; i <= __last1; i += 2)
         {
             window[i - gone + 5] = window[i + 5] - left_value;
             window[i - gone + 1 + 5] = window[i + 1 + 5] + right_value;
@@ -258,8 +258,8 @@ public unsafe partial class SpiceLib
 
         if (card == 0)
         {
-            SCARDD(Arg(&_i1, 0), window);
-            CHKOUT(_text + 148560 /* "WNEXPD" */, 6);
+            SCARDD(Arg(&__i1, 0), window);
+            CHKOUT(__text + 148560 /* "WNEXPD" */, 6);
             return;
         }
 
@@ -293,7 +293,7 @@ public unsafe partial class SpiceLib
         window[i + 5] = window[j + 5];
         SCARDD(&i, window);
 
-        CHKOUT(_text + 148560 /* "WNEXPD" */, 6);
+        CHKOUT(__text + 148560 /* "WNEXPD" */, 6);
         return;
     }
 }

@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EKPSEL()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(16);
-        byte* chrtyp = _state + 0;
-        Assign(chrtyp, 4, _text + 50048 /* "CHR" */, 3);
-        Assign(chrtyp + 4, 4, _text + 50056 /* "DP" */, 2);
-        Assign(chrtyp + 8, 4, _text + 50064 /* "INT" */, 3);
-        Assign(chrtyp + 12, 4, _text + 18352 /* "TIME" */, 4);
-        _state_EKPSEL = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(16);
+        byte* chrtyp = __state + 0;
+        Assign(chrtyp, 4, __text + 50048 /* "CHR" */, 3);
+        Assign(chrtyp + 4, 4, __text + 50056 /* "DP" */, 2);
+        Assign(chrtyp + 8, 4, __text + 50064 /* "INT" */, 3);
+        Assign(chrtyp + 12, 4, __text + 18352 /* "TIME" */, 4);
+        _state_EKPSEL = __state;
+        return __state;
     }
 
     // $Procedure EKPSEL ( EK, parse SELECT clause )
@@ -638,40 +638,40 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eqimin = 27869;
         const int maxqnm = 100;
-        byte* _state = _state_EKPSEL;
-        if (_state == null)
+        byte* __state = _state_EKPSEL;
+        if (__state == null)
         {
-            _state = _load_EKPSEL();
+            __state = _load_EKPSEL();
         }
-        byte* chrtyp = _state + 0;
-        byte* _locals = _region.Start;
+        byte* chrtyp = __state + 0;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2984];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2984];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2984;
+        byte* __large = _region.Start + 2984;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[111504];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[111504];
+            __large = __largeOnStack;
         }
-        byte* aka = _locals + 824;
-        byte* column = _locals + 888;
-        byte* eqryc = _locals + 920;
-        byte* qtab = _locals + 2920;
-        double* eqryd = (double*)_locals;
-        int* attdsc = (int*)(_locals + 800);
+        byte* aka = __locals + 824;
+        byte* column = __locals + 888;
+        byte* eqryc = __locals + 920;
+        byte* qtab = __locals + 2920;
+        double* eqryd = (double*)__locals;
+        int* attdsc = (int*)(__locals + 800);
         int colidx = 0;
-        int* eqryi = (int*)_large;
+        int* eqryi = (int*)__large;
         int errptr = 0;
         int i = 0;
         int tabidx = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -682,13 +682,13 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 50072 /* "EKPSEL" */, 6);
+            _CHKIN_core(__text + 50072 /* "EKPSEL" */, 6);
         }
 
         //
         // Initialize the encoded query each time, for safety.
         //
-        ZZEKQINI(Arg(&_i1, eqimin), Arg(&_i2, maxqnm), eqryi, eqryc, 2000, eqryd);
+        ZZEKQINI(Arg(&__i1, eqimin), Arg(&__i2, maxqnm), eqryi, eqryc, 2000, eqryd);
 
         //
         // Encode the input query.
@@ -697,7 +697,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 50072 /* "EKPSEL" */, 6);
+            _CHKOUT_core(__text + 50072 /* "EKPSEL" */, 6);
             return;
         }
 
@@ -705,10 +705,10 @@ public unsafe partial class SpiceLib
         // Look up the number of SELECT columns.  For each column, look up
         // the parent table, the alias, and the column's name.
         //
-        ZZEKREQI(eqryi, _text + 50080 /* "NUM_SELECT_COLS" */, 15, n);
+        ZZEKREQI(eqryi, __text + 50080 /* "NUM_SELECT_COLS" */, 15, n);
 
-        int _last1 = *n;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *n;
+        for (i = 1; i <= __last1; i += 1)
         {
             ZZEKQSEL(eqryi, eqryc, 2000, &i, &xbegs[i - 1], &xends[i - 1], qtab, 64, &tabidx, cols + (i - 1) * cols_len, cols_len, &colidx);
 
@@ -720,7 +720,7 @@ public unsafe partial class SpiceLib
             //
             // Currently, every expression is a column.
             //
-            Assign(xclass + (i - 1) * xclass_len, xclass_len, _text + 50096 /* "COL" */, 3);
+            Assign(xclass + (i - 1) * xclass_len, xclass_len, __text + 50096 /* "COL" */, 3);
 
             //
             // Look up the data type of the column.
@@ -730,7 +730,7 @@ public unsafe partial class SpiceLib
             Assign(xtypes + (i - 1) * xtypes_len, xtypes_len, chrtyp + (attdsc[1] - 1) * 4, 4);
         }
 
-        _CHKOUT_core(_text + 50072 /* "EKPSEL" */, 6);
+        _CHKOUT_core(__text + 50072 /* "EKPSEL" */, 6);
         return;
     }
 
@@ -738,14 +738,14 @@ public unsafe partial class SpiceLib
     private void _EKPSEL_scoped(byte* query, int query_len, int* n, int* xbegs, int* xends, byte* xtypes, int xtypes_len, byte* xclass, int xclass_len, byte* tabs, int tabs_len, byte* cols, int cols_len, int* error, byte* errmsg, int errmsg_len)
     {
         // EKPSEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKPSEL_core(query, query_len, n, xbegs, xends, xtypes, xtypes_len, xclass, xclass_len, tabs, tabs_len, cols, cols_len, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

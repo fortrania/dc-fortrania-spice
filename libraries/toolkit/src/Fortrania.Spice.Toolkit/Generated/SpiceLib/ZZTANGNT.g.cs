@@ -396,7 +396,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int pnmbrl = 2;
         const int lmbcrv = 0;
         const double margin = 1E-12;
@@ -407,20 +407,20 @@ public unsafe partial class SpiceLib
         double maxrad = 0;
         double mindst = 0;
         double r = 0;
-        byte* _locals = _region.Start + 16880;
+        byte* __locals = _region.Start + 16880;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        double* refvec = (double*)_locals;
+        double* refvec = (double*)__locals;
         int i = 0;
         int n = 0;
         int cstep = 0;
-        int* endflg = (int*)(_locals + 24);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int* endflg = (int*)(__locals + 24);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int curve_value = *curve;
         double srcrad_value = *srcrad;
@@ -429,12 +429,12 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 248184 /* "ZZTANGNT" */, 8);
+        _CHKIN_core(__text + 248184 /* "ZZTANGNT" */, 8);
 
         //
         // Empty the result window.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // Rotate the plane definition vector by pi about AXIS if
@@ -442,7 +442,7 @@ public unsafe partial class SpiceLib
         //
         if (curve_value == pnmbrl)
         {
-            _VROTV_core(plnvec, axis, Arg(&_d1, PI()), refvec);
+            _VROTV_core(plnvec, axis, Arg(&__d1, PI()), refvec);
         }
         else
         {
@@ -474,16 +474,16 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+            _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
             return;
         }
 
         if (maxrad <= 0.0)
         {
-            SETMSG(_text + 248200 /* "Target maximum radius # is non-positive." */, 40);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &maxrad);
-            SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-            _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+            SETMSG(__text + 248200 /* "Target maximum radius # is non-positive." */, 40);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &maxrad);
+            SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+            _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
             return;
         }
 
@@ -507,12 +507,12 @@ public unsafe partial class SpiceLib
 
             if (r > mindst)
             {
-                start = PI() - DASINE(Arg(&_d1, maxrad / r), Arg(&_d2, margin));
+                start = PI() - DASINE(Arg(&__d1, maxrad / r), Arg(&__d2, margin));
             }
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                 return;
             }
 
@@ -528,11 +528,11 @@ public unsafe partial class SpiceLib
             //
             if (srcrad_value <= 0.0)
             {
-                SETMSG(_text + 248248 /* "Source radius # is non-positive." */, 32);
-                _ERRDP_core(_text + 992 /* "#" */, 1, srcrad);
+                SETMSG(__text + 248248 /* "Source radius # is non-positive." */, 32);
+                _ERRDP_core(__text + 992 /* "#" */, 1, srcrad);
                 srcrad_value = *srcrad;
-                SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-                _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+                _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                 return;
             }
 
@@ -544,13 +544,13 @@ public unsafe partial class SpiceLib
 
             if ((srcrad_value + maxrad) > r)
             {
-                SETMSG(_text + 248288 /* "Source radius # and target maximum radius # sum to #; distance between source and target centers is #. Source and target are too close together." */, 144);
-                _ERRDP_core(_text + 992 /* "#" */, 1, srcrad);
+                SETMSG(__text + 248288 /* "Source radius # and target maximum radius # sum to #; distance between source and target centers is #. Source and target are too close together." */, 144);
+                _ERRDP_core(__text + 992 /* "#" */, 1, srcrad);
                 srcrad_value = *srcrad;
-                _ERRDP_core(_text + 992 /* "#" */, 1, &maxrad);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &r);
-                SIGERR(_text + 177456 /* "SPICE(OBJECTSTOOCLOSE)" */, 22);
-                _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &maxrad);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &r);
+                SIGERR(__text + 177456 /* "SPICE(OBJECTSTOOCLOSE)" */, 22);
+                _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                 return;
             }
 
@@ -573,22 +573,22 @@ public unsafe partial class SpiceLib
                 // The following equation is valid regardless of whether
                 // or not SRCRAD > MAXRAD.
                 //
-                start = PI() + DASINE(Arg(&_d1, (srcrad_value - maxrad) / r), Arg(&_d2, margin));
+                start = PI() + DASINE(Arg(&__d1, (srcrad_value - maxrad) / r), Arg(&__d2, margin));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                    _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                     return;
                 }
 
                 //
                 // Set the final ray-axis separation.
                 //
-                finish = PI() + DASINE(Arg(&_d1, srcrad_value / r), Arg(&_d2, margin));
+                finish = PI() + DASINE(Arg(&__d1, srcrad_value / r), Arg(&__d2, margin));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                    _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                     return;
                 }
             }
@@ -616,32 +616,32 @@ public unsafe partial class SpiceLib
                 //
                 alpha = srcrad_value / (srcrad_value + maxrad);
 
-                start = PI() - DASINE(Arg(&_d1, srcrad_value / (alpha * r)), Arg(&_d2, margin));
+                start = PI() - DASINE(Arg(&__d1, srcrad_value / (alpha * r)), Arg(&__d2, margin));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                    _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                     return;
                 }
 
                 //
                 // We stop looking when the ray intersects the target center.
                 //
-                finish = PI() - DASINE(Arg(&_d1, srcrad_value / r), Arg(&_d2, margin));
+                finish = PI() - DASINE(Arg(&__d1, srcrad_value / r), Arg(&__d2, margin));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                    _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                     return;
                 }
             }
             else
             {
-                SETMSG(_text + 248440 /* "Input curve code # was not recognized." */, 38);
-                _ERRINT_core(_text + 992 /* "#" */, 1, curve);
+                SETMSG(__text + 248440 /* "Input curve code # was not recognized." */, 38);
+                _ERRINT_core(__text + 992 /* "#" */, 1, curve);
                 curve_value = *curve;
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
                 return;
             }
         }
@@ -660,7 +660,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+            _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
             return;
         }
 
@@ -676,15 +676,15 @@ public unsafe partial class SpiceLib
             {
                 n = CARDD(result);
 
-                int _last1 = n;
-                for (i = 2; i <= _last1; i += 1)
+                int __last1 = n;
+                for (i = 2; i <= __last1; i += 1)
                 {
                     result[i - 1 + 5] = result[i + 5];
 
                     VEQU(&points[i * 3 - 3], &points[(i - 1) * 3 - 3]);
                 }
 
-                SCARDD(Arg(&_i1, n - 1), result);
+                SCARDD(Arg(&__i1, n - 1), result);
             }
         }
 
@@ -699,11 +699,11 @@ public unsafe partial class SpiceLib
         {
             if ((result[n + 5] == finish) && (!(endflg[1] != 0)))
             {
-                SCARDD(Arg(&_i1, n - 1), result);
+                SCARDD(Arg(&__i1, n - 1), result);
             }
         }
 
-        _CHKOUT_core(_text + 248184 /* "ZZTANGNT" */, 8);
+        _CHKOUT_core(__text + 248184 /* "ZZTANGNT" */, 8);
         return;
     }
 
@@ -711,14 +711,14 @@ public unsafe partial class SpiceLib
     private void _ZZTANGNT_scoped(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
         // ZZTANGNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTANGNT_core(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

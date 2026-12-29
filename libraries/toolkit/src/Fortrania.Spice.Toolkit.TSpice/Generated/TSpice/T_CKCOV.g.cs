@@ -642,34 +642,34 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* arch = _locals + 96;
-        byte* kertyp = _locals + 176;
-        double* dc = (double*)_locals;
-        double* dctol = (double*)(_locals + 16);
-        double* descr = (double*)(_locals + 32);
+        byte* arch = __locals + 96;
+        byte* kertyp = __locals + 176;
+        double* dc = (double*)__locals;
+        double* dctol = (double*)(__locals + 16);
+        double* descr = (double*)(__locals + 32);
         double et = 0;
         int clkid = 0;
         int dtype = 0;
         int handle = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 72);
+        int* ic = (int*)(__locals + 72);
         int segbeg = 0;
         int segend = 0;
         int avok = 0;
         int found = 0;
         int istdb = 0;
         int seglvl = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int idcode_value = *idcode;
         int needav_value = *needav;
@@ -683,18 +683,18 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 630272 /* "T_CKCOV" */, 7);
+        _SpiceLib.CHKIN(__text + 630272 /* "T_CKCOV" */, 7);
 
         //
         // Check tolerance value.
         //
         if (tol_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 630280 /* "Tolerance must be non-negative; actual value was #." */, 51);
-            _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, tol);
+            _SpiceLib.SETMSG(__text + 630280 /* "Tolerance must be non-negative; actual value was #." */, 51);
+            _SpiceLib.ERRDP(__text + 1000 /* "#" */, 1, tol);
             tol_value = *tol;
-            _SpiceLib.SIGERR(_text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+            _SpiceLib.SIGERR(__text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -702,19 +702,19 @@ public unsafe partial class TSpiceMain
         // Use a logical flag to indicate whether this is a segment-level
         // coverage description.
         //
-        seglvl = _SpiceLib.EQSTR(level, level_len, _text + 96192 /* KWSEG = "SEGMENT" */, 7) ? 1 : 0;
+        seglvl = _SpiceLib.EQSTR(level, level_len, __text + 96192 /* KWSEG = "SEGMENT" */, 7) ? 1 : 0;
 
         //
         // Check coverage level keyword.
         //
-        if (!(seglvl != 0 || _SpiceLib.EQSTR(level, level_len, _text + 96648 /* KWINTV = "INTERVAL" */, 8)))
+        if (!(seglvl != 0 || _SpiceLib.EQSTR(level, level_len, __text + 96648 /* KWINTV = "INTERVAL" */, 8)))
         {
-            _SpiceLib.SETMSG(_text + 630336 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96192 /* KWSEG = "SEGMENT" */, 7);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96648 /* KWINTV = "INTERVAL" */, 8);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, level, level_len);
-            _SpiceLib.SIGERR(_text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+            _SpiceLib.SETMSG(__text + 630336 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, __text + 96192 /* KWSEG = "SEGMENT" */, 7);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, __text + 96648 /* KWINTV = "INTERVAL" */, 8);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, level, level_len);
+            _SpiceLib.SIGERR(__text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
+            _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -723,50 +723,50 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.GETFAT(ck, ck_len, arch, 80, kertyp, 80);
 
-        if (IsEqual(arch, 80, _text + 630400 /* "XFR" */, 3))
+        if (IsEqual(arch, 80, __text + 630400 /* "XFR" */, 3))
         {
-            _SpiceLib.SETMSG(_text + 630408 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  If the input file is an CK file in transfer format, run TOBIN on the file to convert it to binary format." */, 205);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, ck, ck_len);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, arch, 80);
-            _SpiceLib.SIGERR(_text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20);
-            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+            _SpiceLib.SETMSG(__text + 630408 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  If the input file is an CK file in transfer format, run TOBIN on the file to convert it to binary format." */, 205);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, ck, ck_len);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, arch, 80);
+            _SpiceLib.SIGERR(__text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20);
+            _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
-        else if (!IsEqual(arch, 80, _text + 114992 /* "DAF" */, 3))
+        else if (!IsEqual(arch, 80, __text + 114992 /* "DAF" */, 3))
         {
-            _SpiceLib.SETMSG(_text + 630616 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  Binary CK files have DAF architecture.  If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 340);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, ck, ck_len);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, arch, 80);
-            _SpiceLib.SIGERR(_text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+            _SpiceLib.SETMSG(__text + 630616 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  Binary CK files have DAF architecture.  If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 340);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, ck, ck_len);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, arch, 80);
+            _SpiceLib.SIGERR(__text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
-        else if (!IsEqual(kertyp, 80, _text + 88960 /* "CK" */, 2))
+        else if (!IsEqual(kertyp, 80, __text + 88960 /* "CK" */, 2))
         {
-            _SpiceLib.SETMSG(_text + 630960 /* "Input file # has file type #. The file must be a binary CK file to be readable by this routine. If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 296);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, ck, ck_len);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, kertyp, 80);
-            _SpiceLib.SIGERR(_text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+            _SpiceLib.SETMSG(__text + 630960 /* "Input file # has file type #. The file must be a binary CK file to be readable by this routine. If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 296);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, ck, ck_len);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, kertyp, 80);
+            _SpiceLib.SIGERR(__text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
         //
         // Set a logical flag indicating whether the time system is SCLK.
         //
-        istdb = _SpiceLib.EQSTR(timsys, timsys_len, _text + 96480 /* "TDB" */, 3) ? 1 : 0;
+        istdb = _SpiceLib.EQSTR(timsys, timsys_len, __text + 96480 /* "TDB" */, 3) ? 1 : 0;
 
         //
         // Check time system.
         //
         if (!(istdb != 0))
         {
-            if (!_SpiceLib.EQSTR(timsys, timsys_len, _text + 1584 /* "SCLK" */, 4))
+            if (!_SpiceLib.EQSTR(timsys, timsys_len, __text + 1584 /* "SCLK" */, 4))
             {
-                _SpiceLib.SETMSG(_text + 631264 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, timsys, timsys_len);
-                _SpiceLib.SIGERR(_text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+                _SpiceLib.SETMSG(__text + 631264 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, timsys, timsys_len);
+                _SpiceLib.SIGERR(__text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
                 return;
             }
         }
@@ -777,12 +777,12 @@ public unsafe partial class TSpiceMain
         //
         if (istdb != 0)
         {
-            _SpiceLib.CKMETA(idcode, _text + 1584 /* "SCLK" */, 4, &clkid);
+            _SpiceLib.CKMETA(idcode, __text + 1584 /* "SCLK" */, 4, &clkid);
             idcode_value = *idcode;
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+                _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
                 return;
             }
         }
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -828,7 +828,7 @@ public unsafe partial class TSpiceMain
             // Fetch and unpack the segment descriptor.
             //
             _SpiceLib.DAFGS(descr);
-            _SpiceLib.DAFUS(descr, Arg(&_i1, nd), Arg(&_i2, ni), dc, ic);
+            _SpiceLib.DAFUS(descr, Arg(&__i1, nd), Arg(&__i2, ni), dc, ic);
 
             //
             // Let AVOK indicate whether the segment satisfies the
@@ -919,10 +919,10 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 631328 /* "Supported CK data types are 1, 2, 3, 4, 5.  Data type of segment: #. This problem may indicate that you need to update your SPICE Toolkit." */, 138);
-                        _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &dtype);
-                        _SpiceLib.SIGERR(_text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+                        _SpiceLib.SETMSG(__text + 631328 /* "Supported CK data types are 1, 2, 3, 4, 5.  Data type of segment: #. This problem may indicate that you need to update your SPICE Toolkit." */, 138);
+                        _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &dtype);
+                        _SpiceLib.SIGERR(__text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
+                        _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
                         return;
                     }
                 }
@@ -932,7 +932,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+                _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
                 return;
             }
         }
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DAFCLS(&handle);
 
-        _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
+        _SpiceLib.CHKOUT(__text + 630272 /* "T_CKCOV" */, 7);
         return;
     }
 
@@ -954,14 +954,14 @@ public unsafe partial class TSpiceMain
     private void _T_CKCOV_scoped(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
         // T_CKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CKCOV_core(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

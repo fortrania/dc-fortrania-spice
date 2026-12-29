@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDASGRD()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
         first[0] = 1;
-        _state_ZZDASGRD = _state;
-        return _state;
+        _state_ZZDASGRD = __state;
+        return __state;
     }
 
     // $Procedure ZZDASGRD ( DAS, get record, double precision )
@@ -202,30 +202,30 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwd = 128;
-        byte* _state = _state_ZZDASGRD;
-        if (_state == null)
+        byte* __state = _state_ZZDASGRD;
+        if (__state == null)
         {
-            _state = _load_ZZDASGRD();
+            __state = _load_ZZDASGRD();
         }
-        int* intbff = (int*)(_state + 0);
-        int* natbff = (int*)(_state + 4);
-        int* first = (int*)(_state + 8);
-        byte* _locals = _region.Start + 140280;
+        int* intbff = (int*)(__state + 0);
+        int* natbff = (int*)(__state + 4);
+        int* first = (int*)(__state + 8);
+        byte* __locals = _region.Start + 140280;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1280];
+            __locals = __onStack;
         }
-        byte* chrrec = _locals;
-        byte* fname = _locals + 1024;
+        byte* chrrec = __locals;
+        byte* fname = __locals + 1024;
         int intamh = 0;
         int intarc = 0;
         int iostat = 0;
         int unit = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (RETURN())
@@ -234,7 +234,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 157448 /* "ZZDASGRD" */, 8);
+        _CHKIN_core(__text + 157448 /* "ZZDASGRD" */, 8);
 
         if (first_value != 0)
         {
@@ -245,7 +245,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 157448 /* "ZZDASGRD" */, 8);
+                _CHKOUT_core(__text + 157448 /* "ZZDASGRD" */, 8);
                 *first = first_value;
                 return;
             }
@@ -256,7 +256,7 @@ public unsafe partial class SpiceLib
         //
         // Get a logical unit for this file.
         //
-        _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+        _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
         //
         // Get the binary file format of the file designated by HANDLE.
@@ -265,17 +265,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 157448 /* "ZZDASGRD" */, 8);
+            _CHKOUT_core(__text + 157448 /* "ZZDASGRD" */, 8);
             *first = first_value;
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 157464 /* "Unable to locate file associated with HANDLE, #. The most likely cause of this is the file that you are trying to read has been closed." */, 135);
-            _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 157288 /* "SPICE(HANDLENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 157448 /* "ZZDASGRD" */, 8);
+            SETMSG(__text + 157464 /* "Unable to locate file associated with HANDLE, #. The most likely cause of this is the file that you are trying to read has been closed." */, 135);
+            _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 157288 /* "SPICE(HANDLENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 157448 /* "ZZDASGRD" */, 8);
             *first = first_value;
             return;
         }
@@ -285,18 +285,18 @@ public unsafe partial class SpiceLib
             //
             // The file has native format.
             //
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDASGRD.Value, unit, record: *recno);
-            _reader1.Read(record, 1024, 8);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDASGRD.Value, unit, record: *recno);
+            __reader1.Read(record, 1024, 8);
+            iostat = __reader1.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 157600 /* "Could not read DAS d.p. record. File = # Record number = #. IOSTAT = #." */, 71);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-                _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
-                _CHKOUT_core(_text + 157448 /* "ZZDASGRD" */, 8);
+                SETMSG(__text + 157600 /* "Could not read DAS d.p. record. File = # Record number = #. IOSTAT = #." */, 71);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+                _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
+                _CHKOUT_core(__text + 157448 /* "ZZDASGRD" */, 8);
                 *first = first_value;
                 return;
             }
@@ -307,18 +307,18 @@ public unsafe partial class SpiceLib
             // Read the record as a character string, then translate it
             // to an array of d.p. numbers.
             //
-            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDASGRD.Value, unit, record: *recno);
-            _reader2.Read(chrrec, 1024, 1);
-            iostat = _reader2.End();
+            var __reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDASGRD.Value, unit, record: *recno);
+            __reader2.Read(chrrec, 1024, 1);
+            iostat = __reader2.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 157672 /* "Could not read non-native DAS d.p. record into character array. File = # Record number = #. IOSTAT = #." */, 103);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-                _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
-                _CHKOUT_core(_text + 157448 /* "ZZDASGRD" */, 8);
+                SETMSG(__text + 157672 /* "Could not read non-native DAS d.p. record into character array. File = # Record number = #. IOSTAT = #." */, 103);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+                _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
+                _CHKOUT_core(__text + 157448 /* "ZZDASGRD" */, 8);
                 *first = first_value;
                 return;
             }
@@ -326,7 +326,7 @@ public unsafe partial class SpiceLib
             //
             // Translate the character record to double precision type.
             //
-            _ZZXLATED_core(intbff, chrrec, 1024, Arg(&_i1, nwd), record);
+            _ZZXLATED_core(intbff, chrrec, 1024, Arg(&__i1, nwd), record);
 
             //
             // We don't test FAILED here because the routine
@@ -334,7 +334,7 @@ public unsafe partial class SpiceLib
             //
         }
 
-        _CHKOUT_core(_text + 157448 /* "ZZDASGRD" */, 8);
+        _CHKOUT_core(__text + 157448 /* "ZZDASGRD" */, 8);
         *first = first_value;
         return;
     }
@@ -343,14 +343,14 @@ public unsafe partial class SpiceLib
     private void _ZZDASGRD_scoped(int* handle, int* recno, double* record)
     {
         // ZZDASGRD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDASGRD_core(handle, recno, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

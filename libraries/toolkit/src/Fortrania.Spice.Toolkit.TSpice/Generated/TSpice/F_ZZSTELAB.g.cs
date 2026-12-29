@@ -199,44 +199,44 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsamp = 15;
         const int ncases = 20;
         const double numlim = 1E-06;
         const double medium = 1E-10;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[704];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[704];
+            __locals = __onStack;
         }
-        byte* title = _locals + 624;
-        double* acc = (double*)_locals;
-        double* angles = (double*)(_locals + 24);
-        double* dpcor2 = (double*)(_locals + 144);
-        double* dpcorr = (double*)(_locals + 168);
-        double* e1 = (double*)(_locals + 192);
-        double* e2 = (double*)(_locals + 216);
-        double* e3 = (double*)(_locals + 240);
-        double* pcorr = (double*)(_locals + 264);
-        double* pcorr2 = (double*)(_locals + 288);
-        double* pobs = (double*)(_locals + 312);
-        double* pobs0 = (double*)(_locals + 336);
-        double* ptarg = (double*)(_locals + 360);
-        double* ptarg0 = (double*)(_locals + 384);
+        byte* title = __locals + 624;
+        double* acc = (double*)__locals;
+        double* angles = (double*)(__locals + 24);
+        double* dpcor2 = (double*)(__locals + 144);
+        double* dpcorr = (double*)(__locals + 168);
+        double* e1 = (double*)(__locals + 192);
+        double* e2 = (double*)(__locals + 216);
+        double* e3 = (double*)(__locals + 240);
+        double* pcorr = (double*)(__locals + 264);
+        double* pcorr2 = (double*)(__locals + 288);
+        double* pobs = (double*)(__locals + 312);
+        double* pobs0 = (double*)(__locals + 336);
+        double* ptarg = (double*)(__locals + 360);
+        double* ptarg0 = (double*)(__locals + 384);
         double r = 0;
-        double* rmat = (double*)(_locals + 408);
+        double* rmat = (double*)(__locals + 408);
         double s = 0;
         double sep = 0;
-        double* starg = (double*)(_locals + 480);
+        double* starg = (double*)(__locals + 480);
         double t = 0;
         double t0 = 0;
         double tau = 0;
         double tdelta = 0;
-        double* upobs = (double*)(_locals + 528);
-        double* uvobs0 = (double*)(_locals + 552);
-        double* vobs = (double*)(_locals + 576);
-        double* vtarg = (double*)(_locals + 600);
+        double* upobs = (double*)(__locals + 528);
+        double* uvobs0 = (double*)(__locals + 552);
+        double* vobs = (double*)(__locals + 576);
+        double* vtarg = (double*)(__locals + 600);
         double w = 0;
         int cn = 0;
         int i = 0;
@@ -244,23 +244,23 @@ public unsafe partial class TSpiceMain
         int sn = 0;
         int rm = 0;
         int xmit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 590128 /* "F_ZZSTELAB" */, 10);
+        _TestUtil.TOPEN(__text + 590128 /* "F_ZZSTELAB" */, 10);
 
         //
         // We're going to do all of our work in a reference frame that's
         // not aligned with the standard basis. The basis vectors of our
         // working frame will be called E1, E2, and E3.
         //
-        _SpiceLib.EUL2M(Arg(&_d1, 0.2), Arg(&_d2, -0.3), Arg(&_d3, 0.4), Arg(&_i1, 1), Arg(&_i2, 2), Arg(&_i3, 3), rmat);
+        _SpiceLib.EUL2M(Arg(&__d1, 0.2), Arg(&__d2, -0.3), Arg(&__d3, 0.4), Arg(&__i1, 1), Arg(&__i2, 2), Arg(&__i3, 3), rmat);
 
         _SpiceLib.VEQU(&rmat[0], e1);
         _SpiceLib.VEQU(&rmat[3], e2);
@@ -325,13 +325,13 @@ public unsafe partial class TSpiceMain
         //
         // Compute the observer and target positions at T0.
         //
-        _SpiceLib.VLCOM(Arg(&_d1, r / 2.0), e1, Arg(&_d2, r * Math.Sqrt(3.0) / 2.0), e2, pobs0);
+        _SpiceLib.VLCOM(Arg(&__d1, r / 2.0), e1, Arg(&__d2, r * Math.Sqrt(3.0) / 2.0), e2, pobs0);
 
-        _SpiceLib.VLCOM(Arg(&_d1, -(r * Math.Sqrt(3.0) / 2.0)), e1, Arg(&_d2, r / 2.0), e2, vobs);
+        _SpiceLib.VLCOM(Arg(&__d1, -(r * Math.Sqrt(3.0) / 2.0)), e1, Arg(&__d2, r / 2.0), e2, vobs);
 
         _SpiceLib.VHAT(vobs, uvobs0);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), pobs0, Arg(&_d2, 2 * r), uvobs0, ptarg0);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), pobs0, Arg(&__d2, 2 * r), uvobs0, ptarg0);
 
         //
         // For all of our test cases, we'll choose times such that the
@@ -372,7 +372,7 @@ public unsafe partial class TSpiceMain
                 s = -1.0;
             }
 
-            _SpiceLib.RMAINI(&cn, Arg(&_i1, ncases / 2), &q, &rm);
+            _SpiceLib.RMAINI(&cn, Arg(&__i1, ncases / 2), &q, &rm);
 
             //
             // For odd values of RM, we change the target's velocity.
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
                 // Set the target's velocity to zero. The target rests at
                 // PTARG0.
                 //
-                _SpiceLib.CLEARD(Arg(&_i1, 3), vtarg);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), vtarg);
             }
             else if (rm == 3)
             {
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.VHAT(ptarg0, upobs);
 
-                _SpiceLib.VSCL(Arg(&_d1, 30.0), upobs, vtarg);
+                _SpiceLib.VSCL(Arg(&__d1, 30.0), upobs, vtarg);
             }
             else if (rm == 5)
             {
@@ -413,7 +413,7 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.VHAT(ptarg0, upobs);
 
-                _SpiceLib.VSCL(Arg(&_d1, -30.0), upobs, vtarg);
+                _SpiceLib.VSCL(Arg(&__d1, -30.0), upobs, vtarg);
             }
             else if (rm == 7)
             {
@@ -422,7 +422,7 @@ public unsafe partial class TSpiceMain
                 // parallel to the observer's velocity vector (relative
                 // to the origin) at T0.
                 //
-                _SpiceLib.VSCL(Arg(&_d1, 30.0), uvobs0, vtarg);
+                _SpiceLib.VSCL(Arg(&__d1, 30.0), uvobs0, vtarg);
             }
             else if (rm == 9)
             {
@@ -431,7 +431,7 @@ public unsafe partial class TSpiceMain
                 // anti-parallel to the observer's velocity vector (relative
                 // to the origin) at T0.
                 //
-                _SpiceLib.VSCL(Arg(&_d1, -30.0), uvobs0, vtarg);
+                _SpiceLib.VSCL(Arg(&__d1, -30.0), uvobs0, vtarg);
             }
 
             for (sn = 1; sn <= nsamp; sn += 1)
@@ -445,10 +445,10 @@ public unsafe partial class TSpiceMain
                 // be made AFTER we compute the separation angle; this
                 // angle will appear in the title.
                 //
-                Assign(title, 80, _text + 590144 /* "Case #; sample number #, separation angle #" */, 43);
+                Assign(title, 80, __text + 590144 /* "Case #; sample number #, separation angle #" */, 43);
 
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &cn, title, 80);
-                _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &sn, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &cn, title, 80);
+                _SpiceLib.REPMI(title, 80, __text + 1000 /* "#" */, 1, &sn, title, 80);
 
                 //
                 // The time increment TDELTA refers to the difference
@@ -479,11 +479,11 @@ public unsafe partial class TSpiceMain
                 // observer relative to the solar system barycenter (that
                 // is, the origin of the frame).
                 //
-                _SpiceLib.VLCOM(Arg(&_d1, r * Math.Cos(w * t)), e1, Arg(&_d2, r * Math.Sin(w * t)), e2, pobs);
+                _SpiceLib.VLCOM(Arg(&__d1, r * Math.Cos(w * t)), e1, Arg(&__d2, r * Math.Sin(w * t)), e2, pobs);
 
-                _SpiceLib.VLCOM(Arg(&_d1, -(w * r * Math.Sin(w * t))), e1, Arg(&_d2, w * r * Math.Cos(w * t)), e2, vobs);
+                _SpiceLib.VLCOM(Arg(&__d1, -(w * r * Math.Sin(w * t))), e1, Arg(&__d2, w * r * Math.Cos(w * t)), e2, vobs);
 
-                _SpiceLib.VLCOM(Arg(&_d1, -(w * w * r * Math.Cos(w * t))), e1, Arg(&_d2, -(w * w * r * Math.Sin(w * t))), e2, acc);
+                _SpiceLib.VLCOM(Arg(&__d1, -(w * w * r * Math.Cos(w * t))), e1, Arg(&__d2, -(w * w * r * Math.Sin(w * t))), e2, acc);
 
                 //
                 // Adjust the signs of the velocity and acceleration.
@@ -494,7 +494,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Compute the target's position.
                 //
-                _SpiceLib.VLCOM(Arg(&_d1, 1.0), ptarg0, &tdelta, vtarg, ptarg);
+                _SpiceLib.VLCOM(Arg(&__d1, 1.0), ptarg0, &tdelta, vtarg, ptarg);
 
                 //
                 // Compute the target's state relative to the observer.
@@ -529,7 +529,7 @@ public unsafe partial class TSpiceMain
                 //
                 sep = _SpiceLib.VSEP(vobs, starg);
 
-                _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, &sep, Arg(&_i1, 14), title, 80);
+                _SpiceLib.REPMD(title, 80, __text + 1000 /* "#" */, 1, &sep, Arg(&__i1, 14), title, 80);
 
                 _TestUtil.TCASE(title, 80);
 
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
                 // Compute the stellar aberration offset and velocity.
                 //
                 _SpiceLib.ZZSTELAB(&xmit, acc, vobs, starg, pcorr, dpcorr);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                 // WRITE (*,*) '||DPCORR|| = ', VNORM(DPCORR)
                 // WRITE (*,*) '||PCORR||  = ', VNORM(PCORR)
@@ -553,27 +553,27 @@ public unsafe partial class TSpiceMain
                     // Compare the results to our analytic formulation.
                     //
                     _TestUtil._T_ZZSTELAB_core(&xmit, acc, vobs, starg, pcorr2, dpcor2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Test the relative position error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590192 /* "PCORR" */, 5, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, 0.0001), ok);
+                    _TestUtil._CHCKAD_core(__text + 590192 /* "PCORR" */, 5, pcorr, __text + 3584 /* "~~/" */, 3, pcorr2, Arg(&__i1, 3), Arg(&__d1, 0.0001), ok);
 
                     //
                     // Test the absolute position error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590192 /* "PCORR" */, 5, pcorr, _text + 3432 /* "~" */, 1, pcorr2, Arg(&_i1, 3), Arg(&_d1, 1E-09), ok);
+                    _TestUtil._CHCKAD_core(__text + 590192 /* "PCORR" */, 5, pcorr, __text + 3432 /* "~" */, 1, pcorr2, Arg(&__i1, 3), Arg(&__d1, 1E-09), ok);
 
                     //
                     // Test the relative velocity error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590200 /* "DPCORR" */, 6, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, 1E-07), ok);
+                    _TestUtil._CHCKAD_core(__text + 590200 /* "DPCORR" */, 6, dpcorr, __text + 3584 /* "~~/" */, 3, dpcor2, Arg(&__i1, 3), Arg(&__d1, 1E-07), ok);
 
                     //
                     // Test the absolute velocity error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590200 /* "DPCORR" */, 6, dpcorr, _text + 3432 /* "~" */, 1, dpcor2, Arg(&_i1, 3), Arg(&_d1, 1E-09), ok);
+                    _TestUtil._CHCKAD_core(__text + 590200 /* "DPCORR" */, 6, dpcorr, __text + 3432 /* "~" */, 1, dpcor2, Arg(&__i1, 3), Arg(&__d1, 1E-09), ok);
                 }
 
                 if ((_SpiceLib.PI() - sep < numlim) || (sep < numlim))
@@ -586,14 +586,14 @@ public unsafe partial class TSpiceMain
                     // errors.
                     //
                     _TestUtil._T_ZZSTLABN_core(&xmit, acc, vobs, starg, pcorr2, dpcor2);
-                    _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     //
                     // Test the relative position and velocity errors.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590192 /* "PCORR" */, 5, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
+                    _TestUtil._CHCKAD_core(__text + 590192 /* "PCORR" */, 5, pcorr, __text + 3584 /* "~~/" */, 3, pcorr2, Arg(&__i1, 3), Arg(&__d1, medium), ok);
 
-                    _TestUtil._CHCKAD_core(_text + 590200 /* "DPCORR" */, 6, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
+                    _TestUtil._CHCKAD_core(__text + 590200 /* "DPCORR" */, 6, dpcorr, __text + 3584 /* "~~/" */, 3, dpcor2, Arg(&__i1, 3), Arg(&__d1, medium), ok);
                 }
             }
 
@@ -614,14 +614,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZSTELAB_scoped(int* ok)
     {
         // F_ZZSTELAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZSTELAB_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -487,7 +487,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -497,7 +497,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 60312 /* "FOVRAY" */, 6);
+        CHKIN(__text + 60312 /* "FOVRAY" */, 6);
 
         //
         // Note to maintenance programmer: input exception checks
@@ -509,11 +509,11 @@ public unsafe partial class SpiceLib
         //
         // Initialize the visibility calculation.
         //
-        ZZGFFVIN(inst, inst_len, _text + 60320 /* RYSHAP = "RAY" */, 3, raydir, _text + 488 /* " " */, 1, rframe, rframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
+        ZZGFFVIN(inst, inst_len, __text + 60320 /* RYSHAP = "RAY" */, 3, raydir, __text + 488 /* " " */, 1, rframe, rframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
 
         if (FAILED())
         {
-            CHKOUT(_text + 60312 /* "FOVRAY" */, 6);
+            CHKOUT(__text + 60312 /* "FOVRAY" */, 6);
             return;
         }
 
@@ -522,7 +522,7 @@ public unsafe partial class SpiceLib
         //
         ZZGFFVST(et, visibl);
 
-        CHKOUT(_text + 60312 /* "FOVRAY" */, 6);
+        CHKOUT(__text + 60312 /* "FOVRAY" */, 6);
         return;
     }
 }

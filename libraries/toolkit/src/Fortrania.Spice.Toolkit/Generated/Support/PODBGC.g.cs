@@ -172,10 +172,10 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int have = 0;
         int need = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -186,7 +186,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 53040 /* "PODBGC" */, 6);
+            _SpiceLib.CHKIN(__text + 53040 /* "PODBGC" */, 6);
         }
 
         //
@@ -199,8 +199,8 @@ public unsafe partial class Support
 
         if (have < need)
         {
-            _SpiceLib.SIGERR(_text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
-            _SpiceLib.CHKOUT(_text + 53040 /* "PODBGC" */, 6);
+            _SpiceLib.SIGERR(__text + 52976 /* "SPICE(TOOMANYPEAS)" */, 18);
+            _SpiceLib.CHKOUT(__text + 53040 /* "PODBGC" */, 6);
             return;
         }
 
@@ -215,7 +215,7 @@ public unsafe partial class Support
         //
         // This requires the cardinality of the pod to increase by one.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, _SpiceLib.CARDC(pod, pod_len) + 1), pod, pod_len);
+        _SpiceLib.SCARDC(Arg(&__i1, _SpiceLib.CARDC(pod, pod_len) + 1), pod, pod_len);
 
         //
         // Surprise! The new cardinality is the same as the offset of
@@ -223,7 +223,7 @@ public unsafe partial class Support
         //
         Assign(pod + 3 * pod_len, pod_len, pod + 5 * pod_len, pod_len);
 
-        _SpiceLib.CHKOUT(_text + 53040 /* "PODBGC" */, 6);
+        _SpiceLib.CHKOUT(__text + 53040 /* "PODBGC" */, 6);
         return;
     }
 }

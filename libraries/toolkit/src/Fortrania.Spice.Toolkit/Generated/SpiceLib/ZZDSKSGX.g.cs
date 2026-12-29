@@ -221,7 +221,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double retval = 0;
         int plid = 0;
         if (RETURN())
@@ -229,7 +229,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 165968 /* "ZZDSKSGX" */, 8);
+        CHKIN(__text + 165968 /* "ZZDSKSGX" */, 8);
 
         //
         // Note: input argument ET is provided to support time-dependent
@@ -253,14 +253,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 165984 /* "DSK ray-surface intercepts are not supported for DSK data type #." */, 65);
-            ERRINT(_text + 992 /* "#" */, 1, dtype);
-            SIGERR(_text + 166056 /* "SPICE(TYPENOTSUPPORTED)" */, 23);
-            CHKOUT(_text + 165968 /* "ZZDSKSGX" */, 8);
+            SETMSG(__text + 165984 /* "DSK ray-surface intercepts are not supported for DSK data type #." */, 65);
+            ERRINT(__text + 992 /* "#" */, 1, dtype);
+            SIGERR(__text + 166056 /* "SPICE(TYPENOTSUPPORTED)" */, 23);
+            CHKOUT(__text + 165968 /* "ZZDSKSGX" */, 8);
             return;
         }
 
-        CHKOUT(_text + 165968 /* "ZZDSKSGX" */, 8);
+        CHKOUT(__text + 165968 /* "ZZDSKSGX" */, 8);
         return;
     }
 }

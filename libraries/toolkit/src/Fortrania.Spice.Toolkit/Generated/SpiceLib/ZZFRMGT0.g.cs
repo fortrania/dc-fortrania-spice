@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZFRMGT0()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(304);
-        int* pass1 = (int*)(_state + 296);
-        byte* versn = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(304);
+        int* pass1 = (int*)(__state + 296);
+        byte* versn = __state + 0;
         pass1[0] = 1;
-        Assign(versn, 6, _text + 201208 /* "4.0.0" */, 5);
-        _state_ZZFRMGT0 = _state;
-        return _state;
+        Assign(versn, 6, __text + 201208 /* "4.0.0" */, 5);
+        _state_ZZFRMGT0 = __state;
+        return __state;
     }
 
     // $Procedure      ZZFRMGT0 ( Frame get transformation )
@@ -235,35 +235,35 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const int pck = 2;
         const int ck = 3;
         const int tk = 4;
         const int dyn = 5;
         const int swtch = 6;
-        byte* _state = _state_ZZFRMGT0;
-        if (_state == null)
+        byte* __state = _state_ZZFRMGT0;
+        if (__state == null)
         {
-            _state = _load_ZZFRMGT0();
+            __state = _load_ZZFRMGT0();
         }
-        byte* versn = _state + 0;
-        double* idnt66 = (double*)(_state + 8);
-        int* pass1 = (int*)(_state + 296);
+        byte* versn = __state + 0;
+        double* idnt66 = (double*)(__state + 8);
+        int* pass1 = (int*)(__state + 296);
         int center = 0;
         int i = 0;
         int j = 0;
         int type = 0;
         int typeid = 0;
-        byte* _locals = _region.Start + 133872;
+        byte* __locals = _region.Start + 133872;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[360];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[360];
+            __locals = __onStack;
         }
-        double* tsipm = (double*)_locals;
-        double* rotate = (double*)(_locals + 288);
-        int _i1 = 0;
+        double* tsipm = (double*)__locals;
+        double* rotate = (double*)(__locals + 288);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -281,14 +281,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 201216 /* "ZZFRMGT0" */, 8);
+        _CHKIN_core(__text + 201216 /* "ZZFRMGT0" */, 8);
 
         //
         // On the first pass, initialize the identity matrix.
         //
         if (pass1_value != 0)
         {
-            CLEARD(Arg(&_i1, 36), idnt66);
+            CLEARD(Arg(&__i1, 36), idnt66);
 
             for (i = 1; i <= 6; i += 1)
             {
@@ -305,10 +305,10 @@ public unsafe partial class SpiceLib
 
         if (!(*found != 0))
         {
-            CLEARD(Arg(&_i1, 36), xform);
+            CLEARD(Arg(&__i1, 36), xform);
             *outfrm = 0;
 
-            _CHKOUT_core(_text + 201216 /* "ZZFRMGT0" */, 8);
+            _CHKOUT_core(__text + 201216 /* "ZZFRMGT0" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -319,7 +319,7 @@ public unsafe partial class SpiceLib
         //
         if (type == inertl)
         {
-            IRFROT(infrm, Arg(&_i1, 1), rotate);
+            IRFROT(infrm, Arg(&__i1, 1), rotate);
 
             if (!FAILED())
             {
@@ -339,7 +339,7 @@ public unsafe partial class SpiceLib
         }
         else if (type == pck)
         {
-            TISBOD(_text + 2944 /* "J2000" */, 5, &typeid, et, tsipm);
+            TISBOD(__text + 2944 /* "J2000" */, 5, &typeid, et, tsipm);
 
             if (!FAILED())
             {
@@ -388,21 +388,21 @@ public unsafe partial class SpiceLib
             // to .FALSE. at end of this routine.
             //
 
-            _ZZSWFXFM_core(infrm, et, Arg(&_i1, 6), xform, outfrm, found);
+            _ZZSWFXFM_core(infrm, et, Arg(&__i1, 6), xform, outfrm, found);
         }
         else
         {
-            CLEARD(Arg(&_i1, 36), xform);
+            CLEARD(Arg(&__i1, 36), xform);
             *outfrm = 0;
             *found = 0;
 
-            SETMSG(_text + 201232 /* "The reference frame # has class #. This form of reference frame is not supported in version # of ZZFRMGT0. You need to update your version of SPICELIB to the latest version in order to support this frame. " */, 205);
+            SETMSG(__text + 201232 /* "The reference frame # has class #. This form of reference frame is not supported in version # of ZZFRMGT0. You need to update your version of SPICELIB to the latest version in order to support this frame. " */, 205);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, infrm);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            _ERRCH_core(_text + 992 /* "#" */, 1, versn, 6);
-            SIGERR(_text + 61808 /* "SPICE(UNKNOWNFRAMETYPE)" */, 23);
-            _CHKOUT_core(_text + 201216 /* "ZZFRMGT0" */, 8);
+            _ERRINT_core(__text + 992 /* "#" */, 1, infrm);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            _ERRCH_core(__text + 992 /* "#" */, 1, versn, 6);
+            SIGERR(__text + 61808 /* "SPICE(UNKNOWNFRAMETYPE)" */, 23);
+            _CHKOUT_core(__text + 201216 /* "ZZFRMGT0" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -413,12 +413,12 @@ public unsafe partial class SpiceLib
         //
         if (FAILED() || !(*found != 0))
         {
-            CLEARD(Arg(&_i1, 36), xform);
+            CLEARD(Arg(&__i1, 36), xform);
             *outfrm = 0;
             *found = 0;
         }
 
-        _CHKOUT_core(_text + 201216 /* "ZZFRMGT0" */, 8);
+        _CHKOUT_core(__text + 201216 /* "ZZFRMGT0" */, 8);
         *pass1 = pass1_value;
         return;
     }
@@ -427,14 +427,14 @@ public unsafe partial class SpiceLib
     private void _ZZFRMGT0_scoped(int* infrm, double* et, double* xform, int* outfrm, int* found)
     {
         // ZZFRMGT0 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFRMGT0_core(infrm, et, xform, outfrm, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

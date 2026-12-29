@@ -306,7 +306,7 @@ public unsafe partial class SpiceLib
         //
 
         double length = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // Get the position portion of the output state and the length of
@@ -331,7 +331,7 @@ public unsafe partial class SpiceLib
             // input position.
             //
             VPERP(&s1[3], &sout[0], &sout[3]);
-            VSCLIP(Arg(&_d1, 1.0 / length), &sout[3]);
+            VSCLIP(Arg(&__d1, 1.0 / length), &sout[3]);
         }
 
         return;

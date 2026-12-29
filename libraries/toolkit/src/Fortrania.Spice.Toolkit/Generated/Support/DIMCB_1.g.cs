@@ -157,7 +157,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int dimcb_1 = 0;
         int dim = 0;
 
@@ -177,7 +177,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 33768 /* "DIMCB_1" */, 7);
+            _SpiceLib.CHKIN(__text + 33768 /* "DIMCB_1" */, 7);
         }
 
         //
@@ -186,7 +186,7 @@ public unsafe partial class Support
         _SpiceLib.DECHAR(buffer, 8, &dim);
         dimcb_1 = dim;
 
-        _SpiceLib.CHKOUT(_text + 33768 /* "DIMCB_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 33768 /* "DIMCB_1" */, 7);
         return dimcb_1;
     }
 }

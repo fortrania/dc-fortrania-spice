@@ -33,9 +33,9 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRINST()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_PRINST = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_PRINST = __state;
+        return __state;
     }
 
     // $Procedure PRINST (Display string of CK-file summary)
@@ -218,36 +218,36 @@ public unsafe partial class CKBriefMain
         // Set initial value to zeros.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int btimew = 24;
         const int etimew = 24;
         const int avflw = 1;
         const int fnamew = 32;
-        byte* _state = _state_PRINST;
-        if (_state == null)
+        byte* __state = _state_PRINST;
+        if (__state == null)
         {
-            _state = _load_PRINST();
+            __state = _load_PRINST();
         }
-        double* tbprev = (double*)(_state + 0);
-        double* teprev = (double*)(_state + 8);
-        int* idprev = (int*)(_state + 16);
-        byte* _locals = _region.Start + 50552;
+        double* tbprev = (double*)(__state + 0);
+        double* teprev = (double*)(__state + 8);
+        int* idprev = (int*)(__state + 16);
+        byte* __locals = _region.Start + 50552;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1536];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1536];
+            __locals = __onStack;
         }
-        byte* outlin = _locals;
-        byte* idline = _locals + 256;
-        byte* tbline = _locals + 512;
-        byte* teline = _locals + 768;
-        byte* fnline = _locals + 1024;
-        byte* avline = _locals + 1280;
+        byte* outlin = __locals;
+        byte* idline = __locals + 256;
+        byte* tbline = __locals + 512;
+        byte* teline = __locals + 768;
+        byte* fnline = __locals + 1024;
+        byte* avline = __locals + 1280;
         int scidw = 0;
         int frcode = 0;
         int hint = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double tbegin_value = *tbegin;
         double tend_value = *tend;
@@ -265,11 +265,11 @@ public unsafe partial class CKBriefMain
         if (ndsp_value != 0)
         {
             scidw = 26;
-            _SpiceLib.CCIFRM(Arg(&_i1, 3), id, &frcode, idline, 256, &hint, &found);
+            _SpiceLib.CCIFRM(Arg(&__i1, 3), id, &frcode, idline, 256, &hint, &found);
             if (!(found != 0))
             {
-                Assign(idline, 256, _text + 6304 /* UNKFL = "NO FRAME FOR #" */, 14);
-                _SpiceLib.REPMI(idline, 256, _text + 80 /* "#" */, 1, id, idline, 256);
+                Assign(idline, 256, __text + 6304 /* UNKFL = "NO FRAME FOR #" */, 14);
+                _SpiceLib.REPMI(idline, 256, __text + 80 /* "#" */, 1, id, idline, 256);
             }
         }
         else
@@ -285,23 +285,23 @@ public unsafe partial class CKBriefMain
 
         if (avflag_value == 2)
         {
-            Assign(avline, 256, _text + 6320 /* AVMVAL = "*" */, 1);
+            Assign(avline, 256, __text + 6320 /* AVMVAL = "*" */, 1);
         }
         else if (avflag_value == 1)
         {
-            Assign(avline, 256, _text + 6328 /* YESVAL = "Y" */, 1);
+            Assign(avline, 256, __text + 6328 /* YESVAL = "Y" */, 1);
         }
         else
         {
-            Assign(avline, 256, _text + 6336 /* NOVAL = "N" */, 1);
+            Assign(avline, 256, __text + 6336 /* NOVAL = "N" */, 1);
         }
 
         _SpiceLib.FRMNAM(frame, fnline, 256);
-        if (IsEqual(fnline, 256, _text + 72 /* " " */, 1))
+        if (IsEqual(fnline, 256, __text + 72 /* " " */, 1))
         {
             if (*frame == 0)
             {
-                Assign(fnline, 256, _text + 6344 /* MXDVAL = "MIXED" */, 5);
+                Assign(fnline, 256, __text + 6344 /* MXDVAL = "MIXED" */, 5);
             }
             else
             {
@@ -321,31 +321,31 @@ public unsafe partial class CKBriefMain
             //
             if (fdsp_value != 0)
             {
-                Assign(outlin, 256, _text + 6352 /* "# # # #   #" */, 11);
+                Assign(outlin, 256, __text + 6352 /* "# # # #   #" */, 11);
             }
             else
             {
-                Assign(outlin, 256, _text + 6368 /* "# # # #" */, 7);
+                Assign(outlin, 256, __text + 6368 /* "# # # #" */, 7);
             }
 
             //
             // Check whether coverage is the same as previous one and
             // reassign begin and end time to 'same' flag if so.
             //
-            if (tbegin_value == tbprev_value && tend_value == teprev_value && !IsEqual(tbline, 256, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23) && !IsEqual(teline, 256, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23))
+            if (tbegin_value == tbprev_value && tend_value == teprev_value && !IsEqual(tbline, 256, __text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23) && !IsEqual(teline, 256, __text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23))
             {
-                Assign(tbline, 256, _text + 6400 /* SAMEFL = "   -- same --" */, 13);
-                Assign(teline, 256, _text + 6400 /* SAMEFL = "   -- same --" */, 13);
+                Assign(tbline, 256, __text + 6400 /* SAMEFL = "   -- same --" */, 13);
+                Assign(teline, 256, __text + 6400 /* SAMEFL = "   -- same --" */, 13);
             }
 
             //
             // Substitute string and print out the line.
             //
-            REPMCW(outlin, 256, _text + 80 /* "#" */, 1, idline, 256, &scidw, outlin, 256);
-            REPMCW(outlin, 256, _text + 80 /* "#" */, 1, tbline, 256, Arg(&_i1, btimew), outlin, 256);
-            REPMCW(outlin, 256, _text + 80 /* "#" */, 1, teline, 256, Arg(&_i1, etimew), outlin, 256);
-            REPMCW(outlin, 256, _text + 80 /* "#" */, 1, avline, 256, Arg(&_i1, avflw), outlin, 256);
-            REPMCW(outlin, 256, _text + 80 /* "#" */, 1, fnline, 256, Arg(&_i1, fnamew), outlin, 256);
+            REPMCW(outlin, 256, __text + 80 /* "#" */, 1, idline, 256, &scidw, outlin, 256);
+            REPMCW(outlin, 256, __text + 80 /* "#" */, 1, tbline, 256, Arg(&__i1, btimew), outlin, 256);
+            REPMCW(outlin, 256, __text + 80 /* "#" */, 1, teline, 256, Arg(&__i1, etimew), outlin, 256);
+            REPMCW(outlin, 256, __text + 80 /* "#" */, 1, avline, 256, Arg(&__i1, avflw), outlin, 256);
+            REPMCW(outlin, 256, __text + 80 /* "#" */, 1, fnline, 256, Arg(&__i1, fnamew), outlin, 256);
 
             //
             // Display the line.
@@ -368,7 +368,7 @@ public unsafe partial class CKBriefMain
                     // This is another object in a group with the same
                     // coverage. Display just the object ID.
                     //
-                    Assign(outlin, 256, _text + 6416 /* "         #" */, 10);
+                    Assign(outlin, 256, __text + 6416 /* "         #" */, 10);
                 }
                 else
                 {
@@ -377,26 +377,26 @@ public unsafe partial class CKBriefMain
                     // coverage. Display blank line, coverage and ID of the
                     // first object.
                     //
-                    _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
 
-                    Assign(outlin, 256, _text + 6432 /* "Begin #: #  End #: # " */, 21);
-                    _SpiceLib.REPMC(outlin, 256, _text + 80 /* "#" */, 1, tout, tout_len, outlin, 256);
-                    REPMCW(outlin, 256, _text + 80 /* "#" */, 1, tbline, 256, Arg(&_i1, btimew), outlin, 256);
-                    _SpiceLib.REPMC(outlin, 256, _text + 80 /* "#" */, 1, tout, tout_len, outlin, 256);
-                    REPMCW(outlin, 256, _text + 80 /* "#" */, 1, teline, 256, Arg(&_i1, etimew), outlin, 256);
+                    Assign(outlin, 256, __text + 6432 /* "Begin #: #  End #: # " */, 21);
+                    _SpiceLib.REPMC(outlin, 256, __text + 80 /* "#" */, 1, tout, tout_len, outlin, 256);
+                    REPMCW(outlin, 256, __text + 80 /* "#" */, 1, tbline, 256, Arg(&__i1, btimew), outlin, 256);
+                    _SpiceLib.REPMC(outlin, 256, __text + 80 /* "#" */, 1, tout, tout_len, outlin, 256);
+                    REPMCW(outlin, 256, __text + 80 /* "#" */, 1, teline, 256, Arg(&__i1, etimew), outlin, 256);
                     _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
 
                     if (ndsp_value != 0)
                     {
-                        Assign(outlin, 256, _text + 6456 /* "Frames:  #" */, 10);
+                        Assign(outlin, 256, __text + 6456 /* "Frames:  #" */, 10);
                     }
                     else
                     {
-                        Assign(outlin, 256, _text + 6472 /* "Objects: #" */, 10);
+                        Assign(outlin, 256, __text + 6472 /* "Objects: #" */, 10);
                     }
                 }
 
-                REPMCW(outlin, 256, _text + 80 /* "#" */, 1, idline, 256, &scidw, outlin, 256);
+                REPMCW(outlin, 256, __text + 80 /* "#" */, 1, idline, 256, &scidw, outlin, 256);
                 _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
             }
             else
@@ -412,11 +412,11 @@ public unsafe partial class CKBriefMain
                     //
                     if (fdsp_value != 0)
                     {
-                        Assign(outlin, 256, _text + 6488 /* "  # # #   #" */, 11);
+                        Assign(outlin, 256, __text + 6488 /* "  # # #   #" */, 11);
                     }
                     else
                     {
-                        Assign(outlin, 256, _text + 6504 /* "  # # #" */, 7);
+                        Assign(outlin, 256, __text + 6504 /* "  # # #" */, 7);
                     }
                 }
                 else
@@ -425,49 +425,49 @@ public unsafe partial class CKBriefMain
                     // It's another object. Print object ID, header and
                     // the first interval.
                     //
-                    _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
+                    _SpiceLib.TOSTDO(__text + 72 /* " " */, 1);
 
                     if (ndsp_value != 0)
                     {
-                        Assign(outlin, 256, _text + 6512 /* "Frame:   #" */, 10);
+                        Assign(outlin, 256, __text + 6512 /* "Frame:   #" */, 10);
                     }
                     else
                     {
-                        Assign(outlin, 256, _text + 6528 /* "Object:  #" */, 10);
+                        Assign(outlin, 256, __text + 6528 /* "Object:  #" */, 10);
                     }
-                    REPMCW(outlin, 256, _text + 80 /* "#" */, 1, idline, 256, &scidw, outlin, 256);
+                    REPMCW(outlin, 256, __text + 80 /* "#" */, 1, idline, 256, &scidw, outlin, 256);
                     _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
 
                     if (fdsp_value != 0)
                     {
-                        Assign(outlin, 256, _text + 6544 /* "  Interval Begin #######   Interval End #######     AV  Relative to FRAME" */, 73);
-                        REPMCW(outlin, 256, _text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&_i1, _SpiceLib.RTRIM(_text + 6216 /* "#######" */, 7)), outlin, 256);
-                        REPMCW(outlin, 256, _text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&_i1, _SpiceLib.RTRIM(_text + 6216 /* "#######" */, 7)), outlin, 256);
+                        Assign(outlin, 256, __text + 6544 /* "  Interval Begin #######   Interval End #######     AV  Relative to FRAME" */, 73);
+                        REPMCW(outlin, 256, __text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&__i1, _SpiceLib.RTRIM(__text + 6216 /* "#######" */, 7)), outlin, 256);
+                        REPMCW(outlin, 256, __text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&__i1, _SpiceLib.RTRIM(__text + 6216 /* "#######" */, 7)), outlin, 256);
                         _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
 
-                        Assign(outlin, 256, _text + 6624 /* "  ------------------------ ------------------------ --- ----------------- " */, 74);
+                        Assign(outlin, 256, __text + 6624 /* "  ------------------------ ------------------------ --- ----------------- " */, 74);
                         _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
 
-                        Assign(outlin, 256, _text + 6488 /* "  # # #   #" */, 11);
+                        Assign(outlin, 256, __text + 6488 /* "  # # #   #" */, 11);
                     }
                     else
                     {
-                        Assign(outlin, 256, _text + 6704 /* "  Interval Begin #######   Interval End #######     AV  " */, 56);
-                        REPMCW(outlin, 256, _text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&_i1, _SpiceLib.RTRIM(_text + 6216 /* "#######" */, 7)), outlin, 256);
-                        REPMCW(outlin, 256, _text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&_i1, _SpiceLib.RTRIM(_text + 6216 /* "#######" */, 7)), outlin, 256);
+                        Assign(outlin, 256, __text + 6704 /* "  Interval Begin #######   Interval End #######     AV  " */, 56);
+                        REPMCW(outlin, 256, __text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&__i1, _SpiceLib.RTRIM(__text + 6216 /* "#######" */, 7)), outlin, 256);
+                        REPMCW(outlin, 256, __text + 6216 /* "#######" */, 7, tout, tout_len, Arg(&__i1, _SpiceLib.RTRIM(__text + 6216 /* "#######" */, 7)), outlin, 256);
                         _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
 
-                        Assign(outlin, 256, _text + 6768 /* "  ------------------------ ------------------------ --- " */, 56);
+                        Assign(outlin, 256, __text + 6768 /* "  ------------------------ ------------------------ --- " */, 56);
                         _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
 
-                        Assign(outlin, 256, _text + 6504 /* "  # # #" */, 7);
+                        Assign(outlin, 256, __text + 6504 /* "  # # #" */, 7);
                     }
                 }
 
-                REPMCW(outlin, 256, _text + 80 /* "#" */, 1, tbline, 256, Arg(&_i1, btimew), outlin, 256);
-                REPMCW(outlin, 256, _text + 80 /* "#" */, 1, teline, 256, Arg(&_i1, etimew), outlin, 256);
-                REPMCW(outlin, 256, _text + 80 /* "#" */, 1, avline, 256, Arg(&_i1, avflw), outlin, 256);
-                REPMCW(outlin, 256, _text + 80 /* "#" */, 1, fnline, 256, Arg(&_i1, fnamew), outlin, 256);
+                REPMCW(outlin, 256, __text + 80 /* "#" */, 1, tbline, 256, Arg(&__i1, btimew), outlin, 256);
+                REPMCW(outlin, 256, __text + 80 /* "#" */, 1, teline, 256, Arg(&__i1, etimew), outlin, 256);
+                REPMCW(outlin, 256, __text + 80 /* "#" */, 1, avline, 256, Arg(&__i1, avflw), outlin, 256);
+                REPMCW(outlin, 256, __text + 80 /* "#" */, 1, fnline, 256, Arg(&__i1, fnamew), outlin, 256);
                 _SpiceLib.TOSTDO(outlin, _SpiceLib.RTRIM(outlin, 256));
             }
         }
@@ -489,28 +489,28 @@ public unsafe partial class CKBriefMain
     private void _PRINST_scoped(int* id, double* tbegin, double* tend, int* avflag, int* frame, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
         // PRINST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRINST_core(id, tbegin, tend, avflag, frame, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure PRINSR (Reset saved variables)
     public void PRINSR()
     {
-        byte* _state = _state_PRINST;
-        if (_state == null)
+        byte* __state = _state_PRINST;
+        if (__state == null)
         {
-            _state = _load_PRINST();
+            __state = _load_PRINST();
         }
-        double* tbprev = (double*)(_state + 0);
-        double* teprev = (double*)(_state + 8);
-        int* idprev = (int*)(_state + 16);
+        double* tbprev = (double*)(__state + 0);
+        double* teprev = (double*)(__state + 8);
+        int* idprev = (int*)(__state + 16);
 
         // $ Abstract
         //

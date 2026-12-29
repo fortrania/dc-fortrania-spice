@@ -354,20 +354,20 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bsize = 10;
-        byte* _locals = _region.Start + 1600;
+        byte* __locals = _region.Start + 1600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[280];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[280];
+            __locals = __onStack;
         }
-        int* bscore = (int*)_locals;
-        int* item = (int*)(_locals + 40);
-        int* help = (int*)(_locals + 80);
+        int* bscore = (int*)__locals;
+        int* item = (int*)(__locals + 40);
+        int* help = (int*)(__locals + 80);
         int usize = 0;
         int nbest = 0;
-        byte* nth = _locals + 120;
+        byte* nth = __locals + 120;
         int nknown = 0;
         int cscore = 0;
         int oscore = 0;
@@ -377,14 +377,14 @@ public unsafe partial class Support
         int k = 0;
         int l = 0;
         int loc = 0;
-        byte* trans = _locals + 200;
+        byte* trans = __locals + 200;
         int hit = 0;
         int hits = 0;
-        byte* @case = _locals + 216;
-        byte* mywd = _locals + 248;
+        byte* @case = __locals + 216;
+        byte* mywd = __locals + 248;
         int tries = 0;
         int length = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int cutoff_value = *cutoff;
 
@@ -399,7 +399,7 @@ public unsafe partial class Support
         //
         // This routine only works on words of 32 or fewer characters
         //
-        Assign(mywd, 32, _text + 48 /* " " */, 1);
+        Assign(mywd, 32, __text + 48 /* " " */, 1);
         Assign(mywd, 32, word, word_len);
 
         //
@@ -409,8 +409,8 @@ public unsafe partial class Support
         //
         usize = Math.Min(Math.Min(bsize, nknown), nbest);
 
-        int _last1 = usize;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = usize;
+        for (i = 1; i <= __last1; i += 1)
         {
             bscore[i - 1] = 0;
             item[i - 1] = 0;
@@ -423,16 +423,16 @@ public unsafe partial class Support
         // top USIZE words that match.
         //
 
-        int _last2 = nknown;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nknown;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Just in case, see if we have an exact match.
             //
             if (_SpiceLib.EQSTR(mywd, 32, known + (i + 5) * known_len, known_len))
             {
-                _SpiceLib.SCARDI(Arg(&_i1, 1), best);
-                _SpiceLib.SCARDI(Arg(&_i1, 1), scores);
+                _SpiceLib.SCARDI(Arg(&__i1, 1), best);
+                _SpiceLib.SCARDI(Arg(&__i1, 1), scores);
 
                 best[6] = i;
                 scores[6] = 1000;
@@ -442,9 +442,9 @@ public unsafe partial class Support
 
                 Assign(mssg, mssg_len, mywd, 32);
 
-                _SpiceLib.SUFFIX(_text + 456 /* "is equal to the " */, 16, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(nth, 80, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 480 /* " known word." */, 12, Arg(&_i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 456 /* "is equal to the " */, 16, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(nth, 80, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 480 /* " known word." */, 12, Arg(&__i1, 1), mssg, mssg_len);
 
                 return;
             }
@@ -452,8 +452,8 @@ public unsafe partial class Support
             cscore = MATCHC(mywd, 32, known + (i + 5) * known_len, known_len);
             j = _SpiceLib.LSTLTI(&cscore, &usize, bscore);
 
-            int _last3 = j - 1;
-            for (k = 1; k <= _last3; k += 1)
+            int __last3 = j - 1;
+            for (k = 1; k <= __last3; k += 1)
             {
                 bscore[k - 1] = bscore[k + 1 - 1];
                 item[k - 1] = item[k + 1 - 1];
@@ -476,8 +476,8 @@ public unsafe partial class Support
         maxsc = 0;
         hits = 0;
 
-        int _last4 = usize;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = usize;
+        for (i = 1; i <= __last4; i += 1)
         {
             //
             // Only examine items that have legitimate indices.
@@ -508,7 +508,7 @@ public unsafe partial class Support
                     // available at level 1.
                     //
 
-                    if (!IsEqual(trans, 16, _text + 496 /* "NONE" */, 4))
+                    if (!IsEqual(trans, 16, __text + 496 /* "NONE" */, 4))
                     {
                         help[i - 1] = 2;
                     }
@@ -531,8 +531,8 @@ public unsafe partial class Support
             //
             // First see how many had the maximum score.
             //
-            int _last5 = usize;
-            for (i = 1; i <= _last5; i += 1)
+            int __last5 = usize;
+            for (i = 1; i <= __last5; i += 1)
             {
                 if (item[i - 1] != 0)
                 {
@@ -551,17 +551,17 @@ public unsafe partial class Support
             //
             if (hits == 0)
             {
-                Assign(mssg, mssg_len, _text + 504 /* "The word" */, 8);
+                Assign(mssg, mssg_len, __text + 504 /* "The word" */, 8);
 
-                _SpiceLib.SUFFIX(mywd, 32, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 520 /* "has nothing in common with any of" */, 33, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 560 /* "the words I can recognize.  If " */, 31, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 592 /* "this word was typed interactively," */, 34, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 632 /* "you may want to see if your " */, 28, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 664 /* "fingers are over the correct keys." */, 34, Arg(&_i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(mywd, 32, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 520 /* "has nothing in common with any of" */, 33, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 560 /* "the words I can recognize.  If " */, 31, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 592 /* "this word was typed interactively," */, 34, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 632 /* "you may want to see if your " */, 28, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 664 /* "fingers are over the correct keys." */, 34, Arg(&__i1, 1), mssg, mssg_len);
 
-                _SpiceLib.SCARDI(Arg(&_i1, 0), best);
-                _SpiceLib.SCARDI(Arg(&_i1, 0), scores);
+                _SpiceLib.SCARDI(Arg(&__i1, 0), best);
+                _SpiceLib.SCARDI(Arg(&__i1, 0), scores);
 
                 return;
             }
@@ -573,20 +573,20 @@ public unsafe partial class Support
             //
             if (hits > 1)
             {
-                Assign(@case, 32, _text + 704 /* "my closest matches are: " */, 24);
+                Assign(@case, 32, __text + 704 /* "my closest matches are: " */, 24);
             }
             else
             {
-                Assign(@case, 32, _text + 736 /* "my closest match is: " */, 21);
+                Assign(@case, 32, __text + 736 /* "my closest match is: " */, 21);
             }
 
-            Assign(mssg, mssg_len, _text + 760 /* "The word '" */, 10);
+            Assign(mssg, mssg_len, __text + 760 /* "The word '" */, 10);
 
-            _SpiceLib.SUFFIX(mywd, 32, Arg(&_i1, 1), mssg, mssg_len);
-            _SpiceLib.SUFFIX(_text + 776 /* "' did not match up well with any of" */, 35, Arg(&_i1, 1), mssg, mssg_len);
-            _SpiceLib.SUFFIX(_text + 816 /* "the words I was comparing against." */, 34, Arg(&_i1, 1), mssg, mssg_len);
-            _SpiceLib.SUFFIX(_text + 856 /* "However," */, 8, Arg(&_i1, 1), mssg, mssg_len);
-            _SpiceLib.SUFFIX(@case, 32, Arg(&_i1, 1), mssg, mssg_len);
+            _SpiceLib.SUFFIX(mywd, 32, Arg(&__i1, 1), mssg, mssg_len);
+            _SpiceLib.SUFFIX(__text + 776 /* "' did not match up well with any of" */, 35, Arg(&__i1, 1), mssg, mssg_len);
+            _SpiceLib.SUFFIX(__text + 816 /* "the words I was comparing against." */, 34, Arg(&__i1, 1), mssg, mssg_len);
+            _SpiceLib.SUFFIX(__text + 856 /* "However," */, 8, Arg(&__i1, 1), mssg, mssg_len);
+            _SpiceLib.SUFFIX(@case, 32, Arg(&__i1, 1), mssg, mssg_len);
 
             //
             // Now append the list of KNOWN words that matched MYWD with
@@ -595,8 +595,8 @@ public unsafe partial class Support
             hit = 0;
             j = 0;
 
-            int _last6 = usize;
-            for (i = 1; i <= _last6; i += 1)
+            int __last6 = usize;
+            for (i = 1; i <= __last6; i += 1)
             {
                 if (item[i - 1] == 0)
                 {
@@ -614,20 +614,20 @@ public unsafe partial class Support
 
                     if (hit != 0)
                     {
-                        _SpiceLib.SUFFIX(_text + 872 /* ",  '" */, 4, Arg(&_i1, 0), mssg, mssg_len);
-                        _SpiceLib.SUFFIX(known + (item[i - 1] + 5) * known_len, l, Arg(&_i1, 0), mssg, mssg_len);
-                        _SpiceLib.SUFFIX(_text + 880 /* "'" */, 1, Arg(&_i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(__text + 872 /* ",  '" */, 4, Arg(&__i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(known + (item[i - 1] + 5) * known_len, l, Arg(&__i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(__text + 880 /* "'" */, 1, Arg(&__i1, 0), mssg, mssg_len);
                     }
                     else
                     {
                         hit = 1;
 
-                        _SpiceLib.SUFFIX(_text + 880 /* "'" */, 1, Arg(&_i1, 1), mssg, mssg_len);
-                        _SpiceLib.SUFFIX(known + (item[i - 1] + 5) * known_len, l, Arg(&_i1, 0), mssg, mssg_len);
-                        _SpiceLib.SUFFIX(_text + 880 /* "'" */, 1, Arg(&_i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(__text + 880 /* "'" */, 1, Arg(&__i1, 1), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(known + (item[i - 1] + 5) * known_len, l, Arg(&__i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(__text + 880 /* "'" */, 1, Arg(&__i1, 0), mssg, mssg_len);
                     }
 
-                    _SpiceLib.SUFFIX(_text + 888 /* "." */, 1, Arg(&_i1, 0), mssg, mssg_len);
+                    _SpiceLib.SUFFIX(__text + 888 /* "." */, 1, Arg(&__i1, 0), mssg, mssg_len);
                 }
             }
 
@@ -653,7 +653,7 @@ public unsafe partial class Support
             _MSPELD_core(mywd, 32, known + (item[i - 1] + 5) * known_len, known_len, mssg, mssg_len);
 
             best[6] = item[i - 1];
-            _SpiceLib.SCARDI(Arg(&_i1, 1), best);
+            _SpiceLib.SCARDI(Arg(&__i1, 1), best);
         }
         else
         {
@@ -677,17 +677,17 @@ public unsafe partial class Support
                 //
                 // None of the KNOWN words had diagnostics available.
                 //
-                Assign(mssg, mssg_len, _text + 896 /* "Although a the spelling error can't be described in a simple way,  I have found the following words that may be what you were trying to say.  " */, 142);
+                Assign(mssg, mssg_len, __text + 896 /* "Although a the spelling error can't be described in a simple way,  I have found the following words that may be what you were trying to say.  " */, 142);
                 j = 0;
 
-                int _last8 = usize;
-                for (i = 1; i <= _last8; i += 1)
+                int __last8 = usize;
+                for (i = 1; i <= __last8; i += 1)
                 {
                     if (help[i - 1] != 0)
                     {
-                        _SpiceLib.SUFFIX(_text + 880 /* "'" */, 1, Arg(&_i1, 2), mssg, mssg_len);
-                        _SpiceLib.SUFFIX(known + (item[i - 1] + 5) * known_len, known_len, Arg(&_i1, 0), mssg, mssg_len);
-                        _SpiceLib.SUFFIX(_text + 1040 /* "'," */, 2, Arg(&_i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(__text + 880 /* "'" */, 1, Arg(&__i1, 2), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(known + (item[i - 1] + 5) * known_len, known_len, Arg(&__i1, 0), mssg, mssg_len);
+                        _SpiceLib.SUFFIX(__text + 1040 /* "'," */, 2, Arg(&__i1, 0), mssg, mssg_len);
 
                         j = j + 1;
                         best[j + 5] = item[i - 1];
@@ -712,7 +712,7 @@ public unsafe partial class Support
                     }
                 }
 
-                _SpiceLib.SCARDI(Arg(&_i1, 1), best);
+                _SpiceLib.SCARDI(Arg(&__i1, 1), best);
             }
             else
             {
@@ -720,16 +720,16 @@ public unsafe partial class Support
                 // At least two of the KNOWN words had diagnostics available.
                 // Report all of them.
                 //
-                Assign(mssg, mssg_len, _text + 1048 /* "The following common spelling mistakes may be the reason I did not recognize " */, 77);
+                Assign(mssg, mssg_len, __text + 1048 /* "The following common spelling mistakes may be the reason I did not recognize " */, 77);
 
-                _SpiceLib.SUFFIX(mywd, 32, Arg(&_i1, 1), mssg, mssg_len);
-                _SpiceLib.SUFFIX(_text + 888 /* "." */, 1, Arg(&_i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(mywd, 32, Arg(&__i1, 1), mssg, mssg_len);
+                _SpiceLib.SUFFIX(__text + 888 /* "." */, 1, Arg(&__i1, 1), mssg, mssg_len);
 
                 length = mssg_len;
                 j = 0;
 
-                int _last10 = usize;
-                for (i = 1; i <= _last10; i += 1)
+                int __last10 = usize;
+                for (i = 1; i <= __last10; i += 1)
                 {
                     if (help[i - 1] == 2)
                     {
@@ -751,8 +751,8 @@ public unsafe partial class Support
         // As for the scores, we will report the average of the MATCHO and
         // MATCHC scores for the best matches.
         //
-        int _last11 = _SpiceLib.CARDI(best);
-        for (i = 1; i <= _last11; i += 1)
+        int __last11 = _SpiceLib.CARDI(best);
+        for (i = 1; i <= __last11; i += 1)
         {
             oscore = MATCHO(mywd, 32, known + (best[i + 5] + 5) * known_len, known_len);
             cscore = MATCHC(mywd, 32, known + (best[i + 5] + 5) * known_len, known_len);
@@ -765,7 +765,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib.SCARDI(Arg(&_i1, _SpiceLib.CARDI(best)), scores);
+        _SpiceLib.SCARDI(Arg(&__i1, _SpiceLib.CARDI(best)), scores);
 
         return;
     }
@@ -774,14 +774,14 @@ public unsafe partial class Support
     private void _BESTWD_scoped(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
         // BESTWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BESTWD_core(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

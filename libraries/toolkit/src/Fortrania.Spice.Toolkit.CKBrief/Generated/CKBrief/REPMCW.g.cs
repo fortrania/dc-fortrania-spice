@@ -244,12 +244,12 @@ public unsafe partial class CKBriefMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int mrkpos = 0;
         int vlngth = 0;
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int width_value = *width;
 
@@ -262,17 +262,17 @@ public unsafe partial class CKBriefMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 6832 /* "REPMCW" */, 6);
+            _SpiceLib.CHKIN(__text + 6832 /* "REPMCW" */, 6);
         }
 
         //
         // If MARKER is blank, no substitution is possible.
         //
-        if (IsEqual(marker, marker_len, _text + 72 /* " " */, 1))
+        if (IsEqual(marker, marker_len, __text + 72 /* " " */, 1))
         {
             Assign(@out, out_len, @in, in_len);
 
-            _SpiceLib.CHKOUT(_text + 6832 /* "REPMCW" */, 6);
+            _SpiceLib.CHKOUT(__text + 6832 /* "REPMCW" */, 6);
             return;
         }
 
@@ -287,7 +287,7 @@ public unsafe partial class CKBriefMain
         {
             Assign(@out, out_len, @in, in_len);
 
-            _SpiceLib.CHKOUT(_text + 6832 /* "REPMCW" */, 6);
+            _SpiceLib.CHKOUT(__text + 6832 /* "REPMCW" */, 6);
             return;
         }
 
@@ -302,7 +302,7 @@ public unsafe partial class CKBriefMain
             //
             // In this case we just delete marker from input string.
             //
-            _SpiceLib.REMSUB(@in, in_len, &mrkpos, Arg(&_i1, mrkpos + _SpiceLib.LASTNB(marker, marker_len) - _SpiceLib.FRSTNB(marker, marker_len)), @out, out_len);
+            _SpiceLib.REMSUB(@in, in_len, &mrkpos, Arg(&__i1, mrkpos + _SpiceLib.LASTNB(marker, marker_len) - _SpiceLib.FRSTNB(marker, marker_len)), @out, out_len);
         }
         else if (width_value <= vlngth)
         {
@@ -310,7 +310,7 @@ public unsafe partial class CKBriefMain
             // Here we simply insert as many characters as needed into
             // our output string.
             //
-            _SpiceLib.REPSUB(@in, in_len, &mrkpos, Arg(&_i1, mrkpos + _SpiceLib.LASTNB(marker, marker_len) - _SpiceLib.FRSTNB(marker, marker_len)), value, width_value, @out, out_len);
+            _SpiceLib.REPSUB(@in, in_len, &mrkpos, Arg(&__i1, mrkpos + _SpiceLib.LASTNB(marker, marker_len) - _SpiceLib.FRSTNB(marker, marker_len)), value, width_value, @out, out_len);
         }
         else
         {
@@ -318,22 +318,22 @@ public unsafe partial class CKBriefMain
             // Here we insert all characters from VALUE and as many spaces
             // as needed to make in our output string WIDTH wide.
             //
-            _SpiceLib.REPSUB(@in, in_len, &mrkpos, Arg(&_i1, mrkpos + _SpiceLib.LASTNB(marker, marker_len) - _SpiceLib.FRSTNB(marker, marker_len)), value, vlngth, @out, out_len);
+            _SpiceLib.REPSUB(@in, in_len, &mrkpos, Arg(&__i1, mrkpos + _SpiceLib.LASTNB(marker, marker_len) - _SpiceLib.FRSTNB(marker, marker_len)), value, vlngth, @out, out_len);
 
             if (mrkpos + vlngth - 1 < out_len)
             {
-                int _last1 = width_value - vlngth;
-                for (i = 1; i <= _last1; i += 1)
+                int __last1 = width_value - vlngth;
+                for (i = 1; i <= __last1; i += 1)
                 {
                     if ((mrkpos + vlngth - 1) < out_len)
                     {
-                        _SpiceLib.REPSUB(@out, out_len, Arg(&_i1, mrkpos + vlngth), Arg(&_i2, mrkpos + vlngth - 1), _text + 72 /* " " */, 1, @out, out_len);
+                        _SpiceLib.REPSUB(@out, out_len, Arg(&__i1, mrkpos + vlngth), Arg(&__i2, mrkpos + vlngth - 1), __text + 72 /* " " */, 1, @out, out_len);
                     }
                 }
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 6832 /* "REPMCW" */, 6);
+        _SpiceLib.CHKOUT(__text + 6832 /* "REPMCW" */, 6);
         return;
     }
 }

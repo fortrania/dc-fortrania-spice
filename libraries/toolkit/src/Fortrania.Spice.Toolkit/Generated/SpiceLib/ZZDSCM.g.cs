@@ -343,7 +343,7 @@ public unsafe partial class SpiceLib
         // SPICELIB routines.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double zes = 0;
         double a1 = 0;
         double a10 = 0;
@@ -502,7 +502,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 163304 /* "ZZDSCM" */, 6);
+        CHKIN(__text + 163304 /* "ZZDSCM" */, 6);
 
         //
         // Constants
@@ -687,7 +687,7 @@ public unsafe partial class SpiceLib
         *xh2 = -(2.0 * s2_value * z22_value);
         *xh3 = -(2.0 * s2_value * (z23_value - z21_value));
 
-        CHKOUT(_text + 163304 /* "ZZDSCM" */, 6);
+        CHKOUT(__text + 163304 /* "ZZDSCM" */, 6);
 
         *snodm = snodm_value;
         *cnodm = cnodm_value;

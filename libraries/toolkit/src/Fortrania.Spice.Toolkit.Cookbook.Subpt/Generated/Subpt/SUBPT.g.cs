@@ -240,27 +240,27 @@ public unsafe partial class SubptMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[808];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[808];
+            __locals = __onStack;
         }
-        byte* line = _locals + 48;
-        byte* abcorr = _locals + 128;
-        byte* contin = _locals + 136;
-        byte* fixfrm = _locals + 144;
-        byte* leapsc = _locals + 176;
-        byte* pconst = _locals + 304;
-        byte* spkfil = _locals + 432;
-        byte* utcbeg = _locals + 560;
-        byte* utcend = _locals + 592;
-        byte* utcout = _locals + 624;
-        byte* obsrvr = _locals + 656;
-        byte* target = _locals + 720;
-        byte* str1 = _locals + 784;
-        byte* str2 = _locals + 795;
+        byte* line = __locals + 48;
+        byte* abcorr = __locals + 128;
+        byte* contin = __locals + 136;
+        byte* fixfrm = __locals + 144;
+        byte* leapsc = __locals + 176;
+        byte* pconst = __locals + 304;
+        byte* spkfil = __locals + 432;
+        byte* utcbeg = __locals + 560;
+        byte* utcend = __locals + 592;
+        byte* utcout = __locals + 624;
+        byte* obsrvr = __locals + 656;
+        byte* target = __locals + 720;
+        byte* str1 = __locals + 784;
+        byte* str2 = __locals + 795;
         double delta = 0;
         double epoch = 0;
         double etbeg = 0;
@@ -268,24 +268,24 @@ public unsafe partial class SubptMain
         double lat = 0;
         double lon = 0;
         double radius = 0;
-        double* spoint = (double*)_locals;
-        double* srfvec = (double*)(_locals + 24);
+        double* spoint = (double*)__locals;
+        double* srfvec = (double*)(__locals + 24);
         double trgepc = 0;
         int maxpts = 0;
         int npts = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Introduction.
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 8 /* "             Welcome to SUBPT                   " */, 48);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 64 /* "This program demonstrates the use of SPICELIB in" */, 48);
-        _SpiceLib.TOSTDO(_text + 120 /* "computing the apparent sub-observer point on a" */, 46);
-        _SpiceLib.TOSTDO(_text + 168 /* "target body. The computations make use of light" */, 47);
-        _SpiceLib.TOSTDO(_text + 216 /* "time and stellar aberration corrections." */, 40);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 8 /* "             Welcome to SUBPT                   " */, 48);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 64 /* "This program demonstrates the use of SPICELIB in" */, 48);
+        _SpiceLib.TOSTDO(__text + 120 /* "computing the apparent sub-observer point on a" */, 46);
+        _SpiceLib.TOSTDO(__text + 168 /* "target body. The computations make use of light" */, 47);
+        _SpiceLib.TOSTDO(__text + 216 /* "time and stellar aberration corrections." */, 40);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // Get all input.  For brevity we will not do any error checking
@@ -293,18 +293,18 @@ public unsafe partial class SubptMain
         // checking.
         //
         //
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 264 /* "Enter the name of leapseconds kernel file: " */, 43, leapsc, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 264 /* "Enter the name of leapseconds kernel file: " */, 43, leapsc, 128);
 
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 312 /* "Enter the name of a planetary constants kernel: " */, 48, pconst, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 312 /* "Enter the name of a planetary constants kernel: " */, 48, pconst, 128);
 
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.PROMPT(_text + 368 /* "Enter the name of a binary SPK file: " */, 37, spkfil, 128);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.PROMPT(__text + 368 /* "Enter the name of a binary SPK file: " */, 37, spkfil, 128);
 
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
-        _SpiceLib.TOSTDO(_text + 408 /* "Working ... Please wait." */, 24);
-        _SpiceLib.TOSTDO(_text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
+        _SpiceLib.TOSTDO(__text + 408 /* "Working ... Please wait." */, 24);
+        _SpiceLib.TOSTDO(__text /* " " */, 1);
 
         //
         // Load the leapseconds kernel file for time conversions and the
@@ -323,22 +323,22 @@ public unsafe partial class SubptMain
         //
         // Begin the continuation loop.
         //
-        Assign(contin, 8, _text + 440 /* "Y" */, 1);
+        Assign(contin, 8, __text + 440 /* "Y" */, 1);
 
-        while (IsEqual(contin, 8, _text + 440 /* "Y" */, 1))
+        while (IsEqual(contin, 8, __text + 440 /* "Y" */, 1))
         {
-            _SpiceLib.PROMPT(_text + 448 /* "Enter the name for the observing body: " */, 39, obsrvr, 64);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 448 /* "Enter the name for the observing body: " */, 39, obsrvr, 64);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-            _SpiceLib.PROMPT(_text + 488 /* "Enter the name for a target body: " */, 34, target, 64);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 488 /* "Enter the name for a target body: " */, 34, target, 64);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-            _SpiceLib.PROMPT(_text + 528 /* "Enter the name of the target body-fixed frame: " */, 47, fixfrm, 32);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 528 /* "Enter the name of the target body-fixed frame: " */, 47, fixfrm, 32);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-            _SpiceLib.PROMPT(_text + 576 /* "Enter the number of points to calculate: " */, 41, line, 80);
+            _SpiceLib.PROMPT(__text + 576 /* "Enter the number of points to calculate: " */, 41, line, 80);
             _SpiceLib.PRSINT(line, 80, &maxpts);
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
 
             // Make sure that the number of sub-observer point calculations
             // is >= 1, to avoid a division by zero error.
@@ -354,19 +354,19 @@ public unsafe partial class SubptMain
             //
             if (maxpts == 1)
             {
-                _SpiceLib.PROMPT(_text + 624 /* "Enter the UTC time: " */, 20, utcbeg, 32);
-                _SpiceLib.TOSTDO(_text /* " " */, 1);
+                _SpiceLib.PROMPT(__text + 624 /* "Enter the UTC time: " */, 20, utcbeg, 32);
+                _SpiceLib.TOSTDO(__text /* " " */, 1);
 
                 _SpiceLib.STR2ET(utcbeg, 32, &etbeg);
                 delta = 0.0;
             }
             else
             {
-                _SpiceLib.PROMPT(_text + 648 /* "Enter the beginning UTC time: " */, 30, utcbeg, 32);
-                _SpiceLib.TOSTDO(_text /* " " */, 1);
+                _SpiceLib.PROMPT(__text + 648 /* "Enter the beginning UTC time: " */, 30, utcbeg, 32);
+                _SpiceLib.TOSTDO(__text /* " " */, 1);
 
-                _SpiceLib.PROMPT(_text + 680 /* "Enter the ending UTC time: " */, 27, utcend, 32);
-                _SpiceLib.TOSTDO(_text /* " " */, 1);
+                _SpiceLib.PROMPT(__text + 680 /* "Enter the ending UTC time: " */, 27, utcend, 32);
+                _SpiceLib.TOSTDO(__text /* " " */, 1);
 
                 //
                 // Convert the UTC time interval endpoints to seconds past
@@ -386,22 +386,22 @@ public unsafe partial class SubptMain
             // Set the aberration flag. We will use 'LT+S' (for Light-Time
             // plus Stellar Aberration Corrections).
             //
-            Assign(abcorr, 8, _text + 712 /* "LT+S" */, 4);
+            Assign(abcorr, 8, __text + 712 /* "LT+S" */, 4);
 
             //
             // Write the headings for the table of values.
             //
-            _SpiceLib.TOSTDO(_text + 720 /* "Planetocentric coordinates for the nearest point" */, 48);
-            _SpiceLib.TOSTDO(_text + 776 /* "on the target body to the observing body (deg)." */, 47);
+            _SpiceLib.TOSTDO(__text + 720 /* "Planetocentric coordinates for the nearest point" */, 48);
+            _SpiceLib.TOSTDO(__text + 776 /* "on the target body to the observing body (deg)." */, 47);
 
-            Assign(line, 80, _text + 824 /* "Target body: #          Observing body: #" */, 41);
-            _SpiceLib.REPMC(line, 80, _text + 872 /* "#" */, 1, target, 64, line, 80);
-            _SpiceLib.REPMC(line, 80, _text + 872 /* "#" */, 1, obsrvr, 64, line, 80);
+            Assign(line, 80, __text + 824 /* "Target body: #          Observing body: #" */, 41);
+            _SpiceLib.REPMC(line, 80, __text + 872 /* "#" */, 1, target, 64, line, 80);
+            _SpiceLib.REPMC(line, 80, __text + 872 /* "#" */, 1, obsrvr, 64, line, 80);
             _SpiceLib.TOSTDO(line, 80);
 
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.TOSTDO(_text + 880 /* "       UTC Time            Lat         Lon" */, 42);
-            _SpiceLib.TOSTDO(_text + 928 /* "----------------------------------------------" */, 46);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 880 /* "       UTC Time            Lat         Lon" */, 42);
+            _SpiceLib.TOSTDO(__text + 928 /* "----------------------------------------------" */, 46);
 
             //
             // Now, everything is set up.
@@ -432,7 +432,7 @@ public unsafe partial class SubptMain
                 // Please see the SUBPNT source file header for further
                 // information.
                 //
-                _SpiceLib.SUBPNT(_text + 976 /* "Near point: ellipsoid" */, 21, target, 64, &epoch, fixfrm, 32, abcorr, 8, obsrvr, 64, spoint, &trgepc, srfvec);
+                _SpiceLib.SUBPNT(__text + 976 /* "Near point: ellipsoid" */, 21, target, 64, &epoch, fixfrm, 32, abcorr, 8, obsrvr, 64, spoint, &trgepc, srfvec);
 
                 _SpiceLib.RECLAT(spoint, &radius, &lon, &lat);
 
@@ -445,14 +445,14 @@ public unsafe partial class SubptMain
                 //
                 // Convert the current EPOCH to UTC time for display.
                 //
-                _SpiceLib.ET2UTC(&epoch, _text + 1000 /* "C" */, 1, Arg(&_i1, 3), utcout, 32);
+                _SpiceLib.ET2UTC(&epoch, __text + 1000 /* "C" */, 1, Arg(&__i1, 3), utcout, 32);
 
                 //
                 // Display results in a table format:
                 //
-                _SpiceLib.DPFMT(&lat, _text + 1008 /* "XXX.XXXXX" */, 9, str1, 11);
-                _SpiceLib.DPFMT(&lon, _text + 1008 /* "XXX.XXXXX" */, 9, str2, 11);
-                Concat(line, 80).Add(_text + 1024 /* "  " */, 2).Add(utcout, 20).Add(_text + 1024 /* "  " */, 2).Add(str1, 11).Add(_text + 1024 /* "  " */, 2).Add(str2, 11).Pad();
+                _SpiceLib.DPFMT(&lat, __text + 1008 /* "XXX.XXXXX" */, 9, str1, 11);
+                _SpiceLib.DPFMT(&lon, __text + 1008 /* "XXX.XXXXX" */, 9, str2, 11);
+                Concat(line, 80).Add(__text + 1024 /* "  " */, 2).Add(utcout, 20).Add(__text + 1024 /* "  " */, 2).Add(str1, 11).Add(__text + 1024 /* "  " */, 2).Add(str2, 11).Pad();
                 _SpiceLib.TOSTDO(line, 80);
 
                 epoch = epoch + delta;
@@ -462,34 +462,34 @@ public unsafe partial class SubptMain
             //
             // Continue?
             //
-            _SpiceLib.TOSTDO(_text /* " " */, 1);
-            _SpiceLib.PROMPT(_text + 1032 /* "Continue? (Enter Y or N): " */, 26, contin, 8);
+            _SpiceLib.TOSTDO(__text /* " " */, 1);
+            _SpiceLib.PROMPT(__text + 1032 /* "Continue? (Enter Y or N): " */, 26, contin, 8);
 
-            if (IsEqual(contin, 8, _text + 1064 /* "y " */, 2))
+            if (IsEqual(contin, 8, __text + 1064 /* "y " */, 2))
             {
-                Assign(contin, 8, _text + 440 /* "Y" */, 1);
+                Assign(contin, 8, __text + 440 /* "Y" */, 1);
             }
-            else if (IsEqual(contin, 8, _text /* " " */, 1))
+            else if (IsEqual(contin, 8, __text /* " " */, 1))
             {
-                Assign(contin, 8, _text + 440 /* "Y" */, 1);
+                Assign(contin, 8, __text + 440 /* "Y" */, 1);
             }
         }
 
-        _SpiceLib.BYEBYE(_text + 1072 /* "SUCCESS" */, 7);
+        _SpiceLib.BYEBYE(__text + 1072 /* "SUCCESS" */, 7);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SUBPT_scoped()
     {
         // SUBPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUBPT_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -330,14 +330,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1344;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1344;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* native = _locals;
+        byte* native = __locals;
         int doscnt = 0;
         int i = 0;
         int iostat = 0;
@@ -352,28 +352,28 @@ public unsafe partial class SpiceLib
         //
         if (RETURN())
         {
-            Assign(termin, termin_len, _text + 6624 /* "?" */, 1);
+            Assign(termin, termin_len, __text + 6624 /* "?" */, 1);
             return;
         }
 
         //
         // Check-in to the error system.
         //
-        _CHKIN_core(_text + 152632 /* "ZZASCII" */, 7);
+        _CHKIN_core(__text + 152632 /* "ZZASCII" */, 7);
 
         //
         // Retrieve the native line terminator.
         //
-        ZZPLATFM(_text + 152640 /* "TEXT_FORMAT" */, 11, native, 5);
+        ZZPLATFM(__text + 152640 /* "TEXT_FORMAT" */, 11, native, 5);
 
         //
         // If it is VAX, return immediately with undefined terminator.
         //
-        if (EQSTR(native, 5, _text + 152656 /* "VAX" */, 3))
+        if (EQSTR(native, 5, __text + 152656 /* "VAX" */, 3))
         {
-            Assign(termin, termin_len, _text + 6624 /* "?" */, 1);
+            Assign(termin, termin_len, __text + 6624 /* "?" */, 1);
 
-            _CHKOUT_core(_text + 152632 /* "ZZASCII" */, 7);
+            _CHKOUT_core(__text + 152632 /* "ZZASCII" */, 7);
             return;
         }
 
@@ -389,11 +389,11 @@ public unsafe partial class SpiceLib
         //
         if (line_len < 3)
         {
-            Assign(termin, termin_len, _text + 6624 /* "?" */, 1);
+            Assign(termin, termin_len, __text + 6624 /* "?" */, 1);
 
-            SETMSG(_text + 152664 /* "Work string lacks sufficient length to perform operation." */, 57);
-            SIGERR(_text + 152728 /* "SPICE(STRINGTOOSHORT)" */, 21);
-            _CHKOUT_core(_text + 152632 /* "ZZASCII" */, 7);
+            SETMSG(__text + 152664 /* "Work string lacks sufficient length to perform operation." */, 57);
+            SIGERR(__text + 152728 /* "SPICE(STRINGTOOSHORT)" */, 21);
+            _CHKOUT_core(__text + 152632 /* "ZZASCII" */, 7);
             return;
         }
 
@@ -413,29 +413,29 @@ public unsafe partial class SpiceLib
             // The open failed, can't determine the terminator if the routine
             // can't open the file.
             //
-            Assign(termin, termin_len, _text + 6624 /* "?" */, 1);
+            Assign(termin, termin_len, __text + 6624 /* "?" */, 1);
 
             //
             // Execute a close, J.I.C.
             //
             _io.Require(_io.Close(ProgramUnits.ZZASCII.Value, number));
 
-            SETMSG(_text + 152752 /* "File open failed for file '$1'. IOSTAT  value $2." */, 49);
-            _ERRCH_core(_text + 152808 /* "$1" */, 2, file, file_len);
-            _ERRINT_core(_text + 152816 /* "$2" */, 2, &iostat);
-            SIGERR(_text + 152824 /* "SPICE(FILEOPENFAIL)" */, 19);
-            _CHKOUT_core(_text + 152632 /* "ZZASCII" */, 7);
+            SETMSG(__text + 152752 /* "File open failed for file '$1'. IOSTAT  value $2." */, 49);
+            _ERRCH_core(__text + 152808 /* "$1" */, 2, file, file_len);
+            _ERRINT_core(__text + 152816 /* "$2" */, 2, &iostat);
+            SIGERR(__text + 152824 /* "SPICE(FILEOPENFAIL)" */, 19);
+            _CHKOUT_core(__text + 152632 /* "ZZASCII" */, 7);
             return;
         }
 
         //
         // Read a line into the LINE variable assigned by the user.
         //
-        Assign(line, line_len, _text + 488 /* " " */, 1);
+        Assign(line, line_len, __text + 488 /* " " */, 1);
 
-        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZASCII.Value, number, record: 1);
-        _reader1.Read(line, line_len, 1);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZASCII.Value, number, record: 1);
+        __reader1.Read(line, line_len, 1);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
@@ -445,14 +445,14 @@ public unsafe partial class SpiceLib
             // making wrong determination based on it, set terminator to
             // undefined and return.
             //
-            Assign(termin, termin_len, _text + 6624 /* "?" */, 1);
+            Assign(termin, termin_len, __text + 6624 /* "?" */, 1);
 
             //
             // Execute a close, J.I.C.
             //
             _io.Require(_io.Close(ProgramUnits.ZZASCII.Value, number));
 
-            _CHKOUT_core(_text + 152632 /* "ZZASCII" */, 7);
+            _CHKOUT_core(__text + 152632 /* "ZZASCII" */, 7);
             return;
         }
 
@@ -514,14 +514,14 @@ public unsafe partial class SpiceLib
             //
             // Only DOS terminator counter is non-zero. ID the file as DOS.
             //
-            Assign(termin, termin_len, _text + 152848 /* "CR-LF" */, 5);
+            Assign(termin, termin_len, __text + 152848 /* "CR-LF" */, 5);
         }
         else if (doscnt == 0 && unxcnt > 0 && maccnt == 0)
         {
             //
             // Only Unix terminator counter is non-zero. ID the file as UNIX.
             //
-            Assign(termin, termin_len, _text + 152856 /* "LF" */, 2);
+            Assign(termin, termin_len, __text + 152856 /* "LF" */, 2);
         }
         else if (doscnt == 0 && unxcnt == 0 && maccnt > 0)
         {
@@ -529,7 +529,7 @@ public unsafe partial class SpiceLib
             // Only Mac terminator counter is non-zero. ID the file as Mac
             // Classic.
             //
-            Assign(termin, termin_len, _text + 152864 /* "CR" */, 2);
+            Assign(termin, termin_len, __text + 152864 /* "CR" */, 2);
         }
         else
         {
@@ -539,7 +539,7 @@ public unsafe partial class SpiceLib
             // one kind of terminators. In either case the format of the file
             // is unclear.
             //
-            Assign(termin, termin_len, _text + 6624 /* "?" */, 1);
+            Assign(termin, termin_len, __text + 6624 /* "?" */, 1);
         }
 
         //
@@ -557,20 +557,20 @@ public unsafe partial class SpiceLib
             // If the terminator was identified and does not match the native
             // one, error out.
             //
-            if (!EQSTR(termin, termin_len, native, 5) && !EQSTR(termin, termin_len, _text + 6624 /* "?" */, 1))
+            if (!EQSTR(termin, termin_len, native, 5) && !EQSTR(termin, termin_len, __text + 6624 /* "?" */, 1))
             {
-                SETMSG(_text + 152872 /* "Text file '$1' contains lines terminated with '$2' while the expected terminator for this platform is '$3'. SPICE cannot process the file in the current form. This problem likely occurred because the file was copied in binary mode between operating systems where the operating systems use different text line terminators. Try converting the file to native text form using a utility such as dos2unix or unix2dos." */, 411);
+                SETMSG(__text + 152872 /* "Text file '$1' contains lines terminated with '$2' while the expected terminator for this platform is '$3'. SPICE cannot process the file in the current form. This problem likely occurred because the file was copied in binary mode between operating systems where the operating systems use different text line terminators. Try converting the file to native text form using a utility such as dos2unix or unix2dos." */, 411);
 
-                _ERRCH_core(_text + 152808 /* "$1" */, 2, file, file_len);
-                _ERRCH_core(_text + 152816 /* "$2" */, 2, termin, termin_len);
-                _ERRCH_core(_text + 153288 /* "$3" */, 2, native, 5);
-                SIGERR(_text + 153296 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
-                _CHKOUT_core(_text + 152632 /* "ZZASCII" */, 7);
+                _ERRCH_core(__text + 152808 /* "$1" */, 2, file, file_len);
+                _ERRCH_core(__text + 152816 /* "$2" */, 2, termin, termin_len);
+                _ERRCH_core(__text + 153288 /* "$3" */, 2, native, 5);
+                SIGERR(__text + 153296 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+                _CHKOUT_core(__text + 152632 /* "ZZASCII" */, 7);
                 return;
             }
         }
 
-        _CHKOUT_core(_text + 152632 /* "ZZASCII" */, 7);
+        _CHKOUT_core(__text + 152632 /* "ZZASCII" */, 7);
 
         return;
     }
@@ -579,14 +579,14 @@ public unsafe partial class SpiceLib
     private void _ZZASCII_scoped(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
     {
         // ZZASCII called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZASCII_core(file, file_len, line, line_len, check, termin, termin_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

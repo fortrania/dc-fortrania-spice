@@ -257,32 +257,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int msize = 3;
         const int s18tp0 = 0;
         const int s18ps0 = 12;
         const int s18tp1 = 1;
         const int s18ps1 = 6;
-        byte* _locals = _region.Start + 80;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
+        double* data = (double*)__locals;
         int i = 0;
         int ndir = 0;
         int nrec = 0;
         int offe = 0;
         int offset = 0;
         int packsz = 0;
-        int* rec = (int*)(_locals + 96);
+        int* rec = (int*)(__locals + 96);
         int subtyp = 0;
         int winsiz = 0;
         int wnszm1 = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int baddr_value = *baddr;
         double begin_value = *begin;
@@ -297,7 +297,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 120120 /* "SPKS18" */, 6);
+            _CHKIN_core(__text + 120120 /* "SPKS18" */, 6);
         }
 
         //
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
         //
         if (begin_value > end_value)
         {
-            _CHKOUT_core(_text + 120120 /* "SPKS18" */, 6);
+            _CHKOUT_core(__text + 120120 /* "SPKS18" */, 6);
             return;
         }
 
@@ -315,7 +315,7 @@ public unsafe partial class SpiceLib
         // Get the type 18 segment subtype.  Next get the quantity "window
         // size." Also get the number of records in the segment.
         //
-        DAFGDA(handle, Arg(&_i1, *eaddr - msize + 1), eaddr, data);
+        DAFGDA(handle, Arg(&__i1, *eaddr - msize + 1), eaddr, data);
 
         subtyp = Nint(data[0]);
         winsiz = Nint(data[1]);
@@ -334,10 +334,10 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 113360 /* "Unexpected SPK type 18 subtype found in type 18 record." */, 55);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-            SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-            _CHKOUT_core(_text + 120120 /* "SPKS18" */, 6);
+            SETMSG(__text + 113360 /* "Unexpected SPK type 18 subtype found in type 18 record." */, 55);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+            SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+            _CHKOUT_core(__text + 120120 /* "SPKS18" */, 6);
             return;
         }
 
@@ -358,12 +358,12 @@ public unsafe partial class SpiceLib
         // state to be transferred.
         //
         rec[1] = 1;
-        DAFGDA(handle, Arg(&_i1, offe + rec[1]), Arg(&_i2, offe + rec[1]), data);
+        DAFGDA(handle, Arg(&__i1, offe + rec[1]), Arg(&__i2, offe + rec[1]), data);
 
         while (rec[1] < nrec && data[0] < end_value)
         {
             rec[1] = rec[1] + 1;
-            DAFGDA(handle, Arg(&_i1, offe + rec[1]), Arg(&_i2, offe + rec[1]), data);
+            DAFGDA(handle, Arg(&__i1, offe + rec[1]), Arg(&__i2, offe + rec[1]), data);
         }
 
         //
@@ -384,12 +384,12 @@ public unsafe partial class SpiceLib
         // state to be transferred.
         //
         rec[0] = nrec;
-        DAFGDA(handle, Arg(&_i1, offe + rec[0]), Arg(&_i2, offe + rec[0]), data);
+        DAFGDA(handle, Arg(&__i1, offe + rec[0]), Arg(&__i2, offe + rec[0]), data);
 
         while (rec[0] > 1 && data[0] > begin_value)
         {
             rec[0] = rec[0] - 1;
-            DAFGDA(handle, Arg(&_i1, offe + rec[0]), Arg(&_i2, offe + rec[0]), data);
+            DAFGDA(handle, Arg(&__i1, offe + rec[0]), Arg(&__i2, offe + rec[0]), data);
         }
 
         //
@@ -402,45 +402,45 @@ public unsafe partial class SpiceLib
         //
         // Copy states REC(1) through REC(2) to the output file.
         //
-        int _last1 = rec[1];
-        for (i = rec[0]; i <= _last1; i += 1)
+        int __last1 = rec[1];
+        for (i = rec[0]; i <= __last1; i += 1)
         {
             offset = baddr_value - 1 + (i - 1) * packsz;
 
-            DAFGDA(handle, Arg(&_i1, offset + 1), Arg(&_i2, offset + packsz), data);
+            DAFGDA(handle, Arg(&__i1, offset + 1), Arg(&__i2, offset + packsz), data);
             DAFADA(data, &packsz);
         }
 
         //
         // Copy epochs REC(1) through REC(2) to the output file.
         //
-        int _last2 = rec[1];
-        for (i = rec[0]; i <= _last2; i += 1)
+        int __last2 = rec[1];
+        for (i = rec[0]; i <= __last2; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
-            DAFADA(data, Arg(&_i1, 1));
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
+            DAFADA(data, Arg(&__i1, 1));
         }
 
         //
         // Put every 100'th epoch into the directory, except the last
         // epoch, if that epoch's index would be a multiple of 100.
         //
-        int _last3 = rec[1] - 1;
-        for (i = rec[0] + 99; i <= _last3; i += 100)
+        int __last3 = rec[1] - 1;
+        for (i = rec[0] + 99; i <= __last3; i += 100)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
-            DAFADA(data, Arg(&_i1, 1));
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
+            DAFADA(data, Arg(&__i1, 1));
         }
 
         //
         // Store subtype, the window size, and the number of
         // records to end the segment.
         //
-        DAFADA(Arg(&_d1, (double)subtyp), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)winsiz), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)(rec[1] - rec[0] + 1)), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)subtyp), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)winsiz), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)(rec[1] - rec[0] + 1)), Arg(&__i1, 1));
 
-        _CHKOUT_core(_text + 120120 /* "SPKS18" */, 6);
+        _CHKOUT_core(__text + 120120 /* "SPKS18" */, 6);
         return;
     }
 
@@ -448,14 +448,14 @@ public unsafe partial class SpiceLib
     private void _SPKS18_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS18 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS18_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

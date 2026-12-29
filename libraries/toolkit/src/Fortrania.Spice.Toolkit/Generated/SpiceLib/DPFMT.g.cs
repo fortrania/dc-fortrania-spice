@@ -324,16 +324,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* fill = _locals;
-        byte* sign = _locals + 1;
-        byte* mystr = _locals + 2;
+        byte* fill = __locals;
+        byte* sign = __locals + 1;
+        byte* mystr = __locals + 2;
         double y = 0;
         int declen = 0;
         int dpat = 0;
@@ -351,8 +351,8 @@ public unsafe partial class SpiceLib
         int needsn = 0;
         int ovflow = 0;
         int shift = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
 
@@ -363,7 +363,7 @@ public unsafe partial class SpiceLib
         //
         // Determine where the picture ends.
         //
-        firstb = POS(pictur, pictur_len, _text + 488 /* " " */, 1, Arg(&_i1, 1));
+        firstb = POS(pictur, pictur_len, __text + 488 /* " " */, 1, Arg(&__i1, 1));
 
         if (firstb == 0)
         {
@@ -379,46 +379,46 @@ public unsafe partial class SpiceLib
         //
         if (lastch == 0)
         {
-            _CHKIN_core(_text + 38040 /* "DPFMT" */, 5);
-            SETMSG(_text + 38048 /* "The format picture must begin with a non-blank character. The picture supplied was begun with a blank." */, 102);
-            SIGERR(_text + 38152 /* "SPICE(NOPICTURE)" */, 16);
-            _CHKOUT_core(_text + 38040 /* "DPFMT" */, 5);
+            _CHKIN_core(__text + 38040 /* "DPFMT" */, 5);
+            SETMSG(__text + 38048 /* "The format picture must begin with a non-blank character. The picture supplied was begun with a blank." */, 102);
+            SIGERR(__text + 38152 /* "SPICE(NOPICTURE)" */, 16);
+            _CHKOUT_core(__text + 38040 /* "DPFMT" */, 5);
             return;
         }
         else if (lastch == 1)
         {
-            if (IsEqual(pictur, pictur_len, _text + 38176 /* "+" */, 1) || IsEqual(pictur, pictur_len, _text + 38184 /* "-" */, 1) || IsEqual(pictur, pictur_len, _text + 2680 /* "." */, 1))
+            if (IsEqual(pictur, pictur_len, __text + 38176 /* "+" */, 1) || IsEqual(pictur, pictur_len, __text + 38184 /* "-" */, 1) || IsEqual(pictur, pictur_len, __text + 2680 /* "." */, 1))
             {
-                _CHKIN_core(_text + 38040 /* "DPFMT" */, 5);
-                SETMSG(_text + 38192 /* "Format pictures must have at least one significant character. The picture provided '#' does not. " */, 97);
-                _ERRCH_core(_text + 992 /* "#" */, 1, pictur, 1);
-                SIGERR(_text + 38296 /* "SPICE(BADPICTURE)" */, 17);
-                _CHKOUT_core(_text + 38040 /* "DPFMT" */, 5);
+                _CHKIN_core(__text + 38040 /* "DPFMT" */, 5);
+                SETMSG(__text + 38192 /* "Format pictures must have at least one significant character. The picture provided '#' does not. " */, 97);
+                _ERRCH_core(__text + 992 /* "#" */, 1, pictur, 1);
+                SIGERR(__text + 38296 /* "SPICE(BADPICTURE)" */, 17);
+                _CHKOUT_core(__text + 38040 /* "DPFMT" */, 5);
                 return;
             }
         }
         else if (lastch == 2)
         {
-            if (IsEqual(pictur, pictur_len, _text + 38320 /* "+." */, 2) || IsEqual(pictur, pictur_len, _text + 38328 /* "-." */, 2))
+            if (IsEqual(pictur, pictur_len, __text + 38320 /* "+." */, 2) || IsEqual(pictur, pictur_len, __text + 38328 /* "-." */, 2))
             {
-                _CHKIN_core(_text + 38040 /* "DPFMT" */, 5);
-                SETMSG(_text + 38192 /* "Format pictures must have at least one significant character. The picture provided '#' does not. " */, 97);
-                _ERRCH_core(_text + 992 /* "#" */, 1, pictur, 2);
-                SIGERR(_text + 38296 /* "SPICE(BADPICTURE)" */, 17);
-                _CHKOUT_core(_text + 38040 /* "DPFMT" */, 5);
+                _CHKIN_core(__text + 38040 /* "DPFMT" */, 5);
+                SETMSG(__text + 38192 /* "Format pictures must have at least one significant character. The picture provided '#' does not. " */, 97);
+                _ERRCH_core(__text + 992 /* "#" */, 1, pictur, 2);
+                SIGERR(__text + 38296 /* "SPICE(BADPICTURE)" */, 17);
+                _CHKOUT_core(__text + 38040 /* "DPFMT" */, 5);
                 return;
             }
         }
         else if (lastch > str_len)
         {
-            _CHKIN_core(_text + 38040 /* "DPFMT" */, 5);
-            SETMSG(_text + 38336 /* "The output string is not long enough to accommodate a number formatted according to the supplied format picture. The output string has length #. The output picture '#' requires # characters. " */, 191);
+            _CHKIN_core(__text + 38040 /* "DPFMT" */, 5);
+            SETMSG(__text + 38336 /* "The output string is not long enough to accommodate a number formatted according to the supplied format picture. The output string has length #. The output picture '#' requires # characters. " */, 191);
 
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, str_len));
-            _ERRCH_core(_text + 992 /* "#" */, 1, pictur, lastch);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &lastch);
-            SIGERR(_text + 38528 /* "SPICE(OUTPUTTOOSHORT)" */, 21);
-            _CHKOUT_core(_text + 38040 /* "DPFMT" */, 5);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, str_len));
+            _ERRCH_core(__text + 992 /* "#" */, 1, pictur, lastch);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &lastch);
+            SIGERR(__text + 38528 /* "SPICE(OUTPUTTOOSHORT)" */, 21);
+            _CHKOUT_core(__text + 38040 /* "DPFMT" */, 5);
             return;
         }
 
@@ -509,7 +509,7 @@ public unsafe partial class SpiceLib
         //
         // See if there is a decimal point.
         //
-        dpat = POS(pictur, pictur_len, _text + 2680 /* "." */, 1, Arg(&_i1, 1));
+        dpat = POS(pictur, pictur_len, __text + 2680 /* "." */, 1, Arg(&__i1, 1));
 
         //
         // The integer part is the stuff to the left of the first
@@ -564,8 +564,8 @@ public unsafe partial class SpiceLib
                     // decimal point.  We simply fill the output
                     // string with the '*' character.
                     //
-                    int _last1 = lastch;
-                    for (i = 1; i <= _last1; i += 1)
+                    int __last1 = lastch;
+                    for (i = 1; i <= __last1; i += 1)
                     {
                         *(str + i - 1) = (byte)'*';
                     }
@@ -619,8 +619,8 @@ public unsafe partial class SpiceLib
 
             if (sigdig < 1)
             {
-                int _last2 = lastch;
-                for (i = 1; i <= _last2; i += 1)
+                int __last2 = lastch;
+                for (i = 1; i <= __last2; i += 1)
                 {
                     *(str + i - 1) = (byte)'*';
                 }
@@ -643,8 +643,8 @@ public unsafe partial class SpiceLib
         //
         if ((intlen == 0 && declen == 0) || -intlen > declen)
         {
-            int _last3 = lastch;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = lastch;
+            for (i = 1; i <= __last3; i += 1)
             {
                 *(str + i - 1) = (byte)'*';
             }
@@ -657,7 +657,7 @@ public unsafe partial class SpiceLib
         // the string without overflow.
         //
         start = sgnlen + 1;
-        ZZVSBSTR(Arg(&_i1, -intlen), &declen, Arg(&_i2, 1), str + start - 1, str_len - start + 1, &ovflow);
+        ZZVSBSTR(Arg(&__i1, -intlen), &declen, Arg(&__i2, 1), str + start - 1, str_len - start + 1, &ovflow);
 
         //
         // We might be done at this point.  The IF-THEN block below
@@ -685,8 +685,8 @@ public unsafe partial class SpiceLib
 
             if (sigdig < 1)
             {
-                int _last4 = lastch;
-                for (i = 1; i <= _last4; i += 1)
+                int __last4 = lastch;
+                for (i = 1; i <= __last4; i += 1)
                 {
                     *(str + i - 1) = (byte)'*';
                 }
@@ -707,7 +707,7 @@ public unsafe partial class SpiceLib
             // We need to move the sign right until, there are no
             // blanks between it and the next character.
             //
-            frstch = NCPOS(str, str_len, _text + 38552 /* " -" */, 2, Arg(&_i1, 1));
+            frstch = NCPOS(str, str_len, __text + 38552 /* " -" */, 2, Arg(&__i1, 1));
 
             if (frstch > 2)
             {
@@ -723,14 +723,14 @@ public unsafe partial class SpiceLib
     private void _DPFMT_scoped(double* x, byte* pictur, int pictur_len, byte* str, int str_len)
     {
         // DPFMT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DPFMT_core(x, pictur, pictur_len, str, str_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

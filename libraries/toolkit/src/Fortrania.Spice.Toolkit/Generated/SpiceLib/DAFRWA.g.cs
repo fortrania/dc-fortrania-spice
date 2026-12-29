@@ -165,7 +165,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -176,12 +176,12 @@ public unsafe partial class SpiceLib
         }
         else if (*recno <= 0 || *wordno <= 0)
         {
-            CHKIN(_text + 24232 /* "DAFRWA" */, 6);
-            SETMSG(_text + 24240 /* "No address for record #, word #." */, 32);
-            ERRINT(_text + 992 /* "#" */, 1, recno);
-            ERRINT(_text + 992 /* "#" */, 1, wordno);
-            SIGERR(_text + 24280 /* "SPICE(DAFNOSUCHADDR)" */, 20);
-            CHKOUT(_text + 24232 /* "DAFRWA" */, 6);
+            CHKIN(__text + 24232 /* "DAFRWA" */, 6);
+            SETMSG(__text + 24240 /* "No address for record #, word #." */, 32);
+            ERRINT(__text + 992 /* "#" */, 1, recno);
+            ERRINT(__text + 992 /* "#" */, 1, wordno);
+            SIGERR(__text + 24280 /* "SPICE(DAFNOSUCHADDR)" */, 20);
+            CHKOUT(__text + 24232 /* "DAFRWA" */, 6);
             return;
         }
 
@@ -197,7 +197,7 @@ public unsafe partial class SpiceLib
     // $Procedure DAFARW ( DAF, address to record/word )
     public void DAFARW(int* addr, int* recno, int* wordno)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int addr_value = *addr;
         int recno_value = *recno;
@@ -346,12 +346,12 @@ public unsafe partial class SpiceLib
         }
         else if (addr_value <= 0)
         {
-            CHKIN(_text + 24304 /* "DAFARW" */, 6);
-            SETMSG(_text + 24312 /* "No record, word for address #." */, 30);
-            ERRINT(_text + 992 /* "#" */, 1, addr);
+            CHKIN(__text + 24304 /* "DAFARW" */, 6);
+            SETMSG(__text + 24312 /* "No record, word for address #." */, 30);
+            ERRINT(__text + 992 /* "#" */, 1, addr);
             addr_value = *addr;
-            SIGERR(_text + 24280 /* "SPICE(DAFNOSUCHADDR)" */, 20);
-            CHKOUT(_text + 24304 /* "DAFARW" */, 6);
+            SIGERR(__text + 24280 /* "SPICE(DAFNOSUCHADDR)" */, 20);
+            CHKOUT(__text + 24304 /* "DAFARW" */, 6);
             *recno = recno_value;
             return;
         }

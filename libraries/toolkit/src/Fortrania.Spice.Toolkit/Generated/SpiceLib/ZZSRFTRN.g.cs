@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSRFTRN()
     {
-        byte* _state = _stateMemory.Allocate(208248);
-        int* pass1 = (int*)(_state + 208236);
+        byte* __state = _stateMemory.Allocate(208248);
+        int* pass1 = (int*)(__state + 208236);
         pass1[0] = 1;
-        _state_ZZSRFTRN = _state;
-        return _state;
+        _state_ZZSRFTRN = __state;
+        return __state;
     }
 
     // $Procedure ZZSRFTRN ( Surface name/ID mapping umbrella )
@@ -440,50 +440,50 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 245184 /* "ZZSRFTRN" */, 8);
-        SETMSG(_text + 245824 /* "ZZSRFTRN is an umbrella routine. It should never be called directly." */, 68);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 245184 /* "ZZSRFTRN" */, 8);
+        CHKIN(__text + 245184 /* "ZZSRFTRN" */, 8);
+        SETMSG(__text + 245824 /* "ZZSRFTRN is an umbrella routine. It should never be called directly." */, 68);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 245184 /* "ZZSRFTRN" */, 8);
         return;
     }
 
     // $Procedure ZZSRFN2C ( Surface name to ID code mapping )
     public void ZZSRFN2C(byte* srfnam, int srfnam_len, int* bodyid, int* surfid, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSRFTRN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSRFTRN;
+        if (__state == null)
         {
-            _state = _load_ZZSRFTRN();
+            __state = _load_ZZSRFTRN();
         }
-        int* kersid = (int*)(_state + 0);
-        int* kerbid = (int*)(_state + 8000);
-        byte* kernam = _state + 16000;
-        int* nkvar = (int*)(_state + 88000);
-        byte* nornam = _state + 88008;
-        int* sidhls = (int*)(_state + 160008);
-        int* sidpol = (int*)(_state + 168020);
-        int* sididx = (int*)(_state + 176056);
-        int* snmhls = (int*)(_state + 184068);
-        int* snmpol = (int*)(_state + 192080);
-        int* snmidx = (int*)(_state + 200116);
-        byte* nsrfnm = _state + 208128;
-        byte* sqshnm = _state + 208168;
-        int* itemat = (int*)(_state + 208204);
-        int* lookat = (int*)(_state + 208208);
-        int* node = (int*)(_state + 208212);
-        int* polctr = (int*)(_state + 208216);
-        int* srfctr = (int*)(_state + 208224);
-        int* extker = (int*)(_state + 208232);
-        int* pass1 = (int*)(_state + 208236);
-        int* lupdte = (int*)(_state + 208240);
-        int _i1 = 0;
+        int* kersid = (int*)(__state + 0);
+        int* kerbid = (int*)(__state + 8000);
+        byte* kernam = __state + 16000;
+        int* nkvar = (int*)(__state + 88000);
+        byte* nornam = __state + 88008;
+        int* sidhls = (int*)(__state + 160008);
+        int* sidpol = (int*)(__state + 168020);
+        int* sididx = (int*)(__state + 176056);
+        int* snmhls = (int*)(__state + 184068);
+        int* snmpol = (int*)(__state + 192080);
+        int* snmidx = (int*)(__state + 200116);
+        byte* nsrfnm = __state + 208128;
+        byte* sqshnm = __state + 208168;
+        int* itemat = (int*)(__state + 208204);
+        int* lookat = (int*)(__state + 208208);
+        int* node = (int*)(__state + 208212);
+        int* polctr = (int*)(__state + 208216);
+        int* srfctr = (int*)(__state + 208224);
+        int* extker = (int*)(__state + 208232);
+        int* pass1 = (int*)(__state + 208236);
+        int* lupdte = (int*)(__state + 208240);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bodyid_value = *bodyid;
         int found_value = *found;
@@ -670,7 +670,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 245896 /* "ZZSRFN2C" */, 8);
+        CHKIN(__text + 245896 /* "ZZSRFN2C" */, 8);
 
         //
         // No result has been found.
@@ -699,11 +699,11 @@ public unsafe partial class SpiceLib
             //
             // Sync POLCTR with the kernel pool counter.
             //
-            ZZCVPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
+            ZZCVPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
 
             if (FAILED())
             {
-                CHKOUT(_text + 245896 /* "ZZSRFN2C" */, 8);
+                CHKOUT(__text + 245896 /* "ZZSRFN2C" */, 8);
                 *found = found_value;
                 *itemat = itemat_value;
                 *lookat = lookat_value;
@@ -719,7 +719,7 @@ public unsafe partial class SpiceLib
         // Determine whether the data structures need to be updated
         // due to a change in the kernel pool contents.
         //
-        ZZCVPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
+        ZZCVPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
 
         if (*lupdte != 0)
         {
@@ -736,7 +736,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 245896 /* "ZZSRFN2C" */, 8);
+                CHKOUT(__text + 245896 /* "ZZSRFN2C" */, 8);
                 *found = found_value;
                 *itemat = itemat_value;
                 *lookat = lookat_value;
@@ -752,7 +752,7 @@ public unsafe partial class SpiceLib
         //
         if (!(*extker != 0))
         {
-            CHKOUT(_text + 245896 /* "ZZSRFN2C" */, 8);
+            CHKOUT(__text + 245896 /* "ZZSRFN2C" */, 8);
             *found = found_value;
             *itemat = itemat_value;
             *lookat = lookat_value;
@@ -765,13 +765,13 @@ public unsafe partial class SpiceLib
         // Get a "normalized" copy of the input name: left-justified,
         // compressed, upper case.
         //
-        LJUCRS(Arg(&_i1, 1), srfnam, srfnam_len, nsrfnm, 36);
+        LJUCRS(Arg(&__i1, 1), srfnam, srfnam_len, nsrfnm, 36);
 
         //
         // Get a "squished" version of the above name: a version
         // containing no blanks.
         //
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), nsrfnm, 36, sqshnm, 36);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), nsrfnm, 36, sqshnm, 36);
 
         //
         // Find the hash value of the squished input name.
@@ -807,7 +807,7 @@ public unsafe partial class SpiceLib
             *surfid = kersid[snmidx[itemat_value - 1] - 1];
         }
 
-        CHKOUT(_text + 245896 /* "ZZSRFN2C" */, 8);
+        CHKOUT(__text + 245896 /* "ZZSRFN2C" */, 8);
         *found = found_value;
         *itemat = itemat_value;
         *lookat = lookat_value;
@@ -819,31 +819,31 @@ public unsafe partial class SpiceLib
     // $Procedure ZZSRFC2N ( Surface ID code to name mapping )
     public void ZZSRFC2N(int* surfid, int* bodyid, byte* srfnam, int srfnam_len, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSRFTRN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSRFTRN;
+        if (__state == null)
         {
-            _state = _load_ZZSRFTRN();
+            __state = _load_ZZSRFTRN();
         }
-        int* kersid = (int*)(_state + 0);
-        int* kerbid = (int*)(_state + 8000);
-        byte* kernam = _state + 16000;
-        int* nkvar = (int*)(_state + 88000);
-        byte* nornam = _state + 88008;
-        int* sidhls = (int*)(_state + 160008);
-        int* sidpol = (int*)(_state + 168020);
-        int* sididx = (int*)(_state + 176056);
-        int* snmhls = (int*)(_state + 184068);
-        int* snmpol = (int*)(_state + 192080);
-        int* snmidx = (int*)(_state + 200116);
-        int* itemat = (int*)(_state + 208204);
-        int* lookat = (int*)(_state + 208208);
-        int* node = (int*)(_state + 208212);
-        int* polctr = (int*)(_state + 208216);
-        int* srfctr = (int*)(_state + 208224);
-        int* extker = (int*)(_state + 208232);
-        int* pass1 = (int*)(_state + 208236);
-        int* lupdte = (int*)(_state + 208240);
+        int* kersid = (int*)(__state + 0);
+        int* kerbid = (int*)(__state + 8000);
+        byte* kernam = __state + 16000;
+        int* nkvar = (int*)(__state + 88000);
+        byte* nornam = __state + 88008;
+        int* sidhls = (int*)(__state + 160008);
+        int* sidpol = (int*)(__state + 168020);
+        int* sididx = (int*)(__state + 176056);
+        int* snmhls = (int*)(__state + 184068);
+        int* snmpol = (int*)(__state + 192080);
+        int* snmidx = (int*)(__state + 200116);
+        int* itemat = (int*)(__state + 208204);
+        int* lookat = (int*)(__state + 208208);
+        int* node = (int*)(__state + 208212);
+        int* polctr = (int*)(__state + 208216);
+        int* srfctr = (int*)(__state + 208224);
+        int* extker = (int*)(__state + 208232);
+        int* pass1 = (int*)(__state + 208236);
+        int* lupdte = (int*)(__state + 208240);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int surfid_value = *surfid;
         int bodyid_value = *bodyid;
@@ -1036,7 +1036,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 245912 /* "ZZSRFC2N" */, 8);
+        CHKIN(__text + 245912 /* "ZZSRFC2N" */, 8);
 
         //
         // No result has been found.
@@ -1065,11 +1065,11 @@ public unsafe partial class SpiceLib
             //
             // Sync SRFCTR with the kernel pool counter.
             //
-            ZZCVPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
+            ZZCVPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
 
             if (FAILED())
             {
-                CHKOUT(_text + 245912 /* "ZZSRFC2N" */, 8);
+                CHKOUT(__text + 245912 /* "ZZSRFC2N" */, 8);
                 *found = found_value;
                 *itemat = itemat_value;
                 *lookat = lookat_value;
@@ -1085,7 +1085,7 @@ public unsafe partial class SpiceLib
         // Determine whether the data structures need to be updated
         // due to a change in the kernel pool contents.
         //
-        ZZCVPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
+        ZZCVPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
 
         if (*lupdte != 0)
         {
@@ -1102,7 +1102,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 245912 /* "ZZSRFC2N" */, 8);
+                CHKOUT(__text + 245912 /* "ZZSRFC2N" */, 8);
                 *found = found_value;
                 *itemat = itemat_value;
                 *lookat = lookat_value;
@@ -1118,7 +1118,7 @@ public unsafe partial class SpiceLib
         //
         if (!(*extker != 0))
         {
-            CHKOUT(_text + 245912 /* "ZZSRFC2N" */, 8);
+            CHKOUT(__text + 245912 /* "ZZSRFC2N" */, 8);
             *found = found_value;
             *itemat = itemat_value;
             *lookat = lookat_value;
@@ -1162,7 +1162,7 @@ public unsafe partial class SpiceLib
             Assign(srfnam, srfnam_len, kernam + (sididx[itemat_value - 1] - 1) * 36, 36);
         }
 
-        CHKOUT(_text + 245912 /* "ZZSRFC2N" */, 8);
+        CHKOUT(__text + 245912 /* "ZZSRFC2N" */, 8);
         *found = found_value;
         *itemat = itemat_value;
         *lookat = lookat_value;
@@ -1174,28 +1174,28 @@ public unsafe partial class SpiceLib
     // $Procedure ZZSRFTRK ( Surface mapping tracker )
     public void ZZSRFTRK(int* usrctr, int* update)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZSRFTRN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZSRFTRN;
+        if (__state == null)
         {
-            _state = _load_ZZSRFTRN();
+            __state = _load_ZZSRFTRN();
         }
-        int* kersid = (int*)(_state + 0);
-        int* kerbid = (int*)(_state + 8000);
-        byte* kernam = _state + 16000;
-        int* nkvar = (int*)(_state + 88000);
-        byte* nornam = _state + 88008;
-        int* sidhls = (int*)(_state + 160008);
-        int* sidpol = (int*)(_state + 168020);
-        int* sididx = (int*)(_state + 176056);
-        int* snmhls = (int*)(_state + 184068);
-        int* snmpol = (int*)(_state + 192080);
-        int* snmidx = (int*)(_state + 200116);
-        int* polctr = (int*)(_state + 208216);
-        int* srfctr = (int*)(_state + 208224);
-        int* extker = (int*)(_state + 208232);
-        int* pass1 = (int*)(_state + 208236);
-        int* lupdte = (int*)(_state + 208240);
+        int* kersid = (int*)(__state + 0);
+        int* kerbid = (int*)(__state + 8000);
+        byte* kernam = __state + 16000;
+        int* nkvar = (int*)(__state + 88000);
+        byte* nornam = __state + 88008;
+        int* sidhls = (int*)(__state + 160008);
+        int* sidpol = (int*)(__state + 168020);
+        int* sididx = (int*)(__state + 176056);
+        int* snmhls = (int*)(__state + 184068);
+        int* snmpol = (int*)(__state + 192080);
+        int* snmidx = (int*)(__state + 200116);
+        int* polctr = (int*)(__state + 208216);
+        int* srfctr = (int*)(__state + 208224);
+        int* extker = (int*)(__state + 208232);
+        int* pass1 = (int*)(__state + 208236);
+        int* lupdte = (int*)(__state + 208240);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
 
@@ -1377,7 +1377,7 @@ public unsafe partial class SpiceLib
             //
             // Check in because ZZSRFKER can fail.
             //
-            CHKIN(_text + 245928 /* "ZZSRFTRK" */, 8);
+            CHKIN(__text + 245928 /* "ZZSRFTRK" */, 8);
 
             //
             // Initialize the surface kernel variable update counter
@@ -1399,13 +1399,13 @@ public unsafe partial class SpiceLib
             //
             // Sync SRFCTR with the kernel pool counter.
             //
-            ZZCVPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
+            ZZCVPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
 
             //
             // Check out here since this routine doesn't check out
             // before its normal exit.
             //
-            CHKOUT(_text + 245928 /* "ZZSRFTRK" */, 8);
+            CHKOUT(__text + 245928 /* "ZZSRFTRK" */, 8);
 
             if (FAILED())
             {
@@ -1419,14 +1419,14 @@ public unsafe partial class SpiceLib
         //
         // Check for updates to the kernel pool variables.
         //
-        ZZCVPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
+        ZZCVPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, polctr, lupdte);
 
         if (*lupdte != 0)
         {
             //
             // Check in because ZZSRFKER can fail.
             //
-            CHKIN(_text + 245928 /* "ZZSRFTRK" */, 8);
+            CHKIN(__text + 245928 /* "ZZSRFTRK" */, 8);
 
             //
             // Conservatively increment the ZZSRFTRN state counter in
@@ -1439,7 +1439,7 @@ public unsafe partial class SpiceLib
             //
             ZZSRFKER(kernam, 36, nornam, 36, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
 
-            CHKOUT(_text + 245928 /* "ZZSRFTRK" */, 8);
+            CHKOUT(__text + 245928 /* "ZZSRFTRK" */, 8);
 
             if (FAILED())
             {

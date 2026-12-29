@@ -430,15 +430,15 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int badkpv = 0;
-        byte* _locals = _region.Start + 149328;
+        byte* __locals = _region.Start + 149328;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* @class = _locals;
+        byte* @class = __locals;
         int dim = 0;
         int ratio = 0;
         int ok = 0;
@@ -457,7 +457,7 @@ public unsafe partial class SpiceLib
             return badkpv != 0;
         }
 
-        _CHKIN_core(_text + 1424 /* "BADKPV" */, 6);
+        _CHKIN_core(__text + 1424 /* "BADKPV" */, 6);
 
         //
         // Look up the attributes of this variable in the kernel pool.
@@ -466,12 +466,12 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 1432 /* "#: The kernel pool variable '#' is not currently present in the kernel pool. Possible reasons are that the appropriate text kernel file has not been loaded or that the kernel pool has been cleared after loading the appropriate text kernel file. " */, 245);
+            SETMSG(__text + 1432 /* "#: The kernel pool variable '#' is not currently present in the kernel pool. Possible reasons are that the appropriate text kernel file has not been loaded or that the kernel pool has been cleared after loading the appropriate text kernel file. " */, 245);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-            SIGERR(_text + 1680 /* "SPICE(VARIABLENOTFOUND)" */, 23);
-            _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+            SIGERR(__text + 1680 /* "SPICE(VARIABLENOTFOUND)" */, 23);
+            _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
             return badkpv != 0;
         }
 
@@ -479,33 +479,33 @@ public unsafe partial class SpiceLib
         // Compare the dimension of the specified variable with the
         // input SIZE.
         //
-        if (IsEqual(comp, comp_len, _text + 1704 /* "=" */, 1))
+        if (IsEqual(comp, comp_len, __text + 1704 /* "=" */, 1))
         {
             ok = dim == size_value ? 1 : 0;
         }
-        else if (IsEqual(comp, comp_len, _text + 1712 /* "<" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 1712 /* "<" */, 1))
         {
             ok = dim < size_value ? 1 : 0;
         }
-        else if (IsEqual(comp, comp_len, _text + 1720 /* ">" */, 1))
+        else if (IsEqual(comp, comp_len, __text + 1720 /* ">" */, 1))
         {
             ok = dim > size_value ? 1 : 0;
         }
-        else if (IsEqual(comp, comp_len, _text + 1728 /* "<=" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 1728 /* "<=" */, 2))
         {
             ok = dim <= size_value ? 1 : 0;
         }
-        else if (IsEqual(comp, comp_len, _text + 1736 /* "=>" */, 2))
+        else if (IsEqual(comp, comp_len, __text + 1736 /* "=>" */, 2))
         {
             ok = dim >= size_value ? 1 : 0;
         }
         else
         {
-            SETMSG(_text + 1744 /* "#: The comparison operator '#' is not a recognized value.  The recognized values are '<', '<=', '=', '=>', '>'. " */, 112);
-            _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, comp, comp_len);
-            SIGERR(_text + 1864 /* "SPICE(UNKNOWNCOMPARE)" */, 21);
-            _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+            SETMSG(__text + 1744 /* "#: The comparison operator '#' is not a recognized value.  The recognized values are '<', '<=', '=', '=>', '>'. " */, 112);
+            _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, comp, comp_len);
+            SIGERR(__text + 1864 /* "SPICE(UNKNOWNCOMPARE)" */, 21);
+            _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
             return badkpv != 0;
         }
 
@@ -515,17 +515,17 @@ public unsafe partial class SpiceLib
         //
         if (!(ok != 0))
         {
-            SETMSG(_text + 1888 /* "#: The kernel pool variable '#' is expected to have a number of components DIM such that the comparison DIM # # is .TRUE.  However, the current number of components for '#' is #. " */, 179);
+            SETMSG(__text + 1888 /* "#: The kernel pool variable '#' is expected to have a number of components DIM such that the comparison DIM # # is .TRUE.  However, the current number of components for '#' is #. " */, 179);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, comp, comp_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, size);
+            _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, comp, comp_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, size);
             size_value = *size;
-            _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dim);
-            SIGERR(_text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
-            _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dim);
+            SIGERR(__text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
+            _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
             return badkpv != 0;
         }
 
@@ -544,57 +544,57 @@ public unsafe partial class SpiceLib
 
         if (*divby * ratio != dim)
         {
-            SETMSG(_text + 2096 /* "#: The number of components of the kernel pool variable '#' is required to be divisible by #.  However, the actual number of components is # which is not evenly divisible by #. " */, 177);
+            SETMSG(__text + 2096 /* "#: The number of components of the kernel pool variable '#' is required to be divisible by #.  However, the actual number of components is # which is not evenly divisible by #. " */, 177);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, divby);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &dim);
-            _ERRINT_core(_text + 992 /* "#" */, 1, divby);
-            SIGERR(_text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
-            _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+            _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, divby);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &dim);
+            _ERRINT_core(__text + 992 /* "#" */, 1, divby);
+            SIGERR(__text + 2072 /* "SPICE(BADVARIABLESIZE)" */, 22);
+            _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
             return badkpv != 0;
         }
 
         //
         // Finally check the type of the variable.
         //
-        if (EQCHR(type, type_len, _text + 2280 /* "C" */, 1))
+        if (EQCHR(type, type_len, __text + 2280 /* "C" */, 1))
         {
             if (*@class != 'C')
             {
-                SETMSG(_text + 2288 /* "#: The kernel pool variable '#' must be of type \"CHARACTER\". However, the current type is numeric. " */, 99);
-                _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-                SIGERR(_text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
-                _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+                SETMSG(__text + 2288 /* "#: The kernel pool variable '#' must be of type \"CHARACTER\". However, the current type is numeric. " */, 99);
+                _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+                SIGERR(__text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
                 return badkpv != 0;
             }
         }
-        else if (EQCHR(type, type_len, _text + 120 /* "N" */, 1))
+        else if (EQCHR(type, type_len, __text + 120 /* "N" */, 1))
         {
             if (*@class != 'N')
             {
-                SETMSG(_text + 2416 /* "#: The kernel pool variable '#' must be of type \"NUMERIC\".  However, the current type is character. " */, 100);
-                _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name, name_len);
-                SIGERR(_text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
-                _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+                SETMSG(__text + 2416 /* "#: The kernel pool variable '#' must be of type \"NUMERIC\".  However, the current type is character. " */, 100);
+                _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name, name_len);
+                SIGERR(__text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
+                _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
                 return badkpv != 0;
             }
         }
         else
         {
-            SETMSG(_text + 2520 /* "#: Unknown expected type of the kernel pool variable '#'. The expected type of the kernel pool variable must be either 'C' or 'N'." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, caller, caller_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, type, type_len);
-            SIGERR(_text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
-            _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+            SETMSG(__text + 2520 /* "#: Unknown expected type of the kernel pool variable '#'. The expected type of the kernel pool variable must be either 'C' or 'N'." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, caller, caller_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, type, type_len);
+            SIGERR(__text + 2656 /* "SPICE(INVALIDTYPE)" */, 18);
+            _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
             return badkpv != 0;
         }
 
         badkpv = 0;
-        _CHKOUT_core(_text + 1424 /* "BADKPV" */, 6);
+        _CHKOUT_core(__text + 1424 /* "BADKPV" */, 6);
 
         return badkpv != 0;
     }
@@ -603,14 +603,14 @@ public unsafe partial class SpiceLib
     private bool _BADKPV_scoped(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
         // BADKPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _BADKPV_core(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

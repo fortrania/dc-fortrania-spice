@@ -33,10 +33,10 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DASA2L()
     {
-        byte* _state = _stateMemory.Allocate(812376);
-        int* next = (int*)(_state + 812288);
-        int* prev = (int*)(_state + 812312);
-        int* recszs = (int*)(_state + 812328);
+        byte* __state = _stateMemory.Allocate(812376);
+        int* next = (int*)(__state + 812288);
+        int* prev = (int*)(__state + 812312);
+        int* recszs = (int*)(__state + 812328);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
@@ -46,8 +46,8 @@ public unsafe partial class TSpiceMain
         recszs[0] = 1024;
         recszs[1] = 128;
         recszs[2] = 256;
-        _state_F_DASA2L = _state;
-        return _state;
+        _state_F_DASA2L = __state;
+        return __state;
     }
 
     // $Procedure      F_DASA2L ( Test DAS address calculation routine )
@@ -245,7 +245,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dp = 2;
         const int @int = 3;
         const int chr = 1;
@@ -256,70 +256,70 @@ public unsafe partial class TSpiceMain
         const int nwrit = 10;
         const int nrdnsg = 10;
         const int nfast = 10;
-        byte* _state = _state_F_DASA2L;
-        if (_state == null)
+        byte* __state = _state_F_DASA2L;
+        if (__state == null)
         {
-            _state = _load_F_DASA2L();
+            __state = _load_F_DASA2L();
         }
-        byte* access = _state + 0;
-        byte* cval = _state + 10;
-        byte* das0 = _state + 16;
-        byte* das1 = _state + 272;
-        byte* errdas = _state + 528;
-        byte* exppth = _state + 784;
-        byte* fast = _state + 2584;
-        byte* ftype = _state + 5136;
-        byte* path = _state + 5144;
-        byte* rdnseg = _state + 6944;
-        byte* wrtabl = _state + 9496;
-        double* dval = (double*)(_state + 12048);
-        int* addrss = (int*)(_state + 12056);
-        int* bighan = (int*)(_state + 12060);
-        int* clbase = (int*)(_state + 12064);
-        int* clnwds = (int*)(_state + 12068);
-        int* clsize = (int*)(_state + 412068);
-        int* cltyps = (int*)(_state + 412072);
-        int* dtype = (int*)(_state + 812072);
-        int* fileno = (int*)(_state + 812076);
-        int* free = (int*)(_state + 812080);
-        int* handle = (int*)(_state + 812084);
-        int* hfast = (int*)(_state + 812088);
-        int* hrdnsg = (int*)(_state + 812128);
-        int* hwrit = (int*)(_state + 812168);
-        int* i = (int*)(_state + 812208);
-        int* ival = (int*)(_state + 812212);
-        int* j = (int*)(_state + 812216);
-        int* k = (int*)(_state + 812220);
-        int* lastc = (int*)(_state + 812224);
-        int* lastd = (int*)(_state + 812228);
-        int* lasti = (int*)(_state + 812232);
-        int* lastla = (int*)(_state + 812236);
-        int* lastrc = (int*)(_state + 812248);
-        int* lastwd = (int*)(_state + 812260);
-        int* n = (int*)(_state + 812272);
-        int* ncomrc = (int*)(_state + 812276);
-        int* ncomch = (int*)(_state + 812280);
-        int* nclust = (int*)(_state + 812284);
-        int* next = (int*)(_state + 812288);
-        int* nresvc = (int*)(_state + 812300);
-        int* nresvr = (int*)(_state + 812304);
-        int* nschem = (int*)(_state + 812308);
-        int* prev = (int*)(_state + 812312);
-        int* recno = (int*)(_state + 812324);
-        int* recszs = (int*)(_state + 812328);
-        int* seed = (int*)(_state + 812340);
-        int* wordno = (int*)(_state + 812344);
-        int* xclbas = (int*)(_state + 812348);
-        int* xclsiz = (int*)(_state + 812352);
-        int* xrecno = (int*)(_state + 812356);
-        int* xwrdno = (int*)(_state + 812360);
-        int* fclose = (int*)(_state + 812364);
-        int* sgrgat = (int*)(_state + 812368);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* access = __state + 0;
+        byte* cval = __state + 10;
+        byte* das0 = __state + 16;
+        byte* das1 = __state + 272;
+        byte* errdas = __state + 528;
+        byte* exppth = __state + 784;
+        byte* fast = __state + 2584;
+        byte* ftype = __state + 5136;
+        byte* path = __state + 5144;
+        byte* rdnseg = __state + 6944;
+        byte* wrtabl = __state + 9496;
+        double* dval = (double*)(__state + 12048);
+        int* addrss = (int*)(__state + 12056);
+        int* bighan = (int*)(__state + 12060);
+        int* clbase = (int*)(__state + 12064);
+        int* clnwds = (int*)(__state + 12068);
+        int* clsize = (int*)(__state + 412068);
+        int* cltyps = (int*)(__state + 412072);
+        int* dtype = (int*)(__state + 812072);
+        int* fileno = (int*)(__state + 812076);
+        int* free = (int*)(__state + 812080);
+        int* handle = (int*)(__state + 812084);
+        int* hfast = (int*)(__state + 812088);
+        int* hrdnsg = (int*)(__state + 812128);
+        int* hwrit = (int*)(__state + 812168);
+        int* i = (int*)(__state + 812208);
+        int* ival = (int*)(__state + 812212);
+        int* j = (int*)(__state + 812216);
+        int* k = (int*)(__state + 812220);
+        int* lastc = (int*)(__state + 812224);
+        int* lastd = (int*)(__state + 812228);
+        int* lasti = (int*)(__state + 812232);
+        int* lastla = (int*)(__state + 812236);
+        int* lastrc = (int*)(__state + 812248);
+        int* lastwd = (int*)(__state + 812260);
+        int* n = (int*)(__state + 812272);
+        int* ncomrc = (int*)(__state + 812276);
+        int* ncomch = (int*)(__state + 812280);
+        int* nclust = (int*)(__state + 812284);
+        int* next = (int*)(__state + 812288);
+        int* nresvc = (int*)(__state + 812300);
+        int* nresvr = (int*)(__state + 812304);
+        int* nschem = (int*)(__state + 812308);
+        int* prev = (int*)(__state + 812312);
+        int* recno = (int*)(__state + 812324);
+        int* recszs = (int*)(__state + 812328);
+        int* seed = (int*)(__state + 812340);
+        int* wordno = (int*)(__state + 812344);
+        int* xclbas = (int*)(__state + 812348);
+        int* xclsiz = (int*)(__state + 812352);
+        int* xrecno = (int*)(__state + 812356);
+        int* xwrdno = (int*)(__state + 812360);
+        int* fclose = (int*)(__state + 812364);
+        int* sgrgat = (int*)(__state + 812368);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dval_value = *dval;
         int clbase_value = *clbase;
@@ -340,7 +340,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TOPEN(_text + 109488 /* "F_DASA2L" */, 8);
+        _TestUtil.TOPEN(__text + 109488 /* "F_DASA2L" */, 8);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -366,7 +366,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109504 /* "Bad data type" */, 13);
+        _TestUtil.TCASE(__text + 109504 /* "Bad data type" */, 13);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -380,7 +380,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(errdas, 255, _text + 109520 /* "error.das" */, 9);
+        Assign(errdas, 255, __text + 109520 /* "error.das" */, 9);
 
         if (_SpiceLib.EXISTS(errdas, 255))
         {
@@ -388,7 +388,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -403,11 +403,11 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        _SpiceLib.DASONW(errdas, 255, _text + 6952 /* "TEST" */, 4, errdas, 255, Arg(&_i1, 0), handle);
+        _SpiceLib.DASONW(errdas, 255, __text + 6952 /* "TEST" */, 4, errdas, 255, Arg(&__i1, 0), handle);
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -432,7 +432,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109536 /* "SPICE(DASINVALIDTYPE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109536 /* "SPICE(DASINVALIDTYPE)" */, 21, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -471,7 +471,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -491,7 +491,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109560 /* "DP address out of range" */, 23);
+        _TestUtil.TCASE(__text + 109560 /* "DP address out of range" */, 23);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -505,7 +505,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(errdas, 255, _text + 109520 /* "error.das" */, 9);
+        Assign(errdas, 255, __text + 109520 /* "error.das" */, 9);
 
         if (_SpiceLib.EXISTS(errdas, 255))
         {
@@ -513,7 +513,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -528,11 +528,11 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        _SpiceLib.DASONW(errdas, 255, _text + 6952 /* "TEST" */, 4, errdas, 255, Arg(&_i1, 0), handle);
+        _SpiceLib.DASONW(errdas, 255, __text + 6952 /* "TEST" */, 4, errdas, 255, Arg(&__i1, 0), handle);
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -548,14 +548,14 @@ public unsafe partial class TSpiceMain
 
         *n = 10;
 
-        int _last1 = *n;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = *n;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
-            _SpiceLib.DASADD(handle, Arg(&_i1, 1), Arg(&_d1, (double)*i));
+            _SpiceLib.DASADD(handle, Arg(&__i1, 1), Arg(&__d1, (double)*i));
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -570,14 +570,14 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        int _last2 = *n;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = *n;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
-            _SpiceLib.DASADI(handle, Arg(&_i1, 1), i);
+            _SpiceLib.DASADI(handle, Arg(&__i1, 1), i);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -592,14 +592,14 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        int _last3 = *n;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *n;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
-            _SpiceLib.DASADC(handle, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), ToCharacter(*i), 1);
+            _SpiceLib.DASADC(handle, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__i3, 1), ToCharacter(*i), 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -625,7 +625,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -668,7 +668,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109608 /* "INT address out of range" */, 24);
+        _TestUtil.TCASE(__text + 109608 /* "INT address out of range" */, 24);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -693,7 +693,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -716,7 +716,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -736,7 +736,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109640 /* "CHR address out of range" */, 24);
+        _TestUtil.TCASE(__text + 109640 /* "CHR address out of range" */, 24);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -761,7 +761,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -784,7 +784,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -804,7 +804,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109672 /* "FAILED is TRUE after DASHFS; new file case" */, 42);
+        _TestUtil.TCASE(__text + 109672 /* "FAILED is TRUE after DASHFS; new file case" */, 42);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -818,7 +818,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        _SpiceLib.SIGERR(_text + 109720 /* "HFS setup" */, 9);
+        _SpiceLib.SIGERR(__text + 109720 /* "HFS setup" */, 9);
 
         *dtype = 1;
         *addrss = 1;
@@ -831,7 +831,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109720 /* "HFS setup" */, 9, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109720 /* "HFS setup" */, 9, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -851,7 +851,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109736 /* "FAILED is TRUE after DASHFS; known file case" */, 44);
+        _TestUtil.TCASE(__text + 109736 /* "FAILED is TRUE after DASHFS; known file case" */, 44);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -876,7 +876,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -890,7 +890,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        _SpiceLib.SIGERR(_text + 109720 /* "HFS setup" */, 9);
+        _SpiceLib.SIGERR(__text + 109720 /* "HFS setup" */, 9);
 
         _SpiceLib.DASA2L(handle, dtype, addrss, clbase, clsize, recno, wordno);
         clbase_value = *clbase;
@@ -900,7 +900,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109720 /* "HFS setup" */, 9, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109720 /* "HFS setup" */, 9, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -920,7 +920,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109784 /* "DASRRI failure: attempt to read non-existent record." */, 52);
+        _TestUtil.TCASE(__text + 109784 /* "DASRRI failure: attempt to read non-existent record." */, 52);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -966,7 +966,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -981,7 +981,7 @@ public unsafe partial class TSpiceMain
         xwrdno_value = *xwrdno;
 
         *ival = ival_value;
-        _SpiceLib.DASA2L(handle, Arg(&_i1, @int), ival, clbase, clsize, recno, wordno);
+        _SpiceLib.DASA2L(handle, Arg(&__i1, @int), ival, clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         ival_value = *ival;
@@ -990,7 +990,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109840 /* "SPICE(DASFILEREADFAILED)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109840 /* "SPICE(DASFILEREADFAILED)" */, 24, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1010,7 +1010,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109872 /* "Bad directory record: promises more data than are really available." */, 67);
+        _TestUtil.TCASE(__text + 109872 /* "Bad directory record: promises more data than are really available." */, 67);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1030,12 +1030,12 @@ public unsafe partial class TSpiceMain
         //
         ival_value = 1000000;
         *ival = ival_value;
-        _SpiceLib.DASURI(handle, Arg(&_i1, 2), Arg(&_i2, intrng + 1), Arg(&_i3, intrng + 1), ival);
+        _SpiceLib.DASURI(handle, Arg(&__i1, 2), Arg(&__i2, intrng + 1), Arg(&__i3, intrng + 1), ival);
         ival_value = *ival;
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1058,7 +1058,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1078,7 +1078,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1093,7 +1093,7 @@ public unsafe partial class TSpiceMain
         xwrdno_value = *xwrdno;
 
         *ival = ival_value;
-        _SpiceLib.DASA2L(handle, Arg(&_i1, @int), ival, clbase, clsize, recno, wordno);
+        _SpiceLib.DASA2L(handle, Arg(&__i1, @int), ival, clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         ival_value = *ival;
@@ -1102,7 +1102,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 109944 /* "SPICE(BADDASDIRECTORY)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 109944 /* "SPICE(BADDASDIRECTORY)" */, 22, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1122,7 +1122,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 109968 /* "Clean up error test file." */, 25);
+        _TestUtil.TCASE(__text + 109968 /* "Clean up error test file." */, 25);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1144,7 +1144,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1161,7 +1161,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1179,7 +1179,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1210,7 +1210,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110000 /* "DAS is writable; contains only INT data." */, 40);
+        _TestUtil.TCASE(__text + 110000 /* "DAS is writable; contains only INT data." */, 40);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1224,7 +1224,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -1232,7 +1232,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1247,7 +1247,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 1;
@@ -1263,7 +1263,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1284,7 +1284,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1301,7 +1301,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1318,8 +1318,8 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last4 = clnwds[0];
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = clnwds[0];
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -1327,7 +1327,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1346,7 +1346,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -1370,7 +1370,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1387,7 +1387,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1408,7 +1408,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110072 /* "DAS is read-only; contains only INT data." */, 41);
+        _TestUtil.TCASE(__text + 110072 /* "DAS is read-only; contains only INT data." */, 41);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1429,7 +1429,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1443,8 +1443,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last5 = clnwds[0];
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = clnwds[0];
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -1452,7 +1452,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1471,7 +1471,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -1494,7 +1494,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1514,7 +1514,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110120 /* "DAS is writable; contains only DP data." */, 39);
+        _TestUtil.TCASE(__text + 110120 /* "DAS is writable; contains only DP data." */, 39);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1528,7 +1528,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -1536,7 +1536,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1551,7 +1551,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 1;
@@ -1567,7 +1567,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1605,7 +1605,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1622,15 +1622,15 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last6 = clnwds[0];
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = clnwds[0];
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1649,7 +1649,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -1673,7 +1673,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1690,7 +1690,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1710,7 +1710,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110168 /* "DAS is read-only; contains only DP data." */, 40);
+        _TestUtil.TCASE(__text + 110168 /* "DAS is read-only; contains only DP data." */, 40);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1731,7 +1731,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1745,15 +1745,15 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last7 = clnwds[0];
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = clnwds[0];
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1772,7 +1772,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -1792,7 +1792,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1812,7 +1812,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110216 /* "DAS is writable; contains only CHR data." */, 40);
+        _TestUtil.TCASE(__text + 110216 /* "DAS is writable; contains only CHR data." */, 40);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1826,7 +1826,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -1834,7 +1834,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1849,7 +1849,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 1;
@@ -1865,7 +1865,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1886,7 +1886,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1903,7 +1903,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1920,14 +1920,14 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last8 = clnwds[0];
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = clnwds[0];
+        for (*i = 1; *i <= __last8; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -1948,7 +1948,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -1968,7 +1968,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -1988,7 +1988,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110272 /* "DAS is read-only; contains only CHR data." */, 41);
+        _TestUtil.TCASE(__text + 110272 /* "DAS is read-only; contains only CHR data." */, 41);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2009,7 +2009,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2023,14 +2023,14 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last9 = clnwds[0];
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = clnwds[0];
+        for (*i = 1; *i <= __last9; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2051,7 +2051,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2071,7 +2071,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2091,7 +2091,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110320 /* "DAS is writable; contains only INT and DP data." */, 47);
+        _TestUtil.TCASE(__text + 110320 /* "DAS is writable; contains only INT and DP data." */, 47);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -2113,7 +2113,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2128,7 +2128,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 2;
@@ -2146,7 +2146,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2167,7 +2167,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2184,7 +2184,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2201,8 +2201,8 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last10 = clnwds[0];
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = clnwds[0];
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -2210,7 +2210,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2229,7 +2229,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2245,15 +2245,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last11 = clnwds[1];
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = clnwds[1];
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2272,7 +2272,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2301,7 +2301,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2318,7 +2318,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2338,7 +2338,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110368 /* "DAS is read-only and unsegregated; contains only INT and DP data." */, 65);
+        _TestUtil.TCASE(__text + 110368 /* "DAS is read-only and unsegregated; contains only INT and DP data." */, 65);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2359,7 +2359,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2373,8 +2373,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last12 = clnwds[0];
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = clnwds[0];
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -2382,7 +2382,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2401,7 +2401,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2417,15 +2417,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last13 = clnwds[1];
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = clnwds[1];
+        for (*i = 1; *i <= __last13; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2444,7 +2444,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2464,7 +2464,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2484,7 +2484,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110440 /* "DAS is read-only and segregated; contains only INT and DP data." */, 63);
+        _TestUtil.TCASE(__text + 110440 /* "DAS is read-only and segregated; contains only INT and DP data." */, 63);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2505,7 +2505,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2523,7 +2523,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2544,7 +2544,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2558,8 +2558,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last14 = clnwds[0];
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = clnwds[0];
+        for (*i = 1; *i <= __last14; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -2567,7 +2567,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2586,7 +2586,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2602,15 +2602,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last15 = clnwds[1];
-        for (*i = 1; *i <= _last15; *i += 1)
+        int __last15 = clnwds[1];
+        for (*i = 1; *i <= __last15; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2629,7 +2629,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2649,7 +2649,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2669,7 +2669,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110504 /* "DAS is writable; contains only INT and CHAR data." */, 49);
+        _TestUtil.TCASE(__text + 110504 /* "DAS is writable; contains only INT and CHAR data." */, 49);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2683,7 +2683,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -2691,7 +2691,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2706,7 +2706,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 2;
@@ -2724,7 +2724,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2745,7 +2745,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2762,7 +2762,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2779,8 +2779,8 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last16 = clnwds[0];
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = clnwds[0];
+        for (*i = 1; *i <= __last16; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -2788,7 +2788,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2807,7 +2807,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2823,14 +2823,14 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last17 = clnwds[1];
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = clnwds[1];
+        for (*i = 1; *i <= __last17; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2851,7 +2851,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2875,7 +2875,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2892,7 +2892,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2912,7 +2912,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110560 /* "DAS is read-only; contains only INT and CHAR data." */, 50);
+        _TestUtil.TCASE(__text + 110560 /* "DAS is read-only; contains only INT and CHAR data." */, 50);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2933,7 +2933,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -2947,8 +2947,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last18 = clnwds[0];
-        for (*i = 1; *i <= _last18; *i += 1)
+        int __last18 = clnwds[0];
+        for (*i = 1; *i <= __last18; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -2956,7 +2956,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -2975,7 +2975,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2991,14 +2991,14 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last19 = clnwds[1];
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = clnwds[1];
+        for (*i = 1; *i <= __last19; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3019,7 +3019,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3039,7 +3039,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3059,7 +3059,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110616 /* "DAS is writable; contains only CHAR and DP data." */, 48);
+        _TestUtil.TCASE(__text + 110616 /* "DAS is writable; contains only CHAR and DP data." */, 48);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3073,7 +3073,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -3081,7 +3081,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3096,7 +3096,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 2;
@@ -3114,7 +3114,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3135,7 +3135,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3152,7 +3152,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3169,14 +3169,14 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last20 = clnwds[0];
-        for (*i = 1; *i <= _last20; *i += 1)
+        int __last20 = clnwds[0];
+        for (*i = 1; *i <= __last20; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3197,7 +3197,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3213,15 +3213,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last21 = clnwds[1];
-        for (*i = 1; *i <= _last21; *i += 1)
+        int __last21 = clnwds[1];
+        for (*i = 1; *i <= __last21; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3240,7 +3240,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3264,7 +3264,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3281,7 +3281,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3301,7 +3301,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110672 /* "DAS is read-only; contains only CHAR and DP data." */, 49);
+        _TestUtil.TCASE(__text + 110672 /* "DAS is read-only; contains only CHAR and DP data." */, 49);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3319,7 +3319,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3336,14 +3336,14 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last22 = clnwds[0];
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = clnwds[0];
+        for (*i = 1; *i <= __last22; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3364,7 +3364,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3380,15 +3380,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last23 = clnwds[1];
-        for (*i = 1; *i <= _last23; *i += 1)
+        int __last23 = clnwds[1];
+        for (*i = 1; *i <= __last23; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3407,7 +3407,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3427,7 +3427,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3447,7 +3447,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110728 /* "DAS is writable; contains INT, CHAR and DP data." */, 48);
+        _TestUtil.TCASE(__text + 110728 /* "DAS is writable; contains INT, CHAR and DP data." */, 48);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3461,7 +3461,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        Assign(das0, 255, _text + 110048 /* "test0.das" */, 9);
+        Assign(das0, 255, __text + 110048 /* "test0.das" */, 9);
 
         if (_SpiceLib.EXISTS(das0, 255))
         {
@@ -3469,7 +3469,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3484,7 +3484,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         nclust_value = 3;
@@ -3504,7 +3504,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3525,7 +3525,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3542,7 +3542,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3559,8 +3559,8 @@ public unsafe partial class TSpiceMain
         //
         // Check data.
         //
-        int _last24 = clnwds[0];
-        for (*i = 1; *i <= _last24; *i += 1)
+        int __last24 = clnwds[0];
+        for (*i = 1; *i <= __last24; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -3568,7 +3568,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3587,7 +3587,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3603,14 +3603,14 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last25 = clnwds[1];
-        for (*i = 1; *i <= _last25; *i += 1)
+        int __last25 = clnwds[1];
+        for (*i = 1; *i <= __last25; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3631,7 +3631,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3647,15 +3647,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last26 = clnwds[2];
-        for (*i = 1; *i <= _last26; *i += 1)
+        int __last26 = clnwds[2];
+        for (*i = 1; *i <= __last26; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3674,7 +3674,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3698,7 +3698,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3715,7 +3715,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3735,7 +3735,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110784 /* "DAS is read-only; contains INT, CHAR and DP data." */, 49);
+        _TestUtil.TCASE(__text + 110784 /* "DAS is read-only; contains INT, CHAR and DP data." */, 49);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3755,7 +3755,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3769,8 +3769,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last27 = clnwds[0];
-        for (*i = 1; *i <= _last27; *i += 1)
+        int __last27 = clnwds[0];
+        for (*i = 1; *i <= __last27; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -3778,7 +3778,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3797,7 +3797,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3813,14 +3813,14 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last28 = clnwds[1];
-        for (*i = 1; *i <= _last28; *i += 1)
+        int __last28 = clnwds[1];
+        for (*i = 1; *i <= __last28; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3841,7 +3841,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3857,15 +3857,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last29 = clnwds[2];
-        for (*i = 1; *i <= _last29; *i += 1)
+        int __last29 = clnwds[2];
+        for (*i = 1; *i <= __last29; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -3884,7 +3884,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3907,7 +3907,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3927,7 +3927,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110840 /* "DAS is segregated; contains INT, CHAR and DP data." */, 50);
+        _TestUtil.TCASE(__text + 110840 /* "DAS is segregated; contains INT, CHAR and DP data." */, 50);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3948,7 +3948,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3966,7 +3966,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -3987,7 +3987,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4001,8 +4001,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last30 = clnwds[0];
-        for (*i = 1; *i <= _last30; *i += 1)
+        int __last30 = clnwds[0];
+        for (*i = 1; *i <= __last30; *i += 1)
         {
             *ival = ival_value;
             _SpiceLib.DASRDI(handle, i, i, ival);
@@ -4010,7 +4010,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -4029,7 +4029,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4045,14 +4045,14 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last31 = clnwds[1];
-        for (*i = 1; *i <= _last31; *i += 1)
+        int __last31 = clnwds[1];
+        for (*i = 1; *i <= __last31; *i += 1)
         {
-            _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+            _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -4073,7 +4073,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4089,15 +4089,15 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last32 = clnwds[2];
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = clnwds[2];
+        for (*i = 1; *i <= __last32; *i += 1)
         {
             _SpiceLib.DASRDD(handle, i, i, dval);
             dval_value = *dval;
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -4116,7 +4116,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4139,7 +4139,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4159,7 +4159,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 110896 /* "DAS is segregated; contains INT, CHAR and DP data. Check logic path for first d.p. lookup. Path case 3 : FAST, UNKNOWN FILE." */, 124);
+        _TestUtil.TCASE(__text + 110896 /* "DAS is segregated; contains INT, CHAR and DP data. Check logic path for first d.p. lookup. Path case 3 : FAST, UNKNOWN FILE." */, 124);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4177,7 +4177,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4194,26 +4194,26 @@ public unsafe partial class TSpiceMain
         //
         // Create expected path.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+        _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-        _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4231,7 +4231,7 @@ public unsafe partial class TSpiceMain
         // Execute instrumented version of DASA2L.
         //
         T_PTHNEW();
-        P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+        P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         recno_value = *recno;
@@ -4239,7 +4239,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4256,14 +4256,14 @@ public unsafe partial class TSpiceMain
         //
         // Check actual path.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+        _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
         T_PTHGET(path, 50);
         T_PTHCMP(path, 50, exppth, 50);
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4283,7 +4283,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111288 /* "DAS is segregated; contains INT, CHAR and DP data. Check logic path for second lookup (type = INT). Path case 1: FAST, SAME FILE." */, 129);
+        _TestUtil.TCASE(__text + 111288 /* "DAS is segregated; contains INT, CHAR and DP data. Check logic path for second lookup (type = INT). Path case 1: FAST, SAME FILE." */, 129);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4297,7 +4297,7 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+        P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         recno_value = *recno;
@@ -4305,7 +4305,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4322,17 +4322,17 @@ public unsafe partial class TSpiceMain
         //
         // Create expected path.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+        _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-        _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+        _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4350,7 +4350,7 @@ public unsafe partial class TSpiceMain
         // Execute instrumented version of DASA2L.
         //
         T_PTHNEW();
-        P_DASA2L(handle, Arg(&_i1, @int), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+        P_DASA2L(handle, Arg(&__i1, @int), Arg(&__i2, 1), clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         recno_value = *recno;
@@ -4358,7 +4358,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4375,14 +4375,14 @@ public unsafe partial class TSpiceMain
         //
         // Check actual path.
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+        _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
         T_PTHGET(path, 50);
         T_PTHCMP(path, 50, exppth, 50);
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4400,7 +4400,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4428,7 +4428,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111424 /* "Create non-trivial, unsegregated file." */, 38);
+        _TestUtil.TCASE(__text + 111424 /* "Create non-trivial, unsegregated file." */, 38);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4490,14 +4490,14 @@ public unsafe partial class TSpiceMain
         //
         *seed = -1;
 
-        int _last37 = nclust_value;
-        for (*i = 1; *i <= _last37; *i += 1)
+        int __last37 = nclust_value;
+        for (*i = 1; *i <= __last37; *i += 1)
         {
-            *j = Nint(_TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 3.0), seed));
+            *j = Nint(_TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 3.0), seed));
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -4517,7 +4517,7 @@ public unsafe partial class TSpiceMain
         //
         // @@@
         //
-        Assign(das1, 255, _text + 111464 /* "big_nonseg.das" */, 14);
+        Assign(das1, 255, __text + 111464 /* "big_nonseg.das" */, 14);
 
         if (_SpiceLib.EXISTS(das1, 255))
         {
@@ -4525,7 +4525,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -4540,7 +4540,7 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+        Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
         *ncomrc = 0;
         *fileno = 1;
         *sgrgat = 0;
@@ -4553,7 +4553,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4573,7 +4573,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111480 /* "Read from the big, non-segregated, writable DAS" */, 47);
+        _TestUtil.TCASE(__text + 111480 /* "Read from the big, non-segregated, writable DAS" */, 47);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4594,7 +4594,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4611,7 +4611,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKSC(_text + 105112 /* "ACCESS" */, 6, access, 10, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil.CHCKSC(__text + 105112 /* "ACCESS" */, 6, access, 10, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4632,7 +4632,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4649,15 +4649,15 @@ public unsafe partial class TSpiceMain
         //
         // Check integer data.
         //
-        int _last38 = *lasti;
-        for (*i = 1; *i <= _last38; *i += 1)
+        int __last38 = *lasti;
+        for (*i = 1; *i <= __last38; *i += 1)
         {
-            _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), i, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), i, clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
             wordno_value = *wordno;
-            T_DASA2L(bighan, Arg(&_i1, @int), i, xclbas, xclsiz, xrecno, xwrdno);
+            T_DASA2L(bighan, Arg(&__i1, @int), i, xclbas, xclsiz, xrecno, xwrdno);
             xclbas_value = *xclbas;
             xclsiz_value = *xclsiz;
             xrecno_value = *xrecno;
@@ -4672,7 +4672,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111528 /* "RECNO" */, 5, recno, _text + 1192 /* "=" */, 1, xrecno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111528 /* "RECNO" */, 5, recno, __text + 1192 /* "=" */, 1, xrecno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4688,7 +4688,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111536 /* "WORDNO" */, 6, wordno, _text + 1192 /* "=" */, 1, xwrdno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111536 /* "WORDNO" */, 6, wordno, __text + 1192 /* "=" */, 1, xwrdno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4704,7 +4704,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111544 /* "CLBASE" */, 6, clbase, _text + 1192 /* "=" */, 1, xclbas, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111544 /* "CLBASE" */, 6, clbase, __text + 1192 /* "=" */, 1, xclbas, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4720,7 +4720,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111552 /* "CLSIZE" */, 6, clsize, _text + 1192 /* "=" */, 1, xclsiz, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111552 /* "CLSIZE" */, 6, clsize, __text + 1192 /* "=" */, 1, xclsiz, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4739,15 +4739,15 @@ public unsafe partial class TSpiceMain
         //
         // Check d.p. data.
         //
-        int _last39 = *lastd;
-        for (*i = 1; *i <= _last39; *i += 1)
+        int __last39 = *lastd;
+        for (*i = 1; *i <= __last39; *i += 1)
         {
-            _SpiceLib.DASA2L(bighan, Arg(&_i1, dp), i, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(bighan, Arg(&__i1, dp), i, clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
             wordno_value = *wordno;
-            T_DASA2L(bighan, Arg(&_i1, dp), i, xclbas, xclsiz, xrecno, xwrdno);
+            T_DASA2L(bighan, Arg(&__i1, dp), i, xclbas, xclsiz, xrecno, xwrdno);
             xclbas_value = *xclbas;
             xclsiz_value = *xclsiz;
             xrecno_value = *xrecno;
@@ -4758,7 +4758,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111528 /* "RECNO" */, 5, recno, _text + 1192 /* "=" */, 1, xrecno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111528 /* "RECNO" */, 5, recno, __text + 1192 /* "=" */, 1, xrecno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4774,7 +4774,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111536 /* "WORDNO" */, 6, wordno, _text + 1192 /* "=" */, 1, xwrdno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111536 /* "WORDNO" */, 6, wordno, __text + 1192 /* "=" */, 1, xwrdno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4790,7 +4790,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111544 /* "CLBASE" */, 6, clbase, _text + 1192 /* "=" */, 1, xclbas, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111544 /* "CLBASE" */, 6, clbase, __text + 1192 /* "=" */, 1, xclbas, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4806,7 +4806,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111552 /* "CLSIZE" */, 6, clsize, _text + 1192 /* "=" */, 1, xclsiz, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111552 /* "CLSIZE" */, 6, clsize, __text + 1192 /* "=" */, 1, xclsiz, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4825,15 +4825,15 @@ public unsafe partial class TSpiceMain
         //
         // Check character data.
         //
-        int _last40 = *lastc;
-        for (*i = 1; *i <= _last40; *i += 1)
+        int __last40 = *lastc;
+        for (*i = 1; *i <= __last40; *i += 1)
         {
-            _SpiceLib.DASA2L(bighan, Arg(&_i1, chr), i, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(bighan, Arg(&__i1, chr), i, clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
             wordno_value = *wordno;
-            T_DASA2L(bighan, Arg(&_i1, chr), i, xclbas, xclsiz, xrecno, xwrdno);
+            T_DASA2L(bighan, Arg(&__i1, chr), i, xclbas, xclsiz, xrecno, xwrdno);
             xclbas_value = *xclbas;
             xclsiz_value = *xclsiz;
             xrecno_value = *xrecno;
@@ -4844,7 +4844,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111528 /* "RECNO" */, 5, recno, _text + 1192 /* "=" */, 1, xrecno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111528 /* "RECNO" */, 5, recno, __text + 1192 /* "=" */, 1, xrecno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4860,7 +4860,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111536 /* "WORDNO" */, 6, wordno, _text + 1192 /* "=" */, 1, xwrdno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111536 /* "WORDNO" */, 6, wordno, __text + 1192 /* "=" */, 1, xwrdno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4876,7 +4876,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111544 /* "CLBASE" */, 6, clbase, _text + 1192 /* "=" */, 1, xclbas, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111544 /* "CLBASE" */, 6, clbase, __text + 1192 /* "=" */, 1, xclbas, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4892,7 +4892,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111552 /* "CLSIZE" */, 6, clsize, _text + 1192 /* "=" */, 1, xclsiz, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111552 /* "CLSIZE" */, 6, clsize, __text + 1192 /* "=" */, 1, xclsiz, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4914,7 +4914,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111560 /* "Read from the big, non-segregated, read-only DAS" */, 48);
+        _TestUtil.TCASE(__text + 111560 /* "Read from the big, non-segregated, read-only DAS" */, 48);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4936,7 +4936,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4953,7 +4953,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4974,7 +4974,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -4992,7 +4992,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -5016,15 +5016,15 @@ public unsafe partial class TSpiceMain
         //
         // Check integer data.
         //
-        int _last41 = *lasti;
-        for (*i = 1; *i <= _last41; *i += 20)
+        int __last41 = *lasti;
+        for (*i = 1; *i <= __last41; *i += 20)
         {
-            _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), i, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), i, clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
             wordno_value = *wordno;
-            T_DASA2L(bighan, Arg(&_i1, @int), i, xclbas, xclsiz, xrecno, xwrdno);
+            T_DASA2L(bighan, Arg(&__i1, @int), i, xclbas, xclsiz, xrecno, xwrdno);
             xclbas_value = *xclbas;
             xclsiz_value = *xclsiz;
             xrecno_value = *xrecno;
@@ -5039,7 +5039,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111528 /* "RECNO" */, 5, recno, _text + 1192 /* "=" */, 1, xrecno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111528 /* "RECNO" */, 5, recno, __text + 1192 /* "=" */, 1, xrecno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5055,7 +5055,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111536 /* "WORDNO" */, 6, wordno, _text + 1192 /* "=" */, 1, xwrdno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111536 /* "WORDNO" */, 6, wordno, __text + 1192 /* "=" */, 1, xwrdno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5071,7 +5071,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111544 /* "CLBASE" */, 6, clbase, _text + 1192 /* "=" */, 1, xclbas, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111544 /* "CLBASE" */, 6, clbase, __text + 1192 /* "=" */, 1, xclbas, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5087,7 +5087,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111552 /* "CLSIZE" */, 6, clsize, _text + 1192 /* "=" */, 1, xclsiz, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111552 /* "CLSIZE" */, 6, clsize, __text + 1192 /* "=" */, 1, xclsiz, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5106,15 +5106,15 @@ public unsafe partial class TSpiceMain
         //
         // Check d.p. data.
         //
-        int _last42 = *lastd;
-        for (*i = 1; *i <= _last42; *i += 20)
+        int __last42 = *lastd;
+        for (*i = 1; *i <= __last42; *i += 20)
         {
-            _SpiceLib.DASA2L(bighan, Arg(&_i1, dp), i, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(bighan, Arg(&__i1, dp), i, clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
             wordno_value = *wordno;
-            T_DASA2L(bighan, Arg(&_i1, dp), i, xclbas, xclsiz, xrecno, xwrdno);
+            T_DASA2L(bighan, Arg(&__i1, dp), i, xclbas, xclsiz, xrecno, xwrdno);
             xclbas_value = *xclbas;
             xclsiz_value = *xclsiz;
             xrecno_value = *xrecno;
@@ -5125,7 +5125,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111528 /* "RECNO" */, 5, recno, _text + 1192 /* "=" */, 1, xrecno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111528 /* "RECNO" */, 5, recno, __text + 1192 /* "=" */, 1, xrecno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5141,7 +5141,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111536 /* "WORDNO" */, 6, wordno, _text + 1192 /* "=" */, 1, xwrdno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111536 /* "WORDNO" */, 6, wordno, __text + 1192 /* "=" */, 1, xwrdno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5157,7 +5157,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111544 /* "CLBASE" */, 6, clbase, _text + 1192 /* "=" */, 1, xclbas, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111544 /* "CLBASE" */, 6, clbase, __text + 1192 /* "=" */, 1, xclbas, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5173,7 +5173,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111552 /* "CLSIZE" */, 6, clsize, _text + 1192 /* "=" */, 1, xclsiz, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111552 /* "CLSIZE" */, 6, clsize, __text + 1192 /* "=" */, 1, xclsiz, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5192,15 +5192,15 @@ public unsafe partial class TSpiceMain
         //
         // Check character data.
         //
-        int _last43 = *lastc;
-        for (*i = 1; *i <= _last43; *i += 20)
+        int __last43 = *lastc;
+        for (*i = 1; *i <= __last43; *i += 20)
         {
-            _SpiceLib.DASA2L(bighan, Arg(&_i1, chr), i, clbase, clsize, recno, wordno);
+            _SpiceLib.DASA2L(bighan, Arg(&__i1, chr), i, clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
             wordno_value = *wordno;
-            T_DASA2L(bighan, Arg(&_i1, chr), i, xclbas, xclsiz, xrecno, xwrdno);
+            T_DASA2L(bighan, Arg(&__i1, chr), i, xclbas, xclsiz, xrecno, xwrdno);
             xclbas_value = *xclbas;
             xclsiz_value = *xclsiz;
             xrecno_value = *xrecno;
@@ -5211,7 +5211,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111528 /* "RECNO" */, 5, recno, _text + 1192 /* "=" */, 1, xrecno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111528 /* "RECNO" */, 5, recno, __text + 1192 /* "=" */, 1, xrecno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5227,7 +5227,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111536 /* "WORDNO" */, 6, wordno, _text + 1192 /* "=" */, 1, xwrdno, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111536 /* "WORDNO" */, 6, wordno, __text + 1192 /* "=" */, 1, xwrdno, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5243,7 +5243,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111544 /* "CLBASE" */, 6, clbase, _text + 1192 /* "=" */, 1, xclbas, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111544 /* "CLBASE" */, 6, clbase, __text + 1192 /* "=" */, 1, xclbas, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5259,7 +5259,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSI(_text + 111552 /* "CLSIZE" */, 6, clsize, _text + 1192 /* "=" */, 1, xclsiz, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 111552 /* "CLSIZE" */, 6, clsize, __text + 1192 /* "=" */, 1, xclsiz, Arg(&__i1, 0), ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5282,7 +5282,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -5300,7 +5300,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -5330,7 +5330,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111616 /* "Create a set of writable DAS files." */, 35);
+        _TestUtil.TCASE(__text + 111616 /* "Create a set of writable DAS files." */, 35);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -5346,12 +5346,12 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= nwrit; *i += 1)
         {
-            Assign(wrtabl + (*i - 1) * 255, 255, _text + 111656 /* "writable#.das" */, 13);
-            _SpiceLib.REPMI(wrtabl + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, *i - 1), wrtabl + (*i - 1) * 255, 255);
+            Assign(wrtabl + (*i - 1) * 255, 255, __text + 111656 /* "writable#.das" */, 13);
+            _SpiceLib.REPMI(wrtabl + (*i - 1) * 255, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, *i - 1), wrtabl + (*i - 1) * 255, 255);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5371,7 +5371,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5386,7 +5386,7 @@ public unsafe partial class TSpiceMain
                 xwrdno_value = *xwrdno;
             }
 
-            Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+            Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
             *ncomrc = 0;
             *fileno = 1;
             nclust_value = 4;
@@ -5408,7 +5408,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5432,12 +5432,12 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nwrit; *i += 1)
         {
-            Assign(rdnseg + (*i - 1) * 255, 255, _text + 111672 /* "readnonseg#.das" */, 15);
-            _SpiceLib.REPMI(rdnseg + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, *i - 1), rdnseg + (*i - 1) * 255, 255);
+            Assign(rdnseg + (*i - 1) * 255, 255, __text + 111672 /* "readnonseg#.das" */, 15);
+            _SpiceLib.REPMI(rdnseg + (*i - 1) * 255, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, *i - 1), rdnseg + (*i - 1) * 255, 255);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5457,7 +5457,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5472,7 +5472,7 @@ public unsafe partial class TSpiceMain
                 xwrdno_value = *xwrdno;
             }
 
-            Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+            Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
             *ncomrc = 0;
             *fileno = 1;
             nclust_value = 4;
@@ -5494,7 +5494,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5515,7 +5515,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5533,7 +5533,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5553,12 +5553,12 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= nwrit; *i += 1)
         {
-            Assign(fast + (*i - 1) * 255, 255, _text + 111688 /* "fast#.das" */, 9);
-            _SpiceLib.REPMI(fast + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, Arg(&_i1, *i - 1), fast + (*i - 1) * 255, 255);
+            Assign(fast + (*i - 1) * 255, 255, __text + 111688 /* "fast#.das" */, 9);
+            _SpiceLib.REPMI(fast + (*i - 1) * 255, 255, __text + 1000 /* "#" */, 1, Arg(&__i1, *i - 1), fast + (*i - 1) * 255, 255);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5578,7 +5578,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5593,7 +5593,7 @@ public unsafe partial class TSpiceMain
                 xwrdno_value = *xwrdno;
             }
 
-            Assign(ftype, 4, _text + 6952 /* "TEST" */, 4);
+            Assign(ftype, 4, __text + 6952 /* "TEST" */, 4);
             *ncomrc = 0;
             *fileno = 1;
             nclust_value = 4;
@@ -5616,7 +5616,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5637,7 +5637,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -5658,7 +5658,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111704 /* "Read from writable files in interleaved order" */, 45);
+        _TestUtil.TCASE(__text + 111704 /* "Read from writable files in interleaved order" */, 45);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -5672,8 +5672,8 @@ public unsafe partial class TSpiceMain
         xrecno_value = *xrecno;
         xwrdno_value = *xwrdno;
 
-        int _last47 = clnwds[0];
-        for (*i = 1; *i <= _last47; *i += 1)
+        int __last47 = clnwds[0];
+        for (*i = 1; *i <= __last47; *i += 1)
         {
             for (k_value = 1; k_value <= nwrit; k_value += 1)
             {
@@ -5685,7 +5685,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5704,7 +5704,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -5723,7 +5723,7 @@ public unsafe partial class TSpiceMain
                 // Include a lookup in a complex, unsegregated, read-only
                 // file.
                 //
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 1), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -5731,7 +5731,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5747,18 +5747,18 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last49 = clnwds[1];
-        for (*i = 1; *i <= _last49; *i += 1)
+        int __last49 = clnwds[1];
+        for (*i = 1; *i <= __last49; *i += 1)
         {
             for (k_value = 1; k_value <= nwrit; k_value += 1)
             {
                 *handle = hwrit[k_value - 1];
 
-                _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+                _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5779,7 +5779,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                    _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -5794,7 +5794,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 1), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -5802,7 +5802,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5818,8 +5818,8 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last51 = clnwds[2];
-        for (*i = 1; *i <= _last51; *i += 1)
+        int __last51 = clnwds[2];
+        for (*i = 1; *i <= __last51; *i += 1)
         {
             for (k_value = 1; k_value <= nwrit; k_value += 1)
             {
@@ -5830,7 +5830,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5849,7 +5849,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -5864,7 +5864,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 1), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -5872,7 +5872,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5888,8 +5888,8 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last53 = clnwds[3];
-        for (*i = 1; *i <= _last53; *i += 1)
+        int __last53 = clnwds[3];
+        for (*i = 1; *i <= __last53; *i += 1)
         {
             for (k_value = 1; k_value <= nwrit; k_value += 1)
             {
@@ -5901,7 +5901,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5920,7 +5920,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -5939,7 +5939,7 @@ public unsafe partial class TSpiceMain
                 // Include a lookup in a complex, unsegregated, read-only
                 // file.
                 //
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 1), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -5947,7 +5947,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -5969,7 +5969,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111752 /* "Read from writable files; path check. Path case 7: WRITABLE, SAME FILE." */, 71);
+        _TestUtil.TCASE(__text + 111752 /* "Read from writable files; path check. Path case 7: WRITABLE, SAME FILE." */, 71);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -5990,7 +5990,7 @@ public unsafe partial class TSpiceMain
             //
             // Do one read to get the file's attributes buffered.
             //
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -5998,7 +5998,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6015,20 +6015,20 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6048,7 +6048,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -6056,7 +6056,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6073,14 +6073,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6101,7 +6101,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111888 /* "Read from writable files; path check. Path case 8: WRITABLE, KNOWN FILE." */, 72);
+        _TestUtil.TCASE(__text + 111888 /* "Read from writable files; path check. Path case 8: WRITABLE, KNOWN FILE." */, 72);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6121,7 +6121,7 @@ public unsafe partial class TSpiceMain
         //
         *handle = hwrit[9];
 
-        P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+        P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         recno_value = *recno;
@@ -6129,7 +6129,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6150,21 +6150,21 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6184,7 +6184,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -6192,7 +6192,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6209,14 +6209,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6237,7 +6237,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 111968 /* "Read from writable files; path check. Path case 9: WRITABLE, UNKNOWN FILE." */, 74);
+        _TestUtil.TCASE(__text + 111968 /* "Read from writable files; path check. Path case 9: WRITABLE, UNKNOWN FILE." */, 74);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6263,7 +6263,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6280,7 +6280,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6301,7 +6301,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6323,25 +6323,25 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6361,7 +6361,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -6369,7 +6369,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6386,14 +6386,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6414,7 +6414,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112048 /* "Read from read-only, unsegregated files in interleaved order" */, 60);
+        _TestUtil.TCASE(__text + 112048 /* "Read from read-only, unsegregated files in interleaved order" */, 60);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6434,7 +6434,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6449,8 +6449,8 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        int _last61 = clnwds[0];
-        for (*i = 1; *i <= _last61; *i += 1)
+        int __last61 = clnwds[0];
+        for (*i = 1; *i <= __last61; *i += 1)
         {
             for (k_value = 1; k_value <= nrdnsg; k_value += 1)
             {
@@ -6462,7 +6462,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6481,7 +6481,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -6496,7 +6496,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -6504,7 +6504,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6520,18 +6520,18 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last63 = clnwds[1];
-        for (*i = 1; *i <= _last63; *i += 1)
+        int __last63 = clnwds[1];
+        for (*i = 1; *i <= __last63; *i += 1)
         {
             for (k_value = 1; k_value <= nrdnsg; k_value += 1)
             {
                 *handle = hrdnsg[k_value - 1];
 
-                _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+                _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6552,7 +6552,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                    _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -6567,7 +6567,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -6575,7 +6575,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6591,8 +6591,8 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last65 = clnwds[2];
-        for (*i = 1; *i <= _last65; *i += 1)
+        int __last65 = clnwds[2];
+        for (*i = 1; *i <= __last65; *i += 1)
         {
             for (k_value = 1; k_value <= nrdnsg; k_value += 1)
             {
@@ -6603,7 +6603,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6622,7 +6622,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -6637,7 +6637,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -6645,7 +6645,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6661,8 +6661,8 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last67 = clnwds[3];
-        for (*i = 1; *i <= _last67; *i += 1)
+        int __last67 = clnwds[3];
+        for (*i = 1; *i <= __last67; *i += 1)
         {
             for (k_value = 1; k_value <= nrdnsg; k_value += 1)
             {
@@ -6674,7 +6674,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6693,7 +6693,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -6708,7 +6708,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -6716,7 +6716,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -6738,7 +6738,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112112 /* "Read from read-only, unsegregated files twice; path check. Path case 4: READONLY, SAME FILE." */, 92);
+        _TestUtil.TCASE(__text + 112112 /* "Read from read-only, unsegregated files twice; path check. Path case 4: READONLY, SAME FILE." */, 92);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6759,7 +6759,7 @@ public unsafe partial class TSpiceMain
             //
             *handle = hrdnsg[*i - 1];
 
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -6767,7 +6767,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6784,19 +6784,19 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6816,7 +6816,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -6824,7 +6824,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6841,14 +6841,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6869,7 +6869,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112208 /* "Read from read-only, unsegregated files; path check. Path case 5: READONLY, KNOWN FILE." */, 87);
+        _TestUtil.TCASE(__text + 112208 /* "Read from read-only, unsegregated files; path check. Path case 5: READONLY, KNOWN FILE." */, 87);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6890,7 +6890,7 @@ public unsafe partial class TSpiceMain
         //
         *handle = hrdnsg[9];
 
-        P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+        P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
         clbase_value = *clbase;
         clsize_value = *clsize;
         recno_value = *recno;
@@ -6898,7 +6898,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -6919,20 +6919,20 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6952,7 +6952,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -6960,7 +6960,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -6977,14 +6977,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7005,7 +7005,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112296 /* "Read from read-only, unsegregated files; path check. Path case 6: READONLY, UNKNOWN FILE." */, 89);
+        _TestUtil.TCASE(__text + 112296 /* "Read from read-only, unsegregated files; path check. Path case 6: READONLY, UNKNOWN FILE." */, 89);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7029,7 +7029,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7050,7 +7050,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7072,27 +7072,27 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7112,7 +7112,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -7120,7 +7120,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7137,14 +7137,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7165,7 +7165,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112392 /* "Read from fast files in interleaved order" */, 41);
+        _TestUtil.TCASE(__text + 112392 /* "Read from fast files in interleaved order" */, 41);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7188,7 +7188,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7209,7 +7209,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7224,8 +7224,8 @@ public unsafe partial class TSpiceMain
             xwrdno_value = *xwrdno;
         }
 
-        int _last76 = clnwds[0];
-        for (*i = 1; *i <= _last76; *i += 1)
+        int __last76 = clnwds[0];
+        for (*i = 1; *i <= __last76; *i += 1)
         {
             for (k_value = 1; k_value <= nfast; k_value += 1)
             {
@@ -7237,7 +7237,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7256,7 +7256,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -7275,7 +7275,7 @@ public unsafe partial class TSpiceMain
                 // Include a lookup in a complex, unsegregated, read-only
                 // file.
                 //
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -7283,7 +7283,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7299,18 +7299,18 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last78 = clnwds[1];
-        for (*i = 1; *i <= _last78; *i += 1)
+        int __last78 = clnwds[1];
+        for (*i = 1; *i <= __last78; *i += 1)
         {
             for (k_value = 1; k_value <= nfast; k_value += 1)
             {
                 *handle = hfast[k_value - 1];
 
-                _SpiceLib.DASRDC(handle, i, i, Arg(&_i1, 1), Arg(&_i2, 1), cval, 1);
+                _SpiceLib.DASRDC(handle, i, i, Arg(&__i1, 1), Arg(&__i2, 1), cval, 1);
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7331,7 +7331,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
+                    _TestUtil.CHCKSC(__text + 110264 /* "CVAL" */, 4, cval, 1, __text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -7346,7 +7346,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -7354,7 +7354,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7370,8 +7370,8 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last80 = clnwds[2];
-        for (*i = 1; *i <= _last80; *i += 1)
+        int __last80 = clnwds[2];
+        for (*i = 1; *i <= __last80; *i += 1)
         {
             for (k_value = 1; k_value <= nfast; k_value += 1)
             {
@@ -7382,7 +7382,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7401,7 +7401,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSD(_text + 110160 /* "DVAL" */, 4, dval, _text + 1192 /* "=" */, 1, Arg(&_d1, (double)*i), Arg(&_d2, 0.0), ok);
+                    _TestUtil.CHCKSD(__text + 110160 /* "DVAL" */, 4, dval, __text + 1192 /* "=" */, 1, Arg(&__d1, (double)*i), Arg(&__d2, 0.0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -7416,7 +7416,7 @@ public unsafe partial class TSpiceMain
                     xwrdno_value = *xwrdno;
                 }
 
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -7424,7 +7424,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7440,8 +7440,8 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last82 = clnwds[3];
-        for (*i = 1; *i <= _last82; *i += 1)
+        int __last82 = clnwds[3];
+        for (*i = 1; *i <= __last82; *i += 1)
         {
             for (k_value = 1; k_value <= nfast; k_value += 1)
             {
@@ -7453,7 +7453,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7472,7 +7472,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSI(_text + 110064 /* "IVAL" */, 4, ival, _text + 1192 /* "=" */, 1, i, Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 110064 /* "IVAL" */, 4, ival, __text + 1192 /* "=" */, 1, i, Arg(&__i1, 0), ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -7491,7 +7491,7 @@ public unsafe partial class TSpiceMain
                 // Include a lookup in a complex, unsegregated, read-only
                 // file.
                 //
-                _SpiceLib.DASA2L(bighan, Arg(&_i1, @int), Arg(&_i2, 257), clbase, clsize, recno, wordno);
+                _SpiceLib.DASA2L(bighan, Arg(&__i1, @int), Arg(&__i2, 257), clbase, clsize, recno, wordno);
                 clbase_value = *clbase;
                 clsize_value = *clsize;
                 recno_value = *recno;
@@ -7499,7 +7499,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -7521,7 +7521,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112440 /* "Read from fast files twice; path check. Path case 1: FAST, SAME FILE." */, 69);
+        _TestUtil.TCASE(__text + 112440 /* "Read from fast files twice; path check. Path case 1: FAST, SAME FILE." */, 69);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7542,7 +7542,7 @@ public unsafe partial class TSpiceMain
             //
             *handle = hfast[*i - 1];
 
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -7550,7 +7550,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7567,17 +7567,17 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7597,7 +7597,7 @@ public unsafe partial class TSpiceMain
             // The file associated with HANDLE is now the last one read.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -7605,7 +7605,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7622,14 +7622,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7650,7 +7650,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112512 /* "Read from fast files in interleaved order: path check. Path case 2: FAST, KNOWN FILE." */, 85);
+        _TestUtil.TCASE(__text + 112512 /* "Read from fast files in interleaved order: path check. Path case 2: FAST, KNOWN FILE." */, 85);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7673,7 +7673,7 @@ public unsafe partial class TSpiceMain
             *handle = hfast[*i - 1];
 
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -7681,7 +7681,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7706,19 +7706,19 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7736,7 +7736,7 @@ public unsafe partial class TSpiceMain
             // Execute instrumented version of DASA2L.
             //
             T_PTHNEW();
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -7744,7 +7744,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7761,14 +7761,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7790,7 +7790,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112600 /* "Read from newly opened fast files; path check. Path case 3: FAST, UNKNOWN FILE." */, 79);
+        _TestUtil.TCASE(__text + 112600 /* "Read from newly opened fast files; path check. Path case 3: FAST, UNKNOWN FILE." */, 79);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7810,7 +7810,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7831,7 +7831,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7848,26 +7848,26 @@ public unsafe partial class TSpiceMain
             //
             // Create expected path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(__text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7888,7 +7888,7 @@ public unsafe partial class TSpiceMain
 
             *handle = hfast[*i - 1];
 
-            P_DASA2L(handle, Arg(&_i1, dp), Arg(&_i2, 1), clbase, clsize, recno, wordno);
+            P_DASA2L(handle, Arg(&__i1, dp), Arg(&__i2, 1), clbase, clsize, recno, wordno);
             clbase_value = *clbase;
             clsize_value = *clsize;
             recno_value = *recno;
@@ -7896,7 +7896,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7913,7 +7913,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7930,14 +7930,14 @@ public unsafe partial class TSpiceMain
             //
             // Check actual path.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, pthdep), path, 50);
+            _SpiceLib.SSIZEC(Arg(&__i1, pthdep), path, 50);
 
             T_PTHGET(path, 50);
             T_PTHCMP(path, 50, exppth, 50);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -7958,7 +7958,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.TCASE(_text + 112680 /* "Clean up" */, 8);
+        _TestUtil.TCASE(__text + 112680 /* "Clean up" */, 8);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7976,7 +7976,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -7994,7 +7994,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -8011,7 +8011,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -8029,7 +8029,7 @@ public unsafe partial class TSpiceMain
         *ival = ival_value;
         *k = k_value;
         *nclust = nclust_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         dval_value = *dval;
         clbase_value = *clbase;
         clsize_value = *clsize;
@@ -8049,7 +8049,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -8067,7 +8067,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -8085,7 +8085,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -8106,7 +8106,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -8124,7 +8124,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -8145,7 +8145,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;
@@ -8163,7 +8163,7 @@ public unsafe partial class TSpiceMain
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             dval_value = *dval;
             clbase_value = *clbase;
             clsize_value = *clsize;

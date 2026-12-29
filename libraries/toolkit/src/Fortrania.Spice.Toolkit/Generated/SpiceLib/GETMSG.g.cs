@@ -263,18 +263,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[192];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[192];
+            __locals = __onStack;
         }
-        byte* shrtms = _locals;
-        byte* upopt = _locals + 25;
-        byte* locopt = _locals + 35;
-        byte* _s1 = _locals + 45;
-        int _i1 = 0;
+        byte* shrtms = __locals;
+        byte* upopt = __locals + 25;
+        byte* locopt = __locals + 35;
+        byte* __s1 = __locals + 45;
+        int __i1 = 0;
 
         //
         // Heeeeeeeeeeeeeeeeeeeeer's the code!
@@ -290,14 +290,14 @@ public unsafe partial class SpiceLib
         LJUST(option, option_len, upopt, 10);
         UCASE(upopt, 10, upopt, 10);
 
-        if (IsEqual(upopt, 10, _text + 54696 /* "SHORT" */, 5))
+        if (IsEqual(upopt, 10, __text + 54696 /* "SHORT" */, 5))
         {
             //
             // Retrieve short message:
             //
             GETSMS(msg, msg_len);
         }
-        else if (IsEqual(upopt, 10, _text + 54712 /* "EXPLAIN" */, 7))
+        else if (IsEqual(upopt, 10, __text + 54712 /* "EXPLAIN" */, 7))
         {
             //
             // Get current short message; then get explanation
@@ -307,7 +307,7 @@ public unsafe partial class SpiceLib
             GETSMS(shrtms, 25);
             EXPLN(shrtms, 25, msg, msg_len);
         }
-        else if (IsEqual(upopt, 10, _text + 54704 /* "LONG" */, 4))
+        else if (IsEqual(upopt, 10, __text + 54704 /* "LONG" */, 4))
         {
             //
             // Grab long error message:
@@ -322,9 +322,9 @@ public unsafe partial class SpiceLib
             //
             Assign(locopt, 10, option, option_len);
 
-            SETMSG(Concat(_s1, 144).Add(_text + 68368 /* "GETMSG: An invalid value of OPTION was input.  Valid choices are 'SHORT',       'EXPLAIN', or 'LONG'.  The value that was input was:  " */, 134).Add(locopt, 10).End(&_i1), _i1);
+            SETMSG(Concat(__s1, 144).Add(__text + 68368 /* "GETMSG: An invalid value of OPTION was input.  Valid choices are 'SHORT',       'EXPLAIN', or 'LONG'.  The value that was input was:  " */, 134).Add(locopt, 10).End(&__i1), __i1);
 
-            SIGERR(_text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21);
+            SIGERR(__text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21);
         }
     }
 
@@ -332,14 +332,14 @@ public unsafe partial class SpiceLib
     private void _GETMSG_scoped(byte* option, int option_len, byte* msg, int msg_len)
     {
         // GETMSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETMSG_core(option, option_len, msg, msg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

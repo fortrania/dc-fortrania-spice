@@ -169,7 +169,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int gap = 0;
         int ej = 0;
         int ejg = 0;
@@ -179,7 +179,7 @@ public unsafe partial class Support
         int kg = 0;
         int jg = 0;
         int swap = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ndim_value = *ndim;
 
@@ -191,8 +191,8 @@ public unsafe partial class Support
 
         while (gap > 0)
         {
-            int _last1 = ndim_value;
-            for (i = gap + 1; i <= _last1; i += 1)
+            int __last1 = ndim_value;
+            for (i = gap + 1; i <= __last1; i += 1)
             {
                 j = i - gap;
                 while (j > 0)
@@ -201,8 +201,8 @@ public unsafe partial class Support
                     k = j;
                     kg = jg;
 
-                    ej = _SpiceLib.POS(array + (j - 1) * array_len, array_len, _text + 48536 /* "[" */, 1, Arg(&_i1, 1));
-                    ejg = _SpiceLib.POS(array + (jg - 1) * array_len, array_len, _text + 48536 /* "[" */, 1, Arg(&_i1, 1));
+                    ej = _SpiceLib.POS(array + (j - 1) * array_len, array_len, __text + 48536 /* "[" */, 1, Arg(&__i1, 1));
+                    ejg = _SpiceLib.POS(array + (jg - 1) * array_len, array_len, __text + 48536 /* "[" */, 1, Arg(&__i1, 1));
 
                     if (ej > 1)
                     {

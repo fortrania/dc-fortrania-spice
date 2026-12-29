@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -368,7 +368,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 4464 /* "CGV2EL" */, 6);
+            CHKIN(__text + 4464 /* "CGV2EL" */, 6);
         }
 
         //
@@ -381,7 +381,7 @@ public unsafe partial class SpiceLib
         //
         SAELGV(vec1, vec2, &ellips[3], &ellips[6]);
 
-        CHKOUT(_text + 4464 /* "CGV2EL" */, 6);
+        CHKOUT(__text + 4464 /* "CGV2EL" */, 6);
         return;
     }
 }

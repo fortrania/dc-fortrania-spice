@@ -316,14 +316,14 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 150128;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 150128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
+        byte* errmsg = __locals;
         int ptr = 0;
 
         //
@@ -334,7 +334,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 3640 /* "BODS2C" */, 6);
+        _CHKIN_core(__text + 3640 /* "BODS2C" */, 6);
 
         //
         // Attempt to translate the input name to an integer code.  Call
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
         // or a string representation of an integer.
         //
 
-        _CHKOUT_core(_text + 3640 /* "BODS2C" */, 6);
+        _CHKOUT_core(__text + 3640 /* "BODS2C" */, 6);
         return;
     }
 
@@ -381,14 +381,14 @@ public unsafe partial class SpiceLib
     private void _BODS2C_scoped(byte* name, int name_len, int* code, int* found)
     {
         // BODS2C called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BODS2C_core(name, name_len, code, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

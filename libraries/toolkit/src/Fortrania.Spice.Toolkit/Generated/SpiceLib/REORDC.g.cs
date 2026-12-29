@@ -295,13 +295,13 @@ public unsafe partial class SpiceLib
         int index = 0;
         int hold = 0;
         int c = 0;
-        byte* _locals = _region.Start + 150952;
+        byte* __locals = _region.Start + 150952;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* temp = _locals;
+        byte* temp = __locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ndim_value = *ndim;
 
@@ -324,8 +324,8 @@ public unsafe partial class SpiceLib
         // looks messy as hell, but the same number of operations are
         // involved (more or less).
         //
-        int _last1 = array_len;
-        for (c = 1; c <= _last1; c += 1)
+        int __last1 = array_len;
+        for (c = 1; c <= __last1; c += 1)
         {
             //
             // START is the position in the order vector that begins the
@@ -388,8 +388,8 @@ public unsafe partial class SpiceLib
             // Restore the original signs of the elements of the order
             // vector, for the next go around.
             //
-            int _last2 = ndim_value;
-            for (index = 1; index <= _last2; index += 1)
+            int __last2 = ndim_value;
+            for (index = 1; index <= __last2; index += 1)
             {
                 iorder[index - 1] = Math.Abs(iorder[index - 1]);
             }
@@ -402,14 +402,14 @@ public unsafe partial class SpiceLib
     private void _REORDC_scoped(int* iorder, int* ndim, byte* array, int array_len)
     {
         // REORDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REORDC_core(iorder, ndim, array, array_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

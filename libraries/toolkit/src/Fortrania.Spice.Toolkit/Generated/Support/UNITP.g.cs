@@ -33,21 +33,21 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_UNITP()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(152);
-        int* first = (int*)(_state + 144);
-        int* nop = (int*)(_state + 32);
-        byte* op = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(152);
+        int* first = (int*)(__state + 144);
+        int* nop = (int*)(__state + 32);
+        byte* op = __state + 0;
         first[0] = 1;
         nop[0] = 6;
-        Assign(op, 2, _text + 48 /* " " */, 1);
-        Assign(op + 2, 2, _text + 1728 /* "(" */, 1);
-        Assign(op + 4, 2, _text + 1736 /* ")" */, 1);
-        Assign(op + 6, 2, _text + 1744 /* "*" */, 1);
-        Assign(op + 8, 2, _text + 1752 /* "**" */, 2);
-        Assign(op + 10, 2, _text + 1760 /* "/" */, 1);
-        _state_UNITP = _state;
-        return _state;
+        Assign(op, 2, __text + 48 /* " " */, 1);
+        Assign(op + 2, 2, __text + 1728 /* "(" */, 1);
+        Assign(op + 4, 2, __text + 1736 /* ")" */, 1);
+        Assign(op + 6, 2, __text + 1744 /* "*" */, 1);
+        Assign(op + 8, 2, __text + 1752 /* "**" */, 2);
+        Assign(op + 10, 2, __text + 1760 /* "/" */, 1);
+        _state_UNITP = __state;
+        return __state;
     }
 
     // $Procedure UNITP ( Determine whether a string represents units)
@@ -236,40 +236,40 @@ public unsafe partial class Support
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int room = 32;
-        byte* _state = _state_UNITP;
-        if (_state == null)
+        byte* __state = _state_UNITP;
+        if (__state == null)
         {
-            _state = _load_UNITP();
+            __state = _load_UNITP();
         }
-        byte* op = _state + 0;
-        int* blank = (int*)(_state + 12);
-        int* div = (int*)(_state + 16);
-        int* exp = (int*)(_state + 20);
-        int* mult = (int*)(_state + 24);
-        int* lparen = (int*)(_state + 28);
-        int* nop = (int*)(_state + 32);
-        int* oplen = (int*)(_state + 36);
-        int* rparen = (int*)(_state + 60);
-        int* opptr = (int*)(_state + 64);
-        int* first = (int*)(_state + 144);
+        byte* op = __state + 0;
+        int* blank = (int*)(__state + 12);
+        int* div = (int*)(__state + 16);
+        int* exp = (int*)(__state + 20);
+        int* mult = (int*)(__state + 24);
+        int* lparen = (int*)(__state + 28);
+        int* nop = (int*)(__state + 32);
+        int* oplen = (int*)(__state + 36);
+        int* rparen = (int*)(__state + 60);
+        int* opptr = (int*)(__state + 64);
+        int* first = (int*)(__state + 144);
         int unitp = 0;
         double value = 0;
         int b = 0;
-        byte* _locals = _region.Start + 1600;
+        byte* __locals = _region.Start + 1600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[384];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[384];
+            __locals = __onStack;
         }
-        int* beg = (int*)_locals;
+        int* beg = (int*)__locals;
         int @class = 0;
         int e = 0;
-        int* end = (int*)(_locals + 128);
+        int* end = (int*)(__locals + 128);
         int explev = 0;
         int i = 0;
-        int* ident = (int*)(_locals + 256);
+        int* ident = (int*)(__locals + 256);
         int lasttk = 0;
         int nest = 0;
         int ntokns = 0;
@@ -277,7 +277,7 @@ public unsafe partial class Support
         int expgrp = 0;
         int known = 0;
         int physcl = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int blank_value = *blank;
         int div_value = *div;
@@ -297,12 +297,12 @@ public unsafe partial class Support
 
             _SpiceLib.SCANPR(nop, op, 2, oplen, opptr);
 
-            blank_value = _SpiceLib.BSRCHC(_text + 48 /* " " */, 1, nop, op, 2);
-            lparen_value = _SpiceLib.BSRCHC(_text + 1728 /* "(" */, 1, nop, op, 2);
-            rparen_value = _SpiceLib.BSRCHC(_text + 1736 /* ")" */, 1, nop, op, 2);
-            mult_value = _SpiceLib.BSRCHC(_text + 1744 /* "*" */, 1, nop, op, 2);
-            exp_value = _SpiceLib.BSRCHC(_text + 1752 /* "**" */, 2, nop, op, 2);
-            div_value = _SpiceLib.BSRCHC(_text + 1760 /* "/" */, 1, nop, op, 2);
+            blank_value = _SpiceLib.BSRCHC(__text + 48 /* " " */, 1, nop, op, 2);
+            lparen_value = _SpiceLib.BSRCHC(__text + 1728 /* "(" */, 1, nop, op, 2);
+            rparen_value = _SpiceLib.BSRCHC(__text + 1736 /* ")" */, 1, nop, op, 2);
+            mult_value = _SpiceLib.BSRCHC(__text + 1744 /* "*" */, 1, nop, op, 2);
+            exp_value = _SpiceLib.BSRCHC(__text + 1752 /* "**" */, 2, nop, op, 2);
+            div_value = _SpiceLib.BSRCHC(__text + 1760 /* "/" */, 1, nop, op, 2);
         }
 
         //
@@ -317,12 +317,12 @@ public unsafe partial class Support
 
         start = 1;
 
-        _SpiceLib._SCAN_core(@string, string_len, op, 2, oplen, opptr, Arg(&_i1, room), &start, &ntokns, ident, beg, end);
+        _SpiceLib._SCAN_core(@string, string_len, op, 2, oplen, opptr, Arg(&__i1, room), &start, &ntokns, ident, beg, end);
 
         while (ntokns > 0)
         {
-            int _last1 = ntokns;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = ntokns;
+            for (i = 1; i <= __last1; i += 1)
             {
                 //
                 // Look at the identity of the next token ...
@@ -523,7 +523,7 @@ public unsafe partial class Support
             // Just in case we didn't get everything the first time,
             // scan the string again.
             //
-            _SpiceLib._SCAN_core(@string, string_len, op, 2, oplen, opptr, Arg(&_i1, room), &start, &ntokns, ident, beg, end);
+            _SpiceLib._SCAN_core(@string, string_len, op, 2, oplen, opptr, Arg(&__i1, room), &start, &ntokns, ident, beg, end);
         }
 
         //
@@ -554,14 +554,14 @@ public unsafe partial class Support
     private bool _UNITP_scoped(byte* @string, int string_len)
     {
         // UNITP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _UNITP_core(@string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

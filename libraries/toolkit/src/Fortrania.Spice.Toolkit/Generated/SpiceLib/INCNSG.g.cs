@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INCNSG()
     {
-        byte* _state = _stateMemory.Allocate(72);
-        double* y = (double*)(_state + 24);
-        double* z = (double*)(_state + 48);
+        byte* __state = _stateMemory.Allocate(72);
+        double* y = (double*)(__state + 24);
+        double* z = (double*)(__state + 48);
         y[1] = 1.0;
         z[2] = 1.0;
-        _state_INCNSG = _state;
-        return _state;
+        _state_INCNSG = __state;
+        return __state;
     }
 
     // $Procedure INCNSG ( Intersection of cone and line segment )
@@ -346,17 +346,17 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double hsptol = 1E-14;
         const double costol = 1E-10;
-        byte* _state = _state_INCNSG;
-        if (_state == null)
+        byte* __state = _state_INCNSG;
+        if (__state == null)
         {
-            _state = _load_INCNSG();
+            __state = _load_INCNSG();
         }
-        double* origin = (double*)(_state + 0);
-        double* y = (double*)(_state + 24);
-        double* z = (double*)(_state + 48);
+        double* origin = (double*)(__state + 0);
+        double* y = (double*)(__state + 24);
+        double* z = (double*)(__state + 48);
         double a = 0;
         double axmag = 0;
         double b = 0;
@@ -365,47 +365,47 @@ public unsafe partial class SpiceLib
         double colat = 0;
         double cosang = 0;
         double coserr = 0;
-        byte* _locals = _region.Start + 105376;
+        byte* __locals = _region.Start + 105376;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[560];
+            __locals = __onStack;
         }
-        double* dir = (double*)_locals;
+        double* dir = (double*)__locals;
         double dmag = 0;
         double dp1 = 0;
         double dp2 = 0;
         double locang = 0;
         double maxlat = 0;
-        double* maxp = (double*)(_locals + 24);
+        double* maxp = (double*)(__locals + 24);
         double minlat = 0;
-        double* minp = (double*)(_locals + 48);
-        double* nrmpln = (double*)(_locals + 72);
-        double* off1 = (double*)(_locals + 104);
-        double* off2 = (double*)(_locals + 128);
-        double* plnx = (double*)(_locals + 152);
+        double* minp = (double*)(__locals + 48);
+        double* nrmpln = (double*)(__locals + 72);
+        double* off1 = (double*)(__locals + 104);
+        double* off2 = (double*)(__locals + 128);
+        double* plnx = (double*)(__locals + 152);
         double s1 = 0;
         double s2 = 0;
-        double* uaxis = (double*)(_locals + 176);
-        double* udir = (double*)(_locals + 200);
-        double* uoff1 = (double*)(_locals + 224);
-        double* uoff2 = (double*)(_locals + 248);
+        double* uaxis = (double*)(__locals + 176);
+        double* udir = (double*)(__locals + 200);
+        double* uoff1 = (double*)(__locals + 224);
+        double* uoff2 = (double*)(__locals + 248);
         double uuax = 0;
-        double* uv1 = (double*)(_locals + 272);
-        double* uv2 = (double*)(_locals + 296);
-        double* v1 = (double*)(_locals + 320);
+        double* uv1 = (double*)(__locals + 272);
+        double* uv2 = (double*)(__locals + 296);
+        double* v1 = (double*)(__locals + 320);
         double v1mag = 0;
-        double* v2 = (double*)(_locals + 344);
+        double* v2 = (double*)(__locals + 344);
         double v2mag = 0;
-        double* vtemp = (double*)(_locals + 368);
-        double* vtemp2 = (double*)(_locals + 392);
+        double* vtemp = (double*)(__locals + 368);
+        double* vtemp2 = (double*)(__locals + 392);
         double w2 = 0;
         double wu = 0;
         double wuax = 0;
-        double* x = (double*)(_locals + 416);
-        double* xoff1 = (double*)(_locals + 440);
-        double* xoff2 = (double*)(_locals + 464);
-        double* xform = (double*)(_locals + 488);
+        double* x = (double*)(__locals + 416);
+        double* xoff1 = (double*)(__locals + 440);
+        double* xoff2 = (double*)(__locals + 464);
+        double* xform = (double*)(__locals + 488);
         int i = 0;
         int n = 0;
         int nplnx = 0;
@@ -442,10 +442,10 @@ public unsafe partial class SpiceLib
 
         if (axmag == 0.0)
         {
-            _CHKIN_core(_text + 73504 /* "INCNSG" */, 6);
-            SETMSG(_text + 73512 /* "The cone's axis vector must be non-zero but sadly, it failed to meet this criterion." */, 84);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 73504 /* "INCNSG" */, 6);
+            _CHKIN_core(__text + 73504 /* "INCNSG" */, 6);
+            SETMSG(__text + 73512 /* "The cone's axis vector must be non-zero but sadly, it failed to meet this criterion." */, 84);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 73504 /* "INCNSG" */, 6);
             *nxpts = nxpts_value;
             return;
         }
@@ -455,12 +455,12 @@ public unsafe partial class SpiceLib
         //
         if (angle_value < 0.0)
         {
-            _CHKIN_core(_text + 73504 /* "INCNSG" */, 6);
-            SETMSG(_text + 73600 /* "The cone's angular radius must be  non-negative but was # (radians)." */, 68);
-            _ERRDP_core(_text + 992 /* "#" */, 1, angle);
+            _CHKIN_core(__text + 73504 /* "INCNSG" */, 6);
+            SETMSG(__text + 73600 /* "The cone's angular radius must be  non-negative but was # (radians)." */, 68);
+            _ERRDP_core(__text + 992 /* "#" */, 1, angle);
             angle_value = *angle;
-            SIGERR(_text + 73672 /* "SPICE(INVALIDANGLE)" */, 19);
-            _CHKOUT_core(_text + 73504 /* "INCNSG" */, 6);
+            SIGERR(__text + 73672 /* "SPICE(INVALIDANGLE)" */, 19);
+            _CHKOUT_core(__text + 73504 /* "INCNSG" */, 6);
             *nxpts = nxpts_value;
             return;
         }
@@ -475,13 +475,13 @@ public unsafe partial class SpiceLib
 
         if (dmag == 0.0)
         {
-            _CHKIN_core(_text + 73504 /* "INCNSG" */, 6);
-            SETMSG(_text + 73696 /* "The distance between the segment's endpoints was zero. First endpoint: (# # #)." */, 79);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &endpt1[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &endpt1[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &endpt1[2]);
-            SIGERR(_text + 73776 /* "SPICE(ENDPOINTSMATCH)" */, 21);
-            _CHKOUT_core(_text + 73504 /* "INCNSG" */, 6);
+            _CHKIN_core(__text + 73504 /* "INCNSG" */, 6);
+            SETMSG(__text + 73696 /* "The distance between the segment's endpoints was zero. First endpoint: (# # #)." */, 79);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &endpt1[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &endpt1[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &endpt1[2]);
+            SIGERR(__text + 73776 /* "SPICE(ENDPOINTSMATCH)" */, 21);
+            _CHKOUT_core(__text + 73504 /* "INCNSG" */, 6);
             *nxpts = nxpts_value;
             return;
         }
@@ -850,7 +850,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                _CHKIN_core(_text + 73504 /* "INCNSG" */, 6);
+                _CHKIN_core(__text + 73504 /* "INCNSG" */, 6);
 
                 //
                 // Both endpoints are outside the cone. We could have zero to
@@ -884,7 +884,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 73504 /* "INCNSG" */, 6);
+                    _CHKOUT_core(__text + 73504 /* "INCNSG" */, 6);
                     *nxpts = nxpts_value;
                     return;
                 }
@@ -963,7 +963,7 @@ public unsafe partial class SpiceLib
                     //
                 }
 
-                _CHKOUT_core(_text + 73504 /* "INCNSG" */, 6);
+                _CHKOUT_core(__text + 73504 /* "INCNSG" */, 6);
             }
 
             //
@@ -988,14 +988,14 @@ public unsafe partial class SpiceLib
     private void _INCNSG_scoped(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
         // INCNSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

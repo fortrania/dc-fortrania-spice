@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CK05()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* z = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* z = (double*)(__state + 0);
         z[2] = 1.0;
-        _state_F_CK05 = _state;
-        return _state;
+        _state_F_CK05 = __state;
+        return __state;
     }
 
     // $Procedure F_CK05 ( CK data type 05 tests )
@@ -184,38 +184,38 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bign = 200;
         const int c05tp1 = 1;
         const double tight = 1E-14;
-        byte* _state = _state_F_CK05;
-        if (_state == null)
+        byte* __state = _state_F_CK05;
+        if (__state == null)
         {
-            _state = _load_F_CK05();
+            __state = _load_F_CK05();
         }
-        double* z = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        double* z = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1768];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1768];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 2792;
+        byte* __large = _region.Start + 2792;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[6400];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[6400];
+            __large = __largeOnStack;
         }
-        byte* segid = _locals + 1728;
+        byte* segid = __locals + 1728;
         double angle = 0;
-        double* av = (double*)_locals;
+        double* av = (double*)__locals;
         double clkout = 0;
-        double* cmat = (double*)(_locals + 24);
-        double* epochs = (double*)(_locals + 96);
-        double* q = (double*)(_locals + 1696);
+        double* cmat = (double*)(__locals + 24);
+        double* epochs = (double*)(__locals + 96);
+        double* q = (double*)(__locals + 1696);
         double rate = 0;
         double scale = 0;
-        double* t1pack = (double*)_large;
+        double* t1pack = (double*)__large;
         double tol = 0;
         int degree = 0;
         int handle = 0;
@@ -223,21 +223,21 @@ public unsafe partial class TSpiceMain
         int inst = 0;
         int avflag = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 81824 /* "F_CK05" */, 6);
+        _TestUtil.TOPEN(__text + 81824 /* "F_CK05" */, 6);
 
         //
         // Create and load  leapseconds kernel.
         //
         _TestUtil._TSTLSK_core();
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Define some CK data sets for use in testing.  First set:  a
@@ -263,66 +263,66 @@ public unsafe partial class TSpiceMain
             epochs[i] = (double)i;
         }
 
-        _TestUtil.TCASE(_text + 81832 /* "CKW05 test:  create a new CK containing segment of subtype 1." */, 61);
+        _TestUtil.TCASE(__text + 81832 /* "CKW05 test:  create a new CK containing segment of subtype 1." */, 61);
 
         avflag = 1;
         rate = 1000.0;
-        Assign(segid, 40, _text + 81896 /* "CK type 05 test segment." */, 24);
+        Assign(segid, 40, __text + 81896 /* "CK type 05 test segment." */, 24);
         inst = 1;
         degree = 11;
 
         //
         // Open a new CK file.
         //
-        if (_SpiceLib.EXISTS(_text + 81928 /* CK05 = "ck05_test.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 81928 /* CK05 = "ck05_test.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 81928 /* CK05 = "ck05_test.bc" */, 12);
         }
 
-        _SpiceLib.CKOPN(_text + 81928 /* CK05 = "ck05_test.bc" */, 12, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &handle);
+        _SpiceLib.CKOPN(__text + 81928 /* CK05 = "ck05_test.bc" */, 12, __text + 1072 /* " " */, 1, Arg(&__i1, 0), &handle);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CKW05(&handle, Arg(&_i1, c05tp1), &degree, &epochs[0], &epochs[199], &inst, _text /* REF = "J2000" */, 5, &avflag, segid, 40, Arg(&_i2, bign), epochs, t1pack, &rate, Arg(&_i3, 1), epochs);
+        _SpiceLib.CKW05(&handle, Arg(&__i1, c05tp1), &degree, &epochs[0], &epochs[199], &inst, __text /* REF = "J2000" */, 5, &avflag, segid, 40, Arg(&__i2, bign), epochs, t1pack, &rate, Arg(&__i3, 1), epochs);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.CKCLS(&handle);
 
-        _TestUtil.TCASE(_text + 81944 /* "Recover pointing from segment of subtype 1 in CK file CK05" */, 58);
+        _TestUtil.TCASE(__text + 81944 /* "Recover pointing from segment of subtype 1 in CK file CK05" */, 58);
 
         //
         // Now we'll use the CK user-level readers to look up pointing.
         //
-        _SpiceLib.FURNSH(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.FURNSH(__text + 81928 /* CK05 = "ck05_test.bc" */, 12);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         tol = 0.0;
 
         for (i = 0; i <= bign - 1; i += 1)
         {
-            _SpiceLib.CKGPAV(&inst, &epochs[i], &tol, _text /* REF = "J2000" */, 5, cmat, av, &clkout, &found);
+            _SpiceLib.CKGPAV(&inst, &epochs[i], &tol, __text /* REF = "J2000" */, 5, cmat, av, &clkout, &found);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
 
             if (found != 0)
             {
-                _TestUtil._CHCKSD_core(_text + 79976 /* "CLKOUT" */, 6, &clkout, _text + 3432 /* "~" */, 1, &epochs[i], Arg(&_d1, tight), ok);
+                _TestUtil._CHCKSD_core(__text + 79976 /* "CLKOUT" */, 6, &clkout, __text + 3432 /* "~" */, 1, &epochs[i], Arg(&__d1, tight), ok);
 
                 _SpiceLib.M2Q(cmat, q);
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-                _TestUtil._CHCKAD_core(_text + 82008 /* "Q" */, 1, q, _text + 3432 /* "~" */, 1, &t1pack[i * 4], Arg(&_i1, 4), Arg(&_d1, tight), ok);
+                _TestUtil._CHCKAD_core(__text + 82008 /* "Q" */, 1, q, __text + 3432 /* "~" */, 1, &t1pack[i * 4], Arg(&__i1, 4), Arg(&__d1, tight), ok);
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
+        _SpiceLib.UNLOAD(__text + 81928 /* CK05 = "ck05_test.bc" */, 12);
 
-        if (_SpiceLib.EXISTS(_text + 81928 /* CK05 = "ck05_test.bc" */, 12))
+        if (_SpiceLib.EXISTS(__text + 81928 /* CK05 = "ck05_test.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
+            _SpiceLib.DELFIL(__text + 81928 /* CK05 = "ck05_test.bc" */, 12);
         }
 
         _TestUtil.T_SUCCESS(ok);
@@ -333,14 +333,14 @@ public unsafe partial class TSpiceMain
     private void _F_CK05_scoped(int* ok)
     {
         // F_CK05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CK05_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

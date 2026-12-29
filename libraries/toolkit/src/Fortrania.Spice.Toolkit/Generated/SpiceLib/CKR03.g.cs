@@ -33,17 +33,17 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKR03()
     {
-        byte* _state = _stateMemory.Allocate(32);
-        double* prevs = (double*)(_state + 16);
-        double* prevn = (double*)(_state + 24);
-        int* lbeg = (int*)(_state + 0);
-        int* lend = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(32);
+        double* prevs = (double*)(__state + 16);
+        double* prevn = (double*)(__state + 24);
+        int* lbeg = (int*)(__state + 0);
+        int* lend = (int*)(__state + 4);
         prevs[0] = -1.0;
         prevn[0] = -1.0;
         lbeg[0] = -1;
         lend[0] = -1;
-        _state_CKR03 = _state;
-        return _state;
+        _state_CKR03 = __state;
+        return __state;
     }
 
     // $Procedure CKR03 ( C-kernel, read pointing record, data type 3 )
@@ -461,7 +461,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nd = 2;
         const int ni = 6;
         const int dtype = 3;
@@ -469,23 +469,23 @@ public unsafe partial class SpiceLib
         const int qsiz = 4;
         const int dirsiz = 100;
         const int bufsiz = 100;
-        byte* _state = _state_CKR03;
-        if (_state == null)
+        byte* __state = _state_CKR03;
+        if (__state == null)
         {
-            _state = _load_CKR03();
+            __state = _load_CKR03();
         }
-        int* lbeg = (int*)(_state + 0);
-        int* lend = (int*)(_state + 4);
-        int* lhand = (int*)(_state + 8);
-        double* prevs = (double*)(_state + 16);
-        double* prevn = (double*)(_state + 24);
-        byte* _locals = _region.Start + 152592;
+        int* lbeg = (int*)(__state + 0);
+        int* lend = (int*)(__state + 4);
+        int* lhand = (int*)(__state + 8);
+        double* prevs = (double*)(__state + 16);
+        double* prevn = (double*)(__state + 24);
+        byte* __locals = _region.Start + 152592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[840];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[840];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 816);
+        int* icd = (int*)(__locals + 816);
         int beg = 0;
         int end = 0;
         int numrec = 0;
@@ -503,8 +503,8 @@ public unsafe partial class SpiceLib
         int psiz = 0;
         int i = 0;
         int n = 0;
-        double* dcd = (double*)_locals;
-        double* buffer = (double*)(_locals + 16);
+        double* dcd = (double*)__locals;
+        double* buffer = (double*)(__locals + 16);
         double lsclk = 0;
         double rsclk = 0;
         double rdiff = 0;
@@ -512,8 +512,8 @@ public unsafe partial class SpiceLib
         double start = 0;
         double nstart = 0;
         int fnd = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double sclkdp_value = *sclkdp;
         double tol_value = *tol;
@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 10544 /* "CKR03" */, 5);
+            _CHKIN_core(__text + 10544 /* "CKR03" */, 5);
         }
 
         //
@@ -563,17 +563,17 @@ public unsafe partial class SpiceLib
         //    ICD(6)  Final address of segment data
         //
 
-        _DAFUS_core(descr, Arg(&_i1, nd), Arg(&_i2, ni), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, nd), Arg(&__i2, ni), dcd, icd);
 
         //
         // Check to make sure that the segment is type 3.
         //
         if (icd[2] != dtype)
         {
-            SETMSG(_text + 10552 /* "The segment is not a type 3 segment.  Type is #" */, 47);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
-            _CHKOUT_core(_text + 10544 /* "CKR03" */, 5);
+            SETMSG(__text + 10552 /* "The segment is not a type 3 segment.  Type is #" */, 47);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 10400 /* "SPICE(WRONGDATATYPE)" */, 20);
+            _CHKOUT_core(__text + 10544 /* "CKR03" */, 5);
             *lbeg = lbeg_value;
             *lend = lend_value;
             *lhand = lhand_value;
@@ -595,9 +595,9 @@ public unsafe partial class SpiceLib
 
             if (*needav != 0)
             {
-                SETMSG(_text + 10424 /* "Segment does not contain angular velocity data." */, 47);
-                SIGERR(_text + 10472 /* "SPICE(NOAVDATA)" */, 15);
-                _CHKOUT_core(_text + 10544 /* "CKR03" */, 5);
+                SETMSG(__text + 10424 /* "Segment does not contain angular velocity data." */, 47);
+                SIGERR(__text + 10472 /* "SPICE(NOAVDATA)" */, 15);
+                _CHKOUT_core(__text + 10544 /* "CKR03" */, 5);
                 *lbeg = lbeg_value;
                 *lend = lend_value;
                 *lhand = lhand_value;
@@ -652,7 +652,7 @@ public unsafe partial class SpiceLib
         // in this segment, and from that determine the number of respective
         // directory epochs.
         //
-        DAFGDA(handle, Arg(&_i1, end - 1), &end, buffer);
+        DAFGDA(handle, Arg(&__i1, end - 1), &end, buffer);
 
         numint = Nint(buffer[0]);
         numrec = Nint(buffer[1]);
@@ -667,7 +667,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 10544 /* "CKR03" */, 5);
+            _CHKOUT_core(__text + 10544 /* "CKR03" */, 5);
             *lbeg = lbeg_value;
             *lend = lend_value;
             *lhand = lhand_value;
@@ -741,7 +741,7 @@ public unsafe partial class SpiceLib
                 //
                 n = Math.Min(remain, bufsiz);
 
-                DAFGDA(handle, &dirloc, Arg(&_i1, dirloc + n - 1), buffer);
+                DAFGDA(handle, &dirloc, Arg(&__i1, dirloc + n - 1), buffer);
 
                 remain = remain - n;
 
@@ -799,7 +799,7 @@ public unsafe partial class SpiceLib
         //
         n = Math.Min(dirsiz, numrec - skip);
 
-        DAFGDA(handle, &grpadd, Arg(&_i1, grpadd + n - 1), buffer);
+        DAFGDA(handle, &grpadd, Arg(&__i1, grpadd + n - 1), buffer);
 
         //
         // Find the largest time in the group less than or equal to the input
@@ -838,7 +838,7 @@ public unsafe partial class SpiceLib
                     // Calculate the address of the quaternion and angular
                     // velocity data.  Then read it from the file.
                     //
-                    DAFGDA(handle, &beg, Arg(&_i1, beg + psiz - 1), buffer);
+                    DAFGDA(handle, &beg, Arg(&__i1, beg + psiz - 1), buffer);
 
                     MOVED(buffer, &psiz, &record[1]);
                     MOVED(buffer, &psiz, &record[9]);
@@ -848,7 +848,7 @@ public unsafe partial class SpiceLib
                     *found = 1;
                 }
 
-                _CHKOUT_core(_text + 10544 /* "CKR03" */, 5);
+                _CHKOUT_core(__text + 10544 /* "CKR03" */, 5);
                 *lbeg = lbeg_value;
                 *lend = lend_value;
                 *lhand = lhand_value;
@@ -867,7 +867,7 @@ public unsafe partial class SpiceLib
 
                 raddr = beg + skip * psiz;
 
-                DAFGDA(handle, Arg(&_i1, grpadd - 1), Arg(&_i2, grpadd - 1), &lsclk);
+                DAFGDA(handle, Arg(&__i1, grpadd - 1), Arg(&__i2, grpadd - 1), &lsclk);
 
                 laddr = raddr - psiz;
             }
@@ -904,7 +904,7 @@ public unsafe partial class SpiceLib
                 //
                 addr = beg + psiz * (skip + n - 1);
 
-                DAFGDA(handle, &addr, Arg(&_i1, addr + psiz - 1), buffer);
+                DAFGDA(handle, &addr, Arg(&__i1, addr + psiz - 1), buffer);
 
                 MOVED(buffer, &psiz, &record[1]);
                 MOVED(buffer, &psiz, &record[9]);
@@ -914,7 +914,7 @@ public unsafe partial class SpiceLib
                 *found = 1;
             }
 
-            _CHKOUT_core(_text + 10544 /* "CKR03" */, 5);
+            _CHKOUT_core(__text + 10544 /* "CKR03" */, 5);
             *lbeg = lbeg_value;
             *lend = lend_value;
             *lhand = lhand_value;
@@ -1021,7 +1021,7 @@ public unsafe partial class SpiceLib
                     //
                     n = Math.Min(remain, bufsiz);
 
-                    DAFGDA(handle, &dirloc, Arg(&_i1, dirloc + n - 1), buffer);
+                    DAFGDA(handle, &dirloc, Arg(&__i1, dirloc + n - 1), buffer);
 
                     remain = remain - n;
 
@@ -1081,7 +1081,7 @@ public unsafe partial class SpiceLib
             //
             n = Math.Min(dirsiz, numint - skip);
 
-            DAFGDA(handle, &grpadd, Arg(&_i1, grpadd + n - 1), buffer);
+            DAFGDA(handle, &grpadd, Arg(&__i1, grpadd + n - 1), buffer);
 
             //
             // Find the index of the largest time in the group that is less
@@ -1165,11 +1165,11 @@ public unsafe partial class SpiceLib
         {
             record[0] = lsclk;
 
-            DAFGDA(handle, &laddr, Arg(&_i1, laddr + psiz - 1), &record[1]);
+            DAFGDA(handle, &laddr, Arg(&__i1, laddr + psiz - 1), &record[1]);
 
             record[8] = rsclk;
 
-            DAFGDA(handle, &raddr, Arg(&_i1, raddr + psiz - 1), &record[9]);
+            DAFGDA(handle, &raddr, Arg(&__i1, raddr + psiz - 1), &record[9]);
 
             record[16] = sclkdp_value;
 
@@ -1193,7 +1193,7 @@ public unsafe partial class SpiceLib
                     record[0] = lsclk;
                     record[8] = lsclk;
 
-                    DAFGDA(handle, &laddr, Arg(&_i1, laddr + psiz - 1), buffer);
+                    DAFGDA(handle, &laddr, Arg(&__i1, laddr + psiz - 1), buffer);
 
                     MOVED(buffer, &psiz, &record[1]);
                     MOVED(buffer, &psiz, &record[9]);
@@ -1203,7 +1203,7 @@ public unsafe partial class SpiceLib
                     record[0] = rsclk;
                     record[8] = rsclk;
 
-                    DAFGDA(handle, &raddr, Arg(&_i1, raddr + psiz - 1), buffer);
+                    DAFGDA(handle, &raddr, Arg(&__i1, raddr + psiz - 1), buffer);
 
                     MOVED(buffer, &psiz, &record[1]);
                     MOVED(buffer, &psiz, &record[9]);
@@ -1215,7 +1215,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 10544 /* "CKR03" */, 5);
+        _CHKOUT_core(__text + 10544 /* "CKR03" */, 5);
 
         *lbeg = lbeg_value;
         *lend = lend_value;
@@ -1229,14 +1229,14 @@ public unsafe partial class SpiceLib
     private void _CKR03_scoped(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* record, int* found)
     {
         // CKR03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKR03_core(handle, descr, sclkdp, tol, needav, record, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -230,7 +230,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int trkeyr = 5;
         const int trkidr = 88;
         const int trkeyc = 1;
@@ -240,13 +240,13 @@ public unsafe partial class SpiceLib
         int maxkey = 0;
         int newkey = 0;
         int offset = 0;
-        byte* _locals = _region.Start + 8688;
+        byte* __locals = _region.Start + 8688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1024];
+            __locals = __onStack;
         }
-        int* page = (int*)_locals;
+        int* page = (int*)__locals;
         int prev = 0;
         int prvkey = 0;
         int totkey = 0;
@@ -292,14 +292,14 @@ public unsafe partial class SpiceLib
 
         if ((lkey < 1) || (lkey > totkey))
         {
-            _CHKIN_core(_text + 195800 /* "ZZEKTRPI" */, 8);
-            SETMSG(_text + 195536 /* "Key = #; valid range = 1:#. Tree = #, file = #" */, 46);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &lkey);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &totkey);
-            _ERRINT_core(_text + 992 /* "#" */, 1, tree);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 195800 /* "ZZEKTRPI" */, 8);
+            _CHKIN_core(__text + 195800 /* "ZZEKTRPI" */, 8);
+            SETMSG(__text + 195536 /* "Key = #; valid range = 1:#. Tree = #, file = #" */, 46);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &lkey);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &totkey);
+            _ERRINT_core(__text + 992 /* "#" */, 1, tree);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 195800 /* "ZZEKTRPI" */, 8);
             *lpidx = lpidx_value;
             *rpidx = rpidx_value;
             return;
@@ -455,14 +455,14 @@ public unsafe partial class SpiceLib
         //
         if (!(found != 0))
         {
-            _CHKIN_core(_text + 195800 /* "ZZEKTRPI" */, 8);
-            SETMSG(_text + 195664 /* "Key #; valid range = 1:#. Tree = #, file = #.  Key was not found.  This probably indicates a corrupted file or a bug in the EK code." */, 132);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &lkey);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &totkey);
-            _ERRINT_core(_text + 992 /* "#" */, 1, tree);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
-            _CHKOUT_core(_text + 195800 /* "ZZEKTRPI" */, 8);
+            _CHKIN_core(__text + 195800 /* "ZZEKTRPI" */, 8);
+            SETMSG(__text + 195664 /* "Key #; valid range = 1:#. Tree = #, file = #.  Key was not found.  This probably indicates a corrupted file or a bug in the EK code." */, 132);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &lkey);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &totkey);
+            _ERRINT_core(__text + 992 /* "#" */, 1, tree);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 181080 /* "SPICE(ITEMNOTFOUND)" */, 19);
+            _CHKOUT_core(__text + 195800 /* "ZZEKTRPI" */, 8);
             *lpidx = lpidx_value;
             *rpidx = rpidx_value;
             return;
@@ -477,14 +477,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRPI_scoped(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
         // ZZEKTRPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRPI_core(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

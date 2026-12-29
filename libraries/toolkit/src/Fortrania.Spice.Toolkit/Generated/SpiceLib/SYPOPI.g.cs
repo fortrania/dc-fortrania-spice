@@ -224,13 +224,13 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int nsym = 0;
         int nptr = 0;
         int nval = 0;
         int locsym = 0;
         int locval = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -241,7 +241,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 133696 /* "SYPOPI" */, 6);
+            CHKIN(__text + 133696 /* "SYPOPI" */, 6);
         }
 
         //
@@ -275,10 +275,10 @@ public unsafe partial class SpiceLib
             // Begin by saving and removing the initial value for this
             // symbol from the value table.
             //
-            locval = SUMAI(&tabptr[6], Arg(&_i1, locsym - 1)) + 1;
+            locval = SUMAI(&tabptr[6], Arg(&__i1, locsym - 1)) + 1;
             *value = tabval[locval + 5];
 
-            REMLAI(Arg(&_i1, 1), &locval, &tabval[6], &nval);
+            REMLAI(Arg(&__i1, 1), &locval, &tabval[6], &nval);
             SCARDI(&nval, tabval);
 
             //
@@ -288,10 +288,10 @@ public unsafe partial class SpiceLib
             //
             if (tabptr[locsym + 5] == 1)
             {
-                REMLAC(Arg(&_i1, 1), &locsym, tabsym + 6 * tabsym_len, tabsym_len, &nsym);
+                REMLAC(Arg(&__i1, 1), &locsym, tabsym + 6 * tabsym_len, tabsym_len, &nsym);
                 SCARDC(&nsym, tabsym, tabsym_len);
 
-                REMLAI(Arg(&_i1, 1), &locsym, &tabptr[6], &nptr);
+                REMLAI(Arg(&__i1, 1), &locsym, &tabptr[6], &nptr);
                 SCARDI(&nptr, tabptr);
             }
             else
@@ -300,7 +300,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 133696 /* "SYPOPI" */, 6);
+        CHKOUT(__text + 133696 /* "SYPOPI" */, 6);
         return;
     }
 }

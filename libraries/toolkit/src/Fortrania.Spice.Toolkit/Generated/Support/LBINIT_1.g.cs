@@ -175,10 +175,10 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int maxln = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard error handling.
@@ -189,7 +189,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 37840 /* "LBINIT_1" */, 8);
+            _SpiceLib.CHKIN(__text + 37840 /* "LBINIT_1" */, 8);
         }
 
         //
@@ -209,19 +209,19 @@ public unsafe partial class Support
 
         if (maxln < 1)
         {
-            _SpiceLib.SIGERR(_text + 37856 /* "SPICE(INSUFPTRSIZE)" */, 19);
+            _SpiceLib.SIGERR(__text + 37856 /* "SPICE(INSUFPTRSIZE)" */, 19);
         }
         else
         {
-            _SpiceLib.SSIZEI(Arg(&_i1, 4 * (maxln + 1)), ptrs);
+            _SpiceLib.SSIZEI(Arg(&__i1, 4 * (maxln + 1)), ptrs);
 
             ptrs[6] = 1;
             ptrs[7] = SIZECB_1(buffer, buffer_len);
 
-            LBUPD_1(Arg(&_i1, 0), Arg(&_i2, 1), ptrs);
+            LBUPD_1(Arg(&__i1, 0), Arg(&__i2, 1), ptrs);
         }
 
-        _SpiceLib.CHKOUT(_text + 37840 /* "LBINIT_1" */, 8);
+        _SpiceLib.CHKOUT(__text + 37840 /* "LBINIT_1" */, 8);
         return;
     }
 }

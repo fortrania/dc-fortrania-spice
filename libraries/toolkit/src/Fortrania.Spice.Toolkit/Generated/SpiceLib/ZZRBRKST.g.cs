@@ -208,7 +208,7 @@ public unsafe partial class SpiceLib
         int lsize = 0;
         int rindex = 0;
         int rsize = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Compute the sizes of the bracketing substrings and the text
@@ -236,7 +236,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            lindex = POSR(@string, string_len, lftend, lftend_len, Arg(&_i1, rindex - lsize));
+            lindex = POSR(@string, string_len, lftend, lftend_len, Arg(&__i1, rindex - lsize));
         }
 
         //

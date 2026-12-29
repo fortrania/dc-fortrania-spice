@@ -33,14 +33,14 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPXCP()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(416);
-        byte* lstyle = _state + 0;
-        byte* sstyle = _state + 128;
-        Assign(lstyle, 128, _text + 52128 /* "LEFT 1 RIGHT 78" */, 15);
-        Assign(sstyle, 128, _text + 52128 /* "LEFT 1 RIGHT 78" */, 15);
-        _state_NSPXCP = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(416);
+        byte* lstyle = __state + 0;
+        byte* sstyle = __state + 128;
+        Assign(lstyle, 128, __text + 52128 /* "LEFT 1 RIGHT 78" */, 15);
+        Assign(sstyle, 128, __text + 52128 /* "LEFT 1 RIGHT 78" */, 15);
+        _state_NSPXCP = __state;
+        return __state;
     }
 
     private static void _NSPXCP_passes_NSPWLN(object target, byte* a1, int a1_len)
@@ -91,19 +91,19 @@ public unsafe partial class Support
 
     public void NSPERR(byte* @string, int string_len, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_NSPXCP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_NSPXCP;
+        if (__state == null)
         {
-            _state = _load_NSPXCP();
+            __state = _load_NSPXCP();
         }
-        byte* lstyle = _state + 0;
-        byte* sstyle = _state + 128;
-        byte* margin = _state + 256;
-        int* i = (int*)(_state + 384);
-        int* scrstt = (int*)(_state + 388);
-        int* savstt = (int*)(_state + 400);
-        int _i1 = 0;
+        byte* lstyle = __state + 0;
+        byte* sstyle = __state + 128;
+        byte* margin = __state + 256;
+        int* i = (int*)(__state + 384);
+        int* scrstt = (int*)(__state + 388);
+        int* savstt = (int*)(__state + 400);
+        int __i1 = 0;
 
         // $ Version
         //
@@ -128,7 +128,7 @@ public unsafe partial class Support
         // error message.
         //
 
-        if (!IsEqual(error, error_len, _text + 48 /* " " */, 1))
+        if (!IsEqual(error, error_len, __text + 48 /* " " */, 1))
         {
             //
             // We automatically clear the procedure stack whenever
@@ -139,13 +139,13 @@ public unsafe partial class Support
             //
             // First inhibit writing to the log file.
             //
-            NSPIOH(_text + 33976 /* "LOG" */, 3);
+            NSPIOH(__text + 33976 /* "LOG" */, 3);
 
             //
             // Now write out only the first component of the error message.
             //
             NSPMRG(margin, 128);
-            _SpiceLib.SUFFIX(sstyle, 128, Arg(&_i1, 1), margin, 128);
+            _SpiceLib.SUFFIX(sstyle, 128, Arg(&__i1, 1), margin, 128);
             NICEPR_1(error, error_len, margin, 128, &_NSPXCP_passes_NSPWLN, this);
 
             //
@@ -153,26 +153,26 @@ public unsafe partial class Support
             // fetch their current state so that we can reset them
             // to exactly their current states.
             //
-            NSPGST(_text + 34336 /* "SCREEN" */, 6, scrstt);
-            NSPGST(_text + 1416 /* "SAVE" */, 4, savstt);
+            NSPGST(__text + 34336 /* "SCREEN" */, 6, scrstt);
+            NSPGST(__text + 1416 /* "SAVE" */, 4, savstt);
 
-            NSPIOH(_text + 34336 /* "SCREEN" */, 6);
-            NSPIOH(_text + 1416 /* "SAVE" */, 4);
+            NSPIOH(__text + 34336 /* "SCREEN" */, 6);
+            NSPIOH(__text + 1416 /* "SAVE" */, 4);
 
             //
             // Reactivate the log file.
             //
-            NSPIOA(_text + 33976 /* "LOG" */, 3);
+            NSPIOA(__text + 33976 /* "LOG" */, 3);
 
             for (*i = 1; *i <= 2; *i += 1)
             {
                 NICEPR_1(error + (*i - 1) * error_len, error_len, lstyle, 128, &_NSPXCP_passes_NSPWLN, this);
             }
 
-            NSPPST(_text + 34336 /* "SCREEN" */, 6, scrstt);
-            NSPPST(_text + 1416 /* "SAVE" */, 4, savstt);
+            NSPPST(__text + 34336 /* "SCREEN" */, 6, scrstt);
+            NSPPST(__text + 1416 /* "SAVE" */, 4, savstt);
 
-            Assign(error, error_len, _text + 48 /* " " */, 1);
+            Assign(error, error_len, __text + 48 /* " " */, 1);
             return;
         }
 
@@ -183,11 +183,11 @@ public unsafe partial class Support
         // Better talk to Bill if you want to be able to figure this out).
         //
 
-        if (IsEqual(@string, string_len, _text + 1304 /* "?" */, 1))
+        if (IsEqual(@string, string_len, __text + 1304 /* "?" */, 1))
         {
-            if (IsEqual(error + 1 * error_len, error_len, _text + 48 /* " " */, 1))
+            if (IsEqual(error + 1 * error_len, error_len, __text + 48 /* " " */, 1))
             {
-                TRNLAT(_text + 52312 /* "NOMOREDIAGNOSTICS" */, 17, error + 1 * error_len, error_len);
+                TRNLAT(__text + 52312 /* "NOMOREDIAGNOSTICS" */, 17, error + 1 * error_len, error_len);
             }
 
             //
@@ -195,18 +195,18 @@ public unsafe partial class Support
             // message to the log file, so we shall inhibit writing
             // there now.
             //
-            NSPIOH(_text + 33976 /* "LOG" */, 3);
+            NSPIOH(__text + 33976 /* "LOG" */, 3);
 
             NSPMRG(margin, 128);
-            _SpiceLib.SUFFIX(sstyle, 128, Arg(&_i1, 1), margin, 128);
+            _SpiceLib.SUFFIX(sstyle, 128, Arg(&__i1, 1), margin, 128);
             NICEPR_1(error + 1 * error_len, error_len, margin, 128, &_NSPXCP_passes_NSPWLN, this);
 
             //
             // Now re-activate the log file.
             //
-            NSPIOA(_text + 33976 /* "LOG" */, 3);
+            NSPIOA(__text + 33976 /* "LOG" */, 3);
 
-            Assign(error + 1 * error_len, error_len, _text + 48 /* " " */, 1);
+            Assign(error + 1 * error_len, error_len, __text + 48 /* " " */, 1);
         }
 
         return;
@@ -218,13 +218,13 @@ public unsafe partial class Support
     //
     public void NSPSTY(byte* screen, int screen_len, byte* logfil, int logfil_len)
     {
-        byte* _state = _state_NSPXCP;
-        if (_state == null)
+        byte* __state = _state_NSPXCP;
+        if (__state == null)
         {
-            _state = _load_NSPXCP();
+            __state = _load_NSPXCP();
         }
-        byte* lstyle = _state + 0;
-        byte* sstyle = _state + 128;
+        byte* lstyle = __state + 0;
+        byte* sstyle = __state + 128;
 
         //
         // $ Version

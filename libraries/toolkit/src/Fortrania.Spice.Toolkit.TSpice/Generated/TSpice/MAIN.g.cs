@@ -132,14 +132,14 @@ public unsafe partial class TSpiceMain
         // -&
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1024];
+            __locals = __onStack;
         }
-        byte* cmline = _locals;
+        byte* cmline = __locals;
         int ok = 0;
 
         //
@@ -147,7 +147,7 @@ public unsafe partial class TSpiceMain
         // the version number of the test program.
         //
         _Support.GETCML(cmline, 1024);
-        _TestUtil.TSETUP(cmline, 1024, _text + 625088 /* "spice{0-9}{0-9}.log" */, 19, _text + 625112 /* "1.0.0" */, 5);
+        _TestUtil.TSETUP(cmline, 1024, __text + 625088 /* "spice{0-9}{0-9}.log" */, 19, __text + 625112 /* "1.0.0" */, 5);
         F_AAAAPHSH(&ok);
         F_AB(&ok);
         F_ASNACSN(&ok);
@@ -556,11 +556,11 @@ public unsafe partial class TSpiceMain
 
         if (ok != 0)
         {
-            _SpiceLib.BYEBYE(_text + 625120 /* "SUCCESS" */, 7);
+            _SpiceLib.BYEBYE(__text + 625120 /* "SUCCESS" */, 7);
         }
         else
         {
-            _SpiceLib.BYEBYE(_text + 625128 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(__text + 625128 /* "FAILURE" */, 7);
         }
     }
 
@@ -568,14 +568,14 @@ public unsafe partial class TSpiceMain
     private void _MAIN_scoped()
     {
         // MAIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MAIN_core();
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

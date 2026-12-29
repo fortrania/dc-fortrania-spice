@@ -364,32 +364,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bsize = 1024;
-        byte* _locals = _region.Start + 1000;
+        byte* __locals = _region.Start + 1000;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3144];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 4144;
+        byte* __large = _region.Start + 4144;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[10192];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[10192];
+            __large = __largeOnStack;
         }
-        byte* name = _large + 8192;
-        byte* idword = _locals + 3000;
-        byte* ifname = _locals + 3008;
-        byte* tarch = _locals + 3128;
-        byte* ttype = _locals + 3136;
-        double* buffer = (double*)_large;
-        double* dc = (double*)_locals;
-        double* sum = (double*)(_locals + 1000);
+        byte* name = __large + 8192;
+        byte* idword = __locals + 3000;
+        byte* ifname = __locals + 3008;
+        byte* tarch = __locals + 3128;
+        byte* ttype = __locals + 3136;
+        double* buffer = (double*)__large;
+        double* dc = (double*)__locals;
+        double* sum = (double*)(__locals + 1000);
         int chunk = 0;
         int handle = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 2000);
+        int* ic = (int*)(__locals + 2000);
         int iostat = 0;
         int isize = 0;
         int lsize = 0;
@@ -408,29 +408,29 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 24520 /* "DAFT2B" */, 6);
+            _CHKIN_core(__text + 24520 /* "DAFT2B" */, 6);
         }
 
-        Assign(idword, 8, _text + 488 /* " " */, 1);
-        Assign(tarch, 8, _text + 488 /* " " */, 1);
-        Assign(ttype, 8, _text + 488 /* " " */, 1);
+        Assign(idword, 8, __text + 488 /* " " */, 1);
+        Assign(tarch, 8, __text + 488 /* " " */, 1);
+        Assign(ttype, 8, __text + 488 /* " " */, 1);
 
         //
         // We should be positioned and ready to read the file ID word from
         // the text file, so let's try it.
         //
-        var _reader1 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-        _reader1.Read(idword, 8);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        __reader1.Read(idword, 8);
+        iostat = __reader1.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
@@ -441,30 +441,30 @@ public unsafe partial class SpiceLib
         //
         _IDW2AT_core(idword, 8, tarch, 8, ttype, 8);
 
-        if (!IsEqual(tarch, 8, _text + 7552 /* "DAF" */, 3))
+        if (!IsEqual(tarch, 8, __text + 7552 /* "DAF" */, 3))
         {
-            SETMSG(_text + 24584 /* "File architecture is not 'DAF' for file '#'" */, 43);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 24584 /* "File architecture is not 'DAF' for file '#'" */, 43);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            SIGERR(_text + 24632 /* "SPICE(NOTADAFFILE)" */, 18);
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            SIGERR(__text + 24632 /* "SPICE(NOTADAFFILE)" */, 18);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
-        var _reader2 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-        _reader2.Read(&nd);
-        _reader2.Read(&ni);
-        _reader2.Read(ifname, 60);
-        iostat = _reader2.End();
+        var __reader2 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        __reader2.Read(&nd);
+        __reader2.Read(&ni);
+        __reader2.Read(ifname, 60);
+        iostat = __reader2.End();
 
         if (iostat != 0)
         {
-            SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
@@ -475,7 +475,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
@@ -494,77 +494,77 @@ public unsafe partial class SpiceLib
         lsize = nd + (ni - 1) / 2 + 1;
         isize = lsize * 8;
 
-        var _reader3 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-        _reader3.Read(&more);
-        iostat = _reader3.End();
+        var __reader3 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        __reader3.Read(&more);
+        iostat = __reader3.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
         while (more > 0)
         {
-            var _reader4 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-            _reader4.Read(name, isize);
-            iostat = _reader4.End();
+            var __reader4 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            __reader4.Read(name, isize);
+            iostat = __reader4.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
 
-            var _reader5 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-            int _last1 = nd;
-            for (i = 1; i <= _last1; i += 1)
+            var __reader5 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            int __last1 = nd;
+            for (i = 1; i <= __last1; i += 1)
             {
-                _reader5.Read(&dc[i - 1]);
+                __reader5.Read(&dc[i - 1]);
             }
-            iostat = _reader5.End();
+            iostat = __reader5.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
 
-            var _reader6 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-            int _last2 = ni - 2;
-            for (i = 1; i <= _last2; i += 1)
+            var __reader6 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            int __last2 = ni - 2;
+            for (i = 1; i <= __last2; i += 1)
             {
-                _reader6.Read(&ic[i - 1]);
+                __reader6.Read(&ic[i - 1]);
             }
-            iostat = _reader6.End();
+            iostat = __reader6.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
 
@@ -573,23 +573,23 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
 
-            var _reader7 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-            _reader7.Read(&chunk);
-            iostat = _reader7.End();
+            var __reader7 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            __reader7.Read(&chunk);
+            iostat = __reader7.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
 
@@ -598,31 +598,31 @@ public unsafe partial class SpiceLib
                 if (chunk > bsize)
                 {
                     DAFCLS(&handle);
-                    SETMSG(_text + 24656 /* "Buffer size exceeded. Increase to #." */, 36);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &chunk);
-                    SIGERR(_text + 24696 /* "SPICE(DAFOVERFLOW)" */, 18);
-                    _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                    SETMSG(__text + 24656 /* "Buffer size exceeded. Increase to #." */, 36);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &chunk);
+                    SIGERR(__text + 24696 /* "SPICE(DAFOVERFLOW)" */, 18);
+                    _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                     return;
                 }
                 else
                 {
-                    var _reader8 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-                    int _last3 = chunk;
-                    for (i = 1; i <= _last3; i += 1)
+                    var __reader8 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+                    int __last3 = chunk;
+                    for (i = 1; i <= __last3; i += 1)
                     {
-                        _reader8.Read(&buffer[i - 1]);
+                        __reader8.Read(&buffer[i - 1]);
                     }
-                    iostat = _reader8.End();
+                    iostat = __reader8.End();
 
                     if (iostat != 0)
                     {
                         DAFCLS(&handle);
-                        SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                        _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                        SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                        _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                         text_value = *text;
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                        SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                        _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                        SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                        _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                         return;
                     }
 
@@ -630,52 +630,52 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                        _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                         return;
                     }
                 }
 
-                var _reader9 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-                _reader9.Read(&chunk);
-                iostat = _reader9.End();
+                var __reader9 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+                __reader9.Read(&chunk);
+                iostat = __reader9.End();
 
                 if (iostat != 0)
                 {
                     DAFCLS(&handle);
-                    SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                    _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                    SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                    _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                     text_value = *text;
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                    SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                    _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                    SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                    _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                     return;
                 }
             }
 
-            var _reader10 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-            _reader10.Read(name + 1 * 1000, isize);
-            iostat = _reader10.End();
+            var __reader10 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            __reader10.Read(name + 1 * 1000, isize);
+            iostat = __reader10.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
 
             if (!IsEqual(name, isize, name + 1 * 1000, isize))
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24720 /* "Array name mismatch: # and #." */, 29);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name, isize);
-                _ERRCH_core(_text + 992 /* "#" */, 1, name + 1 * 1000, isize);
-                SIGERR(_text + 24752 /* "SPICE(DAFNONAMEMATCH)" */, 21);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                SETMSG(__text + 24720 /* "Array name mismatch: # and #." */, 29);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name, isize);
+                _ERRCH_core(__text + 992 /* "#" */, 1, name + 1 * 1000, isize);
+                SIGERR(__text + 24752 /* "SPICE(DAFNONAMEMATCH)" */, 21);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
             else
@@ -684,24 +684,24 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                    _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                     return;
                 }
             }
 
-            var _reader11 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-            _reader11.Read(&more);
-            iostat = _reader11.End();
+            var __reader11 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            __reader11.Read(&more);
+            iostat = __reader11.End();
 
             if (iostat != 0)
             {
                 DAFCLS(&handle);
-                SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+                SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, text);
                 text_value = *text;
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-                _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+                _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
                 return;
             }
         }
@@ -711,30 +711,30 @@ public unsafe partial class SpiceLib
         // be last: the internal file name brings up the rear. If it doesn't
         // match the one at the front, complain.
         //
-        var _reader12 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
-        _reader12.Read(ifname + 1 * 60, 60);
-        iostat = _reader12.End();
+        var __reader12 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        __reader12.Read(ifname + 1 * 60, 60);
+        iostat = __reader12.End();
 
         if (iostat != 0)
         {
             DAFCLS(&handle);
-            SETMSG(_text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
-            _ERRFNM_core(_text + 992 /* "#" */, 1, text);
+            SETMSG(__text + 24528 /* "The attempt to read from file '#' failed. IOSTAT = #." */, 53);
+            _ERRFNM_core(__text + 992 /* "#" */, 1, text);
             text_value = *text;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 21992 /* "SPICE(DAFREADFAIL)" */, 18);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
         if (!IsEqual(ifname, 60, ifname + 1 * 60, 60))
         {
             DAFCLS(&handle);
-            SETMSG(_text + 24776 /* "Internal file name mismatch: # and #" */, 36);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ifname, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ifname + 1 * 60, 60);
-            SIGERR(_text + 24816 /* "SPICE(DAFNOIFNMATCH)" */, 20);
-            _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+            SETMSG(__text + 24776 /* "Internal file name mismatch: # and #" */, 36);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ifname, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ifname + 1 * 60, 60);
+            SIGERR(__text + 24816 /* "SPICE(DAFNOIFNMATCH)" */, 20);
+            _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
             return;
         }
 
@@ -743,7 +743,7 @@ public unsafe partial class SpiceLib
         //
         DAFCLS(&handle);
 
-        _CHKOUT_core(_text + 24520 /* "DAFT2B" */, 6);
+        _CHKOUT_core(__text + 24520 /* "DAFT2B" */, 6);
         return;
     }
 
@@ -751,14 +751,14 @@ public unsafe partial class SpiceLib
     private void _DAFT2B_scoped(int* text, byte* binary, int binary_len, int* resv)
     {
         // DAFT2B called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFT2B_core(text, binary, binary_len, resv);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

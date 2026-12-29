@@ -259,13 +259,13 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _locals = _region.Start + 105936;
+        byte* __locals = _region.Start + 105936;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* prodv = (double*)_locals;
+        double* prodv = (double*)__locals;
         int i = 0;
 
         //
@@ -290,14 +290,14 @@ public unsafe partial class SpiceLib
     private void _MTXV_scoped(double* m, double* vin, double* vout)
     {
         // MTXV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MTXV_core(m, vin, vout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

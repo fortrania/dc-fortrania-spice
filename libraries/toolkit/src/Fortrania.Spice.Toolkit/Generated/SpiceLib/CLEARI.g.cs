@@ -211,15 +211,15 @@ public unsafe partial class SpiceLib
         //
 
         int i = 0;
-        int _last1 = *ndim;
+        int __last1 = *ndim;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            i = FillElements(array, _last1, 0);
+            i = FillElements(array, __last1, 0);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 array[i - 1] = 0;
             }

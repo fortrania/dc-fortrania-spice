@@ -88,397 +88,397 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[904];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[904];
+            __locals = __onStack;
         }
-        byte* @string = _locals;
-        byte* estrng = _locals + 300;
-        byte* fmt = _locals + 600;
+        byte* @string = __locals;
+        byte* estrng = __locals + 300;
+        byte* fmt = __locals + 600;
         double x = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 124032 /* "F_DPFMT" */, 7);
+        _TestUtil.TOPEN(__text + 124032 /* "F_DPFMT" */, 7);
 
         x = 123400.0;
 
-        _TestUtil.TCASE(_text + 124040 /* "Exception PICTUR = ' ' " */, 23);
+        _TestUtil.TCASE(__text + 124040 /* "Exception PICTUR = ' ' " */, 23);
 
-        Assign(fmt, 300, _text + 1072 /* " " */, 1);
+        Assign(fmt, 300, __text + 1072 /* " " */, 1);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124064 /* "SPICE(NOPICTURE)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124064 /* "SPICE(NOPICTURE)" */, 16, ok);
 
-        _TestUtil.TCASE(_text + 124088 /* "Exception PICTUR = '+' " */, 23);
+        _TestUtil.TCASE(__text + 124088 /* "Exception PICTUR = '+' " */, 23);
 
-        Assign(fmt, 300, _text + 124112 /* "+" */, 1);
+        Assign(fmt, 300, __text + 124112 /* "+" */, 1);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 124144 /* "Exception PICTUR = '-' " */, 23);
+        _TestUtil.TCASE(__text + 124144 /* "Exception PICTUR = '-' " */, 23);
 
-        Assign(fmt, 300, _text + 124168 /* "-" */, 1);
+        Assign(fmt, 300, __text + 124168 /* "-" */, 1);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 124176 /* "Exception PICTUR = '.' " */, 23);
+        _TestUtil.TCASE(__text + 124176 /* "Exception PICTUR = '.' " */, 23);
 
-        Assign(fmt, 300, _text + 116680 /* "." */, 1);
+        Assign(fmt, 300, __text + 116680 /* "." */, 1);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 124200 /* "Exception PICTUR = '+.' " */, 24);
+        _TestUtil.TCASE(__text + 124200 /* "Exception PICTUR = '+.' " */, 24);
 
-        Assign(fmt, 300, _text + 124232 /* "+." */, 2);
+        Assign(fmt, 300, __text + 124232 /* "+." */, 2);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 124240 /* "Exception PICTUR = '-.' " */, 24);
+        _TestUtil.TCASE(__text + 124240 /* "Exception PICTUR = '-.' " */, 24);
 
-        Assign(fmt, 300, _text + 124272 /* "-." */, 2);
+        Assign(fmt, 300, __text + 124272 /* "-." */, 2);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124120 /* "SPICE(BADPICTURE)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 124280 /* "Exception Long picture/short output string" */, 42);
+        _TestUtil.TCASE(__text + 124280 /* "Exception Long picture/short output string" */, 42);
 
-        Assign(fmt, 300, _text + 124328 /* "xxxx.xxxxxxxxx" */, 14);
+        Assign(fmt, 300, __text + 124328 /* "xxxx.xxxxxxxxx" */, 14);
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 8);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 124344 /* "SPICE(OUTPUTTOOSHORT)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 124344 /* "SPICE(OUTPUTTOOSHORT)" */, 21, ok);
 
-        _TestUtil.TCASE(_text + 124368 /* "X = 1.23456789D-37, fmt = 'xxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' " */, 63);
+        _TestUtil.TCASE(__text + 124368 /* "X = 1.23456789D-37, fmt = 'xxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' " */, 63);
 
         x = 1.23456789E-37;
-        Assign(fmt, 300, _text + 124432 /* "xxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxx" */, 34);
-        Assign(estrng, 300, _text + 124472 /* "   0.00000000000000000000000000000" */, 34);
+        Assign(fmt, 300, __text + 124432 /* "xxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxx" */, 34);
+        Assign(estrng, 300, __text + 124472 /* "   0.00000000000000000000000000000" */, 34);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124520 /* "X = 1.23456789D+32, fmt = xxxx.xxx" */, 34);
+        _TestUtil.TCASE(__text + 124520 /* "X = 1.23456789D+32, fmt = xxxx.xxx" */, 34);
 
         x = 1.23456789E+32;
-        Assign(fmt, 300, _text + 124560 /* "xxxx.xxx" */, 8);
-        Assign(estrng, 300, _text + 124576 /* "1.23E+32" */, 8);
+        Assign(fmt, 300, __text + 124560 /* "xxxx.xxx" */, 8);
+        Assign(estrng, 300, __text + 124576 /* "1.23E+32" */, 8);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124592 /* "X = 1.28289392D+7 , FMT = +xxxxxxxx.xxx " */, 40);
+        _TestUtil.TCASE(__text + 124592 /* "X = 1.28289392D+7 , FMT = +xxxxxxxx.xxx " */, 40);
 
         x = 12828939.2;
-        Assign(fmt, 300, _text + 124640 /* "+xxxxxxxxx.xxx" */, 14);
-        Assign(estrng, 300, _text + 124656 /* "+ 12828939.200" */, 14);
+        Assign(fmt, 300, __text + 124640 /* "+xxxxxxxxx.xxx" */, 14);
+        Assign(estrng, 300, __text + 124656 /* "+ 12828939.200" */, 14);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124672 /* "X = 182.938  fmt = xxx" */, 22);
+        _TestUtil.TCASE(__text + 124672 /* "X = 182.938  fmt = xxx" */, 22);
 
         x = 182.938;
-        Assign(fmt, 300, _text + 124696 /* "xxx" */, 3);
-        Assign(estrng, 300, _text + 124704 /* "183" */, 3);
+        Assign(fmt, 300, __text + 124696 /* "xxx" */, 3);
+        Assign(estrng, 300, __text + 124704 /* "183" */, 3);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124712 /* "X = 182.938  fmt = xx" */, 21);
+        _TestUtil.TCASE(__text + 124712 /* "X = 182.938  fmt = xx" */, 21);
 
         x = 182.938;
-        Assign(fmt, 300, _text + 124736 /* "xx" */, 2);
-        Assign(estrng, 300, _text + 95520 /* "**" */, 2);
+        Assign(fmt, 300, __text + 124736 /* "xx" */, 2);
+        Assign(estrng, 300, __text + 95520 /* "**" */, 2);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124744 /* "X = -182.938,  fmt = xx.xxxxxx" */, 30);
+        _TestUtil.TCASE(__text + 124744 /* "X = -182.938,  fmt = xx.xxxxxx" */, 30);
 
         x = -182.938;
-        Assign(fmt, 300, _text + 124776 /* "xx.xxxxxx" */, 9);
-        Assign(estrng, 300, _text + 124792 /* "-1.83E+02" */, 9);
+        Assign(fmt, 300, __text + 124776 /* "xx.xxxxxx" */, 9);
+        Assign(estrng, 300, __text + 124792 /* "-1.83E+02" */, 9);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124808 /* "X = 8.50D+0, fmt = 0x" */, 21);
+        _TestUtil.TCASE(__text + 124808 /* "X = 8.50D+0, fmt = 0x" */, 21);
 
         x = 8.5;
-        Assign(fmt, 300, _text + 124832 /* "0x" */, 2);
-        Assign(estrng, 300, _text + 124840 /* "09" */, 2);
+        Assign(fmt, 300, __text + 124832 /* "0x" */, 2);
+        Assign(estrng, 300, __text + 124840 /* "09" */, 2);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124848 /* " X = -80.5D+0, fmt = xx " */, 24);
+        _TestUtil.TCASE(__text + 124848 /* " X = -80.5D+0, fmt = xx " */, 24);
 
         x = -80.5;
-        Assign(fmt, 300, _text + 124736 /* "xx" */, 2);
-        Assign(estrng, 300, _text + 95520 /* "**" */, 2);
+        Assign(fmt, 300, __text + 124736 /* "xx" */, 2);
+        Assign(estrng, 300, __text + 95520 /* "**" */, 2);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124880 /* " X = 80.5D+0, fmt = xx " */, 23);
+        _TestUtil.TCASE(__text + 124880 /* " X = 80.5D+0, fmt = xx " */, 23);
 
         x = 80.5;
-        Assign(fmt, 300, _text + 124736 /* "xx" */, 2);
-        Assign(estrng, 300, _text + 124904 /* "81" */, 2);
+        Assign(fmt, 300, __text + 124736 /* "xx" */, 2);
+        Assign(estrng, 300, __text + 124904 /* "81" */, 2);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124912 /* " X = -80.5D+0, fmt = xxx " */, 25);
+        _TestUtil.TCASE(__text + 124912 /* " X = -80.5D+0, fmt = xxx " */, 25);
 
         x = -80.5;
-        Assign(fmt, 300, _text + 124696 /* "xxx" */, 3);
-        Assign(estrng, 300, _text + 124944 /* "-81" */, 3);
+        Assign(fmt, 300, __text + 124696 /* "xxx" */, 3);
+        Assign(estrng, 300, __text + 124944 /* "-81" */, 3);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124952 /* " X =  80.5D+0, fmt = -xx " */, 25);
+        _TestUtil.TCASE(__text + 124952 /* " X =  80.5D+0, fmt = -xx " */, 25);
 
         x = 80.5;
-        Assign(fmt, 300, _text + 124696 /* "xxx" */, 3);
-        Assign(estrng, 300, _text + 124984 /* " 81" */, 3);
+        Assign(fmt, 300, __text + 124696 /* "xxx" */, 3);
+        Assign(estrng, 300, __text + 124984 /* " 81" */, 3);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 124992 /* " X = 9.99,   fmt = x.x" */, 22);
+        _TestUtil.TCASE(__text + 124992 /* " X = 9.99,   fmt = x.x" */, 22);
 
         x = 9.99;
-        Assign(fmt, 300, _text + 125016 /* "x.x" */, 3);
-        Assign(estrng, 300, _text + 125024 /* "***" */, 3);
+        Assign(fmt, 300, __text + 125016 /* "x.x" */, 3);
+        Assign(estrng, 300, __text + 125024 /* "***" */, 3);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125032 /* " X = 9.99,   fmt = x.xx" */, 23);
+        _TestUtil.TCASE(__text + 125032 /* " X = 9.99,   fmt = x.xx" */, 23);
 
         x = 9.99;
-        Assign(fmt, 300, _text + 125056 /* "x.xx" */, 4);
-        Assign(estrng, 300, _text + 125064 /* "9.99" */, 4);
+        Assign(fmt, 300, __text + 125056 /* "x.xx" */, 4);
+        Assign(estrng, 300, __text + 125064 /* "9.99" */, 4);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125072 /* "X = 99.9999999  fmt = xx.xxxxxx" */, 31);
+        _TestUtil.TCASE(__text + 125072 /* "X = 99.9999999  fmt = xx.xxxxxx" */, 31);
 
         x = 99.9999999;
-        Assign(fmt, 300, _text + 124776 /* "xx.xxxxxx" */, 9);
-        Assign(estrng, 300, _text + 125104 /* "1.000E+02" */, 9);
+        Assign(fmt, 300, __text + 124776 /* "xx.xxxxxx" */, 9);
+        Assign(estrng, 300, __text + 125104 /* "1.000E+02" */, 9);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125120 /* "X = 99.9999999  fmt = +xx.xxxxxx" */, 32);
+        _TestUtil.TCASE(__text + 125120 /* "X = 99.9999999  fmt = +xx.xxxxxx" */, 32);
 
         x = 99.9999999;
-        Assign(fmt, 300, _text + 125160 /* "+xx.xxxxxx" */, 10);
-        Assign(estrng, 300, _text + 125176 /* "+1.000E+02" */, 10);
+        Assign(fmt, 300, __text + 125160 /* "+xx.xxxxxx" */, 10);
+        Assign(estrng, 300, __text + 125176 /* "+1.000E+02" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125192 /* "X = 99.9999999  fmt = -xx.xxxxxx" */, 32);
+        _TestUtil.TCASE(__text + 125192 /* "X = 99.9999999  fmt = -xx.xxxxxx" */, 32);
 
         x = 99.9999999;
-        Assign(fmt, 300, _text + 125232 /* "-xx.xxxxxx" */, 10);
-        Assign(estrng, 300, _text + 125248 /* " 1.000E+02" */, 10);
+        Assign(fmt, 300, __text + 125232 /* "-xx.xxxxxx" */, 10);
+        Assign(estrng, 300, __text + 125248 /* " 1.000E+02" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125264 /* "X = 0.28910, fmt = +.xxxx" */, 25);
+        _TestUtil.TCASE(__text + 125264 /* "X = 0.28910, fmt = +.xxxx" */, 25);
 
         x = 0.2891;
-        Assign(fmt, 300, _text + 125296 /* "+.xxxx" */, 6);
-        Assign(estrng, 300, _text + 125304 /* "+.2891" */, 6);
+        Assign(fmt, 300, __text + 125296 /* "+.xxxx" */, 6);
+        Assign(estrng, 300, __text + 125304 /* "+.2891" */, 6);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125312 /* "X = -0.28910, fmt = x.xxx " */, 26);
+        _TestUtil.TCASE(__text + 125312 /* "X = -0.28910, fmt = x.xxx " */, 26);
 
         x = -0.2891;
-        Assign(fmt, 300, _text + 125344 /* "x.xxxx" */, 6);
-        Assign(estrng, 300, _text + 125352 /* "-.2891" */, 6);
+        Assign(fmt, 300, __text + 125344 /* "x.xxxx" */, 6);
+        Assign(estrng, 300, __text + 125352 /* "-.2891" */, 6);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125360 /* "X = 0.0D0, fmt = +x.xxxx " */, 25);
+        _TestUtil.TCASE(__text + 125360 /* "X = 0.0D0, fmt = +x.xxxx " */, 25);
 
         x = 0.0;
-        Assign(fmt, 300, _text + 125392 /* "+x.xxxx" */, 7);
-        Assign(estrng, 300, _text + 125400 /* " 0.0000" */, 7);
+        Assign(fmt, 300, __text + 125392 /* "+x.xxxx" */, 7);
+        Assign(estrng, 300, __text + 125400 /* " 0.0000" */, 7);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125408 /* "X = 0.0D0, fmt = .xxxx " */, 23);
+        _TestUtil.TCASE(__text + 125408 /* "X = 0.0D0, fmt = .xxxx " */, 23);
 
         x = 0.0;
-        Assign(fmt, 300, _text + 125432 /* ".xxxx" */, 5);
-        Assign(estrng, 300, _text + 125440 /* ".0000" */, 5);
+        Assign(fmt, 300, __text + 125432 /* ".xxxx" */, 5);
+        Assign(estrng, 300, __text + 125440 /* ".0000" */, 5);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125448 /* " X = -1.000D0, fmt = xxxx.xxx " */, 30);
+        _TestUtil.TCASE(__text + 125448 /* " X = -1.000D0, fmt = xxxx.xxx " */, 30);
 
         x = -1.0;
-        Assign(fmt, 300, _text + 124560 /* "xxxx.xxx" */, 8);
-        Assign(estrng, 300, _text + 125480 /* "  -1.000" */, 8);
+        Assign(fmt, 300, __text + 124560 /* "xxxx.xxx" */, 8);
+        Assign(estrng, 300, __text + 125480 /* "  -1.000" */, 8);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125496 /* " X = -1.000D0, fmt = -xxxx.xxx " */, 31);
+        _TestUtil.TCASE(__text + 125496 /* " X = -1.000D0, fmt = -xxxx.xxx " */, 31);
 
         x = -1.0;
-        Assign(fmt, 300, _text + 125528 /* "-xxxx.xxx" */, 9);
-        Assign(estrng, 300, _text + 125544 /* "-   1.000" */, 9);
+        Assign(fmt, 300, __text + 125528 /* "-xxxx.xxx" */, 9);
+        Assign(estrng, 300, __text + 125544 /* "-   1.000" */, 9);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125560 /* "X = 123.456  fmt = xxxxxx.xxx" */, 29);
+        _TestUtil.TCASE(__text + 125560 /* "X = 123.456  fmt = xxxxxx.xxx" */, 29);
 
         x = 123.456;
-        Assign(fmt, 300, _text + 125592 /* "xxxxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125608 /* "   123.456" */, 10);
+        Assign(fmt, 300, __text + 125592 /* "xxxxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125608 /* "   123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125624 /* "X = -123.456  fmt = xxxxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125624 /* "X = -123.456  fmt = xxxxxx.xxx" */, 30);
 
         x = -123.456;
-        Assign(fmt, 300, _text + 125592 /* "xxxxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125656 /* "  -123.456" */, 10);
+        Assign(fmt, 300, __text + 125592 /* "xxxxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125656 /* "  -123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125672 /* "X = -123.456  fmt = 0xxxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125672 /* "X = -123.456  fmt = 0xxxxx.xxx" */, 30);
 
         x = -123.456;
-        Assign(fmt, 300, _text + 125704 /* "0xxxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125720 /* "-00123.456" */, 10);
+        Assign(fmt, 300, __text + 125704 /* "0xxxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125720 /* "-00123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125736 /* "X =  123.456  fmt = 0xxxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125736 /* "X =  123.456  fmt = 0xxxxx.xxx" */, 30);
 
         x = 123.456;
-        Assign(fmt, 300, _text + 125704 /* "0xxxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125768 /* "000123.456" */, 10);
+        Assign(fmt, 300, __text + 125704 /* "0xxxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125768 /* "000123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125784 /* "X =  123.456  fmt = +0xxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125784 /* "X =  123.456  fmt = +0xxxx.xxx" */, 30);
 
         x = 123.456;
-        Assign(fmt, 300, _text + 125816 /* "+0xxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125832 /* "+00123.456" */, 10);
+        Assign(fmt, 300, __text + 125816 /* "+0xxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125832 /* "+00123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125848 /* "X =  123.456  fmt = -0xxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125848 /* "X =  123.456  fmt = -0xxxx.xxx" */, 30);
 
         x = 123.456;
-        Assign(fmt, 300, _text + 125880 /* "-0xxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125896 /* " 00123.456" */, 10);
+        Assign(fmt, 300, __text + 125880 /* "-0xxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125896 /* " 00123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125912 /* "X =  123.456  fmt = -xxxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125912 /* "X =  123.456  fmt = -xxxxx.xxx" */, 30);
 
         x = 123.456;
-        Assign(fmt, 300, _text + 125944 /* "-xxxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 125608 /* "   123.456" */, 10);
+        Assign(fmt, 300, __text + 125944 /* "-xxxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 125608 /* "   123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
-        _TestUtil.TCASE(_text + 125960 /* "X =  123.456  fmt = +xxxxx.xxx" */, 30);
+        _TestUtil.TCASE(__text + 125960 /* "X =  123.456  fmt = +xxxxx.xxx" */, 30);
 
         x = 123.456;
-        Assign(fmt, 300, _text + 125992 /* "+xxxxx.xxx" */, 10);
-        Assign(estrng, 300, _text + 126008 /* "+  123.456" */, 10);
+        Assign(fmt, 300, __text + 125992 /* "+xxxxx.xxx" */, 10);
+        Assign(estrng, 300, __text + 126008 /* "+  123.456" */, 10);
 
         _SpiceLib.DPFMT(&x, fmt, 300, @string, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSC_core(_text + 124512 /* "STRING" */, 6, @string, 300, _text + 1192 /* "=" */, 1, estrng, 300, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 124512 /* "STRING" */, 6, @string, 300, __text + 1192 /* "=" */, 1, estrng, 300, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -488,14 +488,14 @@ public unsafe partial class TSpiceMain
     private void _F_DPFMT_scoped(int* ok)
     {
         // F_DPFMT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DPFMT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

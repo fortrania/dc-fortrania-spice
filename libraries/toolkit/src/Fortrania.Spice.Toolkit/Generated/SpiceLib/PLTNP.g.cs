@@ -263,26 +263,26 @@ public unsafe partial class SpiceLib
         double d1 = 0;
         double d2 = 0;
         double d3 = 0;
-        byte* _locals = _region.Start + 80888;
+        byte* __locals = _region.Start + 80888;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        double* e1 = (double*)_locals;
-        double* e2 = (double*)(_locals + 24);
-        double* e3 = (double*)(_locals + 48);
-        double* enorm1 = (double*)(_locals + 72);
-        double* enorm2 = (double*)(_locals + 96);
-        double* enorm3 = (double*)(_locals + 120);
+        double* e1 = (double*)__locals;
+        double* e2 = (double*)(__locals + 24);
+        double* e3 = (double*)(__locals + 48);
+        double* enorm1 = (double*)(__locals + 72);
+        double* enorm2 = (double*)(__locals + 96);
+        double* enorm3 = (double*)(__locals + 120);
         double l1 = 0;
         double l2 = 0;
         double l3 = 0;
-        double* normal = (double*)(_locals + 144);
-        double* np1 = (double*)(_locals + 168);
-        double* np2 = (double*)(_locals + 192);
-        double* pdiff = (double*)(_locals + 216);
-        double* perp = (double*)(_locals + 240);
+        double* normal = (double*)(__locals + 144);
+        double* np1 = (double*)(__locals + 168);
+        double* np2 = (double*)(__locals + 192);
+        double* pdiff = (double*)(__locals + 216);
+        double* perp = (double*)(__locals + 240);
         int degen = 0;
         int in1 = 0;
         int in2 = 0;
@@ -476,14 +476,14 @@ public unsafe partial class SpiceLib
     private void _PLTNP_scoped(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
     {
         // PLTNP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTNP_core(point, v1, v2, v3, pnear, dist);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

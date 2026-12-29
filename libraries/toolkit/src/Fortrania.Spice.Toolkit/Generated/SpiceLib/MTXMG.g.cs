@@ -271,15 +271,15 @@ public unsafe partial class SpiceLib
         //
         // Perform the matrix multiplication
         //
-        int _last1 = nc1_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nc1_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            int _last2 = nc2_value;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = nc2_value;
+            for (j = 1; j <= __last2; j += 1)
             {
                 mout[i + (j - 1) * (nc1_value) - 1] = 0.0;
-                int _last3 = nr1r2_value;
-                for (k = 1; k <= _last3; k += 1)
+                int __last3 = nr1r2_value;
+                for (k = 1; k <= __last3; k += 1)
                 {
                     mout[i + (j - 1) * (nc1_value) - 1] = mout[i + (j - 1) * (nc1_value) - 1] + m1[k + (i - 1) * (nr1r2_value) - 1] * m2[k + (j - 1) * (nr1r2_value) - 1];
                 }

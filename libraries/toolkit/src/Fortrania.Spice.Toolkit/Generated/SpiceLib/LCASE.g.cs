@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LCASE()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 12);
         first[0] = 1;
-        _state_LCASE = _state;
-        return _state;
+        _state_LCASE = __state;
+        return __state;
     }
 
     // $Procedure LCASE ( Convert to lowercase )
@@ -193,16 +193,16 @@ public unsafe partial class SpiceLib
         // Initial Data
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_LCASE;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_LCASE;
+        if (__state == null)
         {
-            _state = _load_LCASE();
+            __state = _load_LCASE();
         }
-        int* shift = (int*)(_state + 0);
-        int* uppera = (int*)(_state + 4);
-        int* upperz = (int*)(_state + 8);
-        int* first = (int*)(_state + 12);
+        int* shift = (int*)(__state + 0);
+        int* uppera = (int*)(__state + 4);
+        int* upperz = (int*)(__state + 8);
+        int* first = (int*)(__state + 12);
         int i = 0;
         int ich = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -219,9 +219,9 @@ public unsafe partial class SpiceLib
         if (first_value != 0)
         {
             first_value = 0;
-            uppera_value = (int)_text /* "A" */[0];
-            upperz_value = (int)(_text + 53656 /* "Z" */)[0];
-            shift_value = (int)(_text + 8 /* "a" */)[0] - uppera_value;
+            uppera_value = (int)__text /* "A" */[0];
+            upperz_value = (int)(__text + 53656 /* "Z" */)[0];
+            shift_value = (int)(__text + 8 /* "a" */)[0] - uppera_value;
         }
 
         //
@@ -230,8 +230,8 @@ public unsafe partial class SpiceLib
         //
         Assign(@out, out_len, @in, in_len);
 
-        int _last1 = out_len;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = out_len;
+        for (i = 1; i <= __last1; i += 1)
         {
             ich = (int)(@out + i - 1)[0];
 

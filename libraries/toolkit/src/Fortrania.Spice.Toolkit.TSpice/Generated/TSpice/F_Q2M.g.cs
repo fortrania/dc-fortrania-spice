@@ -84,25 +84,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[176];
+            __locals = __onStack;
         }
-        double* q = (double*)_locals;
-        double* m = (double*)(_locals + 32);
-        double* mexp = (double*)(_locals + 104);
-        int _i1 = 0;
-        double _d1 = 0;
+        double* q = (double*)__locals;
+        double* m = (double*)(__locals + 32);
+        double* mexp = (double*)(__locals + 104);
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 297648 /* "F_Q2M" */, 5);
+        _TestUtil.TOPEN(__text + 297648 /* "F_Q2M" */, 5);
 
-        _TestUtil.TCASE(_text + 297656 /* "Identity Transformation" */, 23);
+        _TestUtil.TCASE(__text + 297656 /* "Identity Transformation" */, 23);
 
         q[0] = 1.0;
 
@@ -113,10 +113,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.Q2M(q, m);
         _SpiceLib.IDENT(mexp);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297680 /* "Rotation by 90 degrees about Z" */, 30);
+        _TestUtil.TCASE(__text + 297680 /* "Rotation by 90 degrees about Z" */, 30);
 
         q[0] = Math.Sqrt(2.0) / 2.0;
         q[1] = 0.0;
@@ -136,10 +136,10 @@ public unsafe partial class TSpiceMain
         mexp[8] = 1.0;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297712 /* "Rotation by 90 degrees about Y" */, 30);
+        _TestUtil.TCASE(__text + 297712 /* "Rotation by 90 degrees about Y" */, 30);
 
         q[0] = Math.Sqrt(2.0) / 2.0;
         q[1] = 0.0;
@@ -159,10 +159,10 @@ public unsafe partial class TSpiceMain
         mexp[8] = 0.0;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297744 /* "Rotation by 90 degrees about X" */, 30);
+        _TestUtil.TCASE(__text + 297744 /* "Rotation by 90 degrees about X" */, 30);
 
         q[0] = Math.Sqrt(2.0) / 2.0;
         q[1] = q[0];
@@ -182,10 +182,10 @@ public unsafe partial class TSpiceMain
         mexp[8] = 0.0;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297776 /* "Rotation by 90 degrees about X with non-unit input quaternion. " */, 63);
+        _TestUtil.TCASE(__text + 297776 /* "Rotation by 90 degrees about X with non-unit input quaternion. " */, 63);
 
         q[0] = 1.0;
         q[1] = q[0];
@@ -205,10 +205,10 @@ public unsafe partial class TSpiceMain
         mexp[8] = 0.0;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297840 /* "Rotation by 60 degrees about Z" */, 30);
+        _TestUtil.TCASE(__text + 297840 /* "Rotation by 60 degrees about Z" */, 30);
 
         //
         // Recall that we need to put in the COS and SIN of 30 degrees
@@ -233,10 +233,10 @@ public unsafe partial class TSpiceMain
         mexp[8] = 1.0;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297872 /* "Rotation by 60 degrees about Y" */, 30);
+        _TestUtil.TCASE(__text + 297872 /* "Rotation by 60 degrees about Y" */, 30);
 
         q[0] = Math.Sqrt(3.0) / 2.0;
         q[1] = 0.0;
@@ -256,10 +256,10 @@ public unsafe partial class TSpiceMain
         mexp[8] = 0.5;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
-        _TestUtil.TCASE(_text + 297904 /* "Rotation by 60 degrees about X" */, 30);
+        _TestUtil.TCASE(__text + 297904 /* "Rotation by 60 degrees about X" */, 30);
 
         q[0] = Math.Sqrt(3.0) / 2.0;
         q[1] = 0.5;
@@ -279,8 +279,8 @@ public unsafe partial class TSpiceMain
         mexp[8] = 0.5;
 
         _SpiceLib.Q2M(q, m);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 102104 /* "M" */, 1, m, _text + 3432 /* "~" */, 1, mexp, Arg(&_i1, 9), Arg(&_d1, 1E-14), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 102104 /* "M" */, 1, m, __text + 3432 /* "~" */, 1, mexp, Arg(&__i1, 9), Arg(&__d1, 1E-14), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -290,14 +290,14 @@ public unsafe partial class TSpiceMain
     private void _F_Q2M_scoped(int* ok)
     {
         // F_Q2M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_Q2M_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

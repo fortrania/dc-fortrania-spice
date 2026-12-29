@@ -345,8 +345,8 @@ public unsafe partial class SpiceLib
         // the loop, we have a zero vector, as long as the vector's dimension
         // is valid.
         //
-        int _last1 = ndim_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ndim_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (v[i - 1] != 0.0)
             {

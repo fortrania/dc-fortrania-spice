@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BODVRD()
     {
-        byte* _state = _stateMemory.Allocate(56);
-        int* first = (int*)(_state + 52);
+        byte* __state = _stateMemory.Allocate(56);
+        int* first = (int*)(__state + 52);
         first[0] = 1;
-        _state_BODVRD = _state;
-        return _state;
+        _state_BODVRD = __state;
+        return __state;
     }
 
     // $Procedure BODVRD ( Return d.p. values from the kernel pool )
@@ -433,29 +433,29 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_BODVRD;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_BODVRD;
+        if (__state == null)
         {
-            _state = _load_BODVRD();
+            __state = _load_BODVRD();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svbdnm = _state + 8;
-        int* svbdid = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* first = (int*)(_state + 52);
-        byte* _locals = _region.Start + 4936;
+        int* svctr1 = (int*)(__state + 0);
+        byte* svbdnm = __state + 8;
+        int* svbdid = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* first = (int*)(__state + 52);
+        byte* __locals = _region.Start + 4936;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        byte* code = _locals;
-        byte* type = _locals + 16;
-        byte* varnam = _locals + 17;
+        byte* code = __locals;
+        byte* type = __locals + 16;
+        byte* varnam = __locals + 17;
         int bodyid = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -469,7 +469,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 3992 /* "BODVRD" */, 6);
+            _CHKIN_core(__text + 3992 /* "BODVRD" */, 6);
         }
 
         //
@@ -492,10 +492,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 4000 /* "The body name # could not be translated to a NAIF ID code.  The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 147);
-            _ERRCH_core(_text + 992 /* "#" */, 1, bodynm, bodynm_len);
-            SIGERR(_text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
-            _CHKOUT_core(_text + 3992 /* "BODVRD" */, 6);
+            SETMSG(__text + 4000 /* "The body name # could not be translated to a NAIF ID code.  The cause of this problem may be that you need an updated version of the SPICE Toolkit." */, 147);
+            _ERRCH_core(__text + 992 /* "#" */, 1, bodynm, bodynm_len);
+            SIGERR(__text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
+            _CHKOUT_core(__text + 3992 /* "BODVRD" */, 6);
             *first = first_value;
             return;
         }
@@ -503,12 +503,12 @@ public unsafe partial class SpiceLib
         //
         // Construct the variable name from BODY and ITEM.
         //
-        Assign(varnam, 32, _text + 3608 /* "BODY" */, 4);
+        Assign(varnam, 32, __text + 3608 /* "BODY" */, 4);
 
         _INTSTR_core(&bodyid, code, 16);
-        SUFFIX(code, 16, Arg(&_i1, 0), varnam, 32);
-        SUFFIX(_text + 3616 /* "_" */, 1, Arg(&_i1, 0), varnam, 32);
-        SUFFIX(item, item_len, Arg(&_i1, 0), varnam, 32);
+        SUFFIX(code, 16, Arg(&__i1, 0), varnam, 32);
+        SUFFIX(__text + 3616 /* "_" */, 1, Arg(&__i1, 0), varnam, 32);
+        SUFFIX(item, item_len, Arg(&__i1, 0), varnam, 32);
 
         //
         // Make sure the item is present in the kernel pool.
@@ -517,10 +517,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 3656 /* "The variable # could not be found in the kernel pool." */, 53);
-            _ERRCH_core(_text + 992 /* "#" */, 1, varnam, 32);
-            SIGERR(_text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
-            _CHKOUT_core(_text + 3992 /* "BODVRD" */, 6);
+            SETMSG(__text + 3656 /* "The variable # could not be found in the kernel pool." */, 53);
+            _ERRCH_core(__text + 992 /* "#" */, 1, varnam, 32);
+            SIGERR(__text + 3712 /* "SPICE(KERNELVARNOTFOUND)" */, 24);
+            _CHKOUT_core(__text + 3992 /* "BODVRD" */, 6);
             *first = first_value;
             return;
         }
@@ -530,10 +530,10 @@ public unsafe partial class SpiceLib
         //
         if (*type != 'N')
         {
-            SETMSG(_text + 3752 /* "The data associated with variable # are not of numeric type." */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, varnam, 32);
-            SIGERR(_text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
-            _CHKOUT_core(_text + 3992 /* "BODVRD" */, 6);
+            SETMSG(__text + 3752 /* "The data associated with variable # are not of numeric type." */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, varnam, 32);
+            SIGERR(__text + 3816 /* "SPICE(TYPEMISMATCH)" */, 19);
+            _CHKOUT_core(__text + 3992 /* "BODVRD" */, 6);
             *first = first_value;
             return;
         }
@@ -544,12 +544,12 @@ public unsafe partial class SpiceLib
         //
         if (*maxn < *dim)
         {
-            SETMSG(_text + 3840 /* "The data array associated with variable # has dimension #, which is larger than the available space # in the output array." */, 122);
-            _ERRCH_core(_text + 992 /* "#" */, 1, varnam, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, dim);
-            _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
-            SIGERR(_text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-            _CHKOUT_core(_text + 3992 /* "BODVRD" */, 6);
+            SETMSG(__text + 3840 /* "The data array associated with variable # has dimension #, which is larger than the available space # in the output array." */, 122);
+            _ERRCH_core(__text + 992 /* "#" */, 1, varnam, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, dim);
+            _ERRINT_core(__text + 992 /* "#" */, 1, maxn);
+            SIGERR(__text + 3968 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+            _CHKOUT_core(__text + 3992 /* "BODVRD" */, 6);
             *first = first_value;
             return;
         }
@@ -558,9 +558,9 @@ public unsafe partial class SpiceLib
         // Grab the values.  We know at this point they're present in
         // the kernel pool, so we don't check the FOUND flag.
         //
-        GDPOOL(varnam, 32, Arg(&_i1, 1), maxn, dim, values, &found);
+        GDPOOL(varnam, 32, Arg(&__i1, 1), maxn, dim, values, &found);
 
-        _CHKOUT_core(_text + 3992 /* "BODVRD" */, 6);
+        _CHKOUT_core(__text + 3992 /* "BODVRD" */, 6);
         *first = first_value;
         return;
     }
@@ -569,14 +569,14 @@ public unsafe partial class SpiceLib
     private void _BODVRD_scoped(byte* bodynm, int bodynm_len, byte* item, int item_len, int* maxn, int* dim, double* values)
     {
         // BODVRD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BODVRD_core(bodynm, bodynm_len, item, item_len, maxn, dim, values);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

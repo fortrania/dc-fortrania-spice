@@ -60,7 +60,7 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int alias = 1;
         int myid = 0;
         int n = 0;
@@ -72,7 +72,7 @@ public unsafe partial class InspektMain
         locid = *id;
 
         CLQ2ID(&locid, &myid);
-        CLGAI(&myid, _text + 936 /* "WIDTH" */, 5, &n, width);
+        CLGAI(&myid, __text + 936 /* "WIDTH" */, 5, &n, width);
 
         //
         // Finally get the alias or a blank.
@@ -83,7 +83,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            Assign(@string, string_len, _text + 16 /* " " */, 1);
+            Assign(@string, string_len, __text + 16 /* " " */, 1);
         }
         return;
     }

@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TANGPT()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(304);
-        int* first = (int*)(_state + 24);
-        byte* prvcor = _state + 0;
-        byte* prvloc = _state + 8;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(304);
+        int* first = (int*)(__state + 24);
+        byte* prvcor = __state + 0;
+        byte* prvloc = __state + 8;
         first[0] = 1;
-        Assign(prvcor, 5, _text + 488 /* " " */, 1);
-        Assign(prvloc, 15, _text + 488 /* " " */, 1);
-        _state_TANGPT = _state;
-        return _state;
+        Assign(prvcor, 5, __text + 488 /* " " */, 1);
+        Assign(prvloc, 15, __text + 488 /* " " */, 1);
+        _state_TANGPT = __state;
+        return __state;
     }
 
     // $Procedure TANGPT ( Ray-ellipsoid tangent point )
@@ -2088,82 +2088,82 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int inertl = 1;
         const int j2code = 1;
         const int mxcvit = 10;
         const int mxncit = 3;
         const double cnvlim = 1E-16;
-        byte* _state = _state_TANGPT;
-        if (_state == null)
+        byte* __state = _state_TANGPT;
+        if (__state == null)
         {
-            _state = _load_TANGPT();
+            __state = _load_TANGPT();
         }
-        byte* prvcor = _state + 0;
-        byte* prvloc = _state + 8;
-        int* first = (int*)(_state + 24);
-        int* tanloc = (int*)(_state + 28);
-        int* usecn = (int*)(_state + 32);
-        int* uselt = (int*)(_state + 36);
-        int* usestl = (int*)(_state + 40);
-        int* xmit = (int*)(_state + 44);
-        int* prvtcd = (int*)(_state + 48);
-        int* svctr1 = (int*)(_state + 52);
-        byte* svtarg = _state + 64;
-        int* svtcde = (int*)(_state + 100);
-        int* svfnd1 = (int*)(_state + 104);
-        int* svctr2 = (int*)(_state + 108);
-        byte* svobsr = _state + 120;
-        int* svobsc = (int*)(_state + 156);
-        int* svfnd2 = (int*)(_state + 160);
-        int* svctr3 = (int*)(_state + 164);
-        byte* svfref = _state + 176;
-        int* svfxfc = (int*)(_state + 208);
-        int* svctr4 = (int*)(_state + 212);
-        byte* svdref = _state + 224;
-        int* svdfrc = (int*)(_state + 256);
-        int* svctr5 = (int*)(_state + 260);
-        double* svradi = (double*)(_state + 272);
-        int* svnrad = (int*)(_state + 296);
-        byte* _locals = _region.Start;
+        byte* prvcor = __state + 0;
+        byte* prvloc = __state + 8;
+        int* first = (int*)(__state + 24);
+        int* tanloc = (int*)(__state + 28);
+        int* usecn = (int*)(__state + 32);
+        int* uselt = (int*)(__state + 36);
+        int* usestl = (int*)(__state + 40);
+        int* xmit = (int*)(__state + 44);
+        int* prvtcd = (int*)(__state + 48);
+        int* svctr1 = (int*)(__state + 52);
+        byte* svtarg = __state + 64;
+        int* svtcde = (int*)(__state + 100);
+        int* svfnd1 = (int*)(__state + 104);
+        int* svctr2 = (int*)(__state + 108);
+        byte* svobsr = __state + 120;
+        int* svobsc = (int*)(__state + 156);
+        int* svfnd2 = (int*)(__state + 160);
+        int* svctr3 = (int*)(__state + 164);
+        byte* svfref = __state + 176;
+        int* svfxfc = (int*)(__state + 208);
+        int* svctr4 = (int*)(__state + 212);
+        byte* svdref = __state + 224;
+        int* svdfrc = (int*)(__state + 256);
+        int* svctr5 = (int*)(__state + 260);
+        double* svradi = (double*)(__state + 272);
+        int* svnrad = (int*)(__state + 296);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[752];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[752];
+            __locals = __onStack;
         }
-        byte* locstr = _locals + 732;
-        double* ctrpos = (double*)_locals;
+        byte* locstr = __locals + 732;
+        double* ctrpos = (double*)__locals;
         double dist = 0;
         double dval = 0;
         double epcdif = 0;
-        double* fixdir = (double*)(_locals + 24);
-        double* fixobs = (double*)(_locals + 48);
-        double* j2dir = (double*)(_locals + 72);
-        double* j2fixm = (double*)(_locals + 96);
-        double* j2lcus = (double*)(_locals + 168);
-        double* j2lpos = (double*)(_locals + 192);
-        double* j2opos = (double*)(_locals + 216);
-        double* j2tpos = (double*)(_locals + 240);
+        double* fixdir = (double*)(__locals + 24);
+        double* fixobs = (double*)(__locals + 48);
+        double* j2dir = (double*)(__locals + 72);
+        double* j2fixm = (double*)(__locals + 96);
+        double* j2lcus = (double*)(__locals + 168);
+        double* j2lpos = (double*)(__locals + 192);
+        double* j2opos = (double*)(__locals + 216);
+        double* j2tpos = (double*)(__locals + 240);
         double lt = 0;
         double ltcent = 0;
         double ltdiff = 0;
-        double* p = (double*)(_locals + 264);
+        double* p = (double*)(__locals + 264);
         double prevlt = 0;
         double prvepc = 0;
-        double* prvsrf = (double*)(_locals + 288);
-        double* prvtan = (double*)(_locals + 312);
-        double* r2jmat = (double*)(_locals + 336);
+        double* prvsrf = (double*)(__locals + 288);
+        double* prvtan = (double*)(__locals + 312);
+        double* r2jmat = (double*)(__locals + 336);
         double refepc = 0;
         double s = 0;
-        double* ssbost = (double*)(_locals + 408);
-        double* ssbtst = (double*)(_locals + 456);
-        double* stlfix = (double*)(_locals + 504);
-        double* stlloc = (double*)(_locals + 528);
-        double* stlobs = (double*)(_locals + 552);
-        double* stloff = (double*)(_locals + 576);
-        double* tanoff = (double*)(_locals + 600);
-        double* tpos = (double*)(_locals + 624);
-        double* trgpos = (double*)(_locals + 648);
+        double* ssbost = (double*)(__locals + 408);
+        double* ssbtst = (double*)(__locals + 456);
+        double* stlfix = (double*)(__locals + 504);
+        double* stlloc = (double*)(__locals + 528);
+        double* stlobs = (double*)(__locals + 552);
+        double* stloff = (double*)(__locals + 576);
+        double* tanoff = (double*)(__locals + 600);
+        double* tpos = (double*)(__locals + 624);
+        double* trgpos = (double*)(__locals + 648);
         int dcentr = 0;
         int dclass = 0;
         int dfrcde = 0;
@@ -2176,11 +2176,11 @@ public unsafe partial class SpiceLib
         int nitr = 0;
         int obscde = 0;
         int trgcde = 0;
-        int* attblk = (int*)(_locals + 672);
+        int* attblk = (int*)(__locals + 672);
         int fnd = 0;
         int ltcnv = 0;
         int stlcnv = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double alt_value = *alt;
@@ -2206,7 +2206,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 135904 /* "TANGPT" */, 6);
+        _CHKIN_core(__text + 135904 /* "TANGPT" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -2245,7 +2245,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -2315,12 +2315,12 @@ public unsafe partial class SpiceLib
         //
         // The method cannot be anything other than 'ELLIPSOID'.
         //
-        if (!EQSTR(method, method_len, _text + 1320 /* "ELLIPSOID" */, 9))
+        if (!EQSTR(method, method_len, __text + 1320 /* "ELLIPSOID" */, 9))
         {
-            SETMSG(_text + 135912 /* "Method is currently restricted to ELLIPSOID, but input value was #." */, 67);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 135912 /* "Method is currently restricted to ELLIPSOID, but input value was #." */, 67);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2347,22 +2347,22 @@ public unsafe partial class SpiceLib
             // Left justify the input locus string, convert to upper case,
             // and compress all embedded blanks for comparison.
             //
-            LJUCRS(Arg(&_i1, 0), corloc, corloc_len, locstr, 15);
+            LJUCRS(Arg(&__i1, 0), corloc, corloc_len, locstr, 15);
 
-            if (IsEqual(locstr, 15, _text + 135984 /* "TANGENTPOINT" */, 12))
+            if (IsEqual(locstr, 15, __text + 135984 /* "TANGENTPOINT" */, 12))
             {
                 tanloc_value = 1;
             }
-            else if (IsEqual(locstr, 15, _text + 136000 /* "SURFACEPOINT" */, 12))
+            else if (IsEqual(locstr, 15, __text + 136000 /* "SURFACEPOINT" */, 12))
             {
                 tanloc_value = 0;
             }
             else
             {
-                SETMSG(_text + 136016 /* "Aberration correction locus must be one of TANGENT POINT or SURFACE POINT but was #." */, 84);
-                _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
-                SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                SETMSG(__text + 136016 /* "Aberration correction locus must be one of TANGENT POINT or SURFACE POINT but was #." */, 84);
+                _ERRCH_core(__text + 992 /* "#" */, 1, corloc, corloc_len);
+                SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -2387,9 +2387,9 @@ public unsafe partial class SpiceLib
         //
         if (VZERO(dvec))
         {
-            SETMSG(_text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
-            SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
+            SIGERR(__text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2408,7 +2408,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2422,10 +2422,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2441,7 +2441,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2455,10 +2455,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2476,10 +2476,10 @@ public unsafe partial class SpiceLib
         //
         if (obscde == trgcde)
         {
-            SETMSG(_text + 136104 /* "The observing body and target body are the same. Both are #." */, 60);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 136104 /* "The observing body and target body are the same. Both are #." */, 60);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2508,11 +2508,11 @@ public unsafe partial class SpiceLib
             prvtcd_value = trgcde;
         }
 
-        ZZBODVCD(&trgcde, _text + 78800 /* "RADII" */, 5, Arg(&_i1, 3), svctr5, svnrad, svradi);
+        ZZBODVCD(&trgcde, __text + 78800 /* "RADII" */, 5, Arg(&__i1, 3), svctr5, svnrad, svradi);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2526,11 +2526,11 @@ public unsafe partial class SpiceLib
 
         if (*svnrad != 3)
         {
-            SETMSG(_text + 136168 /* "Number of radii associated with target body # is #; number must be 3." */, 69);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, svnrad);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 136168 /* "Number of radii associated with target body # is #; number must be 3." */, 69);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, svnrad);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2556,7 +2556,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2570,10 +2570,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2590,12 +2590,12 @@ public unsafe partial class SpiceLib
         //
         if (fxcent != trgcde)
         {
-            SETMSG(_text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
-            SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 46552 /* "Reference frame # is not centered at the target body #. The ID code of the frame center is #." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &fxcent);
+            SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2616,7 +2616,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2630,10 +2630,10 @@ public unsafe partial class SpiceLib
 
         if (!(fnd != 0))
         {
-            SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
-            _ERRCH_core(_text + 992 /* "#" */, 1, dref, dref_len);
-            SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
+            _ERRCH_core(__text + 992 /* "#" */, 1, dref, dref_len);
+            SIGERR(__text + 72648 /* "SPICE(NOFRAME)" */, 14);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2655,7 +2655,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2669,11 +2669,11 @@ public unsafe partial class SpiceLib
 
         if (VZERO(tpos))
         {
-            SETMSG(_text + 136240 /* "Observer # and target # have distinct ID codes but the distance between these objects is zero." */, 94);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 136240 /* "Observer # and target # have distinct ID codes but the distance between these objects is zero." */, 94);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2700,7 +2700,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2714,11 +2714,11 @@ public unsafe partial class SpiceLib
 
         if (VNORM(p) >= VNORM(fixobs))
         {
-            SETMSG(_text + 136336 /* "Observer # is inside ellipsoid representing target body # shape." */, 64);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 136408 /* "SPICE(INVALIDGEOMETRY)" */, 22);
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            SETMSG(__text + 136336 /* "Observer # is inside ellipsoid representing target body # shape." */, 64);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 136408 /* "SPICE(INVALIDGEOMETRY)" */, 22);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2768,12 +2768,12 @@ public unsafe partial class SpiceLib
             // Find the light time from the observer to the center of
             // frame DREF.
             //
-            SPKEZP(&dcentr, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, &obscde, ctrpos, &ltcent);
+            SPKEZP(&dcentr, et, __text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, &obscde, ctrpos, &ltcent);
             et_value = *et;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -2799,11 +2799,11 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _REFCHG_core(&dfrcde, Arg(&_i1, j2code), &refepc, r2jmat);
+            _REFCHG_core(&dfrcde, Arg(&__i1, j2code), &refepc, r2jmat);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -2823,12 +2823,12 @@ public unsafe partial class SpiceLib
         // target body-fixed frame at TRGEPC.
         //
         *trgepc = trgepc_value;
-        _REFCHG_core(Arg(&_i1, j2code), &fxfcde, trgepc, j2fixm);
+        _REFCHG_core(Arg(&__i1, j2code), &fxfcde, trgepc, j2fixm);
         trgepc_value = *trgepc;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2851,7 +2851,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2890,7 +2890,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -2934,7 +2934,7 @@ public unsafe partial class SpiceLib
                 alt_value = *alt;
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                    _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                     *trgepc = trgepc_value;
                     *first = first_value;
                     *tanloc = tanloc_value;
@@ -2977,7 +2977,7 @@ public unsafe partial class SpiceLib
                 }
             }
 
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -3035,12 +3035,12 @@ public unsafe partial class SpiceLib
         // of the target relative to the solar system barycenter will need
         // to be re-computed on each loop iteration.
         //
-        SPKSSB(&obscde, et, _text + 2944 /* "J2000" */, 5, ssbost);
+        SPKSSB(&obscde, et, __text + 2944 /* "J2000" */, 5, ssbost);
         et_value = *et;
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+            _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
             *trgepc = trgepc_value;
             *first = first_value;
             *tanloc = tanloc_value;
@@ -3126,12 +3126,12 @@ public unsafe partial class SpiceLib
             // observer's position doesn't change.
             //
             *trgepc = trgepc_value;
-            SPKSSB(&trgcde, trgepc, _text + 2944 /* "J2000" */, 5, ssbtst);
+            SPKSSB(&trgcde, trgepc, __text + 2944 /* "J2000" */, 5, ssbtst);
             trgepc_value = *trgepc;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -3153,12 +3153,12 @@ public unsafe partial class SpiceLib
             //
             VSUB(ssbost, ssbtst, j2opos);
             *trgepc = trgepc_value;
-            PXFORM(_text + 2944 /* "J2000" */, 5, fixref, fixref_len, trgepc, j2fixm);
+            PXFORM(__text + 2944 /* "J2000" */, 5, fixref, fixref_len, trgepc, j2fixm);
             trgepc_value = *trgepc;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -3231,7 +3231,7 @@ public unsafe partial class SpiceLib
                 // We're not using stellar aberration correction, so just
                 // zero out the offset.
                 //
-                CLEARD(Arg(&_i1, 3), stlfix);
+                CLEARD(Arg(&__i1, 3), stlfix);
             }
 
             //
@@ -3269,7 +3269,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                 *trgepc = trgepc_value;
                 *first = first_value;
                 *tanloc = tanloc_value;
@@ -3331,7 +3331,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+                    _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
                     *trgepc = trgepc_value;
                     *first = first_value;
                     *tanloc = tanloc_value;
@@ -3416,7 +3416,7 @@ public unsafe partial class SpiceLib
 
         *range = _VDIST_core(stlobs, tanpt);
 
-        _CHKOUT_core(_text + 135904 /* "TANGPT" */, 6);
+        _CHKOUT_core(__text + 135904 /* "TANGPT" */, 6);
         *trgepc = trgepc_value;
         *first = first_value;
         *tanloc = tanloc_value;
@@ -3432,14 +3432,14 @@ public unsafe partial class SpiceLib
     private void _TANGPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* tanpt, double* alt, double* range, double* srfpt, double* trgepc, double* srfvec)
     {
         // TANGPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TANGPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, dref, dref_len, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -204,7 +204,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lt = 0;
         int bary = 0;
 
@@ -217,14 +217,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 244912 /* "ZZSPKSB0" */, 8);
+            CHKIN(__text + 244912 /* "ZZSPKSB0" */, 8);
         }
 
         bary = 0;
 
         ZZSPKGO0(targ, et, @ref, ref_len, &bary, starg, &lt);
 
-        CHKOUT(_text + 244912 /* "ZZSPKSB0" */, 8);
+        CHKOUT(__text + 244912 /* "ZZSPKSB0" */, 8);
         return;
     }
 }

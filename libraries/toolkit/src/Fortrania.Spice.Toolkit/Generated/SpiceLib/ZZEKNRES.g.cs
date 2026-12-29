@@ -218,7 +218,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int eqvbas = 19;
         const int eqvdsz = 6;
@@ -233,17 +233,17 @@ public unsafe partial class SpiceLib
         const int eqodsz = 13;
         const int eqsdsz = 12;
         const int itrue = 1;
-        byte* _locals = _region.Start + 131152;
+        byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1384];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1384];
+            __locals = __onStack;
         }
-        byte* alias = _locals + 40;
-        byte* ltable = _locals + 680;
-        byte* table = _locals + 744;
+        byte* alias = __locals + 40;
+        byte* ltable = __locals + 680;
+        byte* table = __locals + 744;
         int @base = 0;
-        int* cc = (int*)_locals;
+        int* cc = (int*)__locals;
         int cnstyp = 0;
         int i = 0;
         int iparse = 0;
@@ -257,7 +257,7 @@ public unsafe partial class SpiceLib
         int nsel = 0;
         int ntab = 0;
         int fnd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int error_value = *error;
 
@@ -265,13 +265,13 @@ public unsafe partial class SpiceLib
         // No error to start with.
         //
         error_value = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         *errptr = 0;
 
         //
         // The query must have been parsed at this point, or it's no go.
         //
-        ZZEKREQI(eqryi, _text + 179704 /* "PARSED" */, 6, &iparse);
+        ZZEKREQI(eqryi, __text + 179704 /* "PARSED" */, 6, &iparse);
 
         if (FAILED())
         {
@@ -281,10 +281,10 @@ public unsafe partial class SpiceLib
 
         if (iparse == ifalse)
         {
-            _CHKIN_core(_text + 183416 /* "ZZEKNRES" */, 8);
-            SETMSG(_text + 179728 /* "Encoded query has not been parsed." */, 34);
-            SIGERR(_text + 179768 /* "SPICE(QUERYNOTPARSED)" */, 21);
-            _CHKOUT_core(_text + 183416 /* "ZZEKNRES" */, 8);
+            _CHKIN_core(__text + 183416 /* "ZZEKNRES" */, 8);
+            SETMSG(__text + 179728 /* "Encoded query has not been parsed." */, 34);
+            SIGERR(__text + 179768 /* "SPICE(QUERYNOTPARSED)" */, 21);
+            _CHKOUT_core(__text + 183416 /* "ZZEKNRES" */, 8);
             *error = error_value;
             return;
         }
@@ -292,17 +292,17 @@ public unsafe partial class SpiceLib
         //
         // Get the important counts from the query.
         //
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, &ntab);
-        ZZEKREQI(eqryi, _text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
-        ZZEKREQI(eqryi, _text + 52256 /* "NUM_CONJUNCTIONS" */, 16, &ncnj);
-        ZZEKREQI(eqryi, _text + 52208 /* "NUM_ORDERBY_COLS" */, 16, &nord);
-        ZZEKREQI(eqryi, _text + 50080 /* "NUM_SELECT_COLS" */, 15, &nsel);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, &ntab);
+        ZZEKREQI(eqryi, __text + 183432 /* "NUM_CONSTRAINTS" */, 15, &ncns);
+        ZZEKREQI(eqryi, __text + 52256 /* "NUM_CONJUNCTIONS" */, 16, &ncnj);
+        ZZEKREQI(eqryi, __text + 52208 /* "NUM_ORDERBY_COLS" */, 16, &nord);
+        ZZEKREQI(eqryi, __text + 50080 /* "NUM_SELECT_COLS" */, 15, &nsel);
 
         //
         // Start out by fetching the table names and their aliases.
         //
-        int _last1 = ntab;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ntab;
+        for (i = 1; i <= __last1; i += 1)
         {
             ZZEKQTAB(eqryi, eqryc, eqryc_len, &i, table + (i - 1) * 64, 64, alias + (i - 1) * 64, 64);
         }
@@ -311,22 +311,22 @@ public unsafe partial class SpiceLib
         // Make sure that the aliases are distinct.  Rather than sorting
         // them, we'll check them in left-to-right order.
         //
-        int _last2 = ntab - 1;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = ntab - 1;
+        for (i = 1; i <= __last2; i += 1)
         {
-            int _last3 = ntab;
-            for (j = i + 1; j <= _last3; j += 1)
+            int __last3 = ntab;
+            for (j = i + 1; j <= __last3; j += 1)
             {
-                if ((IsEqual(alias + (i - 1) * 64, 64, alias + (j - 1) * 64, 64)) && (!IsEqual(alias + (i - 1) * 64, 64, _text + 488 /* " " */, 1)))
+                if ((IsEqual(alias + (i - 1) * 64, 64, alias + (j - 1) * 64, 64)) && (!IsEqual(alias + (i - 1) * 64, 64, __text + 488 /* " " */, 1)))
                 {
                     error_value = 1;
-                    Assign(errmsg, errmsg_len, _text + 183448 /* "Non-distinct alias <#> was found." */, 33);
+                    Assign(errmsg, errmsg_len, __text + 183448 /* "Non-distinct alias <#> was found." */, 33);
 
                     @base = eqvbas + ((j - 1) * 2 + 1) * eqvdsz;
                     lxb = eqryi[@base + eqblex + 5];
                     lxe = eqryi[@base + eqelex + 5];
 
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, errmsg, errmsg_len);
 
                     *errptr = lxb;
 
@@ -344,8 +344,8 @@ public unsafe partial class SpiceLib
         // Make sure that no alias matches a table name other than that of
         // the table it corresponds to.
         //
-        int _last4 = ntab;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = ntab;
+        for (i = 1; i <= __last4; i += 1)
         {
             j = ISRCHC(alias + (i - 1) * 64, 64, &ntab, table, 64);
 
@@ -354,13 +354,13 @@ public unsafe partial class SpiceLib
                 if (j != i)
                 {
                     error_value = 1;
-                    Assign(errmsg, errmsg_len, _text + 183488 /* "Alias <#> conflicts with table name." */, 36);
+                    Assign(errmsg, errmsg_len, __text + 183488 /* "Alias <#> conflicts with table name." */, 36);
 
                     @base = eqvbas + ((i - 1) * 2 + 1) * eqvdsz;
                     lxb = eqryi[@base + eqblex + 5];
                     lxe = eqryi[@base + eqelex + 5];
 
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, errmsg, errmsg_len);
 
                     *errptr = lxb;
 
@@ -375,8 +375,8 @@ public unsafe partial class SpiceLib
         //
         EKNTAB(&nload);
 
-        int _last5 = ntab;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = ntab;
+        for (i = 1; i <= __last5; i += 1)
         {
             fnd = 0;
             j = 1;
@@ -403,7 +403,7 @@ public unsafe partial class SpiceLib
             if (!(fnd != 0))
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 183528 /* "Table <#> is not currently loaded." */, 34);
+                Assign(errmsg, errmsg_len, __text + 183528 /* "Table <#> is not currently loaded." */, 34);
 
                 //
                 // In order to set the error pointer, we'll need the
@@ -414,7 +414,7 @@ public unsafe partial class SpiceLib
                 lxb = eqryi[@base + eqblex + 5];
                 lxe = eqryi[@base + eqelex + 5];
 
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, query + lxb - 1, lxe - lxb + 1, errmsg, errmsg_len);
 
                 *errptr = lxb;
 
@@ -428,8 +428,8 @@ public unsafe partial class SpiceLib
         // safety, fill in each table and alias descriptor with its
         // ordinal position.
         //
-        int _last6 = ntab;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = ntab;
+        for (i = 1; i <= __last6; i += 1)
         {
             @base = eqvbas + (i - 1) * 2 * eqvdsz;
 
@@ -440,8 +440,8 @@ public unsafe partial class SpiceLib
         //
         // Check the column names used in the constraints.
         //
-        int _last7 = ncns;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = ncns;
+        for (i = 1; i <= __last7; i += 1)
         {
             //
             // Calculate the base address of the constraint.
@@ -457,7 +457,7 @@ public unsafe partial class SpiceLib
             // Check the column and table on the LHS of the constraint.
             //
             *error = error_value;
-            _ZZEKCCHK_core(query, query_len, eqryi, eqryc, eqryc_len, &ntab, table, 64, alias, 64, Arg(&_i1, @base + eqltab - 1), error, errmsg, errmsg_len, errptr);
+            _ZZEKCCHK_core(query, query_len, eqryi, eqryc, eqryc_len, &ntab, table, 64, alias, 64, Arg(&__i1, @base + eqltab - 1), error, errmsg, errmsg_len, errptr);
             error_value = *error;
 
             if (error_value != 0)
@@ -472,7 +472,7 @@ public unsafe partial class SpiceLib
                 // Check the column and table on the RHS of the constraint.
                 //
                 *error = error_value;
-                _ZZEKCCHK_core(query, query_len, eqryi, eqryc, eqryc_len, &ntab, table, 64, alias, 64, Arg(&_i1, @base + eqrtab - 1), error, errmsg, errmsg_len, errptr);
+                _ZZEKCCHK_core(query, query_len, eqryi, eqryc, eqryc_len, &ntab, table, 64, alias, 64, Arg(&__i1, @base + eqrtab - 1), error, errmsg, errmsg_len, errptr);
                 error_value = *error;
 
                 if (error_value != 0)
@@ -486,8 +486,8 @@ public unsafe partial class SpiceLib
         //
         // Do the same checks and assignments for the SELECT columns.
         //
-        int _last8 = nsel;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = nsel;
+        for (i = 1; i <= __last8; i += 1)
         {
             //
             // Calculate the base address of the SELECT column descriptor.
@@ -508,8 +508,8 @@ public unsafe partial class SpiceLib
         //
         // Do the same checks and assignments for the order-by columns.
         //
-        int _last9 = nord;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = nord;
+        for (i = 1; i <= __last9; i += 1)
         {
             //
             // Calculate the base address of the order-by column descriptor.
@@ -530,7 +530,7 @@ public unsafe partial class SpiceLib
         //
         // Indicate completion of name resolution.
         //
-        ZZEKWEQI(_text + 183568 /* "NAMES_RESOLVED" */, 14, Arg(&_i1, itrue), eqryi);
+        ZZEKWEQI(__text + 183568 /* "NAMES_RESOLVED" */, 14, Arg(&__i1, itrue), eqryi);
         *error = error_value;
     }
 
@@ -538,14 +538,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKNRES_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKNRES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKNRES_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

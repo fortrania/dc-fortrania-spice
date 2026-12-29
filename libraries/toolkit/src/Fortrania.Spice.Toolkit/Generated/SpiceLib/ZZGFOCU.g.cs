@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFOCU()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1384);
-        byte* svtyps = _state + 1232;
-        Assign(svtyps, 7, _text + 86368 /* "ANNULAR" */, 7);
-        Assign(svtyps + 7, 7, _text + 86504 /* "ANY" */, 3);
-        Assign(svtyps + 14, 7, _text + 86360 /* "PARTIAL" */, 7);
-        Assign(svtyps + 21, 7, _text + 86376 /* "FULL" */, 4);
-        _state_ZZGFOCU = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1384);
+        byte* svtyps = __state + 1232;
+        Assign(svtyps, 7, __text + 86368 /* "ANNULAR" */, 7);
+        Assign(svtyps + 7, 7, __text + 86504 /* "ANY" */, 3);
+        Assign(svtyps + 14, 7, __text + 86360 /* "PARTIAL" */, 7);
+        Assign(svtyps + 21, 7, __text + 86376 /* "FULL" */, 4);
+        _state_ZZGFOCU = __state;
+        return __state;
     }
 
     // $Procedure ZZGFOCU ( GF, occultation utilities )
@@ -328,17 +328,17 @@ public unsafe partial class SpiceLib
         // Below we initialize the list of occultation types.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // This routine should never be called directly.
         //
 
-        CHKIN(_text + 208928 /* "ZZGFOCU" */, 7);
+        CHKIN(__text + 208928 /* "ZZGFOCU" */, 7);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 208928 /* "ZZGFOCU" */, 7);
+        CHKOUT(__text + 208928 /* "ZZGFOCU" */, 7);
         return;
     }
 
@@ -357,49 +357,49 @@ public unsafe partial class SpiceLib
     // What ZZGFOCIN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFOCIN_core(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsrf = 100;
         const int noctyp = 4;
-        byte* _state = _state_ZZGFOCU;
-        if (_state == null)
+        byte* __state = _state_ZZGFOCU;
+        if (__state == null)
         {
-            _state = _load_ZZGFOCU();
+            __state = _load_ZZGFOCU();
         }
-        byte* svbfrm = _state + 0;
-        byte* svbmth = _state + 32;
-        byte* svbnam = _state + 536;
-        byte* svbshp = _state + 576;
-        byte* svcorr = _state + 585;
-        byte* svffrm = _state + 592;
-        byte* svfmth = _state + 624;
-        byte* svfnam = _state + 1128;
-        byte* svfshp = _state + 1168;
-        byte* svonam = _state + 1184;
-        byte* svtype = _state + 1225;
-        byte* svtyps = _state + 1232;
-        double* svbrad = (double*)(_state + 1288);
-        double* svfrad = (double*)(_state + 1312);
-        double* svmnbr = (double*)(_state + 1336);
-        double* svmnfr = (double*)(_state + 1344);
-        double* svmxbr = (double*)(_state + 1352);
-        double* svmxfr = (double*)(_state + 1360);
-        int* svback = (int*)(_state + 1368);
-        int* svfrnt = (int*)(_state + 1372);
-        int* svobs = (int*)(_state + 1376);
-        byte* _locals = _region.Start + 3688;
+        byte* svbfrm = __state + 0;
+        byte* svbmth = __state + 32;
+        byte* svbnam = __state + 536;
+        byte* svbshp = __state + 576;
+        byte* svcorr = __state + 585;
+        byte* svffrm = __state + 592;
+        byte* svfmth = __state + 624;
+        byte* svfnam = __state + 1128;
+        byte* svfshp = __state + 1168;
+        byte* svonam = __state + 1184;
+        byte* svtype = __state + 1225;
+        byte* svtyps = __state + 1232;
+        double* svbrad = (double*)(__state + 1288);
+        double* svfrad = (double*)(__state + 1312);
+        double* svmnbr = (double*)(__state + 1336);
+        double* svmnfr = (double*)(__state + 1344);
+        double* svmxbr = (double*)(__state + 1352);
+        double* svmxfr = (double*)(__state + 1360);
+        int* svback = (int*)(__state + 1368);
+        int* svfrnt = (int*)(__state + 1372);
+        int* svobs = (int*)(__state + 1376);
+        byte* __locals = _region.Start + 3688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[608];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[608];
+            __locals = __onStack;
         }
-        byte* fixfrm = _locals + 484;
-        byte* pntdef = _locals + 516;
-        byte* posnam = _locals + 536;
-        byte* shape = _locals + 546;
-        byte* shpstr = _locals + 555;
-        byte* subtyp = _locals + 564;
-        byte* trmtyp = _locals + 584;
-        double* radii = (double*)_locals;
+        byte* fixfrm = __locals + 484;
+        byte* pntdef = __locals + 516;
+        byte* posnam = __locals + 536;
+        byte* shape = __locals + 546;
+        byte* shpstr = __locals + 555;
+        byte* subtyp = __locals + 564;
+        byte* trmtyp = __locals + 584;
+        double* radii = (double*)__locals;
         int center = 0;
         int clssid = 0;
         int ffrmid = 0;
@@ -411,12 +411,12 @@ public unsafe partial class SpiceLib
         int loc = 0;
         int nsurf = 0;
         int occnum = 0;
-        int* srflst = (int*)(_locals + 24);
+        int* srflst = (int*)(__locals + 24);
         int trgid = 0;
-        int* attblk = (int*)(_locals + 424);
+        int* attblk = (int*)(__locals + 424);
         int found = 0;
         int pri = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -832,7 +832,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+        _CHKIN_core(__text + 208936 /* "ZZGFOCIN" */, 8);
 
         //
         // Find NAIF IDs for FRONT, BACK, and OBSRVR.
@@ -841,10 +841,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 208952 /* "The front target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 168);
-            _ERRCH_core(_text + 992 /* "#" */, 1, front, front_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SETMSG(__text + 208952 /* "The front target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 168);
+            _ERRCH_core(__text + 992 /* "#" */, 1, front, front_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -852,10 +852,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 209128 /* "The back target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 167);
-            _ERRCH_core(_text + 992 /* "#" */, 1, back, back_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SETMSG(__text + 209128 /* "The back target object, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 167);
+            _ERRCH_core(__text + 992 /* "#" */, 1, back, back_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -863,10 +863,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SETMSG(__text + 204144 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE toolkit. " */, 157);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -875,12 +875,12 @@ public unsafe partial class SpiceLib
         //
         if ((idfrnt == idback) || (idfrnt == idobs) || (idback == idobs))
         {
-            SETMSG(_text + 209296 /* "The observer and both targets must be distinct objects, but are not: OBSRVR = #; FRONT = #; BACK = #." */, 101);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, front, front_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, back, back_len);
-            SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SETMSG(__text + 209296 /* "The observer and both targets must be distinct objects, but are not: OBSRVR = #; FRONT = #; BACK = #." */, 101);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, front, front_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, back, back_len);
+            SIGERR(__text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -919,34 +919,34 @@ public unsafe partial class SpiceLib
         //
         // Parse the front body shape string.
         //
-        if (EQSTR(fshape, fshape_len, _text + 70240 /* "POINT" */, 5))
+        if (EQSTR(fshape, fshape_len, __text + 70240 /* "POINT" */, 5))
         {
-            Assign(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5);
+            Assign(svfshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5);
         }
-        else if (EQSTR(fshape, fshape_len, _text + 1320 /* "ELLIPSOID" */, 9))
+        else if (EQSTR(fshape, fshape_len, __text + 1320 /* "ELLIPSOID" */, 9))
         {
-            Assign(svfshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9);
+            Assign(svfshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9);
         }
         else
         {
-            _ZZPRSMET_core(&idfrnt, svfmth, 500, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
+            _ZZPRSMET_core(&idfrnt, svfmth, 500, Arg(&__i1, maxsrf), shpstr, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                 return;
             }
 
-            if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
+            if (EQSTR(shpstr, 9, __text + 41848 /* "DSK" */, 3))
             {
-                Assign(svfshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3);
+                Assign(svfshp, 9, __text + 41848 /* DSSHAP = "DSK" */, 3);
             }
             else
             {
-                SETMSG(_text + 209400 /* "Front target shape from FSHAPE string was <#>. Valid shapes are ELLIPSOID, POINT, and DSK." */, 90);
-                _ERRCH_core(_text + 992 /* "#" */, 1, fshape, fshape_len);
-                SIGERR(_text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
-                _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                SETMSG(__text + 209400 /* "Front target shape from FSHAPE string was <#>. Valid shapes are ELLIPSOID, POINT, and DSK." */, 90);
+                _ERRCH_core(__text + 992 /* "#" */, 1, fshape, fshape_len);
+                SIGERR(__text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
+                _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                 return;
             }
         }
@@ -954,34 +954,34 @@ public unsafe partial class SpiceLib
         //
         // Parse the back body shape string.
         //
-        if (EQSTR(bshape, bshape_len, _text + 70240 /* "POINT" */, 5))
+        if (EQSTR(bshape, bshape_len, __text + 70240 /* "POINT" */, 5))
         {
-            Assign(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5);
+            Assign(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5);
         }
-        else if (EQSTR(bshape, bshape_len, _text + 1320 /* "ELLIPSOID" */, 9))
+        else if (EQSTR(bshape, bshape_len, __text + 1320 /* "ELLIPSOID" */, 9))
         {
-            Assign(svbshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9);
+            Assign(svbshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9);
         }
         else
         {
-            _ZZPRSMET_core(&idfrnt, svbmth, 500, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
+            _ZZPRSMET_core(&idfrnt, svbmth, 500, Arg(&__i1, maxsrf), shpstr, 9, subtyp, 20, &pri, &nsurf, srflst, pntdef, 20, trmtyp, 20);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                 return;
             }
 
-            if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
+            if (EQSTR(shpstr, 9, __text + 41848 /* "DSK" */, 3))
             {
-                Assign(svbshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3);
+                Assign(svbshp, 9, __text + 41848 /* DSSHAP = "DSK" */, 3);
             }
             else
             {
-                SETMSG(_text + 209496 /* "Back target shape from BSHAPE string was <#>. Valid shapes are ELLIPSOID, POINT, and DSK." */, 89);
-                _ERRCH_core(_text + 992 /* "#" */, 1, bshape, bshape_len);
-                SIGERR(_text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
-                _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                SETMSG(__text + 209496 /* "Back target shape from BSHAPE string was <#>. Valid shapes are ELLIPSOID, POINT, and DSK." */, 89);
+                _ERRCH_core(__text + 992 /* "#" */, 1, bshape, bshape_len);
+                SIGERR(__text + 206288 /* "SPICE(INVALIDSHAPE)" */, 19);
+                _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                 return;
             }
         }
@@ -989,20 +989,20 @@ public unsafe partial class SpiceLib
         //
         // Check for invalid shape combinations.
         //
-        if ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)))
+        if ((IsEqual(svfshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)))
         {
-            SETMSG(_text + 209592 /* "Both front and back objects have POINT shape specifications; only one point shape is allowed. The other shape must be ELLIPSOID or DSK." */, 135);
-            SIGERR(_text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SETMSG(__text + 209592 /* "Both front and back objects have POINT shape specifications; only one point shape is allowed. The other shape must be ELLIPSOID or DSK." */, 135);
+            SIGERR(__text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
-        else if (((IsEqual(svfshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)) && (!IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svbshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)) && (!IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))))
+        else if (((IsEqual(svfshp, 9, __text + 41848 /* DSSHAP = "DSK" */, 3)) && (!IsEqual(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svbshp, 9, __text + 41848 /* DSSHAP = "DSK" */, 3)) && (!IsEqual(svfshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5))))
         {
-            SETMSG(_text + 209728 /* "Front target shape from FSHAPE string was <#>; back target shape from BSHAPE was <#>. When one shape is DSK, the other must be POINT." */, 133);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svfshp, 9);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svbshp, 9);
-            SIGERR(_text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SETMSG(__text + 209728 /* "Front target shape from FSHAPE string was <#>; back target shape from BSHAPE was <#>. When one shape is DSK, the other must be POINT." */, 133);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svfshp, 9);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svbshp, 9);
+            SIGERR(__text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -1016,20 +1016,20 @@ public unsafe partial class SpiceLib
         //
         // Check the occultation type.
         //
-        occnum = ISRCHC(svtype, 7, Arg(&_i1, noctyp), svtyps, 7);
+        occnum = ISRCHC(svtype, 7, Arg(&__i1, noctyp), svtyps, 7);
 
         if (occnum == 0)
         {
-            SETMSG(_text + 209864 /* "The occultation type # is not recognized.  Supported types are: #, #, #,  #." */, 76);
-            _ERRCH_core(_text + 992 /* "#" */, 1, occtyp, occtyp_len);
+            SETMSG(__text + 209864 /* "The occultation type # is not recognized.  Supported types are: #, #, #,  #." */, 76);
+            _ERRCH_core(__text + 992 /* "#" */, 1, occtyp, occtyp_len);
 
             for (i = 1; i <= noctyp; i += 1)
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, svtyps + (i - 1) * 7, 7);
+                _ERRCH_core(__text + 992 /* "#" */, 1, svtyps + (i - 1) * 7, 7);
             }
 
-            SIGERR(_text + 209944 /* "SPICE(INVALIDOCCTYPE)" */, 21);
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            SIGERR(__text + 209944 /* "SPICE(INVALIDOCCTYPE)" */, 21);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -1037,14 +1037,14 @@ public unsafe partial class SpiceLib
         // If we have a point target, the occultation type must
         // be 'ANY'.
         //
-        if ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) || (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)))
+        if ((IsEqual(svfshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)) || (IsEqual(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)))
         {
-            if (!IsEqual(svtype, 7, _text + 86504 /* ANY = "ANY" */, 3))
+            if (!IsEqual(svtype, 7, __text + 86504 /* ANY = "ANY" */, 3))
             {
-                SETMSG(_text + 209968 /* "Occultation type # is not allowed when either target body is modeled as a point. Set OCCTYP to ANY for use with point targets." */, 126);
-                _ERRCH_core(_text + 992 /* "#" */, 1, occtyp, occtyp_len);
-                SIGERR(_text + 210096 /* "SPICE(BADTYPESHAPECOMBO)" */, 24);
-                _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                SETMSG(__text + 209968 /* "Occultation type # is not allowed when either target body is modeled as a point. Set OCCTYP to ANY for use with point targets." */, 126);
+                _ERRCH_core(__text + 992 /* "#" */, 1, occtyp, occtyp_len);
+                SIGERR(__text + 210096 /* "SPICE(BADTYPESHAPECOMBO)" */, 24);
+                _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                 return;
             }
         }
@@ -1057,7 +1057,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+            _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
 
@@ -1067,7 +1067,7 @@ public unsafe partial class SpiceLib
         //
         if (attblk[0] != 0)
         {
-            Assign(svcorr, 5, _text + 54808 /* "NONE" */, 4);
+            Assign(svcorr, 5, __text + 54808 /* "NONE" */, 4);
         }
         else
         {
@@ -1077,20 +1077,20 @@ public unsafe partial class SpiceLib
             //
             if (attblk[4] != 0)
             {
-                Assign(svcorr, 5, _text + 144 /* "X" */, 1);
+                Assign(svcorr, 5, __text + 144 /* "X" */, 1);
             }
             else
             {
-                Assign(svcorr, 5, _text + 488 /* " " */, 1);
+                Assign(svcorr, 5, __text + 488 /* " " */, 1);
             }
 
             if (attblk[3] != 0)
             {
-                SUFFIX(_text + 110080 /* "CN" */, 2, Arg(&_i1, 0), svcorr, 5);
+                SUFFIX(__text + 110080 /* "CN" */, 2, Arg(&__i1, 0), svcorr, 5);
             }
             else
             {
-                SUFFIX(_text + 110072 /* "LT" */, 2, Arg(&_i1, 0), svcorr, 5);
+                SUFFIX(__text + 110072 /* "LT" */, 2, Arg(&__i1, 0), svcorr, 5);
             }
         }
 
@@ -1102,20 +1102,20 @@ public unsafe partial class SpiceLib
         {
             if (i == 1)
             {
-                Assign(posnam, 10, _text + 210128 /* "front" */, 5);
+                Assign(posnam, 10, __text + 210128 /* "front" */, 5);
                 Assign(fixfrm, 32, fframe, fframe_len);
                 trgid = idfrnt;
                 Assign(shape, 9, svfshp, 9);
             }
             else
             {
-                Assign(posnam, 10, _text + 210136 /* "back" */, 4);
+                Assign(posnam, 10, __text + 210136 /* "back" */, 4);
                 Assign(fixfrm, 32, bframe, bframe_len);
                 trgid = idback;
                 Assign(shape, 9, svbshp, 9);
             }
 
-            if (IsEqual(shape, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9))
+            if (IsEqual(shape, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9))
             {
                 //
                 // Fetch and check the radii.
@@ -1124,7 +1124,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                    _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                     return;
                 }
 
@@ -1133,26 +1133,26 @@ public unsafe partial class SpiceLib
                 //
                 if (i == 1)
                 {
-                    MOVED(radii, Arg(&_i1, 3), svfrad);
+                    MOVED(radii, Arg(&__i1, 3), svfrad);
 
                     //
                     // Select smallest and largest semi-axis lengths of body
                     // for later tests.
                     //
-                    MINAD(svfrad, Arg(&_i1, 3), svmnfr, &loc);
-                    MAXAD(svfrad, Arg(&_i1, 3), svmxfr, &loc);
+                    MINAD(svfrad, Arg(&__i1, 3), svmnfr, &loc);
+                    MAXAD(svfrad, Arg(&__i1, 3), svmxfr, &loc);
                 }
                 else
                 {
-                    MOVED(radii, Arg(&_i1, 3), svbrad);
+                    MOVED(radii, Arg(&__i1, 3), svbrad);
 
-                    MINAD(svbrad, Arg(&_i1, 3), svmnbr, &loc);
-                    MAXAD(svbrad, Arg(&_i1, 3), svmxbr, &loc);
+                    MINAD(svbrad, Arg(&__i1, 3), svmnbr, &loc);
+                    MAXAD(svbrad, Arg(&__i1, 3), svmxbr, &loc);
                 }
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                    _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                     return;
                 }
             }
@@ -1165,19 +1165,19 @@ public unsafe partial class SpiceLib
             //
             // Check body-fixed frame for extended targets.
             //
-            if ((IsEqual(shape, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(shape, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)))
+            if ((IsEqual(shape, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(shape, 9, __text + 41848 /* DSSHAP = "DSK" */, 3)))
             {
                 //
                 // The target is ellipsoidal or is modeled using DSK data;
                 // there must be a target body-fixed frame associated with
                 // this body.
                 //
-                if (IsEqual(fixfrm, 32, _text + 488 /* " " */, 1))
+                if (IsEqual(fixfrm, 32, __text + 488 /* " " */, 1))
                 {
-                    SETMSG(_text + 210144 /* "The # target shape is represented by an ellipsoid or by DSK data, but the associated body-fixed frame name is blank." */, 116);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, posnam, 10);
-                    SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                    _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                    SETMSG(__text + 210144 /* "The # target shape is represented by an ellipsoid or by DSK data, but the associated body-fixed frame name is blank." */, 116);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, posnam, 10);
+                    SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                    _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                     return;
                 }
                 else
@@ -1189,17 +1189,17 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                        _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                         return;
                     }
 
                     if (ffrmid == 0)
                     {
-                        SETMSG(_text + 210264 /* "The # target's body-fixed frame name # is not recognized." */, 57);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, posnam, 10);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, fixfrm, 32);
-                        SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                        _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                        SETMSG(__text + 210264 /* "The # target's body-fixed frame name # is not recognized." */, 57);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, posnam, 10);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, fixfrm, 32);
+                        SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                        _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                         return;
                     }
 
@@ -1211,7 +1211,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                        _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                         return;
                     }
 
@@ -1222,11 +1222,11 @@ public unsafe partial class SpiceLib
                         // expect to find the frame info. So control should
                         // never reach this point.
                         //
-                        SETMSG(_text + 210328 /* "Frame ID found for # body-fixed frame # but FRINFO couldn't find frame info." */, 76);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, posnam, 10);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, fixfrm, 32);
-                        SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                        SETMSG(__text + 210328 /* "Frame ID found for # body-fixed frame # but FRINFO couldn't find frame info." */, 76);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, posnam, 10);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, fixfrm, 32);
+                        SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                        _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                         return;
                     }
 
@@ -1236,13 +1236,13 @@ public unsafe partial class SpiceLib
                         // The body-fixed frame for the current target
                         // isn't actually centered on the body.
                         //
-                        SETMSG(_text + 210408 /* "Supposed body-fixed frame # for # target # is actually centered on body #." */, 74);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, fixfrm, 32);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, posnam, 10);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &trgid);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &center);
-                        SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-                        _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                        SETMSG(__text + 210408 /* "Supposed body-fixed frame # for # target # is actually centered on body #." */, 74);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, fixfrm, 32);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, posnam, 10);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &trgid);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &center);
+                        SIGERR(__text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
+                        _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                         return;
                     }
                 }
@@ -1255,7 +1255,7 @@ public unsafe partial class SpiceLib
             // Obtain radii of inner and outer bounding spheres for
             // DSK targets.
             //
-            if (IsEqual(shape, 9, _text + 41848 /* DSSHAP = "DSK" */, 3))
+            if (IsEqual(shape, 9, __text + 41848 /* DSSHAP = "DSK" */, 3))
             {
                 //
                 // Note that TRGID and FFRMID refer to the current
@@ -1265,7 +1265,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+                    _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
                     return;
                 }
 
@@ -1285,7 +1285,7 @@ public unsafe partial class SpiceLib
             // Initialize bounding radii and body-fixed frame
             // names for point targets.
             //
-            if (IsEqual(shape, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))
+            if (IsEqual(shape, 9, __text + 70240 /* PTSHAP = "POINT" */, 5))
             {
                 //
                 // Zero out radius values for this target; set the
@@ -1293,19 +1293,19 @@ public unsafe partial class SpiceLib
                 //
                 if (i == 1)
                 {
-                    CLEARD(Arg(&_i1, 3), svfrad);
+                    CLEARD(Arg(&__i1, 3), svfrad);
 
                     *svmnfr = 0.0;
                     *svmxfr = 0.0;
-                    Assign(svffrm, 32, _text + 488 /* " " */, 1);
+                    Assign(svffrm, 32, __text + 488 /* " " */, 1);
                 }
                 else
                 {
-                    CLEARD(Arg(&_i1, 3), svbrad);
+                    CLEARD(Arg(&__i1, 3), svbrad);
 
                     *svmnbr = 0.0;
                     *svmxbr = 0.0;
-                    Assign(svbfrm, 32, _text + 488 /* " " */, 1);
+                    Assign(svbfrm, 32, __text + 488 /* " " */, 1);
                 }
             }
 
@@ -1320,7 +1320,7 @@ public unsafe partial class SpiceLib
         // We've performed shape, and if applicable, frame and radii
         // checks for both targets.
         //
-        _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
+        _CHKOUT_core(__text + 208936 /* "ZZGFOCIN" */, 8);
         return;
     }
 
@@ -1328,14 +1328,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFOCIN_scoped(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
         // ZZGFOCIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFOCIN_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1354,65 +1354,65 @@ public unsafe partial class SpiceLib
     // What ZZGFOCST does, reached from its entry and from the cores of the project that call it.
     internal void _ZZGFOCST_core(double* time, int* ocstat)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int noocc = 0;
         const int total1 = -3;
         const int annlr1 = -2;
         const int partl1 = -1;
         const double alpha = 0.01;
         const double atol = 1E-12;
-        byte* _state = _state_ZZGFOCU;
-        if (_state == null)
+        byte* __state = _state_ZZGFOCU;
+        if (__state == null)
         {
-            _state = _load_ZZGFOCU();
+            __state = _load_ZZGFOCU();
         }
-        byte* svbfrm = _state + 0;
-        byte* svbmth = _state + 32;
-        byte* svbnam = _state + 536;
-        byte* svbshp = _state + 576;
-        byte* svcorr = _state + 585;
-        byte* svffrm = _state + 592;
-        byte* svfmth = _state + 624;
-        byte* svfnam = _state + 1128;
-        byte* svfshp = _state + 1168;
-        byte* svonam = _state + 1184;
-        byte* svtype = _state + 1225;
-        double* svorig = (double*)(_state + 1264);
-        double* svbrad = (double*)(_state + 1288);
-        double* svfrad = (double*)(_state + 1312);
-        double* svmnbr = (double*)(_state + 1336);
-        double* svmnfr = (double*)(_state + 1344);
-        double* svmxbr = (double*)(_state + 1352);
-        double* svmxfr = (double*)(_state + 1360);
-        int* svback = (int*)(_state + 1368);
-        int* svfrnt = (int*)(_state + 1372);
-        int* svobs = (int*)(_state + 1376);
-        int* ncalls = (int*)(_state + 1380);
-        byte* _locals = _region.Start + 3688;
+        byte* svbfrm = __state + 0;
+        byte* svbmth = __state + 32;
+        byte* svbnam = __state + 536;
+        byte* svbshp = __state + 576;
+        byte* svcorr = __state + 585;
+        byte* svffrm = __state + 592;
+        byte* svfmth = __state + 624;
+        byte* svfnam = __state + 1128;
+        byte* svfshp = __state + 1168;
+        byte* svonam = __state + 1184;
+        byte* svtype = __state + 1225;
+        double* svorig = (double*)(__state + 1264);
+        double* svbrad = (double*)(__state + 1288);
+        double* svfrad = (double*)(__state + 1312);
+        double* svmnbr = (double*)(__state + 1336);
+        double* svmnfr = (double*)(__state + 1344);
+        double* svmxbr = (double*)(__state + 1352);
+        double* svmxfr = (double*)(__state + 1360);
+        int* svback = (int*)(__state + 1368);
+        int* svfrnt = (int*)(__state + 1372);
+        int* svobs = (int*)(__state + 1376);
+        int* ncalls = (int*)(__state + 1380);
+        byte* __locals = _region.Start + 3688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[408];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[408];
+            __locals = __onStack;
         }
-        double* bckfrt = (double*)_locals;
-        double* bckobs = (double*)(_locals + 24);
-        double* bckpos = (double*)(_locals + 48);
+        double* bckfrt = (double*)__locals;
+        double* bckobs = (double*)(__locals + 24);
+        double* bckpos = (double*)(__locals + 48);
         double bdist = 0;
-        double* bsmaxs = (double*)(_locals + 72);
+        double* bsmaxs = (double*)(__locals + 72);
         double etbcor = 0;
         double etfcor = 0;
         double fdist = 0;
-        double* frtbck = (double*)(_locals + 144);
-        double* frtobs = (double*)(_locals + 168);
-        double* frtpos = (double*)(_locals + 192);
-        double* fsmaxs = (double*)(_locals + 216);
+        double* frtbck = (double*)(__locals + 144);
+        double* frtobs = (double*)(__locals + 168);
+        double* frtpos = (double*)(__locals + 192);
+        double* fsmaxs = (double*)(__locals + 216);
         double ltback = 0;
         double ltfrnt = 0;
         double maxang = 0;
         double minang = 0;
-        double* mtemp = (double*)(_locals + 288);
-        double* spoint = (double*)(_locals + 360);
-        double* srfvec = (double*)(_locals + 384);
+        double* mtemp = (double*)(__locals + 288);
+        double* spoint = (double*)(__locals + 360);
+        double* srfvec = (double*)(__locals + 384);
         double srad = 0;
         double t2sep = 0;
         double tdist = 0;
@@ -1422,8 +1422,8 @@ public unsafe partial class SpiceLib
         int occode = 0;
         int found = 0;
         int pntocc = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         // $ Abstract
         //
@@ -1585,7 +1585,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 210488 /* "ZZGFOCST" */, 8);
+        _CHKIN_core(__text + 210488 /* "ZZGFOCST" */, 8);
 
         //
         // Initialize the state output.
@@ -1596,13 +1596,13 @@ public unsafe partial class SpiceLib
         // Get the apparent positions of FRONT and BACK as seen from the
         // observer.
         //
-        SPKEZP(svfrnt, time, _text + 2944 /* "J2000" */, 5, svcorr, 5, svobs, frtpos, &ltfrnt);
+        SPKEZP(svfrnt, time, __text + 2944 /* "J2000" */, 5, svcorr, 5, svobs, frtpos, &ltfrnt);
 
-        SPKEZP(svback, time, _text + 2944 /* "J2000" */, 5, svcorr, 5, svobs, bckpos, &ltback);
+        SPKEZP(svback, time, __text + 2944 /* "J2000" */, 5, svcorr, 5, svobs, bckpos, &ltback);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+            _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
             return;
         }
 
@@ -1610,7 +1610,7 @@ public unsafe partial class SpiceLib
         // Handle the cases of one and two extended targets
         // separately.
         //
-        if ((IsEqual(svbshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(svfshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)))
+        if ((IsEqual(svbshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(svfshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)))
         {
             //
             // The caller has selected a test for a partial, annular or full
@@ -1621,11 +1621,11 @@ public unsafe partial class SpiceLib
             //
             _ZZCOREPC_core(svcorr, 5, time, &ltback, &etbcor);
 
-            PXFORM(svbfrm, 32, _text + 2944 /* "J2000" */, 5, &etbcor, mtemp);
+            PXFORM(svbfrm, 32, __text + 2944 /* "J2000" */, 5, &etbcor, mtemp);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                 return;
             }
 
@@ -1639,11 +1639,11 @@ public unsafe partial class SpiceLib
             }
 
             _ZZCOREPC_core(svcorr, 5, time, &ltfrnt, &etfcor);
-            PXFORM(svffrm, 32, _text + 2944 /* "J2000" */, 5, &etfcor, mtemp);
+            PXFORM(svffrm, 32, __text + 2944 /* "J2000" */, 5, &etfcor, mtemp);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                 return;
             }
 
@@ -1664,7 +1664,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                 return;
             }
 
@@ -1675,7 +1675,7 @@ public unsafe partial class SpiceLib
                 //
                 *ocstat = 0;
             }
-            else if ((IsEqual(svtype, 7, _text + 86504 /* ANY = "ANY" */, 3)) && (occode < 0))
+            else if ((IsEqual(svtype, 7, __text + 86504 /* ANY = "ANY" */, 3)) && (occode < 0))
             {
                 //
                 // The "of" body (target 1) is at least partially occulted by
@@ -1683,7 +1683,7 @@ public unsafe partial class SpiceLib
                 //
                 *ocstat = 1;
             }
-            else if ((IsEqual(svtype, 7, _text + 86376 /* FULL = "FULL" */, 4)) && (occode == total1))
+            else if ((IsEqual(svtype, 7, __text + 86376 /* FULL = "FULL" */, 4)) && (occode == total1))
             {
                 //
                 // The BACK body is in total occultation.
@@ -1691,14 +1691,14 @@ public unsafe partial class SpiceLib
 
                 *ocstat = 1;
             }
-            else if ((IsEqual(svtype, 7, _text + 86368 /* ANNULR = "ANNULAR" */, 7)) && (occode == annlr1))
+            else if ((IsEqual(svtype, 7, __text + 86368 /* ANNULR = "ANNULAR" */, 7)) && (occode == annlr1))
             {
                 //
                 // The  BACK body is in annular occultation.
                 //
                 *ocstat = 1;
             }
-            else if ((IsEqual(svtype, 7, _text + 86360 /* PARTL = "PARTIAL" */, 7)) && (occode == partl1))
+            else if ((IsEqual(svtype, 7, __text + 86360 /* PARTL = "PARTIAL" */, 7)) && (occode == partl1))
             {
                 //
                 // The BACK body is partially occulted.
@@ -1713,10 +1713,10 @@ public unsafe partial class SpiceLib
                 *ocstat = 0;
             }
 
-            _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+            _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
             return;
         }
-        else if (((IsEqual(svfshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svfshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)) && (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9))) || ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3))))
+        else if (((IsEqual(svfshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svfshp, 9, __text + 41848 /* DSSHAP = "DSK" */, 3)) && (IsEqual(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svfshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, __text + 1320 /* EDSHAP = "ELLIPSOID" */, 9))) || ((IsEqual(svfshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, __text + 41848 /* DSSHAP = "DSK" */, 3))))
         {
             //
             // One of the targets is modeled as a point; the other is
@@ -1728,7 +1728,7 @@ public unsafe partial class SpiceLib
             // We'll set the logical flag PNTOCC to .TRUE. to indicate a
             // point occultation.
             //
-            pntocc = IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5) ? 1 : 0;
+            pntocc = IsEqual(svbshp, 9, __text + 70240 /* PTSHAP = "POINT" */, 5) ? 1 : 0;
 
             //
             // We're going to start out by doing some error checking.
@@ -1759,23 +1759,23 @@ public unsafe partial class SpiceLib
                     // The observer is INSIDE the front target. We
                     // treat this as an error.
                     //
-                    SETMSG(_text + 210504 /* "Observer is inside front target body." */, 37);
-                    SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    SETMSG(__text + 210504 /* "Observer is inside front target body." */, 37);
+                    SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
                 else if (bdist == 0.0)
                 {
-                    SETMSG(_text + 210568 /* "Back target coincides with observer." */, 36);
-                    SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    SETMSG(__text + 210568 /* "Back target coincides with observer." */, 36);
+                    SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
                 else if (VNORM(bckfrt) <= *svmnfr)
                 {
-                    SETMSG(_text + 210608 /* "BACK target is inside FRONT target." */, 35);
-                    SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    SETMSG(__text + 210608 /* "BACK target is inside FRONT target." */, 35);
+                    SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
             }
@@ -1790,23 +1790,23 @@ public unsafe partial class SpiceLib
                     // The observer is INSIDE the back target. We
                     // treat this as an error.
                     //
-                    SETMSG(_text + 210648 /* "Observer is inside back target body." */, 36);
-                    SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    SETMSG(__text + 210648 /* "Observer is inside back target body." */, 36);
+                    SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
                 else if (fdist == 0.0)
                 {
-                    SETMSG(_text + 210688 /* "Front target coincides with observer." */, 37);
-                    SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    SETMSG(__text + 210688 /* "Front target coincides with observer." */, 37);
+                    SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
                 else if (VNORM(bckfrt) <= *svmnbr)
                 {
-                    SETMSG(_text + 210728 /* "FRONT target is inside BACK target." */, 35);
-                    SIGERR(_text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    SETMSG(__text + 210728 /* "FRONT target is inside BACK target." */, 35);
+                    SIGERR(__text + 210544 /* "SPICE(NOTDISJOINT)" */, 18);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
             }
@@ -1854,11 +1854,11 @@ public unsafe partial class SpiceLib
 
             if (srad < tdist)
             {
-                maxang = DASINE(Arg(&_d1, srad / tdist), Arg(&_d2, atol));
+                maxang = DASINE(Arg(&__d1, srad / tdist), Arg(&__d2, atol));
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
 
@@ -1869,7 +1869,7 @@ public unsafe partial class SpiceLib
                     //
                     *ocstat = 0;
 
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
             }
@@ -1888,16 +1888,16 @@ public unsafe partial class SpiceLib
             //
             if (pntocc != 0)
             {
-                minang = DASINE(Arg(&_d1, (1 - alpha) * *svmnfr / fdist), Arg(&_d2, atol));
+                minang = DASINE(Arg(&__d1, (1 - alpha) * *svmnfr / fdist), Arg(&__d2, atol));
             }
             else
             {
-                minang = DASINE(Arg(&_d1, (1 - alpha) * *svmnbr / bdist), Arg(&_d2, atol));
+                minang = DASINE(Arg(&__d1, (1 - alpha) * *svmnbr / bdist), Arg(&__d2, atol));
             }
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                 return;
             }
 
@@ -1963,7 +1963,7 @@ public unsafe partial class SpiceLib
                 //
                 // OCSTAT has been set.
                 //
-                _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                 return;
             }
 
@@ -1980,11 +1980,11 @@ public unsafe partial class SpiceLib
                 //
                 *ncalls = *ncalls + 1;
 
-                _SINCPT_core(svfmth, 500, svfnam, 36, time, svffrm, 32, svcorr, 5, svonam, 36, _text + 2944 /* "J2000" */, 5, bckpos, spoint, &trgepc, srfvec, &found);
+                _SINCPT_core(svfmth, 500, svfnam, 36, time, svffrm, 32, svcorr, 5, svonam, 36, __text + 2944 /* "J2000" */, 5, bckpos, spoint, &trgepc, srfvec, &found);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
 
@@ -2012,11 +2012,11 @@ public unsafe partial class SpiceLib
                 //
                 // The back body is the extended one.
                 //
-                _SINCPT_core(svbmth, 500, svbnam, 36, time, svbfrm, 32, svcorr, 5, svonam, 36, _text + 2944 /* "J2000" */, 5, frtpos, spoint, &trgepc, srfvec, &found);
+                _SINCPT_core(svbmth, 500, svbnam, 36, time, svbfrm, 32, svcorr, 5, svonam, 36, __text + 2944 /* "J2000" */, 5, frtpos, spoint, &trgepc, srfvec, &found);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+                    _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
                     return;
                 }
 
@@ -2048,15 +2048,15 @@ public unsafe partial class SpiceLib
             // been caught at initialization time, but make this check for
             // safety.
             //
-            SETMSG(_text + 210768 /* "The combination of shapes of front and back targets is not supported: front shape = #; back shape = #." */, 102);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svfshp, 9);
-            _ERRCH_core(_text + 992 /* "#" */, 1, svbshp, 9);
-            SIGERR(_text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
-            _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+            SETMSG(__text + 210768 /* "The combination of shapes of front and back targets is not supported: front shape = #; back shape = #." */, 102);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svfshp, 9);
+            _ERRCH_core(__text + 992 /* "#" */, 1, svbshp, 9);
+            SIGERR(__text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
+            _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
+        _CHKOUT_core(__text + 210488 /* "ZZGFOCST" */, 8);
         return;
     }
 
@@ -2064,14 +2064,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFOCST_scoped(double* time, int* ocstat)
     {
         // ZZGFOCST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFOCST_core(time, ocstat);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

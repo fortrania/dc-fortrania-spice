@@ -153,12 +153,12 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double et = 0;
         double step = 0;
         double xstep = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
 
         //
         // Saved variables
@@ -171,7 +171,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 231744 /* "F_GFSTEP" */, 8);
+        _TestUtil.TOPEN(__text + 231744 /* "F_GFSTEP" */, 8);
 
         // *********************************************************************
         // *
@@ -192,7 +192,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 231760 /* "Set zero step." */, 14);
+        _TestUtil.TCASE(__text + 231760 /* "Set zero step." */, 14);
 
         //
         // Give ET an initial value.
@@ -204,43 +204,43 @@ public unsafe partial class TSpiceMain
         //
         xstep = 300.0;
         _SpiceLib.GFSSTP(&xstep);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.GFSSTP(Arg(&_d1, 0.0));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _SpiceLib.GFSSTP(Arg(&__d1, 0.0));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
 
         //
         // Retrieve step.
         //
         _SpiceLib.GFSTEP(&et, &step);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 231776 /* "STEP" */, 4, &step, _text + 1192 /* "=" */, 1, &xstep, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 231776 /* "STEP" */, 4, &step, __text + 1192 /* "=" */, 1, &xstep, Arg(&__d1, 0.0), ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 231784 /* "Set negative step." */, 18);
+        _TestUtil.TCASE(__text + 231784 /* "Set negative step." */, 18);
 
         //
         // Set initial, valid step value.
         //
         xstep = 300.0;
         _SpiceLib.GFSSTP(&xstep);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.GFSSTP(Arg(&_d1, -1.0));
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _SpiceLib.GFSSTP(Arg(&__d1, -1.0));
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
 
         //
         // Retrieve step.
         //
         _SpiceLib.GFSTEP(&et, &step);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 231776 /* "STEP" */, 4, &step, _text + 1192 /* "=" */, 1, &xstep, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 231776 /* "STEP" */, 4, &step, __text + 1192 /* "=" */, 1, &xstep, Arg(&__d1, 0.0), ok);
 
         // *********************************************************************
         // *
@@ -251,7 +251,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 231808 /* "Make sure positive step sizes are accepted and saved." */, 53);
+        _TestUtil.TCASE(__text + 231808 /* "Make sure positive step sizes are accepted and saved." */, 53);
 
         //
         // ET should be ignored. Use an unusual value of ET.
@@ -261,25 +261,25 @@ public unsafe partial class TSpiceMain
         xstep = 1.0;
 
         _SpiceLib.GFSSTP(&xstep);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.GFSTEP(&et, &step);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 231864 /* "STEP (1)" */, 8, &step, _text + 1192 /* "=" */, 1, &xstep, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 231864 /* "STEP (1)" */, 8, &step, __text + 1192 /* "=" */, 1, &xstep, Arg(&__d1, 0.0), ok);
 
         et = -(_SpiceLib.DPMAX() / 2);
         xstep = _SpiceLib.DPMAX();
 
         _SpiceLib.GFSSTP(&xstep);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.GFSTEP(&et, &step);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 231880 /* "STEP (DPMAX())" */, 14, &step, _text + 1192 /* "=" */, 1, &xstep, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 231880 /* "STEP (DPMAX())" */, 14, &step, __text + 1192 /* "=" */, 1, &xstep, Arg(&__d1, 0.0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

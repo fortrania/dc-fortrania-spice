@@ -235,21 +235,21 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsiz = 25;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[416];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[416];
+            __locals = __onStack;
         }
-        double* coeffs = (double*)_locals;
+        double* coeffs = (double*)__locals;
         double left = 0;
         double right = 0;
-        double* work = (double*)(_locals + 200);
-        double* x2s = (double*)(_locals + 400);
+        double* work = (double*)(__locals + 200);
+        double* x2s = (double*)(__locals + 400);
         int degp = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
         double delta_value = *delta;
@@ -259,18 +259,18 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 54200 /* "T_DCHEB" */, 7);
+        _SpiceLib.CHKIN(__text + 54200 /* "T_DCHEB" */, 7);
 
         //
         // Check NTERMS.
         //
         if ((*nterms < 1) || (*nterms > maxsiz))
         {
-            _SpiceLib.SETMSG(_text + 54208 /* "NTERMS must be in the range 1:# but was #." */, 42);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxsiz));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nterms);
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 54200 /* "T_DCHEB" */, 7);
+            _SpiceLib.SETMSG(__text + 54208 /* "NTERMS must be in the range 1:# but was #." */, 42);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxsiz));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nterms);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 54200 /* "T_DCHEB" */, 7);
             return;
         }
 
@@ -279,12 +279,12 @@ public unsafe partial class TestUtil
         //
         if ((nrtain_value < 1) || (nrtain_value > *nterms))
         {
-            _SpiceLib.SETMSG(_text + 54256 /* "NRTAIN must be in the range 1:# but was #." */, 42);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nterms);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nrtain);
+            _SpiceLib.SETMSG(__text + 54256 /* "NRTAIN must be in the range 1:# but was #." */, 42);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nterms);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nrtain);
             nrtain_value = *nrtain;
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 54200 /* "T_DCHEB" */, 7);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 54200 /* "T_DCHEB" */, 7);
             return;
         }
 
@@ -293,11 +293,11 @@ public unsafe partial class TestUtil
         //
         if (delta_value <= 0.0)
         {
-            _SpiceLib.SETMSG(_text + 54304 /* "DELTA must be positive but was #." */, 33);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, delta);
+            _SpiceLib.SETMSG(__text + 54304 /* "DELTA must be positive but was #." */, 33);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, delta);
             delta_value = *delta;
-            _SpiceLib.SIGERR(_text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 54200 /* "T_DCHEB" */, 7);
+            _SpiceLib.SIGERR(__text + 6784 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 54200 /* "T_DCHEB" */, 7);
             return;
         }
 
@@ -321,7 +321,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 54200 /* "T_DCHEB" */, 7);
+            _SpiceLib.CHKOUT(__text + 54200 /* "T_DCHEB" */, 7);
             return;
         }
 
@@ -332,7 +332,7 @@ public unsafe partial class TestUtil
         _SpiceLib.CHBINT(coeffs, &degp, x2s, x, f, df);
         x_value = *x;
 
-        _SpiceLib.CHKOUT(_text + 54200 /* "T_DCHEB" */, 7);
+        _SpiceLib.CHKOUT(__text + 54200 /* "T_DCHEB" */, 7);
         return;
     }
 
@@ -340,14 +340,14 @@ public unsafe partial class TestUtil
     private void _T_DCHEB_scoped(void* func, object func_target, double* x, double* delta, int* nterms, int* nrtain, double* f, double* df)
     {
         // T_DCHEB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_DCHEB_core(func, func_target, x, delta, nterms, nrtain, f, df);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

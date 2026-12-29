@@ -33,15 +33,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ROTATE()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        int* indexs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        int* indexs = (int*)(__state + 0);
         indexs[0] = 3;
         indexs[1] = 1;
         indexs[2] = 2;
         indexs[3] = 3;
         indexs[4] = 1;
-        _state_ROTATE = _state;
-        return _state;
+        _state_ROTATE = __state;
+        return __state;
     }
 
     // $Procedure ROTATE ( Generate a rotation matrix )
@@ -221,12 +221,12 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _state = _state_ROTATE;
-        if (_state == null)
+        byte* __state = _state_ROTATE;
+        if (__state == null)
         {
-            _state = _load_ROTATE();
+            __state = _load_ROTATE();
         }
-        int* indexs = (int*)(_state + 0);
+        int* indexs = (int*)(__state + 0);
         double s = 0;
         double c = 0;
         int temp = 0;

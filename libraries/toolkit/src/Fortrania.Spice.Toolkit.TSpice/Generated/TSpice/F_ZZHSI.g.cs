@@ -164,30 +164,30 @@ public unsafe partial class TSpiceMain
         // INTEGER               SEED
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nperm = 692;
         const int hashsz = 5003;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2768];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2768];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3792;
+        byte* __large = _region.Start + 3792;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[165048];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[165048];
+            __large = __largeOnStack;
         }
-        int* hedlst = (int*)_large;
-        int* collst = (int*)(_large + 20012);
-        int* items = (int*)(_large + 40048);
+        int* hedlst = (int*)__large;
+        int* collst = (int*)(__large + 20012);
+        int* items = (int*)(__large + 40048);
         int itemat = 0;
         int @new = 0;
-        int* titems = (int*)(_large + 60060);
-        int* ids = (int*)(_large + 80072);
-        int* pids = (int*)(_large + 100084);
-        int* hshval = (int*)(_large + 120096);
+        int* titems = (int*)(__large + 60060);
+        int* ids = (int*)(__large + 80072);
+        int* pids = (int*)(__large + 100084);
+        int* hshval = (int*)(__large + 120096);
         int expusd = 0;
         int expfre = 0;
         int i = 0;
@@ -195,11 +195,11 @@ public unsafe partial class TSpiceMain
         int k = 0;
         int hint = 0;
         int avail = 0;
-        int* bltcod = (int*)_locals;
-        byte* bltnam = _large + 140132;
+        int* bltcod = (int*)__locals;
+        byte* bltnam = __large + 140132;
         int report = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Set timing reporting. Set to .FALSE. to suppress screen output.
@@ -210,7 +210,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 530768 /* "F_ZZHSI" */, 7);
+        _TestUtil.TOPEN(__text + 530768 /* "F_ZZHSI" */, 7);
 
         //
         // Initialize items and IDs - random values.
@@ -326,10 +326,10 @@ public unsafe partial class TSpiceMain
         // a set to get the expected numbers of occupied and free head
         // nodes.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, hashsz), hshval);
+        _SpiceLib.SSIZEI(Arg(&__i1, hashsz), hshval);
         for (i = 1; i <= hashsz; i += 1)
         {
-            j = _SpiceLib.ZZHASHI(&titems[i - 1], Arg(&_i1, hashsz));
+            j = _SpiceLib.ZZHASHI(&titems[i - 1], Arg(&__i1, hashsz));
             _SpiceLib.INSRTI(&j, hshval);
         }
 
@@ -339,32 +339,32 @@ public unsafe partial class TSpiceMain
         //
         // Initialize hash.
         //
-        _TestUtil.TCASE(_text + 529992 /* "Initialize hash." */, 16);
+        _TestUtil.TCASE(__text + 529992 /* "Initialize hash." */, 16);
 
-        _SpiceLib.ZZHSIINI(Arg(&_i1, hashsz), hedlst, collst);
+        _SpiceLib.ZZHSIINI(Arg(&__i1, hashsz), hedlst, collst);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &collst[5], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &collst[5], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         for (i = 1; i <= hashsz; i += 1)
         {
-            _TestUtil._CHCKSI_core(_text + 530016 /* "HEDLST(I)" */, 9, &hedlst[i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530016 /* "HEDLST(I)" */, 9, &hedlst[i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
         // Populate hash.
         //
-        _TestUtil.TCASE(_text + 530032 /* "Populate hash." */, 14);
+        _TestUtil.TCASE(__text + 530032 /* "Populate hash." */, 14);
 
         for (i = 1; i <= hashsz; i += 1)
         {
             _SpiceLib.ZZHSIADD(hedlst, collst, items, &titems[i - 1], &itemat, &@new);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 115064 /* "NEW" */, 3, &@new, Arg(&_i1, 1), ok);
-            _TestUtil._CHCKSI_core(_text + 530048 /* "ITEMAT" */, 6, &itemat, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 530056 /* "ITEMS(ITEMAT)" */, 13, &items[itemat - 1], _text + 1192 /* "=" */, 1, &titems[i - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, i + 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 115064 /* "NEW" */, 3, &@new, Arg(&__i1, 1), ok);
+            _TestUtil._CHCKSI_core(__text + 530048 /* "ITEMAT" */, 6, &itemat, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530056 /* "ITEMS(ITEMAT)" */, 13, &items[itemat - 1], __text + 1192 /* "=" */, 1, &titems[i - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, i + 1), Arg(&__i2, 0), ok);
 
             if (itemat == i)
             {
@@ -372,33 +372,33 @@ public unsafe partial class TSpiceMain
             }
 
             _SpiceLib.ZZHSIAVL(collst, &avail);
-            _TestUtil._CHCKSI_core(_text + 530072 /* "AVAIL" */, 5, &avail, _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz - i), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530072 /* "AVAIL" */, 5, &avail, __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz - i), Arg(&__i2, 0), ok);
         }
 
         //
         // Get information about hash.
         //
-        _TestUtil.TCASE(_text + 530080 /* "Get info about the hash." */, 24);
+        _TestUtil.TCASE(__text + 530080 /* "Get info about the hash." */, 24);
 
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 530112 /* "HASH SIZE" */, 9, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 530112 /* "HASH SIZE" */, 9, &i, _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 530112 /* "HASH SIZE" */, 9, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 530112 /* "HASH SIZE" */, 9, &i, __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 530128 /* "USED HEADNODE COUNT" */, 19, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 530128 /* "USED HEADNODE COUNT" */, 19, &i, _text + 1192 /* "=" */, 1, &expusd, Arg(&_i1, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 530128 /* "USED HEADNODE COUNT" */, 19, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 530128 /* "USED HEADNODE COUNT" */, 19, &i, __text + 1192 /* "=" */, 1, &expusd, Arg(&__i1, 0), ok);
 
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 530152 /* "UNUSED HEADNODE COUNT" */, 21, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 530152 /* "UNUSED HEADNODE COUNT" */, 21, &i, _text + 1192 /* "=" */, 1, &expfre, Arg(&_i1, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 530152 /* "UNUSED HEADNODE COUNT" */, 21, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 530152 /* "UNUSED HEADNODE COUNT" */, 21, &i, __text + 1192 /* "=" */, 1, &expfre, Arg(&__i1, 0), ok);
 
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 530176 /* "USED ITEM COUNT" */, 15, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 530176 /* "USED ITEM COUNT" */, 15, &i, _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 530176 /* "USED ITEM COUNT" */, 15, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 530176 /* "USED ITEM COUNT" */, 15, &i, __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 530192 /* "UNUSED ITEM COUNT" */, 17, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 530192 /* "UNUSED ITEM COUNT" */, 17, &i, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 530192 /* "UNUSED ITEM COUNT" */, 17, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 530192 /* "UNUSED ITEM COUNT" */, 17, &i, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Note that the expected value in the LONGEST LIST SIZE check below
@@ -407,62 +407,62 @@ public unsafe partial class TSpiceMain
         // result in a different expected value. If it does, it's not an
         // error but it means that this check must be updated.
         //
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 530216 /* "LONGEST LIST SIZE" */, 17, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 530216 /* "LONGEST LIST SIZE" */, 17, &i, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 530216 /* "LONGEST LIST SIZE" */, 17, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 530216 /* "LONGEST LIST SIZE" */, 17, &i, __text + 1192 /* "=" */, 1, Arg(&__i1, 4), Arg(&__i2, 0), ok);
 
-        _SpiceLib.ZZHSIINF(hedlst, collst, items, _text + 1816 /* "Hakuna-Matata!" */, 14, &i);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 530240 /* "SPICE(ITEMNOTRECOGNIZED)" */, 24, ok);
-        _TestUtil._CHCKSI_core(_text + 1072 /* " " */, 1, &i, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _SpiceLib.ZZHSIINF(hedlst, collst, items, __text + 1816 /* "Hakuna-Matata!" */, 14, &i);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 530240 /* "SPICE(ITEMNOTRECOGNIZED)" */, 24, ok);
+        _TestUtil._CHCKSI_core(__text + 1072 /* " " */, 1, &i, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Add the same items again.
         //
-        _TestUtil.TCASE(_text + 530272 /* "Add the same items again." */, 25);
+        _TestUtil.TCASE(__text + 530272 /* "Add the same items again." */, 25);
 
         for (i = hashsz; i >= 1; i -= 1)
         {
             _SpiceLib.ZZHSIADD(hedlst, collst, items, &titems[i - 1], &itemat, &@new);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 115064 /* "NEW" */, 3, &@new, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 530048 /* "ITEMAT" */, 6, &itemat, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 530056 /* "ITEMS(ITEMAT)" */, 13, &items[itemat - 1], _text + 1192 /* "=" */, 1, &titems[i - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz + 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 115064 /* "NEW" */, 3, &@new, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530048 /* "ITEMAT" */, 6, &itemat, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530056 /* "ITEMS(ITEMAT)" */, 13, &items[itemat - 1], __text + 1192 /* "=" */, 1, &titems[i - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz + 1), Arg(&__i2, 0), ok);
 
             if (itemat == i)
             {
-                _TestUtil._CHCKSI_core(_text + 530304 /* "PIDS(ITEMAT)" */, 12, &pids[itemat - 1], _text + 1192 /* "=" */, 1, &ids[i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 530304 /* "PIDS(ITEMAT)" */, 12, &pids[itemat - 1], __text + 1192 /* "=" */, 1, &ids[i - 1], Arg(&__i1, 0), ok);
             }
 
             _SpiceLib.ZZHSIAVL(collst, &avail);
-            _TestUtil._CHCKSI_core(_text + 530072 /* "AVAIL" */, 5, &avail, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530072 /* "AVAIL" */, 5, &avail, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
         // Check that items are in the hash.
         //
-        _TestUtil.TCASE(_text + 530320 /* "Check that items are in the hash." */, 33);
+        _TestUtil.TCASE(__text + 530320 /* "Check that items are in the hash." */, 33);
 
         for (i = hashsz; i >= 1; i -= 1)
         {
             _SpiceLib.ZZHSICHK(hedlst, collst, items, &titems[i - 1], &itemat);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 530048 /* "ITEMAT" */, 6, &itemat, _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 530056 /* "ITEMS(ITEMAT)" */, 13, &items[itemat - 1], _text + 1192 /* "=" */, 1, &titems[i - 1], Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz + 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 530048 /* "ITEMAT" */, 6, &itemat, __text + 1192 /* "=" */, 1, &i, Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530056 /* "ITEMS(ITEMAT)" */, 13, &items[itemat - 1], __text + 1192 /* "=" */, 1, &titems[i - 1], Arg(&__i1, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz + 1), Arg(&__i2, 0), ok);
 
             if (itemat == i)
             {
-                _TestUtil._CHCKSI_core(_text + 530304 /* "PIDS(ITEMAT)" */, 12, &pids[itemat - 1], _text + 1192 /* "=" */, 1, &ids[i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 530304 /* "PIDS(ITEMAT)" */, 12, &pids[itemat - 1], __text + 1192 /* "=" */, 1, &ids[i - 1], Arg(&__i1, 0), ok);
             }
         }
 
         //
         // Check that non-hashed items are not in the hash.
         //
-        _TestUtil.TCASE(_text + 530360 /* "Check that other items are not in the hash." */, 43);
+        _TestUtil.TCASE(__text + 530360 /* "Check that other items are not in the hash." */, 43);
 
         for (i = hashsz; i >= 1; i -= 1)
         {
@@ -470,94 +470,94 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.ZZHSICHK(hedlst, collst, items, &hint, &itemat);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 530048 /* "ITEMAT" */, 6, &itemat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 530048 /* "ITEMAT" */, 6, &itemat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
         // Exception: try to add one more item to the hash.
         //
-        _TestUtil.TCASE(_text + 530408 /* "Exception: hash overflow." */, 25);
+        _TestUtil.TCASE(__text + 530408 /* "Exception: hash overflow." */, 25);
 
         _SpiceLib.ZZHSIADD(hedlst, collst, items, &hint, &itemat, &@new);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 530440 /* "SPICE(HASHISFULL)" */, 17, ok);
-        _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz + 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 530048 /* "ITEMAT" */, 6, &itemat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 530440 /* "SPICE(HASHISFULL)" */, 17, ok);
+        _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz + 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 530048 /* "ITEMAT" */, 6, &itemat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // Exception: reset hash with negative count.
         //
-        _TestUtil.TCASE(_text + 530464 /* "Exception: reset with non-positive size." */, 40);
+        _TestUtil.TCASE(__text + 530464 /* "Exception: reset with non-positive size." */, 40);
 
-        _SpiceLib.ZZHSIINI(Arg(&_i1, -1), hedlst, collst);
+        _SpiceLib.ZZHSIINI(Arg(&__i1, -1), hedlst, collst);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &collst[5], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz + 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 1696 /* "SPICE(INVALIDDIVISOR)" */, 21, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &collst[5], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz + 1), Arg(&__i2, 0), ok);
 
         //
         // Reset hash.
         //
-        _TestUtil.TCASE(_text + 530512 /* "Reset hash." */, 11);
+        _TestUtil.TCASE(__text + 530512 /* "Reset hash." */, 11);
 
-        _SpiceLib.ZZHSIINI(Arg(&_i1, hashsz - 1), hedlst, collst);
+        _SpiceLib.ZZHSIINI(Arg(&__i1, hashsz - 1), hedlst, collst);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 325440 /* "SIZE" */, 4, &collst[5], _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz - 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 127952 /* "FIRST" */, 5, &collst[4], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 325440 /* "SIZE" */, 4, &collst[5], __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz - 1), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 127952 /* "FIRST" */, 5, &collst[4], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         for (i = 1; i <= hashsz - 1; i += 1)
         {
-            _TestUtil._CHCKSI_core(_text + 530016 /* "HEDLST(I)" */, 9, &hedlst[i - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(__text + 530016 /* "HEDLST(I)" */, 9, &hedlst[i - 1], __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         _SpiceLib.ZZHSIAVL(collst, &avail);
-        _TestUtil._CHCKSI_core(_text + 530072 /* "AVAIL" */, 5, &avail, _text + 1192 /* "=" */, 1, Arg(&_i1, hashsz - 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 530072 /* "AVAIL" */, 5, &avail, __text + 1192 /* "=" */, 1, Arg(&__i1, hashsz - 1), Arg(&__i2, 0), ok);
 
         //
         // Check that items are not in the empty hash.
         //
-        _TestUtil.TCASE(_text + 530528 /* "Check that items are not in empty hash." */, 39);
+        _TestUtil.TCASE(__text + 530528 /* "Check that items are not in empty hash." */, 39);
 
         for (i = 1; i <= hashsz; i += 1)
         {
             _SpiceLib.ZZHSICHK(hedlst, collst, items, &titems[i - 1], &itemat);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSI_core(_text + 530048 /* "ITEMAT" */, 6, &itemat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSI_core(__text + 530048 /* "ITEMAT" */, 6, &itemat, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         }
 
         //
         // Timing test.
         //
-        _TestUtil.TCASE(_text + 530568 /* "Timing test." */, 12);
+        _TestUtil.TCASE(__text + 530568 /* "Timing test." */, 12);
 
-        _T_ELAPSD_core(Arg(&_i1, 0), _text + 116232 /* "no report on first call" */, 23, _text + 116256 /* "total" */, 5);
+        _T_ELAPSD_core(Arg(&__i1, 0), __text + 116232 /* "no report on first call" */, 23, __text + 116256 /* "total" */, 5);
 
-        _SpiceLib.ZZHSIINI(Arg(&_i1, hashsz), hedlst, collst);
+        _SpiceLib.ZZHSIINI(Arg(&__i1, hashsz), hedlst, collst);
 
-        _T_ELAPSD_core(&report, _text + 530584 /* "initializing hash" */, 17, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530584 /* "initializing hash" */, 17, __text + 116320 /* "running" */, 7);
 
         for (i = 1; i <= hashsz; i += 1)
         {
             _SpiceLib.ZZHSIADD(hedlst, collst, items, &titems[i - 1], &itemat, &@new);
         }
 
-        _T_ELAPSD_core(&report, _text + 530608 /* "populating hash" */, 15, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530608 /* "populating hash" */, 15, __text + 116320 /* "running" */, 7);
 
         for (i = hashsz; i >= 1; i -= 1)
         {
             _SpiceLib.ZZHSIADD(hedlst, collst, items, &titems[i - 1], &itemat, &@new);
         }
 
-        _T_ELAPSD_core(&report, _text + 530624 /* "adding same items to hash" */, 25, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530624 /* "adding same items to hash" */, 25, __text + 116320 /* "running" */, 7);
 
         for (i = hashsz; i >= 1; i -= 1)
         {
             _SpiceLib.ZZHSICHK(hedlst, collst, items, &titems[i - 1], &itemat);
         }
 
-        _T_ELAPSD_core(&report, _text + 530656 /* "checking presence in hash" */, 25, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530656 /* "checking presence in hash" */, 25, __text + 116320 /* "running" */, 7);
 
         for (i = hashsz; i >= 1; i -= 1)
         {
@@ -565,18 +565,18 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ZZHSICHK(hedlst, collst, items, &hint, &itemat);
         }
 
-        _T_ELAPSD_core(&report, _text + 530688 /* "checking items not in hash" */, 26, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530688 /* "checking items not in hash" */, 26, __text + 116320 /* "running" */, 7);
 
-        _SpiceLib.ZZHSIINI(Arg(&_i1, hashsz - 1), hedlst, collst);
+        _SpiceLib.ZZHSIINI(Arg(&__i1, hashsz - 1), hedlst, collst);
 
-        _T_ELAPSD_core(&report, _text + 530720 /* "resetting hash" */, 14, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530720 /* "resetting hash" */, 14, __text + 116320 /* "running" */, 7);
 
         for (i = 1; i <= hashsz; i += 1)
         {
             _SpiceLib.ZZHSICHK(hedlst, collst, items, &titems[i - 1], &itemat);
         }
 
-        _T_ELAPSD_core(&report, _text + 530736 /* "checking items in empty hash" */, 28, _text + 116320 /* "running" */, 7);
+        _T_ELAPSD_core(&report, __text + 530736 /* "checking items in empty hash" */, 28, __text + 116320 /* "running" */, 7);
 
         //
         // This is good enough for now.
@@ -590,14 +590,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZHSI_scoped(int* ok)
     {
         // F_ZZHSI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZHSI_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -295,7 +295,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chr = 1;
         const int maxstr = 1024;
         const int dp = 2;
@@ -312,13 +312,13 @@ public unsafe partial class SpiceLib
         const int like = 7;
         const int unlike = 8;
         int zzekscmp = 0;
-        byte* _locals = _region.Start + 139208;
+        byte* __locals = _region.Start + 139208;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1024];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1024];
+            __locals = __onStack;
         }
-        byte* eltc = _locals;
+        byte* eltc = __locals;
         double eltd = 0;
         double numval = 0;
         int cmplen = 0;
@@ -395,24 +395,24 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-            SETMSG(_text + 192920 /* "Data type code # not recognized." */, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &coltyp);
-            SIGERR(_text + 180632 /* "SPICE(INVALIDDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+            _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+            SETMSG(__text + 192920 /* "Data type code # not recognized." */, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &coltyp);
+            SIGERR(__text + 180632 /* "SPICE(INVALIDDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
             return zzekscmp != 0;
         }
 
         if (!(found != 0))
         {
-            _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-            SETMSG(_text + 180384 /* "EK = #; COLIDX = #; ROW = #; ELTIDX = #. Column entry element was not found." */, 76);
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &coldsc[8]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, row);
-            _ERRINT_core(_text + 992 /* "#" */, 1, eltidx);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+            _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+            SETMSG(__text + 180384 /* "EK = #; COLIDX = #; ROW = #; ELTIDX = #. Column entry element was not found." */, 76);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &coldsc[8]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, row);
+            _ERRINT_core(__text + 992 /* "#" */, 1, eltidx);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
             return zzekscmp != 0;
         }
 
@@ -467,13 +467,13 @@ public unsafe partial class SpiceLib
             {
                 if (dtype_value != chr)
                 {
-                    _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-                    SETMSG(_text + 192960 /* "Column type is #; value type is #." */, 34);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &coltyp);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, dtype);
+                    _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+                    SETMSG(__text + 192960 /* "Column type is #; value type is #." */, 34);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &coltyp);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, dtype);
                     dtype_value = *dtype;
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
                     return zzekscmp != 0;
                 }
 
@@ -494,13 +494,13 @@ public unsafe partial class SpiceLib
             {
                 if ((dtype_value != time) && (dtype_value != dp))
                 {
-                    _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-                    SETMSG(_text + 192960 /* "Column type is #; value type is #." */, 34);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &coltyp);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, dtype);
+                    _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+                    SETMSG(__text + 192960 /* "Column type is #; value type is #." */, 34);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &coltyp);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, dtype);
                     dtype_value = *dtype;
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
                     return zzekscmp != 0;
                 }
 
@@ -529,13 +529,13 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-                    SETMSG(_text + 192960 /* "Column type is #; value type is #." */, 34);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &coltyp);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, dtype);
+                    _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+                    SETMSG(__text + 192960 /* "Column type is #; value type is #." */, 34);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &coltyp);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, dtype);
                     dtype_value = *dtype;
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
                     return zzekscmp != 0;
                 }
 
@@ -564,13 +564,13 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-                    SETMSG(_text + 192960 /* "Column type is #; value type is #." */, 34);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &coltyp);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, dtype);
+                    _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+                    SETMSG(__text + 192960 /* "Column type is #; value type is #." */, 34);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &coltyp);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, dtype);
                     dtype_value = *dtype;
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
                     return zzekscmp != 0;
                 }
 
@@ -593,11 +593,11 @@ public unsafe partial class SpiceLib
                 // Something untoward has happened in our column descriptor
                 // argument.
                 //
-                _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-                SETMSG(_text + 180584 /* "The data type code # was not recognized." */, 40);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &coltyp);
-                SIGERR(_text + 180632 /* "SPICE(INVALIDDATATYPE)" */, 22);
-                _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+                _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+                SETMSG(__text + 180584 /* "The data type code # was not recognized." */, 40);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &coltyp);
+                SIGERR(__text + 180632 /* "SPICE(INVALIDDATATYPE)" */, 22);
+                _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
                 return zzekscmp != 0;
             }
         }
@@ -637,7 +637,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                zzekscmp = MATCHI(eltc, cmplen, cval, cvlen, _text + 600 /* WSTR = "*" */, 1, _text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
+                zzekscmp = MATCHI(eltc, cmplen, cval, cvlen, __text + 600 /* WSTR = "*" */, 1, __text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
             }
         }
         else if ((op_value == unlike) && (dtype_value == chr))
@@ -648,7 +648,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                zzekscmp = !MATCHI(eltc, cmplen, cval, cvlen, _text + 600 /* WSTR = "*" */, 1, _text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
+                zzekscmp = !MATCHI(eltc, cmplen, cval, cvlen, __text + 600 /* WSTR = "*" */, 1, __text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
             }
         }
         else
@@ -656,14 +656,14 @@ public unsafe partial class SpiceLib
             //
             // Sorry, we couldn't resist.
             //
-            _CHKIN_core(_text + 192904 /* "ZZEKSCMP" */, 8);
-            SETMSG(_text + 193000 /* "The relational operator # was not recognized or was not applicable for data type #." */, 83);
-            _ERRINT_core(_text + 992 /* "#" */, 1, op);
+            _CHKIN_core(__text + 192904 /* "ZZEKSCMP" */, 8);
+            SETMSG(__text + 193000 /* "The relational operator # was not recognized or was not applicable for data type #." */, 83);
+            _ERRINT_core(__text + 992 /* "#" */, 1, op);
             op_value = *op;
-            _ERRINT_core(_text + 992 /* "#" */, 1, dtype);
+            _ERRINT_core(__text + 992 /* "#" */, 1, dtype);
             dtype_value = *dtype;
-            SIGERR(_text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
-            _CHKOUT_core(_text + 192904 /* "ZZEKSCMP" */, 8);
+            SIGERR(__text + 190184 /* "SPICE(UNNATURALRELATION)" */, 24);
+            _CHKOUT_core(__text + 192904 /* "ZZEKSCMP" */, 8);
             return zzekscmp != 0;
         }
 
@@ -674,14 +674,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKSCMP_scoped(int* op, int* handle, int* segdsc, int* coldsc, int* row, int* eltidx, int* dtype, byte* cval, int cval_len, double* dval, int* ival, int* @null)
     {
         // ZZEKSCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKSCMP_core(op, handle, segdsc, coldsc, row, eltidx, dtype, cval, cval_len, dval, ival, @null);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

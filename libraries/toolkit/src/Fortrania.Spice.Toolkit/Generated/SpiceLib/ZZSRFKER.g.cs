@@ -33,16 +33,16 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSRFKER()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(104);
-        int* pass1 = (int*)(_state + 96);
-        byte* names = _state + 0;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(104);
+        int* pass1 = (int*)(__state + 96);
+        byte* names = __state + 0;
         pass1[0] = 1;
-        Assign(names, 32, _text + 245096 /* "NAIF_SURFACE_BODY" */, 17);
-        Assign(names + 32, 32, _text + 245120 /* "NAIF_SURFACE_CODE" */, 17);
-        Assign(names + 64, 32, _text + 245144 /* "NAIF_SURFACE_NAME" */, 17);
-        _state_ZZSRFKER = _state;
-        return _state;
+        Assign(names, 32, __text + 245096 /* "NAIF_SURFACE_BODY" */, 17);
+        Assign(names + 32, 32, __text + 245120 /* "NAIF_SURFACE_CODE" */, 17);
+        Assign(names + 64, 32, __text + 245144 /* "NAIF_SURFACE_NAME" */, 17);
+        _state_ZZSRFKER = __state;
+        return __state;
     }
 
     // $Procedure ZZSRFKER ( Surface translation, process kernel update )
@@ -289,26 +289,26 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nnames = 3;
         const int mxnsrf = 2000;
         const int nroom = 2003;
-        byte* _state = _state_ZZSRFKER;
-        if (_state == null)
+        byte* __state = _state_ZZSRFKER;
+        if (__state == null)
         {
-            _state = _load_ZZSRFKER();
+            __state = _load_ZZSRFKER();
         }
-        byte* names = _state + 0;
-        int* pass1 = (int*)(_state + 96);
-        byte* _locals = _region.Start + 18784;
+        byte* names = __state + 0;
+        int* pass1 = (int*)(__state + 96);
+        byte* __locals = _region.Start + 18784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* bdtype = _locals;
-        byte* cdtype = _locals + 1;
-        byte* ndtype = _locals + 2;
+        byte* bdtype = __locals;
+        byte* cdtype = __locals + 1;
+        byte* ndtype = __locals + 2;
         int i = 0;
         int nbody = 0;
         int ncode = 0;
@@ -316,8 +316,8 @@ public unsafe partial class SpiceLib
         int fndbod = 0;
         int fndcde = 0;
         int fndnam = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int extker_value = *extker;
         int nkvar_value = *nkvar;
@@ -331,7 +331,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 245168 /* "ZZSRFKER" */, 8);
+        _CHKIN_core(__text + 245168 /* "ZZSRFKER" */, 8);
 
         //
         // The primary functions performed inline in this routine are
@@ -350,11 +350,11 @@ public unsafe partial class SpiceLib
             //
             // Set watch on kernel variables used for the surface mapping.
             //
-            SWPOOL(_text + 245184 /* "ZZSRFTRN" */, 8, Arg(&_i1, nnames), names, 32);
+            SWPOOL(__text + 245184 /* "ZZSRFTRN" */, 8, Arg(&__i1, nnames), names, 32);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+                _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
                 *extker = extker_value;
                 *nkvar = nkvar_value;
                 *pass1 = pass1_value;
@@ -374,13 +374,13 @@ public unsafe partial class SpiceLib
         //
         // Fetch attributes of the surface mapping kernel variables.
         //
-        DTPOOL(_text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17, &fndnam, &nname, ndtype, 1);
-        DTPOOL(_text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17, &fndcde, &ncode, cdtype, 1);
-        DTPOOL(_text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17, &fndbod, &nbody, bdtype, 1);
+        DTPOOL(__text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17, &fndnam, &nname, ndtype, 1);
+        DTPOOL(__text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17, &fndcde, &ncode, cdtype, 1);
+        DTPOOL(__text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17, &fndbod, &nbody, bdtype, 1);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -392,43 +392,43 @@ public unsafe partial class SpiceLib
         //
         if ((fndcde != 0 != (fndnam != 0)) || (fndbod != 0 != (fndnam != 0)))
         {
-            SETMSG(_text + 245200 /* "Surface mapping kernel variables are in an inconsistent state. # was #; # was #; # was #." */, 89);
+            SETMSG(__text + 245200 /* "Surface mapping kernel variables are in an inconsistent state. # was #; # was #; # was #." */, 89);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
 
             if (fndnam != 0)
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245296 /* "found" */, 5);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245296 /* "found" */, 5);
             }
             else
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245304 /* "not found" */, 9);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245304 /* "not found" */, 9);
             }
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
 
             if (fndcde != 0)
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245296 /* "found" */, 5);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245296 /* "found" */, 5);
             }
             else
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245304 /* "not found" */, 9);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245304 /* "not found" */, 9);
             }
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
 
             if (fndbod != 0)
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245296 /* "found" */, 5);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245296 /* "found" */, 5);
             }
             else
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245304 /* "not found" */, 9);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245304 /* "not found" */, 9);
             }
 
-            SIGERR(_text + 245320 /* "SPICE(BADSURFACEMAP)" */, 20);
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            SIGERR(__text + 245320 /* "SPICE(BADSURFACEMAP)" */, 20);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -442,7 +442,7 @@ public unsafe partial class SpiceLib
 
         if (!(extker_value != 0))
         {
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -457,15 +457,15 @@ public unsafe partial class SpiceLib
         //
         if ((*ndtype != 'C') || (*cdtype != 'N') || (*bdtype != 'N'))
         {
-            SETMSG(_text + 245344 /* "Surface mapping kernel variable types are: # = #; # = #; # = #. These types must be, respectively, 'C', 'N', 'N'." */, 113);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ndtype, 1);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
-            _ERRCH_core(_text + 992 /* "#" */, 1, cdtype, 1);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
-            _ERRCH_core(_text + 992 /* "#" */, 1, bdtype, 1);
-            SIGERR(_text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            SETMSG(__text + 245344 /* "Surface mapping kernel variable types are: # = #; # = #; # = #. These types must be, respectively, 'C', 'N', 'N'." */, 113);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ndtype, 1);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
+            _ERRCH_core(__text + 992 /* "#" */, 1, cdtype, 1);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
+            _ERRCH_core(__text + 992 /* "#" */, 1, bdtype, 1);
+            SIGERR(__text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -477,16 +477,16 @@ public unsafe partial class SpiceLib
         //
         if ((nname > mxnsrf) || (ncode > mxnsrf) || (nbody > mxnsrf))
         {
-            SETMSG(_text + 245464 /* "Surface mapping kernel variable sizes are: # = #; # = #; # = #. Maximum allowed size is #." */, 90);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nname);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ncode);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nbody);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxnsrf));
-            SIGERR(_text + 233744 /* "SPICE(TOOMANYSURFACES)" */, 22);
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            SETMSG(__text + 245464 /* "Surface mapping kernel variable sizes are: # = #; # = #; # = #. Maximum allowed size is #." */, 90);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nname);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ncode);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nbody);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, mxnsrf));
+            SIGERR(__text + 233744 /* "SPICE(TOOMANYSURFACES)" */, 22);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -495,15 +495,15 @@ public unsafe partial class SpiceLib
 
         if ((ncode != nname) || (nbody != nname))
         {
-            SETMSG(_text + 245560 /* "Surface variable sizes do not match. Size of # is #; size of # is #; size of # is #." */, 84);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nname);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ncode);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nbody);
-            SIGERR(_text + 245648 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24);
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            SETMSG(__text + 245560 /* "Surface variable sizes do not match. Size of # is #; size of # is #; size of # is #." */, 84);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nname);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ncode);
+            _ERRCH_core(__text + 992 /* "#" */, 1, __text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nbody);
+            SIGERR(__text + 245648 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -515,13 +515,13 @@ public unsafe partial class SpiceLib
         //
         // Note that we'll check the variable sizes below.
         //
-        GCPOOL(_text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &nname, kernam, 36, &fndnam);
-        GIPOOL(_text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &ncode, kersid, &fndcde);
-        GIPOOL(_text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &nbody, kerbid, &fndbod);
+        GCPOOL(__text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, 1), Arg(&__i2, mxnsrf), &nname, kernam, 36, &fndnam);
+        GIPOOL(__text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17, Arg(&__i1, 1), Arg(&__i2, mxnsrf), &ncode, kersid, &fndcde);
+        GIPOOL(__text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17, Arg(&__i1, 1), Arg(&__i2, mxnsrf), &nbody, kerbid, &fndbod);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+            _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
             *extker = extker_value;
             *nkvar = nkvar_value;
             *pass1 = pass1_value;
@@ -534,32 +534,32 @@ public unsafe partial class SpiceLib
         // Produce normalized name array. Check for blank names
         // as we go.
         //
-        int _last1 = nkvar_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nkvar_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            if (IsEqual(kernam + (i - 1) * 36, 36, _text + 488 /* " " */, 1))
+            if (IsEqual(kernam + (i - 1) * 36, 36, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 245680 /* "An attempt to assign the code, #, to a blank string was made.  Check loaded text kernels for a blank string in the NAIF_SURFACE_NAME array." */, 139);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 155040 /* "SPICE(BLANKNAMEASSIGNED)" */, 24);
-                _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+                SETMSG(__text + 245680 /* "An attempt to assign the code, #, to a blank string was made.  Check loaded text kernels for a blank string in the NAIF_SURFACE_NAME array." */, 139);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 155040 /* "SPICE(BLANKNAMEASSIGNED)" */, 24);
+                _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
                 *extker = extker_value;
                 *nkvar = nkvar_value;
                 *pass1 = pass1_value;
                 return;
             }
 
-            LJUCRS(Arg(&_i1, 1), kernam + (i - 1) * 36, 36, nornam + (i - 1) * 36, 36);
+            LJUCRS(Arg(&__i1, 1), kernam + (i - 1) * 36, 36, nornam + (i - 1) * 36, 36);
         }
 
         //
         // Initialize hash data structures.
         //
         *nkvar = nkvar_value;
-        _ZZSRFINI_core(nornam, 36, kersid, kerbid, nkvar, Arg(&_i1, nroom), snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
+        _ZZSRFINI_core(nornam, 36, kersid, kerbid, nkvar, Arg(&__i1, nroom), snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         nkvar_value = *nkvar;
 
-        _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
+        _CHKOUT_core(__text + 245168 /* "ZZSRFKER" */, 8);
         *extker = extker_value;
         *nkvar = nkvar_value;
         *pass1 = pass1_value;
@@ -570,14 +570,14 @@ public unsafe partial class SpiceLib
     private void _ZZSRFKER_scoped(byte* kernam, int kernam_len, byte* nornam, int nornam_len, int* kersid, int* kerbid, int* extker, int* nkvar, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
         // ZZSRFKER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSRFKER_core(kernam, kernam_len, nornam, nornam_len, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

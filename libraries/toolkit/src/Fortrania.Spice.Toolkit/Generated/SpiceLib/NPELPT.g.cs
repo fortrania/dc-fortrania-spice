@@ -235,28 +235,28 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1160;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1160;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[216];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[216];
+            __locals = __onStack;
         }
-        double* center = (double*)_locals;
+        double* center = (double*)__locals;
         double majlen = 0;
         double minlen = 0;
-        double* rotate = (double*)(_locals + 24);
+        double* rotate = (double*)(__locals + 24);
         double scale = 0;
-        double* smajor = (double*)(_locals + 96);
-        double* sminor = (double*)(_locals + 120);
-        double* tempv = (double*)(_locals + 144);
-        double* tmppnt = (double*)(_locals + 168);
-        double* prjpnt = (double*)(_locals + 192);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* smajor = (double*)(__locals + 96);
+        double* sminor = (double*)(__locals + 120);
+        double* tempv = (double*)(__locals + 144);
+        double* tmppnt = (double*)(__locals + 168);
+        double* prjpnt = (double*)(__locals + 192);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -267,7 +267,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 86216 /* "NPELPT" */, 6);
+            _CHKIN_core(__text + 86216 /* "NPELPT" */, 6);
         }
 
         //
@@ -326,11 +326,11 @@ public unsafe partial class SpiceLib
 
         if (Math.Min(majlen, minlen) == 0.0)
         {
-            SETMSG(_text + 86224 /* "Semi-axis lengths: # #. " */, 24);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &majlen);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &minlen);
-            SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-            _CHKOUT_core(_text + 86216 /* "NPELPT" */, 6);
+            SETMSG(__text + 86224 /* "Semi-axis lengths: # #. " */, 24);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &majlen);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &minlen);
+            SIGERR(__text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
+            _CHKOUT_core(__text + 86216 /* "NPELPT" */, 6);
             return;
         }
 
@@ -354,7 +354,7 @@ public unsafe partial class SpiceLib
         // z-axis is picked to give us a right-handed system.  We find the
         // matrix that transforms coordinates to our new system using TWOVEC.
         //
-        _TWOVEC_core(smajor, Arg(&_i1, 1), sminor, Arg(&_i2, 2), rotate);
+        _TWOVEC_core(smajor, Arg(&__i1, 1), sminor, Arg(&__i2, 2), rotate);
 
         //
         // Apply the coordinate transformation to our scaled input point.
@@ -372,7 +372,7 @@ public unsafe partial class SpiceLib
         // we'll call this projection PRJPNT.
         //
         //
-        VPACK(&tmppnt[0], &tmppnt[1], Arg(&_d1, 0.0), prjpnt);
+        VPACK(&tmppnt[0], &tmppnt[1], Arg(&__d1, 0.0), prjpnt);
 
         //
         // Now we're ready to find the distance between and a triaxial
@@ -387,7 +387,7 @@ public unsafe partial class SpiceLib
         //
         // Find the nearest point to PRJPNT on the ellipsoid, PNEAR.
         //
-        _NEARPT_core(prjpnt, Arg(&_d1, 1.0), Arg(&_d2, minlen / majlen), Arg(&_d3, 2.0), pnear, dist);
+        _NEARPT_core(prjpnt, Arg(&__d1, 1.0), Arg(&__d2, minlen / majlen), Arg(&__d3, 2.0), pnear, dist);
 
         //
         // Scale the near point coordinates back to the original scale.
@@ -403,7 +403,7 @@ public unsafe partial class SpiceLib
 
         *dist = _VDIST_core(pnear, point);
 
-        _CHKOUT_core(_text + 86216 /* "NPELPT" */, 6);
+        _CHKOUT_core(__text + 86216 /* "NPELPT" */, 6);
         return;
     }
 
@@ -411,14 +411,14 @@ public unsafe partial class SpiceLib
     private void _NPELPT_scoped(double* point, double* ellips, double* pnear, double* dist)
     {
         // NPELPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NPELPT_core(point, ellips, pnear, dist);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

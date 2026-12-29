@@ -160,7 +160,7 @@ public unsafe partial class TSpiceMain
         // INTEGER               I
         // INTEGER               J
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lt = -1;
         const int gt = 1;
         const int eq = 0;
@@ -168,19 +168,19 @@ public unsafe partial class TSpiceMain
         double f = 0;
         double lat = 0;
         double lon = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* p = (double*)_locals;
+        double* p = (double*)__locals;
         double plat = 0;
         double re = 0;
         double rp = 0;
         int rel = 0;
         int xrel = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Saved values
@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 555944 /* "F_ZZPDCMPL" */, 10);
+        _TestUtil.TOPEN(__text + 555944 /* "F_ZZPDCMPL" */, 10);
 
         // ***********************************************************************
         //
@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 555960 /* "Point is at origin, LAT > 0." */, 28);
+        _TestUtil.TCASE(__text + 555960 /* "Point is at origin, LAT > 0." */, 28);
 
         re = 4.0;
         rp = 2.0;
@@ -218,17 +218,17 @@ public unsafe partial class TSpiceMain
         // The latitude of P is considered to be zero.
         //
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556000 /* "Point is at origin, LAT < 0." */, 28);
+        _TestUtil.TCASE(__text + 556000 /* "Point is at origin, LAT < 0." */, 28);
 
         re = 4.0;
         rp = 2.0;
@@ -243,17 +243,17 @@ public unsafe partial class TSpiceMain
         // The latitude of P is considered to be zero.
         //
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556032 /* "Point is at origin, LAT = 0." */, 28);
+        _TestUtil.TCASE(__text + 556032 /* "Point is at origin, LAT = 0." */, 28);
 
         re = 4.0;
         rp = 2.0;
@@ -268,17 +268,17 @@ public unsafe partial class TSpiceMain
         // The latitude of P is considered to be zero.
         //
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = eq;
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556064 /* "Point is on -Z axis, LAT > 0." */, 29);
+        _TestUtil.TCASE(__text + 556064 /* "Point is on -Z axis, LAT > 0." */, 29);
 
         re = 4.0;
         rp = 2.0;
@@ -293,17 +293,17 @@ public unsafe partial class TSpiceMain
         // The latitude of P is -pi/2.
         //
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556096 /* "Point is on -Z axis, -pi/2 < LAT < 0." */, 37);
+        _TestUtil.TCASE(__text + 556096 /* "Point is on -Z axis, -pi/2 < LAT < 0." */, 37);
 
         re = 4.0;
         rp = 2.0;
@@ -318,17 +318,17 @@ public unsafe partial class TSpiceMain
         // The latitude of P is -pi/2.
         //
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556136 /* "Point is on -Z axis, LAT = 0." */, 29);
+        _TestUtil.TCASE(__text + 556136 /* "Point is on -Z axis, LAT = 0." */, 29);
 
         re = 4.0;
         rp = 2.0;
@@ -343,11 +343,11 @@ public unsafe partial class TSpiceMain
         // The latitude of P is -pi/2.
         //
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -359,7 +359,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556168 /* "RP = 2*RE; LAT = 0 deg; P(3) > 0" */, 32);
+        _TestUtil.TCASE(__text + 556168 /* "RP = 2*RE; LAT = 0 deg; P(3) > 0" */, 32);
 
         re = 2.0;
         rp = 4.0;
@@ -373,15 +373,15 @@ public unsafe partial class TSpiceMain
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556208 /* "RP = 2*RE; LAT = 0 deg; P(3) = 0" */, 32);
+        _TestUtil.TCASE(__text + 556208 /* "RP = 2*RE; LAT = 0 deg; P(3) = 0" */, 32);
 
         re = 2.0;
         rp = 4.0;
@@ -395,15 +395,15 @@ public unsafe partial class TSpiceMain
         xrel = eq;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556248 /* "RP = 2*RE; LAT = 0 deg; P(3) < 0" */, 32);
+        _TestUtil.TCASE(__text + 556248 /* "RP = 2*RE; LAT = 0 deg; P(3) < 0" */, 32);
 
         re = 2.0;
         rp = 4.0;
@@ -417,15 +417,15 @@ public unsafe partial class TSpiceMain
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556288 /* "RP = RE/2; LAT = 0 deg; P(3) > 0" */, 32);
+        _TestUtil.TCASE(__text + 556288 /* "RP = RE/2; LAT = 0 deg; P(3) > 0" */, 32);
 
         re = 2.0;
         rp = 1.0;
@@ -439,15 +439,15 @@ public unsafe partial class TSpiceMain
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556328 /* "RP = RE/2; LAT = 0 deg; P(3) = 0" */, 32);
+        _TestUtil.TCASE(__text + 556328 /* "RP = RE/2; LAT = 0 deg; P(3) = 0" */, 32);
 
         re = 2.0;
         rp = 1.0;
@@ -461,15 +461,15 @@ public unsafe partial class TSpiceMain
         xrel = eq;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556368 /* "RP = RE/2; LAT = 0 deg; P(3) < 0" */, 32);
+        _TestUtil.TCASE(__text + 556368 /* "RP = RE/2; LAT = 0 deg; P(3) < 0" */, 32);
 
         re = 2.0;
         rp = 1.0;
@@ -483,9 +483,9 @@ public unsafe partial class TSpiceMain
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -497,7 +497,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556408 /* "RP = 2*RE; LAT = 90 deg; P(3) > 0, P(1)=P(2)=0" */, 46);
+        _TestUtil.TCASE(__text + 556408 /* "RP = 2*RE; LAT = 90 deg; P(3) > 0, P(1)=P(2)=0" */, 46);
 
         re = 2.0;
         rp = 4.0;
@@ -511,15 +511,15 @@ public unsafe partial class TSpiceMain
         xrel = eq;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556456 /* "RP = 2*RE; LAT = 90 deg; P(3) > 0, P(1) != 0" */, 44);
+        _TestUtil.TCASE(__text + 556456 /* "RP = 2*RE; LAT = 90 deg; P(3) > 0, P(1) != 0" */, 44);
 
         re = 2.0;
         rp = 4.0;
@@ -533,15 +533,15 @@ public unsafe partial class TSpiceMain
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556504 /* "RP = 2*RE; LAT = 90 deg; P(3) > 0, P(2) != 0" */, 44);
+        _TestUtil.TCASE(__text + 556504 /* "RP = 2*RE; LAT = 90 deg; P(3) > 0, P(2) != 0" */, 44);
 
         re = 2.0;
         rp = 4.0;
@@ -555,15 +555,15 @@ public unsafe partial class TSpiceMain
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556552 /* "RP = 2*RE; LAT = -90 deg; P(3) < 0, P(1)=P(2)=0" */, 47);
+        _TestUtil.TCASE(__text + 556552 /* "RP = 2*RE; LAT = -90 deg; P(3) < 0, P(1)=P(2)=0" */, 47);
 
         re = 2.0;
         rp = 4.0;
@@ -577,15 +577,15 @@ public unsafe partial class TSpiceMain
         xrel = eq;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556600 /* "RP = 2*RE; LAT = -90 deg; P(3) < 0, P(1) != 0" */, 45);
+        _TestUtil.TCASE(__text + 556600 /* "RP = 2*RE; LAT = -90 deg; P(3) < 0, P(1) != 0" */, 45);
 
         re = 2.0;
         rp = 4.0;
@@ -599,15 +599,15 @@ public unsafe partial class TSpiceMain
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 556648 /* "RP = 2*RE; LAT = -90 deg; P(3) < 0, P(2) != 0" */, 45);
+        _TestUtil.TCASE(__text + 556648 /* "RP = 2*RE; LAT = -90 deg; P(3) < 0, P(2) != 0" */, 45);
 
         re = 2.0;
         rp = 4.0;
@@ -621,9 +621,9 @@ public unsafe partial class TSpiceMain
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -634,7 +634,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556696 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 70 deg" */, 40);
+        _TestUtil.TCASE(__text + 556696 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 70 deg" */, 40);
 
         re = 2.0;
         rp = 4.0;
@@ -645,19 +645,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556744 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 50 deg" */, 40);
+        _TestUtil.TCASE(__text + 556744 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 50 deg" */, 40);
 
         re = 2.0;
         rp = 4.0;
@@ -668,19 +668,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556792 /* "RP = 2*RE; LAT = 60 deg; lat(P) = -50 deg" */, 41);
+        _TestUtil.TCASE(__text + 556792 /* "RP = 2*RE; LAT = 60 deg; lat(P) = -50 deg" */, 41);
 
         re = 2.0;
         rp = 4.0;
@@ -691,19 +691,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556840 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 60+1e-13 deg" */, 46);
+        _TestUtil.TCASE(__text + 556840 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 60+1e-13 deg" */, 46);
 
         re = 2.0;
         rp = 4.0;
@@ -714,18 +714,18 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556888 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 60-1e-13 deg" */, 46);
+        _TestUtil.TCASE(__text + 556888 /* "RP = 2*RE; LAT = 60 deg; lat(P) = 60-1e-13 deg" */, 46);
 
         re = 2.0;
         rp = 4.0;
@@ -736,19 +736,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556936 /* "RP = 2*RE; LAT = -60 deg; lat(P) = -70 deg" */, 42);
+        _TestUtil.TCASE(__text + 556936 /* "RP = 2*RE; LAT = -60 deg; lat(P) = -70 deg" */, 42);
 
         re = 2.0;
         rp = 4.0;
@@ -759,19 +759,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 556984 /* "RP = 2*RE; LAT = -60 deg; lat(P) = -50 deg" */, 42);
+        _TestUtil.TCASE(__text + 556984 /* "RP = 2*RE; LAT = -60 deg; lat(P) = -50 deg" */, 42);
 
         re = 2.0;
         rp = 4.0;
@@ -782,19 +782,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557032 /* "RP = 2*RE; LAT = -60 deg; lat(P) = 50 deg" */, 41);
+        _TestUtil.TCASE(__text + 557032 /* "RP = 2*RE; LAT = -60 deg; lat(P) = 50 deg" */, 41);
 
         re = 2.0;
         rp = 4.0;
@@ -805,19 +805,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557080 /* "RP = 2*RE; LAT = -60 deg; lat(P) = -60-1e-13 deg" */, 48);
+        _TestUtil.TCASE(__text + 557080 /* "RP = 2*RE; LAT = -60 deg; lat(P) = -60-1e-13 deg" */, 48);
 
         re = 2.0;
         rp = 4.0;
@@ -828,18 +828,18 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557136 /* "RP = 2*RE; LAT = 60 deg; lat(P) = -60+1e-13 deg" */, 47);
+        _TestUtil.TCASE(__text + 557136 /* "RP = 2*RE; LAT = 60 deg; lat(P) = -60+1e-13 deg" */, 47);
 
         re = 2.0;
         rp = 4.0;
@@ -850,14 +850,14 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // ***********************************************************************
         //
@@ -868,7 +868,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557184 /* "RP = RE/2; LAT = 60 deg; lat(P) = 70 deg" */, 40);
+        _TestUtil.TCASE(__text + 557184 /* "RP = RE/2; LAT = 60 deg; lat(P) = 70 deg" */, 40);
 
         re = 8.0;
         rp = 4.0;
@@ -879,19 +879,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557232 /* "RP = RE/2; LAT = 60 deg; lat(P) = 50 deg" */, 40);
+        _TestUtil.TCASE(__text + 557232 /* "RP = RE/2; LAT = 60 deg; lat(P) = 50 deg" */, 40);
 
         re = 8.0;
         rp = 4.0;
@@ -902,19 +902,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557280 /* "RP = RE/2; LAT = 60 deg; lat(P) = -50 deg" */, 41);
+        _TestUtil.TCASE(__text + 557280 /* "RP = RE/2; LAT = 60 deg; lat(P) = -50 deg" */, 41);
 
         re = 8.0;
         rp = 4.0;
@@ -925,19 +925,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557328 /* "RP = RE/2; LAT = 60 deg; lat(P) = 60+1e-13 deg" */, 46);
+        _TestUtil.TCASE(__text + 557328 /* "RP = RE/2; LAT = 60 deg; lat(P) = 60+1e-13 deg" */, 46);
 
         re = 8.0;
         rp = 4.0;
@@ -948,18 +948,18 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557376 /* "RP = RE/2; LAT = 60 deg; lat(P) = 60-1e-13 deg" */, 46);
+        _TestUtil.TCASE(__text + 557376 /* "RP = RE/2; LAT = 60 deg; lat(P) = 60-1e-13 deg" */, 46);
 
         re = 8.0;
         rp = 4.0;
@@ -970,19 +970,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557424 /* "RP = RE/2; LAT = -60 deg; lat(P) = -70 deg" */, 42);
+        _TestUtil.TCASE(__text + 557424 /* "RP = RE/2; LAT = -60 deg; lat(P) = -70 deg" */, 42);
 
         re = 8.0;
         rp = 4.0;
@@ -993,19 +993,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557472 /* "RP = RE/2; LAT = -60 deg; lat(P) = -50 deg" */, 42);
+        _TestUtil.TCASE(__text + 557472 /* "RP = RE/2; LAT = -60 deg; lat(P) = -50 deg" */, 42);
 
         re = 8.0;
         rp = 4.0;
@@ -1016,19 +1016,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557520 /* "RP = RE/2; LAT = -60 deg; lat(P) = 50 deg" */, 41);
+        _TestUtil.TCASE(__text + 557520 /* "RP = RE/2; LAT = -60 deg; lat(P) = 50 deg" */, 41);
 
         re = 8.0;
         rp = 4.0;
@@ -1039,19 +1039,19 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557568 /* "RP = RE/2; LAT = -60 deg; lat(P) = -60-1e-13 deg" */, 48);
+        _TestUtil.TCASE(__text + 557568 /* "RP = RE/2; LAT = -60 deg; lat(P) = -60-1e-13 deg" */, 48);
 
         re = 8.0;
         rp = 4.0;
@@ -1062,18 +1062,18 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = lt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557624 /* "RP = RE/2; LAT = 60 deg; lat(P) = -60+1e-13 deg" */, 47);
+        _TestUtil.TCASE(__text + 557624 /* "RP = RE/2; LAT = 60 deg; lat(P) = -60+1e-13 deg" */, 47);
 
         re = 8.0;
         rp = 4.0;
@@ -1084,14 +1084,14 @@ public unsafe partial class TSpiceMain
         alt = 1.0;
 
         _SpiceLib.GEOREC(&lon, &plat, &alt, &re, &f, p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xrel = gt;
 
         _SpiceLib.ZZPDCMPL(&re, &f, p, &lat, &rel);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 555992 /* "REL" */, 3, &rel, _text + 1192 /* "=" */, 1, &xrel, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 555992 /* "REL" */, 3, &rel, __text + 1192 /* "=" */, 1, &xrel, Arg(&__i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1108,14 +1108,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZPDCMPL_scoped(int* ok)
     {
         // F_ZZPDCMPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZPDCMPL_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

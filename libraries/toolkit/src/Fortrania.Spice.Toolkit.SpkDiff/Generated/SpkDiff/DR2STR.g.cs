@@ -134,35 +134,35 @@ public unsafe partial class SpkDiffMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double hdp1 = 0;
         double hdp2 = 0;
         double hdp3 = 0;
-        double _d1 = 0;
+        double __d1 = 0;
 
         //
         // Make output string.
         //
-        Assign(@string, string_len, _text + 9704 /* "0ddddd:0h:0m:0s.0msecs" */, 22);
+        Assign(@string, string_len, __text + 9704 /* "0ddddd:0h:0m:0s.0msecs" */, 22);
 
-        _SpiceLib.RMAIND(duratn, Arg(&_d1, _SpiceLib.SPD()), &hdp1, &hdp2);
-        _SpiceLib.DPFMT(&hdp1, _text + 9728 /* "dddddd" */, 6, @string, 6);
+        _SpiceLib.RMAIND(duratn, Arg(&__d1, _SpiceLib.SPD()), &hdp1, &hdp2);
+        _SpiceLib.DPFMT(&hdp1, __text + 9728 /* "dddddd" */, 6, @string, 6);
 
-        _SpiceLib.RMAIND(&hdp2, Arg(&_d1, 3600.0), &hdp1, &hdp3);
-        _SpiceLib.DPFMT(&hdp1, _text + 9736 /* "0h" */, 2, @string + 7, 2);
+        _SpiceLib.RMAIND(&hdp2, Arg(&__d1, 3600.0), &hdp1, &hdp3);
+        _SpiceLib.DPFMT(&hdp1, __text + 9736 /* "0h" */, 2, @string + 7, 2);
 
-        _SpiceLib.RMAIND(&hdp3, Arg(&_d1, 60.0), &hdp1, &hdp2);
-        _SpiceLib.DPFMT(&hdp1, _text + 9744 /* "0m" */, 2, @string + 10, 2);
+        _SpiceLib.RMAIND(&hdp3, Arg(&__d1, 60.0), &hdp1, &hdp2);
+        _SpiceLib.DPFMT(&hdp1, __text + 9744 /* "0m" */, 2, @string + 10, 2);
 
-        _SpiceLib.RMAIND(&hdp2, Arg(&_d1, 1.0), &hdp1, &hdp3);
-        _SpiceLib.DPFMT(&hdp1, _text + 9752 /* "0s" */, 2, @string + 13, 2);
+        _SpiceLib.RMAIND(&hdp2, Arg(&__d1, 1.0), &hdp1, &hdp3);
+        _SpiceLib.DPFMT(&hdp1, __text + 9752 /* "0s" */, 2, @string + 13, 2);
 
         hdp1 = hdp3 * 1000000.0;
         if (hdp1 > 999999.0)
         {
             hdp1 = 999999.0;
         }
-        _SpiceLib.DPFMT(&hdp1, _text + 9760 /* "0msecs" */, 6, @string + 16, 6);
+        _SpiceLib.DPFMT(&hdp1, __text + 9760 /* "0msecs" */, 6, @string + 16, 6);
 
         //
         // All done.

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DWPOOL()
     {
-        byte* _state = _stateMemory.Allocate(27331760);
-        _state_F_DWPOOL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(27331760);
+        _state_F_DWPOOL = __state;
+        return __state;
     }
 
     // $Procedure      F_DWPOOL ( DWPOOL tests )
@@ -160,42 +160,42 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int mxnote = 130015;
         const int maxagt = 1000;
-        byte* _state = _state_F_DWPOOL;
-        if (_state == null)
+        byte* __state = _state_F_DWPOOL;
+        if (__state == null)
         {
-            _state = _load_F_DWPOOL();
+            __state = _load_F_DWPOOL();
         }
-        byte* agent = _state + 0;
-        byte* agents = _state + 32;
-        byte* agtset = _state + 4160512;
-        byte* okvset = _state + 8321184;
-        byte* qname = _state + 12481856;
-        byte* vars = _state + 12481936;
-        byte* uwagnt = _state + 13314032;
-        byte* uwvars = _state + 17474512;
-        byte* xagset = _state + 18306800;
-        double* dpvals = (double*)(_state + 22467472);
-        int* i = (int*)(_state + 25667472);
-        int* j = (int*)(_state + 25667476);
-        int* n = (int*)(_state + 25667480);
-        int* nagent = (int*)(_state + 25667484);
-        int* navail = (int*)(_state + 25667488);
-        int* nset = (int*)(_state + 25667492);
-        int* nvars = (int*)(_state + 25667496);
-        int* nused = (int*)(_state + 25667500);
-        int* onagnt = (int*)(_state + 25667504);
-        int* onvars = (int*)(_state + 25667508);
-        int* ordvec = (int*)(_state + 25667512);
-        int* uwpool = (int*)(_state + 26187572);
-        int* uwptrs = (int*)(_state + 27227740);
-        int* update = (int*)(_state + 27331752);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* agent = __state + 0;
+        byte* agents = __state + 32;
+        byte* agtset = __state + 4160512;
+        byte* okvset = __state + 8321184;
+        byte* qname = __state + 12481856;
+        byte* vars = __state + 12481936;
+        byte* uwagnt = __state + 13314032;
+        byte* uwvars = __state + 17474512;
+        byte* xagset = __state + 18306800;
+        double* dpvals = (double*)(__state + 22467472);
+        int* i = (int*)(__state + 25667472);
+        int* j = (int*)(__state + 25667476);
+        int* n = (int*)(__state + 25667480);
+        int* nagent = (int*)(__state + 25667484);
+        int* navail = (int*)(__state + 25667488);
+        int* nset = (int*)(__state + 25667492);
+        int* nvars = (int*)(__state + 25667496);
+        int* nused = (int*)(__state + 25667500);
+        int* onagnt = (int*)(__state + 25667504);
+        int* onvars = (int*)(__state + 25667508);
+        int* ordvec = (int*)(__state + 25667512);
+        int* uwpool = (int*)(__state + 26187572);
+        int* uwptrs = (int*)(__state + 27227740);
+        int* update = (int*)(__state + 27331752);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nagent_value = *nagent;
         int nvars_value = *nvars;
@@ -209,7 +209,7 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TOPEN(_text + 139888 /* "F_DWPOOL" */, 8);
+        _TestUtil.TOPEN(__text + 139888 /* "F_DWPOOL" */, 8);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -224,56 +224,56 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 139904 /* "Initializations" */, 15);
+        _TestUtil.TCASE(__text + 139904 /* "Initializations" */, 15);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, maxvar), uwvars, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, maxvar), uwvars, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.CLEARI(Arg(&_i1, maxvar), uwptrs);
+        _SpiceLib.CLEARI(Arg(&__i1, maxvar), uwptrs);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.LNKINI(Arg(&_i1, mxnote), uwpool);
+        _SpiceLib.LNKINI(Arg(&__i1, mxnote), uwpool);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.CLEARC(Arg(&_i1, maxvar), uwagnt, 32);
+        _SpiceLib.CLEARC(Arg(&__i1, maxvar), uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, mxnote), agtset, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxnote), agtset, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, mxnote), okvset, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxnote), okvset, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.SSIZEC(Arg(&_i1, mxnote), xagset, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxnote), xagset, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -285,7 +285,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(okvset, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         *onagnt = mxnote - _SpiceLib.LNKNFN(uwpool);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -307,19 +307,19 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 139920 /* "Basic SWPOOL/CVPOOL checks: 1 agent, 1 variable, variable exists in pool." */, 73);
+        _TestUtil.TCASE(__text + 139920 /* "Basic SWPOOL/CVPOOL checks: 1 agent, 1 variable, variable exists in pool." */, 73);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        Assign(agent, 32, _text + 140000 /* "AGENT1" */, 6);
+        Assign(agent, 32, __text + 140000 /* "AGENT1" */, 6);
         nvars_value = 1;
-        Assign(vars, 32, _text + 140008 /* "VAR1" */, 4);
+        Assign(vars, 32, __text + 140008 /* "VAR1" */, 4);
         dpvals[0] = 999.0;
 
-        _SpiceLib.PDPOOL(vars, 32, Arg(&_i1, 1), dpvals);
+        _SpiceLib.PDPOOL(vars, 32, Arg(&__i1, 1), dpvals);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -328,7 +328,7 @@ public unsafe partial class TSpiceMain
         nvars_value = *nvars;
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -339,13 +339,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140016 /* "Update 0" */, 8, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 140016 /* "Update 0" */, 8, update, Arg(&__i1, 1), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -355,13 +355,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140032 /* "Update 1" */, 8, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 140032 /* "Update 1" */, 8, update, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -372,20 +372,20 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLPOOL();
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140048 /* "Update 2" */, 8, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 140048 /* "Update 2" */, 8, update, Arg(&__i1, 1), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -395,13 +395,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140032 /* "Update 1" */, 8, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 140032 /* "Update 1" */, 8, update, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -410,20 +410,20 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140064 /* "Basic SWPOOL/CVPOOL checks: 1 agent, 1 variable, variable does not exist in pool." */, 81);
+        _TestUtil.TCASE(__text + 140064 /* "Basic SWPOOL/CVPOOL checks: 1 agent, 1 variable, variable does not exist in pool." */, 81);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        Assign(agent, 32, _text + 140152 /* "AGENT2" */, 6);
+        Assign(agent, 32, __text + 140152 /* "AGENT2" */, 6);
         nvars_value = 1;
-        Assign(vars, 32, _text + 140160 /* "VAR2" */, 4);
+        Assign(vars, 32, __text + 140160 /* "VAR2" */, 4);
 
         *nvars = nvars_value;
         _SpiceLib.SWPOOL(agent, 32, nvars, vars, 32);
         nvars_value = *nvars;
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -434,13 +434,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140016 /* "Update 0" */, 8, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 140016 /* "Update 0" */, 8, update, Arg(&__i1, 1), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -450,13 +450,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140032 /* "Update 1" */, 8, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 140032 /* "Update 1" */, 8, update, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -467,20 +467,20 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLPOOL();
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140168 /* "Update 3" */, 8, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 140168 /* "Update 3" */, 8, update, Arg(&__i1, 1), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -490,13 +490,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140184 /* "Update 4" */, 8, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 140184 /* "Update 4" */, 8, update, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -505,19 +505,19 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140200 /* "Set one watch and delete it; variable exists." */, 45);
+        _TestUtil.TCASE(__text + 140200 /* "Set one watch and delete it; variable exists." */, 45);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        Assign(agent, 32, _text + 140248 /* "AGENT3" */, 6);
+        Assign(agent, 32, __text + 140248 /* "AGENT3" */, 6);
         nvars_value = 1;
-        Assign(vars, 32, _text + 140256 /* "VAR3" */, 4);
+        Assign(vars, 32, __text + 140256 /* "VAR3" */, 4);
         dpvals[0] = -999.0;
 
-        _SpiceLib.PDPOOL(vars, 32, Arg(&_i1, 1), dpvals);
+        _SpiceLib.PDPOOL(vars, 32, Arg(&__i1, 1), dpvals);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -526,7 +526,7 @@ public unsafe partial class TSpiceMain
         nvars_value = *nvars;
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -538,7 +538,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -548,7 +548,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DWPOOL(agent, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLPOOL();
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -570,51 +570,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSL(_text + 140016 /* "Update 0" */, 8, update, Arg(&_i1, 0), ok);
-        nagent_value = *nagent;
-        nvars_value = *nvars;
-
-        //
-        // ---- Case -------------------------------------------------------------
-        //
-        *nagent = nagent_value;
-        *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140264 /* "Delete the watches from the previous tests." */, 43);
-        nagent_value = *nagent;
-        nvars_value = *nvars;
-
-        _SpiceLib.CVPOOL(_text + 140000 /* "AGENT1" */, 6, update);
-        *nagent = nagent_value;
-        *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        nagent_value = *nagent;
-        nvars_value = *nvars;
-        _SpiceLib.DWPOOL(_text + 140000 /* "AGENT1" */, 6);
-        *nagent = nagent_value;
-        *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        nagent_value = *nagent;
-        nvars_value = *nvars;
-
-        _SpiceLib.CVPOOL(_text + 140152 /* "AGENT2" */, 6, update);
-        _SpiceLib.DWPOOL(_text + 140152 /* "AGENT2" */, 6);
-        *nagent = nagent_value;
-        *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        nagent_value = *nagent;
-        nvars_value = *nvars;
-
-        _SpiceLib.CVPOOL(_text + 140248 /* "AGENT3" */, 6, update);
-        _SpiceLib.DWPOOL(_text + 140248 /* "AGENT3" */, 6);
-        *nagent = nagent_value;
-        *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKSL(__text + 140016 /* "Update 0" */, 8, update, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -623,24 +585,62 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140312 /* "Set multiple watches on one variable; variable does not exist in the kernel pool." */, 81);
+        _TestUtil.TCASE(__text + 140264 /* "Delete the watches from the previous tests." */, 43);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        Assign(vars, 32, _text + 140008 /* "VAR1" */, 4);
+        _SpiceLib.CVPOOL(__text + 140000 /* "AGENT1" */, 6, update);
+        *nagent = nagent_value;
+        *nvars = nvars_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        nagent_value = *nagent;
+        nvars_value = *nvars;
+        _SpiceLib.DWPOOL(__text + 140000 /* "AGENT1" */, 6);
+        *nagent = nagent_value;
+        *nvars = nvars_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        nagent_value = *nagent;
+        nvars_value = *nvars;
+
+        _SpiceLib.CVPOOL(__text + 140152 /* "AGENT2" */, 6, update);
+        _SpiceLib.DWPOOL(__text + 140152 /* "AGENT2" */, 6);
+        *nagent = nagent_value;
+        *nvars = nvars_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        nagent_value = *nagent;
+        nvars_value = *nvars;
+
+        _SpiceLib.CVPOOL(__text + 140248 /* "AGENT3" */, 6, update);
+        _SpiceLib.DWPOOL(__text + 140248 /* "AGENT3" */, 6);
+        *nagent = nagent_value;
+        *nvars = nvars_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        nagent_value = *nagent;
+        nvars_value = *nvars;
+
+        //
+        // ---- Case -------------------------------------------------------------
+        //
+        *nagent = nagent_value;
+        *nvars = nvars_value;
+        _TestUtil.TCASE(__text + 140312 /* "Set multiple watches on one variable; variable does not exist in the kernel pool." */, 81);
+        nagent_value = *nagent;
+        nvars_value = *nvars;
+
+        Assign(vars, 32, __text + 140008 /* "VAR1" */, 4);
 
         nagent_value = 100;
 
-        int _last1 = nagent_value;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = nagent_value;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
-            Assign(agents + (*i - 1) * 32, 32, _text + 140400 /* "AGENT#" */, 6);
-            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
+            Assign(agents + (*i - 1) * 32, 32, __text + 140400 /* "AGENT#" */, 6);
+            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
 
-            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&_i1, 1), vars, 32);
+            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&__i1, 1), vars, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -649,41 +649,41 @@ public unsafe partial class TSpiceMain
         // Since these watches are new, each agent should be notified
         // of an update. Verify this.
         //
-        int _last2 = nagent_value;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = nagent_value;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
-            Assign(qname, 80, _text + 140408 /* "(0) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140408 /* "(0) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140424 /* "(1) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140424 /* "(1) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -695,19 +695,19 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Get the agents for VAR(1).
         //
-        _SpiceLib.SSIZEC(Arg(&_i1, mxnote), agtset, 32);
+        _SpiceLib.SSIZEC(Arg(&__i1, mxnote), agtset, 32);
 
         _SpiceLib.ZZGAPOOL(vars, 32, uwvars, 32, uwptrs, uwpool, uwagnt, 32, agtset, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -719,12 +719,12 @@ public unsafe partial class TSpiceMain
         nagent_value = *nagent;
 
         *nagent = nagent_value;
-        _SpiceLib.VALIDC(Arg(&_i1, mxnote), nagent, xagset, 32);
+        _SpiceLib.VALIDC(Arg(&__i1, mxnote), nagent, xagset, 32);
         nagent_value = *nagent;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140440 /* "AGTSET" */, 6, agtset + 6 * 32, 32, _text + 1192 /* "=" */, 1, xagset + 6 * 32, 32, nagent, ok);
+        _TestUtil.CHCKAC(__text + 140440 /* "AGTSET" */, 6, agtset + 6 * 32, 32, __text + 1192 /* "=" */, 1, xagset + 6 * 32, 32, nagent, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -741,19 +741,19 @@ public unsafe partial class TSpiceMain
         //
         // Delete watches in order of insertion.
         //
-        int _last3 = nagent_value;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = nagent_value;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -764,13 +764,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -778,55 +778,55 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set watches in the original order.
         //
-        int _last4 = nagent_value;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = nagent_value;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
-            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&_i1, 1), vars, 32);
+            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&__i1, 1), vars, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140464 /* "(2) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140464 /* "(2) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140480 /* "(3) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140480 /* "(3) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -839,13 +839,13 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -856,13 +856,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -870,55 +870,55 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set watches in the original order.
         //
-        int _last6 = nagent_value;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = nagent_value;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
-            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&_i1, 1), vars, 32);
+            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&__i1, 1), vars, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140512 /* "(4) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140512 /* "(4) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140528 /* "(5) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140528 /* "(5) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -931,13 +931,13 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -948,13 +948,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140544 /* "UWVARS (2)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140544 /* "UWVARS (2)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -962,55 +962,55 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set watches in the original order.
         //
-        int _last8 = nagent_value;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = nagent_value;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
-            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&_i1, 1), vars, 32);
+            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&__i1, 1), vars, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140560 /* "(6) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140560 /* "(6) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140576 /* "(7) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140576 /* "(7) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1022,21 +1022,21 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ORDERC(agents, 32, nagent, ordvec);
         nagent_value = *nagent;
 
-        int _last9 = nagent_value;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = nagent_value;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             *j = ordvec[*i - 1];
 
             _SpiceLib.DWPOOL(agents + (*j - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1047,13 +1047,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140592 /* "UWVARS (3)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140592 /* "UWVARS (3)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1061,7 +1061,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1070,37 +1070,37 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140608 /* "Set multiple watches on multiple variables; variables do not exist in the kernel pool. Each agent watches the same variables." */, 125);
+        _TestUtil.TCASE(__text + 140608 /* "Set multiple watches on multiple variables; variables do not exist in the kernel pool. Each agent watches the same variables." */, 125);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         nvars_value = 19;
         nagent_value = 11;
 
-        int _last10 = nvars_value;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = nvars_value;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
-            Assign(vars + (*i - 1) * 32, 32, _text + 140736 /* "VARS#" */, 5);
-            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
+            Assign(vars + (*i - 1) * 32, 32, __text + 140736 /* "VARS#" */, 5);
+            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
 
-        int _last11 = nagent_value;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = nagent_value;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
-            Assign(agents + (*i - 1) * 32, 32, _text + 140400 /* "AGENT#" */, 6);
-            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
+            Assign(agents + (*i - 1) * 32, 32, __text + 140400 /* "AGENT#" */, 6);
+            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
 
             *nvars = nvars_value;
             _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, nvars, vars, 32);
             nvars_value = *nvars;
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1109,41 +1109,41 @@ public unsafe partial class TSpiceMain
         // Since these watches are new, each agent should be notified
         // of an update. Verify this.
         //
-        int _last12 = nagent_value;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = nagent_value;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
-            Assign(qname, 80, _text + 140408 /* "(0) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140408 /* "(0) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140424 /* "(1) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140424 /* "(1) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1155,7 +1155,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1167,26 +1167,26 @@ public unsafe partial class TSpiceMain
         nagent_value = *nagent;
 
         *nagent = nagent_value;
-        _SpiceLib.VALIDC(Arg(&_i1, mxnote), nagent, xagset, 32);
+        _SpiceLib.VALIDC(Arg(&__i1, mxnote), nagent, xagset, 32);
         nagent_value = *nagent;
 
         //
         // Get the agents for each kernel variable; compare these to
         // our sorted agent set.
         //
-        int _last13 = nvars_value;
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = nvars_value;
+        for (*i = 1; *i <= __last13; *i += 1)
         {
             _SpiceLib.ZZGAPOOL(vars + (*i - 1) * 32, 32, uwvars, 32, uwptrs, uwpool, uwagnt, 32, agtset, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKAC(_text + 140440 /* "AGTSET" */, 6, agtset + 6 * 32, 32, _text + 1192 /* "=" */, 1, xagset + 6 * 32, 32, nagent, ok);
+            _TestUtil.CHCKAC(__text + 140440 /* "AGTSET" */, 6, agtset + 6 * 32, 32, __text + 1192 /* "=" */, 1, xagset + 6 * 32, 32, nagent, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1194,19 +1194,19 @@ public unsafe partial class TSpiceMain
         //
         // Delete watches in order of insertion.
         //
-        int _last14 = nagent_value;
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = nagent_value;
+        for (*i = 1; *i <= __last14; *i += 1)
         {
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1217,13 +1217,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1231,57 +1231,57 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set the watches.
         //
-        int _last15 = nagent_value;
-        for (*i = 1; *i <= _last15; *i += 1)
+        int __last15 = nagent_value;
+        for (*i = 1; *i <= __last15; *i += 1)
         {
             *nvars = nvars_value;
             _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, nvars, vars, 32);
             nvars_value = *nvars;
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140464 /* "(2) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140464 /* "(2) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140480 /* "(3) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140480 /* "(3) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1294,13 +1294,13 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1311,13 +1311,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1325,57 +1325,57 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set the watches.
         //
-        int _last17 = nagent_value;
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = nagent_value;
+        for (*i = 1; *i <= __last17; *i += 1)
         {
             *nvars = nvars_value;
             _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, nvars, vars, 32);
             nvars_value = *nvars;
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140512 /* "(4) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140512 /* "(4) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140528 /* "(5) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140528 /* "(5) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1387,21 +1387,21 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ORDERC(agents, 32, nagent, ordvec);
         nagent_value = *nagent;
 
-        int _last18 = nagent_value;
-        for (*i = 1; *i <= _last18; *i += 1)
+        int __last18 = nagent_value;
+        for (*i = 1; *i <= __last18; *i += 1)
         {
             *j = ordvec[*i - 1];
 
             _SpiceLib.DWPOOL(agents + (*j - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1412,13 +1412,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140592 /* "UWVARS (3)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140592 /* "UWVARS (3)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1426,7 +1426,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1435,7 +1435,7 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140744 /* "Set multiple watches on multiple variables; variables do not exist in the kernel pool. Each agent watches a different set of variables." */, 135);
+        _TestUtil.TCASE(__text + 140744 /* "Set multiple watches on multiple variables; variables do not exist in the kernel pool. Each agent watches a different set of variables." */, 135);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1446,27 +1446,27 @@ public unsafe partial class TSpiceMain
         nvars_value = 31;
         nagent_value = 21;
 
-        int _last19 = nagent_value;
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = nagent_value;
+        for (*i = 1; *i <= __last19; *i += 1)
         {
-            Assign(agents + (*i - 1) * 32, 32, _text + 140400 /* "AGENT#" */, 6);
-            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
+            Assign(agents + (*i - 1) * 32, 32, __text + 140400 /* "AGENT#" */, 6);
+            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
 
-            int _last20 = nvars_value;
-            for (*j = 1; *j <= _last20; *j += 1)
+            int __last20 = nvars_value;
+            for (*j = 1; *j <= __last20; *j += 1)
             {
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -1476,7 +1476,7 @@ public unsafe partial class TSpiceMain
             nvars_value = *nvars;
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1485,41 +1485,41 @@ public unsafe partial class TSpiceMain
         // Since these watches are new, each agent should be notified
         // of an update. Verify this.
         //
-        int _last21 = nagent_value;
-        for (*i = 1; *i <= _last21; *i += 1)
+        int __last21 = nagent_value;
+        for (*i = 1; *i <= __last21; *i += 1)
         {
-            Assign(qname, 80, _text + 140408 /* "(0) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140408 /* "(0) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140424 /* "(1) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140424 /* "(1) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1531,34 +1531,34 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Get the agent (note: singular) for each kernel variable.
         //
-        int _last22 = nagent_value;
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = nagent_value;
+        for (*i = 1; *i <= __last22; *i += 1)
         {
-            int _last23 = nvars_value;
-            for (*j = 1; *j <= _last23; *j += 1)
+            int __last23 = nvars_value;
+            for (*j = 1; *j <= __last23; *j += 1)
             {
                 //
                 // Re-create the name VARS(J).
                 //
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
@@ -1568,28 +1568,28 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.ZZGAPOOL(vars + (*j - 1) * 32, 32, uwvars, 32, uwptrs, uwpool, uwagnt, 32, agtset, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                Assign(qname, 80, _text + 140888 /* "CARDC(AGTSET) (#,#)" */, 19);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                Assign(qname, 80, __text + 140888 /* "CARDC(AGTSET) (#,#)" */, 19);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                nagent_value = *nagent;
-                nvars_value = *nvars;
-
-                *nagent = nagent_value;
-                *nvars = nvars_value;
-                _TestUtil.CHCKSI(qname, 80, Arg(&_i1, _SpiceLib.CARDC(agtset, 32)), _text + 1192 /* "=" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSC(_text + 140912 /* "AGTSET (0)" */, 10, agtset + 6 * 32, 32, _text + 1192 /* "=" */, 1, agents + (*i - 1) * 32, 32, ok);
+                _TestUtil.CHCKSI(qname, 80, Arg(&__i1, _SpiceLib.CARDC(agtset, 32)), __text + 1192 /* "=" */, 1, Arg(&__i2, 1), Arg(&__i3, 0), ok);
+                nagent_value = *nagent;
+                nvars_value = *nvars;
+
+                *nagent = nagent_value;
+                *nvars = nvars_value;
+                _TestUtil.CHCKSC(__text + 140912 /* "AGTSET (0)" */, 10, agtset + 6 * 32, 32, __text + 1192 /* "=" */, 1, agents + (*i - 1) * 32, 32, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -1598,19 +1598,19 @@ public unsafe partial class TSpiceMain
         //
         // Delete watches in order of insertion.
         //
-        int _last24 = nagent_value;
-        for (*i = 1; *i <= _last24; *i += 1)
+        int __last24 = nagent_value;
+        for (*i = 1; *i <= __last24; *i += 1)
         {
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1621,13 +1621,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1635,31 +1635,31 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set the watches.
         //
-        int _last25 = nagent_value;
-        for (*i = 1; *i <= _last25; *i += 1)
+        int __last25 = nagent_value;
+        for (*i = 1; *i <= __last25; *i += 1)
         {
-            int _last26 = nvars_value;
-            for (*j = 1; *j <= _last26; *j += 1)
+            int __last26 = nvars_value;
+            for (*j = 1; *j <= __last26; *j += 1)
             {
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -1669,42 +1669,42 @@ public unsafe partial class TSpiceMain
             nvars_value = *nvars;
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140464 /* "(2) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140464 /* "(2) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140480 /* "(3) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140480 /* "(3) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1717,13 +1717,13 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1734,13 +1734,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1748,31 +1748,31 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set the watches.
         //
-        int _last28 = nagent_value;
-        for (*i = 1; *i <= _last28; *i += 1)
+        int __last28 = nagent_value;
+        for (*i = 1; *i <= __last28; *i += 1)
         {
-            int _last29 = nvars_value;
-            for (*j = 1; *j <= _last29; *j += 1)
+            int __last29 = nvars_value;
+            for (*j = 1; *j <= __last29; *j += 1)
             {
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -1782,42 +1782,42 @@ public unsafe partial class TSpiceMain
             nvars_value = *nvars;
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            Assign(qname, 80, _text + 140512 /* "(4) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140512 /* "(4) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             //
             // Make sure a second test indicates "no update."
             //
-            Assign(qname, 80, _text + 140528 /* "(5) Update #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 140528 /* "(5) Update #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1829,21 +1829,21 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ORDERC(agents, 32, nagent, ordvec);
         nagent_value = *nagent;
 
-        int _last30 = nagent_value;
-        for (*i = 1; *i <= _last30; *i += 1)
+        int __last30 = nagent_value;
+        for (*i = 1; *i <= __last30; *i += 1)
         {
             *j = ordvec[*i - 1];
 
             _SpiceLib.DWPOOL(agents + (*j - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -1854,13 +1854,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140544 /* "UWVARS (2)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140544 /* "UWVARS (2)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1868,7 +1868,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1877,7 +1877,7 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 140928 /* "Set multiple watches on multiple variables; variables do not exist in the kernel pool. Variables are watched by multiple agents." */, 128);
+        _TestUtil.TCASE(__text + 140928 /* "Set multiple watches on multiple variables; variables do not exist in the kernel pool. Variables are watched by multiple agents." */, 128);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -1889,49 +1889,49 @@ public unsafe partial class TSpiceMain
         nvars_value = 21;
         nagent_value = 11;
 
-        int _last31 = *nset;
-        for (*i = 1; *i <= _last31; *i += 1)
+        int __last31 = *nset;
+        for (*i = 1; *i <= __last31; *i += 1)
         {
-            int _last32 = nvars_value;
-            for (*j = 1; *j <= _last32; *j += 1)
+            int __last32 = nvars_value;
+            for (*j = 1; *j <= __last32; *j += 1)
             {
                 //
                 // Each variable name includes I and J.
                 //
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
 
-            int _last33 = nagent_value;
-            for (*j = 1; *j <= _last33; *j += 1)
+            int __last33 = nagent_value;
+            for (*j = 1; *j <= __last33; *j += 1)
             {
                 //
                 // Each agent name includes I and J.
                 //
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
@@ -1944,7 +1944,7 @@ public unsafe partial class TSpiceMain
                 nvars_value = *nvars;
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -1954,81 +1954,81 @@ public unsafe partial class TSpiceMain
         // Since these watches are new, each agent should be notified
         // of an update. Verify this.
         //
-        int _last34 = *nset;
-        for (*i = 1; *i <= _last34; *i += 1)
+        int __last34 = *nset;
+        for (*i = 1; *i <= __last34; *i += 1)
         {
-            int _last35 = nagent_value;
-            for (*j = 1; *j <= _last35; *j += 1)
+            int __last35 = nagent_value;
+            for (*j = 1; *j <= __last35; *j += 1)
             {
-                Assign(qname, 80, _text + 141080 /* "(0) Update # #" */, 14);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 141080 /* "(0) Update # #" */, 14);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                nagent_value = *nagent;
-                nvars_value = *nvars;
-
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
-                *nagent = nagent_value;
-                *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                nagent_value = *nagent;
+                nvars_value = *nvars;
+
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                *nagent = nagent_value;
+                *nvars = nvars_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.CVPOOL(agents + (*j - 1) * 32, 32, update);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 //
                 // Make sure a second test indicates "no update."
                 //
-                Assign(qname, 80, _text + 141096 /* "(1) Update # #" */, 14);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 141096 /* "(1) Update # #" */, 14);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.CVPOOL(agents + (*j - 1) * 32, 32, update);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2041,37 +2041,37 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Get the agent (note: singular) for each kernel variable.
         //
-        int _last36 = *nset;
-        for (*i = 1; *i <= _last36; *i += 1)
+        int __last36 = *nset;
+        for (*i = 1; *i <= __last36; *i += 1)
         {
             //
             // Re-create the agent and variable names.
             //
-            int _last37 = nvars_value;
-            for (*j = 1; *j <= _last37; *j += 1)
+            int __last37 = nvars_value;
+            for (*j = 1; *j <= __last37; *j += 1)
             {
                 //
                 // Each variable name includes I and J.
                 //
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2079,39 +2079,39 @@ public unsafe partial class TSpiceMain
             //
             // Create an agent set while we're creating agent names.
             //
-            _SpiceLib.SCARDC(Arg(&_i1, 0), xagset, 32);
+            _SpiceLib.SCARDC(Arg(&__i1, 0), xagset, 32);
 
-            int _last38 = nagent_value;
-            for (*j = 1; *j <= _last38; *j += 1)
+            int __last38 = nagent_value;
+            for (*j = 1; *j <= __last38; *j += 1)
             {
                 //
                 // Each agent name includes I and J.
                 //
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.INSRTC(agents + (*j - 1) * 32, 32, xagset, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
 
-            int _last39 = nvars_value;
-            for (*j = 1; *j <= _last39; *j += 1)
+            int __last39 = nvars_value;
+            for (*j = 1; *j <= __last39; *j += 1)
             {
                 //
                 // Get the current watch state.
@@ -2119,28 +2119,28 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.ZZGAPOOL(vars + (*j - 1) * 32, 32, uwvars, 32, uwptrs, uwpool, uwagnt, 32, agtset, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                Assign(qname, 80, _text + 140888 /* "CARDC(AGTSET) (#,#)" */, 19);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                Assign(qname, 80, __text + 140888 /* "CARDC(AGTSET) (#,#)" */, 19);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                nagent_value = *nagent;
-                nvars_value = *nvars;
-
-                *nagent = nagent_value;
-                *nvars = nvars_value;
-                _TestUtil.CHCKSI(qname, 80, Arg(&_i1, _SpiceLib.CARDC(agtset, 32)), _text + 1192 /* "=" */, 1, nagent, Arg(&_i2, 0), ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKAC(_text + 140912 /* "AGTSET (0)" */, 10, agtset + 6 * 32, 32, _text + 1192 /* "=" */, 1, xagset + 6 * 32, 32, nagent, ok);
+                _TestUtil.CHCKSI(qname, 80, Arg(&__i1, _SpiceLib.CARDC(agtset, 32)), __text + 1192 /* "=" */, 1, nagent, Arg(&__i2, 0), ok);
+                nagent_value = *nagent;
+                nvars_value = *nvars;
+
+                *nagent = nagent_value;
+                *nvars = nvars_value;
+                _TestUtil.CHCKAC(__text + 140912 /* "AGTSET (0)" */, 10, agtset + 6 * 32, 32, __text + 1192 /* "=" */, 1, xagset + 6 * 32, 32, nagent, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2149,31 +2149,31 @@ public unsafe partial class TSpiceMain
         //
         // Delete watches in order of insertion.
         //
-        int _last40 = *nset;
-        for (*i = 1; *i <= _last40; *i += 1)
+        int __last40 = *nset;
+        for (*i = 1; *i <= __last40; *i += 1)
         {
-            int _last41 = nagent_value;
-            for (*j = 1; *j <= _last41; *j += 1)
+            int __last41 = nagent_value;
+            for (*j = 1; *j <= __last41; *j += 1)
             {
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.DWPOOL(agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2185,13 +2185,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140448 /* "UWVARS (0)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2199,56 +2199,56 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Re-set the watches.
         //
-        int _last42 = *nset;
-        for (*i = 1; *i <= _last42; *i += 1)
+        int __last42 = *nset;
+        for (*i = 1; *i <= __last42; *i += 1)
         {
-            int _last43 = nvars_value;
-            for (*j = 1; *j <= _last43; *j += 1)
+            int __last43 = nvars_value;
+            for (*j = 1; *j <= __last43; *j += 1)
             {
                 //
                 // Each variable name includes I and J.
                 //
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
 
-            int _last44 = nagent_value;
-            for (*j = 1; *j <= _last44; *j += 1)
+            int __last44 = nagent_value;
+            for (*j = 1; *j <= __last44; *j += 1)
             {
                 //
                 // Each agent name includes I and J.
                 //
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
@@ -2261,7 +2261,7 @@ public unsafe partial class TSpiceMain
                 nvars_value = *nvars;
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2269,78 +2269,78 @@ public unsafe partial class TSpiceMain
             //
             // Check update status.
             //
-            int _last45 = nagent_value;
-            for (*j = 1; *j <= _last45; *j += 1)
+            int __last45 = nagent_value;
+            for (*j = 1; *j <= __last45; *j += 1)
             {
-                Assign(qname, 80, _text + 141112 /* "(2) Update # #" */, 14);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 141112 /* "(2) Update # #" */, 14);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                nagent_value = *nagent;
-                nvars_value = *nvars;
-
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
-                *nagent = nagent_value;
-                *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                nagent_value = *nagent;
+                nvars_value = *nvars;
+
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                *nagent = nagent_value;
+                *nvars = nvars_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.CVPOOL(agents + (*j - 1) * 32, 32, update);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 //
                 // Make sure a second test indicates "no update."
                 //
-                Assign(qname, 80, _text + 141128 /* "(3) Update # #" */, 14);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 141128 /* "(3) Update # #" */, 14);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.CVPOOL(agents + (*j - 1) * 32, 32, update);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2353,25 +2353,25 @@ public unsafe partial class TSpiceMain
         {
             for (*j = nagent_value; *j >= 1; *j -= 1)
             {
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.DWPOOL(agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2382,13 +2382,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2396,7 +2396,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2405,51 +2405,51 @@ public unsafe partial class TSpiceMain
         //
         // This time, create a set of all agents.
         //
-        _SpiceLib.SCARDC(Arg(&_i1, 0), agtset, 32);
+        _SpiceLib.SCARDC(Arg(&__i1, 0), agtset, 32);
 
-        int _last48 = *nset;
-        for (*i = 1; *i <= _last48; *i += 1)
+        int __last48 = *nset;
+        for (*i = 1; *i <= __last48; *i += 1)
         {
-            int _last49 = nvars_value;
-            for (*j = 1; *j <= _last49; *j += 1)
+            int __last49 = nvars_value;
+            for (*j = 1; *j <= __last49; *j += 1)
             {
                 //
                 // Each variable name includes I and J.
                 //
-                Assign(vars + (*j - 1) * 32, 32, _text + 140880 /* "VARS#_#" */, 7);
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
+                Assign(vars + (*j - 1) * 32, 32, __text + 140880 /* "VARS#_#" */, 7);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(vars + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, vars + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
 
-            int _last50 = nagent_value;
-            for (*j = 1; *j <= _last50; *j += 1)
+            int __last50 = nagent_value;
+            for (*j = 1; *j <= __last50; *j += 1)
             {
                 //
                 // Each agent name includes I and J.
                 //
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
@@ -2462,7 +2462,7 @@ public unsafe partial class TSpiceMain
                 nvars_value = *nvars;
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
@@ -2472,7 +2472,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.INSRTC(agents + (*j - 1) * 32, 32, agtset, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2480,78 +2480,78 @@ public unsafe partial class TSpiceMain
             //
             // Check update status.
             //
-            int _last51 = nagent_value;
-            for (*j = 1; *j <= _last51; *j += 1)
+            int __last51 = nagent_value;
+            for (*j = 1; *j <= __last51; *j += 1)
             {
-                Assign(qname, 80, _text + 141144 /* "(4) Update # #" */, 14);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 141144 /* "(4) Update # #" */, 14);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                nagent_value = *nagent;
-                nvars_value = *nvars;
-
-                Assign(agents + (*j - 1) * 32, 32, _text + 141064 /* "AGENTS#_#" */, 9);
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
-                *nagent = nagent_value;
-                *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
-                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, _text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                Assign(agents + (*j - 1) * 32, 32, __text + 141064 /* "AGENTS#_#" */, 9);
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*j - 1) * 32, 32);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                nagent_value = *nagent;
+                nvars_value = *nvars;
+
+                _SpiceLib.REPMI(agents + (*j - 1) * 32, 32, __text + 1000 /* "#" */, 1, j, agents + (*j - 1) * 32, 32);
+                *nagent = nagent_value;
+                *nvars = nvars_value;
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.CVPOOL(agents + (*j - 1) * 32, 32, update);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 1), ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 //
                 // Make sure a second test indicates "no update."
                 //
-                Assign(qname, 80, _text + 141160 /* "(5) Update # #" */, 14);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 141160 /* "(5) Update # #" */, 14);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, j, qname, 80);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, j, qname, 80);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 _SpiceLib.CVPOOL(agents + (*j - 1) * 32, 32, update);
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
 
                 *nagent = nagent_value;
                 *nvars = nvars_value;
-                _TestUtil.CHCKSL(qname, 80, update, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(qname, 80, update, Arg(&__i1, 0), ok);
                 nagent_value = *nagent;
                 nvars_value = *nvars;
             }
@@ -2560,13 +2560,13 @@ public unsafe partial class TSpiceMain
         //
         // Delete watches in sorted order.
         //
-        int _last52 = _SpiceLib.CARDC(agtset, 32);
-        for (*i = 1; *i <= _last52; *i += 1)
+        int __last52 = _SpiceLib.CARDC(agtset, 32);
+        for (*i = 1; *i <= __last52; *i += 1)
         {
             _SpiceLib.DWPOOL(agtset + (*i + 5) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -2576,13 +2576,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2590,7 +2590,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2605,19 +2605,19 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 141176 /* "Try to delete watch with update pending" */, 39);
+        _TestUtil.TCASE(__text + 141176 /* "Try to delete watch with update pending" */, 39);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        Assign(agent, 32, _text + 140000 /* "AGENT1" */, 6);
+        Assign(agent, 32, __text + 140000 /* "AGENT1" */, 6);
         nvars_value = 1;
-        Assign(vars, 32, _text + 140008 /* "VAR1" */, 4);
+        Assign(vars, 32, __text + 140008 /* "VAR1" */, 4);
         dpvals[0] = -999.0;
 
-        _SpiceLib.PDPOOL(vars, 32, Arg(&_i1, 1), dpvals);
+        _SpiceLib.PDPOOL(vars, 32, Arg(&__i1, 1), dpvals);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2626,7 +2626,7 @@ public unsafe partial class TSpiceMain
         nvars_value = *nvars;
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2636,7 +2636,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DWPOOL(agent, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 141216 /* "SPICE(UPDATEPENDING)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 141216 /* "SPICE(UPDATEPENDING)" */, 20, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2646,14 +2646,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CVPOOL(agent, 32, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         _SpiceLib.DWPOOL(agent, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2662,14 +2662,14 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 141240 /* "Determine the number of watches set outside of this test family." */, 64);
+        _TestUtil.TCASE(__text + 141240 /* "Determine the number of watches set outside of this test family." */, 64);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2686,7 +2686,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 141312 /* "NAVAIL" */, 6, navail, _text + 7344 /* ">" */, 1, Arg(&_i1, 4000), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 141312 /* "NAVAIL" */, 6, navail, __text + 7344 /* ">" */, 1, Arg(&__i1, 4000), Arg(&__i2, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2695,21 +2695,21 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 141320 /* "Kernel variable set overflow: large variable set" */, 48);
+        _TestUtil.TCASE(__text + 141320 /* "Kernel variable set overflow: large variable set" */, 48);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        int _last53 = *navail + 1;
-        for (*i = 1; *i <= _last53; *i += 1)
+        int __last53 = *navail + 1;
+        for (*i = 1; *i <= __last53; *i += 1)
         {
-            Assign(vars + (*i - 1) * 32, 32, _text + 141376 /* "VAR(#)" */, 6);
-            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
+            Assign(vars + (*i - 1) * 32, 32, __text + 141376 /* "VAR(#)" */, 6);
+            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
         }
 
-        _SpiceLib.SWPOOL(_text + 140000 /* "AGENT1" */, 6, Arg(&_i1, *navail + 1), vars, 32);
+        _SpiceLib.SWPOOL(__text + 140000 /* "AGENT1" */, 6, Arg(&__i1, *navail + 1), vars, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 141384 /* "SPICE(KERVARSETOVERFLOW)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 141384 /* "SPICE(KERVARSETOVERFLOW)" */, 24, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2720,13 +2720,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2734,7 +2734,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2743,20 +2743,20 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 141416 /* "Kernel variable set overflow: single variable" */, 45);
+        _TestUtil.TCASE(__text + 141416 /* "Kernel variable set overflow: single variable" */, 45);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        int _last54 = *navail;
-        for (*i = 1; *i <= _last54; *i += 1)
+        int __last54 = *navail;
+        for (*i = 1; *i <= __last54; *i += 1)
         {
-            Assign(vars + (*i - 1) * 32, 32, _text + 141376 /* "VAR(#)" */, 6);
-            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
+            Assign(vars + (*i - 1) * 32, 32, __text + 141376 /* "VAR(#)" */, 6);
+            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
 
-            _SpiceLib.SWPOOL(_text + 140000 /* "AGENT1" */, 6, Arg(&_i1, 1), vars + (*i - 1) * 32, 32);
+            _SpiceLib.SWPOOL(__text + 140000 /* "AGENT1" */, 6, Arg(&__i1, 1), vars + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -2764,27 +2764,27 @@ public unsafe partial class TSpiceMain
         //
         // The last straw.
         //
-        _SpiceLib.SWPOOL(_text + 140000 /* "AGENT1" */, 6, Arg(&_i1, 1), _text + 141464 /* "last straw" */, 10);
+        _SpiceLib.SWPOOL(__text + 140000 /* "AGENT1" */, 6, Arg(&__i1, 1), __text + 141464 /* "last straw" */, 10);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 141384 /* "SPICE(KERVARSETOVERFLOW)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 141384 /* "SPICE(KERVARSETOVERFLOW)" */, 24, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Clean up.
         //
-        _SpiceLib.CVPOOL(_text + 140000 /* "AGENT1" */, 6, update);
+        _SpiceLib.CVPOOL(__text + 140000 /* "AGENT1" */, 6, update);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
-        _SpiceLib.DWPOOL(_text + 140000 /* "AGENT1" */, 6);
+        _SpiceLib.DWPOOL(__text + 140000 /* "AGENT1" */, 6);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2794,13 +2794,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2808,7 +2808,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2817,19 +2817,19 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 141480 /* "Too many agents for one variable" */, 32);
+        _TestUtil.TCASE(__text + 141480 /* "Too many agents for one variable" */, 32);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         for (*i = 1; *i <= maxagt; *i += 1)
         {
-            Assign(agents + (*i - 1) * 32, 32, _text + 141520 /* "AGENTS(#)" */, 9);
-            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
+            Assign(agents + (*i - 1) * 32, 32, __text + 141520 /* "AGENTS(#)" */, 9);
+            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
 
-            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&_i1, 1), _text + 140008 /* "VAR1" */, 4);
+            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&__i1, 1), __text + 140008 /* "VAR1" */, 4);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -2837,10 +2837,10 @@ public unsafe partial class TSpiceMain
         //
         // The last straw.
         //
-        _SpiceLib.SWPOOL(_text + 141464 /* "last straw" */, 10, Arg(&_i1, 1), _text + 140008 /* "VAR1" */, 4);
+        _SpiceLib.SWPOOL(__text + 141464 /* "last straw" */, 10, Arg(&__i1, 1), __text + 140008 /* "VAR1" */, 4);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 141536 /* "SPICE(TOOMANYWATCHES)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 141536 /* "SPICE(TOOMANYWATCHES)" */, 21, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2852,14 +2852,14 @@ public unsafe partial class TSpiceMain
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -2870,13 +2870,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2884,7 +2884,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2893,7 +2893,7 @@ public unsafe partial class TSpiceMain
         //
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.TCASE(_text + 141560 /* "Agent pool overflow" */, 19);
+        _TestUtil.TCASE(__text + 141560 /* "Agent pool overflow" */, 19);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2904,7 +2904,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2912,30 +2912,30 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= maxagt; *i += 1)
         {
-            Assign(vars + (*i - 1) * 32, 32, _text + 141584 /* "VARS(#)" */, 7);
-            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
+            Assign(vars + (*i - 1) * 32, 32, __text + 141584 /* "VARS(#)" */, 7);
+            _SpiceLib.REPMI(vars + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, vars + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
 
-        int _last58 = *n;
-        for (*i = 1; *i <= _last58; *i += 1)
+        int __last58 = *n;
+        for (*i = 1; *i <= __last58; *i += 1)
         {
-            Assign(agents + (*i - 1) * 32, 32, _text + 141520 /* "AGENTS(#)" */, 9);
-            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
+            Assign(agents + (*i - 1) * 32, 32, __text + 141520 /* "AGENTS(#)" */, 9);
+            _SpiceLib.REPMI(agents + (*i - 1) * 32, 32, __text + 1000 /* "#" */, 1, i, agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
-            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&_i1, maxagt), vars, 32);
+            _SpiceLib.SWPOOL(agents + (*i - 1) * 32, 32, Arg(&__i1, maxagt), vars, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -2943,30 +2943,30 @@ public unsafe partial class TSpiceMain
         //
         // The last straw.
         //
-        _SpiceLib.SWPOOL(_text + 141464 /* "last straw" */, 10, Arg(&_i1, maxagt), vars, 32);
+        _SpiceLib.SWPOOL(__text + 141464 /* "last straw" */, 10, Arg(&__i1, maxagt), vars, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 141592 /* "SPICE(AGENTLISTOVERFLOW)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 141592 /* "SPICE(AGENTLISTOVERFLOW)" */, 24, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         //
         // Clean up.
         //
-        int _last59 = *n;
-        for (*i = 1; *i <= _last59; *i += 1)
+        int __last59 = *n;
+        for (*i = 1; *i <= __last59; *i += 1)
         {
             _SpiceLib.CVPOOL(agents + (*i - 1) * 32, 32, update);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
 
             _SpiceLib.DWPOOL(agents + (*i - 1) * 32, 32);
             *nagent = nagent_value;
             *nvars = nvars_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             nagent_value = *nagent;
             nvars_value = *nvars;
         }
@@ -2977,13 +2977,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZVUPOOL(uwvars, 32, uwptrs, uwpool, uwagnt, 32);
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKAC(_text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, _text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
+        _TestUtil.CHCKAC(__text + 140496 /* "UWVARS (1)" */, 10, uwvars + 6 * 32, 32, __text + 1192 /* "=" */, 1, okvset + 6 * 32, 32, onvars, ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 
@@ -2991,7 +2991,7 @@ public unsafe partial class TSpiceMain
 
         *nagent = nagent_value;
         *nvars = nvars_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, onagnt, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, onagnt, Arg(&__i1, 0), ok);
         nagent_value = *nagent;
         nvars_value = *nvars;
 

@@ -156,8 +156,8 @@ public unsafe partial class InspektMain
         //
         // -&
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int at_value = *at;
         if (_SpiceLib.RETURN())
@@ -168,14 +168,14 @@ public unsafe partial class InspektMain
 
         if (at_value < 0 || at_value > string_len)
         {
-            _SpiceLib.CHKIN(_text + 15184 /* "SETCHR" */, 6);
-            _SpiceLib.SETMSG(_text + 15192 /* "A request has been made to set the #'th character of a string.  However the valid range of characters is from 0 to #." */, 117);
+            _SpiceLib.CHKIN(__text + 15184 /* "SETCHR" */, 6);
+            _SpiceLib.SETMSG(__text + 15192 /* "A request has been made to set the #'th character of a string.  However the valid range of characters is from 0 to #." */, 117);
             *at = at_value;
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, at);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, at);
             at_value = *at;
-            _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, string_len));
-            _SpiceLib.SIGERR(_text + 15312 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 15184 /* "SETCHR" */, 6);
+            _SpiceLib.ERRINT(__text + 704 /* "#" */, 1, Arg(&__i1, string_len));
+            _SpiceLib.SIGERR(__text + 15312 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 15184 /* "SETCHR" */, 6);
             *at = at_value;
             return;
         }

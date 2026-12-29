@@ -191,7 +191,7 @@ public unsafe partial class SpiceLib
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int uindex_value = *uindex;
@@ -213,15 +213,15 @@ public unsafe partial class SpiceLib
         //
         if ((uindex_value > nut_value) || (uindex_value < 1))
         {
-            CHKIN(_text + 163040 /* "ZZDDHRMU" */, 8);
-            SETMSG(_text + 163056 /* "Attempt to remove row # from the unit table failed because valid row indices range from 1 to NUT." */, 97);
-            ERRINT(_text + 992 /* "#" */, 1, uindex);
+            CHKIN(__text + 163040 /* "ZZDDHRMU" */, 8);
+            SETMSG(__text + 163056 /* "Attempt to remove row # from the unit table failed because valid row indices range from 1 to NUT." */, 97);
+            ERRINT(__text + 992 /* "#" */, 1, uindex);
             uindex_value = *uindex;
             *nut = nut_value;
-            ERRINT(_text + 992 /* "#" */, 1, nut);
+            ERRINT(__text + 992 /* "#" */, 1, nut);
             nut_value = *nut;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 163040 /* "ZZDDHRMU" */, 8);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 163040 /* "ZZDDHRMU" */, 8);
             *nut = nut_value;
             return;
         }
@@ -254,8 +254,8 @@ public unsafe partial class SpiceLib
         // If we reach here, then we have to remove the row from the
         // unit table and compress.
         //
-        int _last1 = nut_value;
-        for (i = uindex_value + 1; i <= _last1; i += 1)
+        int __last1 = nut_value;
+        for (i = uindex_value + 1; i <= __last1; i += 1)
         {
             utcst[i - 1 - 1] = utcst[i - 1];
             uthan[i - 1 - 1] = uthan[i - 1];

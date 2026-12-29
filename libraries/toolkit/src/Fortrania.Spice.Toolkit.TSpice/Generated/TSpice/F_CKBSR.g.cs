@@ -33,25 +33,25 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CKBSR()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(533616);
-        byte* cks = _state + 127576;
-        int* nseg = (int*)(_state + 533544);
-        Assign(cks, 255, _text + 88656 /* "bsr1.bc" */, 7);
-        Assign(cks + 255, 255, _text + 88664 /* "bsr2.bc" */, 7);
-        Assign(cks + 510, 255, _text + 88672 /* "bsr3.bc" */, 7);
-        Assign(cks + 765, 255, _text + 88680 /* "bsr4.bc" */, 7);
-        Assign(cks + 1020, 255, _text + 88688 /* "bsr5.bc" */, 7);
-        Assign(cks + 1275, 255, _text + 88696 /* "bsr6.bc" */, 7);
-        Assign(cks + 1530, 255, _text + 88704 /* "bsr7.bc" */, 7);
-        Assign(cks + 1785, 255, _text + 88712 /* "bsr8.bc" */, 7);
-        Assign(cks + 2040, 255, _text + 88720 /* "bsr9.bc" */, 7);
-        Assign(cks + 2295, 255, _text + 88728 /* "bsr10.bc" */, 8);
-        Assign(cks + 2550, 255, _text + 88744 /* "bsr11.bc" */, 8);
-        Assign(cks + 2805, 255, _text + 88760 /* "bsr12.bc" */, 8);
-        Assign(cks + 3060, 255, _text + 88776 /* "bsr13.bc" */, 8);
-        Assign(cks + 3315, 255, _text + 88792 /* "bsr14.bc" */, 8);
-        Assign(cks + 3570, 255, _text + 88808 /* "bsr15.bc" */, 8);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(533616);
+        byte* cks = __state + 127576;
+        int* nseg = (int*)(__state + 533544);
+        Assign(cks, 255, __text + 88656 /* "bsr1.bc" */, 7);
+        Assign(cks + 255, 255, __text + 88664 /* "bsr2.bc" */, 7);
+        Assign(cks + 510, 255, __text + 88672 /* "bsr3.bc" */, 7);
+        Assign(cks + 765, 255, __text + 88680 /* "bsr4.bc" */, 7);
+        Assign(cks + 1020, 255, __text + 88688 /* "bsr5.bc" */, 7);
+        Assign(cks + 1275, 255, __text + 88696 /* "bsr6.bc" */, 7);
+        Assign(cks + 1530, 255, __text + 88704 /* "bsr7.bc" */, 7);
+        Assign(cks + 1785, 255, __text + 88712 /* "bsr8.bc" */, 7);
+        Assign(cks + 2040, 255, __text + 88720 /* "bsr9.bc" */, 7);
+        Assign(cks + 2295, 255, __text + 88728 /* "bsr10.bc" */, 8);
+        Assign(cks + 2550, 255, __text + 88744 /* "bsr11.bc" */, 8);
+        Assign(cks + 2805, 255, __text + 88760 /* "bsr12.bc" */, 8);
+        Assign(cks + 3060, 255, __text + 88776 /* "bsr13.bc" */, 8);
+        Assign(cks + 3315, 255, __text + 88792 /* "bsr14.bc" */, 8);
+        Assign(cks + 3570, 255, __text + 88808 /* "bsr15.bc" */, 8);
         nseg[0] = 1;
         nseg[1] = 500;
         nseg[2] = 500;
@@ -67,8 +67,8 @@ public unsafe partial class TSpiceMain
         nseg[12] = 10;
         nseg[13] = 510;
         nseg[14] = 500;
-        _state_F_CKBSR = _state;
-        return _state;
+        _state_F_CKBSR = __state;
+        return __state;
     }
 
     // $Procedure F_CKBSR ( Family of tests for T_CBR )
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int scale = 10000;
         const double tol0 = 0.0;
         const int dscsiz = 5;
@@ -244,39 +244,39 @@ public unsafe partial class TSpiceMain
         const int itsize = 100;
         const int ninst = 4;
         const int ftsize = 500;
-        byte* _state = _state_F_CKBSR;
-        if (_state == null)
+        byte* __state = _state_F_CKBSR;
+        if (__state == null)
         {
-            _state = _load_F_CKBSR();
+            __state = _load_F_CKBSR();
         }
-        byte* segid = _state + 0;
-        byte* smsg = _state + 40;
-        byte* ckcpy = _state + 72;
-        byte* cks = _state + 127576;
-        byte* xsegid = _state + 131408;
-        double* descr = (double*)(_state + 291408);
-        double* t = (double*)(_state + 291448);
-        double* tbegs = (double*)(_state + 291456);
-        double* tends = (double*)(_state + 323456);
-        double* tol = (double*)(_state + 355456);
-        double* xdescr = (double*)(_state + 355464);
-        int* ckno = (int*)(_state + 515464);
-        int* cpyhan = (int*)(_state + 515468);
-        int* handle = (int*)(_state + 517468);
-        int* hndles = (int*)(_state + 517472);
-        int* i = (int*)(_state + 517532);
-        int* ids = (int*)(_state + 517536);
-        int* inst = (int*)(_state + 533536);
-        int* j = (int*)(_state + 533540);
-        int* nseg = (int*)(_state + 533544);
-        int* segno = (int*)(_state + 533604);
-        int* avflag = (int*)(_state + 533608);
-        int* found = (int*)(_state + 533612);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* segid = __state + 0;
+        byte* smsg = __state + 40;
+        byte* ckcpy = __state + 72;
+        byte* cks = __state + 127576;
+        byte* xsegid = __state + 131408;
+        double* descr = (double*)(__state + 291408);
+        double* t = (double*)(__state + 291448);
+        double* tbegs = (double*)(__state + 291456);
+        double* tends = (double*)(__state + 323456);
+        double* tol = (double*)(__state + 355456);
+        double* xdescr = (double*)(__state + 355464);
+        int* ckno = (int*)(__state + 515464);
+        int* cpyhan = (int*)(__state + 515468);
+        int* handle = (int*)(__state + 517468);
+        int* hndles = (int*)(__state + 517472);
+        int* i = (int*)(__state + 517532);
+        int* ids = (int*)(__state + 517536);
+        int* inst = (int*)(__state + 533536);
+        int* j = (int*)(__state + 533540);
+        int* nseg = (int*)(__state + 533544);
+        int* segno = (int*)(__state + 533604);
+        int* avflag = (int*)(__state + 533608);
+        int* found = (int*)(__state + 533612);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int inst_value = *inst;
         int found_value = *found;
@@ -285,12 +285,12 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *inst = inst_value;
-        _TestUtil.TOPEN(_text + 88824 /* "F_CKBSR" */, 7);
+        _TestUtil.TOPEN(__text + 88824 /* "F_CKBSR" */, 7);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 88832 /* "The first CK file contains 1 segment for instrument 1. Make sure we can look up data from this file." */, 100);
+        _TestUtil.TCASE(__text + 88832 /* "The first CK file contains 1 segment for instrument 1. Make sure we can look up data from this file." */, 100);
         inst_value = *inst;
         found_value = *found;
 
@@ -302,40 +302,40 @@ public unsafe partial class TSpiceMain
         tends[0] = scale + 1.0;
         *ckno = 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks, 255, &nseg[0], inst, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks, 255, &nseg[0], inst, tbegs, tends, xsegid, 40);
         inst_value = *inst;
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks, 255, &hndles[0]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[0] + 0.5F), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[0] + 0.5F), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -344,15 +344,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[0], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -361,32 +361,32 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(Arg(&_i1, 1), inst, &tbegs[0], &tends[0], &xdescr[0], Arg(&_i2, 1));
+        T_CRCKDS(Arg(&__i1, 1), inst, &tbegs[0], &tends[0], &xdescr[0], Arg(&__i2, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 88992 /* "Try to look up data for a different instrumentin CK 1.  Also look up data for instrument 1 for a time which is not covered." */, 123);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
-        T_CBS(Arg(&_i1, 2), Arg(&_d1, tbegs[0] + 0.5F), Arg(&_d2, tol0), Arg(&_i2, 1));
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TCASE(__text + 88992 /* "Try to look up data for a different instrumentin CK 1.  Also look up data for instrument 1 for a time which is not covered." */, 123);
+        inst_value = *inst;
+        found_value = *found;
+
+        T_CBS(Arg(&__i1, 2), Arg(&__d1, tbegs[0] + 0.5F), Arg(&__d2, tol0), Arg(&__i2, 1));
+        *inst = inst_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -394,24 +394,24 @@ public unsafe partial class TSpiceMain
         // In this case, the segment should not be found.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
-        T_CBS(Arg(&_i1, 1), Arg(&_d1, tbegs[0] + 10.0), Arg(&_d2, tol0), Arg(&_i2, 1));
+        T_CBS(Arg(&__i1, 1), Arg(&__d1, tbegs[0] + 10.0), Arg(&__d2, tol0), Arg(&__i2, 1));
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -419,20 +419,20 @@ public unsafe partial class TSpiceMain
         // In this case, the segment should not be found.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 89120 /* "Create a second CK containing data for instrument 1 and instrument 2.  Load this CK, then look up a state covered by the new file." */, 130);
+        _TestUtil.TCASE(__text + 89120 /* "Create a second CK containing data for instrument 1 and instrument 2.  Load this CK, then look up a state covered by the new file." */, 130);
         inst_value = *inst;
         found_value = *found;
 
         inst_value = 1;
         *ckno = 2;
 
-        int _last1 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             if (*i <= nseg[*ckno - 1] / 2)
             {
@@ -446,42 +446,42 @@ public unsafe partial class TSpiceMain
             tbegs[*i - 1] = *ckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = nseg[*ckno - 1];
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -490,15 +490,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -507,20 +507,20 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 89256 /* "Look up data for instrument 2.  This should cause an OLD FILES search." */, 70);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 89256 /* "Look up data for instrument 2.  This should cause an OLD FILES search." */, 70);
         inst_value = *inst;
         found_value = *found;
 
@@ -529,16 +529,16 @@ public unsafe partial class TSpiceMain
         *segno = 1;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -547,15 +547,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -564,70 +564,70 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 89328 /* "Create a third CK containing data for instrument 3. Load this CK, then look up a state covered by the new file. This should cause the segment list for instrument 1 to get dumped." */, 178);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 89328 /* "Create a third CK containing data for instrument 3. Load this CK, then look up a state covered by the new file. This should cause the segment list for instrument 1 to get dumped." */, 178);
         inst_value = *inst;
         found_value = *found;
 
         inst_value = 3;
         *ckno = 3;
 
-        int _last2 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             ids[*i - 1] = inst_value;
 
             tbegs[*i - 1] = *ckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = nseg[*ckno - 1];
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -636,15 +636,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -653,87 +653,87 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 89512 /* "Create another CK for instrument 2 and load it. Make another read request for instrument 2 that will be satisfied by a segment in file 3. This should result in another OLD FILES search." */, 185);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 89512 /* "Create another CK for instrument 2 and load it. Make another read request for instrument 2 that will be satisfied by a segment in file 3. This should result in another OLD FILES search." */, 185);
         inst_value = *inst;
         found_value = *found;
 
         inst_value = 2;
         *ckno = 4;
 
-        int _last3 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             ids[*i - 1] = inst_value;
 
             tbegs[*i - 1] = *ckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 89704 /* "Create another CK for instrument 1 and load it. The segment count in this file is such that all other instrument lists must be dumped to make room. Then make a request that is satisfied by CK 1.  The segment in CK 1 cannot be added to the segment table." */, 253);
+        _TestUtil.TCASE(__text + 89704 /* "Create another CK for instrument 1 and load it. The segment count in this file is such that all other instrument lists must be dumped to make room. Then make a request that is satisfied by CK 1.  The segment in CK 1 cannot be added to the segment table." */, 253);
         inst_value = *inst;
         found_value = *found;
 
         inst_value = 1;
         *ckno = 5;
 
-        int _last4 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             ids[*i - 1] = inst_value;
 
             tbegs[*i - 1] = *ckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -744,16 +744,16 @@ public unsafe partial class TSpiceMain
         tends[*segno - 1] = *ckno * scale + *segno;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -761,24 +761,24 @@ public unsafe partial class TSpiceMain
         // In this case, the segment should be found.  Make sure we get
         // back the right handle and segment identifier.
         //
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*segno - 1) * 40, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -787,20 +787,20 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 89960 /* "Start a segment list for instrument 1 by making a request that is satisfied by CK 1.  Then build a file (CK 6) with too many segments for instrument 1 to be buffered.  Make a request that is satisfied by CK 6. This tests the logic for searching the subset of a segment list that must be dumped due to lack of room." */, 314);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 89960 /* "Start a segment list for instrument 1 by making a request that is satisfied by CK 1.  Then build a file (CK 6) with too many segments for instrument 1 to be buffered.  Make a request that is satisfied by CK 6. This tests the logic for searching the subset of a segment list that must be dumped due to lack of room." */, 314);
         inst_value = *inst;
         found_value = *found;
 
@@ -814,26 +814,26 @@ public unsafe partial class TSpiceMain
         *ckno = 1;
         *segno = 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -843,8 +843,8 @@ public unsafe partial class TSpiceMain
         inst_value = 1;
         *ckno = 6;
 
-        int _last5 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             ids[*i - 1] = inst_value;
 
@@ -889,42 +889,42 @@ public unsafe partial class TSpiceMain
                 tends[*i - 1] = tbegs[*i - 1] + 1;
             }
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = 1;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -933,24 +933,24 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*segno - 1) * 40, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -959,20 +959,20 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90280 /* "Create a CK containing data for ITSIZE new instruments. Look up data for each." */, 78);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 90280 /* "Create a CK containing data for ITSIZE new instruments. Look up data for each." */, 78);
         inst_value = *inst;
         found_value = *found;
 
@@ -986,54 +986,54 @@ public unsafe partial class TSpiceMain
 
         *ckno = 7;
 
-        int _last7 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             ids[*i - 1] = itsize + *i;
 
             tbegs[*i - 1] = *ckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
-        int _last8 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             inst_value = ids[*i - 1];
             *segno = *i;
 
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1041,24 +1041,24 @@ public unsafe partial class TSpiceMain
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1067,21 +1067,21 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90360 /* "The instrument table should be full now; the segment table should have room.  Cause an instrument list to be dumped to make room in the instrument table." */, 153);
+        _TestUtil.TCASE(__text + 90360 /* "The instrument table should be full now; the segment table should have room.  Cause an instrument list to be dumped to make room in the instrument table." */, 153);
         inst_value = *inst;
         found_value = *found;
 
@@ -1097,31 +1097,31 @@ public unsafe partial class TSpiceMain
         tbegs[*i - 1] = *ckno * scale + *i - 1;
         tends[*i - 1] = tbegs[*i - 1] + 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 1 * 255, 255, &hndles[1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*i - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*i - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1130,15 +1130,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1147,15 +1147,15 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*i - 1], &tends[*i - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*i - 1], &tends[*i - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1170,25 +1170,25 @@ public unsafe partial class TSpiceMain
         tbegs[*i - 1] = *ckno * scale + *i - 1;
         tends[*i - 1] = tbegs[*i - 1] + 1;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1197,15 +1197,15 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1214,20 +1214,20 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(Arg(&_i1, 1), inst, &tbegs[0], &tends[0], &xdescr[0], Arg(&_i2, 1));
+        T_CRCKDS(Arg(&__i1, 1), inst, &tbegs[0], &tends[0], &xdescr[0], Arg(&__i2, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90520 /* "Look up data from a representative subset of the segments in CK 6." */, 66);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 90520 /* "Look up data from a representative subset of the segments in CK 6." */, 66);
         inst_value = *inst;
         found_value = *found;
 
@@ -1235,12 +1235,12 @@ public unsafe partial class TSpiceMain
 
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
-        int _last9 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             ids[*i - 1] = inst_value;
 
@@ -1285,12 +1285,12 @@ public unsafe partial class TSpiceMain
                 tends[*i - 1] = tbegs[*i - 1] + 1;
             }
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -1303,16 +1303,16 @@ public unsafe partial class TSpiceMain
             *segno = *i;
 
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1320,24 +1320,24 @@ public unsafe partial class TSpiceMain
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1346,15 +1346,15 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1389,7 +1389,7 @@ public unsafe partial class TSpiceMain
         // Try a search w/o buffering case where no segment is found.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90592 /* "Search w/o buffering, no segment should be found." */, 49);
+        _TestUtil.TCASE(__text + 90592 /* "Search w/o buffering, no segment should be found." */, 49);
         inst_value = *inst;
         found_value = *found;
         *ckno = 6;
@@ -1397,21 +1397,21 @@ public unsafe partial class TSpiceMain
         *t = 2 * tends[nseg[*ckno - 1] - 1];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1419,7 +1419,7 @@ public unsafe partial class TSpiceMain
         // Return on entry in RETURN mode, if the error status is set.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90648 /* "Make sure all T_CBR entry points return on entry when RETURN() is .TRUE." */, 72);
+        _TestUtil.TCASE(__text + 90648 /* "Make sure all T_CBR entry points return on entry when RETURN() is .TRUE." */, 72);
         inst_value = *inst;
         found_value = *found;
 
@@ -1427,43 +1427,43 @@ public unsafe partial class TSpiceMain
         // Depending on whether we're calling a version of T_CBR that does
         // coverage checking, the error status may be reset.
 
-        Assign(smsg, 25, _text + 90728 /* "Return on entry" */, 15);
+        Assign(smsg, 25, __text + 90728 /* "Return on entry" */, 15);
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        T_CBR(_text + 1072 /* " " */, 1, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_i3, 0), descr, segid, 40, found);
+        T_CBR(__text + 1072 /* " " */, 1, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__i3, 0), descr, segid, 40, found);
         found_value = *found;
 
         if (_SpiceLib.RETURN())
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             inst_value = *inst;
             found_value = *found;
         }
         else
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        T_CLF(_text + 1072 /* " " */, 1, handle);
+        T_CLF(__text + 1072 /* " " */, 1, handle);
 
         if (_SpiceLib.RETURN())
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             inst_value = *inst;
             found_value = *found;
         }
         else
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -1475,33 +1475,33 @@ public unsafe partial class TSpiceMain
         if (_SpiceLib.RETURN())
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             inst_value = *inst;
             found_value = *found;
         }
         else
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         _SpiceLib.SIGERR(smsg, 25);
 
-        T_CBS(Arg(&_i1, 1), Arg(&_d1, 0.0), Arg(&_d2, tol0), Arg(&_i2, 1));
+        T_CBS(Arg(&__i1, 1), Arg(&__d1, 0.0), Arg(&__d2, tol0), Arg(&__i2, 1));
 
         if (_SpiceLib.RETURN())
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             inst_value = *inst;
             found_value = *found;
         }
         else
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -1514,27 +1514,27 @@ public unsafe partial class TSpiceMain
         if (_SpiceLib.RETURN())
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), smsg, 25, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), smsg, 25, ok);
             inst_value = *inst;
             found_value = *found;
         }
         else
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90744 /* "Make sure an error is signaled if T_CBR is called directly and RETURN() is .FALSE." */, 82);
+        _TestUtil.TCASE(__text + 90744 /* "Make sure an error is signaled if T_CBR is called directly and RETURN() is .FALSE." */, 82);
         inst_value = *inst;
         found_value = *found;
 
-        T_CBR(_text + 1072 /* " " */, 1, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_i3, 0), descr, segid, 40, found);
+        T_CBR(__text + 1072 /* " " */, 1, Arg(&__i1, 1), Arg(&__i2, 1), Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__i3, 0), descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 90832 /* "SPICE(CKBOGUSENTRY)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 90832 /* "SPICE(CKBOGUSENTRY)" */, 19, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1545,7 +1545,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -1554,13 +1554,13 @@ public unsafe partial class TSpiceMain
         // Make sure an error is signaled if no CKs are loaded.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90856 /* "Make sure an error is signaled if no CKs are loaded." */, 52);
+        _TestUtil.TCASE(__text + 90856 /* "Make sure an error is signaled if no CKs are loaded." */, 52);
         inst_value = *inst;
         found_value = *found;
-        T_CBS(Arg(&_i1, 1), Arg(&_d1, 0.0), Arg(&_d2, tol0), Arg(&_i2, 1));
+        T_CBS(Arg(&__i1, 1), Arg(&__d1, 0.0), Arg(&__d2, tol0), Arg(&__i2, 1));
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 90912 /* "SPICE(NOLOADEDFILES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 90912 /* "SPICE(NOLOADEDFILES)" */, 20, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1570,13 +1570,13 @@ public unsafe partial class TSpiceMain
         // it after looking up data for instrument ITSIZE+1.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 90936 /* "Test removal of cheap list when adding a new instrument; cheap list is 2nd." */, 75);
+        _TestUtil.TCASE(__text + 90936 /* "Test removal of cheap list when adding a new instrument; cheap list is 2nd." */, 75);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks, 255, &hndles[0]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1588,45 +1588,45 @@ public unsafe partial class TSpiceMain
         *ckno = 7;
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
-        int _last11 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             ids[*i - 1] = itsize + *i;
 
             tbegs[*i - 1] = *ckno * scale + *i - 1;
             tends[*i - 1] = tbegs[*i - 1] + 1;
 
-            Assign(xsegid + (*i - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
+            Assign(xsegid + (*i - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
 
-            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, i, xsegid + (*i - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        int _last12 = nseg[*ckno - 1];
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = nseg[*ckno - 1];
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             inst_value = ids[*i - 1];
             *segno = *i;
 
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1634,24 +1634,24 @@ public unsafe partial class TSpiceMain
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1660,15 +1660,15 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1681,29 +1681,29 @@ public unsafe partial class TSpiceMain
 
                 T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
                 tbegs[0] = scale;
 
                 *inst = inst_value;
-                T_CBS(inst, Arg(&_d1, tbegs[0] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+                T_CBS(inst, Arg(&__d1, tbegs[0] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
                 T_CSN(handle, descr, segid, 40, found);
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
             }
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91016 /* "Test ability to make room by deleting an instrument table entry with an empty list." */, 83);
+        _TestUtil.TCASE(__text + 91016 /* "Test ability to make room by deleting an instrument table entry with an empty list." */, 83);
         inst_value = *inst;
         found_value = *found;
 
@@ -1717,7 +1717,7 @@ public unsafe partial class TSpiceMain
         *ckno = 6;
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1725,16 +1725,16 @@ public unsafe partial class TSpiceMain
         *t = scale * *ckno + (stsize + 1) - 1 + 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1744,8 +1744,8 @@ public unsafe partial class TSpiceMain
         //
         *ckno = 7;
 
-        int _last13 = nseg[*ckno - 1] - 1;
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = nseg[*ckno - 1] - 1;
+        for (*i = 1; *i <= __last13; *i += 1)
         {
             ids[*i - 1] = itsize + *i;
 
@@ -1756,16 +1756,16 @@ public unsafe partial class TSpiceMain
             *segno = *i;
 
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1773,24 +1773,24 @@ public unsafe partial class TSpiceMain
             // In this case, the segment should be found.  Make sure we get
             // back the right handle and segment identifier.
             //
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
 
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -1799,15 +1799,15 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+            T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
         // segment's coverage interval.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91104 /* "Search w/o buffering case, selected segment is in dumped list, coverage interval matches re-use interval, request time is in center of re-use interval." */, 151);
+        _TestUtil.TCASE(__text + 91104 /* "Search w/o buffering case, selected segment is in dumped list, coverage interval matches re-use interval, request time is in center of re-use interval." */, 151);
         inst_value = *inst;
         found_value = *found;
 
@@ -1833,7 +1833,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -1843,7 +1843,7 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks, 255, &hndles[0]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1853,25 +1853,25 @@ public unsafe partial class TSpiceMain
         *ckno = 1;
         *segno = 1;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1881,7 +1881,7 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks + 5 * 255, 255, &hndles[5]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1895,16 +1895,16 @@ public unsafe partial class TSpiceMain
         *t = tbegs[*segno - 1] + 0.25;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1912,26 +1912,26 @@ public unsafe partial class TSpiceMain
         // In this case, segment 9 should match.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = 9;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks + 5 * 255, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks + 5 * 255, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1940,15 +1940,15 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1958,19 +1958,19 @@ public unsafe partial class TSpiceMain
         // satisfied by a segment in CK 1.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91256 /* "Dump segment list from CK 6; find segment for instrument 1 in CK 1." */, 67);
+        _TestUtil.TCASE(__text + 91256 /* "Dump segment list from CK 6; find segment for instrument 1 in CK 1." */, 67);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks, 255, &hndles[0]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 5 * 255, 255, &hndles[5]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -1980,21 +1980,21 @@ public unsafe partial class TSpiceMain
         *t = 0.5 * (tbegs[0] + tends[0]);
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2002,33 +2002,33 @@ public unsafe partial class TSpiceMain
         // Check handle, segment descriptor and ID.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[0], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[0], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CRCKDS(Arg(&_i1, 1), inst, &tbegs[0], &tends[0], &xdescr[0], Arg(&_i2, 1));
+        T_CRCKDS(Arg(&__i1, 1), inst, &tbegs[0], &tends[0], &xdescr[0], Arg(&__i2, 1));
         inst_value = *inst;
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid, 40);
-        *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid, 40);
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91328 /* "Dump segment list from CK 6.  While searching list for segment for instrument 1, make lower bound of re-use interval match lower bound of segment descriptor." */, 157);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 91328 /* "Dump segment list from CK 6.  While searching list for segment for instrument 1, make lower bound of re-use interval match lower bound of segment descriptor." */, 157);
         inst_value = *inst;
         found_value = *found;
 
@@ -2037,7 +2037,7 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks, 255, &hndles[0]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2062,16 +2062,16 @@ public unsafe partial class TSpiceMain
         *t = tbegs[*i - 1 - 1] + 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2079,26 +2079,26 @@ public unsafe partial class TSpiceMain
         // In this case, segment STSIZE should match.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = stsize;
 
-        Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks + 5 * 255, 255, xsegid, 40);
-        _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+        Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks + 5 * 255, 255, xsegid, 40);
+        _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2111,15 +2111,15 @@ public unsafe partial class TSpiceMain
         tends[*i - 1 - 1] = tbegs[*i - 1 - 1] + 1.0;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2129,7 +2129,7 @@ public unsafe partial class TSpiceMain
         // masking possibilities that may occur.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91488 /* "Check re-use for a 1-instrument segment list." */, 45);
+        _TestUtil.TCASE(__text + 91488 /* "Check re-use for a 1-instrument segment list." */, 45);
         inst_value = *inst;
         found_value = *found;
 
@@ -2290,21 +2290,21 @@ public unsafe partial class TSpiceMain
         //
         *ckno = 9;
 
-        int _last15 = nseg[8];
-        for (*segno = 1; *segno <= _last15; *segno += 1)
+        int __last15 = nseg[8];
+        for (*segno = 1; *segno <= __last15; *segno += 1)
         {
-            T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+            T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
 
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + 8 * 255, 255, &nseg[8], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + 8 * 255, 255, &nseg[8], ids, tbegs, tends, xsegid, 40);
 
         //
         // Create the segment descriptors and segment identifiers for
@@ -2312,16 +2312,16 @@ public unsafe partial class TSpiceMain
         //
         *ckno = 8;
 
-        int _last16 = nseg[7];
-        for (*segno = 1; *segno <= _last16; *segno += 1)
+        int __last16 = nseg[7];
+        for (*segno = 1; *segno <= __last16; *segno += 1)
         {
-            T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+            T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
 
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2332,29 +2332,29 @@ public unsafe partial class TSpiceMain
         //
         // Unload the CK files.  Again.
         //
-        int _last17 = *ckno - 1;
-        for (*i = 1; *i <= _last17; *i += 1)
+        int __last17 = *ckno - 1;
+        for (*i = 1; *i <= __last17; *i += 1)
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + 7 * 255, 255, &nseg[7], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + 7 * 255, 255, &nseg[7], ids, tbegs, tends, xsegid, 40);
 
         // CALL BYEBYE ( 'SUCCESS' )
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 7 * 255, 255, &hndles[7]);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2372,21 +2372,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2394,17 +2394,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2412,84 +2412,84 @@ public unsafe partial class TSpiceMain
         *t = tbegs[0] - 1.0;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *t = tends[0] + 1.0;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *t = tbegs[0];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *t = tends[0];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2504,7 +2504,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91536 /* "Coverage is union of two disjoint intervals. Test re-use of each." */, 65);
+        _TestUtil.TCASE(__text + 91536 /* "Coverage is union of two disjoint intervals. Test re-use of each." */, 65);
         inst_value = *inst;
         found_value = *found;
 
@@ -2514,21 +2514,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2536,17 +2536,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 1 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 1 * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2556,21 +2556,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2578,17 +2578,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[10], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[10], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2599,21 +2599,21 @@ public unsafe partial class TSpiceMain
         *t = tbegs[2];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2621,38 +2621,38 @@ public unsafe partial class TSpiceMain
         // Check handle, segment descriptor and ID.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[10], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[10], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
         *t = tends[2];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2660,17 +2660,17 @@ public unsafe partial class TSpiceMain
         // Check handle, segment descriptor and ID.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[10], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[10], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 2 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2688,7 +2688,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91608 /* "Segments 4-6:  three-segment overlapping case #1." */, 49);
+        _TestUtil.TCASE(__text + 91608 /* "Segments 4-6:  three-segment overlapping case #1." */, 49);
         inst_value = *inst;
         found_value = *found;
 
@@ -2698,21 +2698,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2720,17 +2720,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[20], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[20], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 4 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 4 * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2741,21 +2741,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2763,17 +2763,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[25], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[25], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 5 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 5 * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2781,42 +2781,42 @@ public unsafe partial class TSpiceMain
         *t = tbegs[4] + 0.25;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *t = tbegs[5] - 0.25;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2832,7 +2832,7 @@ public unsafe partial class TSpiceMain
         //         +++++++++++              9
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91664 /* "Segments 7-9:  three-segment overlapping case #2." */, 49);
+        _TestUtil.TCASE(__text + 91664 /* "Segments 7-9:  three-segment overlapping case #2." */, 49);
         inst_value = *inst;
         found_value = *found;
 
@@ -2845,36 +2845,36 @@ public unsafe partial class TSpiceMain
         *t = tbegs[6] + 0.25;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[30], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[30], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 6 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 6 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2889,7 +2889,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91720 /* "Three-segment overlapping case #2." */, 34);
+        _TestUtil.TCASE(__text + 91720 /* "Three-segment overlapping case #2." */, 34);
         inst_value = *inst;
         found_value = *found;
 
@@ -2899,21 +2899,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2921,17 +2921,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[45], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[45], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -2939,21 +2939,21 @@ public unsafe partial class TSpiceMain
         *t = tends[9] + 1.0;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -2962,21 +2962,21 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+            T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -2984,17 +2984,17 @@ public unsafe partial class TSpiceMain
             // Check handle, segment descriptor and ID.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[45], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[45], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -3002,36 +3002,36 @@ public unsafe partial class TSpiceMain
         *t = tbegs[10] - 0.25;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[45], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[45], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 9 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3046,7 +3046,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91760 /* "T > segment upper bound.  Lower bound of re-use interval = upper bound of segment." */, 82);
+        _TestUtil.TCASE(__text + 91760 /* "T > segment upper bound.  Lower bound of re-use interval = upper bound of segment." */, 82);
         inst_value = *inst;
         found_value = *found;
 
@@ -3054,21 +3054,21 @@ public unsafe partial class TSpiceMain
         *t = tends[16] + 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3076,17 +3076,17 @@ public unsafe partial class TSpiceMain
         // Check handle, segment descriptor and ID.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[70], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[70], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 14 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 14 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3102,7 +3102,7 @@ public unsafe partial class TSpiceMain
         //
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91848 /* "T is in segment.  Lower bound of re-use interval = lower bound of segment." */, 74);
+        _TestUtil.TCASE(__text + 91848 /* "T is in segment.  Lower bound of re-use interval = lower bound of segment." */, 74);
         inst_value = *inst;
         found_value = *found;
 
@@ -3124,21 +3124,21 @@ public unsafe partial class TSpiceMain
         *t = tbegs[20] + 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3146,17 +3146,17 @@ public unsafe partial class TSpiceMain
         // Check handle, segment descriptor and ID.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[100], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[100], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 20 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 20 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3166,7 +3166,7 @@ public unsafe partial class TSpiceMain
         //
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91928 /* "Look up data from a singleton segment." */, 38);
+        _TestUtil.TCASE(__text + 91928 /* "Look up data from a singleton segment." */, 38);
         inst_value = *inst;
         found_value = *found;
 
@@ -3174,36 +3174,36 @@ public unsafe partial class TSpiceMain
         inst_value = ids[12];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[60], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[60], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3212,26 +3212,26 @@ public unsafe partial class TSpiceMain
         // segments during a NEW INST search.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 91968 /* "Look up data from a singleton segment, this time in a NEW SEGMENTS search." */, 74);
+        _TestUtil.TCASE(__text + 91968 /* "Look up data from a singleton segment, this time in a NEW SEGMENTS search." */, 74);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 8 * 255, 255, &hndles[8]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = 13;
         *ckno = 9;
 
-        T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3239,41 +3239,41 @@ public unsafe partial class TSpiceMain
         inst_value = ids[12];
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[8], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[8], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[60], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[60], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + 12 * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92048 /* "Prepare for search w/o buffering tests: create a CK with STSIZE segments for instruments 1-NINST." */, 97);
+        _TestUtil.TCASE(__text + 92048 /* "Prepare for search w/o buffering tests: create a CK with STSIZE segments for instruments 1-NINST." */, 97);
         inst_value = *inst;
         found_value = *found;
 
@@ -3300,29 +3300,29 @@ public unsafe partial class TSpiceMain
 
                 tends[*j - 1] = tbegs[*j - 1] + 1;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
 
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
                 *inst = inst_value;
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
             }
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92184 /* "Prepare for search w/o buffering tests: create a CK with STSIZE-3 segments for instruments 1-NINST." */, 99);
+        _TestUtil.TCASE(__text + 92184 /* "Prepare for search w/o buffering tests: create a CK with STSIZE-3 segments for instruments 1-NINST." */, 99);
         inst_value = *inst;
         found_value = *found;
 
@@ -3351,29 +3351,29 @@ public unsafe partial class TSpiceMain
 
                 tends[*j - 1] = tbegs[*j - 1] + 1;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
 
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
                 *inst = inst_value;
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
             }
         }
 
-        T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+        T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92288 /* "Search w/o buffering, T < segment begin, re-use interval right endpoint < segment begin." */, 88);
+        _TestUtil.TCASE(__text + 92288 /* "Search w/o buffering, T < segment begin, re-use interval right endpoint < segment begin." */, 88);
         inst_value = *inst;
         found_value = *found;
 
@@ -3384,7 +3384,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -3394,13 +3394,13 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks + 7 * 255, 255, &hndles[7]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 9 * 255, 255, &hndles[9]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3412,26 +3412,26 @@ public unsafe partial class TSpiceMain
         *t = 8 * scale - 1.0;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92384 /* "Search w/o buffering, T within segment, re-use interval, left endpoint > segment begin." */, 87);
+        _TestUtil.TCASE(__text + 92384 /* "Search w/o buffering, T within segment, re-use interval, left endpoint > segment begin." */, 87);
         inst_value = *inst;
         found_value = *found;
 
@@ -3452,34 +3452,34 @@ public unsafe partial class TSpiceMain
         *t = *ckno * scale + 4.0;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3488,21 +3488,21 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92472 /* "Search w/o buffering, T < segment begin, re-use interval right endpoint = segment begin." */, 88);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 92472 /* "Search w/o buffering, T < segment begin, re-use interval right endpoint = segment begin." */, 88);
         inst_value = *inst;
         found_value = *found;
         inst_value = 4;
@@ -3524,39 +3524,39 @@ public unsafe partial class TSpiceMain
         *t = tbegs[7] - 1.0;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3565,16 +3565,16 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3582,7 +3582,7 @@ public unsafe partial class TSpiceMain
         // Some cases where a partial list must be dumped:
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92568 /* "Dump segment list from CK 11.  While searching list for segment for instrument 4, make upper bound of re-use interval < upper bound of segment descriptor." */, 154);
+        _TestUtil.TCASE(__text + 92568 /* "Dump segment list from CK 11.  While searching list for segment for instrument 4, make upper bound of re-use interval < upper bound of segment descriptor." */, 154);
         inst_value = *inst;
         found_value = *found;
 
@@ -3591,13 +3591,13 @@ public unsafe partial class TSpiceMain
         //
         T_CUF(&hndles[9]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 10 * 255, 255, &hndles[10]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3624,39 +3624,39 @@ public unsafe partial class TSpiceMain
         *t = tbegs[14] + 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3665,21 +3665,21 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92728 /* "Dump segment list from CK 11.  While searching list for segment for instrument 4, make lower bound of re-use interval = upper bound of segment descriptor." */, 154);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 92728 /* "Dump segment list from CK 11.  While searching list for segment for instrument 4, make lower bound of re-use interval = upper bound of segment descriptor." */, 154);
         inst_value = *inst;
         found_value = *found;
 
@@ -3690,26 +3690,26 @@ public unsafe partial class TSpiceMain
         *t = tends[8] + 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 92888 /* "Dump segment list from CK 11.  While searching list for segment for instrument 5, make lower bound of re-use interval > lower bound of segment descriptor." */, 154);
+        _TestUtil.TCASE(__text + 92888 /* "Dump segment list from CK 11.  While searching list for segment for instrument 5, make lower bound of re-use interval > lower bound of segment descriptor." */, 154);
         inst_value = *inst;
         found_value = *found;
 
@@ -3730,41 +3730,41 @@ public unsafe partial class TSpiceMain
         *t = tends[17] - 0.5;
 
         *inst = inst_value;
-        T_CBS(inst, t, Arg(&_d1, tol0), Arg(&_i1, 1));
+        T_CBS(inst, t, Arg(&__d1, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[7], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[7], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = 18;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+        _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3773,21 +3773,21 @@ public unsafe partial class TSpiceMain
         // segment addresses.
         //
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
         inst_value = *inst;
 
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        inst_value = *inst;
-        found_value = *found;
-
-        *inst = inst_value;
-        T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93048 /* "Create a situation where room is needed in the instrument table, and the second instrument list has expense greater than the first." */, 131);
+        T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
+        inst_value = *inst;
+        found_value = *found;
+
+        *inst = inst_value;
+        _TestUtil.TCASE(__text + 93048 /* "Create a situation where room is needed in the instrument table, and the second instrument list has expense greater than the first." */, 131);
         inst_value = *inst;
         found_value = *found;
 
@@ -3797,7 +3797,7 @@ public unsafe partial class TSpiceMain
         T_CUF(&hndles[7]);
         T_CUF(&hndles[10]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3807,7 +3807,7 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks + 7 * 255, 255, &hndles[7]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3823,16 +3823,16 @@ public unsafe partial class TSpiceMain
         *segno = 3;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3841,17 +3841,17 @@ public unsafe partial class TSpiceMain
         // back the right handle and segment identifier.
         //
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 10 * 255, 255, &hndles[10]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3863,25 +3863,25 @@ public unsafe partial class TSpiceMain
         tends[*i - 1] = tbegs[*i - 1] + 1;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -3898,67 +3898,67 @@ public unsafe partial class TSpiceMain
         tbegs[*j - 1] = *ckno * scale + *i - 1;
         tends[*j - 1] = tbegs[*i - 1] + 1;
 
-        Assign(xsegid + (*j - 1) * 40, 40, _text + 93184 /* "File: # Segno: #  Instrument:  #" */, 32);
+        Assign(xsegid + (*j - 1) * 40, 40, __text + 93184 /* "File: # Segno: #  Instrument:  #" */, 32);
 
-        _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*i - 1) * 40, 40);
+        _SpiceLib.REPMC(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*i - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*i - 1) * 40, 40);
         *inst = inst_value;
-        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*i - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*i - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*i - 1) * 40, 40);
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = *j;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93224 /* "Try DAFOPR error handling." */, 26);
+        _TestUtil.TCASE(__text + 93224 /* "Try DAFOPR error handling." */, 26);
         inst_value = *inst;
         found_value = *found;
 
-        T_CLF(_text + 93256 /* "ThisFileDoesNotExist" */, 20, handle);
+        T_CLF(__text + 93256 /* "ThisFileDoesNotExist" */, 20, handle);
 
         if (_SpiceLib.RETURN())
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 93280 /* "SPICE(FILENOTFOUND)" */, 19, ok);
             inst_value = *inst;
             found_value = *found;
         }
         else
         {
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93304 /* "Test partial deletion of a segment list when a file is unloaded." */, 64);
+        _TestUtil.TCASE(__text + 93304 /* "Test partial deletion of a segment list when a file is unloaded." */, 64);
         inst_value = *inst;
         found_value = *found;
 
@@ -3969,7 +3969,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -3978,7 +3978,7 @@ public unsafe partial class TSpiceMain
         {
             T_CLF(cks + (*i - 1) * 255, 255, &hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -3990,20 +3990,20 @@ public unsafe partial class TSpiceMain
         tbegs[0] = scale + 0.0;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[0] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[0] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4015,20 +4015,20 @@ public unsafe partial class TSpiceMain
         tbegs[*segno - 1] = *ckno * scale + *segno - 1;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4044,20 +4044,20 @@ public unsafe partial class TSpiceMain
         tbegs[*segno - 1] = *ckno * scale + *segno - 1;
 
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4068,7 +4068,7 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks, 255, &hndles[0]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4077,14 +4077,14 @@ public unsafe partial class TSpiceMain
         // should get a file table overflow error.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93376 /* "File table overflow error." */, 26);
+        _TestUtil.TCASE(__text + 93376 /* "File table overflow error." */, 26);
         inst_value = *inst;
         found_value = *found;
 
         for (*i = 1; *i <= ftsize; *i += 1)
         {
-            Assign(ckcpy + (*i - 1) * 255, 255, _text + 93408 /* "copy#.bc" */, 8);
-            _SpiceLib.REPMI(ckcpy + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, i, ckcpy + (*i - 1) * 255, 255);
+            Assign(ckcpy + (*i - 1) * 255, 255, __text + 93408 /* "copy#.bc" */, 8);
+            _SpiceLib.REPMI(ckcpy + (*i - 1) * 255, 255, __text + 1000 /* "#" */, 1, i, ckcpy + (*i - 1) * 255, 255);
 
             inst_value = 1;
             tbegs[0] = scale + 0.0;
@@ -4092,16 +4092,16 @@ public unsafe partial class TSpiceMain
             *ckno = 1;
             *segno = 1;
 
-            Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, ckcpy + (*i - 1) * 255, 255, xsegid, 40);
-            _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+            Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, ckcpy + (*i - 1) * 255, 255, xsegid, 40);
+            _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CRDAF(_text + 88960 /* "CK" */, 2, ckcpy + (*i - 1) * 255, 255, &nseg[0], inst, tbegs, tends, xsegid, 40);
+            T_CRDAF(__text + 88960 /* "CK" */, 2, ckcpy + (*i - 1) * 255, 255, &nseg[0], inst, tbegs, tends, xsegid, 40);
             inst_value = *inst;
         }
 
@@ -4109,7 +4109,7 @@ public unsafe partial class TSpiceMain
         {
             T_CLF(ckcpy + (*i - 1) * 255, 255, &cpyhan[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4126,7 +4126,7 @@ public unsafe partial class TSpiceMain
         // table, the error check is as shown below:
         //
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 93424 /* "SPICE(CKTOOMANYFILES)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 93424 /* "SPICE(CKTOOMANYFILES)" */, 21, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4134,7 +4134,7 @@ public unsafe partial class TSpiceMain
         // Loading, unloading, and priority checks:
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93448 /* "Load all copies of CK 1, looking up the same state from each.  Unload the files in reverse order.  Repeat 3 times." */, 114);
+        _TestUtil.TCASE(__text + 93448 /* "Load all copies of CK 1, looking up the same state from each.  Unload the files in reverse order.  Repeat 3 times." */, 114);
         inst_value = *inst;
         found_value = *found;
 
@@ -4145,7 +4145,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4154,7 +4154,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&cpyhan[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4170,29 +4170,29 @@ public unsafe partial class TSpiceMain
 
                 T_CLF(ckcpy + (*j - 1) * 255, 255, &cpyhan[*j - 1]);
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, ckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*j - 1) * 40, 40);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, ckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*j - 1) * 40, 40);
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 *inst = inst_value;
-                T_CBS(inst, Arg(&_d1, tbegs[*j - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+                T_CBS(inst, Arg(&__d1, tbegs[*j - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
                 T_CSN(handle, descr, segid, 40, found);
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -4201,15 +4201,15 @@ public unsafe partial class TSpiceMain
                 // we get back the right handle and segment identifier.
                 //
                 *inst = inst_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&__i1, 0), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -4218,16 +4218,16 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *inst = inst_value;
-                T_CRCKDS(segno, inst, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5], Arg(&_i1, 1));
+                T_CRCKDS(segno, inst, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5], Arg(&__i1, 1));
                 inst_value = *inst;
 
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 *inst = inst_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
                 inst_value = *inst;
                 found_value = *found;
             }
@@ -4239,32 +4239,32 @@ public unsafe partial class TSpiceMain
             {
                 T_CUF(&cpyhan[*j + 1 - 1]);
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 tbegs[*j - 1] = scale + 0.0;
                 tends[*j - 1] = scale + 1.0;
 
-                Assign(xsegid + (*j - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, ckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), xsegid + (*j - 1) * 40, 40);
+                Assign(xsegid + (*j - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+                _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, ckcpy + (*j - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), xsegid + (*j - 1) * 40, 40);
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 *inst = inst_value;
-                T_CBS(inst, Arg(&_d1, tbegs[*j - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+                T_CBS(inst, Arg(&__d1, tbegs[*j - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
                 T_CSN(handle, descr, segid, 40, found);
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -4273,15 +4273,15 @@ public unsafe partial class TSpiceMain
                 // we get back the right handle and segment identifier.
                 //
                 *inst = inst_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &cpyhan[*j - 1], Arg(&__i1, 0), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*j - 1) * 40, 40, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -4290,16 +4290,16 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *inst = inst_value;
-                T_CRCKDS(segno, inst, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5], Arg(&_i1, 1));
+                T_CRCKDS(segno, inst, &tbegs[*j - 1], &tends[*j - 1], &xdescr[*j * 5 - 5], Arg(&__i1, 1));
                 inst_value = *inst;
 
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 *inst = inst_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*j * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
                 inst_value = *inst;
                 found_value = *found;
             }
@@ -4309,7 +4309,7 @@ public unsafe partial class TSpiceMain
         // Make sure we don't accumulate DAF links by re-loading a file.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93568 /* "Load the first CK file 2*FTSIZE times." */, 38);
+        _TestUtil.TCASE(__text + 93568 /* "Load the first CK file 2*FTSIZE times." */, 38);
         inst_value = *inst;
         found_value = *found;
 
@@ -4321,29 +4321,29 @@ public unsafe partial class TSpiceMain
 
             T_CLF(cks, 255, &hndles[0]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
-            Assign(xsegid, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-            _SpiceLib.REPMC(xsegid, 40, _text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
-            _SpiceLib.REPMI(xsegid, 40, _text + 1000 /* "#" */, 1, segno, xsegid, 40);
+            Assign(xsegid, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+            _SpiceLib.REPMC(xsegid, 40, __text + 1000 /* "#" */, 1, cks, 255, xsegid, 40);
+            _SpiceLib.REPMI(xsegid, 40, __text + 1000 /* "#" */, 1, segno, xsegid, 40);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[0] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[0] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4352,15 +4352,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[0], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[0], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4370,7 +4370,7 @@ public unsafe partial class TSpiceMain
             //
 
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4381,7 +4381,7 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks + 7 * 255, 255, &hndles[7]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4394,7 +4394,7 @@ public unsafe partial class TSpiceMain
         //
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93608 /* "Request time is covered by segment 11, but tolerance allows segment 12 to cover request.Repeat the lookup to test the re-use interval." */, 134);
+        _TestUtil.TCASE(__text + 93608 /* "Request time is covered by segment 11, but tolerance allows segment 12 to cover request.Repeat the lookup to test the re-use interval." */, 134);
         inst_value = *inst;
         found_value = *found;
 
@@ -4415,31 +4415,31 @@ public unsafe partial class TSpiceMain
         tbegs[*segno - 1] = *ckno * scale;
         tends[*segno - 1] = tbegs[*segno - 1] + 3.0;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
 
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] - 1.0), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] - 1.0), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4448,15 +4448,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4465,44 +4465,44 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93744 /* "Repeat the test with tolerance too small to catch segment 12.  We should hit segment 11." */, 88);
+        _TestUtil.TCASE(__text + 93744 /* "Repeat the test with tolerance too small to catch segment 12.  We should hit segment 11." */, 88);
         inst_value = *inst;
         found_value = *found;
 
         *tol = 0.5;
         *segno = 11;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
 
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[11] - 1.0), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[11] - 1.0), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4511,15 +4511,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4528,13 +4528,13 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93840 /* "Request time is covered by segment 10, but tolerance allows segment 10 to cover request.Repeat the lookup to test the re-use interval." */, 134);
+        _TestUtil.TCASE(__text + 93840 /* "Request time is covered by segment 10, but tolerance allows segment 10 to cover request.Repeat the lookup to test the re-use interval." */, 134);
         inst_value = *inst;
         found_value = *found;
 
@@ -4544,16 +4544,16 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[10] - 1.0), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[10] - 1.0), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4562,15 +4562,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4579,7 +4579,7 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4589,38 +4589,38 @@ public unsafe partial class TSpiceMain
         // request time.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 93976 /* "Request time is covered by segment 10, but tolerance allows segment 12 to cover request.Repeat the lookup to test the re-use interval." */, 134);
+        _TestUtil.TCASE(__text + 93976 /* "Request time is covered by segment 10, but tolerance allows segment 12 to cover request.Repeat the lookup to test the re-use interval." */, 134);
         inst_value = *inst;
         found_value = *found;
 
         *segno = 12;
         *tol = 0.5;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
 
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tends[*segno - 1] + 0.01), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tends[*segno - 1] + 0.01), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4629,15 +4629,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4646,29 +4646,29 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94112 /* "Repeat the test with tolerance too small to catch segment 12.  We should hit segment 10." */, 88);
+        _TestUtil.TCASE(__text + 94112 /* "Repeat the test with tolerance too small to catch segment 12.  We should hit segment 10." */, 88);
         inst_value = *inst;
         found_value = *found;
 
         *segno = 10;
         *tol = 0.001;
 
-        Assign(xsegid + (*segno - 1) * 40, 40, _text + 88936 /* "File: # Segno: #" */, 16);
-        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+        Assign(xsegid + (*segno - 1) * 40, 40, __text + 88936 /* "File: # Segno: #" */, 16);
+        _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
 
         //
@@ -4677,16 +4677,16 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tends[11] + 0.01), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tends[11] + 0.01), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4695,15 +4695,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4712,7 +4712,7 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4729,7 +4729,7 @@ public unsafe partial class TSpiceMain
         // in CK 10, using non-zero tolerance.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94208 /* "Do a look up that will hit the last segment for instrument NINST in CK 10, relying on tolerance to catch the segment." */, 117);
+        _TestUtil.TCASE(__text + 94208 /* "Do a look up that will hit the last segment for instrument NINST in CK 10, relying on tolerance to catch the segment." */, 117);
         inst_value = *inst;
         found_value = *found;
 
@@ -4744,22 +4744,22 @@ public unsafe partial class TSpiceMain
 
         tends[*j - 1] = tbegs[*j - 1] + 1;
 
-        Assign(xsegid + (*j - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+        Assign(xsegid + (*j - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
 
-        _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
+        _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
         *inst = inst_value;
-        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = *j;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
 
         *tol = 0.1;
@@ -4767,16 +4767,16 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] - 0.01), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] - 0.01), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4785,15 +4785,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4802,7 +4802,7 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4812,7 +4812,7 @@ public unsafe partial class TSpiceMain
         // in CK 10, using non-zero tolerance.
         //
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94328 /* "Do a look up that will hit the last segment for instrument NINST-1 in CK 10, relying on tolerance to catch the segment." */, 119);
+        _TestUtil.TCASE(__text + 94328 /* "Do a look up that will hit the last segment for instrument NINST-1 in CK 10, relying on tolerance to catch the segment." */, 119);
         inst_value = *inst;
         found_value = *found;
 
@@ -4827,22 +4827,22 @@ public unsafe partial class TSpiceMain
 
         tends[*j - 1] = tbegs[*j - 1] + 1;
 
-        Assign(xsegid + (*j - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+        Assign(xsegid + (*j - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
 
-        _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
-        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
+        _SpiceLib.REPMC(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*j - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, j, xsegid + (*j - 1) * 40, 40);
         *inst = inst_value;
-        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
+        _SpiceLib.REPMI(xsegid + (*j - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*j - 1) * 40, 40);
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
         *segno = *j;
 
         *inst = inst_value;
-        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&_i1, 1));
+        T_CRCKDS(segno, inst, &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[0], Arg(&__i1, 1));
         inst_value = *inst;
 
         *tol = 0.1;
@@ -4850,16 +4850,16 @@ public unsafe partial class TSpiceMain
         for (*i = 1; *i <= 3; *i += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tends[*segno - 1] + 0.01), tol, Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tends[*segno - 1] + 0.01), tol, Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4868,15 +4868,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4885,13 +4885,13 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[0], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[0], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94448 /* "Make sure presence of a.v. data is not considered for lookups for which T_CBS was supplied a \"need a.v.\" flag of .FALSE." */, 120);
+        _TestUtil.TCASE(__text + 94448 /* "Make sure presence of a.v. data is not considered for lookups for which T_CBS was supplied a \"need a.v.\" flag of .FALSE." */, 120);
         inst_value = *inst;
         found_value = *found;
 
@@ -4908,23 +4908,23 @@ public unsafe partial class TSpiceMain
         *ckno = 12;
         inst_value = 1;
 
-        int _last47 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last47; *segno += 1)
+        int __last47 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last47; *segno += 1)
         {
             ids[*segno - 1] = inst_value;
 
             tbegs[*segno - 1] = *ckno * scale + *segno - 1;
             tends[*segno - 1] = tbegs[*segno - 1] + 1;
 
-            Assign(xsegid + (*segno - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+            Assign(xsegid + (*segno - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
 
-            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
             *inst = inst_value;
-            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*segno - 1) * 40, 40);
+            _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*segno - 1) * 40, 40);
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -4933,7 +4933,7 @@ public unsafe partial class TSpiceMain
             T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], avflag);
 
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4942,26 +4942,26 @@ public unsafe partial class TSpiceMain
         // Create the CK directly, since we want to have control over the
         // value of the a.v. flag.
         //
-        _SpiceLib.CKOPN(cks + (*ckno - 1) * 255, 255, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &hndles[*ckno - 1]);
+        _SpiceLib.CKOPN(cks + (*ckno - 1) * 255, 255, __text + 1072 /* " " */, 1, Arg(&__i1, 0), &hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
-        int _last48 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last48; *segno += 1)
+        int __last48 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last48; *segno += 1)
         {
             _SpiceLib.DAFBNA(&hndles[*ckno - 1], &xdescr[*segno * 5 - 5], xsegid + (*segno - 1) * 40, 40);
             _SpiceLib.DAFENA();
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         _SpiceLib.CKCLS(&hndles[*ckno - 1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -4972,7 +4972,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4981,7 +4981,7 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&cpyhan[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -4990,20 +4990,20 @@ public unsafe partial class TSpiceMain
         //
         T_CLF(cks + (*ckno - 1) * 255, 255, &hndles[*ckno - 1]);
 
-        int _last51 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last51; *segno += 1)
+        int __last51 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last51; *segno += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 0));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 0));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5012,15 +5012,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5029,33 +5029,33 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94576 /* "Now make sure that segments without a.v. are not seen when a.v. is requested." */, 77);
+        _TestUtil.TCASE(__text + 94576 /* "Now make sure that segments without a.v. are not seen when a.v. is requested." */, 77);
         inst_value = *inst;
         found_value = *found;
 
         //
         // Repeat, now requiring a.v.
         //
-        int _last52 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last52; *segno += 1)
+        int __last52 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last52; *segno += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5064,18 +5064,18 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, _SpiceLib.EVEN(segno) ? 1 : 0), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, _SpiceLib.EVEN(segno) ? 1 : 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             if (found_value != 0)
             {
                 *inst = inst_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -5084,37 +5084,37 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *inst = inst_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
                 inst_value = *inst;
                 found_value = *found;
             }
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94656 /* "Repeat the previous tests after loading CK2. This requires the search to be performed on a partial segment list." */, 112);
+        _TestUtil.TCASE(__text + 94656 /* "Repeat the previous tests after loading CK2. This requires the search to be performed on a partial segment list." */, 112);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 1 * 255, 255, &hndles[1]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
-        int _last53 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last53; *segno += 1)
+        int __last53 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last53; *segno += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 0));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 0));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5123,15 +5123,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5140,7 +5140,7 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -5148,20 +5148,20 @@ public unsafe partial class TSpiceMain
         //
         // Repeat, now requiring a.v.
         //
-        int _last54 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last54; *segno += 1)
+        int __last54 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last54; *segno += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5170,18 +5170,18 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, _SpiceLib.EVEN(segno) ? 1 : 0), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, _SpiceLib.EVEN(segno) ? 1 : 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             if (found_value != 0)
             {
                 *inst = inst_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -5190,37 +5190,37 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *inst = inst_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
                 inst_value = *inst;
                 found_value = *found;
             }
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94776 /* "Repeat the previous tests after loading CK10. This requires the search to be performed on an unbuffered file (CK12)." */, 116);
+        _TestUtil.TCASE(__text + 94776 /* "Repeat the previous tests after loading CK10. This requires the search to be performed on an unbuffered file (CK12)." */, 116);
         inst_value = *inst;
         found_value = *found;
 
         T_CLF(cks + 9 * 255, 255, &hndles[9]);
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
-        int _last55 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last55; *segno += 1)
+        int __last55 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last55; *segno += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 0));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 0));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5229,15 +5229,15 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
             inst_value = *inst;
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+            _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5246,7 +5246,7 @@ public unsafe partial class TSpiceMain
             // segment addresses.
             //
             *inst = inst_value;
-            T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+            T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -5254,20 +5254,20 @@ public unsafe partial class TSpiceMain
         //
         // Repeat, now requiring a.v.
         //
-        int _last56 = nseg[*ckno - 1];
-        for (*segno = 1; *segno <= _last56; *segno += 1)
+        int __last56 = nseg[*ckno - 1];
+        for (*segno = 1; *segno <= __last56; *segno += 1)
         {
             *inst = inst_value;
-            T_CBS(inst, Arg(&_d1, tbegs[*segno - 1] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+            T_CBS(inst, Arg(&__d1, tbegs[*segno - 1] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
             inst_value = *inst;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
             T_CSN(handle, descr, segid, 40, found);
             found_value = *found;
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
@@ -5276,18 +5276,18 @@ public unsafe partial class TSpiceMain
             // we get back the right handle and segment identifier.
             //
             *inst = inst_value;
-            _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, _SpiceLib.EVEN(segno) ? 1 : 0), ok);
+            _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, _SpiceLib.EVEN(segno) ? 1 : 0), ok);
             inst_value = *inst;
             found_value = *found;
 
             if (found_value != 0)
             {
                 *inst = inst_value;
-                _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
                 inst_value = *inst;
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+                _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -5296,14 +5296,14 @@ public unsafe partial class TSpiceMain
                 // segment addresses.
                 //
                 *inst = inst_value;
-                T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+                T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
                 inst_value = *inst;
                 found_value = *found;
             }
         }
 
         *inst = inst_value;
-        _TestUtil.TCASE(_text + 94896 /* "Test our ability to resume searches after a segment is found.  Resume searches of the normal segment list, partial list, and of an unbuffered file." */, 147);
+        _TestUtil.TCASE(__text + 94896 /* "Test our ability to resume searches after a segment is found.  Resume searches of the normal segment list, partial list, and of an unbuffered file." */, 147);
         inst_value = *inst;
         found_value = *found;
 
@@ -5315,31 +5315,31 @@ public unsafe partial class TSpiceMain
         {
             inst_value = 1;
 
-            int _last58 = nseg[*ckno - 1];
-            for (*segno = 1; *segno <= _last58; *segno += 1)
+            int __last58 = nseg[*ckno - 1];
+            for (*segno = 1; *segno <= __last58; *segno += 1)
             {
                 ids[*segno - 1] = inst_value;
 
                 tbegs[*segno - 1] = 13 * scale - 1;
                 tends[*segno - 1] = tbegs[*segno - 1] + 1;
 
-                Assign(xsegid + (*segno - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+                Assign(xsegid + (*segno - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
 
-                _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+                _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
                 *inst = inst_value;
-                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*segno - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*segno - 1) * 40, 40);
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
             }
 
-            T_CRDAF(_text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
+            T_CRDAF(__text + 88960 /* "CK" */, 2, cks + (*ckno - 1) * 255, 255, &nseg[*ckno - 1], ids, tbegs, tends, xsegid, 40);
 
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -5356,10 +5356,10 @@ public unsafe partial class TSpiceMain
         // Start the search.
         //
         *inst = inst_value;
-        T_CBS(inst, Arg(&_d1, tbegs[0] + 0.5), Arg(&_d2, tol0), Arg(&_i1, 1));
+        T_CBS(inst, Arg(&__d1, tbegs[0] + 0.5), Arg(&__d2, tol0), Arg(&__i1, 1));
         inst_value = *inst;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -5367,21 +5367,21 @@ public unsafe partial class TSpiceMain
         {
             for (*segno = nseg[*ckno - 1]; *segno >= 1; *segno -= 1)
             {
-                Assign(xsegid + (*segno - 1) * 40, 40, _text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
-                _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
-                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
+                Assign(xsegid + (*segno - 1) * 40, 40, __text + 92152 /* "File: # Segno: #  Inst:  #" */, 26);
+                _SpiceLib.REPMC(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, cks + (*ckno - 1) * 255, 255, xsegid + (*segno - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, segno, xsegid + (*segno - 1) * 40, 40);
                 *inst = inst_value;
-                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, _text + 1000 /* "#" */, 1, inst, xsegid + (*segno - 1) * 40, 40);
+                _SpiceLib.REPMI(xsegid + (*segno - 1) * 40, 40, __text + 1000 /* "#" */, 1, inst, xsegid + (*segno - 1) * 40, 40);
                 inst_value = *inst;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 T_CSN(handle, descr, segid, 40, found);
                 found_value = *found;
                 *inst = inst_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 inst_value = *inst;
                 found_value = *found;
 
@@ -5390,18 +5390,18 @@ public unsafe partial class TSpiceMain
                 // we get back the right handle and segment identifier.
                 //
                 *inst = inst_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 inst_value = *inst;
                 found_value = *found;
 
                 if (found_value != 0)
                 {
                     *inst = inst_value;
-                    _TestUtil.CHCKSI(_text + 88968 /* "HANDLE" */, 6, handle, _text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(__text + 88968 /* "HANDLE" */, 6, handle, __text + 1192 /* "=" */, 1, &hndles[*ckno - 1], Arg(&__i1, 0), ok);
                     inst_value = *inst;
                     found_value = *found;
                     *inst = inst_value;
-                    _TestUtil.CHCKSC(_text + 88976 /* "SEGID" */, 5, segid, 40, _text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
+                    _TestUtil.CHCKSC(__text + 88976 /* "SEGID" */, 5, segid, 40, __text + 1192 /* "=" */, 1, xsegid + (*segno - 1) * 40, 40, ok);
                     inst_value = *inst;
                     found_value = *found;
 
@@ -5409,15 +5409,15 @@ public unsafe partial class TSpiceMain
                     // Check the descriptor as well.  However, don't check the
                     // segment addresses.
                     //
-                    T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&_i1, 1));
+                    T_CRCKDS(segno, &ids[*segno - 1], &tbegs[*segno - 1], &tends[*segno - 1], &xdescr[*segno * 5 - 5], Arg(&__i1, 1));
 
                     *inst = inst_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     inst_value = *inst;
                     found_value = *found;
 
                     *inst = inst_value;
-                    T_CHDS(_text + 88984 /* "DESCR" */, 5, descr, _text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&_i1, dscsiz - 1), Arg(&_d1, 0.0), ok);
+                    T_CHDS(__text + 88984 /* "DESCR" */, 5, descr, __text + 1192 /* "=" */, 1, &xdescr[*segno * 5 - 5], Arg(&__i1, dscsiz - 1), Arg(&__d1, 0.0), ok);
                     inst_value = *inst;
                     found_value = *found;
                 }
@@ -5431,11 +5431,11 @@ public unsafe partial class TSpiceMain
         T_CSN(handle, descr, segid, 40, found);
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         inst_value = *inst;
         found_value = *found;
         *inst = inst_value;
-        _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 0), ok);
         inst_value = *inst;
         found_value = *found;
 
@@ -5446,13 +5446,13 @@ public unsafe partial class TSpiceMain
         {
             T_CUF(&hndles[*i - 1]);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
 
             _SpiceLib.DELFIL(cks + (*i - 1) * 255, 255);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }
@@ -5462,7 +5462,7 @@ public unsafe partial class TSpiceMain
             T_CUF(&cpyhan[*i - 1]);
             _SpiceLib.DELFIL(ckcpy + (*i - 1) * 255, 255);
             *inst = inst_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             inst_value = *inst;
             found_value = *found;
         }

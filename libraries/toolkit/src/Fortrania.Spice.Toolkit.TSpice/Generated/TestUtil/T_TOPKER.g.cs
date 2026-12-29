@@ -256,26 +256,26 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int lmarg = 4;
         const int eqidx = 40;
         const int validx = 43;
         const int numidx = 45;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[560];
+            __locals = __onStack;
         }
-        byte* angstr = _locals + 96;
-        byte* begdat = _locals + 171;
-        byte* begtxt = _locals + 181;
-        byte* bname = _locals + 191;
-        byte* fstem = _locals + 227;
-        byte* outlin = _locals + 259;
-        byte* segid = _locals + 514;
+        byte* angstr = __locals + 96;
+        byte* begdat = __locals + 171;
+        byte* begtxt = __locals + 181;
+        byte* bname = __locals + 191;
+        byte* fstem = __locals + 227;
+        byte* outlin = __locals + 259;
+        byte* segid = __locals + 514;
         double angle = 0;
-        double* states = (double*)_locals;
+        double* states = (double*)__locals;
         double step = 0;
         int degree = 0;
         int handle = 0;
@@ -286,7 +286,7 @@ public unsafe partial class TestUtil
         int trgcde = 0;
         int unit = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nsites_value = *nsites;
 
@@ -299,15 +299,15 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 197600 /* "T_TOPKER" */, 8);
+        _SpiceLib.CHKIN(__text + 197600 /* "T_TOPKER" */, 8);
 
         if (nsites_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 197616 /* "Site count must be positive but was #." */, 38);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nsites);
+            _SpiceLib.SETMSG(__text + 197616 /* "Site count must be positive but was #." */, 38);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nsites);
             nsites_value = *nsites;
-            _SpiceLib.SIGERR(_text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+            _SpiceLib.SIGERR(__text + 53352 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
             return;
         }
 
@@ -318,36 +318,36 @@ public unsafe partial class TestUtil
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 197656 /* "Could not translate body name #." */, 32);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
-            _SpiceLib.SIGERR(_text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+            _SpiceLib.SETMSG(__text + 197656 /* "Could not translate body name #." */, 32);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, target, target_len);
+            _SpiceLib.SIGERR(__text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
             return;
         }
 
         //
         // Create an SPK file containing data for the input sites.
         //
-        _SpiceLib.SPKOPN(spk, spk_len, spk, spk_len, Arg(&_i1, 0), &handle);
+        _SpiceLib.SPKOPN(spk, spk_len, spk, spk_len, Arg(&__i1, 0), &handle);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+            _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
             return;
         }
 
-        _SpiceLib.CLEARD(Arg(&_i1, 12), states);
+        _SpiceLib.CLEARD(Arg(&__i1, 12), states);
 
-        Assign(segid, 40, _text + 248 /* " " */, 1);
+        Assign(segid, 40, __text + 248 /* " " */, 1);
         nstate = 2;
         degree = 1;
         step = *last - *first;
 
-        int _last1 = nsites_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nsites_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            Assign(segid, 40, _text + 197696 /* "Body #" */, 6);
-            _SpiceLib.REPMI(segid, 40, _text + 240 /* "#" */, 1, &i, segid, 40);
+            Assign(segid, 40, __text + 197696 /* "Body #" */, 6);
+            _SpiceLib.REPMI(segid, 40, __text + 240 /* "#" */, 1, &i, segid, 40);
 
             _SpiceLib.VEQU(&sitpos[i * 3 - 3], &states[0]);
             _SpiceLib.VEQU(&sitpos[i * 3 - 3], &states[6]);
@@ -356,7 +356,7 @@ public unsafe partial class TestUtil
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+                _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
                 return;
             }
         }
@@ -365,7 +365,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+            _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
             return;
         }
 
@@ -374,10 +374,10 @@ public unsafe partial class TestUtil
         //
         if (_SpiceLib.EXISTS(fk, fk_len))
         {
-            _SpiceLib.SETMSG(_text + 197704 /* "Frame kernel # already exists; this program wont't overwrite it." */, 64);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fk, fk_len);
-            _SpiceLib.SIGERR(_text + 197776 /* "SPICE(FILEEXISTS)" */, 17);
-            _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+            _SpiceLib.SETMSG(__text + 197704 /* "Frame kernel # already exists; this program wont't overwrite it." */, 64);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, fk, fk_len);
+            _SpiceLib.SIGERR(__text + 197776 /* "SPICE(FILEEXISTS)" */, 17);
+            _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
             return;
         }
 
@@ -389,59 +389,59 @@ public unsafe partial class TestUtil
         //
         // Write ID word.
         //
-        _SpiceLib.WRITLN(_text + 197800 /* IDWORD = "KPL/FK" */, 6, &unit);
+        _SpiceLib.WRITLN(__text + 197800 /* IDWORD = "KPL/FK" */, 6, &unit);
 
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        Concat(outlin, 255).Add(_text + 197808 /* "   FILE: " */, 9).Add(fk, _SpiceLib.RTRIM(fk, fk_len)).Pad();
+        Concat(outlin, 255).Add(__text + 197808 /* "   FILE: " */, 9).Add(fk, _SpiceLib.RTRIM(fk, fk_len)).Pad();
         _SpiceLib.WRITLN(outlin, 255, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        Assign(outlin, 255, _text + 197824 /* "   This file was created by T_TOPKER." */, 37);
+        Assign(outlin, 255, __text + 197824 /* "   This file was created by T_TOPKER." */, 37);
         _SpiceLib.WRITLN(outlin, 255, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Initialize data and text markers.
         //
-        Assign(begdat, 10, _text /* "\\begindata" */, 10);
-        Assign(begtxt, 10, _text + 16 /* "\\begintext" */, 10);
+        Assign(begdat, 10, __text /* "\\begindata" */, 10);
+        Assign(begtxt, 10, __text + 16 /* "\\begintext" */, 10);
 
         //
         // Create a body-name mapping for each central body, in case the
         // mapping is not already known to SPICE.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        Assign(outlin, 255, _text + 197864 /* "   Body-name mapping follows:" */, 29);
+        Assign(outlin, 255, __text + 197864 /* "   Body-name mapping follows:" */, 29);
         _SpiceLib.WRITLN(outlin, 255, &unit);
 
         //
         // Start data area.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
         _SpiceLib.WRITLN(begdat, 10, &unit);
 
-        int _last2 = nsites_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nsites_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             _SpiceLib.UCASE(sitnms + (i - 1) * sitnms_len, sitnms_len, bname, 36);
 
-            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), bname, 36);
-            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), bname, 36);
+            _SpiceLib.PREFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), bname, 36);
+            _SpiceLib.SUFFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), bname, 36);
 
-            _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+            _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
-            Assign(outlin + 3, 252, _text + 197904 /* "NAIF_BODY_NAME" */, 14);
-            Assign(outlin + 39, 216, _text + 197920 /* "+=" */, 2);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
+            Assign(outlin + 3, 252, __text + 197904 /* "NAIF_BODY_NAME" */, 14);
+            Assign(outlin + 39, 216, __text + 197920 /* "+=" */, 2);
             Assign(outlin + 42, 213, bname, 36);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
-            Assign(outlin + 3, 252, _text + 197928 /* "NAIF_BODY_CODE" */, 14);
-            Assign(outlin + 39, 216, _text + 197920 /* "+=" */, 2);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
+            Assign(outlin + 3, 252, __text + 197928 /* "NAIF_BODY_CODE" */, 14);
+            Assign(outlin + 39, 216, __text + 197920 /* "+=" */, 2);
 
             _SpiceLib.INTSTR(&sitids[i - 1], outlin + 42, 213);
 
@@ -451,40 +451,40 @@ public unsafe partial class TestUtil
         //
         // End data area.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
         _SpiceLib.WRITLN(begtxt, 10, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Introduce the frame definitions.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        Assign(outlin, 255, _text + 197944 /* "   Reference frame specifications follow:" */, 41);
+        Assign(outlin, 255, __text + 197944 /* "   Reference frame specifications follow:" */, 41);
         _SpiceLib.WRITLN(outlin, 255, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Start data area.
         //
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
         _SpiceLib.WRITLN(begdat, 10, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        int _last3 = nsites_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nsites_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Create the frame ID assignment.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
-            _SpiceLib.LJUCRS(Arg(&_i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 3, 252);
+            _SpiceLib.LJUCRS(Arg(&__i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 3, 252);
 
-            _SpiceLib.PREFIX(_text + 197992 /* "FRAME_" */, 6, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.PREFIX(__text + 197992 /* "FRAME_" */, 6, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
             _SpiceLib.INTSTR(&sitfid[i - 1], outlin + 42, 213);
 
@@ -493,39 +493,39 @@ public unsafe partial class TestUtil
             //
             // Create the frame name assignment.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             _SpiceLib.INTSTR(&sitfid[i - 1], fstem, 32);
-            _SpiceLib.PREFIX(_text + 197992 /* "FRAME_" */, 6, Arg(&_i1, 0), fstem, 32);
+            _SpiceLib.PREFIX(__text + 197992 /* "FRAME_" */, 6, Arg(&__i1, 0), fstem, 32);
 
             Assign(outlin + 3, 252, fstem, 32);
-            _SpiceLib.SUFFIX(_text + 198000 /* "_NAME" */, 5, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198000 /* "_NAME" */, 5, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
-            _SpiceLib.LJUCRS(Arg(&_i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 42, 213);
+            _SpiceLib.LJUCRS(Arg(&__i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 42, 213);
 
-            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
-            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.PREFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), outlin + 42, 213);
+            _SpiceLib.SUFFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), outlin + 42, 213);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
             //
             // Create the frame class and class ID assignments.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
             Assign(outlin + 3, 252, fstem, 32);
-            _SpiceLib.SUFFIX(_text + 198008 /* "_CLASS" */, 6, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198008 /* "_CLASS" */, 6, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 198016 /* "=  4" */, 4);
+            Assign(outlin + 39, 216, __text + 198016 /* "=  4" */, 4);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
             Assign(outlin + 3, 252, fstem, 32);
-            _SpiceLib.SUFFIX(_text + 198024 /* "_CLASS_ID" */, 9, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198024 /* "_CLASS_ID" */, 9, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
             _SpiceLib.INTSTR(&sitfid[i - 1], outlin + 42, 213);
 
@@ -534,11 +534,11 @@ public unsafe partial class TestUtil
             //
             // Create the center assignment.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
             Assign(outlin + 3, 252, fstem, 32);
-            _SpiceLib.SUFFIX(_text + 198040 /* "_CENTER" */, 7, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198040 /* "_CENTER" */, 7, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
             _SpiceLib.INTSTR(&sitids[i - 1], outlin + 42, 213);
 
@@ -547,80 +547,80 @@ public unsafe partial class TestUtil
             //
             // Create the object-frame association assignment.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             _SpiceLib.INTSTR(&sitids[i - 1], outlin + 3, 252);
-            _SpiceLib.PREFIX(_text + 198048 /* "OBJECT_" */, 7, Arg(&_i1, 0), outlin + 3, 252);
-            _SpiceLib.SUFFIX(_text + 198056 /* "_FRAME" */, 6, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.PREFIX(__text + 198048 /* "OBJECT_" */, 7, Arg(&__i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198056 /* "_FRAME" */, 6, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
-            _SpiceLib.LJUCRS(Arg(&_i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 42, 213);
+            _SpiceLib.LJUCRS(Arg(&__i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 42, 213);
 
-            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
-            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.PREFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), outlin + 42, 213);
+            _SpiceLib.SUFFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), outlin + 42, 213);
 
-            _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+            _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
             _SpiceLib.WRITLN(outlin, 255, &unit);
-            _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+            _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
             //
             // Create the relative frame assignment.
             //
-            _SpiceLib.PREFIX(_text + 198064 /* "TK" */, 2, Arg(&_i1, 0), fstem, 32);
+            _SpiceLib.PREFIX(__text + 198064 /* "TK" */, 2, Arg(&__i1, 0), fstem, 32);
 
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
             Assign(outlin + 3, 252, fstem, 32);
-            _SpiceLib.SUFFIX(_text + 198072 /* "_RELATIVE" */, 9, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198072 /* "_RELATIVE" */, 9, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
             Assign(outlin + 42, 213, trgref, trgref_len);
 
-            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
-            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.PREFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), outlin + 42, 213);
+            _SpiceLib.SUFFIX(__text + 197896 /* SQUOTE = "'" */, 1, Arg(&__i1, 0), outlin + 42, 213);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
             //
             // Create the frame and units assignments.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             Assign(outlin + 3, 252, fstem, 32);
 
-            _SpiceLib.SUFFIX(_text + 198088 /* "_SPEC" */, 5, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198088 /* "_SPEC" */, 5, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 198096 /* "=  'ANGLES'" */, 11);
+            Assign(outlin + 39, 216, __text + 198096 /* "=  'ANGLES'" */, 11);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             Assign(outlin + 3, 252, fstem, 32);
 
-            _SpiceLib.SUFFIX(_text + 198112 /* "_UNITS" */, 6, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198112 /* "_UNITS" */, 6, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 198120 /* "=  'DEGREES'" */, 12);
+            Assign(outlin + 39, 216, __text + 198120 /* "=  'DEGREES'" */, 12);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
             //
             // Create the axis sequence assignment.
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             Assign(outlin + 3, 252, fstem, 32);
 
-            _SpiceLib.SUFFIX(_text + 198136 /* "_AXES" */, 5, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198136 /* "_AXES" */, 5, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 112 /* "=" */, 1);
+            Assign(outlin + 39, 216, __text + 112 /* "=" */, 1);
 
-            Assign(outlin + 42, 213, _text + 198144 /* "( #, #, # )" */, 11);
+            Assign(outlin + 42, 213, __text + 198144 /* "( #, #, # )" */, 11);
 
             for (j = 1; j <= 3; j += 1)
             {
-                _SpiceLib.REPMI(outlin + 42, 213, _text + 240 /* "#" */, 1, &axes[j + i * 3 - 4], outlin + 42, 213);
+                _SpiceLib.REPMI(outlin + 42, 213, __text + 240 /* "#" */, 1, &axes[j + i * 3 - 4], outlin + 42, 213);
             }
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
@@ -636,18 +636,18 @@ public unsafe partial class TestUtil
             {
                 angle = angles[j + i * 3 - 4] * _SpiceLib.DPR();
 
-                var _writer1 = _io.BeginFormattedWrite(angstr + (j - 1) * 25, 25, 1, "(F18.13)"u8 /* FMT1 */);
-                _writer1.Write(angle);
-                iostat = _writer1.End();
+                var __writer1 = _io.BeginFormattedWrite(angstr + (j - 1) * 25, 25, 1, "(F18.13)"u8 /* FMT1 */);
+                __writer1.Write(angle);
+                iostat = __writer1.End();
 
                 if (iostat != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 198160 /* "Attempt to write angle # for frame # failed; IOSTAT was #." */, 58);
-                    _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &j);
-                    _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, sitfnm + (i - 1) * sitfnm_len, sitfnm_len);
-                    _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 198224 /* "SPICE(WRITEFAILED)" */, 18);
-                    _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+                    _SpiceLib.SETMSG(__text + 198160 /* "Attempt to write angle # for frame # failed; IOSTAT was #." */, 58);
+                    _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &j);
+                    _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, sitfnm + (i - 1) * sitfnm_len, sitfnm_len);
+                    _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &iostat);
+                    _SpiceLib.SIGERR(__text + 198224 /* "SPICE(WRITEFAILED)" */, 18);
+                    _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
                     return;
                 }
             }
@@ -655,38 +655,38 @@ public unsafe partial class TestUtil
             //
             // First angle:
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
             Assign(outlin + 3, 252, fstem, 32);
 
-            _SpiceLib.SUFFIX(_text + 198248 /* "_ANGLES" */, 7, Arg(&_i1, 0), outlin + 3, 252);
+            _SpiceLib.SUFFIX(__text + 198248 /* "_ANGLES" */, 7, Arg(&__i1, 0), outlin + 3, 252);
 
-            Assign(outlin + 39, 216, _text + 198256 /* "=  (" */, 4);
+            Assign(outlin + 39, 216, __text + 198256 /* "=  (" */, 4);
 
             Assign(outlin + 44, 211, angstr, 25);
 
-            _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), outlin + 44, 211);
+            _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), outlin + 44, 211);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
             //
             // Second angle:
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             Assign(outlin + 44, 211, angstr + 1 * 25, 25);
 
-            _SpiceLib.SUFFIX(_text + 198264 /* "," */, 1, Arg(&_i1, 0), outlin + 44, 211);
+            _SpiceLib.SUFFIX(__text + 198264 /* "," */, 1, Arg(&__i1, 0), outlin + 44, 211);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
             //
             // Third angle:
             //
-            Assign(outlin, 255, _text + 248 /* " " */, 1);
+            Assign(outlin, 255, __text + 248 /* " " */, 1);
 
             Assign(outlin + 44, 211, angstr + 2 * 25, 25);
 
-            _SpiceLib.SUFFIX(_text + 198272 /* ")" */, 1, Arg(&_i1, 1), outlin + 44, 211);
+            _SpiceLib.SUFFIX(__text + 198272 /* ")" */, 1, Arg(&__i1, 1), outlin + 44, 211);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
@@ -694,25 +694,25 @@ public unsafe partial class TestUtil
             // Add a little vertical white space between frame
             // specifications.
             //
-            _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+            _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
         }
 
         //
         // End data area.
         //
         _SpiceLib.WRITLN(begtxt, 10, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
-        _SpiceLib.WRITLN(_text + 198280 /* "[End of definitions file]" */, 25, &unit);
-        _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
+        _SpiceLib.WRITLN(__text + 198280 /* "[End of definitions file]" */, 25, &unit);
+        _SpiceLib.WRITLN(__text + 248 /* " " */, 1, &unit);
 
         //
         // Close output file.
         //
         _io.Require(_io.Close(ProgramUnits.T_TOPKER.Value, unit));
 
-        _SpiceLib.CHKOUT(_text + 197600 /* "T_TOPKER" */, 8);
+        _SpiceLib.CHKOUT(__text + 197600 /* "T_TOPKER" */, 8);
         return;
     }
 
@@ -720,14 +720,14 @@ public unsafe partial class TestUtil
     private void _T_TOPKER_scoped(byte* fk, int fk_len, byte* spk, int spk_len, byte* target, int target_len, byte* trgref, int trgref_len, int* nsites, int* sitids, byte* sitnms, int sitnms_len, double* sitpos, byte* sitfnm, int sitfnm_len, int* sitfid, double* first, double* last, int* axes, double* angles)
     {
         // T_TOPKER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TOPKER_core(fk, fk_len, spk, spk_len, target, target_len, trgref, trgref_len, nsites, sitids, sitnms, sitnms_len, sitpos, sitfnm, sitfnm_len, sitfid, first, last, axes, angles);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

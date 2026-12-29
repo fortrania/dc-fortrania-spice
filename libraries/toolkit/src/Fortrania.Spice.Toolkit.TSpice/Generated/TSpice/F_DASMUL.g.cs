@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DASMUL()
     {
-        byte* _state = _stateMemory.Allocate(1303360);
-        _state_F_DASMUL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(1303360);
+        _state_F_DASMUL = __state;
+        return __state;
     }
 
     // $Procedure F_DASMUL ( DAS test, multiple DAS files )
@@ -163,7 +163,7 @@ public unsafe partial class TSpiceMain
         // Saved all.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ftsize = 5000;
         const int dp = 2;
         const int chr = 1;
@@ -172,35 +172,35 @@ public unsafe partial class TSpiceMain
         const int filex = 100000;
         const int recx = 1000;
         const int maxval = 12;
-        byte* _state = _state_F_DASMUL;
-        if (_state == null)
+        byte* __state = _state_F_DASMUL;
+        if (__state == null)
         {
-            _state = _load_F_DASMUL();
+            __state = _load_F_DASMUL();
         }
-        byte* cdata = _state + 0;
-        byte* das = _state + 16;
-        byte* xcdata = _state + 1275016;
-        double* ddata = (double*)(_state + 1275032);
-        double* xddata = (double*)(_state + 1275128);
-        int* clnwds = (int*)(_state + 1275224);
-        int* cltyps = (int*)(_state + 1279224);
-        int* handle = (int*)(_state + 1283224);
-        int* i = (int*)(_state + 1303224);
-        int* idata = (int*)(_state + 1303228);
-        int* j = (int*)(_state + 1303276);
-        int* k = (int*)(_state + 1303280);
-        int* nclust = (int*)(_state + 1303284);
-        int* ncomrc = (int*)(_state + 1303288);
-        int* nfiles = (int*)(_state + 1303292);
-        int* nschem = (int*)(_state + 1303296);
-        int* recno = (int*)(_state + 1303300);
-        int* xidata = (int*)(_state + 1303304);
-        int* fclose = (int*)(_state + 1303352);
-        int* sgrgat = (int*)(_state + 1303356);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* cdata = __state + 0;
+        byte* das = __state + 16;
+        byte* xcdata = __state + 1275016;
+        double* ddata = (double*)(__state + 1275032);
+        double* xddata = (double*)(__state + 1275128);
+        int* clnwds = (int*)(__state + 1275224);
+        int* cltyps = (int*)(__state + 1279224);
+        int* handle = (int*)(__state + 1283224);
+        int* i = (int*)(__state + 1303224);
+        int* idata = (int*)(__state + 1303228);
+        int* j = (int*)(__state + 1303276);
+        int* k = (int*)(__state + 1303280);
+        int* nclust = (int*)(__state + 1303284);
+        int* ncomrc = (int*)(__state + 1303288);
+        int* nfiles = (int*)(__state + 1303292);
+        int* nschem = (int*)(__state + 1303296);
+        int* recno = (int*)(__state + 1303300);
+        int* xidata = (int*)(__state + 1303304);
+        int* fclose = (int*)(__state + 1303352);
+        int* sgrgat = (int*)(__state + 1303356);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int k_value = *k;
         int nclust_value = *nclust;
@@ -216,7 +216,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nclust = nclust_value;
         *recno = recno_value;
-        _TestUtil.TOPEN(_text + 114792 /* "F_DASMUL" */, 8);
+        _TestUtil.TOPEN(__text + 114792 /* "F_DASMUL" */, 8);
         k_value = *k;
         nclust_value = *nclust;
         recno_value = *recno;
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nclust = nclust_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 114808 /* "Setup: create DAS files." */, 24);
+        _TestUtil.TCASE(__text + 114808 /* "Setup: create DAS files." */, 24);
         k_value = *k;
         nclust_value = *nclust;
         recno_value = *recno;
@@ -252,15 +252,15 @@ public unsafe partial class TSpiceMain
         *fclose = 1;
         *nschem = schcod;
 
-        int _last1 = *nfiles;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = *nfiles;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
-            Assign(das + (*i - 1) * 255, 255, _text + 114840 /* "mult_test_#.das" */, 15);
-            _SpiceLib.REPMI(das + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, i, das + (*i - 1) * 255, 255);
+            Assign(das + (*i - 1) * 255, 255, __text + 114840 /* "mult_test_#.das" */, 15);
+            _SpiceLib.REPMI(das + (*i - 1) * 255, 255, __text + 1000 /* "#" */, 1, i, das + (*i - 1) * 255, 255);
             *k = k_value;
             *nclust = nclust_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             k_value = *k;
             nclust_value = *nclust;
             recno_value = *recno;
@@ -271,26 +271,26 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nclust = nclust_value;
                 *recno = recno_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 k_value = *k;
                 nclust_value = *nclust;
                 recno_value = *recno;
             }
 
             *nclust = nclust_value;
-            TSTDAS(das + (*i - 1) * 255, 255, _text + 114856 /* "DSK" */, 3, ncomrc, i, nclust, cltyps, clnwds, sgrgat, fclose, nschem, &handle[*i - 1]);
+            TSTDAS(das + (*i - 1) * 255, 255, __text + 114856 /* "DSK" */, 3, ncomrc, i, nclust, cltyps, clnwds, sgrgat, fclose, nschem, &handle[*i - 1]);
             nclust_value = *nclust;
             *k = k_value;
             *nclust = nclust_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             k_value = *k;
             nclust_value = *nclust;
             recno_value = *recno;
         }
 
-        int _last2 = *nfiles;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = *nfiles;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             _SpiceLib.DASOPR(das + (*i - 1) * 255, 255, &handle[*i - 1]);
 
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
             *k = k_value;
             *nclust = nclust_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             k_value = *k;
             nclust_value = *nclust;
             recno_value = *recno;
@@ -311,27 +311,27 @@ public unsafe partial class TSpiceMain
         //
         // Read data from open files.
         //
-        int _last3 = *nfiles;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *nfiles;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
-            int _last4 = nclust_value;
-            for (*j = 1; *j <= _last4; *j += 1)
+            int __last4 = nclust_value;
+            for (*j = 1; *j <= __last4; *j += 1)
             {
                 if (cltyps[*j - 1] == @int)
                 {
-                    _SpiceLib.DASRDI(&handle[*i - 1], Arg(&_i1, 1), &clnwds[*j - 1], idata);
+                    _SpiceLib.DASRDI(&handle[*i - 1], Arg(&__i1, 1), &clnwds[*j - 1], idata);
                     *k = k_value;
                     *nclust = nclust_value;
                     *recno = recno_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     k_value = *k;
                     nclust_value = *nclust;
                     recno_value = *recno;
 
                     recno_value = 3;
 
-                    int _last5 = clnwds[*j - 1];
-                    for (k_value = 1; k_value <= _last5; k_value += 1)
+                    int __last5 = clnwds[*j - 1];
+                    for (k_value = 1; k_value <= __last5; k_value += 1)
                     {
                         xidata[k_value - 1] = (*i * filex) + recx * recno_value + k_value;
                     }
@@ -339,26 +339,26 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nclust = nclust_value;
                     *recno = recno_value;
-                    _TestUtil.CHCKAI(_text + 114864 /* "IDATA" */, 5, idata, _text + 1192 /* "=" */, 1, xidata, &clnwds[*j - 1], ok);
+                    _TestUtil.CHCKAI(__text + 114864 /* "IDATA" */, 5, idata, __text + 1192 /* "=" */, 1, xidata, &clnwds[*j - 1], ok);
                     k_value = *k;
                     nclust_value = *nclust;
                     recno_value = *recno;
                 }
                 else if (cltyps[*j - 1] == dp)
                 {
-                    _SpiceLib.DASRDD(&handle[*i - 1], Arg(&_i1, 1), &clnwds[*j - 1], ddata);
+                    _SpiceLib.DASRDD(&handle[*i - 1], Arg(&__i1, 1), &clnwds[*j - 1], ddata);
                     *k = k_value;
                     *nclust = nclust_value;
                     *recno = recno_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     k_value = *k;
                     nclust_value = *nclust;
                     recno_value = *recno;
 
                     recno_value = 1;
 
-                    int _last6 = clnwds[*j - 1];
-                    for (k_value = 1; k_value <= _last6; k_value += 1)
+                    int __last6 = clnwds[*j - 1];
+                    for (k_value = 1; k_value <= __last6; k_value += 1)
                     {
                         xddata[k_value - 1] = (*i * filex) + recx * recno_value + (double)k_value;
                     }
@@ -366,26 +366,26 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nclust = nclust_value;
                     *recno = recno_value;
-                    _TestUtil.CHCKAD(_text + 114872 /* "DDATA" */, 5, ddata, _text + 1192 /* "=" */, 1, xddata, &clnwds[*j - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKAD(__text + 114872 /* "DDATA" */, 5, ddata, __text + 1192 /* "=" */, 1, xddata, &clnwds[*j - 1], Arg(&__d1, 0.0), ok);
                     k_value = *k;
                     nclust_value = *nclust;
                     recno_value = *recno;
                 }
                 else
                 {
-                    _SpiceLib.DASRDC(&handle[*i - 1], Arg(&_i1, 1), &clnwds[*j - 1], Arg(&_i2, 1), Arg(&_i3, maxval), cdata, 12);
+                    _SpiceLib.DASRDC(&handle[*i - 1], Arg(&__i1, 1), &clnwds[*j - 1], Arg(&__i2, 1), Arg(&__i3, maxval), cdata, 12);
                     *k = k_value;
                     *nclust = nclust_value;
                     *recno = recno_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     k_value = *k;
                     nclust_value = *nclust;
                     recno_value = *recno;
 
                     recno_value = 2;
 
-                    int _last7 = clnwds[*j - 1];
-                    for (k_value = 1; k_value <= _last7; k_value += 1)
+                    int __last7 = clnwds[*j - 1];
+                    for (k_value = 1; k_value <= __last7; k_value += 1)
                     {
                         xidata[k_value - 1] = (*i * filex) + recx * recno_value + k_value;
 
@@ -395,7 +395,7 @@ public unsafe partial class TSpiceMain
                     *k = k_value;
                     *nclust = nclust_value;
                     *recno = recno_value;
-                    _TestUtil.CHCKSC(_text + 114880 /* "CDATA" */, 5, cdata, 12, _text + 1192 /* "=" */, 1, xcdata, 12, ok);
+                    _TestUtil.CHCKSC(__text + 114880 /* "CDATA" */, 5, cdata, 12, __text + 1192 /* "=" */, 1, xcdata, 12, ok);
                     k_value = *k;
                     nclust_value = *nclust;
                     recno_value = *recno;
@@ -403,14 +403,14 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        int _last8 = *nfiles;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = *nfiles;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             _SpiceLib.DASCLS(&handle[*i - 1]);
             *k = k_value;
             *nclust = nclust_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             k_value = *k;
             nclust_value = *nclust;
             recno_value = *recno;
@@ -422,19 +422,19 @@ public unsafe partial class TSpiceMain
         *k = k_value;
         *nclust = nclust_value;
         *recno = recno_value;
-        _TestUtil.TCASE(_text + 114888 /* "Clean up: delete DAS files." */, 27);
+        _TestUtil.TCASE(__text + 114888 /* "Clean up: delete DAS files." */, 27);
         k_value = *k;
         nclust_value = *nclust;
         recno_value = *recno;
 
-        int _last9 = *nfiles;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = *nfiles;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             _SpiceLib.DELFIL(das + (*i - 1) * 255, 255);
             *k = k_value;
             *nclust = nclust_value;
             *recno = recno_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             k_value = *k;
             nclust_value = *nclust;
             recno_value = *recno;

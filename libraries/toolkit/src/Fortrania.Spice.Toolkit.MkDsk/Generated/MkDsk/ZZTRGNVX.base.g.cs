@@ -156,15 +156,15 @@ public unsafe partial class MkDskMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double nplim = 1000000.0;
         const int maxcgr = 100000;
         const double fs0 = 12000000.0;
         const double fac0 = 0.6451612903225806;
         const int maxvox = 100000000;
         double frac = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int np_value = *np;
         if (_SpiceLib.RETURN())
@@ -172,7 +172,7 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 20304 /* "ZZTRGNVX" */, 8);
+        _SpiceLib.CHKIN(__text + 20304 /* "ZZTRGNVX" */, 8);
 
         //
         // All of the formulas below for target voxel counts are heuristics.
@@ -221,10 +221,10 @@ public unsafe partial class MkDskMain
         //
         // Bracket the estimates to ensure they're in range.
         //
-        *trgcor = _SpiceLib.BRCKTI(trgcor, Arg(&_i1, 1), Arg(&_i2, maxcgr));
-        *trgfin = _SpiceLib.BRCKTI(trgfin, Arg(&_i1, 8), Arg(&_i2, maxvox));
+        *trgcor = _SpiceLib.BRCKTI(trgcor, Arg(&__i1, 1), Arg(&__i2, maxcgr));
+        *trgfin = _SpiceLib.BRCKTI(trgfin, Arg(&__i1, 8), Arg(&__i2, maxvox));
 
-        _SpiceLib.CHKOUT(_text + 20304 /* "ZZTRGNVX" */, 8);
+        _SpiceLib.CHKOUT(__text + 20304 /* "ZZTRGNVX" */, 8);
         return;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFBIRP()
     {
-        byte* _state = _stateMemory.Allocate(759736);
-        _state_F_GFBIRP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(759736);
+        _state_F_GFBIRP = __state;
+        return __state;
     }
 
     private static void _F_GFBIRP_passes_GFSTEP(object target, double* a1, double* a2)
@@ -206,50 +206,50 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxpass = 20;
         const int maxwin = 100;
         const double cnvtol = 1E-06;
         const int mxcall = 20000;
         const double tight = 1E-12;
-        byte* _state = _state_F_GFBIRP;
-        if (_state == null)
+        byte* __state = _state_F_GFBIRP;
+        if (__state == null)
         {
-            _state = _load_F_GFBIRP();
+            __state = _load_F_GFBIRP();
         }
-        byte* abcorr = _state + 0;
-        byte* inst = _state + 8;
-        byte* msglog = _state + 48;
-        byte* qname = _state + 3168;
-        byte* obsrvr = _state + 3248;
-        byte* target = _state + 3288;
-        byte* tframe = _state + 3328;
-        byte* tshape = _state + 3360;
-        double* cnfine = (double*)(_state + 3376);
-        double* cnflog = (double*)(_state + 5024);
-        double* et0 = (double*)(_state + 37984);
-        double* et1 = (double*)(_state + 37992);
-        double* measur = (double*)(_state + 38000);
-        double* raydir = (double*)(_state + 38008);
-        double* replog = (double*)(_state + 38032);
-        double* result = (double*)(_state + 518032);
-        double* step = (double*)(_state + 519680);
-        double* tol = (double*)(_state + 519688);
-        double* xmesur = (double*)(_state + 519696);
-        int* han2 = (int*)(_state + 519704);
-        int* i = (int*)(_state + 519708);
-        int* mw = (int*)(_state + 519712);
-        int* ncalls = (int*)(_state + 519716);
-        int* nivl = (int*)(_state + 519720);
-        int* nupdat = (int*)(_state + 519724);
-        int* seqlog = (int*)(_state + 519728);
-        int* trmlog = (int*)(_state + 599728);
-        int* xsqlog = (int*)(_state + 679728);
-        int* bail = (int*)(_state + 759728);
-        int* rpt = (int*)(_state + 759732);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* abcorr = __state + 0;
+        byte* inst = __state + 8;
+        byte* msglog = __state + 48;
+        byte* qname = __state + 3168;
+        byte* obsrvr = __state + 3248;
+        byte* target = __state + 3288;
+        byte* tframe = __state + 3328;
+        byte* tshape = __state + 3360;
+        double* cnfine = (double*)(__state + 3376);
+        double* cnflog = (double*)(__state + 5024);
+        double* et0 = (double*)(__state + 37984);
+        double* et1 = (double*)(__state + 37992);
+        double* measur = (double*)(__state + 38000);
+        double* raydir = (double*)(__state + 38008);
+        double* replog = (double*)(__state + 38032);
+        double* result = (double*)(__state + 518032);
+        double* step = (double*)(__state + 519680);
+        double* tol = (double*)(__state + 519688);
+        double* xmesur = (double*)(__state + 519696);
+        int* han2 = (int*)(__state + 519704);
+        int* i = (int*)(__state + 519708);
+        int* mw = (int*)(__state + 519712);
+        int* ncalls = (int*)(__state + 519716);
+        int* nivl = (int*)(__state + 519720);
+        int* nupdat = (int*)(__state + 519724);
+        int* seqlog = (int*)(__state + 519728);
+        int* trmlog = (int*)(__state + 599728);
+        int* xsqlog = (int*)(__state + 679728);
+        int* bail = (int*)(__state + 759728);
+        int* rpt = (int*)(__state + 759732);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double et0_value = *et0;
         double et1_value = *et1;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.TOPEN(_text + 214336 /* "F_GFBIRP" */, 8);
+        _TestUtil.TOPEN(__text + 214336 /* "F_GFBIRP" */, 8);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -280,7 +280,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -304,34 +304,34 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(__text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 1));
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
         xmesur_value = *xmesur;
 
-        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(__text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&__i1, 1), han2);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
         xmesur_value = *xmesur;
 
-        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(__text + 178728 /* NIK = "nat.ti" */, 6, __text + 178720 /* NSPK = "nat.bsp" */, 7, __text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -356,7 +356,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.TCASE(_text + 214400 /* "Run simple occultation search using GFOCCE." */, 43);
+        _TestUtil.TCASE(__text + 214400 /* "Run simple occultation search using GFOCCE." */, 43);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -374,7 +374,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -385,12 +385,12 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= mxpass; *i += 1)
         {
-            _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), &cnflog[*i * 206 - 206]);
+            _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), &cnflog[*i * 206 - 206]);
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -400,8 +400,8 @@ public unsafe partial class TSpiceMain
         //
         // Note: the stellar aberration correction spec should be ignored.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         //
         // Create a confinement window with 5 intervals.
@@ -409,8 +409,8 @@ public unsafe partial class TSpiceMain
         *nivl = 5;
         xmesur_value = 0.0;
 
-        int _last2 = *nivl;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = *nivl;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             et0_value = -900.0 + (*i - 3) * 3600.0;
             et1_value = et0_value + 1800.0;
@@ -424,7 +424,7 @@ public unsafe partial class TSpiceMain
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -442,7 +442,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _SpiceLib.GFOCCE(_text + 214448 /* "ANY" */, 3, _text + 179768 /* "beta" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 214456 /* "betafixed" */, 9, _text + 214472 /* "alpha" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 214480 /* "alphafixed" */, 10, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, tol, (void*)(delegate*<object, double*, double*, void>)&_F_GFBIRP_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFBIRP_passes_GFREFN, _SpiceLib, rpt, &_F_GFBIRP_passes_T_GFREPI, _TestUtil, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFBIRP_passes_T_GFREPU, _TestUtil, &_F_GFBIRP_passes_T_GFREPF, _TestUtil, bail, &_F_GFBIRP_passes_GFBAIL, _SpiceLib, cnfine, result);
+        _SpiceLib.GFOCCE(__text + 214448 /* "ANY" */, 3, __text + 179768 /* "beta" */, 4, __text + 179920 /* "ellipsoid" */, 9, __text + 214456 /* "betafixed" */, 9, __text + 214472 /* "alpha" */, 5, __text + 179920 /* "ellipsoid" */, 9, __text + 214480 /* "alphafixed" */, 10, __text + 5248 /* "NONE" */, 4, __text + 190104 /* "sun" */, 3, tol, (void*)(delegate*<object, double*, double*, void>)&_F_GFBIRP_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_GFBIRP_passes_GFREFN, _SpiceLib, rpt, &_F_GFBIRP_passes_T_GFREPI, _TestUtil, (void*)(delegate*<object, double*, double*, double*, void>)&_F_GFBIRP_passes_T_GFREPU, _TestUtil, &_F_GFBIRP_passes_T_GFREPF, _TestUtil, bail, &_F_GFBIRP_passes_GFBAIL, _SpiceLib, cnfine, result);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -464,7 +464,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -479,12 +479,12 @@ public unsafe partial class TSpiceMain
         // during the search.
         //
         *mw = 2 * maxwin;
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, ncalls, seqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, ncalls, seqlog, cnflog, msglog, 78);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -498,7 +498,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -511,7 +511,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &seqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &seqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -524,7 +524,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSC(_text + 214536 /* "Prefix" */, 6, msglog, 78, _text + 1192 /* "=" */, 1, _text + 214544 /* "Occultation/transit search" */, 26, ok);
+        _TestUtil.CHCKSC(__text + 214536 /* "Prefix" */, 6, msglog, 78, __text + 1192 /* "=" */, 1, __text + 214544 /* "Occultation/transit search" */, 26, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + 1 * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+        _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + 1 * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -543,12 +543,12 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -559,8 +559,8 @@ public unsafe partial class TSpiceMain
         // range from 2 to NUPDAT+1 and should be in increasing
         // order.
         //
-        int _last3 = *nupdat;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = *nupdat;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             xsqlog[*i - 1] = *i + 1;
         }
@@ -569,7 +569,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKAI(_text + 214592 /* "Update SEQLOG" */, 13, seqlog, _text + 1192 /* "=" */, 1, xsqlog, nupdat, ok);
+        _TestUtil.CHCKAI(__text + 214592 /* "Update SEQLOG" */, 13, seqlog, __text + 1192 /* "=" */, 1, xsqlog, nupdat, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -587,16 +587,16 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last4 = *nupdat;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = *nupdat;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -606,7 +606,7 @@ public unsafe partial class TSpiceMain
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -615,7 +615,7 @@ public unsafe partial class TSpiceMain
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -628,13 +628,13 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *xmesur = xmesur_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     et0_value = *et0;
                     et1_value = *et1;
                     measur_value = *measur;
@@ -644,7 +644,7 @@ public unsafe partial class TSpiceMain
                     *et1 = et1_value;
                     *measur = measur_value;
                     *xmesur = xmesur_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     et0_value = *et0;
                     et1_value = *et1;
                     measur_value = *measur;
@@ -663,7 +663,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, xmesur, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, xmesur, Arg(&__d1, tight), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -672,12 +672,12 @@ public unsafe partial class TSpiceMain
         //
         // Get the log of the report termination calls.
         //
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -691,7 +691,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214688 /* "T_GFREPF seq" */, 12, &trmlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, *nupdat + 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214688 /* "T_GFREPF seq" */, 12, &trmlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, *nupdat + 2), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -718,7 +718,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.TCASE(_text + 214704 /* "Run simple FOV search using GFFOVE." */, 35);
+        _TestUtil.TCASE(__text + 214704 /* "Run simple FOV search using GFFOVE." */, 35);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -735,8 +735,8 @@ public unsafe partial class TSpiceMain
         //
         // Initialize inputs for the search.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
 
         //
         // Initialize the progress reporting test utility package.
@@ -746,7 +746,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -757,20 +757,20 @@ public unsafe partial class TSpiceMain
         //
         for (*i = 1; *i <= mxpass; *i += 1)
         {
-            _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), &cnflog[*i * 206 - 206]);
+            _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), &cnflog[*i * 206 - 206]);
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
             xmesur_value = *xmesur;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, 2 * maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, 2 * maxwin), result);
 
         //
         // Create a confinement window with 3 intervals.
@@ -778,8 +778,8 @@ public unsafe partial class TSpiceMain
         *nivl = 3;
         xmesur_value = 0.0;
 
-        int _last6 = *nivl;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = *nivl;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             et0_value = -800.0 + (*i - 3) * 3600.0;
             et1_value = et0_value + 1600.0;
@@ -793,7 +793,7 @@ public unsafe partial class TSpiceMain
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -802,16 +802,16 @@ public unsafe partial class TSpiceMain
             xmesur_value = xmesur_value + et1_value - et0_value;
         }
 
-        Assign(inst, 36, _text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
-        Assign(target, 36, _text + 179448 /* "BETA" */, 4);
-        Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(tframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
-        Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
+        Assign(inst, 36, __text + 178592 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(target, 36, __text + 179448 /* "BETA" */, 4);
+        Assign(tshape, 9, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(tframe, 32, __text + 178760 /* "BETAFIXED" */, 9);
+        Assign(obsrvr, 36, __text + 138264 /* "SUN" */, 3);
         *step = 300.0;
         *tol = cnvtol;
-        Assign(abcorr, 5, _text + 5248 /* "NONE" */, 4);
+        Assign(abcorr, 5, __text + 5248 /* "NONE" */, 4);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         *rpt = 1;
         *bail = 0;
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -843,7 +843,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -858,12 +858,12 @@ public unsafe partial class TSpiceMain
         // during the search.
         //
         *mw = 2 * maxwin;
-        _TestUtil.T_GFRINI(Arg(&_i1, mxpass), mw, ncalls, seqlog, cnflog, msglog, 78);
+        _TestUtil.T_GFRINI(Arg(&__i1, mxpass), mw, ncalls, seqlog, cnflog, msglog, 78);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -876,7 +876,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214496 /* "No. of T_GFREPI calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214496 /* "No. of T_GFREPI calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -889,7 +889,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214520 /* "SEQLOG(1)" */, 9, &seqlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214520 /* "SEQLOG(1)" */, 9, &seqlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -902,7 +902,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSC(_text + 214536 /* "Prefix" */, 6, msglog, 78, _text + 1192 /* "=" */, 1, _text + 214744 /* "Target visibility search" */, 24, ok);
+        _TestUtil.CHCKSC(__text + 214536 /* "Prefix" */, 6, msglog, 78, __text + 1192 /* "=" */, 1, __text + 214744 /* "Target visibility search" */, 24, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -912,7 +912,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSC(_text + 214576 /* "Suffix" */, 6, msglog + 1 * 78, 78, _text + 1192 /* "=" */, 1, _text + 214584 /* "done." */, 5, ok);
+        _TestUtil.CHCKSC(__text + 214576 /* "Suffix" */, 6, msglog + 1 * 78, 78, __text + 1192 /* "=" */, 1, __text + 214584 /* "done." */, 5, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -921,12 +921,12 @@ public unsafe partial class TSpiceMain
         //
         // Retrieve the log of calls made to the update routine.
         //
-        _TestUtil.T_GFRPLO(Arg(&_i1, mxcall), nupdat, seqlog, replog);
+        _TestUtil.T_GFRPLO(Arg(&__i1, mxcall), nupdat, seqlog, replog);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -937,8 +937,8 @@ public unsafe partial class TSpiceMain
         // range from 2 to NUPDAT+1 and should be in increasing
         // order.
         //
-        int _last7 = *nupdat;
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = *nupdat;
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             xsqlog[*i - 1] = *i + 1;
         }
@@ -947,7 +947,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKAI(_text + 214592 /* "Update SEQLOG" */, 13, seqlog, _text + 1192 /* "=" */, 1, xsqlog, nupdat, ok);
+        _TestUtil.CHCKAI(__text + 214592 /* "Update SEQLOG" */, 13, seqlog, __text + 1192 /* "=" */, 1, xsqlog, nupdat, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -965,16 +965,16 @@ public unsafe partial class TSpiceMain
         //
         measur_value = 0.0;
 
-        int _last8 = *nupdat;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = *nupdat;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
-            Assign(qname, 80, _text + 214608 /* "(0) Update time no. *" */, 21);
-            _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 214608 /* "(0) Update time no. *" */, 21);
+            _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
             *et0 = et0_value;
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -984,7 +984,7 @@ public unsafe partial class TSpiceMain
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[*i * 3 - 3], Arg(&__d1, 0.0), ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -993,7 +993,7 @@ public unsafe partial class TSpiceMain
             *et1 = et1_value;
             *measur = measur_value;
             *xmesur = xmesur_value;
-            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 7568 /* "<=" */, 2, &replog[*i * 3 - 2], Arg(&__d1, 0.0), ok);
             et0_value = *et0;
             et1_value = *et1;
             measur_value = *measur;
@@ -1006,13 +1006,13 @@ public unsafe partial class TSpiceMain
                     //
                     // The current interval is the same as the previous one.
                     //
-                    Assign(qname, 80, _text + 214632 /* "(1) Update time no. *" */, 21);
-                    _SpiceLib.REPMI(qname, 80, _text + 84000 /* "*" */, 1, i, qname, 80);
+                    Assign(qname, 80, __text + 214632 /* "(1) Update time no. *" */, 21);
+                    _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, i, qname, 80);
                     *et0 = et0_value;
                     *et1 = et1_value;
                     *measur = measur_value;
                     *xmesur = xmesur_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     et0_value = *et0;
                     et1_value = *et1;
                     measur_value = *measur;
@@ -1022,7 +1022,7 @@ public unsafe partial class TSpiceMain
                     *et1 = et1_value;
                     *measur = measur_value;
                     *xmesur = xmesur_value;
-                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], _text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&_d1, 0.0), ok);
+                    _TestUtil.CHCKSD(qname, 80, &replog[*i * 3 - 1], __text + 104224 /* ">=" */, 2, &replog[(*i - 1) * 3 - 1], Arg(&__d1, 0.0), ok);
                     et0_value = *et0;
                     et1_value = *et1;
                     measur_value = *measur;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSD(_text + 214656 /* "MEASUR" */, 6, measur, _text + 3432 /* "~" */, 1, xmesur, Arg(&_d1, tight), ok);
+        _TestUtil.CHCKSD(__text + 214656 /* "MEASUR" */, 6, measur, __text + 3432 /* "~" */, 1, xmesur, Arg(&__d1, tight), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -1050,12 +1050,12 @@ public unsafe partial class TSpiceMain
         //
         // Get the log of the report termination calls.
         //
-        _TestUtil.T_GFRTRM(Arg(&_i1, mxpass), ncalls, trmlog);
+        _TestUtil.T_GFRTRM(Arg(&__i1, mxpass), ncalls, trmlog);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -1069,7 +1069,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214664 /* "No. of T_GFRTRM calls" */, 21, ncalls, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKSI(_text + 214688 /* "T_GFREPF seq" */, 12, &trmlog[0], _text + 1192 /* "=" */, 1, Arg(&_i1, *nupdat + 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 214688 /* "T_GFREPF seq" */, 12, &trmlog[0], __text + 1192 /* "=" */, 1, Arg(&__i1, *nupdat + 2), Arg(&__i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -1096,7 +1096,7 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
@@ -1107,18 +1107,18 @@ public unsafe partial class TSpiceMain
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;
         xmesur_value = *xmesur;
 
-        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(__text + 178720 /* NSPK = "nat.bsp" */, 7);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
         *xmesur = xmesur_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         et1_value = *et1;
         measur_value = *measur;

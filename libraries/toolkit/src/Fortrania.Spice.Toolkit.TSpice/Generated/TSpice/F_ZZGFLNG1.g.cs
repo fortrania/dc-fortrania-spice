@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFLNG1()
     {
-        byte* _state = _stateMemory.Allocate(5440824);
-        _state_F_ZZGFLNG1 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(5440824);
+        _state_F_ZZGFLNG1 = __state;
+        return __state;
     }
 
     private static void _F_ZZGFLNG1_passes_GFSTEP(object target, double* a1, double* a2)
@@ -215,52 +215,52 @@ public unsafe partial class TSpiceMain
         // Saved all.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double cnvtol = 1E-06;
         const int maxwin = 40000;
         const int mw = 40000;
         const int nw = 15;
-        byte* _state = _state_F_ZZGFLNG1;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFLNG1;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFLNG1();
+            __state = _load_F_ZZGFLNG1();
         }
-        byte* abcorr = _state + 0;
-        byte* crdnam = _state + 200;
-        byte* crdsys = _state + 232;
-        byte* dref = _state + 264;
-        byte* @ref = _state + 296;
-        byte* relate = _state + 328;
-        byte* method = _state + 368;
-        byte* obsrvr = _state + 448;
-        byte* target = _state + 488;
-        byte* timstr = _state + 528;
-        byte* vecdef = _state + 568;
-        double* adjust = (double*)(_state + 600);
-        double* cnfine = (double*)(_state + 608);
-        double* dvec = (double*)(_state + 320656);
-        double* et = (double*)(_state + 320680);
-        double* et0 = (double*)(_state + 320688);
-        double* et1 = (double*)(_state + 320696);
-        double* radii = (double*)(_state + 320704);
-        double* refval = (double*)(_state + 320728);
-        double* result = (double*)(_state + 320736);
-        double* tol = (double*)(_state + 640784);
-        double* work = (double*)(_state + 640792);
-        int* han2 = (int*)(_state + 5440792);
-        int* handle = (int*)(_state + 5440796);
-        int* n = (int*)(_state + 5440800);
-        int* obsid = (int*)(_state + 5440804);
-        int* trgid = (int*)(_state + 5440808);
-        int* bail = (int*)(_state + 5440812);
-        int* found = (int*)(_state + 5440816);
-        int* rpt = (int*)(_state + 5440820);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* crdnam = __state + 200;
+        byte* crdsys = __state + 232;
+        byte* dref = __state + 264;
+        byte* @ref = __state + 296;
+        byte* relate = __state + 328;
+        byte* method = __state + 368;
+        byte* obsrvr = __state + 448;
+        byte* target = __state + 488;
+        byte* timstr = __state + 528;
+        byte* vecdef = __state + 568;
+        double* adjust = (double*)(__state + 600);
+        double* cnfine = (double*)(__state + 608);
+        double* dvec = (double*)(__state + 320656);
+        double* et = (double*)(__state + 320680);
+        double* et0 = (double*)(__state + 320688);
+        double* et1 = (double*)(__state + 320696);
+        double* radii = (double*)(__state + 320704);
+        double* refval = (double*)(__state + 320728);
+        double* result = (double*)(__state + 320736);
+        double* tol = (double*)(__state + 640784);
+        double* work = (double*)(__state + 640792);
+        int* han2 = (int*)(__state + 5440792);
+        int* handle = (int*)(__state + 5440796);
+        int* n = (int*)(__state + 5440800);
+        int* obsid = (int*)(__state + 5440804);
+        int* trgid = (int*)(__state + 5440808);
+        int* bail = (int*)(__state + 5440812);
+        int* found = (int*)(__state + 5440816);
+        int* rpt = (int*)(__state + 5440820);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         //
@@ -270,36 +270,36 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 521352 /* "F_ZZGFLNG1" */, 10);
+        _TestUtil.TOPEN(__text + 521352 /* "F_ZZGFLNG1" */, 10);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
+        _TestUtil.TCASE(__text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
         // Leapseconds:  Note that the LSK is deleted after loading, so we
         // don't have to clean it up later.
         //
         _TestUtil.TSTLSK();
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 521368 /* PCK = "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(__text + 521368 /* PCK = "zzgflong.tpc" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 521384 /* SPK = "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.TSTSPK(__text + 521384 /* SPK = "zzgflong.bsp" */, 12, Arg(&__i1, 1), handle);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Create and load Nat's solar system SPK and PCK/FK
         // kernels.
         //
-        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATPCK(__text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil.NATSPK(__text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&__i1, 1), han2);
 
         //
         // Actual DE-based ephemerides yield better comparisons,
@@ -324,184 +324,184 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 515016 /* "Bad window count" */, 16);
+        _TestUtil.TCASE(__text + 515016 /* "Bad window count" */, 16);
 
-        Assign(abcorr, 200, _text + 141664 /* "CN+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 200, __text + 141664 /* "CN+S" */, 4);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, @ref, 32);
-        Assign(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdsys, 32, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(crdnam, 32, __text + 159352 /* "LATITUDE" */, 8);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
-        Assign(timstr, 35, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 35, __text + 512616 /* "2008 MAY 1" */, 10);
 
         _SpiceLib.STR2ET(timstr, 35, et);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.BODN2C(target, 36, trgid, found);
         _SpiceLib.BODN2C(obsrvr, 36, obsid, found);
 
-        Assign(relate, 40, _text + 1192 /* "=" */, 1);
+        Assign(relate, 40, __text + 1192 /* "=" */, 1);
         *refval = 0.0;
         *tol = cnvtol;
         *adjust = 0.0;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         *et0 = *et - _SpiceLib.SPD();
         *et1 = *et + _SpiceLib.SPD();
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, 14), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, 14), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, 0), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, 0), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, 0), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, 0), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, -1), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, -1), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521400 /* "Bad operator" */, 12);
+        _TestUtil.TCASE(__text + 521400 /* "Bad operator" */, 12);
 
-        Assign(relate, 40, _text + 226016 /* "==" */, 2);
+        Assign(relate, 40, __text + 226016 /* "==" */, 2);
         *refval = 0.0;
         *tol = cnvtol;
         *adjust = 0.0;
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 179416 /* "Bad observer or target name." */, 28);
+        _TestUtil.TCASE(__text + 179416 /* "Bad observer or target name." */, 28);
 
-        Assign(abcorr, 200, _text + 141664 /* "CN+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 200, __text + 141664 /* "CN+S" */, 4);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, @ref, 32);
-        Assign(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdsys, 32, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(crdnam, 32, __text + 159352 /* "LATITUDE" */, 8);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
-        Assign(timstr, 35, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 35, __text + 512616 /* "2008 MAY 1" */, 10);
 
         _SpiceLib.STR2ET(timstr, 35, et);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.BODN2C(target, 36, trgid, found);
         _SpiceLib.BODN2C(obsrvr, 36, obsid, found);
 
-        Assign(target, 36, _text + 102184 /* "X" */, 1);
+        Assign(target, 36, __text + 102184 /* "X" */, 1);
 
-        Assign(relate, 40, _text + 1192 /* "=" */, 1);
+        Assign(relate, 40, __text + 1192 /* "=" */, 1);
         *refval = 0.0;
         *tol = cnvtol;
         *adjust = 0.0;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         *et0 = *et - _SpiceLib.SPD();
         *et1 = *et + _SpiceLib.SPD();
 
         _SpiceLib.WNINSD(et0, et1, cnfine);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *rpt = 0;
         *bail = 0;
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 145664 /* "Y" */, 1);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 145664 /* "Y" */, 1);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 179464 /* "Observer equals target" */, 22);
-
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 215728 /* "Negative adjustment value" */, 25);
+        _TestUtil.TCASE(__text + 179464 /* "Observer equals target" */, 22);
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
+
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 215728 /* "Negative adjustment value" */, 25);
+
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
         *adjust = -1.0;
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 515104 /* "Non-positive tolerance value" */, 28);
+        _TestUtil.TCASE(__text + 515104 /* "Non-positive tolerance value" */, 28);
 
         //
         // Try both zero and negative tolerance values.
         //
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
         *adjust = 0.0;
         *tol = 0.0;
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         *tol = -1.0;
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // Reset TOL to something valid.
@@ -511,303 +511,303 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 512688 /* "Bad vector definition" */, 21);
+        _TestUtil.TCASE(__text + 512688 /* "Bad vector definition" */, 21);
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 487040 /* "Near point" */, 10);
 
-        Assign(vecdef, 32, _text + 513384 /* "ACCELERATION" */, 12);
+        Assign(vecdef, 32, __text + 513384 /* "ACCELERATION" */, 12);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 512768 /* "Bad computation method" */, 22);
+        _TestUtil.TCASE(__text + 512768 /* "Bad computation method" */, 22);
 
         //
         // This error is detected post-initialization.
         //
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(method, 80, __text + 487040 /* "Near point" */, 10);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 512728 /* "Bad aberration correction" */, 25);
-
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-
-        Assign(abcorr, 200, _text + 512760 /* "None." */, 5);
-
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 512592 /* "Bad coordinate system" */, 21);
+        _TestUtil.TCASE(__text + 512728 /* "Bad aberration correction" */, 25);
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
 
-        Assign(crdsys, 32, _text + 512632 /* "GAUSSIAN" */, 8);
+        Assign(abcorr, 200, __text + 512760 /* "None." */, 5);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 521416 /* "Non-longitude/RA system" */, 23);
-
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-
-        Assign(crdsys, 32, _text + 217800 /* "RECTANGULAR" */, 11);
-
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 512648 /* "Bad coordinate name" */, 19);
+        _TestUtil.TCASE(__text + 512592 /* "Bad coordinate system" */, 21);
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
 
-        Assign(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11);
-        Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdsys, 32, __text + 512632 /* "GAUSSIAN" */, 8);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 513400 /* "Bad reference frame REF" */, 23);
-
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
-
-        Assign(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11);
-        Assign(crdnam, 32, _text + 102152 /* "Z" */, 1);
-
-        Assign(@ref, 32, _text + 178816 /* "EME2000" */, 7);
-
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 515136 /* "SINDEF: Reference frame REF not centered on target when VECDEF requires it." */, 75);
+        _TestUtil.TCASE(__text + 521416 /* "Non-longitude/RA system" */, 23);
 
-        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(method, 80, _text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
-        Assign(target, 36, _text + 136856 /* "Mars" */, 4);
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        Assign(crdsys, 32, __text + 217800 /* "RECTANGULAR" */, 11);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
-
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 515216 /* "SINDEF: Non-existent reference frame DREF" */, 41);
+        _TestUtil.TCASE(__text + 512648 /* "Bad coordinate name" */, 19);
 
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
 
-        Assign(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11);
-        Assign(crdnam, 32, _text + 102152 /* "Z" */, 1);
+        Assign(crdsys, 32, __text + 466592 /* "CYLINDRICAL" */, 11);
+        Assign(crdnam, 32, __text + 159352 /* "LATITUDE" */, 8);
 
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(dref, 32, _text + 178816 /* "EME2000" */, 7);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 513552 /* "Bad vector DVEC" */, 15);
+        _TestUtil.TCASE(__text + 513400 /* "Bad reference frame REF" */, 23);
 
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
 
-        Assign(crdsys, 32, _text + 217800 /* "RECTANGULAR" */, 11);
-        Assign(crdnam, 32, _text + 102152 /* "Z" */, 1);
+        Assign(crdsys, 32, __text + 466592 /* "CYLINDRICAL" */, 11);
+        Assign(crdnam, 32, __text + 102152 /* "Z" */, 1);
 
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(dref, 32, _text /* "J2000" */, 5);
+        Assign(@ref, 32, __text + 178816 /* "EME2000" */, 7);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
-
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 179944 /* "Bad target radii count" */, 22);
+        _TestUtil.TCASE(__text + 515136 /* "SINDEF: Reference frame REF not centered on target when VECDEF requires it." */, 75);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        Assign(vecdef, 32, __text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
+        Assign(method, 80, __text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
+        Assign(target, 36, __text + 136856 /* "Mars" */, 4);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
 
-        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(dref, 32, _text /* "J2000" */, 5);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
-        _SpiceLib.GDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, radii, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
 
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 2), radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 515216 /* "SINDEF: Non-existent reference frame DREF" */, 41);
+
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+
+        Assign(crdsys, 32, __text + 466592 /* "CYLINDRICAL" */, 11);
+        Assign(crdnam, 32, __text + 102152 /* "Z" */, 1);
+
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(dref, 32, __text + 178816 /* "EME2000" */, 7);
+
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
+
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 513552 /* "Bad vector DVEC" */, 15);
+
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(abcorr, 200, __text + 141680 /* "XCN+S" */, 5);
+
+        Assign(crdsys, 32, __text + 217800 /* "RECTANGULAR" */, 11);
+        Assign(crdnam, 32, __text + 102152 /* "Z" */, 1);
+
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+
+        _SpiceLib.CLEARD(Arg(&__i1, 3), dvec);
+
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
+
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 179944 /* "Bad target radii count" */, 22);
+
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
+
+        Assign(vecdef, 32, __text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
+        Assign(crdsys, 32, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(crdnam, 32, __text + 159352 /* "LATITUDE" */, 8);
+
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 200, __text + 179936 /* "None" */, 4);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+
+        _SpiceLib.GDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 1), Arg(&__i2, 1), n, radii, found);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 2), radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
+
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
 
         //
         // Restore all three radii.
         //
-        _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.PDPOOL(__text + 5736 /* "BODY399_RADII" */, 13, Arg(&__i1, 3), radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 179992 /* "No target orientation data available" */, 36);
+        _TestUtil.TCASE(__text + 179992 /* "No target orientation data available" */, 36);
 
         //
         // This error is detected post-initialization.
         //
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(@ref, 32, _text + 179304 /* "ITRF93" */, 6);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(@ref, 32, __text + 179304 /* "ITRF93" */, 6);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 180032 /* "No target ephemeris data available" */, 34);
+        _TestUtil.TCASE(__text + 180032 /* "No target ephemeris data available" */, 34);
 
         //
         // This error is detected post-initialization.
         //
 
-        Assign(target, 36, _text + 179256 /* "GASPRA" */, 6);
+        Assign(target, 36, __text + 179256 /* "GASPRA" */, 6);
         *trgid = 9511010;
-        Assign(@ref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(@ref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 179208 /* "No observer ephemeris data available" */, 36);
+        _TestUtil.TCASE(__text + 179208 /* "No observer ephemeris data available" */, 36);
 
         //
         // This error is detected post-initialization.
         //
 
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *trgid = 301;
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
         *obsid = 9511010;
-        Assign(@ref, 32, _text + 6640 /* "IAU_MOON" */, 8);
+        Assign(@ref, 32, __text + 6640 /* "IAU_MOON" */, 8);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 512832 /* "No DREF ephemeris data available" */, 32);
+        _TestUtil.TCASE(__text + 512832 /* "No DREF ephemeris data available" */, 32);
 
         //
         // This error is detected post-initialization.
         //
 
-        Assign(dref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        Assign(dref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 512872 /* "No DREF orientation data available" */, 34);
+        _TestUtil.TCASE(__text + 512872 /* "No DREF orientation data available" */, 34);
 
         //
         // This error is detected post-initialization.
         //
 
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
         *trgid = 399;
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
         *obsid = 301;
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(dref, 32, _text + 179304 /* "ITRF93" */, 6);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(dref, 32, __text + 179304 /* "ITRF93" */, 6);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
 
         // *********************************************************************
         // *
@@ -818,49 +818,49 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521440 /* "Empty confinement window" */, 24);
+        _TestUtil.TCASE(__text + 521440 /* "Empty confinement window" */, 24);
 
         //
         // Start with an empty confinement window and non-empty
         // result window; make sure the result window is empty
         // on output.
         //
-        Assign(abcorr, 200, _text + 141664 /* "CN+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
-        Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 200, __text + 141664 /* "CN+S" */, 4);
+        Assign(vecdef, 32, __text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
+        Assign(method, 80, __text + 179920 /* "ellipsoid" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(@ref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, @ref, 32);
-        Assign(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11);
-        Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
+        Assign(crdsys, 32, __text + 221776 /* "LATITUDINAL" */, 11);
+        Assign(crdnam, 32, __text + 159352 /* "LATITUDE" */, 8);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), dvec);
 
-        Assign(timstr, 35, _text + 512616 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 35, __text + 512616 /* "2008 MAY 1" */, 10);
 
         _SpiceLib.STR2ET(timstr, 35, et);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.BODVRD(target, 36, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.BODVRD(target, 36, __text + 11824 /* "RADII" */, 5, Arg(&__i1, 3), n, radii);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.BODN2C(target, 36, trgid, found);
         _SpiceLib.BODN2C(obsrvr, 36, obsid, found);
 
-        Assign(relate, 40, _text + 1192 /* "=" */, 1);
+        Assign(relate, 40, __text + 1192 /* "=" */, 1);
         *refval = 0.0;
         *tol = cnvtol;
         *adjust = 0.0;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
 
         *et0 = *et;
         *et1 = *et + 1.0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         *rpt = 0;
         *bail = 0;
@@ -868,33 +868,33 @@ public unsafe partial class TSpiceMain
         //
         // Endow RESULT with a single interval.
         //
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         _SpiceLib.WNINSD(et0, et1, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&_i1, mw), Arg(&_i2, nw), work, cnfine, result);
+        _SpiceLib.ZZGFLONG(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32, relate, 40, refval, tol, adjust, (void*)(delegate*<object, double*, double*, void>)&_F_ZZGFLNG1_passes_GFSTEP, _SpiceLib, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_F_ZZGFLNG1_passes_GFREFN, _SpiceLib, rpt, (void*)(delegate*<object, double*, byte*, int, byte*, int, void>)&_F_ZZGFLNG1_passes_GFREPI, _SpiceLib, (void*)(delegate*<object, double*, double*, double*, void>)&_F_ZZGFLNG1_passes_GFREPU, _SpiceLib, (void*)(delegate*<object, void>)&_F_ZZGFLNG1_passes_GFREPF, _SpiceLib, bail, &_F_ZZGFLNG1_passes_GFBAIL, _SpiceLib, Arg(&__i1, mw), Arg(&__i2, nw), work, cnfine, result);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 227664 /* "WNCARD(RESULT)" */, 14, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 227664 /* "WNCARD(RESULT)" */, 14, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 139856 /* "Clean up:  delete kernels." */, 26);
+        _TestUtil.TCASE(__text + 139856 /* "Clean up:  delete kernels." */, 26);
 
         _SpiceLib.SPKUEF(handle);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 521384 /* SPK = "zzgflong.bsp" */, 12);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 521384 /* SPK = "zzgflong.bsp" */, 12);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKUEF(han2);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.DELFIL(__text + 178720 /* NSPK = "nat.bsp" */, 7);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 

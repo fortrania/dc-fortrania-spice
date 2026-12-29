@@ -477,25 +477,25 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int dtype = 2;
         const int psiz = 8;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 80);
+        int* icd = (int*)(__locals + 80);
         int nrec = 0;
         int beg = 0;
         int addr = 0;
-        double* dcd = (double*)_locals;
-        double* prec = (double*)(_locals + 16);
-        int _i1 = 0;
-        int _i2 = 0;
+        double* dcd = (double*)__locals;
+        double* prec = (double*)(__locals + 16);
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int recno_value = *recno;
 
@@ -508,7 +508,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 9320 /* "CKGR02" */, 6);
+            _CHKIN_core(__text + 9320 /* "CKGR02" */, 6);
         }
 
         //
@@ -526,14 +526,14 @@ public unsafe partial class SpiceLib
         //    ICD(6)  Final address of segment data
         //
 
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         if (icd[2] != dtype)
         {
-            SETMSG(_text + 9328 /* "Data type of the segment should be 2: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 9320 /* "CKGR02" */, 6);
+            SETMSG(__text + 9328 /* "Data type of the segment should be 2: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 9320 /* "CKGR02" */, 6);
             return;
         }
 
@@ -548,12 +548,12 @@ public unsafe partial class SpiceLib
         //
         if ((recno_value < 1) || (recno_value > nrec))
         {
-            SETMSG(_text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
+            SETMSG(__text + 9216 /* "Requested record number (#) does not exist. There are # records in the segment." */, 79);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
-            _CHKOUT_core(_text + 9320 /* "CKGR02" */, 6);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 9296 /* "SPICE(CKNONEXISTREC)" */, 20);
+            _CHKOUT_core(__text + 9320 /* "CKGR02" */, 6);
             return;
         }
 
@@ -568,11 +568,11 @@ public unsafe partial class SpiceLib
         //
         addr = beg + psiz * (recno_value - 1);
 
-        DAFGDA(handle, &addr, Arg(&_i1, addr + (psiz - 1)), prec);
+        DAFGDA(handle, &addr, Arg(&__i1, addr + (psiz - 1)), prec);
 
         record[2] = prec[7];
 
-        MOVED(prec, Arg(&_i1, 7), &record[3]);
+        MOVED(prec, Arg(&__i1, 7), &record[3]);
 
         //
         // Next get the interval start time.  Need to go past all of the
@@ -592,7 +592,7 @@ public unsafe partial class SpiceLib
 
         DAFGDA(handle, &addr, &addr, &record[1]);
 
-        _CHKOUT_core(_text + 9320 /* "CKGR02" */, 6);
+        _CHKOUT_core(__text + 9320 /* "CKGR02" */, 6);
         return;
     }
 
@@ -600,14 +600,14 @@ public unsafe partial class SpiceLib
     private void _CKGR02_scoped(int* handle, double* descr, int* recno, double* record)
     {
         // CKGR02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGR02_core(handle, descr, recno, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

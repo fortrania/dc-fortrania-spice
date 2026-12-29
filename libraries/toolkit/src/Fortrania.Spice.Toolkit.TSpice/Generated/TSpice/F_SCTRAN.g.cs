@@ -94,70 +94,70 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* name = _locals;
+        byte* name = __locals;
         int id = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 323776 /* "F_SCTRAN" */, 8);
+        _TestUtil.TOPEN(__text + 323776 /* "F_SCTRAN" */, 8);
 
-        _TestUtil.TCASE(_text + 323792 /* "Map ID -77 to clock string." */, 27);
+        _TestUtil.TCASE(__text + 323792 /* "Map ID -77 to clock string." */, 27);
 
-        _SpiceLib.SCID2N(Arg(&_i1, -77), name, 80, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 80, _text + 1192 /* "=" */, 1, _text + 323824 /* "GALILEO ORBITER SCLK" */, 20, ok);
+        _SpiceLib.SCID2N(Arg(&__i1, -77), name, 80, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSC_core(__text + 8544 /* "NAME" */, 4, name, 80, __text + 1192 /* "=" */, 1, __text + 323824 /* "GALILEO ORBITER SCLK" */, 20, ok);
 
-        _TestUtil.TCASE(_text + 323848 /* "Map ID -77777 to clock string.  No string should be found." */, 58);
+        _TestUtil.TCASE(__text + 323848 /* "Map ID -77777 to clock string.  No string should be found." */, 58);
 
-        _SpiceLib.SCID2N(Arg(&_i1, -77777), name, 80, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _SpiceLib.SCID2N(Arg(&__i1, -77777), name, 80, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 323912 /* "Map clock string 'GALILEO ORBITER SCLK' to ID -77 ." */, 51);
+        _TestUtil.TCASE(__text + 323912 /* "Map clock string 'GALILEO ORBITER SCLK' to ID -77 ." */, 51);
 
-        _SpiceLib.SCN2ID(_text + 323824 /* "GALILEO ORBITER SCLK" */, 20, &id, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 78344 /* "ID" */, 2, &id, _text + 1192 /* "=" */, 1, Arg(&_i1, -77), Arg(&_i2, 0), ok);
+        _SpiceLib.SCN2ID(__text + 323824 /* "GALILEO ORBITER SCLK" */, 20, &id, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 78344 /* "ID" */, 2, &id, __text + 1192 /* "=" */, 1, Arg(&__i1, -77), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 323968 /* "Map clock string 'galileo orbiter sclk' to ID -77 ." */, 51);
+        _TestUtil.TCASE(__text + 323968 /* "Map clock string 'galileo orbiter sclk' to ID -77 ." */, 51);
 
-        _SpiceLib.SCN2ID(_text + 324024 /* "galileo orbiter sclk" */, 20, &id, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 78344 /* "ID" */, 2, &id, _text + 1192 /* "=" */, 1, Arg(&_i1, -77), Arg(&_i2, 0), ok);
+        _SpiceLib.SCN2ID(__text + 324024 /* "galileo orbiter sclk" */, 20, &id, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 78344 /* "ID" */, 2, &id, __text + 1192 /* "=" */, 1, Arg(&__i1, -77), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 324048 /* "Map clock string '  gAlileo orbIter  sclk' to ID -77 ." */, 54);
+        _TestUtil.TCASE(__text + 324048 /* "Map clock string '  gAlileo orbIter  sclk' to ID -77 ." */, 54);
 
-        _SpiceLib.SCN2ID(_text + 324104 /* "  gAlileo orbIter  sclk" */, 23, &id, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 78344 /* "ID" */, 2, &id, _text + 1192 /* "=" */, 1, Arg(&_i1, -77), Arg(&_i2, 0), ok);
+        _SpiceLib.SCN2ID(__text + 324104 /* "  gAlileo orbIter  sclk" */, 23, &id, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 78344 /* "ID" */, 2, &id, __text + 1192 /* "=" */, 1, Arg(&__i1, -77), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 324128 /* "Map clock string '  CAS sclk' to ID -82 ." */, 41);
+        _TestUtil.TCASE(__text + 324128 /* "Map clock string '  CAS sclk' to ID -82 ." */, 41);
 
-        _SpiceLib.SCN2ID(_text + 324176 /* "  CAS sclk" */, 10, &id, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSI_core(_text + 78344 /* "ID" */, 2, &id, _text + 1192 /* "=" */, 1, Arg(&_i1, -82), Arg(&_i2, 0), ok);
+        _SpiceLib.SCN2ID(__text + 324176 /* "  CAS sclk" */, 10, &id, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
+        _TestUtil._CHCKSI_core(__text + 78344 /* "ID" */, 2, &id, __text + 1192 /* "=" */, 1, Arg(&__i1, -82), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 324192 /* "Map 'XYXYX' to clock ID.  No ID should be found." */, 48);
+        _TestUtil.TCASE(__text + 324192 /* "Map 'XYXYX' to clock ID.  No ID should be found." */, 48);
 
-        _SpiceLib.SCN2ID(_text + 324248 /* "XYXYX" */, 5, &id, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
+        _SpiceLib.SCN2ID(__text + 324248 /* "XYXYX" */, 5, &id, &found);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 0), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -167,14 +167,14 @@ public unsafe partial class TSpiceMain
     private void _F_SCTRAN_scoped(int* ok)
     {
         // F_SCTRAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SCTRAN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -237,7 +237,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int match = 0;
 
         //
@@ -254,12 +254,12 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 49288 /* "MATCH" */, 5);
+            _SpiceLib.CHKIN(__text + 49288 /* "MATCH" */, 5);
         }
 
-        match = MATCHM(@string, string_len, templ, templ_len, _text + 1744 /* WSTR = "*" */, 1, _text + 48552 /* WCHR = "%" */, 1, _text + 4872 /* NOTCHR = "~" */, 1, _text + 46592 /* ORCHR = "|" */, 1) ? 1 : 0;
+        match = MATCHM(@string, string_len, templ, templ_len, __text + 1744 /* WSTR = "*" */, 1, __text + 48552 /* WCHR = "%" */, 1, __text + 4872 /* NOTCHR = "~" */, 1, __text + 46592 /* ORCHR = "|" */, 1) ? 1 : 0;
 
-        _SpiceLib.CHKOUT(_text + 49288 /* "MATCH" */, 5);
+        _SpiceLib.CHKOUT(__text + 49288 /* "MATCH" */, 5);
         return match != 0;
     }
 }

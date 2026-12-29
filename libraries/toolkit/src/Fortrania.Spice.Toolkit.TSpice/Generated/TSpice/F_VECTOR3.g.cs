@@ -201,25 +201,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int n = 3;
         const int seed0 = 1980518;
         const double tight = 1E-12;
         const double vtight = 1E-15;
         int i = 0;
         int seed = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        double* v_zero = (double*)_locals;
-        double* v_indx = (double*)(_locals + 24);
-        double* v_ran = (double*)(_locals + 48);
-        double* v_out = (double*)(_locals + 72);
-        double* v_expt = (double*)(_locals + 96);
-        double* v_temp = (double*)(_locals + 120);
+        double* v_zero = (double*)__locals;
+        double* v_indx = (double*)(__locals + 24);
+        double* v_ran = (double*)(__locals + 48);
+        double* v_out = (double*)(__locals + 72);
+        double* v_expt = (double*)(__locals + 96);
+        double* v_temp = (double*)(__locals + 120);
         double vmag = 0;
         double eval = 0;
         double expt = 0;
@@ -233,14 +233,14 @@ public unsafe partial class TSpiceMain
         double scale3 = 0;
         double theta = 0;
         int check = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 460432 /* "F_VECTOR3" */, 9);
+        _TestUtil.TOPEN(__text + 460432 /* "F_VECTOR3" */, 9);
 
         //
         // Form vectors to be used for more than one test case.
@@ -270,61 +270,61 @@ public unsafe partial class TSpiceMain
 
         for (i = 1; i <= n; i += 1)
         {
-            v_ran[i - 1] = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            v_ran[i - 1] = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
         }
 
         //
         // Cases to test VZERO
         //
-        _TestUtil.TCASE(_text + 460448 /* "VZERO: zero vector" */, 18);
+        _TestUtil.TCASE(__text + 460448 /* "VZERO: zero vector" */, 18);
 
         check = _SpiceLib.VZERO(v_zero) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 460472 /* "CHECK" */, 5, &check, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(__text + 460472 /* "CHECK" */, 5, &check, Arg(&__i1, 1), ok);
 
-        _TestUtil.TCASE(_text + 460480 /* "VZERO: index vector" */, 19);
+        _TestUtil.TCASE(__text + 460480 /* "VZERO: index vector" */, 19);
 
         check = _SpiceLib.VZERO(v_indx) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 460472 /* "CHECK" */, 5, &check, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 460472 /* "CHECK" */, 5, &check, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 460504 /* "VZERO: random vector" */, 20);
+        _TestUtil.TCASE(__text + 460504 /* "VZERO: random vector" */, 20);
 
         check = _SpiceLib.VZERO(v_ran) ? 1 : 0;
 
-        _TestUtil._CHCKSL_core(_text + 460472 /* "CHECK" */, 5, &check, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 460472 /* "CHECK" */, 5, &check, Arg(&__i1, 0), ok);
 
         //
         // Cases to test VEQU
         //
-        _TestUtil.TCASE(_text + 460528 /* "VEQU: zero vector" */, 17);
+        _TestUtil.TCASE(__text + 460528 /* "VEQU: zero vector" */, 17);
 
         _SpiceLib.VEQU(v_zero, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 460560 /* "VEQU: index vector" */, 18);
+        _TestUtil.TCASE(__text + 460560 /* "VEQU: index vector" */, 18);
 
         _SpiceLib.VEQU(v_indx, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_indx, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_indx, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 460584 /* "VEQU: random vector" */, 19);
+        _TestUtil.TCASE(__text + 460584 /* "VEQU: random vector" */, 19);
 
         _SpiceLib.VEQU(v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VADD
         //
-        _TestUtil.TCASE(_text + 460608 /* "VADD: zero vector and random vector" */, 35);
+        _TestUtil.TCASE(__text + 460608 /* "VADD: zero vector and random vector" */, 35);
 
         _SpiceLib.VADD(v_zero, v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 460648 /* "VADD: index vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 460648 /* "VADD: index vector and random vector" */, 36);
 
         _SpiceLib.VADD(v_indx, v_ran, v_out);
 
@@ -333,18 +333,18 @@ public unsafe partial class TSpiceMain
             v_expt[i - 1] = v_indx[i - 1] + v_ran[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VSUB
         //
-        _TestUtil.TCASE(_text + 460688 /* "VSUB: zero vector and random vector" */, 35);
+        _TestUtil.TCASE(__text + 460688 /* "VSUB: zero vector and random vector" */, 35);
 
         _SpiceLib.VSUB(v_ran, v_zero, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 460728 /* "VSUB: index vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 460728 /* "VSUB: index vector and random vector" */, 36);
 
         _SpiceLib.VSUB(v_ran, v_indx, v_out);
 
@@ -353,18 +353,18 @@ public unsafe partial class TSpiceMain
             v_expt[i - 1] = v_ran[i - 1] - v_indx[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VDOT.
         //
-        _TestUtil.TCASE(_text + 460768 /* "VDOT: zero vector and random vector" */, 35);
+        _TestUtil.TCASE(__text + 460768 /* "VDOT: zero vector and random vector" */, 35);
 
         eval = _SpiceLib.VDOT(v_zero, v_ran);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 460808 /* "VDOT: index vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 460808 /* "VDOT: index vector and random vector" */, 36);
 
         eval = _SpiceLib.VDOT(v_indx, v_ran);
 
@@ -375,12 +375,12 @@ public unsafe partial class TSpiceMain
             expt = expt + v_indx[i - 1] * v_ran[i - 1];
         }
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VPACK
         //
-        _TestUtil.TCASE(_text + 460848 /* "VPACK: random vector." */, 21);
+        _TestUtil.TCASE(__text + 460848 /* "VPACK: random vector." */, 21);
 
         x = v_ran[0];
         y = v_ran[1];
@@ -388,12 +388,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VPACK(&x, &y, &z, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VUPACK
         //
-        _TestUtil.TCASE(_text + 460872 /* "VUPACK: random vector" */, 21);
+        _TestUtil.TCASE(__text + 460872 /* "VUPACK: random vector" */, 21);
 
         _SpiceLib.VUPACK(v_ran, &x, &y, &z);
 
@@ -401,14 +401,14 @@ public unsafe partial class TSpiceMain
         v_expt[1] = y;
         v_expt[2] = z;
 
-        _TestUtil._CHCKAD_core(_text + 460896 /* "V_EXPT" */, 6, v_expt, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460896 /* "V_EXPT" */, 6, v_expt, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VSCL
         //
-        _TestUtil.TCASE(_text + 460904 /* "VSCL: scaling an index vector" */, 29);
+        _TestUtil.TCASE(__text + 460904 /* "VSCL: scaling an index vector" */, 29);
 
-        scale = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
         _SpiceLib.VSCL(&scale, v_indx, v_out);
 
@@ -417,22 +417,22 @@ public unsafe partial class TSpiceMain
             v_expt[i - 1] = scale * v_indx[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 460936 /* "VSCL: scaling back to the index vector" */, 38);
+        _TestUtil.TCASE(__text + 460936 /* "VSCL: scaling back to the index vector" */, 38);
 
         scale = 1.0 / scale;
 
         _SpiceLib.VSCL(&scale, v_out, v_temp);
 
-        _TestUtil._CHCKAD_core(_text + 460976 /* "V_TEMP" */, 6, v_temp, _text + 3432 /* "~" */, 1, v_indx, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460976 /* "V_TEMP" */, 6, v_temp, __text + 3432 /* "~" */, 1, v_indx, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test VSCLIP
         //
-        _TestUtil.TCASE(_text + 460984 /* "VSCLIP: scaling an index vector" */, 31);
+        _TestUtil.TCASE(__text + 460984 /* "VSCLIP: scaling an index vector" */, 31);
 
-        scale = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
         _SpiceLib.VEQU(v_indx, v_out);
 
@@ -443,18 +443,18 @@ public unsafe partial class TSpiceMain
             v_expt[i - 1] = scale * v_indx[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VNORM
         //
-        _TestUtil.TCASE(_text + 461016 /* "VNORM: zero vector" */, 18);
+        _TestUtil.TCASE(__text + 461016 /* "VNORM: zero vector" */, 18);
 
         eval = _SpiceLib.VNORM(v_zero);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461040 /* "Test VNORM with an index vector" */, 31);
+        _TestUtil.TCASE(__text + 461040 /* "Test VNORM with an index vector" */, 31);
 
         eval = _SpiceLib.VNORM(v_indx);
 
@@ -467,72 +467,72 @@ public unsafe partial class TSpiceMain
 
         expt = Math.Sqrt(expt);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, vtight), ok);
 
         //
         // Cases to test VMINUS
         //
-        _TestUtil.TCASE(_text + 461072 /* "VMINUS: random vector" */, 21);
+        _TestUtil.TCASE(__text + 461072 /* "VMINUS: random vector" */, 21);
 
         _SpiceLib.VMINUS(v_ran, v_out);
 
         _SpiceLib.VADD(v_ran, v_out, v_temp);
 
-        _TestUtil._CHCKAD_core(_text + 460976 /* "V_TEMP" */, 6, v_temp, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460976 /* "V_TEMP" */, 6, v_temp, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test UNORM
         //
-        _TestUtil.TCASE(_text + 461096 /* "UNORM: zero vector" */, 18);
+        _TestUtil.TCASE(__text + 461096 /* "UNORM: zero vector" */, 18);
 
         _SpiceLib.UNORM(v_zero, v_out, &vmag);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil._CHCKSD_core(_text + 461120 /* "VMAG" */, 4, &vmag, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 461120 /* "VMAG" */, 4, &vmag, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461128 /* "UNORM:  random vector." */, 22);
+        _TestUtil.TCASE(__text + 461128 /* "UNORM:  random vector." */, 22);
 
         _SpiceLib.UNORM(v_ran, v_out, &vmag);
 
         expt = _SpiceLib.VNORM(v_ran);
-        _TestUtil._CHCKSD_core(_text + 461120 /* "VMAG" */, 4, &vmag, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 461120 /* "VMAG" */, 4, &vmag, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
         eval = _SpiceLib.VNORM(v_out);
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         _SpiceLib.VSCL(&vmag, v_out, v_expt);
-        _TestUtil._CHCKAD_core(_text + 460896 /* "V_EXPT" */, 6, v_expt, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460896 /* "V_EXPT" */, 6, v_expt, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test VHAT
         //
-        _TestUtil.TCASE(_text + 461152 /* "VHAT: zero vector" */, 17);
+        _TestUtil.TCASE(__text + 461152 /* "VHAT: zero vector" */, 17);
 
         _SpiceLib.VHAT(v_zero, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461176 /* "VHAT: random vector." */, 20);
+        _TestUtil.TCASE(__text + 461176 /* "VHAT: random vector." */, 20);
 
         _SpiceLib.VHAT(v_ran, v_out);
 
         eval = _SpiceLib.VNORM(v_out);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // Cases to test VHATIP
         //
-        _TestUtil.TCASE(_text + 461200 /* "VHATIP: zero vector" */, 19);
+        _TestUtil.TCASE(__text + 461200 /* "VHATIP: zero vector" */, 19);
 
         _SpiceLib.VEQU(v_zero, v_out);
 
         _SpiceLib.VHATIP(v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 461224 /* "VHATIP: random vector" */, 21);
+        _TestUtil.TCASE(__text + 461224 /* "VHATIP: random vector" */, 21);
 
         _SpiceLib.VEQU(v_ran, v_out);
 
@@ -540,18 +540,18 @@ public unsafe partial class TSpiceMain
 
         eval = _SpiceLib.VNORM(v_out);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
         //
         // Cases to test VDIST
         //
-        _TestUtil.TCASE(_text + 461248 /* "VDIST: same vector" */, 18);
+        _TestUtil.TCASE(__text + 461248 /* "VDIST: same vector" */, 18);
 
         eval = _SpiceLib.VDIST(v_ran, v_ran);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461272 /* "VDIST: index vector and random vector" */, 37);
+        _TestUtil.TCASE(__text + 461272 /* "VDIST: index vector and random vector" */, 37);
 
         eval = _SpiceLib.VDIST(v_indx, v_ran);
 
@@ -559,48 +559,48 @@ public unsafe partial class TSpiceMain
 
         expt = _SpiceLib.VNORM(v_out);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
         //
         // Cases to test VREL
         //
-        _TestUtil.TCASE(_text + 461312 /* "VREL: two zero vectors" */, 22);
+        _TestUtil.TCASE(__text + 461312 /* "VREL: two zero vectors" */, 22);
 
         eval = _SpiceLib.VREL(v_zero, v_zero);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461336 /* "VREL: index vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 461336 /* "VREL: index vector and random vector" */, 36);
 
         eval = _SpiceLib.VREL(v_indx, v_ran);
 
         expt = _SpiceLib.VDIST(v_indx, v_ran) / Math.Max(_SpiceLib.VNORM(v_indx), _SpiceLib.VNORM(v_ran));
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &expt, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &expt, Arg(&__d1, tight), ok);
 
         //
         // Cases to test VSEP
         //
-        _TestUtil.TCASE(_text + 461376 /* "VSEP: angle between a zero vector and a random vector" */, 53);
+        _TestUtil.TCASE(__text + 461376 /* "VSEP: angle between a zero vector and a random vector" */, 53);
 
         eval = _SpiceLib.VSEP(v_zero, v_ran);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _TestUtil.TCASE(_text + 461432 /* "VSEP: angle between a random vector and a zero vector" */, 53);
+        _TestUtil.TCASE(__text + 461432 /* "VSEP: angle between a random vector and a zero vector" */, 53);
 
         eval = _SpiceLib.VSEP(v_ran, v_zero);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // Cases to test VLCOM
         //
-        _TestUtil.TCASE(_text + 461488 /* "VLCOM: index vector and random vector" */, 37);
+        _TestUtil.TCASE(__text + 461488 /* "VLCOM: index vector and random vector" */, 37);
 
-        scale = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-        dummy = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        dummy = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
         _SpiceLib.VLCOM(&scale, v_indx, &dummy, v_ran, v_out);
 
@@ -609,22 +609,22 @@ public unsafe partial class TSpiceMain
             v_expt[i - 1] = scale * v_indx[i - 1] + dummy * v_ran[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
-        _TestUtil.TCASE(_text + 461528 /* "VLCOM: zero vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 461528 /* "VLCOM: zero vector and random vector" */, 36);
 
-        _SpiceLib.VLCOM(&scale, v_zero, Arg(&_d1, 1.0), v_ran, v_out);
+        _SpiceLib.VLCOM(&scale, v_zero, Arg(&__d1, 1.0), v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VLCOM3
         //
-        _TestUtil.TCASE(_text + 461488 /* "VLCOM: index vector and random vector" */, 37);
+        _TestUtil.TCASE(__text + 461488 /* "VLCOM: index vector and random vector" */, 37);
 
-        scale1 = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-        scale2 = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-        scale3 = _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+        scale1 = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+        scale2 = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+        scale3 = _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
         _SpiceLib.VLCOM3(&scale1, v_indx, &scale2, v_ran, &scale3, v_ran, v_out);
 
@@ -633,18 +633,18 @@ public unsafe partial class TSpiceMain
             v_expt[i - 1] = scale1 * v_indx[i - 1] + scale2 * v_ran[i - 1] + scale3 * v_ran[i - 1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test VPROJ
         //
-        _TestUtil.TCASE(_text + 461568 /* "VPROJ: projecting a random vector to a zero vector" */, 50);
+        _TestUtil.TCASE(__text + 461568 /* "VPROJ: projecting a random vector to a zero vector" */, 50);
 
         _SpiceLib.VPROJ(v_ran, v_zero, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461624 /* "VPROJ: projecting a random vector to an index vector" */, 52);
+        _TestUtil.TCASE(__text + 461624 /* "VPROJ: projecting a random vector to an index vector" */, 52);
 
         _SpiceLib.VPROJ(v_ran, v_indx, v_out);
 
@@ -660,19 +660,19 @@ public unsafe partial class TSpiceMain
 
         eval = _SpiceLib.VDOT(v_out, v_temp);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, &dummy, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, &dummy, Arg(&__d1, tight), ok);
 
         //
         // Cases to test VPERP
         //
 
-        _TestUtil.TCASE(_text + 461680 /* "VPERP: projecting a zero vector to a random vector" */, 50);
+        _TestUtil.TCASE(__text + 461680 /* "VPERP: projecting a zero vector to a random vector" */, 50);
 
         _SpiceLib.VPERP(v_zero, v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 461736 /* "VPERP: projecting an index vector to a random vector" */, 52);
+        _TestUtil.TCASE(__text + 461736 /* "VPERP: projecting an index vector to a random vector" */, 52);
 
         _SpiceLib.VPERP(v_indx, v_ran, v_out);
 
@@ -680,72 +680,72 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VCRSS(v_temp, v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         //
         // Cases to test UCRSS
         //
-        _TestUtil.TCASE(_text + 461792 /* "UCRSS: index vector and random vector" */, 37);
+        _TestUtil.TCASE(__text + 461792 /* "UCRSS: index vector and random vector" */, 37);
 
         _SpiceLib.UCRSS(v_indx, v_ran, v_out);
 
         eval = _SpiceLib.VDOT(v_out, v_indx);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         eval = _SpiceLib.VDOT(v_out, v_ran);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         eval = _SpiceLib.VDOT(v_out, v_out);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, tight), ok);
 
-        _TestUtil.TCASE(_text + 461832 /* "UCRSS: zero vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 461832 /* "UCRSS: zero vector and random vector" */, 36);
 
         _SpiceLib.UCRSS(v_zero, v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VCRSS
         //
-        _TestUtil.TCASE(_text + 461872 /* "VCRSS: index vector and random vector" */, 37);
+        _TestUtil.TCASE(__text + 461872 /* "VCRSS: index vector and random vector" */, 37);
 
         _SpiceLib.VCRSS(v_indx, v_ran, v_out);
 
         eval = _SpiceLib.VDOT(v_out, v_indx);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         eval = _SpiceLib.VDOT(v_out, v_ran);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         eval = Pow((_SpiceLib.VNORM(v_indx) * _SpiceLib.VNORM(v_ran)), 2) - Pow(_SpiceLib.VNORM(v_out), 2) - Pow(_SpiceLib.VDOT(v_indx, v_ran), 2);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
-        _TestUtil.TCASE(_text + 461912 /* "VCRSS: zero vector and random vector" */, 36);
+        _TestUtil.TCASE(__text + 461912 /* "VCRSS: zero vector and random vector" */, 36);
 
         _SpiceLib.VCRSS(v_zero, v_ran, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_zero, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_zero, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
         //
         // Cases to test VROTV
         //
-        _TestUtil.TCASE(_text + 461952 /* "VROTV: rotating a random vector wrt a zero vector" */, 49);
+        _TestUtil.TCASE(__text + 461952 /* "VROTV: rotating a random vector wrt a zero vector" */, 49);
 
-        theta = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.TWOPI()), &seed);
+        theta = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.TWOPI()), &seed);
 
         _SpiceLib.VROTV(v_ran, v_zero, &theta, v_out);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_ran, Arg(&_i1, n), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_ran, Arg(&__i1, n), Arg(&__d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 462008 /* "VROTV: rotating a random vector wrt an index vector" */, 51);
+        _TestUtil.TCASE(__text + 462008 /* "VROTV: rotating a random vector wrt an index vector" */, 51);
 
-        theta = _TestUtil.T_RANDD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.TWOPI()), &seed);
+        theta = _TestUtil.T_RANDD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.TWOPI()), &seed);
 
         _SpiceLib.VROTV(v_ran, v_indx, &theta, v_out);
 
@@ -754,41 +754,41 @@ public unsafe partial class TSpiceMain
         //
         eval = _SpiceLib.VSEP(v_ran, v_indx) - _SpiceLib.VSEP(v_out, v_indx);
 
-        _TestUtil._CHCKSD_core(_text + 249896 /* "EVAL" */, 4, &eval, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 249896 /* "EVAL" */, 4, &eval, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // Cases to test ROTVEC
         //
-        _TestUtil.TCASE(_text + 462064 /* "ROTVEC: rotating a random vector with respect to the x-axis" */, 59);
+        _TestUtil.TCASE(__text + 462064 /* "ROTVEC: rotating a random vector with respect to the x-axis" */, 59);
 
-        _SpiceLib.ROTVEC(v_ran, &theta, Arg(&_i1, 1), v_out);
+        _SpiceLib.ROTVEC(v_ran, &theta, Arg(&__i1, 1), v_out);
 
         v_temp[0] = 1.0;
         v_temp[1] = 0.0;
         v_temp[2] = 0.0;
 
-        _SpiceLib.VROTV(v_ran, v_temp, Arg(&_d1, -theta), v_expt);
+        _SpiceLib.VROTV(v_ran, v_temp, Arg(&__d1, -theta), v_expt);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
-        _SpiceLib.ROTVEC(v_ran, &theta, Arg(&_i1, 2), v_out);
+        _SpiceLib.ROTVEC(v_ran, &theta, Arg(&__i1, 2), v_out);
 
         v_temp[0] = 0.0;
         v_temp[1] = 1.0;
         v_temp[2] = 0.0;
 
-        _SpiceLib.VROTV(v_ran, v_temp, Arg(&_d1, -theta), v_expt);
+        _SpiceLib.VROTV(v_ran, v_temp, Arg(&__d1, -theta), v_expt);
 
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
-        _SpiceLib.ROTVEC(v_ran, &theta, Arg(&_i1, 3), v_out);
+        _SpiceLib.ROTVEC(v_ran, &theta, Arg(&__i1, 3), v_out);
 
         v_temp[0] = 0.0;
         v_temp[1] = 0.0;
         v_temp[2] = 1.0;
 
-        _SpiceLib.VROTV(v_ran, v_temp, Arg(&_d1, -theta), v_expt);
-        _TestUtil._CHCKAD_core(_text + 460552 /* "V_OUT" */, 5, v_out, _text + 3432 /* "~" */, 1, v_expt, Arg(&_i1, n), Arg(&_d1, tight), ok);
+        _SpiceLib.VROTV(v_ran, v_temp, Arg(&__d1, -theta), v_expt);
+        _TestUtil._CHCKAD_core(__text + 460552 /* "V_OUT" */, 5, v_out, __text + 3432 /* "~" */, 1, v_expt, Arg(&__i1, n), Arg(&__d1, tight), ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -799,14 +799,14 @@ public unsafe partial class TSpiceMain
     private void _F_VECTOR3_scoped(int* ok)
     {
         // F_VECTOR3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_VECTOR3_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

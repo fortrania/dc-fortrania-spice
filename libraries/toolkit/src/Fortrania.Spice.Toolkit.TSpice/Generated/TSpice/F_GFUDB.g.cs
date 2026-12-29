@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFUDB()
     {
-        byte* _state = _stateMemory.Allocate(864);
-        _state_F_GFUDB = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(864);
+        _state_F_GFUDB = __state;
+        return __state;
     }
 
     private static void _F_GFUDB_passes_UDF(object target, double* a1, double* a2)
@@ -172,35 +172,35 @@ public unsafe partial class TSpiceMain
         // Save everything
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 50;
         const double cnvtol = 1E-06;
-        byte* _state = _state_F_GFUDB;
-        if (_state == null)
+        byte* __state = _state_F_GFUDB;
+        if (__state == null)
         {
-            _state = _load_F_GFUDB();
+            __state = _load_F_GFUDB();
         }
-        double* cnfine = (double*)(_state + 0);
-        double* result = (double*)(_state + 64);
-        double* lhs = (double*)(_state + 512);
-        double* rhs = (double*)(_state + 536);
-        double* left = (double*)(_state + 560);
-        double* right = (double*)(_state + 568);
-        double* step = (double*)(_state + 576);
-        double* beg = (double*)(_state + 584);
-        double* end = (double*)(_state + 592);
-        int* badsiz = (int*)(_state + 600);
-        int* i = (int*)(_state + 612);
-        int* j = (int*)(_state + 616);
-        int* count = (int*)(_state + 620);
-        byte* msg1 = _state + 624;
-        byte* msg2 = _state + 704;
-        byte* title = _state + 784;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double* cnfine = (double*)(__state + 0);
+        double* result = (double*)(__state + 64);
+        double* lhs = (double*)(__state + 512);
+        double* rhs = (double*)(__state + 536);
+        double* left = (double*)(__state + 560);
+        double* right = (double*)(__state + 568);
+        double* step = (double*)(__state + 576);
+        double* beg = (double*)(__state + 584);
+        double* end = (double*)(__state + 592);
+        int* badsiz = (int*)(__state + 600);
+        int* i = (int*)(__state + 612);
+        int* j = (int*)(__state + 616);
+        int* count = (int*)(__state + 620);
+        byte* msg1 = __state + 624;
+        byte* msg2 = __state + 704;
+        byte* title = __state + 784;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -208,7 +208,7 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 232408 /* "F_GFUDB" */, 7);
+        _TestUtil.TOPEN(__text + 232408 /* "F_GFUDB" */, 7);
         i_value = *i;
 
         badsiz[0] = 0;
@@ -238,14 +238,14 @@ public unsafe partial class TSpiceMain
 
         *step = _SpiceLib.SPD();
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
-        _SpiceLib.SCARDD(Arg(&_i1, 0), cnfine);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), cnfine);
 
-        Assign(msg1, 80, _text + 232416 /* "Invalid result window size #" */, 28);
+        Assign(msg1, 80, __text + 232416 /* "Invalid result window size #" */, 28);
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
-            _SpiceLib.REPMI(msg1, 80, _text + 1000 /* "#" */, 1, &badsiz[i_value - 1], msg1, 80);
+            _SpiceLib.REPMI(msg1, 80, __text + 1000 /* "#" */, 1, &badsiz[i_value - 1], msg1, 80);
 
             *i = i_value;
             _TestUtil.TCASE(msg1, 80);
@@ -257,15 +257,15 @@ public unsafe partial class TSpiceMain
             _SpiceLib.GFUDB((void*)(delegate*<object, double*, double*, void>)&_F_GFUDB_passes_UDF, _SpiceLib, (void*)(delegate*<object, void*, object, double*, int*, void>)&_F_GFUDB_passes_GFB, this, step, cnfine, result);
             i_value = *i;
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
             i_value = *i;
         }
 
         //
         // Setp appropriate sizes for the windows.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
-        _SpiceLib.SSIZED(Arg(&_i1, 2), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 2), cnfine);
 
         //
         // Case 2:
@@ -273,7 +273,7 @@ public unsafe partial class TSpiceMain
         // Confirm non-positive step causes the expected error.
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 232448 /* "Non-positive step size." */, 23);
+        _TestUtil.TCASE(__text + 232448 /* "Non-positive step size." */, 23);
         i_value = *i;
 
         *step = -1.0;
@@ -281,7 +281,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFUDB((void*)(delegate*<object, double*, double*, void>)&_F_GFUDB_passes_UDF, _SpiceLib, (void*)(delegate*<object, void*, object, double*, int*, void>)&_F_GFUDB_passes_GFB, this, step, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         i_value = *i;
 
         *step = 0.0;
@@ -289,7 +289,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFUDB((void*)(delegate*<object, double*, double*, void>)&_F_GFUDB_passes_UDF, _SpiceLib, (void*)(delegate*<object, void*, object, double*, int*, void>)&_F_GFUDB_passes_GFB, this, step, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215560 /* "SPICE(INVALIDSTEP)" */, 18, ok);
         i_value = *i;
 
         //
@@ -306,9 +306,9 @@ public unsafe partial class TSpiceMain
         // Store the time bounds of our search interval in
         // the confinement window.
         //
-        _SpiceLib.WNINSD(Arg(&_d1, -5.0), Arg(&_d2, 105.0), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -5.0), Arg(&__d2, 105.0), cnfine);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *step = 1.9;
@@ -317,20 +317,20 @@ public unsafe partial class TSpiceMain
         _SpiceLib.GFUDB((void*)(delegate*<object, double*, double*, void>)&_F_GFUDB_passes_UDF, _SpiceLib, (void*)(delegate*<object, void*, object, double*, int*, void>)&_F_GFUDB_passes_GFB, this, step, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // We expect 3 intervals in RESULT.
         //
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 232472 /* "WNCARD( RESULT )" */, 16, Arg(&_i1, _SpiceLib.WNCARD(result)), _text + 1192 /* "=" */, 1, Arg(&_i2, 3), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 232472 /* "WNCARD( RESULT )" */, 16, Arg(&__i1, _SpiceLib.WNCARD(result)), __text + 1192 /* "=" */, 1, Arg(&__i2, 3), Arg(&__i3, 0), ok);
         i_value = *i;
 
         if (*ok != 0)
         {
-            int _last2 = _SpiceLib.WNCARD(result);
-            for (*j = 1; *j <= _last2; *j += 1)
+            int __last2 = _SpiceLib.WNCARD(result);
+            for (*j = 1; *j <= __last2; *j += 1)
             {
                 //
                 // Fetch the endpoints of the Jth interval of the result
@@ -339,27 +339,27 @@ public unsafe partial class TSpiceMain
                 //
                 _SpiceLib.WNFETD(result, j, left, right);
                 *i = i_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 i_value = *i;
 
-                Assign(msg1, 80, _text + 232496 /* "GFB use output, LHS #" */, 21);
-                _SpiceLib.REPMI(msg1, 80, _text + 1000 /* "#" */, 1, j, msg1, 80);
+                Assign(msg1, 80, __text + 232496 /* "GFB use output, LHS #" */, 21);
+                _SpiceLib.REPMI(msg1, 80, __text + 1000 /* "#" */, 1, j, msg1, 80);
 
                 *i = i_value;
                 _TestUtil.TCASE(msg1, 80);
                 i_value = *i;
                 *i = i_value;
-                _TestUtil.CHCKSD(msg1, 80, left, _text + 3432 /* "~" */, 1, &lhs[*j - 1], Arg(&_d1, cnvtol), ok);
+                _TestUtil.CHCKSD(msg1, 80, left, __text + 3432 /* "~" */, 1, &lhs[*j - 1], Arg(&__d1, cnvtol), ok);
                 i_value = *i;
 
-                Assign(msg2, 80, _text + 232520 /* "GFB use output, RHS #" */, 21);
-                _SpiceLib.REPMI(msg2, 80, _text + 1000 /* "#" */, 1, j, msg2, 80);
+                Assign(msg2, 80, __text + 232520 /* "GFB use output, RHS #" */, 21);
+                _SpiceLib.REPMI(msg2, 80, __text + 1000 /* "#" */, 1, j, msg2, 80);
 
                 *i = i_value;
                 _TestUtil.TCASE(msg2, 80);
                 i_value = *i;
                 *i = i_value;
-                _TestUtil.CHCKSD(msg2, 80, right, _text + 3432 /* "~" */, 1, &rhs[*j - 1], Arg(&_d1, cnvtol), ok);
+                _TestUtil.CHCKSD(msg2, 80, right, __text + 3432 /* "~" */, 1, &rhs[*j - 1], Arg(&__d1, cnvtol), ok);
                 i_value = *i;
             }
         }
@@ -367,7 +367,7 @@ public unsafe partial class TSpiceMain
         //
         // Case 4
         //
-        Assign(title, 80, _text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
+        Assign(title, 80, __text + 217416 /* "Check the GF call uses the GFSTOL value" */, 39);
         *i = i_value;
         _TestUtil.TCASE(title, 80);
         i_value = *i;
@@ -379,59 +379,59 @@ public unsafe partial class TSpiceMain
 
         *step = 1.0;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
         _SpiceLib.GFUDB((void*)(delegate*<object, double*, double*, void>)&_F_GFUDB_passes_UDF, _SpiceLib, (void*)(delegate*<object, void*, object, double*, int*, void>)&_F_GFUDB_passes_GFB, this, step, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *count = 0;
         *count = _SpiceLib.WNCARD(result);
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         i_value = *i;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), beg, end);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), beg, end);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.SCARDD(Arg(&_i1, 0), result);
+        _SpiceLib.SCARDD(Arg(&__i1, 0), result);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Reset tol.
         //
 
-        _SpiceLib.GFSTOL(Arg(&_d1, 0.0001));
+        _SpiceLib.GFSTOL(Arg(&__d1, 0.0001));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
         _SpiceLib.GFUDB((void*)(delegate*<object, double*, double*, void>)&_F_GFUDB_passes_UDF, _SpiceLib, (void*)(delegate*<object, void*, object, double*, int*, void>)&_F_GFUDB_passes_GFB, this, step, cnfine, result);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *count = 0;
         *count = _SpiceLib.WNCARD(result);
         *i = i_value;
-        _TestUtil.CHCKSI(_text + 217456 /* "COUNT" */, 5, count, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 217456 /* "COUNT" */, 5, count, __text + 75104 /* "!=" */, 2, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         i_value = *i;
 
-        _SpiceLib.WNFETD(result, Arg(&_i1, 1), left, right);
+        _SpiceLib.WNFETD(result, Arg(&__i1, 1), left, right);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
@@ -440,13 +440,13 @@ public unsafe partial class TSpiceMain
         // the first value in the first interval.
         //
         *i = i_value;
-        _TestUtil.CHCKSD(title, 80, beg, _text + 75104 /* "!=" */, 2, left, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(title, 80, beg, __text + 75104 /* "!=" */, 2, left, Arg(&__d1, 0.0), ok);
         i_value = *i;
 
         //
         // Reset the convergence tolerance.
         //
-        _SpiceLib.GFSTOL(Arg(&_d1, cnvtol));
+        _SpiceLib.GFSTOL(Arg(&__d1, cnvtol));
 
         *i = i_value;
         return;

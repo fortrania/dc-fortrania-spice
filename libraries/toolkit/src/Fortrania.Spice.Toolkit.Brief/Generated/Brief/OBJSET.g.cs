@@ -62,12 +62,12 @@ public unsafe partial class BriefMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @null = 0;
         int i = 0;
         int objsiz = 0;
         int ok = 0;
-        OBJCHK(_text + 8032 /* "OBJSET" */, 6, obj, objlis, &ok);
+        OBJCHK(__text + 8032 /* "OBJSET" */, 6, obj, objlis, &ok);
 
         if (!(ok != 0))
         {
@@ -76,11 +76,11 @@ public unsafe partial class BriefMain
 
         if (obj[1] == @null)
         {
-            _SpiceLib.CHKIN(_text + 8032 /* "OBJSET" */, 6);
-            _SpiceLib.SETMSG(_text + 8040 /* "You are attempting to set the value of an inactive object.  You can only set the value of an active object.  The object pointer has value #. " */, 141);
-            _SpiceLib.ERRINT(_text + 3144 /* "#" */, 1, &obj[0]);
-            _SpiceLib.SIGERR(_text + 7696 /* "SPICE(INACTIVEOBJECT)" */, 21);
-            _SpiceLib.CHKOUT(_text + 8032 /* "OBJSET" */, 6);
+            _SpiceLib.CHKIN(__text + 8032 /* "OBJSET" */, 6);
+            _SpiceLib.SETMSG(__text + 8040 /* "You are attempting to set the value of an inactive object.  You can only set the value of an active object.  The object pointer has value #. " */, 141);
+            _SpiceLib.ERRINT(__text + 3144 /* "#" */, 1, &obj[0]);
+            _SpiceLib.SIGERR(__text + 7696 /* "SPICE(INACTIVEOBJECT)" */, 21);
+            _SpiceLib.CHKOUT(__text + 8032 /* "OBJSET" */, 6);
             return;
         }
 

@@ -33,11 +33,11 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETCML()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* first = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8);
+        int* first = (int*)(__state + 0);
         first[0] = 1;
-        _state_GETCML = _state;
-        return _state;
+        _state_GETCML = __state;
+        return __state;
     }
 
     // $Procedure      GETCML ( Get the command line )
@@ -324,23 +324,23 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_GETCML;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_GETCML;
+        if (__state == null)
         {
-            _state = _load_GETCML();
+            __state = _load_GETCML();
         }
-        int* first = (int*)(_state + 0);
-        byte* _locals = _region.Start + 904;
+        int* first = (int*)(__state + 0);
+        byte* __locals = _region.Start + 904;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[512];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[512];
+            __locals = __onStack;
         }
-        byte* argmnt = _locals;
+        byte* argmnt = __locals;
         int howmny = 0;
         int i = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -351,7 +351,7 @@ public unsafe partial class Support
         //
         howmny = _context.ArgumentCount();
         i = 1;
-        Assign(line, line_len, _text + 48 /* " " */, 1);
+        Assign(line, line_len, __text + 48 /* " " */, 1);
 
         if (howmny == 0)
         {
@@ -365,12 +365,12 @@ public unsafe partial class Support
 
             if (first_value != 0)
             {
-                _SpiceLib.SUFFIX(argmnt, 512, Arg(&_i1, 0), line, line_len);
+                _SpiceLib.SUFFIX(argmnt, 512, Arg(&__i1, 0), line, line_len);
                 first_value = 0;
             }
             else
             {
-                _SpiceLib.SUFFIX(argmnt, 512, Arg(&_i1, 1), line, line_len);
+                _SpiceLib.SUFFIX(argmnt, 512, Arg(&__i1, 1), line, line_len);
             }
 
             i = i + 1;
@@ -384,14 +384,14 @@ public unsafe partial class Support
     private void _GETCML_scoped(byte* line, int line_len)
     {
         // GETCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETCML_core(line, line_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

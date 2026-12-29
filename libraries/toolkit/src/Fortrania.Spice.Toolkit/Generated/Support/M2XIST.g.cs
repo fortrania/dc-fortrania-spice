@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2XIST()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_M2XIST = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_M2XIST = __state;
+        return __state;
     }
 
     // $Procedure      M2XIST ( META/2 --- does a named template word exist )
@@ -208,12 +208,12 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _state = _state_M2XIST;
-        if (_state == null)
+        byte* __state = _state_M2XIST;
+        if (__state == null)
         {
-            _state = _load_M2XIST();
+            __state = _load_M2XIST();
         }
-        int* size = (int*)(_state + 0);
+        int* size = (int*)(__state + 0);
         int m2xist = 0;
 
         //

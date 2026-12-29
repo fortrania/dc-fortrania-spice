@@ -301,16 +301,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* type = _locals + 80;
-        byte* modify = _locals + 85;
-        double* tvec = (double*)_locals;
+        byte* type = __locals + 80;
+        byte* modify = __locals + 85;
+        double* tvec = (double*)__locals;
         int ntvec = 0;
         int mods = 0;
         int succes = 0;
@@ -320,18 +320,18 @@ public unsafe partial class SpiceLib
         // This routine is really just a front for one aspect of
         // the routine TPARTV.
         //
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
 
         TPARTV(sample, sample_len, tvec, &ntvec, type, 5, modify, 8, &mods, &yabbrv, &succes, pictur, pictur_len, errmsg, errmsg_len);
 
-        if (IsEqual(pictur, pictur_len, _text + 488 /* " " */, 1))
+        if (IsEqual(pictur, pictur_len, __text + 488 /* " " */, 1))
         {
             *ok = 0;
         }
         else
         {
             *ok = 1;
-            Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+            Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
         }
 
         return;
@@ -341,14 +341,14 @@ public unsafe partial class SpiceLib
     private void _TPICTR_scoped(byte* sample, int sample_len, byte* pictur, int pictur_len, int* ok, byte* errmsg, int errmsg_len)
     {
         // TPICTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TPICTR_core(sample, sample_len, pictur, pictur_len, ok, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

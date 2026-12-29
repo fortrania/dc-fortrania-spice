@@ -157,17 +157,17 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double limit = 0.01;
         double f = 0;
         double lat = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* p = (double*)_locals;
+        double* p = (double*)__locals;
         double re = 0;
         double rp = 0;
         double s = 0;
@@ -175,7 +175,7 @@ public unsafe partial class TSpiceMain
         double xypt = 0;
         int ison = 0;
         int xison = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Saved values
@@ -186,7 +186,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 557672 /* "F_ZZPDPLTC" */, 10);
+        _TestUtil.TOPEN(__text + 557672 /* "F_ZZPDPLTC" */, 10);
 
         // ***********************************************************************
         //
@@ -197,7 +197,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557688 /* "RE is zero." */, 11);
+        _TestUtil.TCASE(__text + 557688 /* "RE is zero." */, 11);
 
         re = 0.0;
         f = 0.0;
@@ -208,12 +208,12 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557704 /* "RE is negative." */, 15);
+        _TestUtil.TCASE(__text + 557704 /* "RE is negative." */, 15);
 
         re = -1.0;
         rp = 2.0;
@@ -225,12 +225,12 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 557720 /* "F > 1." */, 6);
+        _TestUtil.TCASE(__text + 557720 /* "F > 1." */, 6);
 
         re = 3.0;
         rp = 2.0;
@@ -242,7 +242,7 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // ***********************************************************************
         //
@@ -254,7 +254,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557728 /* "Oblate case; LAT = PI/4; P(3) > 0" */, 33);
+        _TestUtil.TCASE(__text + 557728 /* "Oblate case; LAT = PI/4; P(3) > 0" */, 33);
 
         re = 4.0;
         rp = 2.0;
@@ -266,47 +266,47 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557776 /* "Oblate case; LAT = -PI/4; P(3) > 0" */, 34);
+        _TestUtil.TCASE(__text + 557776 /* "Oblate case; LAT = -PI/4; P(3) > 0" */, 34);
 
         lat = -(_SpiceLib.PI() / 4);
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 0;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557816 /* "Oblate case; LAT = 0; P(3) > 0" */, 30);
+        _TestUtil.TCASE(__text + 557816 /* "Oblate case; LAT = 0; P(3) > 0" */, 30);
 
         lat = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557848 /* "Oblate case; LAT = PI/4; P(3) < 0" */, 33);
+        _TestUtil.TCASE(__text + 557848 /* "Oblate case; LAT = PI/4; P(3) < 0" */, 33);
 
         re = 4.0;
         rp = 2.0;
@@ -318,47 +318,47 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 0;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557888 /* "Oblate case; LAT = -PI/4; P(3) < 0" */, 34);
+        _TestUtil.TCASE(__text + 557888 /* "Oblate case; LAT = -PI/4; P(3) < 0" */, 34);
 
         lat = -(_SpiceLib.PI() / 4);
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557928 /* "Oblate case; LAT = 0; P(3) < 0" */, 30);
+        _TestUtil.TCASE(__text + 557928 /* "Oblate case; LAT = 0; P(3) < 0" */, 30);
 
         lat = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 557960 /* "Oblate case; LAT = PI/4; P(3) = 0" */, 33);
+        _TestUtil.TCASE(__text + 557960 /* "Oblate case; LAT = PI/4; P(3) = 0" */, 33);
 
         re = 4.0;
         rp = 2.0;
@@ -370,47 +370,47 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558000 /* "Oblate case; LAT = -PI/4; P(3) = 0" */, 34);
+        _TestUtil.TCASE(__text + 558000 /* "Oblate case; LAT = -PI/4; P(3) = 0" */, 34);
 
         lat = -(_SpiceLib.PI() / 4);
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558040 /* "Oblate case; LAT = 0; P(3) = 0" */, 30);
+        _TestUtil.TCASE(__text + 558040 /* "Oblate case; LAT = 0; P(3) = 0" */, 30);
 
         lat = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558072 /* "Oblate case; LAT = LIMIT/2; P(3) > 0, radius > XXPT." */, 52);
+        _TestUtil.TCASE(__text + 558072 /* "Oblate case; LAT = LIMIT/2; P(3) > 0, radius > XXPT." */, 52);
 
         re = 4.0;
         rp = 2.0;
@@ -426,17 +426,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558128 /* "Oblate case; LAT = LIMIT/2; P(3) > 0, radius < XXPT." */, 52);
+        _TestUtil.TCASE(__text + 558128 /* "Oblate case; LAT = LIMIT/2; P(3) > 0, radius < XXPT." */, 52);
 
         re = 4.0;
         rp = 2.0;
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The point is accepted on the basis of its Z component
@@ -460,13 +460,13 @@ public unsafe partial class TSpiceMain
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558184 /* "Oblate case; LAT = LIMIT/2; P(3) < 0, radius > XXPT." */, 52);
+        _TestUtil.TCASE(__text + 558184 /* "Oblate case; LAT = LIMIT/2; P(3) < 0, radius > XXPT." */, 52);
 
         re = 4.0;
         rp = 2.0;
@@ -482,17 +482,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558240 /* "Oblate case; LAT = LIMIT/2; P(3) < 0, radius < XXPT." */, 52);
+        _TestUtil.TCASE(__text + 558240 /* "Oblate case; LAT = LIMIT/2; P(3) < 0, radius < XXPT." */, 52);
 
         re = 4.0;
         rp = 2.0;
@@ -508,17 +508,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 0;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558296 /* "Oblate case; LAT = LIMIT/2; P(3) = 0, radius > XXPT." */, 52);
+        _TestUtil.TCASE(__text + 558296 /* "Oblate case; LAT = LIMIT/2; P(3) = 0, radius > XXPT." */, 52);
 
         re = 4.0;
         rp = 2.0;
@@ -534,17 +534,17 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558352 /* "Oblate case; LAT = LIMIT/2; P(3) = 0, radius < XXPT." */, 52);
+        _TestUtil.TCASE(__text + 558352 /* "Oblate case; LAT = LIMIT/2; P(3) = 0, radius < XXPT." */, 52);
 
         re = 4.0;
         rp = 2.0;
@@ -560,20 +560,20 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The point is accepted because its Z component is zero.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558408 /* "Oblate case; LAT = -LIMIT/2; P(3) = 0, radius > XXPT." */, 53);
+        _TestUtil.TCASE(__text + 558408 /* "Oblate case; LAT = -LIMIT/2; P(3) = 0, radius > XXPT." */, 53);
 
         re = 4.0;
         rp = 2.0;
@@ -589,17 +589,17 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558464 /* "Oblate case; LAT = -LIMIT/2; P(3) = 0, radius < XXPT." */, 53);
+        _TestUtil.TCASE(__text + 558464 /* "Oblate case; LAT = -LIMIT/2; P(3) = 0, radius < XXPT." */, 53);
 
         re = 4.0;
         rp = 2.0;
@@ -615,20 +615,20 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The point is accepted because its Z component is zero.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558520 /* "Oblate case; LAT = 0; P(3) = 0, radius > XXPT." */, 46);
+        _TestUtil.TCASE(__text + 558520 /* "Oblate case; LAT = 0; P(3) = 0, radius > XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -644,17 +644,17 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558568 /* "Oblate case; LAT = 0.D0; P(3) = 0, radius < XXPT." */, 49);
+        _TestUtil.TCASE(__text + 558568 /* "Oblate case; LAT = 0.D0; P(3) = 0, radius < XXPT." */, 49);
 
         re = 4.0;
         rp = 2.0;
@@ -670,17 +670,17 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558624 /* "Oblate case; LAT = -LIMIT/2; P(3) > 0, radius > XXPT." */, 53);
+        _TestUtil.TCASE(__text + 558624 /* "Oblate case; LAT = -LIMIT/2; P(3) > 0, radius > XXPT." */, 53);
 
         re = 4.0;
         rp = 2.0;
@@ -696,17 +696,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558680 /* "Oblate case; LAT = -LIMIT/2; P(3) > 0, radius < XXPT." */, 53);
+        _TestUtil.TCASE(__text + 558680 /* "Oblate case; LAT = -LIMIT/2; P(3) > 0, radius < XXPT." */, 53);
 
         re = 4.0;
         rp = 2.0;
@@ -722,17 +722,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 0;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558736 /* "Oblate case; LAT = -LIMIT/2; P(3) < 0, radius > XXPT." */, 53);
+        _TestUtil.TCASE(__text + 558736 /* "Oblate case; LAT = -LIMIT/2; P(3) < 0, radius > XXPT." */, 53);
 
         re = 4.0;
         rp = 2.0;
@@ -748,17 +748,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558792 /* "Oblate case; LAT = -LIMIT/2; P(3) < 0, radius < XXPT." */, 53);
+        _TestUtil.TCASE(__text + 558792 /* "Oblate case; LAT = -LIMIT/2; P(3) < 0, radius < XXPT." */, 53);
 
         re = 4.0;
         rp = 2.0;
@@ -774,7 +774,7 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // The point is accepted on the basis of the sign of its Z
@@ -782,13 +782,13 @@ public unsafe partial class TSpiceMain
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558848 /* "Oblate case; LAT = 0; P(3) > 0, radius > XXPT." */, 46);
+        _TestUtil.TCASE(__text + 558848 /* "Oblate case; LAT = 0; P(3) > 0, radius > XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -804,17 +804,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558896 /* "Oblate case; LAT = 0; P(3) > 0, radius < XXPT." */, 46);
+        _TestUtil.TCASE(__text + 558896 /* "Oblate case; LAT = 0; P(3) > 0, radius < XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -830,17 +830,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558944 /* "Oblate case; LAT = 0; P(3) < 0, radius > XXPT." */, 46);
+        _TestUtil.TCASE(__text + 558944 /* "Oblate case; LAT = 0; P(3) < 0, radius > XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -856,17 +856,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558992 /* "Oblate case; LAT = 0; P(3) < 0, radius < XXPT." */, 46);
+        _TestUtil.TCASE(__text + 558992 /* "Oblate case; LAT = 0; P(3) < 0, radius < XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -882,17 +882,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 558520 /* "Oblate case; LAT = 0; P(3) = 0, radius > XXPT." */, 46);
+        _TestUtil.TCASE(__text + 558520 /* "Oblate case; LAT = 0; P(3) = 0, radius > XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -908,17 +908,17 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559040 /* "Oblate case; LAT = 0; P(3) = 0, radius < XXPT." */, 46);
+        _TestUtil.TCASE(__text + 559040 /* "Oblate case; LAT = 0; P(3) = 0, radius < XXPT." */, 46);
 
         re = 4.0;
         rp = 2.0;
@@ -934,11 +934,11 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         // ***********************************************************************
         //
@@ -950,7 +950,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559088 /* "Prolate case; LAT = PI/4; P(3) > 0" */, 34);
+        _TestUtil.TCASE(__text + 559088 /* "Prolate case; LAT = PI/4; P(3) > 0" */, 34);
 
         re = 2.0;
         rp = 4.0;
@@ -962,50 +962,50 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559128 /* "Prolate case; LAT = -PI/4; P(3) > 0" */, 35);
+        _TestUtil.TCASE(__text + 559128 /* "Prolate case; LAT = -PI/4; P(3) > 0" */, 35);
 
         lat = -(_SpiceLib.PI() / 4);
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Note: the prolate case ALWAYS returns .TRUE.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559168 /* "Prolate case; LAT = 0; P(3) > 0" */, 31);
+        _TestUtil.TCASE(__text + 559168 /* "Prolate case; LAT = 0; P(3) > 0" */, 31);
 
         lat = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559200 /* "Prolate case; LAT = PI/4; P(3) < 0" */, 34);
+        _TestUtil.TCASE(__text + 559200 /* "Prolate case; LAT = PI/4; P(3) < 0" */, 34);
 
         lat = _SpiceLib.PI() / 4;
 
@@ -1014,50 +1014,50 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559240 /* "Prolate case; LAT = -PI/4; P(3) < 0" */, 35);
+        _TestUtil.TCASE(__text + 559240 /* "Prolate case; LAT = -PI/4; P(3) < 0" */, 35);
 
         lat = -(_SpiceLib.PI() / 4);
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Note: the prolate case ALWAYS returns .TRUE.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559280 /* "Prolate case; LAT = 0; P(3) < 0" */, 31);
+        _TestUtil.TCASE(__text + 559280 /* "Prolate case; LAT = 0; P(3) < 0" */, 31);
 
         lat = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559312 /* "Prolate case; LAT = PI/4; P(3) = 0" */, 34);
+        _TestUtil.TCASE(__text + 559312 /* "Prolate case; LAT = PI/4; P(3) = 0" */, 34);
 
         lat = _SpiceLib.PI() / 4;
 
@@ -1066,44 +1066,44 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559352 /* "Prolate case; LAT = -PI/4; P(3) = 0" */, 35);
+        _TestUtil.TCASE(__text + 559352 /* "Prolate case; LAT = -PI/4; P(3) = 0" */, 35);
 
         lat = -(_SpiceLib.PI() / 4);
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Note: the prolate case ALWAYS returns .TRUE.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559392 /* "Prolate case; LAT = 0; P(3) = 0" */, 31);
+        _TestUtil.TCASE(__text + 559392 /* "Prolate case; LAT = 0; P(3) = 0" */, 31);
 
         lat = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         // ***********************************************************************
         //
@@ -1115,7 +1115,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559424 /* "Sphere case; LAT = PI/4; P(3) > 0" */, 33);
+        _TestUtil.TCASE(__text + 559424 /* "Sphere case; LAT = PI/4; P(3) > 0" */, 33);
 
         re = 2.0;
         rp = 2.0;
@@ -1127,17 +1127,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559464 /* "Sphere case; LAT = -PI/4; P(3) > 0" */, 34);
+        _TestUtil.TCASE(__text + 559464 /* "Sphere case; LAT = -PI/4; P(3) > 0" */, 34);
 
         re = 2.0;
         rp = 2.0;
@@ -1149,20 +1149,20 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Note: the prolate case ALWAYS returns .TRUE.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559504 /* "Sphere case; LAT = 0; P(3) > 0" */, 30);
+        _TestUtil.TCASE(__text + 559504 /* "Sphere case; LAT = 0; P(3) > 0" */, 30);
 
         re = 2.0;
         rp = 2.0;
@@ -1174,17 +1174,17 @@ public unsafe partial class TSpiceMain
         p[2] = 1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559536 /* "Sphere case; LAT = PI/4; P(3) < 0" */, 33);
+        _TestUtil.TCASE(__text + 559536 /* "Sphere case; LAT = PI/4; P(3) < 0" */, 33);
 
         re = 2.0;
         rp = 2.0;
@@ -1196,17 +1196,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559576 /* "Sphere case; LAT = -PI/4; P(3) < 0" */, 34);
+        _TestUtil.TCASE(__text + 559576 /* "Sphere case; LAT = -PI/4; P(3) < 0" */, 34);
 
         re = 2.0;
         rp = 2.0;
@@ -1218,20 +1218,20 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Note: the prolate case ALWAYS returns .TRUE.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559616 /* "Sphere case; LAT = 0; P(3) < 0" */, 30);
+        _TestUtil.TCASE(__text + 559616 /* "Sphere case; LAT = 0; P(3) < 0" */, 30);
 
         re = 2.0;
         rp = 2.0;
@@ -1243,17 +1243,17 @@ public unsafe partial class TSpiceMain
         p[2] = -1.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559648 /* "Sphere case; LAT = PI/4; P(3) = 0" */, 33);
+        _TestUtil.TCASE(__text + 559648 /* "Sphere case; LAT = PI/4; P(3) = 0" */, 33);
 
         re = 2.0;
         rp = 2.0;
@@ -1265,17 +1265,17 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559688 /* "Sphere case; LAT = -PI/4; P(3) = 0" */, 34);
+        _TestUtil.TCASE(__text + 559688 /* "Sphere case; LAT = -PI/4; P(3) = 0" */, 34);
 
         re = 2.0;
         rp = 2.0;
@@ -1287,20 +1287,20 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Note: the prolate case ALWAYS returns .TRUE.
         //
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 559728 /* "Sphere case; LAT = 0; P(3) = 0" */, 30);
+        _TestUtil.TCASE(__text + 559728 /* "Sphere case; LAT = 0; P(3) = 0" */, 30);
 
         re = 2.0;
         rp = 2.0;
@@ -1312,11 +1312,11 @@ public unsafe partial class TSpiceMain
         p[2] = 0.0;
 
         ison = _SpiceLib.ZZPDPLTC(&re, &f, p, &lat) ? 1 : 0;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         xison = 1;
 
-        _TestUtil._CHCKSL_core(_text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
+        _TestUtil._CHCKSL_core(__text + 557768 /* "ISON" */, 4, &ison, &xison, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1333,14 +1333,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZPDPLTC_scoped(int* ok)
     {
         // F_ZZPDPLTC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZPDPLTC_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

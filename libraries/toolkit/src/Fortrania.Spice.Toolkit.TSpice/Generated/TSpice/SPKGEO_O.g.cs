@@ -392,31 +392,31 @@ public unsafe partial class TSpiceMain
         // In-line Function Definitions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int chlen = 20;
         const int ssb = 0;
         const int ninert = 21;
-        byte* _locals = _region.Start + 8728;
+        byte* __locals = _region.Start + 8728;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1864];
+            __locals = __onStack;
         }
-        byte* ident = _locals + 1664;
-        byte* tname = _locals + 1704;
-        byte* oname = _locals + 1744;
-        byte* tstring = _locals + 1784;
-        double* descr = (double*)_locals;
-        double* sobs = (double*)(_locals + 40);
-        double* starg = (double*)(_locals + 88);
-        double* stemp = (double*)(_locals + 1048);
-        double* stxfrm = (double*)(_locals + 1096);
-        double* rot = (double*)(_locals + 1384);
-        double* vtemp = (double*)(_locals + 1456);
+        byte* ident = __locals + 1664;
+        byte* tname = __locals + 1704;
+        byte* oname = __locals + 1744;
+        byte* tstring = __locals + 1784;
+        double* descr = (double*)__locals;
+        double* sobs = (double*)(__locals + 40);
+        double* starg = (double*)(__locals + 88);
+        double* stemp = (double*)(__locals + 1048);
+        double* stxfrm = (double*)(__locals + 1096);
+        double* rot = (double*)(__locals + 1384);
+        double* vtemp = (double*)(__locals + 1456);
         int cframe = 0;
         int cobs = 0;
-        int* ctarg = (int*)(_locals + 1504);
-        int* tframe = (int*)(_locals + 1584);
+        int* ctarg = (int*)(__locals + 1504);
+        int* tframe = (int*)(__locals + 1584);
         int ctpos = 0;
         int handle = 0;
         int i = 0;
@@ -426,8 +426,8 @@ public unsafe partial class TSpiceMain
         int tmpfrm = 0;
         int found = 0;
         int nofrm = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         static bool isinrt(int tmpfrm, int cframe) => cframe > 0 && cframe <= ninert && tmpfrm > 0 && tmpfrm <= ninert;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int obs_value = *obs;
@@ -441,7 +441,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+            _SpiceLib.CHKIN(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
         }
 
         //
@@ -452,8 +452,8 @@ public unsafe partial class TSpiceMain
         {
             *lt = 0.0;
 
-            _SpiceLib.CLEARD(Arg(&_i1, 6), state);
-            _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+            _SpiceLib.CLEARD(Arg(&__i1, 6), state);
+            _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
             return;
         }
 
@@ -520,24 +520,24 @@ public unsafe partial class TSpiceMain
         {
             if (_SpiceLib.FRSTNP(@ref, ref_len) > 0)
             {
-                _SpiceLib.SETMSG(_text + 626360 /* "The string supplied to specify the reference frame, ('#') contains non-printing characters.  The two most common causes for this kind of error are: 1. an error in the call to SPKGEO_O; 2. an uninitialized variable. " */, 215);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, @ref, ref_len);
+                _SpiceLib.SETMSG(__text + 626360 /* "The string supplied to specify the reference frame, ('#') contains non-printing characters.  The two most common causes for this kind of error are: 1. an error in the call to SPKGEO_O; 2. an uninitialized variable. " */, 215);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, @ref, ref_len);
             }
-            else if (IsEqual(@ref, ref_len, _text + 1072 /* " " */, 1))
+            else if (IsEqual(@ref, ref_len, __text + 1072 /* " " */, 1))
             {
-                _SpiceLib.SETMSG(_text + 626576 /* "The string supplied to specify the reference frame is blank.  The most common cause for this kind of error is an uninitialized variable. " */, 137);
+                _SpiceLib.SETMSG(__text + 626576 /* "The string supplied to specify the reference frame is blank.  The most common cause for this kind of error is an uninitialized variable. " */, 137);
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 626720 /* "The string supplied to specify the reference frame was '#'.  This frame is not recognized. Possible causes for this error are: 1. failure to load the frame definition into the kernel pool; 2. An out-of-date edition of the toolkit. " */, 231);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, @ref, ref_len);
+                _SpiceLib.SETMSG(__text + 626720 /* "The string supplied to specify the reference frame was '#'.  This frame is not recognized. Possible causes for this error are: 1. failure to load the frame definition into the kernel pool; 2. An out-of-date edition of the toolkit. " */, 231);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, @ref, ref_len);
             }
 
-            _SpiceLib.SIGERR(_text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _SpiceLib.SIGERR(__text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                 return;
             }
         }
@@ -563,7 +563,7 @@ public unsafe partial class TSpiceMain
         ctarg[i - 1] = *targ;
         found = 1;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 6), &starg[i * 6 - 6]);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), &starg[i * 6 - 6]);
 
         while (found != 0 && (i < chlen) && (ctarg[i - 1] != obs_value) && (ctarg[i - 1] != ssb))
         {
@@ -593,7 +593,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
             }
@@ -641,7 +641,7 @@ public unsafe partial class TSpiceMain
                     //
                     if (tframe[19] == tmpfrm)
                     {
-                        _SpiceLib.MOVED(&starg[114], Arg(&_i1, 6), vtemp);
+                        _SpiceLib.MOVED(&starg[114], Arg(&__i1, 6), vtemp);
                     }
                     else if (isinrt(tframe[19], tmpfrm))
                     {
@@ -655,14 +655,14 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                            _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                             return;
                         }
 
-                        _SpiceLib.MXVG(stxfrm, &starg[114], Arg(&_i1, 6), Arg(&_i2, 6), vtemp);
+                        _SpiceLib.MXVG(stxfrm, &starg[114], Arg(&__i1, 6), Arg(&__i2, 6), vtemp);
                     }
 
-                    _SpiceLib.VADDG(vtemp, stemp, Arg(&_i1, 6), &starg[114]);
+                    _SpiceLib.VADDG(vtemp, stemp, Arg(&__i1, 6), &starg[114]);
 
                     tframe[19] = tmpfrm;
 
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
                     //
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                        _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                         return;
                     }
                 }
@@ -702,7 +702,7 @@ public unsafe partial class TSpiceMain
         // the first values for COBS and SOBS.
         //
         cobs = obs_value;
-        _SpiceLib.CLEARD(Arg(&_i1, 6), sobs);
+        _SpiceLib.CLEARD(Arg(&__i1, 6), sobs);
 
         //
         // Perhaps we have a common node already.
@@ -785,8 +785,8 @@ public unsafe partial class TSpiceMain
                     //
                     if (legs > 0)
                     {
-                        _SpiceLib.VADDG(sobs, stemp, Arg(&_i1, 6), vtemp);
-                        _SpiceLib.MOVED(vtemp, Arg(&_i1, 6), sobs);
+                        _SpiceLib.VADDG(sobs, stemp, Arg(&__i1, 6), vtemp);
+                        _SpiceLib.MOVED(vtemp, Arg(&__i1, 6), sobs);
                     }
                 }
                 else if (isinrt(cframe, tmpfrm))
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.IRFROT(&cframe, &tmpfrm, rot);
                     _SpiceLib.MXV(rot, &sobs[0], &vtemp[0]);
                     _SpiceLib.MXV(rot, &sobs[3], &vtemp[3]);
-                    _SpiceLib.VADDG(vtemp, stemp, Arg(&_i1, 6), sobs);
+                    _SpiceLib.VADDG(vtemp, stemp, Arg(&__i1, 6), sobs);
                     cframe = tmpfrm;
                 }
                 else
@@ -803,12 +803,12 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                        _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                         return;
                     }
 
-                    _SpiceLib.MXVG(stxfrm, sobs, Arg(&_i1, 6), Arg(&_i2, 6), vtemp);
-                    _SpiceLib.VADDG(vtemp, stemp, Arg(&_i1, 6), sobs);
+                    _SpiceLib.MXVG(stxfrm, sobs, Arg(&__i1, 6), Arg(&__i2, 6), vtemp);
+                    _SpiceLib.VADDG(vtemp, stemp, Arg(&__i1, 6), sobs);
                     cframe = tmpfrm;
                 }
 
@@ -818,7 +818,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
 
@@ -843,9 +843,9 @@ public unsafe partial class TSpiceMain
 
             if (found != 0)
             {
-                _SpiceLib.PREFIX(_text + 626952 /* "# (" */, 3, Arg(&_i1, 0), tname, 40);
-                _SpiceLib.SUFFIX(_text + 116568 /* ")" */, 1, Arg(&_i1, 0), tname, 40);
-                _SpiceLib.REPMI(tname, 40, _text + 1000 /* "#" */, 1, targ, tname, 40);
+                _SpiceLib.PREFIX(__text + 626952 /* "# (" */, 3, Arg(&__i1, 0), tname, 40);
+                _SpiceLib.SUFFIX(__text + 116568 /* ")" */, 1, Arg(&__i1, 0), tname, 40);
+                _SpiceLib.REPMI(tname, 40, __text + 1000 /* "#" */, 1, targ, tname, 40);
             }
             else
             {
@@ -857,9 +857,9 @@ public unsafe partial class TSpiceMain
 
             if (found != 0)
             {
-                _SpiceLib.PREFIX(_text + 626952 /* "# (" */, 3, Arg(&_i1, 0), oname, 40);
-                _SpiceLib.SUFFIX(_text + 116568 /* ")" */, 1, Arg(&_i1, 0), oname, 40);
-                _SpiceLib.REPMI(oname, 40, _text + 1000 /* "#" */, 1, obs, oname, 40);
+                _SpiceLib.PREFIX(__text + 626952 /* "# (" */, 3, Arg(&__i1, 0), oname, 40);
+                _SpiceLib.SUFFIX(__text + 116568 /* ")" */, 1, Arg(&__i1, 0), oname, 40);
+                _SpiceLib.REPMI(oname, 40, __text + 1000 /* "#" */, 1, obs, oname, 40);
                 obs_value = *obs;
             }
             else
@@ -868,14 +868,14 @@ public unsafe partial class TSpiceMain
                 obs_value = *obs;
             }
 
-            _SpiceLib.SETMSG(_text + 626960 /* "Insufficient ephemeris data has been loaded to compute the state of TARG relative to OBS at the ephemeris epoch #. " */, 115);
+            _SpiceLib.SETMSG(__text + 626960 /* "Insufficient ephemeris data has been loaded to compute the state of TARG relative to OBS at the ephemeris epoch #. " */, 115);
 
             _SpiceLib.ETCAL(et, tstring, 80);
-            _SpiceLib.ERRCH(_text + 485464 /* "TARG" */, 4, tname, 40);
-            _SpiceLib.ERRCH(_text + 627080 /* "OBS" */, 3, oname, 40);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, tstring, 80);
-            _SpiceLib.SIGERR(_text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20);
-            _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+            _SpiceLib.ERRCH(__text + 485464 /* "TARG" */, 4, tname, 40);
+            _SpiceLib.ERRCH(__text + 627080 /* "OBS" */, 3, oname, 40);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, tstring, 80);
+            _SpiceLib.SIGERR(__text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20);
+            _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
             return;
         }
 
@@ -921,21 +921,21 @@ public unsafe partial class TSpiceMain
             tframe[0] = cframe;
         }
 
-        int _last1 = ctpos - 1;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = ctpos - 1;
+        for (i = 2; i <= __last1; i += 1)
         {
             if (tframe[i - 1] == tframe[i + 1 - 1])
             {
-                _SpiceLib.VADDG(&starg[i * 6 - 6], &starg[(i + 1) * 6 - 6], Arg(&_i1, 6), vtemp);
-                _SpiceLib.MOVED(vtemp, Arg(&_i1, 6), &starg[(i + 1) * 6 - 6]);
+                _SpiceLib.VADDG(&starg[i * 6 - 6], &starg[(i + 1) * 6 - 6], Arg(&__i1, 6), vtemp);
+                _SpiceLib.MOVED(vtemp, Arg(&__i1, 6), &starg[(i + 1) * 6 - 6]);
             }
             else if (isinrt(tframe[i - 1], tframe[i + 1 - 1]))
             {
                 _SpiceLib.IRFROT(&tframe[i - 1], &tframe[i + 1 - 1], rot);
                 _SpiceLib.MXV(rot, &starg[i * 6 - 6], &stemp[0]);
                 _SpiceLib.MXV(rot, &starg[i * 6 - 3], &stemp[3]);
-                _SpiceLib.VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&_i1, 6), vtemp);
-                _SpiceLib.MOVED(vtemp, Arg(&_i1, 6), &starg[(i + 1) * 6 - 6]);
+                _SpiceLib.VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&__i1, 6), vtemp);
+                _SpiceLib.MOVED(vtemp, Arg(&__i1, 6), &starg[(i + 1) * 6 - 6]);
             }
             else
             {
@@ -943,13 +943,13 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
 
-                _SpiceLib.MXVG(stxfrm, &starg[i * 6 - 6], Arg(&_i1, 6), Arg(&_i2, 6), stemp);
-                _SpiceLib.VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&_i1, 6), vtemp);
-                _SpiceLib.MOVED(vtemp, Arg(&_i1, 6), &starg[(i + 1) * 6 - 6]);
+                _SpiceLib.MXVG(stxfrm, &starg[i * 6 - 6], Arg(&__i1, 6), Arg(&__i2, 6), stemp);
+                _SpiceLib.VADDG(stemp, &starg[(i + 1) * 6 - 6], Arg(&__i1, 6), vtemp);
+                _SpiceLib.MOVED(vtemp, Arg(&__i1, 6), &starg[(i + 1) * 6 - 6]);
             }
         }
 
@@ -961,7 +961,7 @@ public unsafe partial class TSpiceMain
         //
         if (tframe[ctpos - 1] == cframe)
         {
-            _SpiceLib.VSUBG(&starg[ctpos * 6 - 6], sobs, Arg(&_i1, 6), state);
+            _SpiceLib.VSUBG(&starg[ctpos * 6 - 6], sobs, Arg(&__i1, 6), state);
         }
         else if (tframe[ctpos - 1] == refid)
         {
@@ -983,11 +983,11 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
 
-                _SpiceLib.MXVG(stxfrm, sobs, Arg(&_i1, 6), Arg(&_i2, 6), stemp);
+                _SpiceLib.MXVG(stxfrm, sobs, Arg(&__i1, 6), Arg(&__i2, 6), stemp);
             }
 
             //
@@ -995,7 +995,7 @@ public unsafe partial class TSpiceMain
             // Set CFRAME to reflect this.
             //
             cframe = refid;
-            _SpiceLib.VSUBG(&starg[ctpos * 6 - 6], stemp, Arg(&_i1, 6), state);
+            _SpiceLib.VSUBG(&starg[ctpos * 6 - 6], stemp, Arg(&__i1, 6), state);
         }
         else if (isinrt(tframe[ctpos - 1], cframe))
         {
@@ -1006,7 +1006,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.IRFROT(&tframe[ctpos - 1], &cframe, rot);
             _SpiceLib.MXV(rot, &starg[ctpos * 6 - 6], &stemp[0]);
             _SpiceLib.MXV(rot, &starg[ctpos * 6 - 3], &stemp[3]);
-            _SpiceLib.VSUBG(stemp, sobs, Arg(&_i1, 6), state);
+            _SpiceLib.VSUBG(stemp, sobs, Arg(&__i1, 6), state);
         }
         else
         {
@@ -1017,12 +1017,12 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                 return;
             }
 
-            _SpiceLib.MXVG(stxfrm, &starg[ctpos * 6 - 6], Arg(&_i1, 6), Arg(&_i2, 6), stemp);
-            _SpiceLib.VSUBG(stemp, sobs, Arg(&_i1, 6), state);
+            _SpiceLib.MXVG(stxfrm, &starg[ctpos * 6 - 6], Arg(&__i1, 6), Arg(&__i2, 6), stemp);
+            _SpiceLib.VSUBG(stemp, sobs, Arg(&__i1, 6), state);
         }
 
         //
@@ -1044,7 +1044,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.IRFROT(&cframe, &refid, rot);
             _SpiceLib.MXV(rot, &state[0], &stemp[0]);
             _SpiceLib.MXV(rot, &state[3], &stemp[3]);
-            _SpiceLib.MOVED(stemp, Arg(&_i1, 6), state);
+            _SpiceLib.MOVED(stemp, Arg(&__i1, 6), state);
         }
         else
         {
@@ -1052,17 +1052,17 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+                _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
                 return;
             }
 
-            _SpiceLib.MXVG(stxfrm, state, Arg(&_i1, 6), Arg(&_i2, 6), stemp);
-            _SpiceLib.MOVED(stemp, Arg(&_i1, 6), state);
+            _SpiceLib.MXVG(stxfrm, state, Arg(&__i1, 6), Arg(&__i2, 6), stemp);
+            _SpiceLib.MOVED(stemp, Arg(&__i1, 6), state);
         }
 
         *lt = _SpiceLib.VNORM(state) / _SpiceLib.CLIGHT();
 
-        _SpiceLib.CHKOUT(_text + 626344 /* RNAME = "SPKGEO_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 626344 /* RNAME = "SPKGEO_O" */, 8);
         return;
     }
 
@@ -1070,14 +1070,14 @@ public unsafe partial class TSpiceMain
     private void _SPKGEO_O_scoped(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* state, double* lt)
     {
         // SPKGEO_O called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKGEO_O_core(targ, et, @ref, ref_len, obs, state, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

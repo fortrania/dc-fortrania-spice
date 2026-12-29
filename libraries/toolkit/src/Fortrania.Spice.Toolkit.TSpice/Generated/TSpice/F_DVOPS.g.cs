@@ -169,7 +169,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-13;
         double cmp = 0;
         double exp = 0;
@@ -179,31 +179,31 @@ public unsafe partial class TSpiceMain
         double llim = 0;
         double ulim = 0;
         double dvmag = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[352];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[352];
+            __locals = __onStack;
         }
-        double* vtemp = (double*)_locals;
-        double* x1 = (double*)(_locals + 24);
-        double* prt1 = (double*)(_locals + 48);
-        double* prt2 = (double*)(_locals + 72);
-        double* expv = (double*)(_locals + 96);
-        double* s1 = (double*)(_locals + 144);
-        double* s2 = (double*)(_locals + 192);
-        double* sout = (double*)(_locals + 240);
-        byte* txt = _locals + 288;
+        double* vtemp = (double*)__locals;
+        double* x1 = (double*)(__locals + 24);
+        double* prt1 = (double*)(__locals + 48);
+        double* prt2 = (double*)(__locals + 72);
+        double* expv = (double*)(__locals + 96);
+        double* s1 = (double*)(__locals + 144);
+        double* s2 = (double*)(__locals + 192);
+        double* sout = (double*)(__locals + 240);
+        byte* txt = __locals + 288;
         int i = 0;
         int seed1 = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 139384 /* "F_DVOPS" */, 7);
+        _TestUtil.TOPEN(__text + 139384 /* "F_DVOPS" */, 7);
 
         s1[0] = 1.0;
         s1[1] = 2.0;
@@ -222,49 +222,49 @@ public unsafe partial class TSpiceMain
         //
         // Case 1
         //
-        _TestUtil.TCASE(_text + 139392 /* "Test DVDOT." */, 11);
+        _TestUtil.TCASE(__text + 139392 /* "Test DVDOT." */, 11);
 
         exp = s1[0] * s2[3] + s1[3] * s2[0] + s1[1] * s2[4] + s1[4] * s2[1] + s1[2] * s2[5] + s1[5] * s2[2];
 
         cmp = _SpiceLib.DVDOT(s1, s2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSD_core(_text + 139408 /* "DVDOT" */, 5, &cmp, _text + 1192 /* "=" */, 1, &exp, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSD_core(__text + 139408 /* "DVDOT" */, 5, &cmp, __text + 1192 /* "=" */, 1, &exp, Arg(&__d1, 0.0), ok);
 
         //
         // Case 2
         //
-        _TestUtil.TCASE(_text + 139416 /* "Test DVCRSS." */, 12);
+        _TestUtil.TCASE(__text + 139416 /* "Test DVCRSS." */, 12);
 
         _SpiceLib.VCRSS(&s1[0], &s2[0], &expv[0]);
         _SpiceLib.VCRSS(&s1[0], &s2[3], &prt1[0]);
         _SpiceLib.VCRSS(&s1[3], &s2[0], &prt2[0]);
         _SpiceLib.VADD(&prt1[0], &prt2[0], &expv[3]);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         _SpiceLib.DVCRSS(s1, s2, sout);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 139432 /* "SOUT" */, 4, sout, _text + 1192 /* "=" */, 1, expv, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 139432 /* "SOUT" */, 4, sout, __text + 1192 /* "=" */, 1, expv, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // Case 3
         //
-        _TestUtil.TCASE(_text + 139440 /* "Test DVHAT with a state having non-zero position." */, 49);
+        _TestUtil.TCASE(__text + 139440 /* "Test DVHAT with a state having non-zero position." */, 49);
 
         _SpiceLib.UNORM(s1, expv, &length);
         _SpiceLib.VPERP(&s1[3], expv, &expv[3]);
-        _SpiceLib.VSCLIP(Arg(&_d1, 1.0 / length), &expv[3]);
+        _SpiceLib.VSCLIP(Arg(&__d1, 1.0 / length), &expv[3]);
 
         _SpiceLib.DVHAT(s1, sout);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 139432 /* "SOUT" */, 4, sout, _text + 1192 /* "=" */, 1, expv, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 139432 /* "SOUT" */, 4, sout, __text + 1192 /* "=" */, 1, expv, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // Case 4
         //
-        _TestUtil.TCASE(_text + 139496 /* "Test DVHAT with a state having zero position." */, 45);
+        _TestUtil.TCASE(__text + 139496 /* "Test DVHAT with a state having zero position." */, 45);
 
         s1[0] = 0.0;
         s1[1] = 0.0;
@@ -279,13 +279,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DVHAT(s1, sout);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 139432 /* "SOUT" */, 4, sout, _text + 1192 /* "=" */, 1, expv, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 139432 /* "SOUT" */, 4, sout, __text + 1192 /* "=" */, 1, expv, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // Case 5
         //
-        _TestUtil.TCASE(_text + 139544 /* "Test DUCRSS" */, 11);
+        _TestUtil.TCASE(__text + 139544 /* "Test DUCRSS" */, 11);
 
         s1[0] = 1.0;
         s1[1] = 2.0;
@@ -298,12 +298,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.UNORM(expv, vtemp, &length);
         _SpiceLib.VEQU(vtemp, expv);
         _SpiceLib.VPERP(&expv[3], &expv[0], vtemp);
-        _SpiceLib.VSCL(Arg(&_d1, 1.0 / length), vtemp, &expv[3]);
+        _SpiceLib.VSCL(Arg(&__d1, 1.0 / length), vtemp, &expv[3]);
 
         _SpiceLib.DUCRSS(s1, s2, sout);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 139432 /* "SOUT" */, 4, sout, _text + 1192 /* "=" */, 1, expv, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 139432 /* "SOUT" */, 4, sout, __text + 1192 /* "=" */, 1, expv, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
 
         //
         // Case 6
@@ -319,7 +319,7 @@ public unsafe partial class TSpiceMain
         x1[1] = Math.Sqrt(2.0);
         x1[2] = Math.Sqrt(3.0);
 
-        Assign(txt, 64, _text + 139560 /* "DVNORM ZERO VECTOR CASE" */, 23);
+        Assign(txt, 64, __text + 139560 /* "DVNORM ZERO VECTOR CASE" */, 23);
         _TestUtil.TCASE(txt, 64);
 
         s1[0] = 0.0;
@@ -331,7 +331,7 @@ public unsafe partial class TSpiceMain
 
         dvmag = _SpiceLib.DVNORM(s1);
 
-        _TestUtil._CHCKSD_core(_text + 139584 /* "DVNORM" */, 6, &dvmag, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 139584 /* "DVNORM" */, 6, &dvmag, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
 
         //
         // Create a set of 6x1 arrays with, the first three components
@@ -345,9 +345,9 @@ public unsafe partial class TSpiceMain
             mag_log = _TestUtil.T_RANDD(&llim, &ulim, &seed1);
             mag = Math.Pow(10.0, mag_log);
 
-            Assign(txt, 64, _text + 139592 /* "DVNORM parallel %d, MAG_LOG %f" */, 30);
-            _SpiceLib.REPMI(txt, 64, _text + 139624 /* "%d" */, 2, &i, txt, 64);
-            _SpiceLib.REPMD(txt, 64, _text + 139632 /* "%f" */, 2, &mag_log, Arg(&_i1, 6), txt, 64);
+            Assign(txt, 64, __text + 139592 /* "DVNORM parallel %d, MAG_LOG %f" */, 30);
+            _SpiceLib.REPMI(txt, 64, __text + 139624 /* "%d" */, 2, &i, txt, 64);
+            _SpiceLib.REPMD(txt, 64, __text + 139632 /* "%f" */, 2, &mag_log, Arg(&__i1, 6), txt, 64);
 
             _TestUtil.TCASE(txt, 64);
 
@@ -360,14 +360,14 @@ public unsafe partial class TSpiceMain
 
             dvmag = _SpiceLib.DVNORM(s1);
 
-            _TestUtil._CHCKSD_core(txt, 64, &dvmag, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.VNORM(x1)), Arg(&_d2, tight), ok);
+            _TestUtil._CHCKSD_core(txt, 64, &dvmag, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.VNORM(x1)), Arg(&__d2, tight), ok);
 
             mag_log = _TestUtil.T_RANDD(&llim, &ulim, &seed1);
             mag = Math.Pow(10.0, mag_log);
 
-            Assign(txt, 64, _text + 139640 /* "DVNORM anti-parallel %d, MAG_LOG %f" */, 35);
-            _SpiceLib.REPMI(txt, 64, _text + 139624 /* "%d" */, 2, &i, txt, 64);
-            _SpiceLib.REPMD(txt, 64, _text + 139632 /* "%f" */, 2, &mag_log, Arg(&_i1, 6), txt, 64);
+            Assign(txt, 64, __text + 139640 /* "DVNORM anti-parallel %d, MAG_LOG %f" */, 35);
+            _SpiceLib.REPMI(txt, 64, __text + 139624 /* "%d" */, 2, &i, txt, 64);
+            _SpiceLib.REPMD(txt, 64, __text + 139632 /* "%f" */, 2, &mag_log, Arg(&__i1, 6), txt, 64);
 
             _TestUtil.TCASE(txt, 64);
 
@@ -380,14 +380,14 @@ public unsafe partial class TSpiceMain
 
             dvmag = _SpiceLib.DVNORM(s1);
 
-            _TestUtil._CHCKSD_core(txt, 64, &dvmag, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.VNORM(x1)), Arg(&_d2, tight), ok);
+            _TestUtil._CHCKSD_core(txt, 64, &dvmag, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.VNORM(x1)), Arg(&__d2, tight), ok);
 
             mag_log = _TestUtil.T_RANDD(&llim, &ulim, &seed1);
             mag = Math.Pow(10.0, mag_log);
 
-            Assign(txt, 64, _text + 139680 /* "DVNORM orthogonal %d, MAG_LOG %f" */, 32);
-            _SpiceLib.REPMI(txt, 64, _text + 139624 /* "%d" */, 2, &i, txt, 64);
-            _SpiceLib.REPMD(txt, 64, _text + 139632 /* "%f" */, 2, &mag_log, Arg(&_i1, 6), txt, 64);
+            Assign(txt, 64, __text + 139680 /* "DVNORM orthogonal %d, MAG_LOG %f" */, 32);
+            _SpiceLib.REPMI(txt, 64, __text + 139624 /* "%d" */, 2, &i, txt, 64);
+            _SpiceLib.REPMD(txt, 64, __text + 139632 /* "%f" */, 2, &mag_log, Arg(&__i1, 6), txt, 64);
 
             _TestUtil.TCASE(txt, 64);
 
@@ -405,7 +405,7 @@ public unsafe partial class TSpiceMain
 
             dvmag = _SpiceLib.DVNORM(s2);
 
-            _TestUtil._CHCKSD_core(txt, 64, &dvmag, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, tight), ok);
+            _TestUtil._CHCKSD_core(txt, 64, &dvmag, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, tight), ok);
         }
 
         _TestUtil.T_SUCCESS(ok);
@@ -416,14 +416,14 @@ public unsafe partial class TSpiceMain
     private void _F_DVOPS_scoped(int* ok)
     {
         // F_DVOPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DVOPS_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

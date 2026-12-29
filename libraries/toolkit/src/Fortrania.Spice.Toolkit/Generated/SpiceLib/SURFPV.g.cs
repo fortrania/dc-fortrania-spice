@@ -520,32 +520,32 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double margin = 10.0;
         double dsnum = 0;
-        byte* _locals = _region.Start + 2528;
+        byte* __locals = _region.Start + 2528;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        double* du = (double*)_locals;
-        double* dv = (double*)(_locals + 24);
+        double* du = (double*)__locals;
+        double* dv = (double*)(__locals + 24);
         double level = 0;
         double m = 0;
-        double* n = (double*)(_locals + 48);
+        double* n = (double*)(__locals + 48);
         double r = 0;
-        double* second = (double*)(_locals + 72);
-        double* stdhat = (double*)(_locals + 96);
-        double* third = (double*)(_locals + 144);
-        double* u = (double*)(_locals + 168);
+        double* second = (double*)(__locals + 72);
+        double* stdhat = (double*)(__locals + 96);
+        double* third = (double*)(__locals + 144);
+        double* u = (double*)(__locals + 168);
         double udn = 0;
-        double* v = (double*)(_locals + 192);
-        double* vmx = (double*)(_locals + 216);
-        double* x = (double*)(_locals + 240);
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* v = (double*)(__locals + 192);
+        double* vmx = (double*)(__locals + 216);
+        double* x = (double*)(__locals + 240);
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int found_value = *found;
 
@@ -558,7 +558,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 131880 /* "SURFPV" */, 6);
+        _CHKIN_core(__text + 131880 /* "SURFPV" */, 6);
 
         //
         // Determine the ellipsoid surface intercept point of the ray
@@ -576,7 +576,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED() || (!(found_value != 0)))
         {
-            _CHKOUT_core(_text + 131880 /* "SURFPV" */, 6);
+            _CHKOUT_core(__text + 131880 /* "SURFPV" */, 6);
             *found = found_value;
             return;
         }
@@ -635,13 +635,13 @@ public unsafe partial class SpiceLib
 
         if (level == 1.0)
         {
-            SETMSG(_text + 131888 /* "Ray's vertex (# # #) has level surface parameter #. Vertex must not be on the ellipsoid." */, 88);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &v[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &v[1]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &v[2]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &level);
-            SIGERR(_text + 131984 /* "SPICE(INVALIDVERTEX)" */, 20);
-            _CHKOUT_core(_text + 131880 /* "SURFPV" */, 6);
+            SETMSG(__text + 131888 /* "Ray's vertex (# # #) has level surface parameter #. Vertex must not be on the ellipsoid." */, 88);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &v[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &v[1]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &v[2]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &level);
+            SIGERR(__text + 131984 /* "SPICE(INVALIDVERTEX)" */, 20);
+            _CHKOUT_core(__text + 131880 /* "SURFPV" */, 6);
             *found = found_value;
             return;
         }
@@ -663,7 +663,7 @@ public unsafe partial class SpiceLib
             // is not defined. This means we can't "find" the state
             // of the intercept point.
             //
-            _CHKOUT_core(_text + 131880 /* "SURFPV" */, 6);
+            _CHKOUT_core(__text + 131880 /* "SURFPV" */, 6);
             *found = found_value;
             return;
         }
@@ -672,7 +672,7 @@ public unsafe partial class SpiceLib
         // Evaluate the second term of the equation for DX, but don't
         // divide by < U,N > just yet.
         //
-        VSCL(Arg(&_d1, VDOT(vmx, n)), du, second);
+        VSCL(Arg(&__d1, VDOT(vmx, n)), du, second);
 
         //
         //                                                     2
@@ -709,7 +709,7 @@ public unsafe partial class SpiceLib
         //
         if (m > (DPMAX() / margin) * (udn * udn))
         {
-            _CHKOUT_core(_text + 131880 /* "SURFPV" */, 6);
+            _CHKOUT_core(__text + 131880 /* "SURFPV" */, 6);
             *found = found_value;
             return;
         }
@@ -724,7 +724,7 @@ public unsafe partial class SpiceLib
         //
         r = 1.0 / udn;
 
-        VLCOM3(Arg(&_d1, 1.0), dv, Arg(&_d2, -r), second, Arg(&_d3, -(r * r)), third, &stx[3]);
+        VLCOM3(Arg(&__d1, 1.0), dv, Arg(&__d2, -r), second, Arg(&__d3, -(r * r)), third, &stx[3]);
 
         //
         // Since we could compute the velocity, we can assign the
@@ -734,7 +734,7 @@ public unsafe partial class SpiceLib
 
         found_value = 1;
 
-        _CHKOUT_core(_text + 131880 /* "SURFPV" */, 6);
+        _CHKOUT_core(__text + 131880 /* "SURFPV" */, 6);
         *found = found_value;
         return;
     }
@@ -743,14 +743,14 @@ public unsafe partial class SpiceLib
     private void _SURFPV_scoped(double* stvrtx, double* stdir, double* a, double* b, double* c, double* stx, int* found)
     {
         // SURFPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SURFPV_core(stvrtx, stdir, a, b, c, stx, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

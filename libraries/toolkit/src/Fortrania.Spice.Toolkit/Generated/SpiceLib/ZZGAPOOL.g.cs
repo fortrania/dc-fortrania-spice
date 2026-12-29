@@ -179,29 +179,29 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int loc = 0;
         int nfetch = 0;
         int node = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 201800 /* "ZZGAPOOL" */, 8);
+        CHKIN(__text + 201800 /* "ZZGAPOOL" */, 8);
 
         //
         // The output agent set is empty until we find any
         // agents.
         //
-        SCARDC(Arg(&_i1, 0), agtset, agtset_len);
+        SCARDC(Arg(&__i1, 0), agtset, agtset_len);
 
         //
         // Find the location of VARNAM in the set of watched
         // variables.
         //
-        loc = BSRCHC(varnam, varnam_len, Arg(&_i1, CARDC(wtvars, wtvars_len)), wtvars + 6 * wtvars_len, wtvars_len);
+        loc = BSRCHC(varnam, varnam_len, Arg(&__i1, CARDC(wtvars, wtvars_len)), wtvars + 6 * wtvars_len, wtvars_len);
 
         if (loc == 0)
         {
@@ -209,7 +209,7 @@ public unsafe partial class SpiceLib
             // This variable is not watched. The agent set is
             // empty.
             //
-            CHKOUT(_text + 201800 /* "ZZGAPOOL" */, 8);
+            CHKOUT(__text + 201800 /* "ZZGAPOOL" */, 8);
             return;
         }
 
@@ -229,9 +229,9 @@ public unsafe partial class SpiceLib
             node = LNKNXT(&node, wtpool);
         }
 
-        VALIDC(Arg(&_i1, SIZEC(agtset, agtset_len)), &nfetch, agtset, agtset_len);
+        VALIDC(Arg(&__i1, SIZEC(agtset, agtset_len)), &nfetch, agtset, agtset_len);
 
-        CHKOUT(_text + 201800 /* "ZZGAPOOL" */, 8);
+        CHKOUT(__text + 201800 /* "ZZGAPOOL" */, 8);
         return;
     }
 }

@@ -176,7 +176,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int maxln = 0;
         int nline = 0;
         int ncom = 0;
@@ -196,7 +196,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 37832 /* "LBGET_1" */, 7);
+            _SpiceLib.CHKIN(__text + 37832 /* "LBGET_1" */, 7);
         }
 
         //
@@ -217,7 +217,7 @@ public unsafe partial class Support
             CBGET_1(&ptrs[posptr + 5], &ptrs[posptr + 1 + 5], buffer, buffer_len, line, line_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 37832 /* "LBGET_1" */, 7);
+        _SpiceLib.CHKOUT(__text + 37832 /* "LBGET_1" */, 7);
         *found = found_value;
         return;
     }

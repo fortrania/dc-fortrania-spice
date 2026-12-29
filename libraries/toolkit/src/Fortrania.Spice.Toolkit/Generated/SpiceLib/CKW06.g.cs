@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKW06()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* pktszs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* pktszs = (int*)(__state + 0);
         pktszs[0] = 8;
         pktszs[1] = 4;
         pktszs[2] = 14;
         pktszs[3] = 7;
-        _state_CKW06 = _state;
-        return _state;
+        _state_CKW06 = __state;
+        return __state;
     }
 
     // $Procedure CKW06 ( CK, Write segment, type 6 )
@@ -775,7 +775,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ckmrsz = 340;
         const int maxrsz = 196;
         const int sidlen = 40;
@@ -790,29 +790,29 @@ public unsafe partial class SpiceLib
         const int dirsiz = 100;
         const int itrue = 1;
         const int ifalse = -1;
-        byte* _state = _state_CKW06;
-        if (_state == null)
+        byte* __state = _state_CKW06;
+        if (__state == null)
         {
-            _state = _load_CKW06();
+            __state = _load_CKW06();
         }
-        int* pktszs = (int*)(_state + 0);
-        byte* _locals = _region.Start;
+        int* pktszs = (int*)(__state + 0);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[176];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
-        double* prevq = (double*)(_locals + 56);
-        double* q = (double*)(_locals + 88);
-        double* qneg = (double*)(_locals + 120);
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
+        double* prevq = (double*)(__locals + 56);
+        double* q = (double*)(__locals + 88);
+        double* qneg = (double*)(__locals + 120);
         int addr = 0;
         int bepix = 0;
         int chrcod = 0;
         int eepix = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 152);
+        int* ic = (int*)(__locals + 152);
         int isel = 0;
         int j = 0;
         int k = 0;
@@ -827,9 +827,9 @@ public unsafe partial class SpiceLib
         int segend = 0;
         int subtyp = 0;
         int winsiz = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nmini_value = *nmini;
 
@@ -841,18 +841,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 15640 /* "CKW06" */, 5);
+        _CHKIN_core(__text + 15640 /* "CKW06" */, 5);
 
         //
         // Start with a parameter compatibility check.
         //
         if (ckmrsz < maxrsz)
         {
-            SETMSG(_text + 15648 /* "CK type 6 record size is #, but CKPFS record size is #.is #." */, 60);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxrsz));
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, ckmrsz));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            SETMSG(__text + 15648 /* "CK type 6 record size is #, but CKPFS record size is #.is #." */, 60);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxrsz));
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, ckmrsz));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -862,11 +862,11 @@ public unsafe partial class SpiceLib
         //
         if (*last < *first)
         {
-            SETMSG(_text + 15712 /* "Segment start time is #; stop time is #; bounds must be in nondecreasing order." */, 79);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            SIGERR(_text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            SETMSG(__text + 15712 /* "Segment start time is #; stop time is #; bounds must be in nondecreasing order." */, 79);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            SIGERR(__text + 15424 /* "SPICE(BADDESCRTIMES)" */, 20);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -877,10 +877,10 @@ public unsafe partial class SpiceLib
 
         if (refcod == 0)
         {
-            SETMSG(_text + 12448 /* "The reference frame # is not supported." */, 39);
-            _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-            SIGERR(_text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            SETMSG(__text + 12448 /* "The reference frame # is not supported." */, 39);
+            _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+            SIGERR(__text + 12488 /* "SPICE(INVALIDREFFRAME)" */, 22);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -889,9 +889,9 @@ public unsafe partial class SpiceLib
         //
         if (LASTNB(segid, segid_len) > sidlen)
         {
-            SETMSG(_text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
-            SIGERR(_text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            SETMSG(__text + 12568 /* "Segment identifier contains more than 40 characters." */, 52);
+            SIGERR(__text + 12624 /* "SPICE(SEGIDTOOLONG)" */, 19);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -899,16 +899,16 @@ public unsafe partial class SpiceLib
         // Now check that all the characters in the segment identifier
         // can be printed.
         //
-        int _last1 = LASTNB(segid, segid_len);
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = LASTNB(segid, segid_len);
+        for (i = 1; i <= __last1; i += 1)
         {
             chrcod = (int)(segid + i - 1)[0];
 
             if ((chrcod < fprint) || (chrcod > lprint))
             {
-                SETMSG(_text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
-                SIGERR(_text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 12512 /* "The segment identifier contains nonprintable characters" */, 55);
+                SIGERR(__text + 4752 /* "SPICE(NONPRINTABLECHARS)" */, 24);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
         }
@@ -918,11 +918,11 @@ public unsafe partial class SpiceLib
         //
         if (nmini_value < 1)
         {
-            SETMSG(_text + 15792 /* "Mini-segment count was #; this count must be positive." */, 54);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nmini);
+            SETMSG(__text + 15792 /* "Mini-segment count was #; this count must be positive." */, 54);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nmini);
             nmini_value = *nmini;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -932,19 +932,19 @@ public unsafe partial class SpiceLib
         //
         // Note that there are NMINI+1 bounds.
         //
-        int _last2 = nmini_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nmini_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             if (ivlbds[i - 1] >= ivlbds[i + 1 - 1])
             {
-                SETMSG(_text + 15848 /* "Mini-segment interval bounds at indices # and # are # and # respectively. The difference is #. The bounds are required to be strictly increasing." */, 145);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, i + 1));
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i + 1 - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, Arg(&_d1, ivlbds[i + 1 - 1] - ivlbds[i - 1]));
-                SIGERR(_text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 15848 /* "Mini-segment interval bounds at indices # and # are # and # respectively. The difference is #. The bounds are required to be strictly increasing." */, 145);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, i + 1));
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i + 1 - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, Arg(&__d1, ivlbds[i + 1 - 1] - ivlbds[i - 1]));
+                SIGERR(__text + 16000 /* "SPICE(BOUNDSOUTOFORDER)" */, 23);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
         }
@@ -955,13 +955,13 @@ public unsafe partial class SpiceLib
         //
         if ((*first < ivlbds[0]) || (*last > ivlbds[nmini_value + 1 - 1]))
         {
-            SETMSG(_text + 16024 /* "First mini-segment interval start time is #; segment start time is #; segment stop time is #; last mini-segment interval stop time is #. This sequence of times is required to be non-decreasing: segment coverage must be contained within the union of the mini-segment intervals." */, 276);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, first);
-            _ERRDP_core(_text + 992 /* "#" */, 1, last);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[nmini_value + 1 - 1]);
-            SIGERR(_text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            SETMSG(__text + 16024 /* "First mini-segment interval start time is #; segment start time is #; segment stop time is #; last mini-segment interval stop time is #. This sequence of times is required to be non-decreasing: segment coverage must be contained within the union of the mini-segment intervals." */, 276);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, first);
+            _ERRDP_core(__text + 992 /* "#" */, 1, last);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[nmini_value + 1 - 1]);
+            SIGERR(__text + 16304 /* "SPICE(COVERAGEGAP)" */, 18);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -981,8 +981,8 @@ public unsafe partial class SpiceLib
         bepix = 0;
         eepix = 0;
 
-        int _last3 = nmini_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = nmini_value;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // First, just make sure the packet count for the current
@@ -993,11 +993,11 @@ public unsafe partial class SpiceLib
             //
             if (npkts[i - 1] < 2)
             {
-                SETMSG(_text + 16328 /* "At least 2 packets are required for CK type 6. Number of packets supplied was # in mini-segment at index #." */, 107);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &npkts[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 14976 /* "SPICE(TOOFEWPACKETS)" */, 20);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 16328 /* "At least 2 packets are required for CK type 6. Number of packets supplied was # in mini-segment at index #." */, 107);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &npkts[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 14976 /* "SPICE(TOOFEWPACKETS)" */, 20);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
 
@@ -1010,11 +1010,11 @@ public unsafe partial class SpiceLib
 
             if ((subtyp < 0) || (subtyp > c06nst - 1))
             {
-                SETMSG(_text + 9808 /* "Unexpected CK type 6 subtype # found in mini-segment #." */, 55);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtyp);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 9808 /* "Unexpected CK type 6 subtype # found in mini-segment #." */, 55);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtyp);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
 
@@ -1034,11 +1034,11 @@ public unsafe partial class SpiceLib
             //
             if (rates[i - 1] <= 0.0)
             {
-                SETMSG(_text + 16440 /* "SCLK rate at index # was #; rate must be positive." */, 50);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &rates[i - 1]);
-                SIGERR(_text + 16496 /* "SPICE(INVALIDSCLKRATE)" */, 22);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 16440 /* "SCLK rate at index # was #; rate must be positive." */, 50);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &rates[i - 1]);
+                SIGERR(__text + 16496 /* "SPICE(INVALIDSCLKRATE)" */, 22);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
 
@@ -1054,12 +1054,12 @@ public unsafe partial class SpiceLib
             //
             if ((degres[i - 1] < 1) || (degres[i - 1] > maxdeg))
             {
-                SETMSG(_text + 16520 /* "The interpolating polynomials of mini-segment # have degree #; the valid degree range is [1, #]" */, 95);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &degres[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, maxdeg));
-                SIGERR(_text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 16520 /* "The interpolating polynomials of mini-segment # have degree #; the valid degree range is [1, #]" */, 95);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &degres[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, maxdeg));
+                SIGERR(__text + 4536 /* "SPICE(INVALIDDEGREE)" */, 20);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
 
@@ -1068,13 +1068,13 @@ public unsafe partial class SpiceLib
             //
             if (ODD(&winsiz))
             {
-                SETMSG(_text + 16616 /* "The interpolating polynomials of mini-segment # have window size # and degree # for CK type 6. The mini-segment subtype is #. The degree must be equivalent to 3 mod 4 for subtypes 0 or 2 (Hermite interpolation) and odd for subtypes 1 or 3 (Lagrange interpolation)." */, 264);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &winsiz);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &degres[i - 1]);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &subtps[i - 1]);
-                SIGERR(_text + 16888 /* "SPICE(BADWINDOWSIZE)" */, 20);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 16616 /* "The interpolating polynomials of mini-segment # have window size # and degree # for CK type 6. The mini-segment subtype is #. The degree must be equivalent to 3 mod 4 for subtypes 0 or 2 (Hermite interpolation) and odd for subtypes 1 or 3 (Lagrange interpolation)." */, 264);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &winsiz);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &degres[i - 1]);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &subtps[i - 1]);
+                SIGERR(__text + 16888 /* "SPICE(BADWINDOWSIZE)" */, 20);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
 
@@ -1089,21 +1089,21 @@ public unsafe partial class SpiceLib
             bepix = eepix + 1;
             eepix = bepix - 1 + npkts[i - 1];
 
-            int _last4 = npkts[i - 1] - 1;
-            for (j = 1; j <= _last4; j += 1)
+            int __last4 = npkts[i - 1] - 1;
+            for (j = 1; j <= __last4; j += 1)
             {
                 k = bepix + j - 1;
 
                 if (sclkdp[k - 1] >= sclkdp[k + 1 - 1])
                 {
-                    SETMSG(_text + 16912 /* "In mini-segment #, epoch # having mini-segment-relative index # and array-relative index # is greater than or equal to its successor #." */, 135);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[k - 1]);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &k);
-                    _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[k + 1 - 1]);
-                    SIGERR(_text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
-                    _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                    SETMSG(__text + 16912 /* "In mini-segment #, epoch # having mini-segment-relative index # and array-relative index # is greater than or equal to its successor #." */, 135);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[k - 1]);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &k);
+                    _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[k + 1 - 1]);
+                    SIGERR(__text + 12792 /* "SPICE(TIMESOUTOFORDER)" */, 22);
+                    _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                     return;
                 }
             }
@@ -1116,22 +1116,22 @@ public unsafe partial class SpiceLib
             //
             if (sclkdp[bepix - 1] > ivlbds[i - 1])
             {
-                SETMSG(_text + 17048 /* "Mini-segment interval # start time # precedes mini-segment's first epoch #." */, 75);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[bepix - 1]);
-                SIGERR(_text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 17048 /* "Mini-segment interval # start time # precedes mini-segment's first epoch #." */, 75);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[bepix - 1]);
+                SIGERR(__text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
             else if (sclkdp[eepix - 1] < ivlbds[i - 1])
             {
-                SETMSG(_text + 17152 /* "Mini-segment interval # start time # follows mini-segment's last epoch #." */, 73);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &ivlbds[i - 1]);
-                _ERRDP_core(_text + 992 /* "#" */, 1, &sclkdp[eepix - 1]);
-                SIGERR(_text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                SETMSG(__text + 17152 /* "Mini-segment interval # start time # follows mini-segment's last epoch #." */, 73);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &ivlbds[i - 1]);
+                _ERRDP_core(__text + 992 /* "#" */, 1, &sclkdp[eepix - 1]);
+                SIGERR(__text + 17128 /* "SPICE(BOUNDSDISAGREE)" */, 21);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
 
@@ -1142,8 +1142,8 @@ public unsafe partial class SpiceLib
             // For the Hermite subtypes, make sure quaternions are suitable
             // for interpolation.
             //
-            int _last5 = npkts[i - 1];
-            for (j = 1; j <= _last5; j += 1)
+            int __last5 = npkts[i - 1];
+            for (j = 1; j <= __last5; j += 1)
             {
                 //
                 // We have to address the quaternion explicitly, since the
@@ -1151,13 +1151,13 @@ public unsafe partial class SpiceLib
                 //
                 addr = pktbeg + (pktsiz * (j - 1)) - 1 + qidx;
 
-                if (VZEROG(&packts[addr - 1], Arg(&_i1, 4)))
+                if (VZEROG(&packts[addr - 1], Arg(&__i1, 4)))
                 {
-                    SETMSG(_text + 17232 /* "The quaternion in packet # within mini-segment # has magnitude zero." */, 68);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                    _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                    SIGERR(_text + 12864 /* "SPICE(ZEROQUATERNION)" */, 21);
-                    _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                    SETMSG(__text + 17232 /* "The quaternion in packet # within mini-segment # has magnitude zero." */, 68);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                    _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                    SIGERR(__text + 12864 /* "SPICE(ZEROQUATERNION)" */, 21);
+                    _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                     return;
                 }
 
@@ -1174,18 +1174,18 @@ public unsafe partial class SpiceLib
                     // and its predecessor vs the distance between the
                     // negative of the current quaternion and its predecessor.
                     //
-                    MOVED(&packts[addr - 1], Arg(&_i1, 4), q);
-                    MOVED(&packts[addr - pktsiz - 1], Arg(&_i1, 4), prevq);
-                    VMINUG(q, Arg(&_i1, 4), qneg);
+                    MOVED(&packts[addr - 1], Arg(&__i1, 4), q);
+                    MOVED(&packts[addr - pktsiz - 1], Arg(&__i1, 4), prevq);
+                    VMINUG(q, Arg(&__i1, 4), qneg);
 
-                    if (VDISTG(prevq, qneg, Arg(&_i1, 4)) < VDISTG(prevq, q, Arg(&_i2, 4)))
+                    if (VDISTG(prevq, qneg, Arg(&__i1, 4)) < VDISTG(prevq, q, Arg(&__i2, 4)))
                     {
-                        SETMSG(_text + 17304 /* "The quaternion in packet # within mini-segment # is farther than its negative from its predecessor at index #. This makes the quaternion sequence unsuitable for Hermite interpolation. The quaternions, and if applicable, their derivatives, must be adjusted before they are passed to this routine." */, 295);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &j);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, j - 1));
-                        SIGERR(_text + 8976 /* "SPICE(BADQUATSIGN)" */, 18);
-                        _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                        SETMSG(__text + 17304 /* "The quaternion in packet # within mini-segment # is farther than its negative from its predecessor at index #. This makes the quaternion sequence unsuitable for Hermite interpolation. The quaternions, and if applicable, their derivatives, must be adjusted before they are passed to this routine." */, 295);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &j);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, j - 1));
+                        SIGERR(__text + 8976 /* "SPICE(BADQUATSIGN)" */, 18);
+                        _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                         return;
                     }
                 }
@@ -1301,7 +1301,7 @@ public unsafe partial class SpiceLib
         dc[0] = *first;
         dc[1] = *last;
 
-        _DAFPS_core(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
+        _DAFPS_core(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, descr);
 
         //
         // Begin a new segment.
@@ -1310,7 +1310,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+            _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
             return;
         }
 
@@ -1327,8 +1327,8 @@ public unsafe partial class SpiceLib
         //
         // Write data for each mini-segment to the file.
         //
-        int _last6 = nmini_value;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = nmini_value;
+        for (i = 1; i <= __last6; i += 1)
         {
             //
             // Set the packet size, which is a function of the subtype.
@@ -1381,26 +1381,26 @@ public unsafe partial class SpiceLib
             //
             // Write the epoch directories to the segment.
             //
-            int _last7 = ndir;
-            for (j = 1; j <= _last7; j += 1)
+            int __last7 = ndir;
+            for (j = 1; j <= __last7; j += 1)
             {
                 k = bepix - 1 + (j * dirsiz);
 
-                DAFADA(&sclkdp[k - 1], Arg(&_i1, 1));
+                DAFADA(&sclkdp[k - 1], Arg(&__i1, 1));
             }
 
             //
             // Write the mini-segment's SCLK rate, subtype, window size, and
             // packet count to the segment.
             //
-            DAFADA(&rates[i - 1], Arg(&_i1, 1));
-            DAFADA(Arg(&_d1, (double)subtps[i - 1]), Arg(&_i1, 1));
-            DAFADA(Arg(&_d1, (double)winsiz), Arg(&_i1, 1));
-            DAFADA(Arg(&_d1, (double)npkts[i - 1]), Arg(&_i1, 1));
+            DAFADA(&rates[i - 1], Arg(&__i1, 1));
+            DAFADA(Arg(&__d1, (double)subtps[i - 1]), Arg(&__i1, 1));
+            DAFADA(Arg(&__d1, (double)winsiz), Arg(&__i1, 1));
+            DAFADA(Arg(&__d1, (double)npkts[i - 1]), Arg(&__i1, 1));
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+                _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
                 return;
             }
         }
@@ -1410,7 +1410,7 @@ public unsafe partial class SpiceLib
         //
         // Next write the mini-segment interval bounds.
         //
-        DAFADA(ivlbds, Arg(&_i1, nmini_value + 1));
+        DAFADA(ivlbds, Arg(&__i1, nmini_value + 1));
 
         //
         // Create and write directories for the interval
@@ -1421,10 +1421,10 @@ public unsafe partial class SpiceLib
         //
         ndir = nmini_value / dirsiz;
 
-        int _last8 = ndir;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = ndir;
+        for (i = 1; i <= __last8; i += 1)
         {
-            DAFADA(&ivlbds[dirsiz * i - 1], Arg(&_i1, 1));
+            DAFADA(&ivlbds[dirsiz * i - 1], Arg(&__i1, 1));
         }
 
         //
@@ -1438,8 +1438,8 @@ public unsafe partial class SpiceLib
         //
         segend = 0;
 
-        int _last9 = nmini_value;
-        for (i = 1; i <= _last9; i += 1)
+        int __last9 = nmini_value;
+        for (i = 1; i <= __last9; i += 1)
         {
             //
             // Set the packet size, which is a function of the subtype. Also
@@ -1474,14 +1474,14 @@ public unsafe partial class SpiceLib
             // After the loop terminates, the final end pointer, incremented
             // by 1, will be written.
             //
-            DAFADA(Arg(&_d1, (double)segbeg), Arg(&_i1, 1));
+            DAFADA(Arg(&__d1, (double)segbeg), Arg(&__i1, 1));
         }
 
         //
         // Write the last mini-segment end pointer, incremented by one.
         // SEGEND was computed on the last iteration of the above loop.
         //
-        DAFADA(Arg(&_d1, (double)(segend + 1)), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)(segend + 1)), Arg(&__i1, 1));
 
         //
         // Write out the interval selection flag. The input
@@ -1496,19 +1496,19 @@ public unsafe partial class SpiceLib
             isel = ifalse;
         }
 
-        DAFADA(Arg(&_d1, (double)isel), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)isel), Arg(&__i1, 1));
 
         //
         // Write the mini-segment/mini-segment interval count.
         //
-        DAFADA(Arg(&_d1, (double)nmini_value), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)nmini_value), Arg(&__i1, 1));
 
         //
         // End the segment.
         //
         DAFENA();
 
-        _CHKOUT_core(_text + 15640 /* "CKW06" */, 5);
+        _CHKOUT_core(__text + 15640 /* "CKW06" */, 5);
         return;
     }
 
@@ -1516,14 +1516,14 @@ public unsafe partial class SpiceLib
     private void _CKW06_scoped(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nmini, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
         // CKW06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKW06_core(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nmini, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

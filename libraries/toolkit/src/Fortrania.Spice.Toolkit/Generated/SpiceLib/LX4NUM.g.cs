@@ -197,7 +197,7 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int f = 0;
         int i = 0;
         int l = 0;
@@ -240,7 +240,7 @@ public unsafe partial class SpiceLib
             //
             // See if we have an exponent.
             //
-            if (i == (int)(_text + 53384 /* "e" */)[0] || i == (int)(_text + 53392 /* "E" */)[0] || i == (int)(_text + 53376 /* "D" */)[0] || i == (int)(_text + 53368 /* "d" */)[0])
+            if (i == (int)(__text + 53384 /* "e" */)[0] || i == (int)(__text + 53392 /* "E" */)[0] || i == (int)(__text + 53376 /* "D" */)[0] || i == (int)(__text + 53368 /* "d" */)[0])
             {
                 //
                 // Starting after the exponent character see

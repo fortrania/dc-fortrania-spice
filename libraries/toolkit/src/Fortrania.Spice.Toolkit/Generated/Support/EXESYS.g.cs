@@ -338,7 +338,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int status = 0;
 
         //
@@ -350,7 +350,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 34368 /* "EXESYS" */, 6);
+            _SpiceLib.CHKIN(__text + 34368 /* "EXESYS" */, 6);
         }
 
         _context.RunCommand(cmd, _SpiceLib.RTRIM(cmd, cmd_len), &status);
@@ -360,15 +360,15 @@ public unsafe partial class Support
             //
             // Uh, we've got a problem.
             //
-            _SpiceLib.SETMSG(_text + 34376 /* "The \"system\" call returned code # in response to command #." */, 59);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, &status);
-            _SpiceLib.ERRCH(_text + 112 /* "#" */, 1, cmd, cmd_len);
-            _SpiceLib.SIGERR(_text + 34440 /* "SPICE(SYSTEMCALLFAILED)" */, 23);
-            _SpiceLib.CHKOUT(_text + 34368 /* "EXESYS" */, 6);
+            _SpiceLib.SETMSG(__text + 34376 /* "The \"system\" call returned code # in response to command #." */, 59);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, &status);
+            _SpiceLib.ERRCH(__text + 112 /* "#" */, 1, cmd, cmd_len);
+            _SpiceLib.SIGERR(__text + 34440 /* "SPICE(SYSTEMCALLFAILED)" */, 23);
+            _SpiceLib.CHKOUT(__text + 34368 /* "EXESYS" */, 6);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 34368 /* "EXESYS" */, 6);
+        _SpiceLib.CHKOUT(__text + 34368 /* "EXESYS" */, 6);
         return;
     }
 }

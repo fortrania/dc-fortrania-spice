@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PRDFRM()
     {
-        byte* _state = _stateMemory.Allocate(25136);
-        _state_F_PRDFRM = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(25136);
+        _state_F_PRDFRM = __state;
+        return __state;
     }
 
     // $Procedure F_PRDFRM ( Product frame tests )
@@ -172,38 +172,38 @@ public unsafe partial class TSpiceMain
         // Saved values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_PRDFRM;
-        if (_state == null)
+        byte* __state = _state_F_PRDFRM;
+        if (__state == null)
         {
-            _state = _load_F_PRDFRM();
+            __state = _load_F_PRDFRM();
         }
-        byte* txtbuf = _state + 0;
-        double* et = (double*)(_state + 24000);
-        double* et0 = (double*)(_state + 24008);
-        double* et1 = (double*)(_state + 24016);
-        double* idnt33 = (double*)(_state + 24024);
-        double* idnt66 = (double*)(_state + 24096);
-        double* rmat = (double*)(_state + 24384);
-        double* step = (double*)(_state + 24456);
-        double* tol = (double*)(_state + 24464);
-        double* xform = (double*)(_state + 24472);
-        double* xrmat = (double*)(_state + 24760);
-        double* xxform = (double*)(_state + 24832);
-        int* handle = (int*)(_state + 25120);
-        int* i = (int*)(_state + 25124);
-        int* n = (int*)(_state + 25128);
-        int* nlines = (int*)(_state + 25132);
-        byte* _locals = _region.Start + 1024;
+        byte* txtbuf = __state + 0;
+        double* et = (double*)(__state + 24000);
+        double* et0 = (double*)(__state + 24008);
+        double* et1 = (double*)(__state + 24016);
+        double* idnt33 = (double*)(__state + 24024);
+        double* idnt66 = (double*)(__state + 24096);
+        double* rmat = (double*)(__state + 24384);
+        double* step = (double*)(__state + 24456);
+        double* tol = (double*)(__state + 24464);
+        double* xform = (double*)(__state + 24472);
+        double* xrmat = (double*)(__state + 24760);
+        double* xxform = (double*)(__state + 24832);
+        int* handle = (int*)(__state + 25120);
+        int* i = (int*)(__state + 25124);
+        int* n = (int*)(__state + 25128);
+        int* nlines = (int*)(__state + 25132);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double et0_value = *et0;
         double step_value = *step;
@@ -214,7 +214,7 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TOPEN(_text + 290056 /* "F_PRDFRM" */, 8);
+        _TestUtil.TOPEN(__text + 290056 /* "F_PRDFRM" */, 8);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -230,7 +230,7 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 290072 /* "Setup: create and load CK0, SCLK0, FK0, PCK0, SPK0, and LSK file." */, 65);
+        _TestUtil.TCASE(__text + 290072 /* "Setup: create and load CK0, SCLK0, FK0, PCK0, SPK0, and LSK file." */, 65);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -309,132 +309,132 @@ public unsafe partial class TSpiceMain
         //
         //
         //
-        Assign(txtbuf, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(txtbuf + 1 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 2 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 3 * 80, 80, _text + 290144 /* "      FRAME_SINGLETON_PRODUCT     =  1400000" */, 44);
-        Assign(txtbuf + 4 * 80, 80, _text + 290192 /* "      FRAME_1400000_NAME          = 'SINGLETON_PRODUCT'" */, 55);
-        Assign(txtbuf + 5 * 80, 80, _text + 290248 /* "      FRAME_1400000_CLASS         =  5" */, 38);
-        Assign(txtbuf + 6 * 80, 80, _text + 290288 /* "      FRAME_1400000_CLASS_ID      =  1400000" */, 44);
-        Assign(txtbuf + 7 * 80, 80, _text + 290336 /* "      FRAME_1400000_CENTER        =  499" */, 40);
-        Assign(txtbuf + 8 * 80, 80, _text + 290384 /* "      FRAME_1400000_RELATIVE      = 'J2000'" */, 43);
-        Assign(txtbuf + 9 * 80, 80, _text + 290432 /* "      FRAME_1400000_DEF_STYLE     = 'PARAMETERIZED'" */, 51);
-        Assign(txtbuf + 10 * 80, 80, _text + 290488 /* "      FRAME_1400000_FAMILY        = 'PRODUCT'" */, 45);
-        Assign(txtbuf + 11 * 80, 80, _text + 290536 /* "      FRAME_1400000_FROM_FRAMES   = 'IAU_EARTH'" */, 47);
-        Assign(txtbuf + 12 * 80, 80, _text + 290584 /* "      FRAME_1400000_TO_FRAMES     = 'IAU_JUPITER'" */, 49);
-        Assign(txtbuf + 13 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 14 * 80, 80, _text + 290640 /* "      FRAME_IAU_MARS_PRODUCT      =  1400499" */, 44);
-        Assign(txtbuf + 15 * 80, 80, _text + 290688 /* "      FRAME_1400499_NAME          = 'IAU_MARS_PRODUCT'" */, 54);
-        Assign(txtbuf + 16 * 80, 80, _text + 290744 /* "      FRAME_1400499_CLASS         =  5" */, 38);
-        Assign(txtbuf + 17 * 80, 80, _text + 290784 /* "      FRAME_1400499_CLASS_ID      =  1400499" */, 44);
-        Assign(txtbuf + 18 * 80, 80, _text + 290832 /* "      FRAME_1400499_CENTER        =  499" */, 40);
-        Assign(txtbuf + 19 * 80, 80, _text + 290880 /* "      FRAME_1400499_RELATIVE      = 'J2000'" */, 43);
-        Assign(txtbuf + 20 * 80, 80, _text + 290928 /* "      FRAME_1400499_DEF_STYLE     = 'PARAMETERIZED'" */, 51);
-        Assign(txtbuf + 21 * 80, 80, _text + 290984 /* "      FRAME_1400499_FAMILY        = 'PRODUCT'" */, 45);
-        Assign(txtbuf + 22 * 80, 80, _text + 291032 /* "      FRAME_1400499_FROM_FRAMES   = ( 'IAU_EARTH'" */, 49);
-        Assign(txtbuf + 23 * 80, 80, _text + 291088 /* "                                      'IAU_JUPITER'" */, 51);
-        Assign(txtbuf + 24 * 80, 80, _text + 291144 /* "                                      'J2000' )" */, 47);
-        Assign(txtbuf + 25 * 80, 80, _text + 291192 /* "      FRAME_1400499_TO_FRAMES     = ( 'IAU_MARS'" */, 48);
-        Assign(txtbuf + 26 * 80, 80, _text + 291248 /* "                                      'IAU_EARTH'" */, 49);
-        Assign(txtbuf + 27 * 80, 80, _text + 291304 /* "                                      'IAU_JUPITER')" */, 52);
-        Assign(txtbuf + 28 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 29 * 80, 80, _text + 291360 /* "      FRAME_MARS_EQUATOR_SOLAR_PROD   =  1400001" */, 48);
-        Assign(txtbuf + 30 * 80, 80, _text + 291416 /* "      FRAME_1400001_NAME              =  'MARS_EQUATOR_SOLAR_PROD'" */, 66);
-        Assign(txtbuf + 31 * 80, 80, _text + 291488 /* "      FRAME_1400001_CLASS             =  5" */, 42);
-        Assign(txtbuf + 32 * 80, 80, _text + 291536 /* "      FRAME_1400001_CLASS_ID          =  1400001" */, 48);
-        Assign(txtbuf + 33 * 80, 80, _text + 291592 /* "      FRAME_1400001_CENTER            =  'EARTH'" */, 48);
-        Assign(txtbuf + 34 * 80, 80, _text + 291648 /* "      FRAME_1400001_RELATIVE          =  'J2000'" */, 48);
-        Assign(txtbuf + 35 * 80, 80, _text + 291704 /* "      FRAME_1400001_DEF_STYLE         =  'PARAMETERIZED'" */, 56);
-        Assign(txtbuf + 36 * 80, 80, _text + 291768 /* "      FRAME_1400001_FAMILY            =  'TWO-VECTOR'" */, 53);
-        Assign(txtbuf + 37 * 80, 80, _text + 291824 /* "      FRAME_1400001_PRI_AXIS          =  'Z'" */, 44);
-        Assign(txtbuf + 38 * 80, 80, _text + 291872 /* "      FRAME_1400001_PRI_VECTOR_DEF    =  'CONSTANT'" */, 51);
-        Assign(txtbuf + 39 * 80, 80, _text + 291928 /* "      FRAME_1400001_PRI_FRAME         =  'IAU_MARS_PRODUCT'" */, 59);
-        Assign(txtbuf + 40 * 80, 80, _text + 291992 /* "      FRAME_1400001_PRI_SPEC          =  'RECTANGULAR'" */, 54);
-        Assign(txtbuf + 41 * 80, 80, _text + 292048 /* "      FRAME_1400001_PRI_VECTOR        =  ( 0.0 0.0 1.0 )" */, 56);
-        Assign(txtbuf + 42 * 80, 80, _text + 292112 /* "      FRAME_1400001_SEC_AXIS          =  'Y'" */, 44);
-        Assign(txtbuf + 43 * 80, 80, _text + 292160 /* "      FRAME_1400001_SEC_VECTOR_DEF    =  'OBSERVER_TARGET_VELOCITY'" */, 67);
-        Assign(txtbuf + 44 * 80, 80, _text + 292232 /* "      FRAME_1400001_SEC_OBSERVER      =  'MARS'" */, 47);
-        Assign(txtbuf + 45 * 80, 80, _text + 292280 /* "      FRAME_1400001_SEC_TARGET        =  'SUN'" */, 46);
-        Assign(txtbuf + 46 * 80, 80, _text + 292328 /* "      FRAME_1400001_SEC_ABCORR        =  'NONE'" */, 47);
-        Assign(txtbuf + 47 * 80, 80, _text + 292376 /* "      FRAME_1400001_SEC_FRAME         =  'J2000'" */, 48);
-        Assign(txtbuf + 48 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 49 * 80, 80, _text + 292432 /* "      FRAME_MARS_EQUATOR_SOLAR        =  1400002" */, 48);
-        Assign(txtbuf + 50 * 80, 80, _text + 292488 /* "      FRAME_1400002_NAME              =  'MARS_EQUATOR_SOLAR'" */, 61);
-        Assign(txtbuf + 51 * 80, 80, _text + 292552 /* "      FRAME_1400002_CLASS             =  5" */, 42);
-        Assign(txtbuf + 52 * 80, 80, _text + 292600 /* "      FRAME_1400002_CLASS_ID          =  1400002" */, 48);
-        Assign(txtbuf + 53 * 80, 80, _text + 292656 /* "      FRAME_1400002_CENTER            =  'EARTH'" */, 48);
-        Assign(txtbuf + 54 * 80, 80, _text + 292712 /* "      FRAME_1400002_RELATIVE          =  'J2000'" */, 48);
-        Assign(txtbuf + 55 * 80, 80, _text + 292768 /* "      FRAME_1400002_DEF_STYLE         =  'PARAMETERIZED'" */, 56);
-        Assign(txtbuf + 56 * 80, 80, _text + 292832 /* "      FRAME_1400002_FAMILY            =  'TWO-VECTOR'" */, 53);
-        Assign(txtbuf + 57 * 80, 80, _text + 292888 /* "      FRAME_1400002_PRI_AXIS          =  'Z'" */, 44);
-        Assign(txtbuf + 58 * 80, 80, _text + 292936 /* "      FRAME_1400002_PRI_VECTOR_DEF    =  'CONSTANT'" */, 51);
-        Assign(txtbuf + 59 * 80, 80, _text + 292992 /* "      FRAME_1400002_PRI_FRAME         =  'IAU_MARS'" */, 51);
-        Assign(txtbuf + 60 * 80, 80, _text + 293048 /* "      FRAME_1400002_PRI_SPEC          =  'RECTANGULAR'" */, 54);
-        Assign(txtbuf + 61 * 80, 80, _text + 293104 /* "      FRAME_1400002_PRI_VECTOR        =  ( 0.0 0.0 1.0 )" */, 56);
-        Assign(txtbuf + 62 * 80, 80, _text + 293168 /* "      FRAME_1400002_SEC_AXIS          =  'Y'" */, 44);
-        Assign(txtbuf + 63 * 80, 80, _text + 293216 /* "      FRAME_1400002_SEC_VECTOR_DEF    =  'OBSERVER_TARGET_VELOCITY'" */, 67);
-        Assign(txtbuf + 64 * 80, 80, _text + 293288 /* "      FRAME_1400002_SEC_OBSERVER      =  'MARS'" */, 47);
-        Assign(txtbuf + 65 * 80, 80, _text + 293336 /* "      FRAME_1400002_SEC_TARGET        =  'SUN'" */, 46);
-        Assign(txtbuf + 66 * 80, 80, _text + 293384 /* "      FRAME_1400002_SEC_ABCORR        =  'NONE'" */, 47);
-        Assign(txtbuf + 67 * 80, 80, _text + 293432 /* "      FRAME_1400002_SEC_FRAME         =  'J2000'" */, 48);
-        Assign(txtbuf + 68 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 69 * 80, 80, _TestUtil.BEGTXT(_s1, 10), 10);
-        Assign(txtbuf + 70 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(txtbuf, 80, _TestUtil.BEGDAT(__s1, 10), 10);
+        Assign(txtbuf + 1 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(txtbuf + 2 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(txtbuf + 3 * 80, 80, __text + 290144 /* "      FRAME_SINGLETON_PRODUCT     =  1400000" */, 44);
+        Assign(txtbuf + 4 * 80, 80, __text + 290192 /* "      FRAME_1400000_NAME          = 'SINGLETON_PRODUCT'" */, 55);
+        Assign(txtbuf + 5 * 80, 80, __text + 290248 /* "      FRAME_1400000_CLASS         =  5" */, 38);
+        Assign(txtbuf + 6 * 80, 80, __text + 290288 /* "      FRAME_1400000_CLASS_ID      =  1400000" */, 44);
+        Assign(txtbuf + 7 * 80, 80, __text + 290336 /* "      FRAME_1400000_CENTER        =  499" */, 40);
+        Assign(txtbuf + 8 * 80, 80, __text + 290384 /* "      FRAME_1400000_RELATIVE      = 'J2000'" */, 43);
+        Assign(txtbuf + 9 * 80, 80, __text + 290432 /* "      FRAME_1400000_DEF_STYLE     = 'PARAMETERIZED'" */, 51);
+        Assign(txtbuf + 10 * 80, 80, __text + 290488 /* "      FRAME_1400000_FAMILY        = 'PRODUCT'" */, 45);
+        Assign(txtbuf + 11 * 80, 80, __text + 290536 /* "      FRAME_1400000_FROM_FRAMES   = 'IAU_EARTH'" */, 47);
+        Assign(txtbuf + 12 * 80, 80, __text + 290584 /* "      FRAME_1400000_TO_FRAMES     = 'IAU_JUPITER'" */, 49);
+        Assign(txtbuf + 13 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(txtbuf + 14 * 80, 80, __text + 290640 /* "      FRAME_IAU_MARS_PRODUCT      =  1400499" */, 44);
+        Assign(txtbuf + 15 * 80, 80, __text + 290688 /* "      FRAME_1400499_NAME          = 'IAU_MARS_PRODUCT'" */, 54);
+        Assign(txtbuf + 16 * 80, 80, __text + 290744 /* "      FRAME_1400499_CLASS         =  5" */, 38);
+        Assign(txtbuf + 17 * 80, 80, __text + 290784 /* "      FRAME_1400499_CLASS_ID      =  1400499" */, 44);
+        Assign(txtbuf + 18 * 80, 80, __text + 290832 /* "      FRAME_1400499_CENTER        =  499" */, 40);
+        Assign(txtbuf + 19 * 80, 80, __text + 290880 /* "      FRAME_1400499_RELATIVE      = 'J2000'" */, 43);
+        Assign(txtbuf + 20 * 80, 80, __text + 290928 /* "      FRAME_1400499_DEF_STYLE     = 'PARAMETERIZED'" */, 51);
+        Assign(txtbuf + 21 * 80, 80, __text + 290984 /* "      FRAME_1400499_FAMILY        = 'PRODUCT'" */, 45);
+        Assign(txtbuf + 22 * 80, 80, __text + 291032 /* "      FRAME_1400499_FROM_FRAMES   = ( 'IAU_EARTH'" */, 49);
+        Assign(txtbuf + 23 * 80, 80, __text + 291088 /* "                                      'IAU_JUPITER'" */, 51);
+        Assign(txtbuf + 24 * 80, 80, __text + 291144 /* "                                      'J2000' )" */, 47);
+        Assign(txtbuf + 25 * 80, 80, __text + 291192 /* "      FRAME_1400499_TO_FRAMES     = ( 'IAU_MARS'" */, 48);
+        Assign(txtbuf + 26 * 80, 80, __text + 291248 /* "                                      'IAU_EARTH'" */, 49);
+        Assign(txtbuf + 27 * 80, 80, __text + 291304 /* "                                      'IAU_JUPITER')" */, 52);
+        Assign(txtbuf + 28 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(txtbuf + 29 * 80, 80, __text + 291360 /* "      FRAME_MARS_EQUATOR_SOLAR_PROD   =  1400001" */, 48);
+        Assign(txtbuf + 30 * 80, 80, __text + 291416 /* "      FRAME_1400001_NAME              =  'MARS_EQUATOR_SOLAR_PROD'" */, 66);
+        Assign(txtbuf + 31 * 80, 80, __text + 291488 /* "      FRAME_1400001_CLASS             =  5" */, 42);
+        Assign(txtbuf + 32 * 80, 80, __text + 291536 /* "      FRAME_1400001_CLASS_ID          =  1400001" */, 48);
+        Assign(txtbuf + 33 * 80, 80, __text + 291592 /* "      FRAME_1400001_CENTER            =  'EARTH'" */, 48);
+        Assign(txtbuf + 34 * 80, 80, __text + 291648 /* "      FRAME_1400001_RELATIVE          =  'J2000'" */, 48);
+        Assign(txtbuf + 35 * 80, 80, __text + 291704 /* "      FRAME_1400001_DEF_STYLE         =  'PARAMETERIZED'" */, 56);
+        Assign(txtbuf + 36 * 80, 80, __text + 291768 /* "      FRAME_1400001_FAMILY            =  'TWO-VECTOR'" */, 53);
+        Assign(txtbuf + 37 * 80, 80, __text + 291824 /* "      FRAME_1400001_PRI_AXIS          =  'Z'" */, 44);
+        Assign(txtbuf + 38 * 80, 80, __text + 291872 /* "      FRAME_1400001_PRI_VECTOR_DEF    =  'CONSTANT'" */, 51);
+        Assign(txtbuf + 39 * 80, 80, __text + 291928 /* "      FRAME_1400001_PRI_FRAME         =  'IAU_MARS_PRODUCT'" */, 59);
+        Assign(txtbuf + 40 * 80, 80, __text + 291992 /* "      FRAME_1400001_PRI_SPEC          =  'RECTANGULAR'" */, 54);
+        Assign(txtbuf + 41 * 80, 80, __text + 292048 /* "      FRAME_1400001_PRI_VECTOR        =  ( 0.0 0.0 1.0 )" */, 56);
+        Assign(txtbuf + 42 * 80, 80, __text + 292112 /* "      FRAME_1400001_SEC_AXIS          =  'Y'" */, 44);
+        Assign(txtbuf + 43 * 80, 80, __text + 292160 /* "      FRAME_1400001_SEC_VECTOR_DEF    =  'OBSERVER_TARGET_VELOCITY'" */, 67);
+        Assign(txtbuf + 44 * 80, 80, __text + 292232 /* "      FRAME_1400001_SEC_OBSERVER      =  'MARS'" */, 47);
+        Assign(txtbuf + 45 * 80, 80, __text + 292280 /* "      FRAME_1400001_SEC_TARGET        =  'SUN'" */, 46);
+        Assign(txtbuf + 46 * 80, 80, __text + 292328 /* "      FRAME_1400001_SEC_ABCORR        =  'NONE'" */, 47);
+        Assign(txtbuf + 47 * 80, 80, __text + 292376 /* "      FRAME_1400001_SEC_FRAME         =  'J2000'" */, 48);
+        Assign(txtbuf + 48 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(txtbuf + 49 * 80, 80, __text + 292432 /* "      FRAME_MARS_EQUATOR_SOLAR        =  1400002" */, 48);
+        Assign(txtbuf + 50 * 80, 80, __text + 292488 /* "      FRAME_1400002_NAME              =  'MARS_EQUATOR_SOLAR'" */, 61);
+        Assign(txtbuf + 51 * 80, 80, __text + 292552 /* "      FRAME_1400002_CLASS             =  5" */, 42);
+        Assign(txtbuf + 52 * 80, 80, __text + 292600 /* "      FRAME_1400002_CLASS_ID          =  1400002" */, 48);
+        Assign(txtbuf + 53 * 80, 80, __text + 292656 /* "      FRAME_1400002_CENTER            =  'EARTH'" */, 48);
+        Assign(txtbuf + 54 * 80, 80, __text + 292712 /* "      FRAME_1400002_RELATIVE          =  'J2000'" */, 48);
+        Assign(txtbuf + 55 * 80, 80, __text + 292768 /* "      FRAME_1400002_DEF_STYLE         =  'PARAMETERIZED'" */, 56);
+        Assign(txtbuf + 56 * 80, 80, __text + 292832 /* "      FRAME_1400002_FAMILY            =  'TWO-VECTOR'" */, 53);
+        Assign(txtbuf + 57 * 80, 80, __text + 292888 /* "      FRAME_1400002_PRI_AXIS          =  'Z'" */, 44);
+        Assign(txtbuf + 58 * 80, 80, __text + 292936 /* "      FRAME_1400002_PRI_VECTOR_DEF    =  'CONSTANT'" */, 51);
+        Assign(txtbuf + 59 * 80, 80, __text + 292992 /* "      FRAME_1400002_PRI_FRAME         =  'IAU_MARS'" */, 51);
+        Assign(txtbuf + 60 * 80, 80, __text + 293048 /* "      FRAME_1400002_PRI_SPEC          =  'RECTANGULAR'" */, 54);
+        Assign(txtbuf + 61 * 80, 80, __text + 293104 /* "      FRAME_1400002_PRI_VECTOR        =  ( 0.0 0.0 1.0 )" */, 56);
+        Assign(txtbuf + 62 * 80, 80, __text + 293168 /* "      FRAME_1400002_SEC_AXIS          =  'Y'" */, 44);
+        Assign(txtbuf + 63 * 80, 80, __text + 293216 /* "      FRAME_1400002_SEC_VECTOR_DEF    =  'OBSERVER_TARGET_VELOCITY'" */, 67);
+        Assign(txtbuf + 64 * 80, 80, __text + 293288 /* "      FRAME_1400002_SEC_OBSERVER      =  'MARS'" */, 47);
+        Assign(txtbuf + 65 * 80, 80, __text + 293336 /* "      FRAME_1400002_SEC_TARGET        =  'SUN'" */, 46);
+        Assign(txtbuf + 66 * 80, 80, __text + 293384 /* "      FRAME_1400002_SEC_ABCORR        =  'NONE'" */, 47);
+        Assign(txtbuf + 67 * 80, 80, __text + 293432 /* "      FRAME_1400002_SEC_FRAME         =  'J2000'" */, 48);
+        Assign(txtbuf + 68 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(txtbuf + 69 * 80, 80, _TestUtil.BEGTXT(__s1, 10), 10);
+        Assign(txtbuf + 70 * 80, 80, __text + 1072 /* " " */, 1);
 
-        if (_SpiceLib.EXISTS(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15))
+        if (_SpiceLib.EXISTS(__text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15))
         {
-            _TestUtil.KILFIL(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
+            _TestUtil.KILFIL(__text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
         }
 
         *nlines = 71;
-        _TestUtil.TSTTXT(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTTXT(__text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15, txtbuf, 80, nlines, Arg(&__i1, 0), Arg(&__i2, 1));
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
+        _SpiceLib.FURNSH(__text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        if (_SpiceLib.EXISTS(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16))
         {
-            _TestUtil.KILFIL(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
+            _TestUtil.KILFIL(__text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
         }
 
-        _TestUtil.TSTPCK(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(__text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16, Arg(&__i1, 0), Arg(&__i2, 1));
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
+        _SpiceLib.FURNSH(__text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _TestUtil._TSTSPK_core(_text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16, Arg(&_i1, 0), handle);
+        _TestUtil._TSTSPK_core(__text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16, Arg(&__i1, 0), handle);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
-        _SpiceLib.FURNSH(_text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16);
+        _SpiceLib.FURNSH(__text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -445,7 +445,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTLSK_core();
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -455,7 +455,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.IDENT(idnt33);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 36), idnt66);
+        _SpiceLib.CLEARD(Arg(&__i1, 36), idnt66);
 
         for (i_value = 1; i_value <= 6; i_value += 1)
         {
@@ -467,31 +467,31 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 293552 /* "Get the state transformation from J2000 to SINGLETON_PRODUCT. This should match the transformation from IAU_EARTH to IAU_JUPITER at the same epoch." */, 147);
+        _TestUtil.TCASE(__text + 293552 /* "Get the state transformation from J2000 to SINGLETON_PRODUCT. This should match the transformation from IAU_EARTH to IAU_JUPITER at the same epoch." */, 147);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 293704 /* "2020 OCT 1" */, 10, et);
+        _SpiceLib.STR2ET(__text + 293704 /* "2020 OCT 1" */, 10, et);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 293720 /* "SINGLETON_PRODUCT" */, 17, et, xform);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 293720 /* "SINGLETON_PRODUCT" */, 17, et, xform);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.SXFORM(_text + 4456 /* "IAU_EARTH" */, 9, _text + 136560 /* "IAU_JUPITER" */, 11, et, xxform);
+        _SpiceLib.SXFORM(__text + 4456 /* "IAU_EARTH" */, 9, __text + 136560 /* "IAU_JUPITER" */, 11, et, xxform);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -500,7 +500,7 @@ public unsafe partial class TSpiceMain
 
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKAD_core(_text + 293744 /* "XFORM a" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+        _TestUtil._CHCKAD_core(__text + 293744 /* "XFORM a" */, 7, xform, __text + 3432 /* "~" */, 1, xxform, Arg(&__i1, 36), tol, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -510,31 +510,31 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 293752 /* "Get the position transformation from J2000 to SINGLETON_PRODUCT. This should match the transformation from IAU_EARTH to IAU_JUPITER at the same epoch." */, 150);
+        _TestUtil.TCASE(__text + 293752 /* "Get the position transformation from J2000 to SINGLETON_PRODUCT. This should match the transformation from IAU_EARTH to IAU_JUPITER at the same epoch." */, 150);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 293704 /* "2020 OCT 1" */, 10, et);
+        _SpiceLib.STR2ET(__text + 293704 /* "2020 OCT 1" */, 10, et);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 293720 /* "SINGLETON_PRODUCT" */, 17, et, rmat);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 293720 /* "SINGLETON_PRODUCT" */, 17, et, rmat);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.PXFORM(_text + 4456 /* "IAU_EARTH" */, 9, _text + 136560 /* "IAU_JUPITER" */, 11, et, xrmat);
+        _SpiceLib.PXFORM(__text + 4456 /* "IAU_EARTH" */, 9, __text + 136560 /* "IAU_JUPITER" */, 11, et, xrmat);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -543,7 +543,7 @@ public unsafe partial class TSpiceMain
 
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKAD_core(_text + 293904 /* "RMAT" */, 4, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+        _TestUtil._CHCKAD_core(__text + 293904 /* "RMAT" */, 4, rmat, __text + 3432 /* "~" */, 1, xrmat, Arg(&__i1, 9), tol, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -553,31 +553,31 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 293912 /* "Get the state transformation from J2000 to IAU_MARS_PRODUCT. This should match the transformation from J2000 to IAU_MARS at the same epoch." */, 139);
+        _TestUtil.TCASE(__text + 293912 /* "Get the state transformation from J2000 to IAU_MARS_PRODUCT. This should match the transformation from J2000 to IAU_MARS at the same epoch." */, 139);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 293704 /* "2020 OCT 1" */, 10, et);
+        _SpiceLib.STR2ET(__text + 293704 /* "2020 OCT 1" */, 10, et);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 294056 /* "IAU_MARS_PRODUCT" */, 16, et, xform);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 294056 /* "IAU_MARS_PRODUCT" */, 16, et, xform);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 126888 /* "IAU_MARS" */, 8, et, xxform);
+        _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 126888 /* "IAU_MARS" */, 8, et, xxform);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -586,7 +586,7 @@ public unsafe partial class TSpiceMain
 
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKAD_core(_text + 293744 /* "XFORM a" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+        _TestUtil._CHCKAD_core(__text + 293744 /* "XFORM a" */, 7, xform, __text + 3432 /* "~" */, 1, xxform, Arg(&__i1, 36), tol, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -596,31 +596,31 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 294080 /* "Get the position transformation from J2000 to IAU_MARS_PRODUCT. This should match the transformation from J2000 to IAU_MARS at the same epoch." */, 142);
+        _TestUtil.TCASE(__text + 294080 /* "Get the position transformation from J2000 to IAU_MARS_PRODUCT. This should match the transformation from J2000 to IAU_MARS at the same epoch." */, 142);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 293704 /* "2020 OCT 1" */, 10, et);
+        _SpiceLib.STR2ET(__text + 293704 /* "2020 OCT 1" */, 10, et);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 294056 /* "IAU_MARS_PRODUCT" */, 16, et, rmat);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 294056 /* "IAU_MARS_PRODUCT" */, 16, et, rmat);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 126888 /* "IAU_MARS" */, 8, et, xrmat);
+        _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 126888 /* "IAU_MARS" */, 8, et, xrmat);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -629,7 +629,7 @@ public unsafe partial class TSpiceMain
 
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKAD_core(_text + 293904 /* "RMAT" */, 4, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+        _TestUtil._CHCKAD_core(__text + 293904 /* "RMAT" */, 4, rmat, __text + 3432 /* "~" */, 1, xrmat, Arg(&__i1, 9), tol, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -639,24 +639,24 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 294224 /* "Get the state transformation from J2000 to MARS_EQUATOR_SOLAR_PROD. This should match the transformation from J2000 to MARS_EQUATOR_SOLAR at the same epoch. Compute transformations for a sequence of times." */, 205);
+        _TestUtil.TCASE(__text + 294224 /* "Get the state transformation from J2000 to MARS_EQUATOR_SOLAR_PROD. This should match the transformation from J2000 to MARS_EQUATOR_SOLAR at the same epoch. Compute transformations for a sequence of times." */, 205);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 294432 /* "2005 OCT 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 294432 /* "2005 OCT 1" */, 10, et0);
         et0_value = *et0;
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 294448 /* "2005 OCT 30" */, 11, et1);
+        _SpiceLib.STR2ET(__text + 294448 /* "2005 OCT 30" */, 11, et1);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -666,30 +666,30 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        int _last2 = *n;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = *n;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             *et = et0_value + (i_value - 1) * step_value;
 
-            _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 294464 /* "MARS_EQUATOR_SOLAR_PROD" */, 23, et, xform);
+            _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 294464 /* "MARS_EQUATOR_SOLAR_PROD" */, 23, et, xform);
             *step = step_value;
             *i = i_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             step_value = *step;
             i_value = *i;
 
-            _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 294488 /* "MARS_EQUATOR_SOLAR" */, 18, et, xxform);
+            _SpiceLib.SXFORM(__text /* "J2000" */, 5, __text + 294488 /* "MARS_EQUATOR_SOLAR" */, 18, et, xxform);
             *step = step_value;
             *i = i_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             step_value = *step;
             i_value = *i;
 
             *step = step_value;
             *i = i_value;
-            _TestUtil._CHCKAD_core(_text + 98032 /* "XFORM" */, 5, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(__text + 98032 /* "XFORM" */, 5, xform, __text + 3432 /* "~" */, 1, xxform, Arg(&__i1, 36), tol, ok);
             et0_value = *et0;
             step_value = *step;
             i_value = *i;
@@ -700,24 +700,24 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 294512 /* "Get the position transformation from J2000 to MARS_EQUATOR_SOLAR_PROD. This should match the transformation from J2000 to MARS_EQUATOR_SOLAR at the same epoch. Compute transformations for a sequence of times." */, 208);
+        _TestUtil.TCASE(__text + 294512 /* "Get the position transformation from J2000 to MARS_EQUATOR_SOLAR_PROD. This should match the transformation from J2000 to MARS_EQUATOR_SOLAR at the same epoch. Compute transformations for a sequence of times." */, 208);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 294432 /* "2005 OCT 1" */, 10, et0);
+        _SpiceLib.STR2ET(__text + 294432 /* "2005 OCT 1" */, 10, et0);
         et0_value = *et0;
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.STR2ET(_text + 294448 /* "2005 OCT 30" */, 11, et1);
+        _SpiceLib.STR2ET(__text + 294448 /* "2005 OCT 30" */, 11, et1);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -727,30 +727,30 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        int _last3 = *n;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = *n;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             *et = et0_value + (i_value - 1) * step_value;
 
-            _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 294464 /* "MARS_EQUATOR_SOLAR_PROD" */, 23, et, rmat);
+            _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 294464 /* "MARS_EQUATOR_SOLAR_PROD" */, 23, et, rmat);
             *step = step_value;
             *i = i_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             step_value = *step;
             i_value = *i;
 
-            _SpiceLib.PXFORM(_text /* "J2000" */, 5, _text + 294488 /* "MARS_EQUATOR_SOLAR" */, 18, et, xrmat);
+            _SpiceLib.PXFORM(__text /* "J2000" */, 5, __text + 294488 /* "MARS_EQUATOR_SOLAR" */, 18, et, xrmat);
             *step = step_value;
             *i = i_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             step_value = *step;
             i_value = *i;
 
             *step = step_value;
             *i = i_value;
-            _TestUtil._CHCKAD_core(_text + 293904 /* "RMAT" */, 4, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(__text + 293904 /* "RMAT" */, 4, rmat, __text + 3432 /* "~" */, 1, xrmat, Arg(&__i1, 9), tol, ok);
             et0_value = *et0;
             step_value = *step;
             i_value = *i;
@@ -761,18 +761,18 @@ public unsafe partial class TSpiceMain
         //
         *step = step_value;
         *i = i_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
 
         _SpiceLib.KCLEAR();
-        _TestUtil.KILFIL(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
-        _TestUtil.KILFIL(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
-        _TestUtil.KILFIL(_text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16);
+        _TestUtil.KILFIL(__text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
+        _TestUtil.KILFIL(__text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
+        _TestUtil.KILFIL(__text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16);
         *step = step_value;
         *i = i_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
@@ -790,14 +790,14 @@ public unsafe partial class TSpiceMain
     private void _F_PRDFRM_scoped(int* ok)
     {
         // F_PRDFRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_PRDFRM_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

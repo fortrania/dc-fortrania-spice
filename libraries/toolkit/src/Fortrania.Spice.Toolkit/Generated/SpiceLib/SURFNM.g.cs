@@ -33,18 +33,18 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SURFNM()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(264);
-        byte* mssg = _state + 32;
-        Assign(mssg, 32, _text + 131600 /* "Axis A was nonpositive." */, 23);
-        Assign(mssg + 32, 32, _text + 131624 /* "Axis B was nonpositive." */, 23);
-        Assign(mssg + 64, 32, _text + 131648 /* "Axes A and B were nonpositive." */, 30);
-        Assign(mssg + 96, 32, _text + 131680 /* "Axis C was nonpositive." */, 23);
-        Assign(mssg + 128, 32, _text + 131704 /* "Axes A and C were nonpositive." */, 30);
-        Assign(mssg + 160, 32, _text + 131736 /* "Axes B and C were nonpositive." */, 30);
-        Assign(mssg + 192, 32, _text + 131768 /* "All three axes were nonpositive." */, 32);
-        _state_SURFNM = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(264);
+        byte* mssg = __state + 32;
+        Assign(mssg, 32, __text + 131600 /* "Axis A was nonpositive." */, 23);
+        Assign(mssg + 32, 32, __text + 131624 /* "Axis B was nonpositive." */, 23);
+        Assign(mssg + 64, 32, __text + 131648 /* "Axes A and B were nonpositive." */, 30);
+        Assign(mssg + 96, 32, __text + 131680 /* "Axis C was nonpositive." */, 23);
+        Assign(mssg + 128, 32, __text + 131704 /* "Axes A and C were nonpositive." */, 30);
+        Assign(mssg + 160, 32, __text + 131736 /* "Axes B and C were nonpositive." */, 30);
+        Assign(mssg + 192, 32, __text + 131768 /* "All three axes were nonpositive." */, 32);
+        _state_SURFNM = __state;
+        return __state;
     }
 
     // $Procedure SURFNM ( Surface normal vector on an ellipsoid )
@@ -247,26 +247,26 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_SURFNM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_SURFNM;
+        if (__state == null)
         {
-            _state = _load_SURFNM();
+            __state = _load_SURFNM();
         }
-        double* m = (double*)(_state + 0);
-        double* a1 = (double*)(_state + 8);
-        double* b1 = (double*)(_state + 16);
-        double* c1 = (double*)(_state + 24);
-        byte* mssg = _state + 32;
-        int* bad = (int*)(_state + 256);
-        byte* _locals = _region.Start + 139792;
+        double* m = (double*)(__state + 0);
+        double* a1 = (double*)(__state + 8);
+        double* b1 = (double*)(__state + 16);
+        double* c1 = (double*)(__state + 24);
+        byte* mssg = __state + 32;
+        int* bad = (int*)(__state + 256);
+        byte* __locals = _region.Start + 139792;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -292,7 +292,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 131808 /* "SURFNM" */, 6);
+            _CHKIN_core(__text + 131808 /* "SURFNM" */, 6);
         }
 
         //
@@ -318,18 +318,18 @@ public unsafe partial class SpiceLib
 
         if (bad_value > 0)
         {
-            SETMSG(Concat(_s1, 35).Add(mssg + (bad_value - 1) * 32, 32).Add(_text + 131816 /* " ? " */, 3).End(&_i1), _i1);
-            _ERRCH_core(_text + 131816 /* " ? " */, 3, _text + 84896 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
+            SETMSG(Concat(__s1, 35).Add(mssg + (bad_value - 1) * 32, 32).Add(__text + 131816 /* " ? " */, 3).End(&__i1), __i1);
+            _ERRCH_core(__text + 131816 /* " ? " */, 3, __text + 84896 /* "The A,B, and C axes were #, #, and # respectively." */, 50);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, a);
+            _ERRDP_core(__text + 992 /* "#" */, 1, a);
             a_value = *a;
-            _ERRDP_core(_text + 992 /* "#" */, 1, b);
+            _ERRDP_core(__text + 992 /* "#" */, 1, b);
             b_value = *b;
-            _ERRDP_core(_text + 992 /* "#" */, 1, c);
+            _ERRDP_core(__text + 992 /* "#" */, 1, c);
             c_value = *c;
 
-            SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _CHKOUT_core(_text + 131808 /* "SURFNM" */, 6);
+            SIGERR(__text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
+            _CHKOUT_core(__text + 131808 /* "SURFNM" */, 6);
             *m = m_value;
             *a1 = a1_value;
             *b1 = b1_value;
@@ -366,7 +366,7 @@ public unsafe partial class SpiceLib
 
         VHATIP(normal);
 
-        _CHKOUT_core(_text + 131808 /* "SURFNM" */, 6);
+        _CHKOUT_core(__text + 131808 /* "SURFNM" */, 6);
         *m = m_value;
         *a1 = a1_value;
         *b1 = b1_value;
@@ -379,14 +379,14 @@ public unsafe partial class SpiceLib
     private void _SURFNM_scoped(double* a, double* b, double* c, double* point, double* normal)
     {
         // SURFNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SURFNM_core(a, b, c, point, normal);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZPDTBOX()
     {
-        byte* _state = _stateMemory.Allocate(416);
-        _state_F_ZZPDTBOX = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(416);
+        _state_F_ZZPDTBOX = __state;
+        return __state;
     }
 
     // $Procedure F_ZZPDTBOX ( ZZPDTBOX tests )
@@ -159,37 +159,37 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsypar = 10;
         const double tight = 1E-11;
-        byte* _state = _state_F_ZZPDTBOX;
-        if (_state == null)
+        byte* __state = _state_F_ZZPDTBOX;
+        if (__state == null)
         {
-            _state = _load_F_ZZPDTBOX();
+            __state = _load_F_ZZPDTBOX();
         }
-        double* bounds = (double*)(_state + 0);
-        double* center = (double*)(_state + 48);
-        double* corpar = (double*)(_state + 72);
-        double* f = (double*)(_state + 152);
-        double* p = (double*)(_state + 160);
-        double* pmax = (double*)(_state + 184);
-        double* pmaxxy = (double*)(_state + 208);
-        double* pmin = (double*)(_state + 232);
-        double* pminxy = (double*)(_state + 256);
-        double* pxy = (double*)(_state + 280);
-        double* lr = (double*)(_state + 304);
-        double* lt = (double*)(_state + 312);
-        double* lz = (double*)(_state + 320);
-        double* radius = (double*)(_state + 328);
-        double* re = (double*)(_state + 336);
-        double* rp = (double*)(_state + 344);
-        double* tol = (double*)(_state + 352);
-        double* xctr = (double*)(_state + 360);
-        double* xlr = (double*)(_state + 384);
-        double* xlt = (double*)(_state + 392);
-        double* xlz = (double*)(_state + 400);
-        double* xrad = (double*)(_state + 408);
-        int _i1 = 0;
+        double* bounds = (double*)(__state + 0);
+        double* center = (double*)(__state + 48);
+        double* corpar = (double*)(__state + 72);
+        double* f = (double*)(__state + 152);
+        double* p = (double*)(__state + 160);
+        double* pmax = (double*)(__state + 184);
+        double* pmaxxy = (double*)(__state + 208);
+        double* pmin = (double*)(__state + 232);
+        double* pminxy = (double*)(__state + 256);
+        double* pxy = (double*)(__state + 280);
+        double* lr = (double*)(__state + 304);
+        double* lt = (double*)(__state + 312);
+        double* lz = (double*)(__state + 320);
+        double* radius = (double*)(__state + 328);
+        double* re = (double*)(__state + 336);
+        double* rp = (double*)(__state + 344);
+        double* tol = (double*)(__state + 352);
+        double* xctr = (double*)(__state + 360);
+        double* xlr = (double*)(__state + 384);
+        double* xlt = (double*)(__state + 392);
+        double* xlz = (double*)(__state + 400);
+        double* xrad = (double*)(__state + 408);
+        int __i1 = 0;
 
         //
         // Initial values
@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 559760 /* "F_ZZPDTBOX" */, 10);
+        _TestUtil.TOPEN(__text + 559760 /* "F_ZZPDTBOX" */, 10);
 
         // **********************************************************************
         //
@@ -209,9 +209,9 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536520 /* "Bad longitude range: max is less than min by more than 2*pi." */, 60);
+        _TestUtil.TCASE(__text + 536520 /* "Bad longitude range: max is less than min by more than 2*pi." */, 60);
 
-        _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+        _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
         *re = 3000.0;
         *f = 0.5;
@@ -230,12 +230,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536584 /* "SPICE(BADLONGITUDERANGE)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 536584 /* "SPICE(BADLONGITUDERANGE)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536616 /* "Latitude bounds out of order" */, 28);
+        _TestUtil.TCASE(__text + 536616 /* "Latitude bounds out of order" */, 28);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -248,12 +248,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536648 /* "SPICE(BADLATITUDEBOUNDS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 536648 /* "SPICE(BADLATITUDEBOUNDS)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536680 /* "Minimum latitude is too small" */, 29);
+        _TestUtil.TCASE(__text + 536680 /* "Minimum latitude is too small" */, 29);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -266,12 +266,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536712 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 536712 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536736 /* "Maximum latitude is too large" */, 29);
+        _TestUtil.TCASE(__text + 536736 /* "Maximum latitude is too large" */, 29);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -284,12 +284,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536712 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 536712 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559776 /* "Invalid shape parameters." */, 25);
+        _TestUtil.TCASE(__text + 559776 /* "Invalid shape parameters." */, 25);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -308,13 +308,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         corpar[1] = 1.5;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // **********************************************************************
         //
@@ -325,7 +325,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559808 /* "Trivial case: element is spherical shell." */, 41);
+        _TestUtil.TCASE(__text + 559808 /* "Trivial case: element is spherical shell." */, 41);
 
         *re = 3000.0;
         *f = 0.0;
@@ -344,30 +344,30 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xrad = (*re + bounds[5]) * Math.Sqrt(3.0);
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         *xlr = 2 * (*re + bounds[5]);
         *xlt = *xlr;
         *xlz = *xlr;
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536824 /* "Element is north polar cap with zero thickness." */, 47);
+        _TestUtil.TCASE(__text + 536824 /* "Element is north polar cap with zero thickness." */, 47);
 
         *re = 3000.0;
         *f = 0.5;
@@ -395,32 +395,32 @@ public unsafe partial class TSpiceMain
         pxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
 
         xctr[2] = (p[2] + (*rp + bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = _SpiceLib.VNORM(pxy) * 2;
         *xlt = *xlr;
         *xlz = (*rp + bounds[5]) - p[2];
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559856 /* "Element is north polar cap with zero thickness. Prolate case." */, 61);
+        _TestUtil.TCASE(__text + 559856 /* "Element is north polar cap with zero thickness. Prolate case." */, 61);
 
         *re = 3000.0;
         *f = -0.5;
@@ -448,32 +448,32 @@ public unsafe partial class TSpiceMain
         pxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
 
         xctr[2] = (p[2] + (*rp + bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = _SpiceLib.VNORM(pxy) * 2;
         *xlt = *xlr;
         *xlz = (*rp + bounds[5]) - p[2];
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536872 /* "Element is north polar cap with non-zero thickness." */, 51);
+        _TestUtil.TCASE(__text + 536872 /* "Element is north polar cap with non-zero thickness." */, 51);
 
         *re = 3000.0;
         *f = 0.5;
@@ -510,31 +510,31 @@ public unsafe partial class TSpiceMain
         pminxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
         xctr[2] = (pmin[2] + (*rp + bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = _SpiceLib.VNORM(pmaxxy) * 2;
         *xlt = *xlr;
         *xlz = (*rp + bounds[5]) - pmin[2];
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559920 /* "Element is north polar cap with non-zero thickness. Prolate case." */, 65);
+        _TestUtil.TCASE(__text + 559920 /* "Element is north polar cap with non-zero thickness. Prolate case." */, 65);
 
         *re = 3000.0;
         *f = -0.5;
@@ -571,31 +571,31 @@ public unsafe partial class TSpiceMain
         pminxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
         xctr[2] = (pmin[2] + (*rp + bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = _SpiceLib.VNORM(pmaxxy) * 2;
         *xlt = *xlr;
         *xlz = (*rp + bounds[5]) - pmin[2];
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536928 /* "Element is south polar cap with zero thickness." */, 47);
+        _TestUtil.TCASE(__text + 536928 /* "Element is south polar cap with zero thickness." */, 47);
 
         *re = 3000.0;
         *f = 0.5;
@@ -623,31 +623,31 @@ public unsafe partial class TSpiceMain
         pxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
         xctr[2] = (p[2] + (-*rp - bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = 2 * _SpiceLib.VNORM(pxy);
         *xlt = *xlr;
         *xlz = 2 * Math.Abs(xctr[2] - p[2]);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559992 /* "Element is south polar cap with zero thickness. Prolate case." */, 61);
+        _TestUtil.TCASE(__text + 559992 /* "Element is south polar cap with zero thickness. Prolate case." */, 61);
 
         *re = 3000.0;
         *f = -0.5;
@@ -675,31 +675,31 @@ public unsafe partial class TSpiceMain
         pxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
         xctr[2] = (p[2] + (-*rp - bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = 2 * _SpiceLib.VNORM(pxy);
         *xlt = *xlr;
         *xlz = 2 * Math.Abs(xctr[2] - p[2]);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536976 /* "Element is south polar cap with non-zero thickness." */, 51);
+        _TestUtil.TCASE(__text + 536976 /* "Element is south polar cap with non-zero thickness." */, 51);
 
         *re = 3000.0;
         *f = 0.5;
@@ -736,32 +736,32 @@ public unsafe partial class TSpiceMain
         pminxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
 
         xctr[2] = (pmin[2] + (-*rp - bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = 2 * _SpiceLib.VNORM(pmaxxy);
         *xlt = *xlr;
         *xlz = pmin[2] - (-*rp - bounds[5]);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560056 /* "Element is south polar cap with non-zero thickness. Prolate case." */, 65);
+        _TestUtil.TCASE(__text + 560056 /* "Element is south polar cap with non-zero thickness. Prolate case." */, 65);
 
         *re = 3000.0;
         *f = -0.5;
@@ -798,32 +798,32 @@ public unsafe partial class TSpiceMain
         pminxy[2] = 0.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), xctr);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), xctr);
 
         xctr[2] = (pmin[2] + (-*rp - bounds[5])) / 2;
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
         *xlr = 2 * _SpiceLib.VNORM(pmaxxy);
         *xlt = *xlr;
         *xlz = pmin[2] - (-*rp - bounds[5]);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537032 /* "Element is chunk above the X-Y plane, lying over the +X axis." */, 61);
+        _TestUtil.TCASE(__text + 537032 /* "Element is chunk above the X-Y plane, lying over the +X axis." */, 61);
 
         *re = 3000.0;
         *f = 0.5;
@@ -842,7 +842,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -851,20 +851,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560128 /* "Element is chunk above the X-Y plane, lying over the +X axis. Prolate case." */, 75);
+        _TestUtil.TCASE(__text + 560128 /* "Element is chunk above the X-Y plane, lying over the +X axis. Prolate case." */, 75);
 
         *re = 3000.0;
         *f = -0.5;
@@ -883,7 +883,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -892,20 +892,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537096 /* "Element is chunk below the X-Y plane, lying under the +X axis." */, 62);
+        _TestUtil.TCASE(__text + 537096 /* "Element is chunk below the X-Y plane, lying under the +X axis." */, 62);
 
         *re = 3000.0;
         *f = 0.5;
@@ -924,7 +924,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -933,20 +933,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560208 /* "Element is chunk below the X-Y plane, lying under the +X axis. Prolate case." */, 76);
+        _TestUtil.TCASE(__text + 560208 /* "Element is chunk below the X-Y plane, lying under the +X axis. Prolate case." */, 76);
 
         *re = 3000.0;
         *f = -0.5;
@@ -965,7 +965,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -974,20 +974,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537160 /* "Element is chunk above the X-Y plane, lying over the -X axis. Longitude extent is > pi." */, 87);
+        _TestUtil.TCASE(__text + 537160 /* "Element is chunk above the X-Y plane, lying over the -X axis. Longitude extent is > pi." */, 87);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1006,7 +1006,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -1015,20 +1015,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537248 /* "Element is chunk below the X-Y plane, lying under the -X axis. Longitude extent is > pi." */, 88);
+        _TestUtil.TCASE(__text + 537248 /* "Element is chunk below the X-Y plane, lying under the -X axis. Longitude extent is > pi." */, 88);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1047,7 +1047,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -1056,20 +1056,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537344 /* "Element is an equatorial belt that is symmetric about the X-Y plane." */, 68);
+        _TestUtil.TCASE(__text + 537344 /* "Element is an equatorial belt that is symmetric about the X-Y plane." */, 68);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1088,7 +1088,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -1097,20 +1097,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537416 /* "Element is an equatorial belt that is asymmetric about the X-Y plane." */, 69);
+        _TestUtil.TCASE(__text + 537416 /* "Element is an equatorial belt that is asymmetric about the X-Y plane." */, 69);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1129,7 +1129,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -1138,20 +1138,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537488 /* "Element is a slice ranging from the north to the south pole. Longitude extent is < pi." */, 86);
+        _TestUtil.TCASE(__text + 537488 /* "Element is a slice ranging from the north to the south pole. Longitude extent is < pi." */, 86);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1170,7 +1170,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -1179,20 +1179,20 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537576 /* "Element is a slice ranging from the north to the south pole. Longitude extent is > pi." */, 86);
+        _TestUtil.TCASE(__text + 537576 /* "Element is a slice ranging from the north to the south pole. Longitude extent is > pi." */, 86);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = -(_SpiceLib.PI() / 4);
@@ -1204,7 +1204,7 @@ public unsafe partial class TSpiceMain
         bounds[5] = 20.0;
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Generate expected outputs.
@@ -1213,15 +1213,15 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 180464 /* "CENTER" */, 6, center, __text + 3432 /* "~" */, 1, xctr, Arg(&__i1, 3), tol, ok);
 
-        _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(__text + 141624 /* "LT" */, 2, lt, __text + 3432 /* "~" */, 1, xlt, tol, ok);
+        _TestUtil.CHCKSD(__text + 536808 /* "LR" */, 2, lr, __text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(__text + 536816 /* "LZ" */, 2, lz, __text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
-        _TestUtil.CHCKSD(_text + 102360 /* "RADIUS" */, 6, radius, _text + 3432 /* "~" */, 1, xrad, tol, ok);
+        _TestUtil.CHCKSD(__text + 102360 /* "RADIUS" */, 6, radius, __text + 3432 /* "~" */, 1, xrad, tol, ok);
 
         //
         // Close out the test family.

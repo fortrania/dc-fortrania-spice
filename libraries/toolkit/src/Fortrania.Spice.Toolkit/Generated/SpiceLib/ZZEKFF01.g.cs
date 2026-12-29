@@ -184,7 +184,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int bufsiz = 100;
         const int mxclsg = 100;
         const int pgsizi = 256;
@@ -204,19 +204,19 @@ public unsafe partial class SpiceLib
         const int dpsize = 126;
         const int liwidx = 21;
         int addrss = 0;
-        byte* _locals = _region.Start + 96;
+        byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1920];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1920];
+            __locals = __onStack;
         }
-        int* adrbuf = (int*)_locals;
+        int* adrbuf = (int*)__locals;
         int @base = 0;
         int col = 0;
         int colidx = 0;
-        int* colord = (int*)(_locals + 400);
+        int* colord = (int*)(__locals + 400);
         int i = 0;
-        int* ipage = (int*)(_locals + 800);
+        int* ipage = (int*)(__locals + 800);
         int j = 0;
         int loc = 0;
         int mbase = 0;
@@ -232,14 +232,14 @@ public unsafe partial class SpiceLib
         int remain = 0;
         int row = 0;
         int rpsize = 0;
-        int* segdsc = (int*)(_locals + 1824);
+        int* segdsc = (int*)(__locals + 1824);
         int stkbas = 0;
         int stkhan = 0;
         int stkseg = 0;
         int tree = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
 
         //
         // Standard SPICE error handling.
@@ -249,33 +249,33 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 180808 /* "ZZEKFF01" */, 8);
+        _CHKIN_core(__text + 180808 /* "ZZEKFF01" */, 8);
 
         //
         // Initialize all arrays.
         //
-        CLEARI(Arg(&_i1, bufsiz), adrbuf);
-        CLEARI(Arg(&_i1, mxclsg), colord);
-        CLEARI(Arg(&_i1, pgsizi), ipage);
-        CLEARI(Arg(&_i1, sdscsz), segdsc);
+        CLEARI(Arg(&__i1, bufsiz), adrbuf);
+        CLEARI(Arg(&__i1, mxclsg), colord);
+        CLEARI(Arg(&__i1, pgsizi), ipage);
+        CLEARI(Arg(&__i1, sdscsz), segdsc);
 
         //
         // Dig the handle and segment number out of the EK stack.  If the
         // stacked values don't match the inputs HANDLE and SEGNO, we've
         // got trouble.
         //
-        ZZEKSRD(Arg(&_i1, 1), Arg(&_i2, 1), &stkhan);
-        ZZEKSRD(Arg(&_i1, 2), Arg(&_i2, 2), &stkseg);
+        ZZEKSRD(Arg(&__i1, 1), Arg(&__i2, 1), &stkhan);
+        ZZEKSRD(Arg(&__i1, 2), Arg(&__i2, 2), &stkseg);
 
         if ((stkhan != *handle) || (stkseg != *segno))
         {
-            SETMSG(_text + 180824 /* "Attempt to finish fast load of wrong segment.  Input segment number is #; stacked segment number is #.  Input handle is #; stacked handle is #." */, 143);
-            _ERRINT_core(_text + 992 /* "#" */, 1, segno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &stkseg);
-            _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &stkhan);
-            SIGERR(_text + 180968 /* "SPICE(WRONGSEGMENT)" */, 19);
-            _CHKOUT_core(_text + 180808 /* "ZZEKFF01" */, 8);
+            SETMSG(__text + 180824 /* "Attempt to finish fast load of wrong segment.  Input segment number is #; stacked segment number is #.  Input handle is #; stacked handle is #." */, 143);
+            _ERRINT_core(__text + 992 /* "#" */, 1, segno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &stkseg);
+            _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &stkhan);
+            SIGERR(__text + 180968 /* "SPICE(WRONGSEGMENT)" */, 19);
+            _CHKOUT_core(__text + 180808 /* "ZZEKFF01" */, 8);
             return;
         }
 
@@ -284,7 +284,7 @@ public unsafe partial class SpiceLib
         // out how many rows and columns the segment contains.
         //
         ZZEKMLOC(handle, segno, &p, &mbase);
-        DASRDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
         nrows = segdsc[5];
         ncols = segdsc[4];
@@ -297,8 +297,8 @@ public unsafe partial class SpiceLib
         // by a column declaration to ordinal positions on the stack.
         //
         //
-        int _last1 = ncols;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncols;
+        for (i = 1; i <= __last1; i += 1)
         {
             loc = (i - 1) * (nrows + 1) + 3;
 
@@ -325,8 +325,8 @@ public unsafe partial class SpiceLib
         remain = nrows;
         recno = 0;
 
-        int _last2 = npage;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = npage;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Get the base address of the current page.  The address
@@ -335,17 +335,17 @@ public unsafe partial class SpiceLib
             //
             addrss = rcptrs[recno + 1 - 1] + 1;
 
-            ZZEKPGPG(Arg(&_i1, @int), &addrss, &p, &pbase);
+            ZZEKPGPG(Arg(&__i1, @int), &addrss, &p, &pbase);
 
-            CLEARI(Arg(&_i1, ipsize), ipage);
+            CLEARI(Arg(&__i1, ipsize), ipage);
 
             //
             // NR is the number of record pointers we'll write to this page.
             //
             nr = Math.Min(nrp, remain);
 
-            int _last3 = nr;
-            for (j = 1; j <= _last3; j += 1)
+            int __last3 = nr;
+            for (j = 1; j <= __last3; j += 1)
             {
                 //
                 // Initialize the modified record pointer and status for
@@ -360,8 +360,8 @@ public unsafe partial class SpiceLib
             // For each column, take NR addresses off the stack and
             // write them into the page.
             //
-            int _last4 = ncols;
-            for (col = 1; col <= _last4; col += 1)
+            int __last4 = ncols;
+            for (col = 1; col <= __last4; col += 1)
             {
                 //
                 // The stack starts out with the target file handle and
@@ -374,10 +374,10 @@ public unsafe partial class SpiceLib
                 stkbas = (j - 1) * (nrows + 1) + 3;
                 loc = stkbas + recno;
 
-                ZZEKSRD(Arg(&_i1, loc + 1), Arg(&_i2, loc + nr), adrbuf);
+                ZZEKSRD(Arg(&__i1, loc + 1), Arg(&__i2, loc + nr), adrbuf);
 
-                int _last5 = nr;
-                for (row = 1; row <= _last5; row += 1)
+                int __last5 = nr;
+                for (row = 1; row <= __last5; row += 1)
                 {
                     @base = (row - 1) * rpsize;
                     pagloc = @base + dptbas + col;
@@ -407,13 +407,13 @@ public unsafe partial class SpiceLib
         // if further writes are done.
         //
         ZZEKMLOC(handle, segno, &p, &@base);
-        DASUDI(handle, Arg(&_i1, @base + rtidx), Arg(&_i2, @base + rtidx), &tree);
-        DASUDI(handle, Arg(&_i1, @base + nridx), Arg(&_i2, @base + nridx), &nrows);
-        DASUDI(handle, Arg(&_i1, @base + lcwidx), Arg(&_i2, @base + lcwidx), Arg(&_i3, cpsize));
-        DASUDI(handle, Arg(&_i1, @base + ldwidx), Arg(&_i2, @base + ldwidx), Arg(&_i3, dpsize));
-        DASUDI(handle, Arg(&_i1, @base + liwidx), Arg(&_i2, @base + liwidx), Arg(&_i3, ipsize));
+        DASUDI(handle, Arg(&__i1, @base + rtidx), Arg(&__i2, @base + rtidx), &tree);
+        DASUDI(handle, Arg(&__i1, @base + nridx), Arg(&__i2, @base + nridx), &nrows);
+        DASUDI(handle, Arg(&__i1, @base + lcwidx), Arg(&__i2, @base + lcwidx), Arg(&__i3, cpsize));
+        DASUDI(handle, Arg(&__i1, @base + ldwidx), Arg(&__i2, @base + ldwidx), Arg(&__i3, dpsize));
+        DASUDI(handle, Arg(&__i1, @base + liwidx), Arg(&__i2, @base + liwidx), Arg(&__i3, ipsize));
 
-        _CHKOUT_core(_text + 180808 /* "ZZEKFF01" */, 8);
+        _CHKOUT_core(__text + 180808 /* "ZZEKFF01" */, 8);
         return;
     }
 
@@ -421,14 +421,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKFF01_scoped(int* handle, int* segno, int* rcptrs)
     {
         // ZZEKFF01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKFF01_core(handle, segno, rcptrs);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

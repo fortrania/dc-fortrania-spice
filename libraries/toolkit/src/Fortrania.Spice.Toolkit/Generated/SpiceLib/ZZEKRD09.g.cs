@@ -219,24 +219,24 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int itrue = 1;
         const int mdsz09 = 2;
         const int cpsize = 1014;
         const int pgsizc = 1024;
-        byte* _locals = _region.Start + 140264;
+        byte* __locals = _region.Start + 140264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        byte* cflag = _locals + 8;
-        byte* column = _locals + 9;
+        byte* cflag = __locals + 8;
+        byte* column = __locals + 9;
         int addrss = 0;
         int colidx = 0;
         int datbas = 0;
         int l = 0;
-        int* mdat = (int*)_locals;
+        int* mdat = (int*)__locals;
         int metloc = 0;
         int ncols = 0;
         int nflbas = 0;
@@ -245,8 +245,8 @@ public unsafe partial class SpiceLib
         int r = 0;
         int spp = 0;
         int nullok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int recno_value = *recno;
         int isnull_value = *isnull;
@@ -264,16 +264,16 @@ public unsafe partial class SpiceLib
 
         if ((colidx < 1) || (colidx > ncols))
         {
-            _CHKIN_core(_text + 190784 /* "ZZEKRD09" */, 8);
-            SETMSG(_text + 181424 /* "Column index = #; valid range is 1:#.SEGNO = #; RECNO = #; EK = #" */, 65);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &colidx);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &ncols);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segdsc[1]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
+            _CHKIN_core(__text + 190784 /* "ZZEKRD09" */, 8);
+            SETMSG(__text + 181424 /* "Column index = #; valid range is 1:#.SEGNO = #; RECNO = #; EK = #" */, 65);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &colidx);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &ncols);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segdsc[1]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 190784 /* "ZZEKRD09" */, 8);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 190784 /* "ZZEKRD09" */, 8);
             *isnull = isnull_value;
             return;
         }
@@ -293,17 +293,17 @@ public unsafe partial class SpiceLib
             //
             ZZEKCNAM(handle, coldsc, column, 32);
 
-            _CHKIN_core(_text + 190784 /* "ZZEKRD09" */, 8);
-            SETMSG(_text + 190616 /* "String value has length #; output string can hold only # characters.  COLUMN = #; SEGNO = #; RECNO = #; EK = #" */, 110);
-            _ERRINT_core(_text + 992 /* "#" */, 1, cvlen);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, cval_len));
-            _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &segdsc[1]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
+            _CHKIN_core(__text + 190784 /* "ZZEKRD09" */, 8);
+            SETMSG(__text + 190616 /* "String value has length #; output string can hold only # characters.  COLUMN = #; SEGNO = #; RECNO = #; EK = #" */, 110);
+            _ERRINT_core(__text + 992 /* "#" */, 1, cvlen);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, cval_len));
+            _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &segdsc[1]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
             recno_value = *recno;
-            _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 190728 /* "SPICE(STRINGTRUNCATED)" */, 22);
-            _CHKOUT_core(_text + 190784 /* "ZZEKRD09" */, 8);
+            _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 190728 /* "SPICE(STRINGTRUNCATED)" */, 22);
+            _CHKOUT_core(__text + 190784 /* "ZZEKRD09" */, 8);
             *isnull = isnull_value;
             return;
         }
@@ -315,7 +315,7 @@ public unsafe partial class SpiceLib
         //    2) The base address of the null flag array, if nulls are
         //       permitted.
         //
-        DASRDI(handle, Arg(&_i1, metloc + 1), Arg(&_i2, metloc + mdsz09), mdat);
+        DASRDI(handle, Arg(&__i1, metloc + 1), Arg(&__i2, metloc + mdsz09), mdat);
 
         datbas = mdat[0];
         nflbas = mdat[1];
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
             offset = r + q * pgsizc;
             addrss = nflbas + offset;
 
-            DASRDC(handle, &addrss, &addrss, Arg(&_i1, 1), Arg(&_i2, 1), cflag, 1);
+            DASRDC(handle, &addrss, &addrss, Arg(&__i1, 1), Arg(&__i2, 1), cflag, 1);
 
             isnull_value = *cflag == 'T' ? 1 : 0;
 
@@ -361,14 +361,14 @@ public unsafe partial class SpiceLib
         r = recno_value - q * spp;
         addrss = datbas + q * pgsizc + (r - 1) * l + 1;
 
-        DASRDC(handle, &addrss, Arg(&_i1, addrss + l - 1), Arg(&_i2, 1), &l, cval, cval_len);
+        DASRDC(handle, &addrss, Arg(&__i1, addrss + l - 1), Arg(&__i2, 1), &l, cval, cval_len);
 
         //
         // Blank-pad CVAL if required.
         //
         if (cval_len > l)
         {
-            Assign(cval + l + 1 - 1, cval_len - (l + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(cval + l + 1 - 1, cval_len - (l + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         *isnull = isnull_value;
@@ -379,14 +379,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKRD09_scoped(int* handle, int* segdsc, int* coldsc, int* recno, int* cvlen, byte* cval, int cval_len, int* isnull)
     {
         // ZZEKRD09 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKRD09_core(handle, segdsc, coldsc, recno, cvlen, cval, cval_len, isnull);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

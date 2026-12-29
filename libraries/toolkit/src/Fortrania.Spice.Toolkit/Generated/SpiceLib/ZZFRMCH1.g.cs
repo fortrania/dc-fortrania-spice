@@ -355,30 +355,30 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int rootf = 1;
         const int maxnod = 10;
-        byte* _locals = _region.Start + 141832;
+        byte* __locals = _region.Start + 141832;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2744];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2744];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 144576;
+        byte* __large = _region.Start + 144576;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4032];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[4032];
+            __large = __largeOnStack;
         }
-        byte* errmsg = _locals + 904;
-        double* tempxf = (double*)_locals;
-        double* trans = (double*)_large;
-        double* trans2 = (double*)(_locals + 288);
+        byte* errmsg = __locals + 904;
+        double* tempxf = (double*)__locals;
+        double* trans = (double*)__large;
+        double* trans2 = (double*)(__locals + 288);
         int cent = 0;
         int @class = 0;
         int clssid = 0;
         int cmnode = 0;
-        int* frame = (int*)(_locals + 864);
+        int* frame = (int*)(__locals + 864);
         int get = 0;
         int i = 0;
         int inc = 0;
@@ -392,7 +392,7 @@ public unsafe partial class SpiceLib
         int done = 0;
         int found = 0;
         int gotone = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frame2_value = *frame2;
 
@@ -404,7 +404,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+        _CHKIN_core(__text + 201192 /* "ZZFRMCH1" */, 8);
 
         //
         // Do the obvious thing first.  If FRAME1 and FRAME2 are the
@@ -416,15 +416,15 @@ public unsafe partial class SpiceLib
             {
                 xform[i + i * 6 - 7] = 1.0;
 
-                int _last2 = i - 1;
-                for (j = 1; j <= _last2; j += 1)
+                int __last2 = i - 1;
+                for (j = 1; j <= __last2; j += 1)
                 {
                     xform[i + j * 6 - 7] = 0.0;
                     xform[j + i * 6 - 7] = 0.0;
                 }
             }
 
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
@@ -436,16 +436,16 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, frame1);
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            SETMSG(__text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, frame1);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
@@ -454,17 +454,17 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
         if (!(found != 0))
         {
-            SETMSG(_text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
-            _ERRINT_core(_text + 992 /* "#" */, 1, frame2);
+            SETMSG(__text + 61488 /* "The number # is not a recognized id-code for a reference frame. " */, 64);
+            _ERRINT_core(__text + 992 /* "#" */, 1, frame2);
             frame2_value = *frame2;
-            SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            SIGERR(__text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
@@ -486,7 +486,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+                _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
                 return;
             }
 
@@ -518,7 +518,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+                _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
                 return;
             }
 
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
                 // transformation from FRAME(NODE) to RELTO.
                 //
                 frame[node - 1] = relto;
-                _ZZMSXF_core(&trans[(node - 1) * 36 - 36], Arg(&_i1, 2), tempxf);
+                _ZZMSXF_core(&trans[(node - 1) * 36 - 36], Arg(&__i1, 2), tempxf);
 
                 for (i = 1; i <= 6; i += 1)
                 {
@@ -590,8 +590,8 @@ public unsafe partial class SpiceLib
             // ZZMSXF which multiplies a series of state transformation
             // matrices.
             //
-            _ZZMSXF_core(trans, Arg(&_i1, node - 1), xform);
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            _ZZMSXF_core(trans, Arg(&__i1, node - 1), xform);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
@@ -657,7 +657,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+                    _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
                     return;
                 }
 
@@ -763,7 +763,7 @@ public unsafe partial class SpiceLib
                 // unfortunate situation could arise if a frame kernel
                 // is corrupted.
                 //
-                _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+                _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
                 return;
             }
 
@@ -772,8 +772,8 @@ public unsafe partial class SpiceLib
             // error message.
             //
             SETMSG(errmsg, 1840);
-            SIGERR(_text + 61560 /* "SPICE(NOFRAMECONNECT)" */, 21);
-            _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+            SIGERR(__text + 61560 /* "SPICE(NOFRAMECONNECT)" */, 21);
+            _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
             return;
         }
 
@@ -800,7 +800,7 @@ public unsafe partial class SpiceLib
         INVSTM(&trans2[get * 36 - 36], &trans[cmnode * 36 - 36]);
         _ZZMSXF_core(trans, &cmnode, xform);
 
-        _CHKOUT_core(_text + 201192 /* "ZZFRMCH1" */, 8);
+        _CHKOUT_core(__text + 201192 /* "ZZFRMCH1" */, 8);
         return;
     }
 
@@ -808,14 +808,14 @@ public unsafe partial class SpiceLib
     private void _ZZFRMCH1_scoped(int* frame1, int* frame2, double* et, double* xform)
     {
         // ZZFRMCH1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFRMCH1_core(frame1, frame2, et, xform);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

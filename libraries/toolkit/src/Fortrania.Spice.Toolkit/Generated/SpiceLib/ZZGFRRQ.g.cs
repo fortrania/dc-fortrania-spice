@@ -221,16 +221,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double lt = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[56];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[56];
+            __locals = __onStack;
         }
-        double* state = (double*)_locals;
-        byte* @ref = _locals + 48;
+        double* state = (double*)__locals;
+        byte* @ref = __locals + 48;
 
         //
         // Standard SPICE error handling.
@@ -241,7 +241,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 211720 /* "ZZGFRRQ" */, 7);
+            _CHKIN_core(__text + 211720 /* "ZZGFRRQ" */, 7);
         }
 
         //
@@ -249,12 +249,12 @@ public unsafe partial class SpiceLib
         // This calculation is invariant with respect to reference
         // frame; we use 'J2000'.
         //
-        Assign(@ref, 5, _text + 2944 /* "J2000" */, 5);
+        Assign(@ref, 5, __text + 2944 /* "J2000" */, 5);
         SPKEZ(targ, et, @ref, 5, abcorr, abcorr_len, obs, state, &lt);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 211720 /* "ZZGFRRQ" */, 7);
+            _CHKOUT_core(__text + 211720 /* "ZZGFRRQ" */, 7);
             return;
         }
 
@@ -266,7 +266,7 @@ public unsafe partial class SpiceLib
         //
         // All done.
         //
-        _CHKOUT_core(_text + 211720 /* "ZZGFRRQ" */, 7);
+        _CHKOUT_core(__text + 211720 /* "ZZGFRRQ" */, 7);
         return;
     }
 
@@ -274,14 +274,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFRRQ_scoped(double* et, int* targ, int* obs, byte* abcorr, int abcorr_len, double* value)
     {
         // ZZGFRRQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFRRQ_core(et, targ, obs, abcorr, abcorr_len, value);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

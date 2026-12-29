@@ -246,19 +246,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dirsiz = 100;
         const int bufsiz = 101;
         const int statsz = 6;
-        byte* _locals = _region.Start + 143456;
+        byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[864];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[864];
+            __locals = __onStack;
         }
-        double* buffer = (double*)_locals;
-        double* contrl = (double*)(_locals + 808);
-        double* dc = (double*)(_locals + 824);
+        double* buffer = (double*)__locals;
+        double* contrl = (double*)(__locals + 808);
+        double* dc = (double*)(__locals + 824);
         int begidx = 0;
         int begin = 0;
         int bufbas = 0;
@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
         int group = 0;
         int high = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 840);
+        int* ic = (int*)(__locals + 840);
         int last = 0;
         int low = 0;
         int n = 0;
@@ -282,8 +282,8 @@ public unsafe partial class SpiceLib
         int timbas = 0;
         int type = 0;
         int wndsiz = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
 
@@ -299,7 +299,7 @@ public unsafe partial class SpiceLib
         // Unpack the segment descriptor, and get the start and end addresses
         // of the segment.
         //
-        _DAFUS_core(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _DAFUS_core(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         type = ic[3];
         begin = ic[4];
@@ -310,11 +310,11 @@ public unsafe partial class SpiceLib
         //
         if ((type != 9) && (type != 13))
         {
-            _CHKIN_core(_text + 117704 /* "SPKR09" */, 6);
-            SETMSG(_text + 117712 /* "You are attempting to locate type 9 or type 13 data in a type # data segment." */, 77);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &type);
-            SIGERR(_text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
-            _CHKOUT_core(_text + 117704 /* "SPKR09" */, 6);
+            _CHKIN_core(__text + 117704 /* "SPKR09" */, 6);
+            SETMSG(__text + 117712 /* "You are attempting to locate type 9 or type 13 data in a type # data segment." */, 77);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &type);
+            SIGERR(__text + 117592 /* "SPICE(WRONGSPKTYPE)" */, 19);
+            _CHKOUT_core(__text + 117704 /* "SPKR09" */, 6);
             return;
         }
 
@@ -324,14 +324,14 @@ public unsafe partial class SpiceLib
         //
         if ((et_value < dc[0]) || (et_value > dc[1]))
         {
-            _CHKIN_core(_text + 117704 /* "SPKR09" */, 6);
-            SETMSG(_text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
-            _ERRDP_core(_text + 992 /* "#" */, 1, et);
+            _CHKIN_core(__text + 117704 /* "SPKR09" */, 6);
+            SETMSG(__text + 89888 /* "Request time # is outside of descriptor bounds # : #." */, 53);
+            _ERRDP_core(__text + 992 /* "#" */, 1, et);
             et_value = *et;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[0]);
-            _ERRDP_core(_text + 992 /* "#" */, 1, &dc[1]);
-            SIGERR(_text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
-            _CHKOUT_core(_text + 117704 /* "SPKR09" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[0]);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &dc[1]);
+            SIGERR(__text + 89944 /* "SPICE(TIMEOUTOFBOUNDS)" */, 22);
+            _CHKOUT_core(__text + 117704 /* "SPKR09" */, 6);
             return;
         }
 
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
         // states make up our output record.
         //
         //
-        DAFGDA(handle, Arg(&_i1, end - 1), &end, contrl);
+        DAFGDA(handle, Arg(&__i1, end - 1), &end, contrl);
 
         degree = Nint(contrl[0]);
         n = Nint(contrl[1]);
@@ -403,7 +403,7 @@ public unsafe partial class SpiceLib
             nread = Math.Min(ndir, bufsiz);
             remain = ndir - nread;
 
-            DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+            DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
 
             while ((buffer[nread - 1] < et_value) && (remain > 0))
             {
@@ -414,7 +414,7 @@ public unsafe partial class SpiceLib
                 //
                 // Note:  NREAD is always > 0 here.
                 //
-                DAFGDA(handle, Arg(&_i1, bufbas + 1), Arg(&_i2, bufbas + nread), buffer);
+                DAFGDA(handle, Arg(&__i1, bufbas + 1), Arg(&__i2, bufbas + nread), buffer);
             }
 
             //
@@ -456,14 +456,14 @@ public unsafe partial class SpiceLib
 
         timbas = dirbas - n;
 
-        DAFGDA(handle, Arg(&_i1, timbas + begidx), Arg(&_i2, timbas + endidx), buffer);
+        DAFGDA(handle, Arg(&__i1, timbas + begidx), Arg(&__i2, timbas + endidx), buffer);
 
         //
         // Find two adjacent epochs bounding the request epoch.  The request
         // time cannot be greater than all of epochs in the group, and it
         // cannot precede the first element of the group.
         //
-        i = LSTLTD(et, Arg(&_i1, endidx - begidx + 1), buffer);
+        i = LSTLTD(et, Arg(&__i1, endidx - begidx + 1), buffer);
         et_value = *et;
 
         //
@@ -545,14 +545,14 @@ public unsafe partial class SpiceLib
         //
         // Read the states.
         //
-        DAFGDA(handle, Arg(&_i1, begin + (first - 1) * statsz), Arg(&_i2, begin + last * statsz - 1), &record[1]);
+        DAFGDA(handle, Arg(&__i1, begin + (first - 1) * statsz), Arg(&__i2, begin + last * statsz - 1), &record[1]);
 
         //
         // Finally, add the epochs to the output record.
         //
         start = begin + n * statsz + first - 2;
 
-        DAFGDA(handle, Arg(&_i1, start + 1), Arg(&_i2, start + wndsiz), &record[2 + wndsiz * statsz - 1]);
+        DAFGDA(handle, Arg(&__i1, start + 1), Arg(&__i2, start + wndsiz), &record[2 + wndsiz * statsz - 1]);
 
         return;
     }
@@ -561,14 +561,14 @@ public unsafe partial class SpiceLib
     private void _SPKR09_scoped(int* handle, double* descr, double* et, double* record)
     {
         // SPKR09 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKR09_core(handle, descr, et, record);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

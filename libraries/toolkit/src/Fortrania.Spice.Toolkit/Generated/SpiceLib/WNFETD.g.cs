@@ -261,7 +261,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int card = 0;
         int end = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -274,7 +274,7 @@ public unsafe partial class SpiceLib
         {
             return;
         }
-        CHKIN(_text + 148624 /* "WNFETD" */, 6);
+        CHKIN(__text + 148624 /* "WNFETD" */, 6);
 
         //
         //
@@ -286,8 +286,8 @@ public unsafe partial class SpiceLib
 
         if (n_value < 1 || card < end)
         {
-            SETMSG(_text + 148632 /* "WNFETD: No such interval." */, 25);
-            SIGERR(_text + 58552 /* "SPICE(NOINTERVAL)" */, 17);
+            SETMSG(__text + 148632 /* "WNFETD: No such interval." */, 25);
+            SIGERR(__text + 58552 /* "SPICE(NOINTERVAL)" */, 17);
         }
         else
         {
@@ -295,7 +295,7 @@ public unsafe partial class SpiceLib
             *right = window[end + 5];
         }
 
-        CHKOUT(_text + 148624 /* "WNFETD" */, 6);
+        CHKOUT(__text + 148624 /* "WNFETD" */, 6);
 
         return;
     }

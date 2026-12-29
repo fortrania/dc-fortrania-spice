@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TANGPT0()
     {
-        byte* _state = _stateMemory.Allocate(976);
-        _state_F_TANGPT0 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(976);
+        _state_F_TANGPT0 = __state;
+        return __state;
     }
 
     // $Procedure F_TANGPT0 ( Test tangent point routine, part 0 )
@@ -158,43 +158,43 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_F_TANGPT0;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_TANGPT0;
+        if (__state == null)
         {
-            _state = _load_F_TANGPT0();
+            __state = _load_F_TANGPT0();
         }
-        byte* abcorr = _state + 0;
-        byte* corloc = _state + 8;
-        byte* dref = _state + 32;
-        byte* fixref = _state + 64;
-        byte* method = _state + 96;
-        byte* obsrvr = _state + 600;
-        byte* target = _state + 640;
-        double* alt = (double*)(_state + 680);
-        double* dvals = (double*)(_state + 688);
-        double* dvec = (double*)(_state + 720);
-        double* et = (double*)(_state + 744);
-        double* radii = (double*)(_state + 752);
-        double* range = (double*)(_state + 776);
-        double* srfpt = (double*)(_state + 784);
-        double* srfvec = (double*)(_state + 808);
-        double* tanpt = (double*)(_state + 832);
-        double* trgepc = (double*)(_state + 856);
-        double* xalt = (double*)(_state + 864);
-        double* xrange = (double*)(_state + 872);
-        double* xtanpt = (double*)(_state + 880);
-        double* xtrgep = (double*)(_state + 904);
-        double* xsrfpt = (double*)(_state + 912);
-        double* xsrfvc = (double*)(_state + 936);
-        int* handle = (int*)(_state + 960);
-        int* i = (int*)(_state + 964);
-        int* nrad = (int*)(_state + 968);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* abcorr = __state + 0;
+        byte* corloc = __state + 8;
+        byte* dref = __state + 32;
+        byte* fixref = __state + 64;
+        byte* method = __state + 96;
+        byte* obsrvr = __state + 600;
+        byte* target = __state + 640;
+        double* alt = (double*)(__state + 680);
+        double* dvals = (double*)(__state + 688);
+        double* dvec = (double*)(__state + 720);
+        double* et = (double*)(__state + 744);
+        double* radii = (double*)(__state + 752);
+        double* range = (double*)(__state + 776);
+        double* srfpt = (double*)(__state + 784);
+        double* srfvec = (double*)(__state + 808);
+        double* tanpt = (double*)(__state + 832);
+        double* trgepc = (double*)(__state + 856);
+        double* xalt = (double*)(__state + 864);
+        double* xrange = (double*)(__state + 872);
+        double* xtanpt = (double*)(__state + 880);
+        double* xtrgep = (double*)(__state + 904);
+        double* xsrfpt = (double*)(__state + 912);
+        double* xsrfvc = (double*)(__state + 936);
+        int* handle = (int*)(__state + 960);
+        int* i = (int*)(__state + 964);
+        int* nrad = (int*)(__state + 968);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -202,7 +202,7 @@ public unsafe partial class TSpiceMain
         // Open the test family.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 396152 /* "F_TANGPT0" */, 9);
+        _TestUtil.TOPEN(__text + 396152 /* "F_TANGPT0" */, 9);
         i_value = *i;
 
         // *****************************************************************
@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 100784 /* "Setup" */, 5);
+        _TestUtil.TCASE(__text + 100784 /* "Setup" */, 5);
         i_value = *i;
 
         //
@@ -226,171 +226,171 @@ public unsafe partial class TSpiceMain
         //
         // Create default test PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        _TestUtil.TSTPCK(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&__i1, 1), Arg(&__i2, 1));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Create test SPK.
         //
-        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        _TestUtil.TSTSPK(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&__i1, 1), handle);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396216 /* "Error: no ID code for target." */, 29);
+        _TestUtil.TCASE(__text + 396216 /* "Error: no ID code for target." */, 29);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 396248 /* "XMOON" */, 5);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 396248 /* "XMOON" */, 5);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396272 /* "Error: no ID code for observer." */, 31);
+        _TestUtil.TCASE(__text + 396272 /* "Error: no ID code for observer." */, 31);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 396304 /* "XEARTH" */, 6);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 396304 /* "XEARTH" */, 6);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396272 /* "Error: no ID code for observer." */, 31);
+        _TestUtil.TCASE(__text + 396272 /* "Error: no ID code for observer." */, 31);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 396304 /* "XEARTH" */, 6);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 396304 /* "XEARTH" */, 6);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396312 /* "Error: zero-length normal vector." */, 33);
+        _TestUtil.TCASE(__text + 396312 /* "Error: zero-length normal vector." */, 33);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396352 /* "Error: invalid aberration correction." */, 37);
+        _TestUtil.TCASE(__text + 396352 /* "Error: invalid aberration correction." */, 37);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 396392 /* "CN-S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 396392 /* "CN-S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396400 /* "Error: consecutive calls with blank aberration correction." */, 58);
+        _TestUtil.TCASE(__text + 396400 /* "Error: consecutive calls with blank aberration correction." */, 58);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 1072 /* " " */, 1);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 1072 /* " " */, 1);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
@@ -400,313 +400,313 @@ public unsafe partial class TSpiceMain
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396464 /* "Error: invalid aberration correction locus." */, 43);
+        _TestUtil.TCASE(__text + 396464 /* "Error: invalid aberration correction locus." */, 43);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396512 /* "TANGPT" */, 6);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396512 /* "TANGPT" */, 6);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396520 /* "Error: observer is target." */, 26);
+        _TestUtil.TCASE(__text + 396520 /* "Error: observer is target." */, 26);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396552 /* "Error: target frame not recognized." */, 35);
+        _TestUtil.TCASE(__text + 396552 /* "Error: target frame not recognized." */, 35);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 396592 /* "IAU_MOOOON" */, 10);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 396592 /* "IAU_MOOOON" */, 10);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396608 /* "Error: no orientation data available for target frame." */, 54);
+        _TestUtil.TCASE(__text + 396608 /* "Error: no orientation data available for target frame." */, 54);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5064 /* "EARTH" */, 5);
         *et = 0.0;
-        Assign(fixref, 32, _text + 179304 /* "ITRF93" */, 6);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 179304 /* "ITRF93" */, 6);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5056 /* "MOON" */, 4);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396664 /* "Error: target frame center is not target." */, 41);
+        _TestUtil.TCASE(__text + 396664 /* "Error: target frame center is not target." */, 41);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396712 /* "Error: target radii unavailable." */, 32);
+        _TestUtil.TCASE(__text + 396712 /* "Error: target radii unavailable." */, 32);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
-        _SpiceLib.DVPOOL(_text + 396752 /* "BODY301_RADII" */, 13);
+        _SpiceLib.DVPOOL(__text + 396752 /* "BODY301_RADII" */, 13);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
         i_value = *i;
 
         //
         // Restore Moon radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396768 /* "Error: too few target radii; 3 required." */, 40);
+        _TestUtil.TCASE(__text + 396768 /* "Error: too few target radii; 3 required." */, 40);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
-        _SpiceLib.BODVCD(Arg(&_i1, 301), _text + 11824 /* "RADII" */, 5, Arg(&_i2, 3), nrad, radii);
+        _SpiceLib.BODVCD(Arg(&__i1, 301), __text + 11824 /* "RADII" */, 5, Arg(&__i2, 3), nrad, radii);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PDPOOL(_text + 396752 /* "BODY301_RADII" */, 13, Arg(&_i1, 2), radii);
+        _SpiceLib.PDPOOL(__text + 396752 /* "BODY301_RADII" */, 13, Arg(&__i1, 2), radii);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         i_value = *i;
 
         //
         // Restore Moon radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396816 /* "Error: too many target radii; 3 required." */, 41);
+        _TestUtil.TCASE(__text + 396816 /* "Error: too many target radii; 3 required." */, 41);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         for (i_value = 1; i_value <= 4; i_value += 1)
         {
             dvals[i_value - 1] = (double)i_value;
         }
 
-        _SpiceLib.PDPOOL(_text + 396752 /* "BODY301_RADII" */, 13, Arg(&_i1, 4), dvals);
+        _SpiceLib.PDPOOL(__text + 396752 /* "BODY301_RADII" */, 13, Arg(&__i1, 4), dvals);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
         i_value = *i;
 
         //
         // Restore Moon radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396864 /* "Error: ray frame not recognized." */, 32);
+        _TestUtil.TCASE(__text + 396864 /* "Error: ray frame not recognized." */, 32);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text + 5376 /* "XYZ" */, 3);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text + 5376 /* "XYZ" */, 3);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 190584 /* "SPICE(NOFRAME)" */, 14, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396904 /* "Error: no orientation data available for ray frame." */, 51);
+        _TestUtil.TCASE(__text + 396904 /* "Error: no orientation data available for ray frame." */, 51);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text + 179304 /* "ITRF93" */, 6);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text + 179304 /* "ITRF93" */, 6);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 139032 /* "SPICE(FRAMEDATANOTFOUND)" */, 24, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 396960 /* "Error: no ephemeris data available for observer." */, 48);
+        _TestUtil.TCASE(__text + 396960 /* "Error: no ephemeris data available for observer." */, 48);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 179256 /* "GASPRA" */, 6);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 179256 /* "GASPRA" */, 6);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 397016 /* "Error: no ephemeris data available for target." */, 46);
+        _TestUtil.TCASE(__text + 397016 /* "Error: no ephemeris data available for target." */, 46);
         i_value = *i;
 
         //
@@ -718,84 +718,84 @@ public unsafe partial class TSpiceMain
         // Create test PCK containing data from pck00010.tpc. Clear out
         // existing PCK data first.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
         _SpiceLib.CLPOOL();
-        _TestUtil.T_PCK10(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK10(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16, Arg(&__i1, 1), Arg(&__i2, 1));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 179256 /* "GASPRA" */, 6);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 179256 /* "GASPRA" */, 6);
         *et = 0.0;
-        Assign(fixref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 180072 /* "IAU_GASPRA" */, 10);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
         i_value = *i;
 
         //
         // Restore default text kernels.
         //
         _TestUtil.TSTLSK();
-        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 397064 /* "Error: observer is inside target ellipsoid." */, 43);
+        _TestUtil.TCASE(__text + 397064 /* "Error: observer is inside target ellipsoid." */, 43);
         i_value = *i;
 
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         //
         // Make the Moon's radii long enough so the Moon envelops the Earth.
         //
-        _SpiceLib.FILLD(Arg(&_d1, 1000000.0), Arg(&_i1, 3), dvals);
+        _SpiceLib.FILLD(Arg(&__d1, 1000000.0), Arg(&__i1, 3), dvals);
 
-        _SpiceLib.PDPOOL(_text + 396752 /* "BODY301_RADII" */, 13, Arg(&_i1, 3), dvals);
+        _SpiceLib.PDPOOL(__text + 396752 /* "BODY301_RADII" */, 13, Arg(&__i1, 3), dvals);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
 
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 397112 /* "SPICE(INVALIDGEOMETRY)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 397112 /* "SPICE(INVALIDGEOMETRY)" */, 22, ok);
         i_value = *i;
 
         //
         // Restore target radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         // *****************************************************************
@@ -808,61 +808,61 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 397136 /* "Change observer name-ID association." */, 36);
+        _TestUtil.TCASE(__text + 397136 /* "Change observer name-ID association." */, 36);
         i_value = *i;
 
         //
         // Perform normal computation with the Earth as observer.
         //
-        Assign(method, 500, _text + 5024 /* "ELLIPSOID" */, 9);
-        Assign(target, 36, _text + 5056 /* "MOON" */, 4);
+        Assign(method, 500, __text + 5024 /* "ELLIPSOID" */, 9);
+        Assign(target, 36, __text + 5056 /* "MOON" */, 4);
         *et = 0.0;
-        Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
-        Assign(abcorr, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(corloc, 20, _text + 396256 /* "TANGENT POINT" */, 13);
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
-        Assign(dref, 32, _text /* "J2000" */, 5);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), dvec);
+        Assign(fixref, 32, __text + 6640 /* "IAU_MOON" */, 8);
+        Assign(abcorr, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(corloc, 20, __text + 396256 /* "TANGENT POINT" */, 13);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
+        Assign(dref, 32, __text /* "J2000" */, 5);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), dvec);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, xtanpt, xalt, xrange, xsrfpt, xtrgep, xsrfvc);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Now map the name JUPITER to the ID code 399.
         //
-        _SpiceLib.PCPOOL(_text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&_i1, 1), _text + 11184 /* "JUPITER" */, 7);
+        _SpiceLib.PCPOOL(__text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&__i1, 1), __text + 11184 /* "JUPITER" */, 7);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.PIPOOL(_text + 236040 /* "NAIF_BODY_CODE" */, 14, Arg(&_i1, 1), Arg(&_i2, 399));
+        _SpiceLib.PIPOOL(__text + 236040 /* "NAIF_BODY_CODE" */, 14, Arg(&__i1, 1), Arg(&__i2, 399));
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         //
         // Repeat the call, using JUPITER as the observer name.
         //
-        Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
+        Assign(obsrvr, 36, __text + 5064 /* "EARTH" */, 5);
 
         _SpiceLib.TANGPT(method, 500, target, 36, et, fixref, 32, abcorr, 5, corloc, 20, obsrvr, 36, dref, 32, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 257888 /* "ALT" */, 3, alt, _text + 1192 /* "=" */, 1, xalt, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 257888 /* "ALT" */, 3, alt, __text + 1192 /* "=" */, 1, xalt, Arg(&__d1, 0.0), ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 3424 /* "RANGE" */, 5, range, _text + 1192 /* "=" */, 1, xrange, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(__text + 3424 /* "RANGE" */, 5, range, __text + 1192 /* "=" */, 1, xrange, Arg(&__d1, 0.0), ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 397176 /* "TANPT" */, 5, tanpt, _text + 1192 /* "=" */, 1, xtanpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 397176 /* "TANPT" */, 5, tanpt, __text + 1192 /* "=" */, 1, xtanpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKAD(_text + 397184 /* "SRFPT" */, 5, srfpt, _text + 1192 /* "=" */, 1, xsrfpt, Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 397184 /* "SRFPT" */, 5, srfpt, __text + 1192 /* "=" */, 1, xsrfpt, Arg(&__i1, 3), Arg(&__d1, 0.0), ok);
         i_value = *i;
 
         //
@@ -874,36 +874,36 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         i_value = *i;
 
         _SpiceLib.KCLEAR();
         *i = i_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(__text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(handle);
-            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(__text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *i = i_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 

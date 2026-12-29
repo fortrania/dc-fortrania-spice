@@ -207,16 +207,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nitems = 16;
-        byte* _locals = _region.Start + 80;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
-        int _i1 = 0;
+        double* data = (double*)__locals;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -227,7 +227,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 120104 /* "SPKS15" */, 6);
+            _CHKIN_core(__text + 120104 /* "SPKS15" */, 6);
         }
 
         //
@@ -235,7 +235,7 @@ public unsafe partial class SpiceLib
         //
         if (*begin > *end)
         {
-            _CHKOUT_core(_text + 120104 /* "SPKS15" */, 6);
+            _CHKOUT_core(__text + 120104 /* "SPKS15" */, 6);
             return;
         }
 
@@ -248,9 +248,9 @@ public unsafe partial class SpiceLib
         //
         // Now write the data into the output file.
         //
-        DAFADA(data, Arg(&_i1, nitems));
+        DAFADA(data, Arg(&__i1, nitems));
 
-        _CHKOUT_core(_text + 120104 /* "SPKS15" */, 6);
+        _CHKOUT_core(__text + 120104 /* "SPKS15" */, 6);
         return;
     }
 
@@ -258,14 +258,14 @@ public unsafe partial class SpiceLib
     private void _SPKS15_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS15_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

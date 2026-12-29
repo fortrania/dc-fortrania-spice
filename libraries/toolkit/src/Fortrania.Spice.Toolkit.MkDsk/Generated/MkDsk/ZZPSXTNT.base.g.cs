@@ -184,21 +184,21 @@ public unsafe partial class MkDskMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvrt = 16000002;
         const int maxplt = 32000000;
-        byte* _locals = _region.Start + 3120;
+        byte* __locals = _region.Start + 3120;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* pltbds = (double*)_locals;
+        double* pltbds = (double*)__locals;
         double sum = 0;
         int i = 0;
         int j = 0;
         int k = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nv_value = *nv;
         int np_value = *np;
@@ -207,30 +207,30 @@ public unsafe partial class MkDskMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 20176 /* "ZZPSXTNT" */, 8);
+        _SpiceLib.CHKIN(__text + 20176 /* "ZZPSXTNT" */, 8);
 
         //
         // Reject invalid plate and vertex counts.
         //
         if ((nv_value < 3) || (nv_value > maxvrt))
         {
-            _SpiceLib.SETMSG(_text + 20192 /* "Vertex count NV = #; count must be in the range 3:#." */, 52);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nv);
+            _SpiceLib.SETMSG(__text + 20192 /* "Vertex count NV = #; count must be in the range 3:#." */, 52);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nv);
             nv_value = *nv;
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxvrt));
-            _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20176 /* "ZZPSXTNT" */, 8);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxvrt));
+            _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20176 /* "ZZPSXTNT" */, 8);
             return;
         }
 
         if ((np_value < 1) || (np_value > maxplt))
         {
-            _SpiceLib.SETMSG(_text + 20248 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, np);
+            _SpiceLib.SETMSG(__text + 20248 /* "Plate count NP = #; count must be in the range 1:#." */, 51);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, np);
             np_value = *np;
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, Arg(&_i1, maxplt));
-            _SpiceLib.SIGERR(_text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 20176 /* "ZZPSXTNT" */, 8);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, Arg(&__i1, maxplt));
+            _SpiceLib.SIGERR(__text + 472 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _SpiceLib.CHKOUT(__text + 20176 /* "ZZPSXTNT" */, 8);
             return;
         }
 
@@ -244,8 +244,8 @@ public unsafe partial class MkDskMain
             extent[i * 2 - 1] = _SpiceLib.DPMIN();
         }
 
-        int _last2 = nv_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = nv_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             for (j = 1; j <= 3; j += 1)
             {
@@ -260,8 +260,8 @@ public unsafe partial class MkDskMain
         //
         sum = 0.0;
 
-        int _last4 = np_value;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = np_value;
+        for (i = 1; i <= __last4; i += 1)
         {
             //
             // I is the current plate index.
@@ -298,7 +298,7 @@ public unsafe partial class MkDskMain
         //
         *avplex = sum / (3 * np_value);
 
-        _SpiceLib.CHKOUT(_text + 20176 /* "ZZPSXTNT" */, 8);
+        _SpiceLib.CHKOUT(__text + 20176 /* "ZZPSXTNT" */, 8);
         return;
     }
 
@@ -306,14 +306,14 @@ public unsafe partial class MkDskMain
     private void _ZZPSXTNT_base_scoped(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
         // _ZZPSXTNT_base called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSXTNT_base_core(nv, verts, np, plates, extent, avplex);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

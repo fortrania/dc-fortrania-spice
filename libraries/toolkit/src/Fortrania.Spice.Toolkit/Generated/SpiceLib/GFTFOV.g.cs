@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GFTFOV()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_GFTFOV = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_GFTFOV = __state;
+        return __state;
     }
 
     private static void _GFTFOV_passes_GFSTEP(object target, double* a1, double* a2)
@@ -980,22 +980,22 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int zzget = -1;
         const int gf_tol = 3;
         const double cnvtol = 1E-06;
         const bool rpt = false;
         const bool bail = false;
-        byte* _state = _state_GFTFOV;
-        if (_state == null)
+        byte* __state = _state_GFTFOV;
+        if (__state == null)
         {
-            _state = _load_GFTFOV();
+            __state = _load_GFTFOV();
         }
-        double* raydir = (double*)(_state + 0);
+        double* raydir = (double*)(__state + 0);
         double tol = 0;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1005,16 +1005,16 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 71424 /* "GFTFOV" */, 6);
+        CHKIN(__text + 71424 /* "GFTFOV" */, 6);
 
         //
         // Reject the target shape 'RAY'.
         //
-        if (EQSTR(tshape, tshape_len, _text + 60320 /* RYSHAP = "RAY" */, 3))
+        if (EQSTR(tshape, tshape_len, __text + 60320 /* RYSHAP = "RAY" */, 3))
         {
-            SETMSG(_text + 71432 /* "The target shape RAY is not supported by this routine. Use the routine GFRFOV instead." */, 86);
-            SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            CHKOUT(_text + 71424 /* "GFTFOV" */, 6);
+            SETMSG(__text + 71432 /* "The target shape RAY is not supported by this routine. Use the routine GFRFOV instead." */, 86);
+            SIGERR(__text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
+            CHKOUT(__text + 71424 /* "GFTFOV" */, 6);
             return;
         }
 
@@ -1030,10 +1030,10 @@ public unsafe partial class SpiceLib
         //
         if (SIZED(result) < 2)
         {
-            SETMSG(_text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
-            CHKOUT(_text + 71424 /* "GFTFOV" */, 6);
+            SETMSG(__text + 70000 /* "Result window size must be at least 2 but was #." */, 48);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 59696 /* "SPICE(WINDOWTOOSMALL)" */, 21);
+            CHKOUT(__text + 71424 /* "GFTFOV" */, 6);
             return;
         }
 
@@ -1045,7 +1045,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if no stored tolerance value.
@@ -1058,9 +1058,9 @@ public unsafe partial class SpiceLib
         //
         // Look for solutions.
         //
-        GFFOVE(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, &tol, (void*)(delegate*<object, double*, double*, void>)&_GFTFOV_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFTFOV_passes_GFREFN, this, Arg(&_i1, rpt ? 1 : 0), &_GFTFOV_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFTFOV_passes_GFREPU, this, &_GFTFOV_passes_GFREPF, this, Arg(&_i2, bail ? 1 : 0), &_GFTFOV_passes_GFBAIL, this, cnfine, result);
+        GFFOVE(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, &tol, (void*)(delegate*<object, double*, double*, void>)&_GFTFOV_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFTFOV_passes_GFREFN, this, Arg(&__i1, rpt ? 1 : 0), &_GFTFOV_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFTFOV_passes_GFREPU, this, &_GFTFOV_passes_GFREPF, this, Arg(&__i2, bail ? 1 : 0), &_GFTFOV_passes_GFBAIL, this, cnfine, result);
 
-        CHKOUT(_text + 71424 /* "GFTFOV" */, 6);
+        CHKOUT(__text + 71424 /* "GFTFOV" */, 6);
         return;
     }
 }

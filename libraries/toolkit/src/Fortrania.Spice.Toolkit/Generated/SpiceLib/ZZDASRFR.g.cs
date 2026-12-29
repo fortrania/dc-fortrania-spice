@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDASRFR()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        int* first = (int*)(_state + 4);
-        int* natbff = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(8);
+        int* first = (int*)(__state + 4);
+        int* natbff = (int*)(__state + 0);
         first[0] = 1;
         natbff[0] = -1;
-        _state_ZZDASRFR = _state;
-        return _state;
+        _state_ZZDASRFR = __state;
+        return __state;
     }
 
     // $Procedure      ZZDASRFR ( DAS, read file record )
@@ -278,7 +278,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int das = 2;
         const int begidw = 1;
         const int endidw = 8;
@@ -292,26 +292,26 @@ public unsafe partial class SpiceLib
         const int endncr = 80;
         const int begncc = 81;
         const int endncc = 84;
-        byte* _state = _state_ZZDASRFR;
-        if (_state == null)
+        byte* __state = _state_ZZDASRFR;
+        if (__state == null)
         {
-            _state = _load_ZZDASRFR();
+            __state = _load_ZZDASRFR();
         }
-        int* natbff = (int*)(_state + 0);
-        int* first = (int*)(_state + 4);
-        byte* _locals = _region.Start + 17632;
+        int* natbff = (int*)(__state + 0);
+        int* first = (int*)(__state + 4);
+        byte* __locals = _region.Start + 17632;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1096];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1096];
+            __locals = __onStack;
         }
-        byte* chrbuf = _locals;
-        byte* tmpidw = _locals + 1024;
-        byte* tmpifn = _locals + 1032;
+        byte* chrbuf = __locals;
+        byte* tmpidw = __locals + 1024;
+        byte* tmpifn = __locals + 1032;
         int ibff = 0;
         int iostat = 0;
         int unit = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -324,7 +324,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 157920 /* "ZZDASRFR" */, 8);
+        _CHKIN_core(__text + 157920 /* "ZZDASRFR" */, 8);
 
         //
         // On the first pass through this routine, get the integer code of
@@ -336,7 +336,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 157920 /* "ZZDASRFR" */, 8);
+                _CHKOUT_core(__text + 157920 /* "ZZDASRFR" */, 8);
                 *first = first_value;
                 return;
             }
@@ -347,16 +347,16 @@ public unsafe partial class SpiceLib
         //
         // Get a logical unit for this DAS file.
         //
-        _ZZDDHHLU_core(handle, _text + 26792 /* "DAS" */, 3, Arg(&_i1, 0), &unit);
+        _ZZDDHHLU_core(handle, __text + 26792 /* "DAS" */, 3, Arg(&__i1, 0), &unit);
 
         //
         // Get the integer code for the file's binary format.
         //
-        ZZDDHPPF(&unit, Arg(&_i1, das), &ibff);
+        ZZDDHPPF(&unit, Arg(&__i1, das), &ibff);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 157920 /* "ZZDASRFR" */, 8);
+            _CHKOUT_core(__text + 157920 /* "ZZDASRFR" */, 8);
             *first = first_value;
             return;
         }
@@ -366,22 +366,22 @@ public unsafe partial class SpiceLib
             //
             // We're looking at a native file. Just read the file record.
             //
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
-            _reader1.Read(tmpidw, 8, 1);
-            _reader1.Read(tmpifn, 60, 1);
-            _reader1.Read(nresvr, 4, 4);
-            _reader1.Read(nresvc, 4, 4);
-            _reader1.Read(ncomr, 4, 4);
-            _reader1.Read(ncomc, 4, 4);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
+            __reader1.Read(tmpidw, 8, 1);
+            __reader1.Read(tmpifn, 60, 1);
+            __reader1.Read(nresvr, 4, 4);
+            __reader1.Read(nresvc, 4, 4);
+            __reader1.Read(ncomr, 4, 4);
+            __reader1.Read(ncomc, 4, 4);
+            iostat = __reader1.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 157936 /* "Could not DAS read file record. File was #.  IOSTAT was #." */, 58);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
-                _CHKOUT_core(_text + 157920 /* "ZZDASRFR" */, 8);
+                SETMSG(__text + 157936 /* "Could not DAS read file record. File was #.  IOSTAT was #." */, 58);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
+                _CHKOUT_core(__text + 157920 /* "ZZDASRFR" */, 8);
                 *first = first_value;
                 return;
             }
@@ -400,18 +400,18 @@ public unsafe partial class SpiceLib
             // We'll read the file record as a character string and then
             // pick it apart.
             //
-            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
-            _reader2.Read(chrbuf, 1024, 1);
-            iostat = _reader2.End();
+            var __reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
+            __reader2.Read(chrbuf, 1024, 1);
+            iostat = __reader2.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 158000 /* "Could not read DAS file record. File is #. IOSTAT was #. File's BFF integer code is #." */, 86);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &ibff);
-                SIGERR(_text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
-                _CHKOUT_core(_text + 157920 /* "ZZDASRFR" */, 8);
+                SETMSG(__text + 158000 /* "Could not read DAS file record. File is #. IOSTAT was #. File's BFF integer code is #." */, 86);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &ibff);
+                SIGERR(__text + 30208 /* "SPICE(DASFILEREADFAILED)" */, 24);
+                _CHKOUT_core(__text + 157920 /* "ZZDASRFR" */, 8);
                 *first = first_value;
                 return;
             }
@@ -425,13 +425,13 @@ public unsafe partial class SpiceLib
             //
             // The integer output arguments require translation.
             //
-            _ZZXLATEI_core(&ibff, chrbuf + 68, 4, Arg(&_i1, 1), nresvr);
-            _ZZXLATEI_core(&ibff, chrbuf + 72, 4, Arg(&_i1, 1), nresvc);
-            _ZZXLATEI_core(&ibff, chrbuf + 76, 4, Arg(&_i1, 1), ncomr);
-            _ZZXLATEI_core(&ibff, chrbuf + 80, 4, Arg(&_i1, 1), ncomc);
+            _ZZXLATEI_core(&ibff, chrbuf + 68, 4, Arg(&__i1, 1), nresvr);
+            _ZZXLATEI_core(&ibff, chrbuf + 72, 4, Arg(&__i1, 1), nresvc);
+            _ZZXLATEI_core(&ibff, chrbuf + 76, 4, Arg(&__i1, 1), ncomr);
+            _ZZXLATEI_core(&ibff, chrbuf + 80, 4, Arg(&__i1, 1), ncomc);
         }
 
-        _CHKOUT_core(_text + 157920 /* "ZZDASRFR" */, 8);
+        _CHKOUT_core(__text + 157920 /* "ZZDASRFR" */, 8);
         *first = first_value;
         return;
     }
@@ -440,14 +440,14 @@ public unsafe partial class SpiceLib
     private void _ZZDASRFR_scoped(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
         // ZZDASRFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDASRFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

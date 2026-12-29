@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DSKRB2()
     {
-        byte* _state = _stateMemory.Allocate(480448);
-        _state_F_DSKRB2 = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(480448);
+        _state_F_DSKRB2 = __state;
+        return __state;
     }
 
     // $Procedure      F_DSKRB2 ( Test DSKRB2 )
@@ -161,7 +161,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nshape = 2;
         const int maxv = 10000;
         const int maxp = 20000;
@@ -170,56 +170,56 @@ public unsafe partial class TSpiceMain
         const int recsys = 3;
         const int pdtsys = 4;
         const double tight = 1E-12;
-        byte* _state = _state_F_DSKRB2;
-        if (_state == null)
+        byte* __state = _state_F_DSKRB2;
+        if (__state == null)
         {
-            _state = _load_F_DSKRB2();
+            __state = _load_F_DSKRB2();
         }
-        byte* fixref = _state + 0;
-        double* a = (double*)(_state + 32);
-        double* alt = (double*)(_state + 40);
-        double* b = (double*)(_state + 48);
-        double* c = (double*)(_state + 56);
-        double* center = (double*)(_state + 64);
-        double* corpar = (double*)(_state + 88);
-        double* dist = (double*)(_state + 168);
-        double* f = (double*)(_state + 176);
-        double* lat = (double*)(_state + 184);
-        double* lon = (double*)(_state + 192);
-        double* mxcor3 = (double*)(_state + 200);
-        double* mncor3 = (double*)(_state + 208);
-        double* normal = (double*)(_state + 216);
-        double* origin = (double*)(_state + 240);
-        double* pltctr = (double*)(_state + 264);
-        double* pnear = (double*)(_state + 288);
-        double* r = (double*)(_state + 312);
-        double* rcross = (double*)(_state + 320);
-        double* s = (double*)(_state + 328);
-        double* tol = (double*)(_state + 336);
-        double* verts = (double*)(_state + 344);
-        double* xmax = (double*)(_state + 240344);
-        double* xmin = (double*)(_state + 240352);
-        int* bodyid = (int*)(_state + 240360);
-        int* corsys = (int*)(_state + 240364);
-        int* dladsc = (int*)(_state + 240368);
-        int* handle = (int*)(_state + 240400);
-        int* i = (int*)(_state + 240404);
-        int* plates = (int*)(_state + 240408);
-        int* n = (int*)(_state + 480408);
-        int* ncross = (int*)(_state + 480412);
-        int* nlat = (int*)(_state + 480416);
-        int* nlon = (int*)(_state + 480420);
-        int* np = (int*)(_state + 480424);
-        int* npolyv = (int*)(_state + 480428);
-        int* nv = (int*)(_state + 480432);
-        int* shapix = (int*)(_state + 480436);
-        int* surfid = (int*)(_state + 480440);
-        int* found = (int*)(_state + 480444);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* fixref = __state + 0;
+        double* a = (double*)(__state + 32);
+        double* alt = (double*)(__state + 40);
+        double* b = (double*)(__state + 48);
+        double* c = (double*)(__state + 56);
+        double* center = (double*)(__state + 64);
+        double* corpar = (double*)(__state + 88);
+        double* dist = (double*)(__state + 168);
+        double* f = (double*)(__state + 176);
+        double* lat = (double*)(__state + 184);
+        double* lon = (double*)(__state + 192);
+        double* mxcor3 = (double*)(__state + 200);
+        double* mncor3 = (double*)(__state + 208);
+        double* normal = (double*)(__state + 216);
+        double* origin = (double*)(__state + 240);
+        double* pltctr = (double*)(__state + 264);
+        double* pnear = (double*)(__state + 288);
+        double* r = (double*)(__state + 312);
+        double* rcross = (double*)(__state + 320);
+        double* s = (double*)(__state + 328);
+        double* tol = (double*)(__state + 336);
+        double* verts = (double*)(__state + 344);
+        double* xmax = (double*)(__state + 240344);
+        double* xmin = (double*)(__state + 240352);
+        int* bodyid = (int*)(__state + 240360);
+        int* corsys = (int*)(__state + 240364);
+        int* dladsc = (int*)(__state + 240368);
+        int* handle = (int*)(__state + 240400);
+        int* i = (int*)(__state + 240404);
+        int* plates = (int*)(__state + 240408);
+        int* n = (int*)(__state + 480408);
+        int* ncross = (int*)(__state + 480412);
+        int* nlat = (int*)(__state + 480416);
+        int* nlon = (int*)(__state + 480420);
+        int* np = (int*)(__state + 480424);
+        int* npolyv = (int*)(__state + 480428);
+        int* nv = (int*)(__state + 480432);
+        int* shapix = (int*)(__state + 480436);
+        int* surfid = (int*)(__state + 480440);
+        int* found = (int*)(__state + 480444);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double a_value = *a;
         double alt_value = *alt;
@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.TOPEN(_text + 132312 /* "F_DSKRB2" */, 8);
+        _TestUtil.TOPEN(__text + 132312 /* "F_DSKRB2" */, 8);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -281,7 +281,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.TCASE(_text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
+                _TestUtil.TCASE(__text + 130088 /* "Set-up: create plates for a tessellated ellipsoid. NLON = 100; NLAT = 50; NV = 4902; NP = 9800." */, 95);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -303,7 +303,7 @@ public unsafe partial class TSpiceMain
 
                 *a = a_value;
                 *c = c_value;
-                _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&_i1, maxv), Arg(&_i2, maxp), nv, verts, np, plates);
+                _Support.ZZELLPLT(a, b, c, nlon, nlat, Arg(&__i1, maxv), Arg(&__i2, maxp), nv, verts, np, plates);
                 a_value = *a;
                 c_value = *c;
                 np_value = *np;
@@ -316,7 +316,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -350,7 +350,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.TCASE(_text + 132328 /* "Set-up: create plates for a tessellated torus." */, 46);
+                _TestUtil.TCASE(__text + 132328 /* "Set-up: create plates for a tessellated torus." */, 46);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -365,18 +365,18 @@ public unsafe partial class TSpiceMain
 
                 *bodyid = 401;
                 *surfid = 1;
-                Assign(fixref, 32, _text + 132376 /* "IAU_PHOBOS" */, 10);
+                Assign(fixref, 32, __text + 132376 /* "IAU_PHOBOS" */, 10);
                 *npolyv = 100;
                 *ncross = 100;
                 *r = 3000.0;
                 *rcross = 300.0;
 
-                _SpiceLib.VPACK(Arg(&_d1, 30000.0), Arg(&_d2, 40000.0), Arg(&_d3, 50000.0), center);
-                _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
+                _SpiceLib.VPACK(Arg(&__d1, 30000.0), Arg(&__d2, 40000.0), Arg(&__d3, 50000.0), center);
+                _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), normal);
 
-                if (_SpiceLib.EXISTS(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15))
+                if (_SpiceLib.EXISTS(__text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15))
                 {
-                    _SpiceLib.DELFIL(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
+                    _SpiceLib.DELFIL(__text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
                     *a = a_value;
                     *c = c_value;
                     *dist = dist_value;
@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
                     *xmin = xmin_value;
                     *i = i_value;
                     *shapix = shapix_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     a_value = *a;
                     alt_value = *alt;
                     c_value = *c;
@@ -407,7 +407,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.T_TORUS(bodyid, surfid, fixref, 32, npolyv, ncross, r, rcross, center, normal, _text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
+                _TestUtil.T_TORUS(bodyid, surfid, fixref, 32, npolyv, ncross, r, rcross, center, normal, __text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -427,7 +427,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Extract the plate set from the DSK we just created.
                 //
-                _SpiceLib.DASOPR(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15, handle);
+                _SpiceLib.DASOPR(__text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15, handle);
                 *a = a_value;
                 *c = c_value;
                 *dist = dist_value;
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -474,7 +474,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -495,7 +495,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKSL(_text + 132408 /* "DLABFS found" */, 12, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 132408 /* "DLABFS found" */, 12, found, Arg(&__i1, 1), ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -519,7 +519,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -532,7 +532,7 @@ public unsafe partial class TSpiceMain
                 nv_value = *nv;
                 shapix_value = *shapix;
 
-                _SpiceLib.DSKV02(handle, dladsc, Arg(&_i1, 1), nv, n, verts);
+                _SpiceLib.DSKV02(handle, dladsc, Arg(&__i1, 1), nv, n, verts);
                 nv_value = *nv;
                 *a = a_value;
                 *c = c_value;
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -555,7 +555,7 @@ public unsafe partial class TSpiceMain
                 nv_value = *nv;
                 shapix_value = *shapix;
 
-                _SpiceLib.DSKP02(handle, dladsc, Arg(&_i1, 1), np, n, plates);
+                _SpiceLib.DSKP02(handle, dladsc, Arg(&__i1, 1), np, n, plates);
                 np_value = *np;
                 *a = a_value;
                 *c = c_value;
@@ -565,7 +565,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -587,7 +587,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -613,7 +613,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.TCASE(_text + 132424 /* "Check the radius extents of the plate set." */, 42);
+            _TestUtil.TCASE(__text + 132424 /* "Check the radius extents of the plate set." */, 42);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -627,7 +627,7 @@ public unsafe partial class TSpiceMain
             shapix_value = *shapix;
 
             *corsys = latsys;
-            _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+            _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
             _SpiceLib.DSKRB2(nv, verts, np, plates, corsys, corpar, mncor3, mxcor3);
             np_value = *np;
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -662,8 +662,8 @@ public unsafe partial class TSpiceMain
             //
             // The maximum radius occurs at a vertex.
             //
-            int _last2 = nv_value;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = nv_value;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 xmax_value = Math.Max(xmax_value, _SpiceLib.VNORM(&verts[i_value * 3 - 3]));
             }
@@ -673,8 +673,8 @@ public unsafe partial class TSpiceMain
             // a plate. We must find the minimum distance of each
             // plate from the origin.
             //
-            int _last3 = np_value;
-            for (i_value = 1; i_value <= _last3; i_value += 1)
+            int __last3 = np_value;
+            for (i_value = 1; i_value <= __last3; i_value += 1)
             {
                 *dist = dist_value;
                 _SpiceLib.PLTNP(origin, &verts[plates[i_value * 3 - 3] * 3 - 3], &verts[plates[i_value * 3 - 2] * 3 - 3], &verts[plates[i_value * 3 - 1] * 3 - 3], pnear, dist);
@@ -687,7 +687,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKSD(_text + 127928 /* "MNCOR3" */, 6, mncor3, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
+            _TestUtil.CHCKSD(__text + 127928 /* "MNCOR3" */, 6, mncor3, __text + 3440 /* "~/" */, 2, xmin, tol, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -731,7 +731,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKSD(_text + 127936 /* "MXCOR3" */, 6, mxcor3, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
+            _TestUtil.CHCKSD(__text + 127936 /* "MXCOR3" */, 6, mxcor3, __text + 3440 /* "~/" */, 2, xmax, tol, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -755,7 +755,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.TCASE(_text + 132472 /* "Check the Z extents of the plate set." */, 37);
+            _TestUtil.TCASE(__text + 132472 /* "Check the Z extents of the plate set." */, 37);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -773,7 +773,7 @@ public unsafe partial class TSpiceMain
             //
 
             *corsys = recsys;
-            _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+            _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
             _SpiceLib.DSKRB2(nv, verts, np, plates, corsys, corpar, mncor3, mxcor3);
             np_value = *np;
@@ -786,7 +786,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -806,8 +806,8 @@ public unsafe partial class TSpiceMain
             xmax_value = _SpiceLib.DPMIN();
             xmin_value = _SpiceLib.DPMAX();
 
-            int _last4 = nv_value;
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = nv_value;
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
                 xmin_value = Math.Min(xmin_value, verts[i_value * 3 - 1]);
                 xmax_value = Math.Max(xmax_value, verts[i_value * 3 - 1]);
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKSD(_text + 127928 /* "MNCOR3" */, 6, mncor3, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
+            _TestUtil.CHCKSD(__text + 127928 /* "MNCOR3" */, 6, mncor3, __text + 3440 /* "~/" */, 2, xmin, tol, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -841,7 +841,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKSD(_text + 127936 /* "MXCOR3" */, 6, mxcor3, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
+            _TestUtil.CHCKSD(__text + 127936 /* "MXCOR3" */, 6, mxcor3, __text + 3440 /* "~/" */, 2, xmax, tol, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -865,7 +865,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.TCASE(_text + 132512 /* "Check the altitude extents of the plate set. Use the spheroid parameters that were used to create the tessellated spheroid." */, 123);
+            _TestUtil.TCASE(__text + 132512 /* "Check the altitude extents of the plate set. Use the spheroid parameters that were used to create the tessellated spheroid." */, 123);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -882,7 +882,7 @@ public unsafe partial class TSpiceMain
             // The coordinate system is rectangular.
             //
             *corsys = pdtsys;
-            _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
+            _SpiceLib.CLEARD(Arg(&__i1, nsypar), corpar);
 
             corpar[0] = a_value;
             f_value = (a_value - c_value) / a_value;
@@ -899,7 +899,7 @@ public unsafe partial class TSpiceMain
             *xmin = xmin_value;
             *i = i_value;
             *shapix = shapix_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             a_value = *a;
             alt_value = *alt;
             c_value = *c;
@@ -920,8 +920,8 @@ public unsafe partial class TSpiceMain
             xmax_value = _SpiceLib.DPMIN();
             xmin_value = _SpiceLib.DPMAX();
 
-            int _last5 = nv_value;
-            for (i_value = 1; i_value <= _last5; i_value += 1)
+            int __last5 = nv_value;
+            for (i_value = 1; i_value <= __last5; i_value += 1)
             {
                 *a = a_value;
                 *f = f_value;
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -960,8 +960,8 @@ public unsafe partial class TSpiceMain
             // the altitude of the plate's center and subtracting the maximum
             // distance from the center of the plate's vertices.
             //
-            int _last6 = np_value;
-            for (i_value = 1; i_value <= _last6; i_value += 1)
+            int __last6 = np_value;
+            for (i_value = 1; i_value <= __last6; i_value += 1)
             {
                 *s = 1.0 / 3.0;
 
@@ -974,7 +974,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -1001,7 +1001,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -1035,7 +1035,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKSD(_text + 127928 /* "MNCOR3" */, 6, mncor3, _text + 3432 /* "~" */, 1, xmin, tol, ok);
+                _TestUtil.CHCKSD(__text + 127928 /* "MNCOR3" */, 6, mncor3, __text + 3432 /* "~" */, 1, xmin, tol, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -1055,7 +1055,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKSD(_text + 127936 /* "MXCOR3" */, 6, mxcor3, _text + 3432 /* "~" */, 1, xmax, tol, ok);
+                _TestUtil.CHCKSD(__text + 127936 /* "MXCOR3" */, 6, mxcor3, __text + 3432 /* "~" */, 1, xmax, tol, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -1078,7 +1078,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKSD(_text + 127928 /* "MNCOR3" */, 6, mncor3, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
+                _TestUtil.CHCKSD(__text + 127928 /* "MNCOR3" */, 6, mncor3, __text + 3440 /* "~/" */, 2, xmin, tol, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -1098,7 +1098,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.CHCKSD(_text + 127936 /* "MXCOR3" */, 6, mxcor3, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
+                _TestUtil.CHCKSD(__text + 127936 /* "MXCOR3" */, 6, mxcor3, __text + 3440 /* "~/" */, 2, xmax, tol, ok);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -1130,7 +1130,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.TCASE(_text + 132640 /* "Bad coordinate system." */, 22);
+        _TestUtil.TCASE(__text + 132640 /* "Bad coordinate system." */, 22);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1143,7 +1143,7 @@ public unsafe partial class TSpiceMain
         nv_value = *nv;
         shapix_value = *shapix;
 
-        _SpiceLib.DSKRB2(nv, verts, np, plates, Arg(&_i1, 0), corpar, mncor3, mxcor3);
+        _SpiceLib.DSKRB2(nv, verts, np, plates, Arg(&__i1, 0), corpar, mncor3, mxcor3);
         np_value = *np;
         nv_value = *nv;
         *a = a_value;
@@ -1154,7 +1154,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1178,7 +1178,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.TCASE(_text + 132664 /* "Bad coordinate parameters." */, 26);
+        _TestUtil.TCASE(__text + 132664 /* "Bad coordinate parameters." */, 26);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1205,7 +1205,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1233,7 +1233,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1263,7 +1263,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
+        _TestUtil.TCASE(__text + 130056 /* "Clean up." */, 9);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1285,7 +1285,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;
@@ -1298,7 +1298,7 @@ public unsafe partial class TSpiceMain
         nv_value = *nv;
         shapix_value = *shapix;
 
-        _SpiceLib.DELFIL(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
+        _SpiceLib.DELFIL(__text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
         *a = a_value;
         *c = c_value;
         *dist = dist_value;
@@ -1307,7 +1307,7 @@ public unsafe partial class TSpiceMain
         *xmin = xmin_value;
         *i = i_value;
         *shapix = shapix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         a_value = *a;
         alt_value = *alt;
         c_value = *c;

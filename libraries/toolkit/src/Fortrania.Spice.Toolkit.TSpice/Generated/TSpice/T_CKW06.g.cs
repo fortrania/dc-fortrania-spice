@@ -33,14 +33,14 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_CKW06()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* pktszs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* pktszs = (int*)(__state + 0);
         pktszs[0] = 8;
         pktszs[1] = 4;
         pktszs[2] = 14;
         pktszs[3] = 7;
-        _state_T_CKW06 = _state;
-        return _state;
+        _state_T_CKW06 = __state;
+        return __state;
     }
 
     // $Procedure      T_CKW06 ( CK, Write segment, type 6 )
@@ -681,7 +681,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dtype = 6;
         const int nd = 2;
         const int ni = 6;
@@ -690,24 +690,24 @@ public unsafe partial class TSpiceMain
         const int dirsiz = 100;
         const int itrue = 1;
         const int ifalse = -1;
-        byte* _state = _state_T_CKW06;
-        if (_state == null)
+        byte* __state = _state_T_CKW06;
+        if (__state == null)
         {
-            _state = _load_T_CKW06();
+            __state = _load_T_CKW06();
         }
-        int* pktszs = (int*)(_state + 0);
-        byte* _locals = _region.Start + 1024;
+        int* pktszs = (int*)(__state + 0);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         int bepix = 0;
         int eepix = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 56);
+        int* ic = (int*)(__locals + 56);
         int isel = 0;
         int j = 0;
         int k = 0;
@@ -722,9 +722,9 @@ public unsafe partial class TSpiceMain
         int segend = 0;
         int subtyp = 0;
         int winsiz = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nintvl_value = *nintvl;
 
@@ -736,7 +736,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 631472 /* "T_CKW06" */, 7);
+        _SpiceLib.CHKIN(__text + 631472 /* "T_CKW06" */, 7);
 
         //
         // Check the input data before writing to the file.
@@ -868,7 +868,7 @@ public unsafe partial class TSpiceMain
         dc[0] = *first;
         dc[1] = *last;
 
-        _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
+        _SpiceLib.DAFPS(Arg(&__i1, nd), Arg(&__i2, ni), dc, ic, descr);
 
         //
         // Begin a new segment.
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 631472 /* "T_CKW06" */, 7);
+            _SpiceLib.CHKOUT(__text + 631472 /* "T_CKW06" */, 7);
             return;
         }
 
@@ -894,13 +894,13 @@ public unsafe partial class TSpiceMain
         //
         // Write data for each mini-segment to the file.
         //
-        int _last1 = nintvl_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nintvl_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Set the packet size, which is a function of the subtype.
             //
-            subtyp = _SpiceLib.BRCKTI(&subtps[i - 1], Arg(&_i1, c06tp0), Arg(&_i2, c06tp3));
+            subtyp = _SpiceLib.BRCKTI(&subtps[i - 1], Arg(&__i1, c06tp0), Arg(&__i2, c06tp3));
 
             if (subtyp != subtps[i - 1])
             {
@@ -953,26 +953,26 @@ public unsafe partial class TSpiceMain
             //
             // Write the epoch directories to the segment.
             //
-            int _last2 = ndir;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = ndir;
+            for (j = 1; j <= __last2; j += 1)
             {
                 k = bepix - 1 + (j * dirsiz);
 
-                _SpiceLib.DAFADA(&sclkdp[k - 1], Arg(&_i1, 1));
+                _SpiceLib.DAFADA(&sclkdp[k - 1], Arg(&__i1, 1));
             }
 
             //
             // Write the mini-segment's SCLK rate, subtype, window size, and
             // packet count to the segment.
             //
-            _SpiceLib.DAFADA(&rates[i - 1], Arg(&_i1, 1));
-            _SpiceLib.DAFADA(Arg(&_d1, (double)subtps[i - 1]), Arg(&_i1, 1));
-            _SpiceLib.DAFADA(Arg(&_d1, (double)winsiz), Arg(&_i1, 1));
-            _SpiceLib.DAFADA(Arg(&_d1, (double)npkts[i - 1]), Arg(&_i1, 1));
+            _SpiceLib.DAFADA(&rates[i - 1], Arg(&__i1, 1));
+            _SpiceLib.DAFADA(Arg(&__d1, (double)subtps[i - 1]), Arg(&__i1, 1));
+            _SpiceLib.DAFADA(Arg(&__d1, (double)winsiz), Arg(&__i1, 1));
+            _SpiceLib.DAFADA(Arg(&__d1, (double)npkts[i - 1]), Arg(&__i1, 1));
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 631472 /* "T_CKW06" */, 7);
+                _SpiceLib.CHKOUT(__text + 631472 /* "T_CKW06" */, 7);
                 return;
             }
         }
@@ -982,7 +982,7 @@ public unsafe partial class TSpiceMain
         //
         // Next write the interpolation interval bounds.
         //
-        _SpiceLib.DAFADA(ivlbds, Arg(&_i1, nintvl_value + 1));
+        _SpiceLib.DAFADA(ivlbds, Arg(&__i1, nintvl_value + 1));
 
         //
         // Create and write directories for the interval
@@ -993,10 +993,10 @@ public unsafe partial class TSpiceMain
         //
         ndir = nintvl_value / dirsiz;
 
-        int _last3 = ndir;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = ndir;
+        for (i = 1; i <= __last3; i += 1)
         {
-            _SpiceLib.DAFADA(&ivlbds[dirsiz * i - 1], Arg(&_i1, 1));
+            _SpiceLib.DAFADA(&ivlbds[dirsiz * i - 1], Arg(&__i1, 1));
         }
 
         //
@@ -1010,15 +1010,15 @@ public unsafe partial class TSpiceMain
         //
         segend = 0;
 
-        int _last4 = nintvl_value;
-        for (i = 1; i <= _last4; i += 1)
+        int __last4 = nintvl_value;
+        for (i = 1; i <= __last4; i += 1)
         {
             //
             // Set the packet size, which is a function of the subtype. Also
             // set the window size. First check the subtype, which will be
             // used as an array index.
             //
-            subtyp = _SpiceLib.BRCKTI(&subtps[i - 1], Arg(&_i1, c06tp0), Arg(&_i2, c06tp3));
+            subtyp = _SpiceLib.BRCKTI(&subtps[i - 1], Arg(&__i1, c06tp0), Arg(&__i2, c06tp3));
 
             if (subtyp != subtps[i - 1])
             {
@@ -1053,14 +1053,14 @@ public unsafe partial class TSpiceMain
             // After the loop terminates, the final end pointer, incremented
             // by 1, will be written.
             //
-            _SpiceLib.DAFADA(Arg(&_d1, (double)segbeg), Arg(&_i1, 1));
+            _SpiceLib.DAFADA(Arg(&__d1, (double)segbeg), Arg(&__i1, 1));
         }
 
         //
         // Write the last mini-segment end pointer, incremented by one.
         // SEGEND was computed on the last iteration of the above loop.
         //
-        _SpiceLib.DAFADA(Arg(&_d1, (double)(segend + 1)), Arg(&_i1, 1));
+        _SpiceLib.DAFADA(Arg(&__d1, (double)(segend + 1)), Arg(&__i1, 1));
 
         //
         // Write out the interval selection flag. The input
@@ -1075,19 +1075,19 @@ public unsafe partial class TSpiceMain
             isel = ifalse;
         }
 
-        _SpiceLib.DAFADA(Arg(&_d1, (double)isel), Arg(&_i1, 1));
+        _SpiceLib.DAFADA(Arg(&__d1, (double)isel), Arg(&__i1, 1));
 
         //
         // Write the mini-segment/interpolation interval count.
         //
-        _SpiceLib.DAFADA(Arg(&_d1, (double)nintvl_value), Arg(&_i1, 1));
+        _SpiceLib.DAFADA(Arg(&__d1, (double)nintvl_value), Arg(&__i1, 1));
 
         //
         // End the segment.
         //
         _SpiceLib.DAFENA();
 
-        _SpiceLib.CHKOUT(_text + 631472 /* "T_CKW06" */, 7);
+        _SpiceLib.CHKOUT(__text + 631472 /* "T_CKW06" */, 7);
         return;
     }
 
@@ -1095,14 +1095,14 @@ public unsafe partial class TSpiceMain
     private void _T_CKW06_scoped(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
         // T_CKW06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CKW06_core(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

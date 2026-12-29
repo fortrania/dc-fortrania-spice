@@ -243,11 +243,11 @@ public unsafe partial class SpiceLib
         // Local variables.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int found = 0;
         int @null = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 127168 /* "STCG01" */, 6);
+            CHKIN(__text + 127168 /* "STCG01" */, 6);
         }
 
         //
@@ -273,73 +273,73 @@ public unsafe partial class SpiceLib
         // Since NULLs are not allowed in any of the star catalog
         // columns, no check for NULLs is performed.
         //
-        EKGD(Arg(&_i1, 1), index, Arg(&_i2, 1), ra, &@null, &found);
+        EKGD(Arg(&__i1, 1), index, Arg(&__i2, 1), ra, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127176 /* "RA value for star # not found. " */, 31);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127176 /* "RA value for star # not found. " */, 31);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
-        EKGD(Arg(&_i1, 2), index, Arg(&_i2, 1), dec, &@null, &found);
+        EKGD(Arg(&__i1, 2), index, Arg(&__i2, 1), dec, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127232 /* "DEC value for star # not found. " */, 32);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127232 /* "DEC value for star # not found. " */, 32);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
-        EKGD(Arg(&_i1, 3), index, Arg(&_i2, 1), rasig, &@null, &found);
+        EKGD(Arg(&__i1, 3), index, Arg(&__i2, 1), rasig, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127272 /* "RASIG value for star # not found. " */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127272 /* "RASIG value for star # not found. " */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
-        EKGD(Arg(&_i1, 4), index, Arg(&_i2, 1), decsig, &@null, &found);
+        EKGD(Arg(&__i1, 4), index, Arg(&__i2, 1), decsig, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127312 /* "DECSIG value for star # not found." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127312 /* "DECSIG value for star # not found." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
-        EKGI(Arg(&_i1, 5), index, Arg(&_i2, 1), catnum, &@null, &found);
+        EKGI(Arg(&__i1, 5), index, Arg(&__i2, 1), catnum, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127352 /* "CATNUM value for star # not found." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127352 /* "CATNUM value for star # not found." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
-        EKGC(Arg(&_i1, 6), index, Arg(&_i2, 1), sptype, sptype_len, &@null, &found);
+        EKGC(Arg(&__i1, 6), index, Arg(&__i2, 1), sptype, sptype_len, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127392 /* "SPTYPE value for star # not found." */, 34);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127392 /* "SPTYPE value for star # not found." */, 34);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
-        EKGD(Arg(&_i1, 7), index, Arg(&_i2, 1), vmag, &@null, &found);
+        EKGD(Arg(&__i1, 7), index, Arg(&__i2, 1), vmag, &@null, &found);
         if (!(found != 0))
         {
-            SETMSG(_text + 127432 /* "VMAG value for star # not found. " */, 33);
-            ERRINT(_text + 992 /* "#" */, 1, index);
-            SIGERR(_text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
-            CHKOUT(_text + 127168 /* "STCG01" */, 6);
+            SETMSG(__text + 127432 /* "VMAG value for star # not found. " */, 33);
+            ERRINT(__text + 992 /* "#" */, 1, index);
+            SIGERR(__text + 127208 /* "SPICE(BADSTARINDEX)" */, 19);
+            CHKOUT(__text + 127168 /* "STCG01" */, 6);
             return;
         }
 
@@ -351,7 +351,7 @@ public unsafe partial class SpiceLib
         *rasig = *rasig * RPD();
         *decsig = *decsig * RPD();
 
-        CHKOUT(_text + 127168 /* "STCG01" */, 6);
+        CHKOUT(__text + 127168 /* "STCG01" */, 6);
         return;
     }
 }

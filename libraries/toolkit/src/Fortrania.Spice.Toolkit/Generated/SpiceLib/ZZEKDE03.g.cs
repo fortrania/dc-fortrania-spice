@@ -179,7 +179,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dptbas = 2;
         const int ifalse = -1;
         const int uninit = -1;
@@ -196,8 +196,8 @@ public unsafe partial class SpiceLib
         int p = 0;
         int ptrloc = 0;
         int recno = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -207,7 +207,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 180304 /* "ZZEKDE03" */, 8);
+        CHKIN(__text + 180304 /* "ZZEKDE03" */, 8);
 
         //
         // Before trying to actually modify the file, do every error
@@ -216,11 +216,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            CHKOUT(_text + 180304 /* "ZZEKDE03" */, 8);
+            CHKOUT(__text + 180304 /* "ZZEKDE03" */, 8);
             return;
         }
 
@@ -258,18 +258,18 @@ public unsafe partial class SpiceLib
             //
             // Set the data pointer to indicate the item is uninitialized.
             //
-            DASUDI(handle, &ptrloc, &ptrloc, Arg(&_i1, uninit));
+            DASUDI(handle, &ptrloc, &ptrloc, Arg(&__i1, uninit));
 
             //
             // Find the number of the page containing the column entry.
             //
-            ZZEKPGPG(Arg(&_i1, chr), &datptr, &p, &@base);
+            ZZEKPGPG(Arg(&__i1, chr), &datptr, &p, &@base);
 
             //
             // Look up the forward pointer.  This pointer will be valid
             // if the column entry is continued on another page.
             //
-            ZZEKGFWD(handle, Arg(&_i1, chr), &p, &next);
+            ZZEKGFWD(handle, Arg(&__i1, chr), &p, &next);
 
             //
             // Get the link count for the page.  If we have more
@@ -277,11 +277,11 @@ public unsafe partial class SpiceLib
             // we're down to one link, this deletion will finish off the
             // page:  we'll deallocate it.
             //
-            ZZEKGLNK(handle, Arg(&_i1, chr), &p, &nlinks);
+            ZZEKGLNK(handle, Arg(&__i1, chr), &p, &nlinks);
 
             if (nlinks > 1)
             {
-                ZZEKSLNK(handle, Arg(&_i1, chr), &p, Arg(&_i2, nlinks - 1));
+                ZZEKSLNK(handle, Arg(&__i1, chr), &p, Arg(&__i2, nlinks - 1));
             }
             else
             {
@@ -290,7 +290,7 @@ public unsafe partial class SpiceLib
                 // the page.  ZZEKDPS adjusts the segment's metadata
                 // to reflect the deallocation.
                 //
-                ZZEKDPS(handle, segdsc, Arg(&_i1, chr), &p);
+                ZZEKDPS(handle, segdsc, Arg(&__i1, chr), &p);
             }
 
             nseen = Math.Min(nchars, (@base + cpsize - datptr));
@@ -308,12 +308,12 @@ public unsafe partial class SpiceLib
                 //
                 p = next;
 
-                ZZEKGFWD(handle, Arg(&_i1, chr), &p, &next);
-                ZZEKGLNK(handle, Arg(&_i1, chr), &p, &nlinks);
+                ZZEKGFWD(handle, Arg(&__i1, chr), &p, &next);
+                ZZEKGLNK(handle, Arg(&__i1, chr), &p, &nlinks);
 
                 if (nlinks > 1)
                 {
-                    ZZEKSLNK(handle, Arg(&_i1, chr), &p, Arg(&_i2, nlinks - 1));
+                    ZZEKSLNK(handle, Arg(&__i1, chr), &p, Arg(&__i2, nlinks - 1));
                 }
                 else
                 {
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
                     // the page.  ZZEKDPS adjusts the segment's metadata
                     // to reflect the deallocation.
                     //
-                    ZZEKDPS(handle, segdsc, Arg(&_i1, chr), &p);
+                    ZZEKDPS(handle, segdsc, Arg(&__i1, chr), &p);
                 }
 
                 nseen = Math.Min(nchars, (cpsize + nseen));
@@ -347,7 +347,7 @@ public unsafe partial class SpiceLib
             //
             // Mark the entry as `uninitialized'.
             //
-            DASUDI(handle, &ptrloc, &ptrloc, Arg(&_i1, uninit));
+            DASUDI(handle, &ptrloc, &ptrloc, Arg(&__i1, uninit));
         }
         else if (datptr != uninit)
         {
@@ -357,17 +357,17 @@ public unsafe partial class SpiceLib
             //
             recno = ZZEKRP2N(handle, &segdsc[1], recptr);
 
-            SETMSG(_text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, &segdsc[1]);
-            ERRINT(_text + 992 /* "#" */, 1, &coldsc[8]);
-            ERRINT(_text + 992 /* "#" */, 1, &recno);
-            ERRHAN(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 180304 /* "ZZEKDE03" */, 8);
+            SETMSG(__text + 180216 /* "Data pointer is corrupted. SEGNO = #; COLIDX =  #; RECNO = #; EK = #" */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, &segdsc[1]);
+            ERRINT(__text + 992 /* "#" */, 1, &coldsc[8]);
+            ERRINT(__text + 992 /* "#" */, 1, &recno);
+            ERRHAN(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 180304 /* "ZZEKDE03" */, 8);
             return;
         }
 
-        CHKOUT(_text + 180304 /* "ZZEKDE03" */, 8);
+        CHKOUT(__text + 180304 /* "ZZEKDE03" */, 8);
         return;
     }
 }

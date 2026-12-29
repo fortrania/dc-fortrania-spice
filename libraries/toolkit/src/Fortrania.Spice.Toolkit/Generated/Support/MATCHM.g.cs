@@ -491,7 +491,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int matchm = 0;
         int beg = 0;
         int end = 0;
@@ -515,7 +515,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 49688 /* "MATCHM" */, 6);
+            _SpiceLib.CHKIN(__text + 49688 /* "MATCHM" */, 6);
         }
 
         //
@@ -523,14 +523,14 @@ public unsafe partial class Support
         //
         if (*wstr == ' ' || *wchr == ' ' || *notchr == ' ' || *orchr == ' ')
         {
-            _SpiceLib.SIGERR(_text + 49696 /* "SPICE(ILLEGTEMPL)" */, 17);
-            _SpiceLib.CHKOUT(_text + 49688 /* "MATCHM" */, 6);
+            _SpiceLib.SIGERR(__text + 49696 /* "SPICE(ILLEGTEMPL)" */, 17);
+            _SpiceLib.CHKOUT(__text + 49688 /* "MATCHM" */, 6);
             return matchm != 0;
         }
         else if (*wstr == *wchr || *wstr == *notchr || *wstr == *orchr || *wchr == *notchr || *wchr == *orchr || *notchr == *orchr)
         {
-            _SpiceLib.SIGERR(_text + 49720 /* "SPICE(AMBIGTEMPL)" */, 17);
-            _SpiceLib.CHKOUT(_text + 49688 /* "MATCHM" */, 6);
+            _SpiceLib.SIGERR(__text + 49720 /* "SPICE(AMBIGTEMPL)" */, 17);
+            _SpiceLib.CHKOUT(__text + 49688 /* "MATCHM" */, 6);
             return matchm != 0;
         }
 
@@ -545,8 +545,8 @@ public unsafe partial class Support
         //
         if (beg == 0)
         {
-            matchm = (IsEqual(@string, string_len, _text + 48 /* " " */, 1)) ? 1 : 0;
-            _SpiceLib.CHKOUT(_text + 49688 /* "MATCHM" */, 6);
+            matchm = (IsEqual(@string, string_len, __text + 48 /* " " */, 1)) ? 1 : 0;
+            _SpiceLib.CHKOUT(__text + 49688 /* "MATCHM" */, 6);
             return matchm != 0;
         }
 
@@ -594,7 +594,7 @@ public unsafe partial class Support
             //
             if (*(templ + b - 1) == *orchr)
             {
-                match = (IsEqual(@string, string_len, _text + 48 /* " " */, 1)) ? 1 : 0;
+                match = (IsEqual(@string, string_len, __text + 48 /* " " */, 1)) ? 1 : 0;
                 beg = beg + 1;
             }
             else if (*(templ + b - 1) == *notchr)
@@ -665,7 +665,7 @@ public unsafe partial class Support
         {
             if (!(match != 0))
             {
-                match = (IsEqual(@string, string_len, _text + 48 /* " " */, 1)) ? 1 : 0;
+                match = (IsEqual(@string, string_len, __text + 48 /* " " */, 1)) ? 1 : 0;
             }
         }
 
@@ -681,7 +681,7 @@ public unsafe partial class Support
             matchm = match != 0 ? 1 : 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 49688 /* "MATCHM" */, 6);
+        _SpiceLib.CHKOUT(__text + 49688 /* "MATCHM" */, 6);
         return matchm != 0;
     }
 }

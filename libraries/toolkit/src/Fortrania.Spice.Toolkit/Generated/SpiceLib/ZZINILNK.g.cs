@@ -189,53 +189,53 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         if (RETURN())
         {
             return;
         }
 
-        CHKIN(_text + 226392 /* "ZZINILNK" */, 8);
+        CHKIN(__text + 226392 /* "ZZINILNK" */, 8);
 
         if (*maxp < 1)
         {
-            SETMSG(_text + 226408 /* "Pointer array size MAXP = #; size must be positive." */, 51);
-            ERRINT(_text + 992 /* "#" */, 1, maxp);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226392 /* "ZZINILNK" */, 8);
+            SETMSG(__text + 226408 /* "Pointer array size MAXP = #; size must be positive." */, 51);
+            ERRINT(__text + 992 /* "#" */, 1, maxp);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226392 /* "ZZINILNK" */, 8);
             return;
         }
 
         if (*maxc < *maxp)
         {
-            SETMSG(_text + 226464 /* "Cell array size MAXC = #; size must be at least as large as pointer array size #." */, 81);
-            ERRINT(_text + 992 /* "#" */, 1, maxc);
-            ERRINT(_text + 992 /* "#" */, 1, maxp);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226392 /* "ZZINILNK" */, 8);
+            SETMSG(__text + 226464 /* "Cell array size MAXC = #; size must be at least as large as pointer array size #." */, 81);
+            ERRINT(__text + 992 /* "#" */, 1, maxc);
+            ERRINT(__text + 992 /* "#" */, 1, maxp);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226392 /* "ZZINILNK" */, 8);
             return;
         }
 
         //
         // Initialize pointer array and cells.
         //
-        int _last1 = *maxp;
+        int __last1 = *maxp;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            i = FillElements(pntrs, _last1, -1);
+            i = FillElements(pntrs, __last1, -1);
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 pntrs[i - 1] = -1;
             }
         }
 
-        int _last2 = *maxc;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = *maxc;
+        for (i = 1; i <= __last2; i += 1)
         {
             cells[i * 2 - 2] = 0;
             cells[i * 2 - 1] = -1;
@@ -247,7 +247,7 @@ public unsafe partial class SpiceLib
         //
         *ncell = 0;
 
-        CHKOUT(_text + 226392 /* "ZZINILNK" */, 8);
+        CHKOUT(__text + 226392 /* "ZZINILNK" */, 8);
         return;
     }
 }

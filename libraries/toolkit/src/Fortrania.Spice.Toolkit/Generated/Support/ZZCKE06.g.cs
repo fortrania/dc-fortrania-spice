@@ -33,14 +33,14 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZCKE06()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* pktszs = (int*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(16);
+        int* pktszs = (int*)(__state + 0);
         pktszs[0] = 8;
         pktszs[1] = 4;
         pktszs[2] = 14;
         pktszs[3] = 7;
-        _state_ZZCKE06 = _state;
-        return _state;
+        _state_ZZCKE06 = __state;
+        return __state;
     }
 
     // $Procedure      ZZCKE06 ( C-Kernel, evaluate, type 6 )
@@ -280,46 +280,46 @@ public unsafe partial class Support
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int c06nst = 4;
         const int c06tp1 = 1;
         const int c06tp3 = 3;
         const int pktidx = 5;
         const int pktbas = 4;
         const int c06tp0 = 0;
-        byte* _state = _state_ZZCKE06;
-        if (_state == null)
+        byte* __state = _state_ZZCKE06;
+        if (__state == null)
         {
-            _state = _load_ZZCKE06();
+            __state = _load_ZZCKE06();
         }
-        int* pktszs = (int*)(_state + 0);
-        byte* _locals = _region.Start;
+        int* pktszs = (int*)(__state + 0);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3080];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3080];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3080;
+        byte* __large = _region.Start + 3080;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[10880];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[10880];
+            __large = __largeOnStack;
         }
-        double* av = (double*)_locals;
-        double* dq = (double*)(_locals + 24);
-        double* ds = (double*)(_locals + 56);
-        double* locrec = (double*)(_locals + 88);
+        double* av = (double*)__locals;
+        double* dq = (double*)(__locals + 24);
+        double* ds = (double*)(__locals + 56);
+        double* locrec = (double*)(__locals + 88);
         double mags = 0;
-        double* q = (double*)(_locals + 2808);
-        double* qav = (double*)(_locals + 2840);
-        double* qneg = (double*)(_locals + 2872);
-        double* radtrm = (double*)(_locals + 2904);
+        double* q = (double*)(__locals + 2808);
+        double* qav = (double*)(__locals + 2840);
+        double* qneg = (double*)(__locals + 2872);
+        double* radtrm = (double*)(__locals + 2904);
         double rate = 0;
-        double* sclddq = (double*)(_locals + 2936);
+        double* sclddq = (double*)(__locals + 2936);
         double sclkdp = 0;
-        double* state = (double*)(_locals + 2968);
-        double* vbuff = (double*)(_locals + 3032);
-        double* work = (double*)_large;
+        double* state = (double*)(__locals + 2968);
+        double* vbuff = (double*)(__locals + 3032);
+        double* work = (double*)__large;
         int from = 0;
         int i = 0;
         int j = 0;
@@ -331,9 +331,9 @@ public unsafe partial class Support
         int to = 0;
         int xstart = 0;
         int ystart = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -343,7 +343,7 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib._CHKIN_core(_text + 59456 /* "ZZCKE06" */, 7);
+        _SpiceLib._CHKIN_core(__text + 59456 /* "ZZCKE06" */, 7);
 
         //
         // Transfer the input record's epoch to the output epoch.
@@ -358,10 +358,10 @@ public unsafe partial class Support
 
         if ((subtyp < 0) || (subtyp >= c06nst))
         {
-            _SpiceLib.SETMSG(_text + 59464 /* "Unexpected CK type 6 subtype # found in type 6 segment." */, 55);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &subtyp);
-            _SpiceLib.SIGERR(_text + 59432 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+            _SpiceLib.SETMSG(__text + 59464 /* "Unexpected CK type 6 subtype # found in type 6 segment." */, 55);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &subtyp);
+            _SpiceLib.SIGERR(__text + 59432 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
             return;
         }
         else
@@ -382,10 +382,10 @@ public unsafe partial class Support
 
         if (rate <= 0.0)
         {
-            _SpiceLib.SETMSG(_text + 59520 /* "SCLK rate is #; rate must be positive." */, 38);
-            _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &rate);
-            _SpiceLib.SIGERR(_text + 59560 /* "SPICE(INVALIDSCLKRATE)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+            _SpiceLib.SETMSG(__text + 59520 /* "SCLK rate is #; rate must be positive." */, 38);
+            _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &rate);
+            _SpiceLib.SIGERR(__text + 59560 /* "SPICE(INVALIDSCLKRATE)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
             return;
         }
 
@@ -406,8 +406,8 @@ public unsafe partial class Support
             //
             prvptr = pktidx;
 
-            int _last1 = n;
-            for (i = 2; i <= _last1; i += 1)
+            int __last1 = n;
+            for (i = 2; i <= __last1; i += 1)
             {
                 //
                 // NEWPTR points to the quaternion ahead of the one
@@ -415,15 +415,15 @@ public unsafe partial class Support
                 //
                 newptr = pktidx + packsz * (i - 1);
 
-                _SpiceLib.VMINUG(&record[newptr - 1], Arg(&_i1, 4), qneg);
+                _SpiceLib.VMINUG(&record[newptr - 1], Arg(&__i1, 4), qneg);
 
                 //
                 // Replace the Ith quaternion with QNEG if QNEG is closer
                 // than the current quaternion to the previous quaternion.
                 //
-                if (_SpiceLib.VDISTG(&record[prvptr - 1], qneg, Arg(&_i1, 4)) < _SpiceLib.VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&_i2, 4)))
+                if (_SpiceLib.VDISTG(&record[prvptr - 1], qneg, Arg(&__i1, 4)) < _SpiceLib.VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&__i2, 4)))
                 {
-                    _SpiceLib.MOVED(qneg, Arg(&_i1, 4), &record[newptr - 1]);
+                    _SpiceLib.MOVED(qneg, Arg(&__i1, 4), &record[newptr - 1]);
                 }
 
                 prvptr = newptr;
@@ -440,8 +440,8 @@ public unsafe partial class Support
             //
             prvptr = pktidx;
 
-            int _last2 = n;
-            for (i = 2; i <= _last2; i += 1)
+            int __last2 = n;
+            for (i = 2; i <= __last2; i += 1)
             {
                 //
                 // NEWPTR points to the quaternion ahead of the one
@@ -449,27 +449,27 @@ public unsafe partial class Support
                 //
                 newptr = pktidx + packsz * (i - 1);
 
-                _SpiceLib.VMINUG(&record[newptr - 1], Arg(&_i1, 4), qneg);
+                _SpiceLib.VMINUG(&record[newptr - 1], Arg(&__i1, 4), qneg);
 
                 //
                 // For the Hermite subtypes, it's an error for the current
                 // quaternion to be closer to QNEG than to the previous
                 // quaternion.
                 //
-                if (_SpiceLib.VDISTG(&record[prvptr - 1], qneg, Arg(&_i1, 4)) < _SpiceLib.VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&_i2, 4)))
+                if (_SpiceLib.VDISTG(&record[prvptr - 1], qneg, Arg(&__i1, 4)) < _SpiceLib.VDISTG(&record[prvptr - 1], &record[newptr - 1], Arg(&__i2, 4)))
                 {
-                    _SpiceLib.SETMSG(_text + 59584 /* "Quaternion sign error: quaternion at index # in the input record is farther than its negative from the preceding quaternion in the record. Quaternion is (#, #, #, #); predecessor is (#, #, #, #). This makes the quaternion sequence unsuitable for Hermite interpolation. The quaternions, and if applicable, their derivatives, must be adjusted before they are passed to this routine." */, 380);
-                    _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &i);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[newptr - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[newptr + 1 - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[newptr + 2 - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[newptr + 3 - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[prvptr - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[prvptr + 1 - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[prvptr + 2 - 1]);
-                    _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &record[prvptr + 3 - 1]);
-                    _SpiceLib.SIGERR(_text + 59968 /* "SPICE(BADQUATSIGN)" */, 18);
-                    _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+                    _SpiceLib.SETMSG(__text + 59584 /* "Quaternion sign error: quaternion at index # in the input record is farther than its negative from the preceding quaternion in the record. Quaternion is (#, #, #, #); predecessor is (#, #, #, #). This makes the quaternion sequence unsuitable for Hermite interpolation. The quaternions, and if applicable, their derivatives, must be adjusted before they are passed to this routine." */, 380);
+                    _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &i);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[newptr - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[newptr + 1 - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[newptr + 2 - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[newptr + 3 - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[prvptr - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[prvptr + 1 - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[prvptr + 2 - 1]);
+                    _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &record[prvptr + 3 - 1]);
+                    _SpiceLib.SIGERR(__text + 59968 /* "SPICE(BADQUATSIGN)" */, 18);
+                    _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
                     return;
                 }
 
@@ -497,8 +497,8 @@ public unsafe partial class Support
             //
             xstart = pktidx + n * packsz;
 
-            int _last3 = packsz;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = packsz;
+            for (i = 1; i <= __last3; i += 1)
             {
                 ystart = pktidx + n * (i - 1);
 
@@ -509,18 +509,18 @@ public unsafe partial class Support
             // The output quaternion is a unitized version of the
             // interpolated state.
             //
-            mags = _SpiceLib.VNORMG(state, Arg(&_i1, 4));
+            mags = _SpiceLib.VNORMG(state, Arg(&__i1, 4));
 
             if (mags == 0.0)
             {
-                _SpiceLib.SETMSG(_text + 59992 /* "Quaternion magnitude at SCLK # was zero." */, 40);
-                _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &sclkdp);
-                _SpiceLib.SIGERR(_text + 60040 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+                _SpiceLib.SETMSG(__text + 59992 /* "Quaternion magnitude at SCLK # was zero." */, 40);
+                _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &sclkdp);
+                _SpiceLib.SIGERR(__text + 60040 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
                 return;
             }
 
-            _SpiceLib.VSCLG(Arg(&_d1, 1.0 / mags), state, Arg(&_i1, 4), q);
+            _SpiceLib.VSCLG(Arg(&__d1, 1.0 / mags), state, Arg(&__i1, 4), q);
 
             //
             // Find the time derivative of the unit quaternion:
@@ -539,20 +539,20 @@ public unsafe partial class Support
             //                ||S||            ||S||
             //
             //
-            _SpiceLib.MOVED(&state[4], Arg(&_i1, 4), ds);
+            _SpiceLib.MOVED(&state[4], Arg(&__i1, 4), ds);
 
-            _SpiceLib.VSCLG(Arg(&_d1, 1.0 / mags), ds, Arg(&_i1, 4), sclddq);
-            _SpiceLib.VSCLG(Arg(&_d1, _SpiceLib.VDOTG(q, ds, Arg(&_i1, 4)) / mags), q, Arg(&_i2, 4), radtrm);
+            _SpiceLib.VSCLG(Arg(&__d1, 1.0 / mags), ds, Arg(&__i1, 4), sclddq);
+            _SpiceLib.VSCLG(Arg(&__d1, _SpiceLib.VDOTG(q, ds, Arg(&__i1, 4)) / mags), q, Arg(&__i2, 4), radtrm);
 
-            _SpiceLib.VSUBG(sclddq, radtrm, Arg(&_i1, 4), dq);
+            _SpiceLib.VSUBG(sclddq, radtrm, Arg(&__i1, 4), dq);
 
             //
             // Scale the derivative from 1/tick to 1/second.
             //
-            _SpiceLib.VSCLG(Arg(&_d1, 1.0 / rate), dq, Arg(&_i1, 4), sclddq);
+            _SpiceLib.VSCLG(Arg(&__d1, 1.0 / rate), dq, Arg(&__i1, 4), sclddq);
 
-            _SpiceLib.MOVED(q, Arg(&_i1, 4), &qstate[0]);
-            _SpiceLib.MOVED(sclddq, Arg(&_i1, 4), &qstate[4]);
+            _SpiceLib.MOVED(q, Arg(&__i1, 4), &qstate[0]);
+            _SpiceLib.MOVED(sclddq, Arg(&__i1, 4), &qstate[4]);
         }
         else if (subtyp == c06tp3)
         {
@@ -576,26 +576,26 @@ public unsafe partial class Support
             //
             xstart = pktidx + n * packsz;
 
-            int _last4 = packsz;
-            for (i = 1; i <= _last4; i += 1)
+            int __last4 = packsz;
+            for (i = 1; i <= __last4; i += 1)
             {
                 ystart = pktidx + n * (i - 1);
 
                 state[i - 1] = _SpiceLib.LGRINT(&n, &record[xstart - 1], &record[ystart - 1], locrec, &sclkdp);
             }
 
-            mags = _SpiceLib.VNORMG(state, Arg(&_i1, 4));
+            mags = _SpiceLib.VNORMG(state, Arg(&__i1, 4));
 
             if (mags == 0.0)
             {
-                _SpiceLib.SETMSG(_text + 59992 /* "Quaternion magnitude at SCLK # was zero." */, 40);
-                _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &sclkdp);
-                _SpiceLib.SIGERR(_text + 60040 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+                _SpiceLib.SETMSG(__text + 59992 /* "Quaternion magnitude at SCLK # was zero." */, 40);
+                _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &sclkdp);
+                _SpiceLib.SIGERR(__text + 60040 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
                 return;
             }
 
-            _SpiceLib.VSCLG(Arg(&_d1, 1.0 / mags), state, Arg(&_i1, 4), q);
+            _SpiceLib.VSCLG(Arg(&__d1, 1.0 / mags), state, Arg(&__i1, 4), q);
 
             //
             // The angular velocity already is in units of radians/second.
@@ -614,15 +614,15 @@ public unsafe partial class Support
             //    DQ =  -1/2 * Q * AV
             //
             //
-            _SpiceLib.VSCLIP(Arg(&_d1, -0.5), av);
+            _SpiceLib.VSCLIP(Arg(&__d1, -0.5), av);
 
             qav[0] = 0.0;
             _SpiceLib.VEQU(av, &qav[1]);
 
             _SpiceLib._QXQ_core(q, qav, dq);
 
-            _SpiceLib.MOVED(q, Arg(&_i1, 4), qstate);
-            _SpiceLib.MOVED(dq, Arg(&_i1, 4), &qstate[4]);
+            _SpiceLib.MOVED(q, Arg(&__i1, 4), qstate);
+            _SpiceLib.MOVED(dq, Arg(&__i1, 4), &qstate[4]);
         }
         else
         {
@@ -637,8 +637,8 @@ public unsafe partial class Support
 
             for (i = 1; i <= 4; i += 1)
             {
-                int _last6 = n;
-                for (j = 1; j <= _last6; j += 1)
+                int __last6 = n;
+                for (j = 1; j <= __last6; j += 1)
                 {
                     //
                     // For the Jth input packet, copy the Ith position and
@@ -668,18 +668,18 @@ public unsafe partial class Support
             // The output quaternion is a unitized version of the
             // interpolated state.
             //
-            mags = _SpiceLib.VNORMG(state, Arg(&_i1, 4));
+            mags = _SpiceLib.VNORMG(state, Arg(&__i1, 4));
 
             if (mags == 0.0)
             {
-                _SpiceLib.SETMSG(_text + 59992 /* "Quaternion magnitude at SCLK # was zero." */, 40);
-                _SpiceLib._ERRDP_core(_text + 112 /* "#" */, 1, &sclkdp);
-                _SpiceLib.SIGERR(_text + 60040 /* "SPICE(DIVIDEBYZERO)" */, 19);
-                _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+                _SpiceLib.SETMSG(__text + 59992 /* "Quaternion magnitude at SCLK # was zero." */, 40);
+                _SpiceLib._ERRDP_core(__text + 112 /* "#" */, 1, &sclkdp);
+                _SpiceLib.SIGERR(__text + 60040 /* "SPICE(DIVIDEBYZERO)" */, 19);
+                _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
                 return;
             }
 
-            _SpiceLib.VSCLG(Arg(&_d1, 1.0 / mags), state, Arg(&_i1, 4), q);
+            _SpiceLib.VSCLG(Arg(&__d1, 1.0 / mags), state, Arg(&__i1, 4), q);
 
             if (subtyp == c06tp0)
             {
@@ -700,24 +700,24 @@ public unsafe partial class Support
                 //                ||S||            ||S||
                 //
                 //
-                _SpiceLib.MOVED(&state[4], Arg(&_i1, 4), ds);
+                _SpiceLib.MOVED(&state[4], Arg(&__i1, 4), ds);
 
-                _SpiceLib.VSCLG(Arg(&_d1, 1.0 / mags), ds, Arg(&_i1, 4), sclddq);
-                _SpiceLib.VSCLG(Arg(&_d1, _SpiceLib.VDOTG(q, ds, Arg(&_i1, 4)) / mags), q, Arg(&_i2, 4), radtrm);
+                _SpiceLib.VSCLG(Arg(&__d1, 1.0 / mags), ds, Arg(&__i1, 4), sclddq);
+                _SpiceLib.VSCLG(Arg(&__d1, _SpiceLib.VDOTG(q, ds, Arg(&__i1, 4)) / mags), q, Arg(&__i2, 4), radtrm);
 
-                _SpiceLib.VSUBG(sclddq, radtrm, Arg(&_i1, 4), dq);
+                _SpiceLib.VSUBG(sclddq, radtrm, Arg(&__i1, 4), dq);
 
                 //
                 // Scale the derivative from radians/tick to
                 // radians/second.
                 //
-                _SpiceLib.VSCLG(Arg(&_d1, 1.0 / rate), dq, Arg(&_i1, 4), sclddq);
+                _SpiceLib.VSCLG(Arg(&__d1, 1.0 / rate), dq, Arg(&__i1, 4), sclddq);
 
                 //
                 // Store Q and DQ in QSTATE. In the process,
                 //
-                _SpiceLib.MOVED(q, Arg(&_i1, 4), qstate);
-                _SpiceLib.MOVED(sclddq, Arg(&_i1, 4), &qstate[4]);
+                _SpiceLib.MOVED(q, Arg(&__i1, 4), qstate);
+                _SpiceLib.MOVED(sclddq, Arg(&__i1, 4), &qstate[4]);
             }
             else
             {
@@ -730,8 +730,8 @@ public unsafe partial class Support
                 //
                 for (i = 1; i <= 3; i += 1)
                 {
-                    int _last8 = n;
-                    for (j = 1; j <= _last8; j += 1)
+                    int __last8 = n;
+                    for (j = 1; j <= __last8; j += 1)
                     {
                         //
                         // For the Jth input packet, copy the Ith angular
@@ -784,15 +784,15 @@ public unsafe partial class Support
                 //    DQ =  -1/2 * Q * AV
                 //
                 //
-                _SpiceLib.VSCLIP(Arg(&_d1, -0.5), av);
+                _SpiceLib.VSCLIP(Arg(&__d1, -0.5), av);
 
                 qav[0] = 0.0;
                 _SpiceLib.VEQU(av, &qav[1]);
 
                 _SpiceLib._QXQ_core(q, qav, dq);
 
-                _SpiceLib.MOVED(q, Arg(&_i1, 4), qstate);
-                _SpiceLib.MOVED(dq, Arg(&_i1, 4), &qstate[4]);
+                _SpiceLib.MOVED(q, Arg(&__i1, 4), qstate);
+                _SpiceLib.MOVED(dq, Arg(&__i1, 4), &qstate[4]);
             }
 
             //
@@ -808,7 +808,7 @@ public unsafe partial class Support
         // We've handled all four subtypes.
         //
 
-        _SpiceLib._CHKOUT_core(_text + 59456 /* "ZZCKE06" */, 7);
+        _SpiceLib._CHKOUT_core(__text + 59456 /* "ZZCKE06" */, 7);
         return;
     }
 
@@ -816,14 +816,14 @@ public unsafe partial class Support
     private void _ZZCKE06_scoped(double* record, double* qstate, double* clkout)
     {
         // ZZCKE06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKE06_core(record, qstate, clkout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

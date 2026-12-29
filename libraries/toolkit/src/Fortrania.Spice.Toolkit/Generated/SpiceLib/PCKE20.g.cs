@@ -291,7 +291,7 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -301,7 +301,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 89352 /* "PCKE20" */, 6);
+        CHKIN(__text + 89352 /* "PCKE20" */, 6);
 
         //
         // Call evaluation routine to get Euler angles
@@ -314,7 +314,7 @@ public unsafe partial class SpiceLib
         //
         eulang[2] = eulang[2] % TWOPI();
 
-        CHKOUT(_text + 89352 /* "PCKE20" */, 6);
+        CHKOUT(__text + 89352 /* "PCKE20" */, 6);
         return;
     }
 }

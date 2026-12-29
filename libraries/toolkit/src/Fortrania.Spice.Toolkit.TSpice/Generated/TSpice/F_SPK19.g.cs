@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPK19()
     {
-        byte* _state = _stateMemory.Allocate(218822432);
-        double* dscepc = (double*)(_state + 976);
-        double* dscsts = (double*)(_state + 1048);
+        byte* __state = _stateMemory.Allocate(218822432);
+        double* dscepc = (double*)(__state + 976);
+        double* dscsts = (double*)(__state + 1048);
         dscepc[0] = 100.0;
         dscepc[1] = 200.0;
         dscepc[2] = 300.0;
@@ -99,8 +99,8 @@ public unsafe partial class TSpiceMain
         dscsts[51] = 409.0;
         dscsts[52] = 509.0;
         dscsts[53] = 609.0;
-        _state_F_SPK19 = _state;
-        return _state;
+        _state_F_SPK19 = __state;
+        return __state;
     }
 
     // $Procedure F_SPK19 ( SPK data type 19 tests )
@@ -245,7 +245,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int s19tp1 = 1;
         const int s19tp0 = 0;
         const int s19ps0 = 12;
@@ -255,56 +255,56 @@ public unsafe partial class TSpiceMain
         const int s19tp2 = 2;
         const int maxdeg = 27;
         const int maxivl = 21000;
-        byte* _state = _state_F_SPK19;
-        if (_state == null)
+        byte* __state = _state_F_SPK19;
+        if (__state == null)
         {
-            _state = _load_F_SPK19();
+            __state = _load_F_SPK19();
         }
-        byte* name = _state + 0;
-        byte* segid = _state + 80;
-        byte* title = _state + 144;
-        byte* xref = _state + 944;
-        double* dscepc = (double*)(_state + 976);
-        double* dscsts = (double*)(_state + 1048);
-        double* epochs = (double*)(_state + 1480);
-        double* endepc = (double*)(_state + 16801480);
-        double* escale = (double*)(_state + 16801488);
-        double* et = (double*)(_state + 16801496);
-        double* first = (double*)(_state + 16801504);
-        double* ivlbds = (double*)(_state + 16801512);
-        double* last = (double*)(_state + 16969520);
-        double* lt = (double*)(_state + 16969528);
-        double* midet = (double*)(_state + 16969536);
-        double* midsta = (double*)(_state + 16969544);
-        double* packts = (double*)(_state + 16969592);
-        double* state = (double*)(_state + 218569592);
-        double* xstate = (double*)(_state + 218569640);
-        double* xvals = (double*)(_state + 218569688);
-        double* yvals = (double*)(_state + 218569912);
-        double* work = (double*)(_state + 218570136);
-        int* b = (int*)(_state + 218570360);
-        int* degres = (int*)(_state + 218570364);
-        int* e = (int*)(_state + 218654364);
-        int* epcto = (int*)(_state + 218654368);
-        int* handle = (int*)(_state + 218654372);
-        int* i = (int*)(_state + 218654376);
-        int* j = (int*)(_state + 218654380);
-        int* k = (int*)(_state + 218654384);
-        int* lb = (int*)(_state + 218654388);
-        int* nintvl = (int*)(_state + 218654392);
-        int* npkts = (int*)(_state + 218654396);
-        int* pktsiz = (int*)(_state + 218738396);
-        int* pktto = (int*)(_state + 218738400);
-        int* pkttot = (int*)(_state + 218738404);
-        int* rectot = (int*)(_state + 218738408);
-        int* subtps = (int*)(_state + 218738412);
-        int* ub = (int*)(_state + 218822412);
-        int* xbody = (int*)(_state + 218822416);
-        int* xcentr = (int*)(_state + 218822420);
-        int* winsiz = (int*)(_state + 218822424);
-        int* sellst = (int*)(_state + 218822428);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* name = __state + 0;
+        byte* segid = __state + 80;
+        byte* title = __state + 144;
+        byte* xref = __state + 944;
+        double* dscepc = (double*)(__state + 976);
+        double* dscsts = (double*)(__state + 1048);
+        double* epochs = (double*)(__state + 1480);
+        double* endepc = (double*)(__state + 16801480);
+        double* escale = (double*)(__state + 16801488);
+        double* et = (double*)(__state + 16801496);
+        double* first = (double*)(__state + 16801504);
+        double* ivlbds = (double*)(__state + 16801512);
+        double* last = (double*)(__state + 16969520);
+        double* lt = (double*)(__state + 16969528);
+        double* midet = (double*)(__state + 16969536);
+        double* midsta = (double*)(__state + 16969544);
+        double* packts = (double*)(__state + 16969592);
+        double* state = (double*)(__state + 218569592);
+        double* xstate = (double*)(__state + 218569640);
+        double* xvals = (double*)(__state + 218569688);
+        double* yvals = (double*)(__state + 218569912);
+        double* work = (double*)(__state + 218570136);
+        int* b = (int*)(__state + 218570360);
+        int* degres = (int*)(__state + 218570364);
+        int* e = (int*)(__state + 218654364);
+        int* epcto = (int*)(__state + 218654368);
+        int* handle = (int*)(__state + 218654372);
+        int* i = (int*)(__state + 218654376);
+        int* j = (int*)(__state + 218654380);
+        int* k = (int*)(__state + 218654384);
+        int* lb = (int*)(__state + 218654388);
+        int* nintvl = (int*)(__state + 218654392);
+        int* npkts = (int*)(__state + 218654396);
+        int* pktsiz = (int*)(__state + 218738396);
+        int* pktto = (int*)(__state + 218738400);
+        int* pkttot = (int*)(__state + 218738404);
+        int* rectot = (int*)(__state + 218738408);
+        int* subtps = (int*)(__state + 218738412);
+        int* ub = (int*)(__state + 218822412);
+        int* xbody = (int*)(__state + 218822416);
+        int* xcentr = (int*)(__state + 218822420);
+        int* winsiz = (int*)(__state + 218822424);
+        int* sellst = (int*)(__state + 218822428);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -342,7 +342,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TOPEN(_text + 344848 /* "F_SPK19" */, 7);
+        _TestUtil.TOPEN(__text + 344848 /* "F_SPK19" */, 7);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -386,7 +386,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 344856 /* "SPKW19 error case: bad frame name." */, 34);
+        _TestUtil.TCASE(__text + 344856 /* "SPKW19 error case: bad frame name." */, 34);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -408,22 +408,22 @@ public unsafe partial class TSpiceMain
         //
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 344928 /* SPK19E = "test19err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 344928 /* SPK19E = "test19err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 344928 /* SPK19E = "test19err.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 344928 /* SPK19E = "test19err.bsp" */, 13);
         }
 
-        _SpiceLib.SPKOPN(_text + 344928 /* SPK19E = "test19err.bsp" */, 13, _text + 344944 /* "Type 19 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
+        _SpiceLib.SPKOPN(__text + 344928 /* SPK19E = "test19err.bsp" */, 13, __text + 344944 /* "Type 19 SPK internal file name" */, 30, Arg(&__i1, 4), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -465,8 +465,8 @@ public unsafe partial class TSpiceMain
         rectot_value = 0;
         pkttot_value = 0;
 
-        int _last1 = nintvl_value;
-        for (*i = 1; *i <= _last1; *i += 1)
+        int __last1 = nintvl_value;
+        for (*i = 1; *i <= __last1; *i += 1)
         {
             //
             // Update total counts of records and packet elements.
@@ -483,10 +483,10 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 344976 /* "Unexpected SPK type 19 subtype # found in mini-segment #." */, 57);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &subtps[*i - 1]);
-                _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
-                _SpiceLib.SIGERR(_text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21);
+                _SpiceLib.SETMSG(__text + 344976 /* "Unexpected SPK type 19 subtype # found in mini-segment #." */, 57);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, &subtps[*i - 1]);
+                _SpiceLib.ERRINT(__text + 1000 /* "#" */, 1, i);
+                _SpiceLib.SIGERR(__text + 82168 /* "SPICE(INVALIDSUBTYPE)" */, 21);
 
                 *endepc = endepc_value;
                 *escale = escale_value;
@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -531,8 +531,8 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLEARD(pkttot, packts);
         pkttot_value = *pkttot;
 
-        int _last2 = rectot_value;
-        for (*i = 1; *i <= _last2; *i += 1)
+        int __last2 = rectot_value;
+        for (*i = 1; *i <= __last2; *i += 1)
         {
             epochs[*i - 1] = (double)*i;
         }
@@ -546,7 +546,7 @@ public unsafe partial class TSpiceMain
         *sellst = 1;
 
         *nintvl = nintvl_value;
-        _SpiceLib.SPKW19(handle, xbody, xcentr, _text + 82304 /* "SPUD" */, 4, first, last, segid, 60, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+        _SpiceLib.SPKW19(handle, xbody, xcentr, __text + 82304 /* "SPUD" */, 4, first, last, segid, 60, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         nintvl_value = *nintvl;
 
         *endepc = endepc_value;
@@ -564,7 +564,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79048 /* "SPICE(INVALIDREFFRAME)" */, 22, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -600,7 +600,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345040 /* "SPKW19 error case: SEGID too long." */, 34);
+        _TestUtil.TCASE(__text + 345040 /* "SPKW19 error case: SEGID too long." */, 34);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -618,7 +618,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
 
         *nintvl = nintvl_value;
-        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, last, _text + 82352 /* "X                                               X" */, 49, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, last, __text + 82352 /* "X                                               X" */, 49, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         nintvl_value = *nintvl;
 
         *endepc = endepc_value;
@@ -636,7 +636,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79272 /* "SPICE(SEGIDTOOLONG)" */, 19, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345080 /* "SPKW19 error case: unprintable SEGID characters." */, 48);
+        _TestUtil.TCASE(__text + 345080 /* "SPKW19 error case: unprintable SEGID characters." */, 48);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -708,7 +708,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -745,7 +745,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345136 /* "SPKW19 error case: non-positive interval count" */, 46);
+        _TestUtil.TCASE(__text + 345136 /* "SPKW19 error case: non-positive interval count" */, 46);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -762,7 +762,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, last, segid, 60, Arg(&_i1, 0), npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, last, segid, 60, Arg(&__i1, 0), npkts, subtps, degres, packts, epochs, ivlbds, sellst);
 
         *endepc = endepc_value;
         *escale = escale_value;
@@ -779,7 +779,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -817,7 +817,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345184 /* "SPKW19 error case: non-increasing interval bounds" */, 49);
+        _TestUtil.TCASE(__text + 345184 /* "SPKW19 error case: non-increasing interval bounds" */, 49);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -857,7 +857,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82568 /* "SPICE(BOUNDSOUTOFORDER)" */, 23, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -899,7 +899,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345240 /* "SPKW19 error case: polynomial degree too high." */, 46);
+        _TestUtil.TCASE(__text + 345240 /* "SPKW19 error case: polynomial degree too high." */, 46);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -975,7 +975,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345288 /* "SPKW19 error case: polynomial degree too low." */, 45);
+        _TestUtil.TCASE(__text + 345288 /* "SPKW19 error case: polynomial degree too low." */, 45);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1013,7 +1013,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 75800 /* "SPICE(INVALIDDEGREE)" */, 20, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1051,7 +1051,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345336 /* "SPKW19 error case:  odd window size." */, 36);
+        _TestUtil.TCASE(__text + 345336 /* "SPKW19 error case:  odd window size." */, 36);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1089,7 +1089,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83032 /* "SPICE(BADWINDOWSIZE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83032 /* "SPICE(BADWINDOWSIZE)" */, 20, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1128,7 +1128,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83032 /* "SPICE(BADWINDOWSIZE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83032 /* "SPICE(BADWINDOWSIZE)" */, 20, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1167,7 +1167,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345376 /* "SPKW19 error case: too few states" */, 33);
+        _TestUtil.TCASE(__text + 345376 /* "SPKW19 error case: too few states" */, 33);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1205,7 +1205,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82768 /* "SPICE(TOOFEWPACKETS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82768 /* "SPICE(TOOFEWPACKETS)" */, 20, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1243,7 +1243,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345416 /* "SPKW19 error case: descriptor times swapped." */, 44);
+        _TestUtil.TCASE(__text + 345416 /* "SPKW19 error case: descriptor times swapped." */, 44);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1279,7 +1279,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82240 /* "SPICE(BADDESCRTIMES)" */, 20, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1315,7 +1315,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345464 /* "SPKW19 error case: descriptor start time is too early." */, 54);
+        _TestUtil.TCASE(__text + 345464 /* "SPKW19 error case: descriptor start time is too early." */, 54);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1333,7 +1333,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
 
         *nintvl = nintvl_value;
-        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, Arg(&_d1, *first - 1.0), last, segid, 60, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, Arg(&__d1, *first - 1.0), last, segid, 60, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         nintvl_value = *nintvl;
 
         *endepc = endepc_value;
@@ -1351,7 +1351,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1387,7 +1387,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345520 /* "SPKW19 error case: descriptor end time is too late." */, 51);
+        _TestUtil.TCASE(__text + 345520 /* "SPKW19 error case: descriptor end time is too late." */, 51);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1405,7 +1405,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
 
         *nintvl = nintvl_value;
-        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, Arg(&_d1, *last + 1.0), segid, 60, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, Arg(&__d1, *last + 1.0), segid, 60, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         nintvl_value = *nintvl;
 
         *endepc = endepc_value;
@@ -1423,7 +1423,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 82648 /* "SPICE(COVERAGEGAP)" */, 18, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1459,7 +1459,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345576 /* "SPKW19 error case: epochs for first mini-segment are out of order." */, 66);
+        _TestUtil.TCASE(__text + 345576 /* "SPKW19 error case: epochs for first mini-segment are out of order." */, 66);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1479,8 +1479,8 @@ public unsafe partial class TSpiceMain
         nintvl_value = 1;
         npkts[0] = 4;
 
-        int _last3 = npkts[0];
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = npkts[0];
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             epochs[*i - 1] = (double)*i;
         }
@@ -1512,7 +1512,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 79704 /* "SPICE(TIMESOUTOFORDER)" */, 22, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1550,7 +1550,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345648 /* "SPKW19 error case: epochs for first mini-segment don't cover first interpolation interval." */, 90);
+        _TestUtil.TCASE(__text + 345648 /* "SPKW19 error case: epochs for first mini-segment don't cover first interpolation interval." */, 90);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1570,8 +1570,8 @@ public unsafe partial class TSpiceMain
         nintvl_value = 1;
         npkts[0] = 4;
 
-        int _last4 = npkts[0];
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = npkts[0];
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             epochs[*i - 1] = (double)*i;
         }
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1643,7 +1643,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 83200 /* "SPICE(BOUNDSDISAGREE)" */, 21, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1661,8 +1661,8 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        int _last5 = npkts[0];
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = npkts[0];
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             epochs[*i - 1] = (double)*i;
         }
@@ -1691,7 +1691,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1738,7 +1738,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345744 /* "Write a 1-interval subtype 1 segment." */, 37);
+        _TestUtil.TCASE(__text + 345744 /* "Write a 1-interval subtype 1 segment." */, 37);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1764,14 +1764,14 @@ public unsafe partial class TSpiceMain
         //
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
-        _SpiceLib.SPKOPN(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, _text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, __text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -1787,7 +1787,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1837,7 +1837,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1871,7 +1871,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1907,7 +1907,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345800 /* "Read states from the file just created. Epochs match input epochs." */, 66);
+        _TestUtil.TCASE(__text + 345800 /* "Read states from the file just created. Epochs match input epochs." */, 66);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -1924,7 +1924,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -1940,7 +1940,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1960,15 +1960,15 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
-        int _last6 = npkts[0] - 2;
-        for (*i = 3; *i <= _last6; *i += 1)
+        int __last6 = npkts[0] - 2;
+        for (*i = 3; *i <= __last6; *i += 1)
         {
             et_value = dscepc[*i - 1];
 
             *et = et_value;
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             et_value = *et;
             *endepc = endepc_value;
             *escale = escale_value;
@@ -1985,7 +1985,7 @@ public unsafe partial class TSpiceMain
             *rectot = rectot_value;
             *ub = ub_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -2005,8 +2005,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 345872 /* "State #." */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 345872 /* "State #." */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *et = et_value;
@@ -2022,7 +2022,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2055,7 +2055,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKAD(name, 80, state, _text + 252000 /* "~~" */, 2, &dscsts[*i * 6 - 6], Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(name, 80, state, __text + 252000 /* "~~" */, 2, &dscsts[*i * 6 - 6], Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2093,7 +2093,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345888 /* "Read states from the file just created. Epochs are at midpoints between adjacent input epochs." */, 94);
+        _TestUtil.TCASE(__text + 345888 /* "Read states from the file just created. Epochs are at midpoints between adjacent input epochs." */, 94);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -2112,15 +2112,15 @@ public unsafe partial class TSpiceMain
 
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
-        int _last7 = npkts[0] - 3;
-        for (*i = 3; *i <= _last7; *i += 1)
+        int __last7 = npkts[0] - 3;
+        for (*i = 3; *i <= __last7; *i += 1)
         {
             et_value = (dscepc[*i - 1] + dscepc[*i + 1 - 1]) / 2;
 
             *et = et_value;
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             et_value = *et;
             *endepc = endepc_value;
             *escale = escale_value;
@@ -2137,7 +2137,7 @@ public unsafe partial class TSpiceMain
             *rectot = rectot_value;
             *ub = ub_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -2157,8 +2157,8 @@ public unsafe partial class TSpiceMain
 
             if (ok_value != 0)
             {
-                Assign(name, 80, _text + 345872 /* "State #." */, 8);
-                _SpiceLib.REPMI(name, 80, _text + 1000 /* "#" */, 1, i, name, 80);
+                Assign(name, 80, __text + 345872 /* "State #." */, 8);
+                _SpiceLib.REPMI(name, 80, __text + 1000 /* "#" */, 1, i, name, 80);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *et = et_value;
@@ -2174,7 +2174,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2212,7 +2212,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKAD(name, 80, state, _text + 252000 /* "~~" */, 2, xstate, Arg(&_i1, 6), Arg(&_d1, tight), ok);
+                _TestUtil.CHCKAD(name, 80, state, __text + 252000 /* "~~" */, 2, xstate, Arg(&__i1, 6), Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -2232,7 +2232,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2248,7 +2248,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2270,7 +2270,7 @@ public unsafe partial class TSpiceMain
         // Remove the trivial SPK we created; we'll create a new
         // one with more complexity.
         //
-        _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2286,7 +2286,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2333,7 +2333,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 345984 /* "Create an SPK with subtype 2 mini-segments." */, 43);
+        _TestUtil.TCASE(__text + 345984 /* "Create an SPK with subtype 2 mini-segments." */, 43);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -2350,7 +2350,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, _text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, __text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2366,7 +2366,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2395,8 +2395,8 @@ public unsafe partial class TSpiceMain
         // Since we're concentrating on interval selection
         // logic, we'll use small packet counts.
         //
-        int _last9 = nintvl_value;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = nintvl_value;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             subtps[*i - 1] = s19tp2;
             degres[*i - 1] = 3;
@@ -2422,8 +2422,8 @@ public unsafe partial class TSpiceMain
         //
         endepc_value = 0.0;
 
-        int _last10 = nintvl_value;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = nintvl_value;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             //
             // Set the interval start time.
@@ -2442,8 +2442,8 @@ public unsafe partial class TSpiceMain
                 escale_value = 20.0;
             }
 
-            int _last11 = npkts[*i - 1];
-            for (*j = 1; *j <= _last11; *j += 1)
+            int __last11 = npkts[*i - 1];
+            for (*j = 1; *j <= __last11; *j += 1)
             {
                 epcto_value = epcto_value + 1;
 
@@ -2480,14 +2480,14 @@ public unsafe partial class TSpiceMain
 
         pktto_value = 0;
 
-        int _last12 = nintvl_value;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = nintvl_value;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             //
             // Assign the packets for the Ith interval.
             //
-            int _last13 = npkts[*i - 1];
-            for (*j = 1; *j <= _last13; *j += 1)
+            int __last13 = npkts[*i - 1];
+            for (*j = 1; *j <= __last13; *j += 1)
             {
                 //
                 // Position components:
@@ -2536,7 +2536,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2570,7 +2570,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2606,7 +2606,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346048 /* "Read states from type 2 file. SELLST = .TRUE." */, 45);
+        _TestUtil.TCASE(__text + 346048 /* "Read states from type 2 file. SELLST = .TRUE." */, 45);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -2623,7 +2623,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2639,7 +2639,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2662,8 +2662,8 @@ public unsafe partial class TSpiceMain
             //
             // Read states corresponding to epochs.
             //
-            int _last16 = nintvl_value;
-            for (*i = 1; *i <= _last16; *i += 1)
+            int __last16 = nintvl_value;
+            for (*i = 1; *i <= __last16; *i += 1)
             {
                 if (_SpiceLib.ODD(i))
                 {
@@ -2689,17 +2689,17 @@ public unsafe partial class TSpiceMain
                     ub_value = npkts[*i - 1];
                 }
 
-                int _last17 = ub_value;
-                for (*j = 1; *j <= _last17; *j += 1)
+                int __last17 = ub_value;
+                for (*j = 1; *j <= __last17; *j += 1)
                 {
                     //
                     // --- Case: ------------------------------------------------------
                     //
                     et_value = ivlbds[*i - 1] + (escale_value * (*j - 1));
 
-                    Assign(title, 800, _text + 346096 /* "State at interval #; packet index #" */, 35);
+                    Assign(title, 800, __text + 346096 /* "State at interval #; packet index #" */, 35);
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -2715,7 +2715,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -2733,7 +2733,7 @@ public unsafe partial class TSpiceMain
                     ub_value = *ub;
                     winsiz_value = *winsiz;
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -2749,7 +2749,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -2799,7 +2799,7 @@ public unsafe partial class TSpiceMain
                     winsiz_value = *winsiz;
 
                     *et = et_value;
-                    _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                    _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                     et_value = *et;
                     *endepc = endepc_value;
                     *escale = escale_value;
@@ -2816,7 +2816,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -2887,7 +2887,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -2923,7 +2923,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -2951,9 +2951,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (*j < npkts[*i - 1])
                     {
-                        Assign(title, 800, _text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
+                        Assign(title, 800, __text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -2969,7 +2969,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -2987,7 +2987,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -3003,7 +3003,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3021,7 +3021,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *j + 1), title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *j + 1), title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -3037,7 +3037,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3089,7 +3089,7 @@ public unsafe partial class TSpiceMain
 
                         *midet = et_value + (escale_value * 0.5);
 
-                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -3105,7 +3105,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3142,7 +3142,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346224 /* "Mid pos" */, 7, state, _text + 3584 /* "~~/" */, 3, midsta, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346224 /* "Mid pos" */, 7, state, __text + 3584 /* "~~/" */, 3, midsta, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3179,7 +3179,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346232 /* "Mid vel" */, 7, &state[3], _text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346232 /* "Mid vel" */, 7, &state[3], __text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3201,7 +3201,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3217,7 +3217,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3238,7 +3238,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created.
         //
-        _SpiceLib.DELFIL(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3254,7 +3254,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3302,7 +3302,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346240 /* "Create an SPK with subtype 2 mini-segments. Use linear position functions with different rates for each component." */, 114);
+        _TestUtil.TCASE(__text + 346240 /* "Create an SPK with subtype 2 mini-segments. Use linear position functions with different rates for each component." */, 114);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -3319,7 +3319,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, _text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, __text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3335,7 +3335,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3364,8 +3364,8 @@ public unsafe partial class TSpiceMain
         // Since we're concentrating on interval selection
         // logic, we'll use small packet counts.
         //
-        int _last19 = nintvl_value;
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = nintvl_value;
+        for (*i = 1; *i <= __last19; *i += 1)
         {
             subtps[*i - 1] = s19tp2;
             degres[*i - 1] = 3;
@@ -3391,8 +3391,8 @@ public unsafe partial class TSpiceMain
         //
         endepc_value = 0.0;
 
-        int _last20 = nintvl_value;
-        for (*i = 1; *i <= _last20; *i += 1)
+        int __last20 = nintvl_value;
+        for (*i = 1; *i <= __last20; *i += 1)
         {
             //
             // Set the interval start time.
@@ -3411,8 +3411,8 @@ public unsafe partial class TSpiceMain
                 escale_value = 20.0;
             }
 
-            int _last21 = npkts[*i - 1];
-            for (*j = 1; *j <= _last21; *j += 1)
+            int __last21 = npkts[*i - 1];
+            for (*j = 1; *j <= __last21; *j += 1)
             {
                 epcto_value = epcto_value + 1;
 
@@ -3449,8 +3449,8 @@ public unsafe partial class TSpiceMain
 
         pktto_value = 0;
 
-        int _last22 = nintvl_value;
-        for (*i = 1; *i <= _last22; *i += 1)
+        int __last22 = nintvl_value;
+        for (*i = 1; *i <= __last22; *i += 1)
         {
             if (_SpiceLib.ODD(i))
             {
@@ -3464,8 +3464,8 @@ public unsafe partial class TSpiceMain
             //
             // Assign the packets for the Ith interval.
             //
-            int _last23 = npkts[*i - 1];
-            for (*j = 1; *j <= _last23; *j += 1)
+            int __last23 = npkts[*i - 1];
+            for (*j = 1; *j <= __last23; *j += 1)
             {
                 //
                 // Position components:
@@ -3514,7 +3514,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3548,7 +3548,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3584,7 +3584,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346360 /* "Read states from constant rate type 2 file. SELLST = .TRUE." */, 59);
+        _TestUtil.TCASE(__text + 346360 /* "Read states from constant rate type 2 file. SELLST = .TRUE." */, 59);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -3601,7 +3601,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3617,7 +3617,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3640,8 +3640,8 @@ public unsafe partial class TSpiceMain
             //
             // Read states corresponding to epochs.
             //
-            int _last26 = nintvl_value;
-            for (*i = 1; *i <= _last26; *i += 1)
+            int __last26 = nintvl_value;
+            for (*i = 1; *i <= __last26; *i += 1)
             {
                 if (_SpiceLib.ODD(i))
                 {
@@ -3667,17 +3667,17 @@ public unsafe partial class TSpiceMain
                     ub_value = npkts[*i - 1];
                 }
 
-                int _last27 = ub_value;
-                for (*j = 1; *j <= _last27; *j += 1)
+                int __last27 = ub_value;
+                for (*j = 1; *j <= __last27; *j += 1)
                 {
                     //
                     // --- Case: ------------------------------------------------------
                     //
                     et_value = ivlbds[*i - 1] + (escale_value * (*j - 1));
 
-                    Assign(title, 800, _text + 346424 /* "State at interval #; packet index #; subtype 2; linear case" */, 59);
+                    Assign(title, 800, __text + 346424 /* "State at interval #; packet index #; subtype 2; linear case" */, 59);
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -3693,7 +3693,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -3711,7 +3711,7 @@ public unsafe partial class TSpiceMain
                     ub_value = *ub;
                     winsiz_value = *winsiz;
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -3727,7 +3727,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -3777,7 +3777,7 @@ public unsafe partial class TSpiceMain
                     winsiz_value = *winsiz;
 
                     *et = et_value;
-                    _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                    _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                     et_value = *et;
                     *endepc = endepc_value;
                     *escale = escale_value;
@@ -3794,7 +3794,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -3844,7 +3844,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -3880,7 +3880,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -3908,9 +3908,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (*j < npkts[*i - 1])
                     {
-                        Assign(title, 800, _text + 346488 /* "State in interval #; epoch midway between that of packet index # and packet index #. Subtype 2; linear case." */, 108);
+                        Assign(title, 800, __text + 346488 /* "State in interval #; epoch midway between that of packet index # and packet index #. Subtype 2; linear case." */, 108);
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -3926,7 +3926,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3944,7 +3944,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -3960,7 +3960,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -3978,7 +3978,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *j + 1), title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *j + 1), title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -3994,7 +3994,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -4046,7 +4046,7 @@ public unsafe partial class TSpiceMain
 
                         *midet = et_value + (escale_value * 0.5);
 
-                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -4062,7 +4062,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -4099,7 +4099,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346224 /* "Mid pos" */, 7, state, _text + 3584 /* "~~/" */, 3, midsta, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346224 /* "Mid pos" */, 7, state, __text + 3584 /* "~~/" */, 3, midsta, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -4136,7 +4136,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346232 /* "Mid vel" */, 7, &state[3], _text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346232 /* "Mid vel" */, 7, &state[3], __text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -4158,7 +4158,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4174,7 +4174,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4195,7 +4195,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created.
         //
-        _SpiceLib.DELFIL(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4211,7 +4211,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4253,7 +4253,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346600 /* "Create a subtype 1 segment suitable for testing interpolation window packet selection." */, 86);
+        _TestUtil.TCASE(__text + 346600 /* "Create a subtype 1 segment suitable for testing interpolation window packet selection." */, 86);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -4274,7 +4274,7 @@ public unsafe partial class TSpiceMain
         // The position and velocity data in this segment are defined by
         // exponential functions of time.
         //
-        _SpiceLib.SPKOPN(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, _text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, __text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4290,7 +4290,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4313,12 +4313,12 @@ public unsafe partial class TSpiceMain
         //
         *xbody = 3;
         *xcentr = 10;
-        Assign(xref, 32, _text /* "J2000" */, 5);
+        Assign(xref, 32, __text /* "J2000" */, 5);
 
         //
         // Create a segment identifier.
         //
-        Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
+        Assign(segid, 60, __text + 344896 /* "SPK type 19 test segment" */, 24);
 
         nintvl_value = 1;
         npkts[0] = 2 * (maxdeg + 1);
@@ -4328,8 +4328,8 @@ public unsafe partial class TSpiceMain
         //
         // Assign the packet epochs.
         //
-        int _last29 = npkts[0];
-        for (*i = 1; *i <= _last29; *i += 1)
+        int __last29 = npkts[0];
+        for (*i = 1; *i <= __last29; *i += 1)
         {
             epochs[*i - 1] = (double)*i;
         }
@@ -4345,8 +4345,8 @@ public unsafe partial class TSpiceMain
         //
         pktto_value = 0;
 
-        int _last30 = npkts[0];
-        for (*i = 1; *i <= _last30; *i += 1)
+        int __last30 = npkts[0];
+        for (*i = 1; *i <= __last30; *i += 1)
         {
             for (*j = 1; *j <= 6; *j += 1)
             {
@@ -4377,7 +4377,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4411,7 +4411,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4447,7 +4447,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346688 /* "Look up states at midpoints between packet epochs of segment we just created." */, 77);
+        _TestUtil.TCASE(__text + 346688 /* "Look up states at midpoints between packet epochs of segment we just created." */, 77);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -4468,9 +4468,9 @@ public unsafe partial class TSpiceMain
         // Touch array WORK to make f2c happy. WORK is simply a workspace
         // array.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, maxdeg + 1), work);
+        _SpiceLib.CLEARD(Arg(&__i1, maxdeg + 1), work);
 
-        _SpiceLib.FURNSH(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4486,7 +4486,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4506,13 +4506,13 @@ public unsafe partial class TSpiceMain
 
         winsiz_value = maxdeg + 1;
 
-        int _last32 = npkts[0] - 1;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = npkts[0] - 1;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
             et_value = (epochs[*i - 1] + epochs[*i + 1 - 1]) / 2;
 
             *et = et_value;
-            _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+            _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
             et_value = *et;
 
             *endepc = endepc_value;
@@ -4530,7 +4530,7 @@ public unsafe partial class TSpiceMain
             *rectot = rectot_value;
             *ub = ub_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -4560,8 +4560,8 @@ public unsafe partial class TSpiceMain
 
             for (*j = 1; *j <= 6; *j += 1)
             {
-                int _last34 = e_value;
-                for (k_value = b_value; k_value <= _last34; k_value += 1)
+                int __last34 = e_value;
+                for (k_value = b_value; k_value <= __last34; k_value += 1)
                 {
                     xvals[k_value - b_value + 1 - 1] = epochs[k_value - 1];
 
@@ -4569,7 +4569,7 @@ public unsafe partial class TSpiceMain
                 }
 
                 *et = et_value;
-                xstate[*j - 1] = _SpiceLib.LGRINT(Arg(&_i1, e_value - b_value + 1), xvals, yvals, work, et);
+                xstate[*j - 1] = _SpiceLib.LGRINT(Arg(&__i1, e_value - b_value + 1), xvals, yvals, work, et);
                 et_value = *et;
 
                 *endepc = endepc_value;
@@ -4587,7 +4587,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -4614,8 +4614,8 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 800, _text + 346768 /* "State # component #" */, 19);
-                _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                Assign(title, 800, __text + 346768 /* "State # component #" */, 19);
+                _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *et = et_value;
@@ -4631,7 +4631,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -4649,7 +4649,7 @@ public unsafe partial class TSpiceMain
                 ub_value = *ub;
                 winsiz_value = *winsiz;
 
-                _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                 *endepc = endepc_value;
                 *escale = escale_value;
                 *et = et_value;
@@ -4665,7 +4665,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -4730,7 +4730,7 @@ public unsafe partial class TSpiceMain
                 *rectot = rectot_value;
                 *ub = ub_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 346792 /* "State" */, 5, &state[*j - 1], _text + 3440 /* "~/" */, 2, &xstate[*j - 1], Arg(&_d1, tight), ok);
+                _TestUtil.CHCKSD(__text + 346792 /* "State" */, 5, &state[*j - 1], __text + 3440 /* "~/" */, 2, &xstate[*j - 1], Arg(&__d1, tight), ok);
                 ok_value = *ok;
                 endepc_value = *endepc;
                 escale_value = *escale;
@@ -4753,7 +4753,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created so we can start over.
         //
-        _SpiceLib.UNLOAD(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4769,7 +4769,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4787,7 +4787,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4803,7 +4803,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4874,7 +4874,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346800 /* "Create an SPK with interval directories." */, 40);
+        _TestUtil.TCASE(__text + 346800 /* "Create an SPK with interval directories." */, 40);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -4891,7 +4891,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, _text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, __text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4907,7 +4907,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4936,8 +4936,8 @@ public unsafe partial class TSpiceMain
         // Since we're concentrating on interval selection
         // logic, we'll use small packet counts.
         //
-        int _last36 = nintvl_value;
-        for (*i = 1; *i <= _last36; *i += 1)
+        int __last36 = nintvl_value;
+        for (*i = 1; *i <= __last36; *i += 1)
         {
             subtps[*i - 1] = s19tp0;
             degres[*i - 1] = 3;
@@ -4963,8 +4963,8 @@ public unsafe partial class TSpiceMain
         //
         endepc_value = 0.0;
 
-        int _last37 = nintvl_value;
-        for (*i = 1; *i <= _last37; *i += 1)
+        int __last37 = nintvl_value;
+        for (*i = 1; *i <= __last37; *i += 1)
         {
             //
             // Set the interval start time.
@@ -4983,8 +4983,8 @@ public unsafe partial class TSpiceMain
                 escale_value = 20.0;
             }
 
-            int _last38 = npkts[*i - 1];
-            for (*j = 1; *j <= _last38; *j += 1)
+            int __last38 = npkts[*i - 1];
+            for (*j = 1; *j <= __last38; *j += 1)
             {
                 epcto_value = epcto_value + 1;
 
@@ -5021,14 +5021,14 @@ public unsafe partial class TSpiceMain
 
         pktto_value = 0;
 
-        int _last39 = nintvl_value;
-        for (*i = 1; *i <= _last39; *i += 1)
+        int __last39 = nintvl_value;
+        for (*i = 1; *i <= __last39; *i += 1)
         {
             //
             // Assign the packets for the Ith interval.
             //
-            int _last40 = npkts[*i - 1];
-            for (*j = 1; *j <= _last40; *j += 1)
+            int __last40 = npkts[*i - 1];
+            for (*j = 1; *j <= __last40; *j += 1)
             {
                 //
                 // Position components:
@@ -5087,7 +5087,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5121,7 +5121,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5157,7 +5157,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346864 /* "Read states from large type 0 file. SELLST = .TRUE." */, 51);
+        _TestUtil.TCASE(__text + 346864 /* "Read states from large type 0 file. SELLST = .TRUE." */, 51);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -5174,7 +5174,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5190,7 +5190,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5213,8 +5213,8 @@ public unsafe partial class TSpiceMain
             //
             // Read states corresponding to epochs.
             //
-            int _last44 = nintvl_value;
-            for (*i = 1; *i <= _last44; *i += 1)
+            int __last44 = nintvl_value;
+            for (*i = 1; *i <= __last44; *i += 1)
             {
                 if (_SpiceLib.ODD(i))
                 {
@@ -5240,17 +5240,17 @@ public unsafe partial class TSpiceMain
                     ub_value = npkts[*i - 1];
                 }
 
-                int _last45 = ub_value;
-                for (*j = 1; *j <= _last45; *j += 1)
+                int __last45 = ub_value;
+                for (*j = 1; *j <= __last45; *j += 1)
                 {
                     //
                     // --- Case: ------------------------------------------------------
                     //
                     et_value = ivlbds[*i - 1] + (escale_value * (*j - 1));
 
-                    Assign(title, 800, _text + 346096 /* "State at interval #; packet index #" */, 35);
+                    Assign(title, 800, __text + 346096 /* "State at interval #; packet index #" */, 35);
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -5266,7 +5266,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -5284,7 +5284,7 @@ public unsafe partial class TSpiceMain
                     ub_value = *ub;
                     winsiz_value = *winsiz;
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -5300,7 +5300,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -5350,7 +5350,7 @@ public unsafe partial class TSpiceMain
                     winsiz_value = *winsiz;
 
                     *et = et_value;
-                    _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                    _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                     et_value = *et;
                     *endepc = endepc_value;
                     *escale = escale_value;
@@ -5367,7 +5367,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -5421,7 +5421,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -5457,7 +5457,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -5485,9 +5485,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (*j < npkts[*i - 1])
                     {
-                        Assign(title, 800, _text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
+                        Assign(title, 800, __text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -5503,7 +5503,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -5521,7 +5521,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -5537,7 +5537,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -5555,7 +5555,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *j + 1), title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *j + 1), title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -5571,7 +5571,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -5623,7 +5623,7 @@ public unsafe partial class TSpiceMain
 
                         *midet = et_value + (escale_value * 0.5);
 
-                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -5639,7 +5639,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -5676,7 +5676,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346224 /* "Mid pos" */, 7, state, _text + 3584 /* "~~/" */, 3, midsta, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346224 /* "Mid pos" */, 7, state, __text + 3584 /* "~~/" */, 3, midsta, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -5713,7 +5713,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346232 /* "Mid vel" */, 7, &state[3], _text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346232 /* "Mid vel" */, 7, &state[3], __text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -5735,7 +5735,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5751,7 +5751,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5772,7 +5772,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created so we can start over.
         //
-        _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5788,7 +5788,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5815,7 +5815,7 @@ public unsafe partial class TSpiceMain
         // Repeat the previous cases using a segment for which the
         // first applicable interval is picked.
         //
-        _SpiceLib.SPKOPN(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, _text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, __text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5831,7 +5831,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5870,7 +5870,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5904,7 +5904,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5940,7 +5940,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346920 /* "Read states from large type 0 file. SELLST = .FALSE." */, 52);
+        _TestUtil.TCASE(__text + 346920 /* "Read states from large type 0 file. SELLST = .FALSE." */, 52);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -5957,7 +5957,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5973,7 +5973,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5996,8 +5996,8 @@ public unsafe partial class TSpiceMain
             //
             // Read states corresponding to epochs.
             //
-            int _last47 = nintvl_value;
-            for (*i = 1; *i <= _last47; *i += 1)
+            int __last47 = nintvl_value;
+            for (*i = 1; *i <= __last47; *i += 1)
             {
                 if (_SpiceLib.ODD(i))
                 {
@@ -6023,17 +6023,17 @@ public unsafe partial class TSpiceMain
                     lb_value = 1;
                 }
 
-                int _last48 = npkts[*i - 1];
-                for (*j = lb_value; *j <= _last48; *j += 1)
+                int __last48 = npkts[*i - 1];
+                for (*j = lb_value; *j <= __last48; *j += 1)
                 {
                     //
                     // --- Case: ------------------------------------------------------
                     //
                     et_value = ivlbds[*i - 1] + (escale_value * (*j - 1));
 
-                    Assign(title, 800, _text + 346096 /* "State at interval #; packet index #" */, 35);
+                    Assign(title, 800, __text + 346096 /* "State at interval #; packet index #" */, 35);
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -6049,7 +6049,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -6067,7 +6067,7 @@ public unsafe partial class TSpiceMain
                     ub_value = *ub;
                     winsiz_value = *winsiz;
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -6083,7 +6083,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -6133,7 +6133,7 @@ public unsafe partial class TSpiceMain
                     winsiz_value = *winsiz;
 
                     *et = et_value;
-                    _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                    _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                     et_value = *et;
                     *endepc = endepc_value;
                     *escale = escale_value;
@@ -6150,7 +6150,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -6204,7 +6204,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -6240,7 +6240,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -6268,9 +6268,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (*j > 1)
                     {
-                        Assign(title, 800, _text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
+                        Assign(title, 800, __text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -6286,7 +6286,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -6304,7 +6304,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -6320,7 +6320,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -6338,7 +6338,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *j - 1), title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *j - 1), title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -6354,7 +6354,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -6406,7 +6406,7 @@ public unsafe partial class TSpiceMain
 
                         *midet = et_value - (escale_value * 0.5);
 
-                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -6422,7 +6422,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -6459,7 +6459,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346224 /* "Mid pos" */, 7, state, _text + 3584 /* "~~/" */, 3, midsta, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346224 /* "Mid pos" */, 7, state, __text + 3584 /* "~~/" */, 3, midsta, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -6496,7 +6496,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346232 /* "Mid vel" */, 7, &state[3], _text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346232 /* "Mid vel" */, 7, &state[3], __text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -6518,7 +6518,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6534,7 +6534,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6555,7 +6555,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the SPK file.
         //
-        _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6571,7 +6571,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6631,7 +6631,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346800 /* "Create an SPK with interval directories." */, 40);
+        _TestUtil.TCASE(__text + 346800 /* "Create an SPK with interval directories." */, 40);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -6648,7 +6648,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, _text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, __text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&__i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6664,7 +6664,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6690,8 +6690,8 @@ public unsafe partial class TSpiceMain
         //
         // Set the packet counts, subtypes, and degrees.
         //
-        int _last50 = nintvl_value;
-        for (*i = 1; *i <= _last50; *i += 1)
+        int __last50 = nintvl_value;
+        for (*i = 1; *i <= __last50; *i += 1)
         {
             subtps[*i - 1] = s19tp0;
             degres[*i - 1] = 3;
@@ -6717,8 +6717,8 @@ public unsafe partial class TSpiceMain
         //
         endepc_value = 0.0;
 
-        int _last51 = nintvl_value;
-        for (*i = 1; *i <= _last51; *i += 1)
+        int __last51 = nintvl_value;
+        for (*i = 1; *i <= __last51; *i += 1)
         {
             //
             // Set the interval start time.
@@ -6737,8 +6737,8 @@ public unsafe partial class TSpiceMain
                 escale_value = 2.0;
             }
 
-            int _last52 = npkts[*i - 1];
-            for (*j = 1; *j <= _last52; *j += 1)
+            int __last52 = npkts[*i - 1];
+            for (*j = 1; *j <= __last52; *j += 1)
             {
                 epcto_value = epcto_value + 1;
 
@@ -6775,14 +6775,14 @@ public unsafe partial class TSpiceMain
 
         pktto_value = 0;
 
-        int _last53 = nintvl_value;
-        for (*i = 1; *i <= _last53; *i += 1)
+        int __last53 = nintvl_value;
+        for (*i = 1; *i <= __last53; *i += 1)
         {
             //
             // Assign the packets for the Ith interval.
             //
-            int _last54 = npkts[*i - 1];
-            for (*j = 1; *j <= _last54; *j += 1)
+            int __last54 = npkts[*i - 1];
+            for (*j = 1; *j <= __last54; *j += 1)
             {
                 //
                 // Position components:
@@ -6841,7 +6841,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6875,7 +6875,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6911,7 +6911,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 346976 /* "Read states from large type 0 file. Packet selection test. SELLST = .TRUE." */, 74);
+        _TestUtil.TCASE(__text + 346976 /* "Read states from large type 0 file. Packet selection test. SELLST = .TRUE." */, 74);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -6928,7 +6928,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.FURNSH(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6944,7 +6944,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6967,8 +6967,8 @@ public unsafe partial class TSpiceMain
             //
             // Read states corresponding to epochs.
             //
-            int _last58 = nintvl_value;
-            for (*i = 1; *i <= _last58; *i += 1)
+            int __last58 = nintvl_value;
+            for (*i = 1; *i <= __last58; *i += 1)
             {
                 if (_SpiceLib.ODD(i))
                 {
@@ -6994,17 +6994,17 @@ public unsafe partial class TSpiceMain
                     ub_value = npkts[*i - 1];
                 }
 
-                int _last59 = ub_value;
-                for (*j = 1; *j <= _last59; *j += 1)
+                int __last59 = ub_value;
+                for (*j = 1; *j <= __last59; *j += 1)
                 {
                     //
                     // --- Case: ------------------------------------------------------
                     //
                     et_value = ivlbds[*i - 1] + (escale_value * (*j - 1));
 
-                    Assign(title, 800, _text + 346096 /* "State at interval #; packet index #" */, 35);
+                    Assign(title, 800, __text + 346096 /* "State at interval #; packet index #" */, 35);
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -7020,7 +7020,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -7038,7 +7038,7 @@ public unsafe partial class TSpiceMain
                     ub_value = *ub;
                     winsiz_value = *winsiz;
 
-                    _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                    _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                     *endepc = endepc_value;
                     *escale = escale_value;
                     *et = et_value;
@@ -7054,7 +7054,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -7104,7 +7104,7 @@ public unsafe partial class TSpiceMain
                     winsiz_value = *winsiz;
 
                     *et = et_value;
-                    _SpiceLib.SPKEZ(xbody, et, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                    _SpiceLib.SPKEZ(xbody, et, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                     et_value = *et;
                     *endepc = endepc_value;
                     *escale = escale_value;
@@ -7121,7 +7121,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -7175,7 +7175,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5128 /* "Position" */, 8, state, _text + 3584 /* "~~/" */, 3, xstate, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5128 /* "Position" */, 8, state, __text + 3584 /* "~~/" */, 3, xstate, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -7211,7 +7211,7 @@ public unsafe partial class TSpiceMain
                     *rectot = rectot_value;
                     *ub = ub_value;
                     *winsiz = winsiz_value;
-                    _TestUtil.CHCKAD(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                    _TestUtil.CHCKAD(__text + 5144 /* "Velocity" */, 8, &state[3], __text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                     ok_value = *ok;
                     endepc_value = *endepc;
                     escale_value = *escale;
@@ -7239,9 +7239,9 @@ public unsafe partial class TSpiceMain
                     //
                     if (*j < npkts[*i - 1])
                     {
-                        Assign(title, 800, _text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
+                        Assign(title, 800, __text + 346136 /* "State in interval #; epoch midway between that of packet index # and packet index #." */, 84);
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, i, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, i, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -7257,7 +7257,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -7275,7 +7275,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, j, title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, j, title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -7291,7 +7291,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -7309,7 +7309,7 @@ public unsafe partial class TSpiceMain
                         ub_value = *ub;
                         winsiz_value = *winsiz;
 
-                        _SpiceLib.REPMI(title, 800, _text + 1000 /* "#" */, 1, Arg(&_i1, *j + 1), title, 800);
+                        _SpiceLib.REPMI(title, 800, __text + 1000 /* "#" */, 1, Arg(&__i1, *j + 1), title, 800);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -7325,7 +7325,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -7377,7 +7377,7 @@ public unsafe partial class TSpiceMain
 
                         *midet = et_value + (escale_value * 0.5);
 
-                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, _text + 5248 /* "NONE" */, 4, xcentr, state, lt);
+                        _SpiceLib.SPKEZ(xbody, midet, xref, 32, __text + 5248 /* "NONE" */, 4, xcentr, state, lt);
                         *endepc = endepc_value;
                         *escale = escale_value;
                         *et = et_value;
@@ -7393,7 +7393,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -7430,7 +7430,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346224 /* "Mid pos" */, 7, state, _text + 3584 /* "~~/" */, 3, midsta, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346224 /* "Mid pos" */, 7, state, __text + 3584 /* "~~/" */, 3, midsta, Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -7467,7 +7467,7 @@ public unsafe partial class TSpiceMain
                         *rectot = rectot_value;
                         *ub = ub_value;
                         *winsiz = winsiz_value;
-                        _TestUtil.CHCKAD(_text + 346232 /* "Mid vel" */, 7, &state[3], _text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                        _TestUtil.CHCKAD(__text + 346232 /* "Mid vel" */, 7, &state[3], __text + 3584 /* "~~/" */, 3, &midsta[3], Arg(&__i1, 3), Arg(&__d1, tight), ok);
                         ok_value = *ok;
                         endepc_value = *endepc;
                         escale_value = *escale;
@@ -7489,7 +7489,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.UNLOAD(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -7505,7 +7505,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7526,7 +7526,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created so we can start over.
         //
-        _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+        _SpiceLib.DELFIL(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -7542,7 +7542,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7578,7 +7578,7 @@ public unsafe partial class TSpiceMain
         *rectot = rectot_value;
         *ub = ub_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 331600 /* "Clean up:  delete SPK files." */, 28);
+        _TestUtil.TCASE(__text + 331600 /* "Clean up:  delete SPK files." */, 28);
         endepc_value = *endepc;
         escale_value = *escale;
         et_value = *et;
@@ -7595,9 +7595,9 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        if (_SpiceLib.EXISTS(_text + 344928 /* SPK19E = "test19err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(__text + 344928 /* SPK19E = "test19err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 344928 /* SPK19E = "test19err.bsp" */, 13);
+            _SpiceLib.DELFIL(__text + 344928 /* SPK19E = "test19err.bsp" */, 13);
             *endepc = endepc_value;
             *escale = escale_value;
             *et = et_value;
@@ -7613,7 +7613,7 @@ public unsafe partial class TSpiceMain
             *rectot = rectot_value;
             *ub = ub_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -7632,9 +7632,9 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
         }
 
-        if (_SpiceLib.EXISTS(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10))
+        if (_SpiceLib.EXISTS(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
+            _SpiceLib.DELFIL(__text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
             *endepc = endepc_value;
             *escale = escale_value;
             *et = et_value;
@@ -7650,7 +7650,7 @@ public unsafe partial class TSpiceMain
             *rectot = rectot_value;
             *ub = ub_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;
@@ -7669,9 +7669,9 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
         }
 
-        if (_SpiceLib.EXISTS(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10))
+        if (_SpiceLib.EXISTS(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
+            _SpiceLib.DELFIL(__text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
             *endepc = endepc_value;
             *escale = escale_value;
             *et = et_value;
@@ -7687,7 +7687,7 @@ public unsafe partial class TSpiceMain
             *rectot = rectot_value;
             *ub = ub_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             endepc_value = *endepc;
             escale_value = *escale;

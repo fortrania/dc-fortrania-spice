@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_POOL()
     {
-        byte* _state = _stateMemory.Allocate(27587792);
-        int* first = (int*)(_state + 27587288);
+        byte* __state = _stateMemory.Allocate(27587792);
+        int* first = (int*)(__state + 27587288);
         first[0] = 1;
-        _state_POOL = _state;
-        return _state;
+        _state_POOL = __state;
+        return __state;
     }
 
     // $Procedure POOL ( Maintain a pool of kernel variables )
@@ -902,7 +902,7 @@ public unsafe partial class SpiceLib
         // Set up the definition of our in-line functions.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -913,58 +913,58 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92064 /* "POOL" */, 4);
+            CHKIN(__text + 92064 /* "POOL" */, 4);
         }
 
         //
         // This routine should never be called. If this routine is called,
         // an error is signaled.
         //
-        SETMSG(_text + 92072 /* "POOL: You have called an entry which performs performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine POOL." */, 157);
+        SETMSG(__text + 92072 /* "POOL: You have called an entry which performs performs no run-time function. This may indicate a bug. Please check the documentation for the subroutine POOL." */, 157);
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 92064 /* "POOL" */, 4);
+        CHKOUT(__text + 92064 /* "POOL" */, 4);
         return;
     }
 
     // $Procedure CLPOOL ( Clear the pool of kernel variables )
     public void CLPOOL()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* i = (int*)(_state + 27587676);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* i = (int*)(__state + 27587676);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -1311,7 +1311,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92232 /* "CLPOOL" */, 6);
+            CHKIN(__text + 92232 /* "CLPOOL" */, 6);
         }
 
         //
@@ -1319,7 +1319,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -1334,19 +1334,19 @@ public unsafe partial class SpiceLib
         {
             namlst[i_value - 1] = 0;
             datlst[i_value - 1] = 0;
-            Assign(pnames + (i_value - 1) * 32, 32, _text + 488 /* " " */, 1);
+            Assign(pnames + (i_value - 1) * 32, 32, __text + 488 /* " " */, 1);
         }
 
         //
         // Free up all of the space in all of the linked list pools, except
         // for the watcher pool.
         //
-        LNKINI(Arg(&_i1, maxvar), nmpool);
-        LNKINI(Arg(&_i1, maxval), dppool);
-        LNKINI(Arg(&_i1, maxlin), chpool);
+        LNKINI(Arg(&__i1, maxvar), nmpool);
+        LNKINI(Arg(&__i1, maxval), dppool);
+        LNKINI(Arg(&__i1, maxlin), chpool);
 
-        int _last2 = CARDC(wtvars, 32);
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = CARDC(wtvars, 32);
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             //
             // Union the update set AGENTS with the set of agents
@@ -1355,7 +1355,7 @@ public unsafe partial class SpiceLib
             ZZNWPOOL(wtvars + (i_value + 5) * 32, 32, wtvars, 32, wtptrs, wtpool, wtagnt, 32, active, 32, notify, 32, agents, 32);
         }
 
-        CHKOUT(_text + 92232 /* "CLPOOL" */, 6);
+        CHKOUT(__text + 92232 /* "CLPOOL" */, 6);
         *i = i_value;
         return;
     }
@@ -1363,43 +1363,43 @@ public unsafe partial class SpiceLib
     // $Procedure LDPOOL ( Load variables from a kernel file into the pool )
     public void LDPOOL(byte* fname, int fname_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        byte* varnam = _state + 27587576;
-        int* eof = (int*)(_state + 27587772);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        byte* varnam = __state + 27587576;
+        int* eof = (int*)(__state + 27587772);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int eof_value = *eof;
 
@@ -1823,7 +1823,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92240 /* "LDPOOL" */, 6);
+            CHKIN(__text + 92240 /* "LDPOOL" */, 6);
         }
 
         //
@@ -1831,7 +1831,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -1851,7 +1851,7 @@ public unsafe partial class SpiceLib
         //
         while ((!(eof_value != 0)) && (!FAILED()))
         {
-            if (!IsEqual(varnam, 32, _text + 488 /* " " */, 1))
+            if (!IsEqual(varnam, 32, __text + 488 /* " " */, 1))
             {
                 //
                 // See if this variable is being watched; if it is, add its
@@ -1881,50 +1881,50 @@ public unsafe partial class SpiceLib
         // doesn't hurt anything.
         //
         CLTEXT(fname, fname_len);
-        CHKOUT(_text + 92240 /* "LDPOOL" */, 6);
+        CHKOUT(__text + 92240 /* "LDPOOL" */, 6);
         return;
     }
 
     // $Procedure RTPOOL ( Return the value of a pooled kernel variable )
     public void RTPOOL(byte* name, int name_len, int* n, double* values, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* lookat = (int*)(_state + 27587700);
-        int* node = (int*)(_state + 27587728);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* lookat = (int*)(__state + 27587700);
+        int* node = (int*)(__state + 27587728);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2178,7 +2178,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92248 /* "RTPOOL" */, 6);
+            CHKIN(__text + 92248 /* "RTPOOL" */, 6);
         }
 
         //
@@ -2186,7 +2186,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -2202,7 +2202,7 @@ public unsafe partial class SpiceLib
         if (namlst[lookat_value - 1] == 0)
         {
             *found = 0;
-            CHKOUT(_text + 92248 /* "RTPOOL" */, 6);
+            CHKOUT(__text + 92248 /* "RTPOOL" */, 6);
             *n = n_value;
             *lookat = lookat_value;
             *node = node_value;
@@ -2225,7 +2225,7 @@ public unsafe partial class SpiceLib
             if (node_value < 0)
             {
                 *found = 0;
-                CHKOUT(_text + 92248 /* "RTPOOL" */, 6);
+                CHKOUT(__text + 92248 /* "RTPOOL" */, 6);
                 *n = n_value;
                 *lookat = lookat_value;
                 *node = node_value;
@@ -2264,7 +2264,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        CHKOUT(_text + 92248 /* "RTPOOL" */, 6);
+        CHKOUT(__text + 92248 /* "RTPOOL" */, 6);
         *n = n_value;
         *lookat = lookat_value;
         *node = node_value;
@@ -2275,42 +2275,42 @@ public unsafe partial class SpiceLib
     // $Procedure EXPOOL ( Confirm the existence of a pooled kernel variable )
     public void EXPOOL(byte* name, int name_len, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* lookat = (int*)(_state + 27587700);
-        int* node = (int*)(_state + 27587728);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* lookat = (int*)(__state + 27587700);
+        int* node = (int*)(__state + 27587728);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int lookat_value = *lookat;
         int node_value = *node;
@@ -2662,7 +2662,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92256 /* "EXPOOL" */, 6);
+            CHKIN(__text + 92256 /* "EXPOOL" */, 6);
         }
 
         //
@@ -2670,7 +2670,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -2686,7 +2686,7 @@ public unsafe partial class SpiceLib
         if (namlst[lookat_value - 1] == 0)
         {
             *found = 0;
-            CHKOUT(_text + 92256 /* "EXPOOL" */, 6);
+            CHKOUT(__text + 92256 /* "EXPOOL" */, 6);
             *lookat = lookat_value;
             *node = node_value;
             *succes = succes_value;
@@ -2708,7 +2708,7 @@ public unsafe partial class SpiceLib
             if (node_value < 0)
             {
                 *found = 0;
-                CHKOUT(_text + 92256 /* "EXPOOL" */, 6);
+                CHKOUT(__text + 92256 /* "EXPOOL" */, 6);
                 *lookat = lookat_value;
                 *node = node_value;
                 *succes = succes_value;
@@ -2728,7 +2728,7 @@ public unsafe partial class SpiceLib
         //
         *found = datlst[node_value - 1] > 0 ? 1 : 0;
 
-        CHKOUT(_text + 92256 /* "EXPOOL" */, 6);
+        CHKOUT(__text + 92256 /* "EXPOOL" */, 6);
         *lookat = lookat_value;
         *node = node_value;
         *succes = succes_value;
@@ -2750,42 +2750,42 @@ public unsafe partial class SpiceLib
     // What WRPOOL does, reached in its call scope.
     private void _WRPOOL_core(int* unit)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlen = 32;
         const int maxvar = 26003;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        double* dpvals = (double*)(_state + 5768320);
-        byte* finish = _state + 27587300;
-        byte* cvalue = _state + 27587304;
-        byte* line = _state + 27587440;
-        double* dvalue = (double*)(_state + 27587616);
-        int* code = (int*)(_state + 27587648);
-        int* datahd = (int*)(_state + 27587652);
-        int* dnode = (int*)(_state + 27587656);
-        int* i = (int*)(_state + 27587676);
-        int* iostat = (int*)(_state + 27587680);
-        int* iquote = (int*)(_state + 27587684);
-        int* j = (int*)(_state + 27587688);
-        int* k = (int*)(_state + 27587692);
-        int* margin = (int*)(_state + 27587704);
-        int* nnode = (int*)(_state + 27587720);
-        int* r = (int*)(_state + 27587744);
-        int* chr = (int*)(_state + 27587764);
-        int* dp = (int*)(_state + 27587768);
-        int* vector = (int*)(_state + 27587788);
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        double* dpvals = (double*)(__state + 5768320);
+        byte* finish = __state + 27587300;
+        byte* cvalue = __state + 27587304;
+        byte* line = __state + 27587440;
+        double* dvalue = (double*)(__state + 27587616);
+        int* code = (int*)(__state + 27587648);
+        int* datahd = (int*)(__state + 27587652);
+        int* dnode = (int*)(__state + 27587656);
+        int* i = (int*)(__state + 27587676);
+        int* iostat = (int*)(__state + 27587680);
+        int* iquote = (int*)(__state + 27587684);
+        int* j = (int*)(__state + 27587688);
+        int* k = (int*)(__state + 27587692);
+        int* margin = (int*)(__state + 27587704);
+        int* nnode = (int*)(__state + 27587720);
+        int* r = (int*)(__state + 27587744);
+        int* chr = (int*)(__state + 27587764);
+        int* dp = (int*)(__state + 27587768);
+        int* vector = (int*)(__state + 27587788);
         static bool isquot(int code, int* iquote) => code == *iquote;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
@@ -3139,25 +3139,25 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92264 /* "WRPOOL" */, 6);
+            CHKIN(__text + 92264 /* "WRPOOL" */, 6);
         }
 
         //
         // Indicate the beginning of a data section.
         //
-        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        _writer1.Write(begdat, 10);
-        iostat_value = _writer1.End();
-        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        iostat_value = _writer2.End();
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        __writer1.Write(begdat, 10);
+        iostat_value = __writer1.End();
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        iostat_value = __writer2.End();
 
         if (iostat_value != 0)
         {
             *iostat = iostat_value;
-            IOERR(_text + 92272 /* "writing a variable to the output kernel file " */, 45, _text + 488 /* " " */, 1, iostat);
+            IOERR(__text + 92272 /* "writing a variable to the output kernel file " */, 45, __text + 488 /* " " */, 1, iostat);
             iostat_value = *iostat;
-            SIGERR(_text + 59768 /* "SPICE(WRITEERROR)" */, 17);
-            CHKOUT(_text + 92264 /* "WRPOOL" */, 6);
+            SIGERR(__text + 59768 /* "SPICE(WRITEERROR)" */, 17);
+            CHKOUT(__text + 92264 /* "WRPOOL" */, 6);
             *dvalue = dvalue_value;
             *datahd = datahd_value;
             *dnode = dnode_value;
@@ -3177,7 +3177,7 @@ public unsafe partial class SpiceLib
         //
         // Next prepare for writing out the data.
         //
-        *iquote = (int)(_text + 480 /* QUOTE = "'" */)[0];
+        *iquote = (int)(__text + 480 /* QUOTE = "'" */)[0];
         margin_value = maxlen + 6;
 
         for (k_value = 1; k_value <= maxvar; k_value += 1)
@@ -3208,12 +3208,12 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    SETMSG(_text + 92320 /* "This error is never supposed to occur. No data was available for the variable '#'. " */, 83);
+                    SETMSG(__text + 92320 /* "This error is never supposed to occur. No data was available for the variable '#'. " */, 83);
 
                     r_value = RTRIM(pnames + (nnode_value - 1) * 32, 32);
-                    ERRCH(_text + 992 /* "#" */, 1, pnames + (nnode_value - 1) * 32, r_value);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    CHKOUT(_text + 92264 /* "WRPOOL" */, 6);
+                    ERRCH(__text + 992 /* "#" */, 1, pnames + (nnode_value - 1) * 32, r_value);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    CHKOUT(__text + 92264 /* "WRPOOL" */, 6);
                     *dvalue = dvalue_value;
                     *datahd = datahd_value;
                     *dnode = dnode_value;
@@ -3234,11 +3234,11 @@ public unsafe partial class SpiceLib
                 // If still here, then we can set up the beginning of this
                 // output line.
                 //
-                Assign(line + 33, 99, _text + 92408 /* "= " */, 2);
+                Assign(line + 33, 99, __text + 92408 /* "= " */, 2);
 
                 if (vector_value != 0)
                 {
-                    Assign(line + 35, 97, _text + 92416 /* "( " */, 2);
+                    Assign(line + 35, 97, __text + 92416 /* "( " */, 2);
                 }
 
                 //
@@ -3257,7 +3257,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        Assign(cvalue, 132, _text + 480 /* QUOTE = "'" */, 1);
+                        Assign(cvalue, 132, __text + 480 /* QUOTE = "'" */, 1);
                         j_value = 1;
 
                         //
@@ -3265,8 +3265,8 @@ public unsafe partial class SpiceLib
                         // For this reason we copy the letters one at a time
                         // into the output holding area CVALUE.
                         //
-                        int _last2 = RTRIM(chvals + (dnode_value - 1) * 80, 80);
-                        for (i_value = 1; i_value <= _last2; i_value += 1)
+                        int __last2 = RTRIM(chvals + (dnode_value - 1) * 80, 80);
+                        for (i_value = 1; i_value <= __last2; i_value += 1)
                         {
                             j_value = j_value + 1;
                             *(cvalue + j_value - 1) = *(chvals + (dnode_value - 1) * 80 + i_value - 1);
@@ -3281,7 +3281,7 @@ public unsafe partial class SpiceLib
                         }
 
                         j_value = j_value + 1;
-                        *(cvalue + j_value - 1) = *(_text + 480 /* QUOTE = "'" */);
+                        *(cvalue + j_value - 1) = *(__text + 480 /* QUOTE = "'" */);
                         dnode_value = chpool[dnode_value * 2 + 10];
                     }
 
@@ -3291,15 +3291,15 @@ public unsafe partial class SpiceLib
                     //
                     if (dnode_value > 0)
                     {
-                        Assign(finish, 2, _text + 92424 /* ", " */, 2);
+                        Assign(finish, 2, __text + 92424 /* ", " */, 2);
                     }
                     else if (vector_value != 0)
                     {
-                        Assign(finish, 2, _text + 92432 /* " )" */, 2);
+                        Assign(finish, 2, __text + 92432 /* " )" */, 2);
                     }
                     else
                     {
-                        Assign(finish, 2, _text + 488 /* " " */, 1);
+                        Assign(finish, 2, __text + 488 /* " " */, 1);
                     }
 
                     //
@@ -3307,19 +3307,19 @@ public unsafe partial class SpiceLib
                     //
                     if (dp_value != 0)
                     {
-                        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A,D25.17,A)"u8);
-                        _writer3.Write(line, margin_value);
-                        _writer3.Write(dvalue_value);
-                        _writer3.Write(finish, 2);
-                        iostat_value = _writer3.End();
+                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A,D25.17,A)"u8);
+                        __writer3.Write(line, margin_value);
+                        __writer3.Write(dvalue_value);
+                        __writer3.Write(finish, 2);
+                        iostat_value = __writer3.End();
                     }
                     else
                     {
-                        var _writer4 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,3A)"u8);
-                        _writer4.Write(line, margin_value);
-                        _writer4.Write(cvalue, j_value);
-                        _writer4.Write(finish, 2);
-                        iostat_value = _writer4.End();
+                        var __writer4 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,3A)"u8);
+                        __writer4.Write(line, margin_value);
+                        __writer4.Write(cvalue, j_value);
+                        __writer4.Write(finish, 2);
+                        iostat_value = __writer4.End();
                     }
 
                     //
@@ -3328,10 +3328,10 @@ public unsafe partial class SpiceLib
                     if (iostat_value != 0)
                     {
                         *iostat = iostat_value;
-                        IOERR(_text + 92272 /* "writing a variable to the output kernel file " */, 45, _text + 488 /* " " */, 1, iostat);
+                        IOERR(__text + 92272 /* "writing a variable to the output kernel file " */, 45, __text + 488 /* " " */, 1, iostat);
                         iostat_value = *iostat;
-                        SIGERR(_text + 59768 /* "SPICE(WRITEERROR)" */, 17);
-                        CHKOUT(_text + 92264 /* "WRPOOL" */, 6);
+                        SIGERR(__text + 59768 /* "SPICE(WRITEERROR)" */, 17);
+                        CHKOUT(__text + 92264 /* "WRPOOL" */, 6);
                         *dvalue = dvalue_value;
                         *datahd = datahd_value;
                         *dnode = dnode_value;
@@ -3353,7 +3353,7 @@ public unsafe partial class SpiceLib
                     // leading blanks for subsequent components of the
                     // vector (if we are in fact writing one).
                     //
-                    Assign(line, 132, _text + 488 /* " " */, 1);
+                    Assign(line, 132, __text + 488 /* " " */, 1);
                 }
 
                 //
@@ -3371,19 +3371,19 @@ public unsafe partial class SpiceLib
         // Indicate the beginning of a text section. Data sections and
         // text sections must alternate, even if the text section is blank.
         //
-        var _writer5 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        iostat_value = _writer5.End();
-        var _writer6 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        _writer6.Write(begtxt, 10);
-        iostat_value = _writer6.End();
+        var __writer5 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        iostat_value = __writer5.End();
+        var __writer6 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        __writer6.Write(begtxt, 10);
+        iostat_value = __writer6.End();
 
         if (iostat_value != 0)
         {
             *iostat = iostat_value;
-            IOERR(_text + 92272 /* "writing a variable to the output kernel file " */, 45, _text + 488 /* " " */, 1, iostat);
+            IOERR(__text + 92272 /* "writing a variable to the output kernel file " */, 45, __text + 488 /* " " */, 1, iostat);
             iostat_value = *iostat;
-            SIGERR(_text + 59768 /* "SPICE(WRITEERROR)" */, 17);
-            CHKOUT(_text + 92264 /* "WRPOOL" */, 6);
+            SIGERR(__text + 59768 /* "SPICE(WRITEERROR)" */, 17);
+            CHKOUT(__text + 92264 /* "WRPOOL" */, 6);
             *dvalue = dvalue_value;
             *datahd = datahd_value;
             *dnode = dnode_value;
@@ -3400,7 +3400,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKOUT(_text + 92264 /* "WRPOOL" */, 6);
+        CHKOUT(__text + 92264 /* "WRPOOL" */, 6);
         *dvalue = dvalue_value;
         *datahd = datahd_value;
         *dnode = dnode_value;
@@ -3421,63 +3421,63 @@ public unsafe partial class SpiceLib
     private void _WRPOOL_scoped(int* unit)
     {
         // WRPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRPOOL_core(unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure SWPOOL ( Set watch on a pool variable )
     public void SWPOOL(byte* agent, int agent_len, int* nnames, byte* names, int names_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* head = (int*)(_state + 27587668);
-        int* i = (int*)(_state + 27587676);
-        int* j = (int*)(_state + 27587688);
-        int* need = (int*)(_state + 27587712);
-        int* nfetch = (int*)(_state + 27587716);
-        int* node = (int*)(_state + 27587728);
-        int* nptrs = (int*)(_state + 27587732);
-        int* nvars = (int*)(_state + 27587736);
-        int* space = (int*)(_state + 27587748);
-        int* tail = (int*)(_state + 27587752);
-        int* noagnt = (int*)(_state + 27587780);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* head = (int*)(__state + 27587668);
+        int* i = (int*)(__state + 27587676);
+        int* j = (int*)(__state + 27587688);
+        int* need = (int*)(__state + 27587712);
+        int* nfetch = (int*)(__state + 27587716);
+        int* node = (int*)(__state + 27587728);
+        int* nptrs = (int*)(__state + 27587732);
+        int* nvars = (int*)(__state + 27587736);
+        int* space = (int*)(__state + 27587748);
+        int* tail = (int*)(__state + 27587752);
+        int* noagnt = (int*)(__state + 27587780);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nnames_value = *nnames;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -3819,7 +3819,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 92440 /* "SWPOOL" */, 6);
+            CHKIN(__text + 92440 /* "SWPOOL" */, 6);
         }
 
         //
@@ -3827,7 +3827,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -3847,8 +3847,8 @@ public unsafe partial class SpiceLib
         //
         need_value = 0;
 
-        int _last1 = nnames_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = nnames_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             if (!ELEMC(names + (i_value - 1) * names_len, names_len, wtvars, 32))
             {
@@ -3860,18 +3860,18 @@ public unsafe partial class SpiceLib
 
         if (need_value > space_value)
         {
-            SETMSG(_text + 92448 /* "The watched kernel variable name list WTVARS has room for # more elements, so the # new names (in a list of # names) associated with agent # cannot be inserted." */, 160);
+            SETMSG(__text + 92448 /* "The watched kernel variable name list WTVARS has room for # more elements, so the # new names (in a list of # names) associated with agent # cannot be inserted." */, 160);
             *space = space_value;
-            ERRINT(_text + 992 /* "#" */, 1, space);
+            ERRINT(__text + 992 /* "#" */, 1, space);
             space_value = *space;
             *need = need_value;
-            ERRINT(_text + 992 /* "#" */, 1, need);
+            ERRINT(__text + 992 /* "#" */, 1, need);
             need_value = *need;
-            ERRINT(_text + 992 /* "#" */, 1, nnames);
+            ERRINT(__text + 992 /* "#" */, 1, nnames);
             nnames_value = *nnames;
-            ERRCH(_text + 992 /* "#" */, 1, agent, agent_len);
-            SIGERR(_text + 92616 /* "SPICE(KERVARSETOVERFLOW)" */, 24);
-            CHKOUT(_text + 92440 /* "SWPOOL" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, agent, agent_len);
+            SIGERR(__text + 92616 /* "SPICE(KERVARSETOVERFLOW)" */, 24);
+            CHKOUT(__text + 92440 /* "SWPOOL" */, 6);
             *i = i_value;
             *j = j_value;
             *need = need_value;
@@ -3890,8 +3890,8 @@ public unsafe partial class SpiceLib
         //
         need_value = 0;
 
-        int _last2 = nnames_value;
-        for (i_value = 1; i_value <= _last2; i_value += 1)
+        int __last2 = nnames_value;
+        for (i_value = 1; i_value <= __last2; i_value += 1)
         {
             //
             // Get the agents associated with NAMES(I). The output argument
@@ -3913,11 +3913,11 @@ public unsafe partial class SpiceLib
                 //
                 if (nfetch_value == maxagt)
                 {
-                    SETMSG(_text + 92648 /* "The list of agents to notify when # is updated is too big. The maximum number of agents that any kernelpool variable can activate is #." */, 135);
-                    ERRCH(_text + 992 /* "#" */, 1, names + (i_value - 1) * names_len, names_len);
-                    ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxagt));
-                    SIGERR(_text + 92784 /* "SPICE(TOOMANYWATCHES)" */, 21);
-                    CHKOUT(_text + 92440 /* "SWPOOL" */, 6);
+                    SETMSG(__text + 92648 /* "The list of agents to notify when # is updated is too big. The maximum number of agents that any kernelpool variable can activate is #." */, 135);
+                    ERRCH(__text + 992 /* "#" */, 1, names + (i_value - 1) * names_len, names_len);
+                    ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxagt));
+                    SIGERR(__text + 92784 /* "SPICE(TOOMANYWATCHES)" */, 21);
+                    CHKOUT(__text + 92440 /* "SWPOOL" */, 6);
                     *i = i_value;
                     *j = j_value;
                     *need = need_value;
@@ -3937,16 +3937,16 @@ public unsafe partial class SpiceLib
 
         if (need_value > space_value)
         {
-            SETMSG(_text + 92808 /* "The watched kernel variable agent list WTAGNT has room for # more elements, so the # new occurrences of agent # required for the input watch cannot be inserted." */, 160);
+            SETMSG(__text + 92808 /* "The watched kernel variable agent list WTAGNT has room for # more elements, so the # new occurrences of agent # required for the input watch cannot be inserted." */, 160);
             *space = space_value;
-            ERRINT(_text + 992 /* "#" */, 1, space);
+            ERRINT(__text + 992 /* "#" */, 1, space);
             space_value = *space;
             *need = need_value;
-            ERRINT(_text + 992 /* "#" */, 1, need);
+            ERRINT(__text + 992 /* "#" */, 1, need);
             need_value = *need;
-            ERRCH(_text + 992 /* "#" */, 1, agent, agent_len);
-            SIGERR(_text + 92976 /* "SPICE(AGENTLISTOVERFLOW)" */, 24);
-            CHKOUT(_text + 92440 /* "SWPOOL" */, 6);
+            ERRCH(__text + 992 /* "#" */, 1, agent, agent_len);
+            SIGERR(__text + 92976 /* "SPICE(AGENTLISTOVERFLOW)" */, 24);
+            CHKOUT(__text + 92440 /* "SWPOOL" */, 6);
             *i = i_value;
             *j = j_value;
             *need = need_value;
@@ -3965,8 +3965,8 @@ public unsafe partial class SpiceLib
         // into its list of guys to be notified when a variable change
         // occurs.
         //
-        int _last3 = nnames_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = nnames_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             //
             // Get the agents associated with NAMES(I). The output argument
@@ -4005,7 +4005,7 @@ public unsafe partial class SpiceLib
                     // but AGENT is not watching NAMES(I). We need the head of
                     // the agent list for this kernel variable.
                     //
-                    j_value = BSRCHC(names + (i_value - 1) * names_len, names_len, Arg(&_i1, CARDC(wtvars, 32)), wtvars + 6 * 32, 32);
+                    j_value = BSRCHC(names + (i_value - 1) * names_len, names_len, Arg(&__i1, CARDC(wtvars, 32)), wtvars + 6 * 32, 32);
 
                     *head = wtptrs[j_value - 1];
 
@@ -4046,7 +4046,7 @@ public unsafe partial class SpiceLib
                 // always follow that of the last element in WTVARS
                 // less than NAMES(I).
                 //
-                j_value = 1 + LSTLTC(names + (i_value - 1) * names_len, names_len, Arg(&_i1, CARDC(wtvars, 32)), wtvars + 6 * 32, 32);
+                j_value = 1 + LSTLTC(names + (i_value - 1) * names_len, names_len, Arg(&__i1, CARDC(wtvars, 32)), wtvars + 6 * 32, 32);
 
                 //
                 // Note that we don't use INSRTC to add NAMES(I) to WTVARS
@@ -4070,7 +4070,7 @@ public unsafe partial class SpiceLib
 
                 *j = j_value;
                 *nvars = nvars_value;
-                INSLAC(names + (i_value - 1) * names_len, names_len, Arg(&_i1, 1), j, wtvars + 6 * 32, 32, nvars);
+                INSLAC(names + (i_value - 1) * names_len, names_len, Arg(&__i1, 1), j, wtvars + 6 * 32, 32, nvars);
                 j_value = *j;
                 nvars_value = *nvars;
 
@@ -4091,7 +4091,7 @@ public unsafe partial class SpiceLib
                 // Now insert NODE in the pointer table WTPTRS at index J.
                 //
                 *j = j_value;
-                INSLAI(node, Arg(&_i1, 1), j, wtptrs, nptrs);
+                INSLAI(node, Arg(&__i1, 1), j, wtptrs, nptrs);
                 j_value = *j;
                 node_value = *node;
 
@@ -4114,7 +4114,7 @@ public unsafe partial class SpiceLib
         //
         // That is all.
         //
-        CHKOUT(_text + 92440 /* "SWPOOL" */, 6);
+        CHKOUT(__text + 92440 /* "SWPOOL" */, 6);
         *i = i_value;
         *j = j_value;
         *need = need_value;
@@ -4128,38 +4128,38 @@ public unsafe partial class SpiceLib
     // $Procedure CVPOOL ( Check variable in the pool for update)
     public void CVPOOL(byte* agent, int agent_len, int* update)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int update_value = *update;
 
@@ -4496,7 +4496,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 93008 /* "CVPOOL" */, 6);
+            CHKIN(__text + 93008 /* "CVPOOL" */, 6);
         }
 
         //
@@ -4504,7 +4504,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -4519,7 +4519,7 @@ public unsafe partial class SpiceLib
             REMOVC(agent, agent_len, agents, 32);
         }
 
-        CHKOUT(_text + 93008 /* "CVPOOL" */, 6);
+        CHKOUT(__text + 93008 /* "CVPOOL" */, 6);
         *update = update_value;
         return;
     }
@@ -4527,46 +4527,46 @@ public unsafe partial class SpiceLib
     // $Procedure GCPOOL (Get character data from the kernel pool)
     public void GCPOOL(byte* name, int name_len, int* start, int* room, int* n, byte* cvals, int cvals_len, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* begin = (int*)(_state + 27587640);
-        int* datahd = (int*)(_state + 27587652);
-        int* k = (int*)(_state + 27587692);
-        int* lookat = (int*)(_state + 27587700);
-        int* node = (int*)(_state + 27587728);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* begin = (int*)(__state + 27587640);
+        int* datahd = (int*)(__state + 27587652);
+        int* k = (int*)(__state + 27587692);
+        int* lookat = (int*)(__state + 27587700);
+        int* node = (int*)(__state + 27587728);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int room_value = *room;
         int n_value = *n;
@@ -4853,7 +4853,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 93016 /* "GCPOOL" */, 6);
+            CHKIN(__text + 93016 /* "GCPOOL" */, 6);
         }
 
         //
@@ -4861,7 +4861,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -4869,12 +4869,12 @@ public unsafe partial class SpiceLib
         //
         if (room_value < 1)
         {
-            SETMSG(_text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
+            SETMSG(__text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
 
-            ERRINT(_text + 992 /* "#" */, 1, room);
+            ERRINT(__text + 992 /* "#" */, 1, room);
             room_value = *room;
-            SIGERR(_text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
-            CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+            SIGERR(__text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
+            CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -4898,7 +4898,7 @@ public unsafe partial class SpiceLib
         if (namlst[lookat_value - 1] == 0)
         {
             *found = 0;
-            CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+            CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -4924,7 +4924,7 @@ public unsafe partial class SpiceLib
             if (node_value < 0)
             {
                 *found = 0;
-                CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+                CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
                 *n = n_value;
                 *begin = begin_value;
                 *datahd = datahd_value;
@@ -4949,7 +4949,7 @@ public unsafe partial class SpiceLib
         {
             n_value = 0;
             *found = 0;
-            CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+            CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -4961,10 +4961,10 @@ public unsafe partial class SpiceLib
         }
         else if (datahd_value == 0)
         {
-            SETMSG(_text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
-            ERRCH(_text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+            SETMSG(__text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
+            ERRCH(__text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -4992,7 +4992,7 @@ public unsafe partial class SpiceLib
 
                 if (n_value == room_value)
                 {
-                    CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+                    CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
                     *n = n_value;
                     *begin = begin_value;
                     *datahd = datahd_value;
@@ -5007,7 +5007,7 @@ public unsafe partial class SpiceLib
             node_value = chpool[node_value * 2 + 10];
         }
 
-        CHKOUT(_text + 93016 /* "GCPOOL" */, 6);
+        CHKOUT(__text + 93016 /* "GCPOOL" */, 6);
         *n = n_value;
         *begin = begin_value;
         *datahd = datahd_value;
@@ -5021,46 +5021,46 @@ public unsafe partial class SpiceLib
     // $Procedure GDPOOL (Get d.p. values from the kernel pool)
     public void GDPOOL(byte* name, int name_len, int* start, int* room, int* n, double* values, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* begin = (int*)(_state + 27587640);
-        int* datahd = (int*)(_state + 27587652);
-        int* k = (int*)(_state + 27587692);
-        int* lookat = (int*)(_state + 27587700);
-        int* node = (int*)(_state + 27587728);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* begin = (int*)(__state + 27587640);
+        int* datahd = (int*)(__state + 27587652);
+        int* k = (int*)(__state + 27587692);
+        int* lookat = (int*)(__state + 27587700);
+        int* node = (int*)(__state + 27587728);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int room_value = *room;
         int n_value = *n;
@@ -5340,7 +5340,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 93384 /* "GDPOOL" */, 6);
+            CHKIN(__text + 93384 /* "GDPOOL" */, 6);
         }
 
         //
@@ -5348,7 +5348,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -5356,12 +5356,12 @@ public unsafe partial class SpiceLib
         //
         if (room_value < 1)
         {
-            SETMSG(_text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
+            SETMSG(__text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
 
-            ERRINT(_text + 992 /* "#" */, 1, room);
+            ERRINT(__text + 992 /* "#" */, 1, room);
             room_value = *room;
-            SIGERR(_text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
-            CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+            SIGERR(__text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
+            CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -5385,7 +5385,7 @@ public unsafe partial class SpiceLib
         if (namlst[lookat_value - 1] == 0)
         {
             *found = 0;
-            CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+            CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -5411,7 +5411,7 @@ public unsafe partial class SpiceLib
             if (node_value < 0)
             {
                 *found = 0;
-                CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+                CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
                 *n = n_value;
                 *begin = begin_value;
                 *datahd = datahd_value;
@@ -5436,7 +5436,7 @@ public unsafe partial class SpiceLib
         {
             n_value = 0;
             *found = 0;
-            CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+            CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -5448,10 +5448,10 @@ public unsafe partial class SpiceLib
         }
         else if (datahd_value == 0)
         {
-            SETMSG(_text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
-            ERRCH(_text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+            SETMSG(__text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
+            ERRCH(__text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
             *n = n_value;
             *begin = begin_value;
             *datahd = datahd_value;
@@ -5479,7 +5479,7 @@ public unsafe partial class SpiceLib
 
                 if (n_value == room_value)
                 {
-                    CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+                    CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
                     *n = n_value;
                     *begin = begin_value;
                     *datahd = datahd_value;
@@ -5494,7 +5494,7 @@ public unsafe partial class SpiceLib
             node_value = dppool[node_value * 2 + 10];
         }
 
-        CHKOUT(_text + 93384 /* "GDPOOL" */, 6);
+        CHKOUT(__text + 93384 /* "GDPOOL" */, 6);
         *n = n_value;
         *begin = begin_value;
         *datahd = datahd_value;
@@ -5508,48 +5508,48 @@ public unsafe partial class SpiceLib
     // $Procedure GIPOOL (Get integers from the kernel pool)
     public void GIPOOL(byte* name, int name_len, int* start, int* room, int* n, int* ivals, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        double* big = (double*)(_state + 27587608);
-        double* small = (double*)(_state + 27587624);
-        int* begin = (int*)(_state + 27587640);
-        int* datahd = (int*)(_state + 27587652);
-        int* k = (int*)(_state + 27587692);
-        int* lookat = (int*)(_state + 27587700);
-        int* node = (int*)(_state + 27587728);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        double* big = (double*)(__state + 27587608);
+        double* small = (double*)(__state + 27587624);
+        int* begin = (int*)(__state + 27587640);
+        int* datahd = (int*)(__state + 27587652);
+        int* k = (int*)(__state + 27587692);
+        int* lookat = (int*)(__state + 27587700);
+        int* node = (int*)(__state + 27587728);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int room_value = *room;
         int n_value = *n;
@@ -5837,7 +5837,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 93392 /* "GIPOOL" */, 6);
+            CHKIN(__text + 93392 /* "GIPOOL" */, 6);
         }
 
         //
@@ -5845,7 +5845,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -5853,12 +5853,12 @@ public unsafe partial class SpiceLib
         //
         if (room_value < 1)
         {
-            SETMSG(_text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
+            SETMSG(__text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
 
-            ERRINT(_text + 992 /* "#" */, 1, room);
+            ERRINT(__text + 992 /* "#" */, 1, room);
             room_value = *room;
-            SIGERR(_text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
-            CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+            SIGERR(__text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
+            CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
             *n = n_value;
             *big = big_value;
             *small = small_value;
@@ -5884,7 +5884,7 @@ public unsafe partial class SpiceLib
         if (namlst[lookat_value - 1] == 0)
         {
             *found = 0;
-            CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+            CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
             *n = n_value;
             *big = big_value;
             *small = small_value;
@@ -5912,7 +5912,7 @@ public unsafe partial class SpiceLib
             if (node_value < 0)
             {
                 *found = 0;
-                CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+                CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
                 *n = n_value;
                 *big = big_value;
                 *small = small_value;
@@ -5939,7 +5939,7 @@ public unsafe partial class SpiceLib
         {
             n_value = 0;
             *found = 0;
-            CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+            CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
             *n = n_value;
             *big = big_value;
             *small = small_value;
@@ -5953,10 +5953,10 @@ public unsafe partial class SpiceLib
         }
         else if (datahd_value == 0)
         {
-            SETMSG(_text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
-            ERRCH(_text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+            SETMSG(__text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
+            ERRCH(__text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
             *n = n_value;
             *big = big_value;
             *small = small_value;
@@ -5994,15 +5994,15 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    SETMSG(_text + 93400 /* "The value associated with index # of the kernel variable # is outside the range of integers. The value stored was: # ." */, 118);
+                    SETMSG(__text + 93400 /* "The value associated with index # of the kernel variable # is outside the range of integers. The value stored was: # ." */, 118);
 
                     *k = k_value;
-                    ERRINT(_text + 992 /* "#" */, 1, k);
+                    ERRINT(__text + 992 /* "#" */, 1, k);
                     k_value = *k;
-                    ERRCH(_text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
-                    ERRDP(_text + 992 /* "#" */, 1, &dpvals[node_value - 1]);
-                    SIGERR(_text + 93520 /* "SPICE(INTOUTOFRANGE)" */, 20);
-                    CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+                    ERRCH(__text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
+                    ERRDP(__text + 992 /* "#" */, 1, &dpvals[node_value - 1]);
+                    SIGERR(__text + 93520 /* "SPICE(INTOUTOFRANGE)" */, 20);
+                    CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
                     *n = n_value;
                     *big = big_value;
                     *small = small_value;
@@ -6016,7 +6016,7 @@ public unsafe partial class SpiceLib
                 }
                 if (n_value == room_value)
                 {
-                    CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+                    CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
                     *n = n_value;
                     *big = big_value;
                     *small = small_value;
@@ -6033,7 +6033,7 @@ public unsafe partial class SpiceLib
             node_value = dppool[node_value * 2 + 10];
         }
 
-        CHKOUT(_text + 93392 /* "GIPOOL" */, 6);
+        CHKOUT(__text + 93392 /* "GIPOOL" */, 6);
         *n = n_value;
         *big = big_value;
         *small = small_value;
@@ -6049,43 +6049,43 @@ public unsafe partial class SpiceLib
     // $Procedure DTPOOL (Data for a kernel pool variable)
     public void DTPOOL(byte* name, int name_len, int* found, int* n, byte* type, int type_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* datahd = (int*)(_state + 27587652);
-        int* lookat = (int*)(_state + 27587700);
-        int* node = (int*)(_state + 27587728);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* datahd = (int*)(__state + 27587652);
+        int* lookat = (int*)(__state + 27587700);
+        int* node = (int*)(__state + 27587728);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -6371,7 +6371,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 93544 /* "DTPOOL" */, 6);
+            CHKIN(__text + 93544 /* "DTPOOL" */, 6);
         }
 
         //
@@ -6379,7 +6379,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -6388,7 +6388,7 @@ public unsafe partial class SpiceLib
         //
         *found = 0;
         n_value = 0;
-        Assign(type, type_len, _text + 144 /* "X" */, 1);
+        Assign(type, type_len, __text + 144 /* "X" */, 1);
 
         //
         // Compute the hash value of this name.
@@ -6402,7 +6402,7 @@ public unsafe partial class SpiceLib
         //
         if (namlst[lookat_value - 1] == 0)
         {
-            CHKOUT(_text + 93544 /* "DTPOOL" */, 6);
+            CHKOUT(__text + 93544 /* "DTPOOL" */, 6);
             *n = n_value;
             *datahd = datahd_value;
             *lookat = lookat_value;
@@ -6425,7 +6425,7 @@ public unsafe partial class SpiceLib
 
             if (node_value < 0)
             {
-                CHKOUT(_text + 93544 /* "DTPOOL" */, 6);
+                CHKOUT(__text + 93544 /* "DTPOOL" */, 6);
                 *n = n_value;
                 *datahd = datahd_value;
                 *lookat = lookat_value;
@@ -6447,7 +6447,7 @@ public unsafe partial class SpiceLib
 
         if (datahd_value < 0)
         {
-            Assign(type, type_len, _text + 2280 /* "C" */, 1);
+            Assign(type, type_len, __text + 2280 /* "C" */, 1);
             *found = 1;
             node_value = -datahd_value;
 
@@ -6459,7 +6459,7 @@ public unsafe partial class SpiceLib
         }
         else if (datahd_value > 0)
         {
-            Assign(type, type_len, _text + 120 /* "N" */, 1);
+            Assign(type, type_len, __text + 120 /* "N" */, 1);
             *found = 1;
             node_value = datahd_value;
 
@@ -6471,10 +6471,10 @@ public unsafe partial class SpiceLib
         }
         else if (datahd_value == 0)
         {
-            SETMSG(_text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
-            ERRCH(_text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 93544 /* "DTPOOL" */, 6);
+            SETMSG(__text + 93168 /* "This is never supposed to happen.  The requested name, '#', was found in the name list, but the pointer to the head of the data for this variable is zero. Please note your activities and report this error to NAIF. " */, 214);
+            ERRCH(__text + 992 /* "#" */, 1, name, RTRIM(name, name_len));
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 93544 /* "DTPOOL" */, 6);
 
             *n = n_value;
             *datahd = datahd_value;
@@ -6484,7 +6484,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKOUT(_text + 93544 /* "DTPOOL" */, 6);
+        CHKOUT(__text + 93544 /* "DTPOOL" */, 6);
         *n = n_value;
         *datahd = datahd_value;
         *lookat = lookat_value;
@@ -6496,55 +6496,55 @@ public unsafe partial class SpiceLib
     // $Procedure PCPOOL ( Put character strings into the kernel pool )
     public void PCPOOL(byte* name, int name_len, int* n, byte* cvals, int cvals_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlen = 32;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* avail = (int*)(_state + 27587636);
-        int* chnode = (int*)(_state + 27587644);
-        int* datahd = (int*)(_state + 27587652);
-        int* free = (int*)(_state + 27587664);
-        int* head = (int*)(_state + 27587668);
-        int* i = (int*)(_state + 27587676);
-        int* lookat = (int*)(_state + 27587700);
-        int* nameat = (int*)(_state + 27587708);
-        int* node = (int*)(_state + 27587728);
-        int* tail = (int*)(_state + 27587752);
-        int* tofree = (int*)(_state + 27587756);
-        int* varlen = (int*)(_state + 27587760);
-        int* gotit = (int*)(_state + 27587776);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* avail = (int*)(__state + 27587636);
+        int* chnode = (int*)(__state + 27587644);
+        int* datahd = (int*)(__state + 27587652);
+        int* free = (int*)(__state + 27587664);
+        int* head = (int*)(__state + 27587668);
+        int* i = (int*)(__state + 27587676);
+        int* lookat = (int*)(__state + 27587700);
+        int* nameat = (int*)(__state + 27587708);
+        int* node = (int*)(__state + 27587728);
+        int* tail = (int*)(__state + 27587752);
+        int* tofree = (int*)(__state + 27587756);
+        int* varlen = (int*)(__state + 27587760);
+        int* gotit = (int*)(__state + 27587776);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -6854,7 +6854,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 93552 /* "PCPOOL" */, 6);
+        CHKIN(__text + 93552 /* "PCPOOL" */, 6);
 
         //
         // Check the variable name length; signal an error
@@ -6864,13 +6864,13 @@ public unsafe partial class SpiceLib
 
         if (*varlen > maxlen)
         {
-            SETMSG(_text + 93560 /* "The input kernel pool variable name exceeds the maximum allowed length of #1. The length of the variable name is #2, the offending variable name: '#3'." */, 151);
+            SETMSG(__text + 93560 /* "The input kernel pool variable name exceeds the maximum allowed length of #1. The length of the variable name is #2, the offending variable name: '#3'." */, 151);
 
-            ERRINT(_text + 24184 /* "#1" */, 2, Arg(&_i1, maxlen));
-            ERRINT(_text + 24192 /* "#2" */, 2, varlen);
-            ERRCH(_text + 93712 /* "#3" */, 2, name, name_len);
-            SIGERR(_text + 93720 /* "SPICE(BADVARNAME)" */, 17);
-            CHKOUT(_text + 93552 /* "PCPOOL" */, 6);
+            ERRINT(__text + 24184 /* "#1" */, 2, Arg(&__i1, maxlen));
+            ERRINT(__text + 24192 /* "#2" */, 2, varlen);
+            ERRCH(__text + 93712 /* "#3" */, 2, name, name_len);
+            SIGERR(__text + 93720 /* "SPICE(BADVARNAME)" */, 17);
+            CHKOUT(__text + 93552 /* "PCPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -6886,7 +6886,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -6904,7 +6904,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 93552 /* "PCPOOL" */, 6);
+            CHKOUT(__text + 93552 /* "PCPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -6980,15 +6980,15 @@ public unsafe partial class SpiceLib
                 nameat_value = *nameat;
             }
 
-            SETMSG(_text + 93744 /* "There is not sufficient space available in the kernel pool to store the # items associated with the name #.  There is room to store only # items. " */, 146);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 93744 /* "There is not sufficient space available in the kernel pool to store the # items associated with the name #.  There is room to store only # items. " */, 146);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
             *avail = avail_value;
-            ERRINT(_text + 992 /* "#" */, 1, avail);
+            ERRINT(__text + 992 /* "#" */, 1, avail);
             avail_value = *avail;
-            SIGERR(_text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
-            CHKOUT(_text + 93552 /* "PCPOOL" */, 6);
+            SIGERR(__text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
+            CHKOUT(__text + 93552 /* "PCPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -7046,8 +7046,8 @@ public unsafe partial class SpiceLib
         // We have done all of the freeing and checking that
         // needs to be done.  Now add the data.
         //
-        int _last1 = n_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = n_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // We are ready to go.  Allocate a node for this data
@@ -7057,9 +7057,9 @@ public unsafe partial class SpiceLib
 
             if (free_value <= 0)
             {
-                SETMSG(_text + 93896 /* "There is no room available for adding another character value to the kernel pool." */, 81);
-                SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-                CHKOUT(_text + 93552 /* "PCPOOL" */, 6);
+                SETMSG(__text + 93896 /* "There is no room available for adding another character value to the kernel pool." */, 81);
+                SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+                CHKOUT(__text + 93552 /* "PCPOOL" */, 6);
                 *avail = avail_value;
                 *datahd = datahd_value;
                 *free = free_value;
@@ -7123,7 +7123,7 @@ public unsafe partial class SpiceLib
             ZZNWPOOL(name, name_len, wtvars, 32, wtptrs, wtpool, wtagnt, 32, active, 32, notify, 32, agents, 32);
         }
 
-        CHKOUT(_text + 93552 /* "PCPOOL" */, 6);
+        CHKOUT(__text + 93552 /* "PCPOOL" */, 6);
         *avail = avail_value;
         *datahd = datahd_value;
         *free = free_value;
@@ -7137,55 +7137,55 @@ public unsafe partial class SpiceLib
     // $Procedure PDPOOL ( Put d.p.'s into the kernel pool )
     public void PDPOOL(byte* name, int name_len, int* n, double* values)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlen = 32;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* avail = (int*)(_state + 27587636);
-        int* datahd = (int*)(_state + 27587652);
-        int* dpnode = (int*)(_state + 27587660);
-        int* free = (int*)(_state + 27587664);
-        int* head = (int*)(_state + 27587668);
-        int* i = (int*)(_state + 27587676);
-        int* lookat = (int*)(_state + 27587700);
-        int* nameat = (int*)(_state + 27587708);
-        int* node = (int*)(_state + 27587728);
-        int* tail = (int*)(_state + 27587752);
-        int* tofree = (int*)(_state + 27587756);
-        int* varlen = (int*)(_state + 27587760);
-        int* gotit = (int*)(_state + 27587776);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* avail = (int*)(__state + 27587636);
+        int* datahd = (int*)(__state + 27587652);
+        int* dpnode = (int*)(__state + 27587660);
+        int* free = (int*)(__state + 27587664);
+        int* head = (int*)(__state + 27587668);
+        int* i = (int*)(__state + 27587676);
+        int* lookat = (int*)(__state + 27587700);
+        int* nameat = (int*)(__state + 27587708);
+        int* node = (int*)(__state + 27587728);
+        int* tail = (int*)(__state + 27587752);
+        int* tofree = (int*)(__state + 27587756);
+        int* varlen = (int*)(__state + 27587760);
+        int* gotit = (int*)(__state + 27587776);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -7494,7 +7494,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 94008 /* "PDPOOL" */, 6);
+        CHKIN(__text + 94008 /* "PDPOOL" */, 6);
 
         //
         // Check the variable name length; signal an error
@@ -7504,13 +7504,13 @@ public unsafe partial class SpiceLib
 
         if (*varlen > maxlen)
         {
-            SETMSG(_text + 93560 /* "The input kernel pool variable name exceeds the maximum allowed length of #1. The length of the variable name is #2, the offending variable name: '#3'." */, 151);
+            SETMSG(__text + 93560 /* "The input kernel pool variable name exceeds the maximum allowed length of #1. The length of the variable name is #2, the offending variable name: '#3'." */, 151);
 
-            ERRINT(_text + 24184 /* "#1" */, 2, Arg(&_i1, maxlen));
-            ERRINT(_text + 24192 /* "#2" */, 2, varlen);
-            ERRCH(_text + 93712 /* "#3" */, 2, name, name_len);
-            SIGERR(_text + 93720 /* "SPICE(BADVARNAME)" */, 17);
-            CHKOUT(_text + 94008 /* "PDPOOL" */, 6);
+            ERRINT(__text + 24184 /* "#1" */, 2, Arg(&__i1, maxlen));
+            ERRINT(__text + 24192 /* "#2" */, 2, varlen);
+            ERRCH(__text + 93712 /* "#3" */, 2, name, name_len);
+            SIGERR(__text + 93720 /* "SPICE(BADVARNAME)" */, 17);
+            CHKOUT(__text + 94008 /* "PDPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -7526,7 +7526,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -7544,7 +7544,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 94008 /* "PDPOOL" */, 6);
+            CHKOUT(__text + 94008 /* "PDPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -7620,15 +7620,15 @@ public unsafe partial class SpiceLib
                 nameat_value = *nameat;
             }
 
-            SETMSG(_text + 93744 /* "There is not sufficient space available in the kernel pool to store the # items associated with the name #.  There is room to store only # items. " */, 146);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 93744 /* "There is not sufficient space available in the kernel pool to store the # items associated with the name #.  There is room to store only # items. " */, 146);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
             *avail = avail_value;
-            ERRINT(_text + 992 /* "#" */, 1, avail);
+            ERRINT(__text + 992 /* "#" */, 1, avail);
             avail_value = *avail;
-            SIGERR(_text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
-            CHKOUT(_text + 94008 /* "PDPOOL" */, 6);
+            SIGERR(__text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
+            CHKOUT(__text + 94008 /* "PDPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -7686,8 +7686,8 @@ public unsafe partial class SpiceLib
         // We have done all of the freeing and checking that
         // needs to be done.  Now add the data.
         //
-        int _last1 = n_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = n_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // OK. See if there is room in
@@ -7704,9 +7704,9 @@ public unsafe partial class SpiceLib
                 ZZCLN(lookat, nameat, namlst, datlst, nmpool, chpool, dppool);
                 nameat_value = *nameat;
 
-                SETMSG(_text + 94016 /* "There is no room available for adding another numeric value to the kernel pool." */, 79);
-                SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-                CHKOUT(_text + 94008 /* "PDPOOL" */, 6);
+                SETMSG(__text + 94016 /* "There is no room available for adding another numeric value to the kernel pool." */, 79);
+                SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+                CHKOUT(__text + 94008 /* "PDPOOL" */, 6);
                 *avail = avail_value;
                 *datahd = datahd_value;
                 *free = free_value;
@@ -7763,7 +7763,7 @@ public unsafe partial class SpiceLib
             ZZNWPOOL(name, name_len, wtvars, 32, wtptrs, wtpool, wtagnt, 32, active, 32, notify, 32, agents, 32);
         }
 
-        CHKOUT(_text + 94008 /* "PDPOOL" */, 6);
+        CHKOUT(__text + 94008 /* "PDPOOL" */, 6);
         *avail = avail_value;
         *datahd = datahd_value;
         *free = free_value;
@@ -7777,55 +7777,55 @@ public unsafe partial class SpiceLib
     // $Procedure PIPOOL ( Put integers into the kernel pool )
     public void PIPOOL(byte* name, int name_len, int* n, int* ivals)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlen = 32;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* avail = (int*)(_state + 27587636);
-        int* datahd = (int*)(_state + 27587652);
-        int* dpnode = (int*)(_state + 27587660);
-        int* free = (int*)(_state + 27587664);
-        int* head = (int*)(_state + 27587668);
-        int* i = (int*)(_state + 27587676);
-        int* lookat = (int*)(_state + 27587700);
-        int* nameat = (int*)(_state + 27587708);
-        int* node = (int*)(_state + 27587728);
-        int* tail = (int*)(_state + 27587752);
-        int* tofree = (int*)(_state + 27587756);
-        int* varlen = (int*)(_state + 27587760);
-        int* gotit = (int*)(_state + 27587776);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* avail = (int*)(__state + 27587636);
+        int* datahd = (int*)(__state + 27587652);
+        int* dpnode = (int*)(__state + 27587660);
+        int* free = (int*)(__state + 27587664);
+        int* head = (int*)(__state + 27587668);
+        int* i = (int*)(__state + 27587676);
+        int* lookat = (int*)(__state + 27587700);
+        int* nameat = (int*)(__state + 27587708);
+        int* node = (int*)(__state + 27587728);
+        int* tail = (int*)(__state + 27587752);
+        int* tofree = (int*)(__state + 27587756);
+        int* varlen = (int*)(__state + 27587760);
+        int* gotit = (int*)(__state + 27587776);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -8134,7 +8134,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 94096 /* "PIPOOL" */, 6);
+        CHKIN(__text + 94096 /* "PIPOOL" */, 6);
 
         //
         // Check the variable name length; signal an error
@@ -8144,13 +8144,13 @@ public unsafe partial class SpiceLib
 
         if (*varlen > maxlen)
         {
-            SETMSG(_text + 93560 /* "The input kernel pool variable name exceeds the maximum allowed length of #1. The length of the variable name is #2, the offending variable name: '#3'." */, 151);
+            SETMSG(__text + 93560 /* "The input kernel pool variable name exceeds the maximum allowed length of #1. The length of the variable name is #2, the offending variable name: '#3'." */, 151);
 
-            ERRINT(_text + 24184 /* "#1" */, 2, Arg(&_i1, maxlen));
-            ERRINT(_text + 24192 /* "#2" */, 2, varlen);
-            ERRCH(_text + 93712 /* "#3" */, 2, name, name_len);
-            SIGERR(_text + 93720 /* "SPICE(BADVARNAME)" */, 17);
-            CHKOUT(_text + 94096 /* "PIPOOL" */, 6);
+            ERRINT(__text + 24184 /* "#1" */, 2, Arg(&__i1, maxlen));
+            ERRINT(__text + 24192 /* "#2" */, 2, varlen);
+            ERRCH(__text + 93712 /* "#3" */, 2, name, name_len);
+            SIGERR(__text + 93720 /* "SPICE(BADVARNAME)" */, 17);
+            CHKOUT(__text + 94096 /* "PIPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -8166,7 +8166,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -8184,7 +8184,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 94096 /* "PIPOOL" */, 6);
+            CHKOUT(__text + 94096 /* "PIPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -8260,15 +8260,15 @@ public unsafe partial class SpiceLib
                 nameat_value = *nameat;
             }
 
-            SETMSG(_text + 93744 /* "There is not sufficient space available in the kernel pool to store the # items associated with the name #.  There is room to store only # items. " */, 146);
-            ERRINT(_text + 992 /* "#" */, 1, n);
+            SETMSG(__text + 93744 /* "There is not sufficient space available in the kernel pool to store the # items associated with the name #.  There is room to store only # items. " */, 146);
+            ERRINT(__text + 992 /* "#" */, 1, n);
             n_value = *n;
-            ERRCH(_text + 992 /* "#" */, 1, name, name_len);
+            ERRCH(__text + 992 /* "#" */, 1, name, name_len);
             *avail = avail_value;
-            ERRINT(_text + 992 /* "#" */, 1, avail);
+            ERRINT(__text + 992 /* "#" */, 1, avail);
             avail_value = *avail;
-            SIGERR(_text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
-            CHKOUT(_text + 94096 /* "PIPOOL" */, 6);
+            SIGERR(__text + 76664 /* "SPICE(NOMOREROOM)" */, 17);
+            CHKOUT(__text + 94096 /* "PIPOOL" */, 6);
             *avail = avail_value;
             *datahd = datahd_value;
             *free = free_value;
@@ -8326,8 +8326,8 @@ public unsafe partial class SpiceLib
         // We have done all of the freeing and checking that
         // needs to be done.  Now add the data.
         //
-        int _last1 = n_value;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = n_value;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             //
             // OK. See if there is room in
@@ -8344,9 +8344,9 @@ public unsafe partial class SpiceLib
                 ZZCLN(lookat, nameat, namlst, datlst, nmpool, chpool, dppool);
                 nameat_value = *nameat;
 
-                SETMSG(_text + 94016 /* "There is no room available for adding another numeric value to the kernel pool." */, 79);
-                SIGERR(_text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
-                CHKOUT(_text + 94096 /* "PIPOOL" */, 6);
+                SETMSG(__text + 94016 /* "There is no room available for adding another numeric value to the kernel pool." */, 79);
+                SIGERR(__text + 93984 /* "SPICE(KERNELPOOLFULL)" */, 21);
+                CHKOUT(__text + 94096 /* "PIPOOL" */, 6);
                 *avail = avail_value;
                 *datahd = datahd_value;
                 *free = free_value;
@@ -8403,7 +8403,7 @@ public unsafe partial class SpiceLib
             ZZNWPOOL(name, name_len, wtvars, 32, wtptrs, wtpool, wtagnt, 32, active, 32, notify, 32, agents, 32);
         }
 
-        CHKOUT(_text + 94096 /* "PIPOOL" */, 6);
+        CHKOUT(__text + 94096 /* "PIPOOL" */, 6);
         *avail = avail_value;
         *datahd = datahd_value;
         *free = free_value;
@@ -8417,44 +8417,44 @@ public unsafe partial class SpiceLib
     // $Procedure LMPOOL ( Load variables from memory into the pool )
     public void LMPOOL(byte* cvals, int cvals_len, int* n)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* chvals = _state + 4568320;
-        double* dpvals = (double*)(_state + 5768320);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        byte* varnam = _state + 27587576;
-        int* linnum = (int*)(_state + 27587696);
-        int* eof = (int*)(_state + 27587772);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* chvals = __state + 4568320;
+        double* dpvals = (double*)(__state + 5768320);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        byte* varnam = __state + 27587576;
+        int* linnum = (int*)(__state + 27587696);
+        int* eof = (int*)(__state + 27587772);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int eof_value = *eof;
 
@@ -8668,7 +8668,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 94104 /* "LMPOOL" */, 6);
+            CHKIN(__text + 94104 /* "LMPOOL" */, 6);
         }
 
         //
@@ -8676,7 +8676,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -8697,7 +8697,7 @@ public unsafe partial class SpiceLib
         //
         while (!(eof_value != 0) && !FAILED())
         {
-            if (!IsEqual(varnam, 32, _text + 488 /* " " */, 1))
+            if (!IsEqual(varnam, 32, __text + 488 /* " " */, 1))
             {
                 if (ELEMC(varnam, 32, wtvars, 32))
                 {
@@ -8722,14 +8722,14 @@ public unsafe partial class SpiceLib
         // That's it, the buffer supplied has been completely parsed
         // and placed into the kernel pool.
         //
-        CHKOUT(_text + 94104 /* "LMPOOL" */, 6);
+        CHKOUT(__text + 94104 /* "LMPOOL" */, 6);
         return;
     }
 
     // $Procedure SZPOOL (Get size limitations of the kernel pool)
     public void SZPOOL(byte* name, int name_len, int* n, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
@@ -8921,35 +8921,35 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 94112 /* "SZPOOL" */, 6);
+        CHKIN(__text + 94112 /* "SZPOOL" */, 6);
 
         *found = 1;
 
-        if (EQSTR(name, name_len, _text + 94120 /* "MAXVAR" */, 6))
+        if (EQSTR(name, name_len, __text + 94120 /* "MAXVAR" */, 6))
         {
             *n = maxvar;
         }
-        else if (EQSTR(name, name_len, _text + 94128 /* "MAXVAL" */, 6))
+        else if (EQSTR(name, name_len, __text + 94128 /* "MAXVAL" */, 6))
         {
             *n = maxval;
         }
-        else if (EQSTR(name, name_len, _text + 94136 /* "MAXLIN" */, 6))
+        else if (EQSTR(name, name_len, __text + 94136 /* "MAXLIN" */, 6))
         {
             *n = maxlin;
         }
-        else if (EQSTR(name, name_len, _text + 94144 /* "MAXCHR" */, 6))
+        else if (EQSTR(name, name_len, __text + 94144 /* "MAXCHR" */, 6))
         {
             *n = maxchr;
         }
-        else if (EQSTR(name, name_len, _text + 94152 /* "MXNOTE" */, 6))
+        else if (EQSTR(name, name_len, __text + 94152 /* "MXNOTE" */, 6))
         {
             *n = mxnote;
         }
-        else if (EQSTR(name, name_len, _text + 94160 /* "MAXLEN" */, 6))
+        else if (EQSTR(name, name_len, __text + 94160 /* "MAXLEN" */, 6))
         {
             *n = maxlen;
         }
-        else if (EQSTR(name, name_len, _text + 94168 /* "MAXAGT" */, 6))
+        else if (EQSTR(name, name_len, __text + 94168 /* "MAXAGT" */, 6))
         {
             *n = maxagt;
         }
@@ -8959,49 +8959,49 @@ public unsafe partial class SpiceLib
             *found = 0;
         }
 
-        CHKOUT(_text + 94112 /* "SZPOOL" */, 6);
+        CHKOUT(__text + 94112 /* "SZPOOL" */, 6);
         return;
     }
 
     // $Procedure DVPOOL ( Delete a variable from the kernel pool )
     public void DVPOOL(byte* name, int name_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* lookat = (int*)(_state + 27587700);
-        int* nameat = (int*)(_state + 27587708);
-        int* succes = (int*)(_state + 27587784);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* lookat = (int*)(__state + 27587700);
+        int* nameat = (int*)(__state + 27587708);
+        int* succes = (int*)(__state + 27587784);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int lookat_value = *lookat;
         int nameat_value = *nameat;
@@ -9203,7 +9203,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 94176 /* "DVPOOL" */, 6);
+            CHKIN(__text + 94176 /* "DVPOOL" */, 6);
         }
 
         //
@@ -9211,7 +9211,7 @@ public unsafe partial class SpiceLib
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -9235,7 +9235,7 @@ public unsafe partial class SpiceLib
         //
         if (namlst[lookat_value - 1] == 0)
         {
-            CHKOUT(_text + 94176 /* "DVPOOL" */, 6);
+            CHKOUT(__text + 94176 /* "DVPOOL" */, 6);
             *lookat = lookat_value;
             *nameat = nameat_value;
             *succes = succes_value;
@@ -9256,7 +9256,7 @@ public unsafe partial class SpiceLib
 
             if (nameat_value < 0)
             {
-                CHKOUT(_text + 94176 /* "DVPOOL" */, 6);
+                CHKOUT(__text + 94176 /* "DVPOOL" */, 6);
                 *lookat = lookat_value;
                 *nameat = nameat_value;
                 *succes = succes_value;
@@ -9286,7 +9286,7 @@ public unsafe partial class SpiceLib
         // when errors occur during the population of the kernel pool, PNAMES
         // is not cleaned out
         //
-        Assign(pnames + (nameat_value - 1) * 32, 32, _text + 488 /* " " */, 1);
+        Assign(pnames + (nameat_value - 1) * 32, 32, __text + 488 /* " " */, 1);
 
         //
         // There may be agents watching the variable we just wiped out.  If
@@ -9302,7 +9302,7 @@ public unsafe partial class SpiceLib
             ZZNWPOOL(name, name_len, wtvars, 32, wtptrs, wtpool, wtagnt, 32, active, 32, notify, 32, agents, 32);
         }
 
-        CHKOUT(_text + 94176 /* "DVPOOL" */, 6);
+        CHKOUT(__text + 94176 /* "DVPOOL" */, 6);
         *lookat = lookat_value;
         *nameat = nameat_value;
         *succes = succes_value;
@@ -9312,43 +9312,43 @@ public unsafe partial class SpiceLib
     // $Procedure GNPOOL (Get names of kernel pool variables)
     public void GNPOOL(byte* name, int name_len, int* start, int* room, int* n, byte* cvals, int cvals_len, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        byte* pnames = _state + 32;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        int* begin = (int*)(_state + 27587640);
-        int* hits = (int*)(_state + 27587672);
-        int* k = (int*)(_state + 27587692);
-        int* nnode = (int*)(_state + 27587720);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        byte* pnames = __state + 32;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        int* begin = (int*)(__state + 27587640);
+        int* hits = (int*)(__state + 27587672);
+        int* k = (int*)(__state + 27587692);
+        int* nnode = (int*)(__state + 27587720);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int start_value = *start;
         int room_value = *room;
@@ -9631,14 +9631,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 94184 /* "GNPOOL" */, 6);
+        CHKIN(__text + 94184 /* "GNPOOL" */, 6);
 
         //
         // Initialize the pool if necessary.
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -9646,12 +9646,12 @@ public unsafe partial class SpiceLib
         //
         if (room_value < 1)
         {
-            SETMSG(_text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
+            SETMSG(__text + 93024 /* "The amount of room specified as available for output in the output array was: #.  The amount of room must be positive. " */, 119);
 
-            ERRINT(_text + 992 /* "#" */, 1, room);
+            ERRINT(__text + 992 /* "#" */, 1, room);
             room_value = *room;
-            SIGERR(_text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
-            CHKOUT(_text + 94184 /* "GNPOOL" */, 6);
+            SIGERR(__text + 93144 /* "SPICE(BADARRAYSIZE)" */, 19);
+            CHKOUT(__text + 94184 /* "GNPOOL" */, 6);
             *n = n_value;
             *hits = hits_value;
             *k = k_value;
@@ -9679,7 +9679,7 @@ public unsafe partial class SpiceLib
                 // There is some name list associated with this node. See if
                 // it the current one matches the supplied template.
                 //
-                if (MATCHI(pnames + (nnode_value - 1) * 32, 32, name, name_len, _text + 600 /* "*" */, 1, _text + 94192 /* "%" */, 1))
+                if (MATCHI(pnames + (nnode_value - 1) * 32, 32, name, name_len, __text + 600 /* "*" */, 1, __text + 94192 /* "%" */, 1))
                 {
                     //
                     // We've got a match.  Record this fact and if we have
@@ -9703,7 +9703,7 @@ public unsafe partial class SpiceLib
                         if (n_value == room_value)
                         {
                             *found = 1;
-                            CHKOUT(_text + 94184 /* "GNPOOL" */, 6);
+                            CHKOUT(__text + 94184 /* "GNPOOL" */, 6);
                             *n = n_value;
                             *hits = hits_value;
                             *k = k_value;
@@ -9726,7 +9726,7 @@ public unsafe partial class SpiceLib
 
         *found = hits_value > 0 ? 1 : 0;
 
-        CHKOUT(_text + 94184 /* "GNPOOL" */, 6);
+        CHKOUT(__text + 94184 /* "GNPOOL" */, 6);
         *n = n_value;
         *hits = hits_value;
         *k = k_value;
@@ -9737,44 +9737,44 @@ public unsafe partial class SpiceLib
     // $Procedure DWPOOL ( Delete watch from kernel pool )
     public void DWPOOL(byte* agent, int agent_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxvar = 26003;
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* begdat = _state + 0;
-        byte* begtxt = _state + 16;
-        int* namlst = (int*)(_state + 832128);
-        int* nmpool = (int*)(_state + 936140);
-        int* datlst = (int*)(_state + 1144212);
-        int* chpool = (int*)(_state + 1248224);
-        int* dppool = (int*)(_state + 1368272);
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        byte* active = _state + 15105272;
-        byte* agents = _state + 19265944;
-        byte* notify = _state + 23426616;
-        int* first = (int*)(_state + 27587288);
-        int* subctr = (int*)(_state + 27587292);
-        byte* varnam = _state + 27587576;
-        int* agnode = (int*)(_state + 27587632);
-        int* i = (int*)(_state + 27587676);
-        int* nnodes = (int*)(_state + 27587724);
-        int* node = (int*)(_state + 27587728);
-        int* nw = (int*)(_state + 27587740);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        int _i5 = 0;
+        byte* begdat = __state + 0;
+        byte* begtxt = __state + 16;
+        int* namlst = (int*)(__state + 832128);
+        int* nmpool = (int*)(__state + 936140);
+        int* datlst = (int*)(__state + 1144212);
+        int* chpool = (int*)(__state + 1248224);
+        int* dppool = (int*)(__state + 1368272);
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        byte* active = __state + 15105272;
+        byte* agents = __state + 19265944;
+        byte* notify = __state + 23426616;
+        int* first = (int*)(__state + 27587288);
+        int* subctr = (int*)(__state + 27587292);
+        byte* varnam = __state + 27587576;
+        int* agnode = (int*)(__state + 27587632);
+        int* i = (int*)(__state + 27587676);
+        int* nnodes = (int*)(__state + 27587724);
+        int* node = (int*)(__state + 27587728);
+        int* nw = (int*)(__state + 27587740);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        int __i5 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int agnode_value = *agnode;
         int i_value = *i;
@@ -9934,14 +9934,14 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 94200 /* "DWPOOL" */, 6);
+        CHKIN(__text + 94200 /* "DWPOOL" */, 6);
 
         //
         // Initialize the pool if necessary.
         //
         if (*first != 0)
         {
-            ZZPINI(first, Arg(&_i1, maxvar), Arg(&_i2, maxval), Arg(&_i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&_i4, maxagt), Arg(&_i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
+            ZZPINI(first, Arg(&__i1, maxvar), Arg(&__i2, maxval), Arg(&__i3, maxlin), begdat, 10, begtxt, 10, nmpool, dppool, chpool, namlst, datlst, Arg(&__i4, maxagt), Arg(&__i5, mxnote), wtvars, 32, wtptrs, wtpool, wtagnt, 32, agents, 32, active, 32, notify, 32, subctr);
         }
 
         //
@@ -9950,10 +9950,10 @@ public unsafe partial class SpiceLib
         //
         if (ELEMC(agent, agent_len, agents, 32))
         {
-            SETMSG(_text + 94208 /* "Could not delete AGENT # from the watch symbol table because AGENT is associated with at least one updated kernel variable. " */, 124);
-            ERRCH(_text + 992 /* "#" */, 1, agent, agent_len);
-            SIGERR(_text + 94336 /* "SPICE(UPDATEPENDING)" */, 20);
-            CHKOUT(_text + 94200 /* "DWPOOL" */, 6);
+            SETMSG(__text + 94208 /* "Could not delete AGENT # from the watch symbol table because AGENT is associated with at least one updated kernel variable. " */, 124);
+            ERRCH(__text + 992 /* "#" */, 1, agent, agent_len);
+            SIGERR(__text + 94336 /* "SPICE(UPDATEPENDING)" */, 20);
+            CHKOUT(__text + 94200 /* "DWPOOL" */, 6);
             *agnode = agnode_value;
             *i = i_value;
             *nnodes = nnodes_value;
@@ -10051,7 +10051,7 @@ public unsafe partial class SpiceLib
                 // the node corresponding to AGENT from the watch pool. First
                 // set the corresponding agent name to blank.
                 //
-                Assign(wtagnt + (agnode_value - 1) * 32, 32, _text + 488 /* " " */, 1);
+                Assign(wtagnt + (agnode_value - 1) * 32, 32, __text + 488 /* " " */, 1);
 
                 //
                 // If we're about to delete the head node of the agent list,
@@ -10092,7 +10092,7 @@ public unsafe partial class SpiceLib
                     // Remove the associated pointer from the pointer array.
                     //
                     *i = i_value;
-                    REMLAI(Arg(&_i1, 1), i, wtptrs, nw);
+                    REMLAI(Arg(&__i1, 1), i, wtptrs, nw);
                     i_value = *i;
 
                     //
@@ -10128,7 +10128,7 @@ public unsafe partial class SpiceLib
             //
         }
 
-        CHKOUT(_text + 94200 /* "DWPOOL" */, 6);
+        CHKOUT(__text + 94200 /* "DWPOOL" */, 6);
         *agnode = agnode_value;
         *i = i_value;
         *nnodes = nnodes_value;
@@ -10139,19 +10139,19 @@ public unsafe partial class SpiceLib
     // $Procedure ZZVUPOOL ( Private: view kernel pool watch system )
     public void ZZVUPOOL(byte* uwvars, int uwvars_len, int* uwptrs, int* uwpool, byte* uwagnt, int uwagnt_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxnote = 130015;
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        byte* wtvars = _state + 8968320;
-        int* wtpool = (int*)(_state + 9800608);
-        byte* wtagnt = _state + 10840776;
-        int* wtptrs = (int*)(_state + 15001256);
-        int* i = (int*)(_state + 27587676);
-        int _i1 = 0;
+        byte* wtvars = __state + 8968320;
+        int* wtpool = (int*)(__state + 9800608);
+        byte* wtagnt = __state + 10840776;
+        int* wtptrs = (int*)(__state + 15001256);
+        int* i = (int*)(__state + 27587676);
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -10315,10 +10315,10 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 94360 /* "ZZVUPOOL" */, 8);
+        CHKIN(__text + 94360 /* "ZZVUPOOL" */, 8);
 
         COPYC(wtvars, 32, uwvars, uwvars_len);
-        MOVEI(wtptrs, Arg(&_i1, CARDC(wtvars, 32)), uwptrs);
+        MOVEI(wtptrs, Arg(&__i1, CARDC(wtvars, 32)), uwptrs);
 
         //
         // UWPOOL is expected to have dimensions
@@ -10330,21 +10330,21 @@ public unsafe partial class SpiceLib
 
         MOVEI(wtpool, i, uwpool);
 
-        MOVEC(wtagnt, 32, Arg(&_i1, mxnote), uwagnt, uwagnt_len);
+        MOVEC(wtagnt, 32, Arg(&__i1, mxnote), uwagnt, uwagnt_len);
 
-        CHKOUT(_text + 94360 /* "ZZVUPOOL" */, 8);
+        CHKOUT(__text + 94360 /* "ZZVUPOOL" */, 8);
         return;
     }
 
     // $Procedure ZZPCTRCK ( Private: check/update user's POOL state counter )
     public void ZZPCTRCK(int* usrctr, int* update)
     {
-        byte* _state = _state_POOL;
-        if (_state == null)
+        byte* __state = _state_POOL;
+        if (__state == null)
         {
-            _state = _load_POOL();
+            __state = _load_POOL();
         }
-        int* subctr = (int*)(_state + 27587292);
+        int* subctr = (int*)(__state + 27587292);
 
         // $ Abstract
         //

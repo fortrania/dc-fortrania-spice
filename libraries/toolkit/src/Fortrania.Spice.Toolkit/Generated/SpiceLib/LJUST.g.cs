@@ -165,7 +165,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int li = 0;
         int lo = 0;
         int i = 0;
@@ -215,7 +215,7 @@ public unsafe partial class SpiceLib
             //
             if (i == 0)
             {
-                Assign(output, output_len, _text + 488 /* " " */, 1);
+                Assign(output, output_len, __text + 488 /* " " */, 1);
             }
             else
             {
@@ -232,7 +232,7 @@ public unsafe partial class SpiceLib
 
                 if (j <= lo)
                 {
-                    Assign(output + j - 1, output_len - j + 1, _text + 488 /* " " */, 1);
+                    Assign(output + j - 1, output_len - j + 1, __text + 488 /* " " */, 1);
                 }
             }
         }

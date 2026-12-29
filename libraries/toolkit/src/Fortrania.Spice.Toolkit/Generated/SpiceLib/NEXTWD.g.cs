@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ispace = 32;
         int begin = 0;
         int end = 0;
@@ -280,10 +280,10 @@ public unsafe partial class SpiceLib
         //
         // The trivial case.
         //
-        if (IsEqual(@string, string_len, _text + 488 /* " " */, 1))
+        if (IsEqual(@string, string_len, __text + 488 /* " " */, 1))
         {
-            Assign(next, next_len, _text + 488 /* " " */, 1);
-            Assign(rest, rest_len, _text + 488 /* " " */, 1);
+            Assign(next, next_len, __text + 488 /* " " */, 1);
+            Assign(rest, rest_len, __text + 488 /* " " */, 1);
         }
         else
         {
@@ -360,7 +360,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                Assign(rest, rest_len, _text + 488 /* " " */, 1);
+                Assign(rest, rest_len, __text + 488 /* " " */, 1);
             }
         }
 

@@ -193,7 +193,7 @@ public unsafe partial class Support
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bl = 0;
         int br = 0;
         int i = 0;
@@ -215,28 +215,28 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 61016 /* "ZZGRDPLT" */, 8);
+        _SpiceLib.CHKIN(__text + 61016 /* "ZZGRDPLT" */, 8);
 
         //
         // Check row and column dimensions.
         //
         if (*nrows < 2)
         {
-            _SpiceLib.SETMSG(_text + 61032 /* "Grid must have at least two rows but NROWS is #." */, 48);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, nrows);
-            _SpiceLib.SIGERR(_text + 59056 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _SpiceLib.CHKOUT(_text + 61016 /* "ZZGRDPLT" */, 8);
+            _SpiceLib.SETMSG(__text + 61032 /* "Grid must have at least two rows but NROWS is #." */, 48);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, nrows);
+            _SpiceLib.SIGERR(__text + 59056 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _SpiceLib.CHKOUT(__text + 61016 /* "ZZGRDPLT" */, 8);
             *np = np_value;
             return;
         }
 
         if (ncols_value < 2)
         {
-            _SpiceLib.SETMSG(_text + 59000 /* "Grid must have at least two columns but NCOLSS is #." */, 52);
-            _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, ncols);
+            _SpiceLib.SETMSG(__text + 59000 /* "Grid must have at least two columns but NCOLSS is #." */, 52);
+            _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, ncols);
             ncols_value = *ncols;
-            _SpiceLib.SIGERR(_text + 59056 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            _SpiceLib.CHKOUT(_text + 61016 /* "ZZGRDPLT" */, 8);
+            _SpiceLib.SIGERR(__text + 59056 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            _SpiceLib.CHKOUT(__text + 61016 /* "ZZGRDPLT" */, 8);
             *np = np_value;
             return;
         }
@@ -260,11 +260,11 @@ public unsafe partial class Support
         //
         np_value = 0;
 
-        int _last1 = *nrows - 1;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nrows - 1;
+        for (i = 1; i <= __last1; i += 1)
         {
-            int _last2 = ub;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = ub;
+            for (j = 1; j <= __last2; j += 1)
             {
                 //
                 // Since the vertices are stored in a 3xN
@@ -341,7 +341,7 @@ public unsafe partial class Support
         // The plate and vertex counts and arrays have been
         // assigned.
         //
-        _SpiceLib.CHKOUT(_text + 61016 /* "ZZGRDPLT" */, 8);
+        _SpiceLib.CHKOUT(__text + 61016 /* "ZZGRDPLT" */, 8);
         *np = np_value;
         return;
     }

@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZEXTSPK()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_F_ZZEXTSPK = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_F_ZZEXTSPK = __state;
+        return __state;
     }
 
     // *****************************************************************
@@ -72,13 +72,13 @@ public unsafe partial class TSpiceMain
     //
     public void F_ZZSPKSET(int* trgcde, int* inctr)
     {
-        byte* _state = _state_F_ZZEXTSPK;
-        if (_state == null)
+        byte* __state = _state_F_ZZEXTSPK;
+        if (__state == null)
         {
-            _state = _load_F_ZZEXTSPK();
+            __state = _load_F_ZZEXTSPK();
         }
-        int* svtcde = (int*)(_state + 0);
-        int* svccde = (int*)(_state + 4);
+        int* svtcde = (int*)(__state + 0);
+        int* svccde = (int*)(__state + 4);
         *svtcde = *trgcde;
         *svccde = *inctr;
 
@@ -90,22 +90,22 @@ public unsafe partial class TSpiceMain
     //
     public void F_ZZSPKGET(double* et, byte* @ref, int ref_len, int* outctr, double* state)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_F_ZZEXTSPK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_F_ZZEXTSPK;
+        if (__state == null)
         {
-            _state = _load_F_ZZEXTSPK();
+            __state = _load_F_ZZEXTSPK();
         }
-        int* svtcde = (int*)(_state + 0);
-        int* svccde = (int*)(_state + 4);
+        int* svtcde = (int*)(__state + 0);
+        int* svccde = (int*)(__state + 4);
         double lt = 0;
-        _SpiceLib.CHKIN(_text + 508512 /* "F_ZZSPKGET" */, 10);
+        _SpiceLib.CHKIN(__text + 508512 /* "F_ZZSPKGET" */, 10);
 
         *outctr = *svccde;
 
         _SpiceLib.SPKGEO(svtcde, et, @ref, ref_len, outctr, state, &lt);
 
-        _SpiceLib.CHKOUT(_text + 508512 /* "F_ZZSPKGET" */, 10);
+        _SpiceLib.CHKOUT(__text + 508512 /* "F_ZZSPKGET" */, 10);
         return;
     }
 }

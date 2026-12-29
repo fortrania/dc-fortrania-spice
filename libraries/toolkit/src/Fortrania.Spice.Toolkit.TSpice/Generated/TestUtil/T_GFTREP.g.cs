@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_GFTREP()
     {
-        byte* _state = _stateMemory.Allocate(6002424);
-        _state_T_GFTREP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(6002424);
+        _state_T_GFTREP = __state;
+        return __state;
     }
 
     // $Procedure      T_GFTREP ( GF, progress report test utilities )
@@ -203,10 +203,10 @@ public unsafe partial class TestUtil
         // Save everything.
         //
 
-        byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 54592 /* "T_GFTREP" */, 8);
-        _SpiceLib.SIGERR(_text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 54592 /* "T_GFTREP" */, 8);
+        byte* __text = _textBlock;
+        _SpiceLib.CHKIN(__text + 54592 /* "T_GFTREP" */, 8);
+        _SpiceLib.SIGERR(__text + 54608 /* "SPICE(BOGUSENTRY)" */, 17);
+        _SpiceLib.CHKOUT(__text + 54592 /* "T_GFTREP" */, 8);
 
         return;
     }
@@ -214,27 +214,27 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFUINI ( GF, progress report test utility init )
     public void T_GFUINI()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlog = 100000;
         const int mxpass = 20;
         const int winmax = 20000;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        int* i = (int*)(_state + 0);
-        byte* svmslg = _state + 8;
-        double* svcnfn = (double*)(_state + 1288);
-        double* svulog = (double*)(_state + 3202248);
-        int* svfseq = (int*)(_state + 5602248);
-        int* sviseq = (int*)(_state + 5602328);
-        int* svnupd = (int*)(_state + 5602408);
-        int* svnfin = (int*)(_state + 5602412);
-        int* svnini = (int*)(_state + 5602416);
-        int* svsqix = (int*)(_state + 5602420);
-        int* svuseq = (int*)(_state + 5602424);
-        int _i1 = 0;
+        int* i = (int*)(__state + 0);
+        byte* svmslg = __state + 8;
+        double* svcnfn = (double*)(__state + 1288);
+        double* svulog = (double*)(__state + 3202248);
+        int* svfseq = (int*)(__state + 5602248);
+        int* sviseq = (int*)(__state + 5602328);
+        int* svnupd = (int*)(__state + 5602408);
+        int* svnfin = (int*)(__state + 5602412);
+        int* svnini = (int*)(__state + 5602416);
+        int* svsqix = (int*)(__state + 5602420);
+        int* svuseq = (int*)(__state + 5602424);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -351,29 +351,29 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 54632 /* "T_GFUINI" */, 8);
+        _SpiceLib.CHKIN(__text + 54632 /* "T_GFUINI" */, 8);
 
         *svnini = 0;
         *svnupd = 0;
         *svnfin = 0;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3 * maxlog), svulog);
+        _SpiceLib.CLEARD(Arg(&__i1, 3 * maxlog), svulog);
 
         for (i_value = 1; i_value <= mxpass; i_value += 1)
         {
-            _SpiceLib.SSIZED(Arg(&_i1, winmax), &svcnfn[i_value * 20006 - 20006]);
+            _SpiceLib.SSIZED(Arg(&__i1, winmax), &svcnfn[i_value * 20006 - 20006]);
 
-            Assign(svmslg + (i_value * 2 - 2) * 32, 32, _text + 248 /* " " */, 1);
-            Assign(svmslg + (i_value * 2 - 1) * 32, 32, _text + 248 /* " " */, 1);
+            Assign(svmslg + (i_value * 2 - 2) * 32, 32, __text + 248 /* " " */, 1);
+            Assign(svmslg + (i_value * 2 - 1) * 32, 32, __text + 248 /* " " */, 1);
         }
 
         *svsqix = 0;
 
-        _SpiceLib.CLEARI(Arg(&_i1, mxpass), sviseq);
-        _SpiceLib.CLEARI(Arg(&_i1, maxlog), svuseq);
-        _SpiceLib.CLEARI(Arg(&_i1, mxpass), svfseq);
+        _SpiceLib.CLEARI(Arg(&__i1, mxpass), sviseq);
+        _SpiceLib.CLEARI(Arg(&__i1, maxlog), svuseq);
+        _SpiceLib.CLEARI(Arg(&__i1, mxpass), svfseq);
 
-        _SpiceLib.CHKOUT(_text + 54632 /* "T_GFUINI" */, 8);
+        _SpiceLib.CHKOUT(__text + 54632 /* "T_GFUINI" */, 8);
         *i = i_value;
         return;
     }
@@ -381,19 +381,19 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFREPI ( GF, GFREPI stand-in )
     public void T_GFREPI(double* cnfine, byte* msgpre, int msgpre_len, byte* msgsuf, int msgsuf_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxpass = 20;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        byte* svmslg = _state + 8;
-        double* svcnfn = (double*)(_state + 1288);
-        int* sviseq = (int*)(_state + 5602328);
-        int* svnini = (int*)(_state + 5602416);
-        int* svsqix = (int*)(_state + 5602420);
-        int _i1 = 0;
+        byte* svmslg = __state + 8;
+        double* svcnfn = (double*)(__state + 1288);
+        int* sviseq = (int*)(__state + 5602328);
+        int* svnini = (int*)(__state + 5602416);
+        int* svsqix = (int*)(__state + 5602420);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int svnini_value = *svnini;
         int svsqix_value = *svsqix;
@@ -533,7 +533,7 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 54648 /* "T_GFREPI" */, 8);
+        _SpiceLib.CHKIN(__text + 54648 /* "T_GFREPI" */, 8);
 
         //
         // Increment the progress report initialization count.
@@ -542,13 +542,13 @@ public unsafe partial class TestUtil
 
         if (svnini_value > mxpass)
         {
-            _SpiceLib.SETMSG(_text + 54664 /* "Too many initialization calls: number of progress reporting initialization calls (to T_GRREPI) since setup is #; room in static T_GFTREP buffers is #." */, 150);
+            _SpiceLib.SETMSG(__text + 54664 /* "Too many initialization calls: number of progress reporting initialization calls (to T_GRREPI) since setup is #; room in static T_GFTREP buffers is #." */, 150);
             *svnini = svnini_value;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, svnini);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, svnini);
             svnini_value = *svnini;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, mxpass));
-            _SpiceLib.SIGERR(_text + 54816 /* "SPICE(OVERFLOW)" */, 15);
-            _SpiceLib.CHKOUT(_text + 54648 /* "T_GFREPI" */, 8);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, mxpass));
+            _SpiceLib.SIGERR(__text + 54816 /* "SPICE(OVERFLOW)" */, 15);
+            _SpiceLib.CHKOUT(__text + 54648 /* "T_GFREPI" */, 8);
             *svnini = svnini_value;
             *svsqix = svsqix_value;
             return;
@@ -569,7 +569,7 @@ public unsafe partial class TestUtil
         Assign(svmslg + (svnini_value * 2 - 2) * 32, 32, msgpre, msgpre_len);
         Assign(svmslg + (svnini_value * 2 - 1) * 32, 32, msgsuf, msgsuf_len);
 
-        _SpiceLib.CHKOUT(_text + 54648 /* "T_GFREPI" */, 8);
+        _SpiceLib.CHKOUT(__text + 54648 /* "T_GFREPI" */, 8);
         *svnini = svnini_value;
         *svsqix = svsqix_value;
         return;
@@ -578,17 +578,17 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFRINI ( GF, return values passed to T_GFREPI )
     public void T_GFRINI(int* nmax, int* mw, int* ncalls, int* seqlog, double* cnflog, byte* msglog, int msglog_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        int* i = (int*)(_state + 0);
-        byte* svmslg = _state + 8;
-        double* svcnfn = (double*)(_state + 1288);
-        int* sviseq = (int*)(_state + 5602328);
-        int* svnini = (int*)(_state + 5602416);
+        int* i = (int*)(__state + 0);
+        byte* svmslg = __state + 8;
+        double* svcnfn = (double*)(__state + 1288);
+        int* sviseq = (int*)(__state + 5602328);
+        int* svnini = (int*)(__state + 5602416);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int mw_value = *mw;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -751,18 +751,18 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 54832 /* "T_GFRINI" */, 8);
+        _SpiceLib.CHKIN(__text + 54832 /* "T_GFRINI" */, 8);
 
         //
         // Make sure we have room for the output.
         //
         if (*svnini > *nmax)
         {
-            _SpiceLib.SETMSG(_text + 54848 /* "Number of progress reporting initialization calls (to T_GRREPI) since setup is #; room in output buffer is #." */, 109);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, svnini);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nmax);
-            _SpiceLib.SIGERR(_text + 27624 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 54832 /* "T_GFRINI" */, 8);
+            _SpiceLib.SETMSG(__text + 54848 /* "Number of progress reporting initialization calls (to T_GRREPI) since setup is #; room in output buffer is #." */, 109);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, svnini);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nmax);
+            _SpiceLib.SIGERR(__text + 27624 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 54832 /* "T_GFRINI" */, 8);
             *i = i_value;
             return;
         }
@@ -780,8 +780,8 @@ public unsafe partial class TestUtil
 
         _SpiceLib.MOVEI(sviseq, svnini, seqlog);
 
-        int _last1 = *svnini;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *svnini;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             _SpiceLib.COPYD(&svcnfn[i_value * 20006 - 20006], &cnflog[(i_value - 1) * (mw_value - -5 + 1)]);
 
@@ -789,7 +789,7 @@ public unsafe partial class TestUtil
             Assign(msglog + (i_value * 2 - 1) * msglog_len, msglog_len, svmslg + (i_value * 2 - 1) * 32, 32);
         }
 
-        _SpiceLib.CHKOUT(_text + 54832 /* "T_GFRINI" */, 8);
+        _SpiceLib.CHKOUT(__text + 54832 /* "T_GFRINI" */, 8);
         *i = i_value;
         return;
     }
@@ -797,18 +797,18 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFREPU ( GF, GFREPU stand-in )
     public void T_GFREPU(double* ivbeg, double* ivend, double* et)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlog = 100000;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        double* svulog = (double*)(_state + 3202248);
-        int* svnupd = (int*)(_state + 5602408);
-        int* svsqix = (int*)(_state + 5602420);
-        int* svuseq = (int*)(_state + 5602424);
-        int _i1 = 0;
+        double* svulog = (double*)(__state + 3202248);
+        int* svnupd = (int*)(__state + 5602408);
+        int* svsqix = (int*)(__state + 5602420);
+        int* svuseq = (int*)(__state + 5602424);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int svnupd_value = *svnupd;
         int svsqix_value = *svsqix;
@@ -942,7 +942,7 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 54960 /* "T_GFREPU" */, 8);
+        _SpiceLib.CHKIN(__text + 54960 /* "T_GFREPU" */, 8);
 
         //
         // Increment the progress report update count.
@@ -951,13 +951,13 @@ public unsafe partial class TestUtil
 
         if (svnupd_value > maxlog)
         {
-            _SpiceLib.SETMSG(_text + 54976 /* "Too many update calls: number of progress reporting update calls (to T_GRREPU) since setup is #; room in static T_GFTREP buffers is #." */, 134);
+            _SpiceLib.SETMSG(__text + 54976 /* "Too many update calls: number of progress reporting update calls (to T_GRREPU) since setup is #; room in static T_GFTREP buffers is #." */, 134);
             *svnupd = svnupd_value;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, svnupd);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, svnupd);
             svnupd_value = *svnupd;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxlog));
-            _SpiceLib.SIGERR(_text + 54816 /* "SPICE(OVERFLOW)" */, 15);
-            _SpiceLib.CHKOUT(_text + 54960 /* "T_GFREPU" */, 8);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxlog));
+            _SpiceLib.SIGERR(__text + 54816 /* "SPICE(OVERFLOW)" */, 15);
+            _SpiceLib.CHKOUT(__text + 54960 /* "T_GFREPU" */, 8);
             *svnupd = svnupd_value;
             *svsqix = svsqix_value;
             return;
@@ -978,7 +978,7 @@ public unsafe partial class TestUtil
         svulog[svnupd_value * 3 - 2] = *ivend;
         svulog[svnupd_value * 3 - 1] = *et;
 
-        _SpiceLib.CHKOUT(_text + 54960 /* "T_GFREPU" */, 8);
+        _SpiceLib.CHKOUT(__text + 54960 /* "T_GFREPU" */, 8);
         *svnupd = svnupd_value;
         *svsqix = svsqix_value;
         return;
@@ -987,16 +987,16 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFRPLO ( GF, return values passed to T_GFREPU )
     public void T_GFRPLO(int* nmax, int* ncalls, int* seqlog, double* replog)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        int* i = (int*)(_state + 0);
-        double* svulog = (double*)(_state + 3202248);
-        int* svnupd = (int*)(_state + 5602408);
-        int* svuseq = (int*)(_state + 5602424);
+        int* i = (int*)(__state + 0);
+        double* svulog = (double*)(__state + 3202248);
+        int* svnupd = (int*)(__state + 5602408);
+        int* svuseq = (int*)(__state + 5602424);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
 
@@ -1150,18 +1150,18 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 55112 /* "T_GFRPLO" */, 8);
+        _SpiceLib.CHKIN(__text + 55112 /* "T_GFRPLO" */, 8);
 
         //
         // Make sure we have room for the output.
         //
         if (*svnupd > *nmax)
         {
-            _SpiceLib.SETMSG(_text + 55128 /* "Number of progress reporting update calls (to T_GRREPU) since setup is #; room in buffer is #." */, 94);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, svnupd);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nmax);
-            _SpiceLib.SIGERR(_text + 27624 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 55112 /* "T_GFRPLO" */, 8);
+            _SpiceLib.SETMSG(__text + 55128 /* "Number of progress reporting update calls (to T_GRREPU) since setup is #; room in buffer is #." */, 94);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, svnupd);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nmax);
+            _SpiceLib.SIGERR(__text + 27624 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 55112 /* "T_GFRPLO" */, 8);
             *i = i_value;
             return;
         }
@@ -1184,15 +1184,15 @@ public unsafe partial class TestUtil
 
         _SpiceLib.MOVEI(svuseq, svnupd, seqlog);
 
-        int _last1 = *svnupd;
-        for (i_value = 1; i_value <= _last1; i_value += 1)
+        int __last1 = *svnupd;
+        for (i_value = 1; i_value <= __last1; i_value += 1)
         {
             replog[i_value * 3 - 3] = svulog[i_value * 3 - 3];
             replog[i_value * 3 - 2] = svulog[i_value * 3 - 2];
             replog[i_value * 3 - 1] = svulog[i_value * 3 - 1];
         }
 
-        _SpiceLib.CHKOUT(_text + 55112 /* "T_GFRPLO" */, 8);
+        _SpiceLib.CHKOUT(__text + 55112 /* "T_GFRPLO" */, 8);
         *i = i_value;
         return;
     }
@@ -1200,17 +1200,17 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFREPF ( GF, GFREPF stand-in )
     public void T_GFREPF()
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlog = 100000;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        int* svfseq = (int*)(_state + 5602248);
-        int* svnfin = (int*)(_state + 5602412);
-        int* svsqix = (int*)(_state + 5602420);
-        int _i1 = 0;
+        int* svfseq = (int*)(__state + 5602248);
+        int* svnfin = (int*)(__state + 5602412);
+        int* svsqix = (int*)(__state + 5602420);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int svnfin_value = *svnfin;
         int svsqix_value = *svsqix;
@@ -1335,7 +1335,7 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 55224 /* "T_GFREPF" */, 8);
+        _SpiceLib.CHKIN(__text + 55224 /* "T_GFREPF" */, 8);
 
         //
         // Increment the progress report termination count.
@@ -1344,13 +1344,13 @@ public unsafe partial class TestUtil
 
         if (svnfin_value > maxlog)
         {
-            _SpiceLib.SETMSG(_text + 55240 /* "Too many termination calls: number of progress reporting termination calls (to T_GRREPF) since setup is #; room in static T_GFTREP buffers is #." */, 144);
+            _SpiceLib.SETMSG(__text + 55240 /* "Too many termination calls: number of progress reporting termination calls (to T_GRREPF) since setup is #; room in static T_GFTREP buffers is #." */, 144);
             *svnfin = svnfin_value;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, svnfin);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, svnfin);
             svnfin_value = *svnfin;
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, maxlog));
-            _SpiceLib.SIGERR(_text + 54816 /* "SPICE(OVERFLOW)" */, 15);
-            _SpiceLib.CHKOUT(_text + 55224 /* "T_GFREPF" */, 8);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, maxlog));
+            _SpiceLib.SIGERR(__text + 54816 /* "SPICE(OVERFLOW)" */, 15);
+            _SpiceLib.CHKOUT(__text + 55224 /* "T_GFREPF" */, 8);
             *svnfin = svnfin_value;
             *svsqix = svsqix_value;
             return;
@@ -1363,7 +1363,7 @@ public unsafe partial class TestUtil
         svsqix_value = svsqix_value + 1;
         svfseq[svnfin_value - 1] = svsqix_value;
 
-        _SpiceLib.CHKOUT(_text + 55224 /* "T_GFREPF" */, 8);
+        _SpiceLib.CHKOUT(__text + 55224 /* "T_GFREPF" */, 8);
         *svnfin = svnfin_value;
         *svsqix = svsqix_value;
         return;
@@ -1372,14 +1372,14 @@ public unsafe partial class TestUtil
     // $Procedure  T_GFRTRM ( GF, return values passed to T_GFREPU )
     public void T_GFRTRM(int* nmax, int* ncalls, int* seqlog)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_T_GFTREP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_GFTREP;
+        if (__state == null)
         {
-            _state = _load_T_GFTREP();
+            __state = _load_T_GFTREP();
         }
-        int* svfseq = (int*)(_state + 5602248);
-        int* svnfin = (int*)(_state + 5602412);
+        int* svfseq = (int*)(__state + 5602248);
+        int* svnfin = (int*)(__state + 5602412);
 
         // $ Abstract
         //
@@ -1517,18 +1517,18 @@ public unsafe partial class TestUtil
         //
         // -&
 
-        _SpiceLib.CHKIN(_text + 55392 /* "T_GFRTRM" */, 8);
+        _SpiceLib.CHKIN(__text + 55392 /* "T_GFRTRM" */, 8);
 
         //
         // Make sure we have room for the output.
         //
         if (*svnfin > *nmax)
         {
-            _SpiceLib.SETMSG(_text + 55408 /* "Number of progress reporting termination calls (to T_GRREPF) since setup is #; room in buffer is #." */, 99);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, svnfin);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, nmax);
-            _SpiceLib.SIGERR(_text + 27624 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 55392 /* "T_GFRTRM" */, 8);
+            _SpiceLib.SETMSG(__text + 55408 /* "Number of progress reporting termination calls (to T_GRREPF) since setup is #; room in buffer is #." */, 99);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, svnfin);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, nmax);
+            _SpiceLib.SIGERR(__text + 27624 /* "SPICE(BUG)" */, 10);
+            _SpiceLib.CHKOUT(__text + 55392 /* "T_GFRTRM" */, 8);
             return;
         }
 
@@ -1544,7 +1544,7 @@ public unsafe partial class TestUtil
 
         _SpiceLib.MOVEI(svfseq, svnfin, seqlog);
 
-        _SpiceLib.CHKOUT(_text + 55392 /* "T_GFRTRM" */, 8);
+        _SpiceLib.CHKOUT(__text + 55392 /* "T_GFRTRM" */, 8);
         return;
     }
 }

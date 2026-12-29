@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_REGLON()
     {
-        byte* _state = _stateMemory.Allocate(5968);
-        _state_F_REGLON = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(5968);
+        _state_F_REGLON = __state;
+        return __state;
     }
 
     // $Procedure F_REGLON ( REGLON tests )
@@ -160,30 +160,30 @@ public unsafe partial class TSpiceMain
         // Save variables in order to avoid stack room problems.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
-        byte* _state = _state_F_REGLON;
-        if (_state == null)
+        byte* __state = _state_F_REGLON;
+        if (__state == null)
         {
-            _state = _load_F_REGLON();
+            __state = _load_F_REGLON();
         }
-        byte* title = _state + 0;
-        double* bounds = (double*)(_state + 320);
-        double* maxlon = (double*)(_state + 1920);
-        double* minlon = (double*)(_state + 1928);
-        double* outbds = (double*)(_state + 1936);
-        double* tol = (double*)(_state + 3536);
-        double* xbds = (double*)(_state + 3544);
-        int* maxn = (int*)(_state + 5144);
-        int* nivals = (int*)(_state + 5148);
-        int* nout = (int*)(_state + 5152);
-        int* size = (int*)(_state + 5156);
-        int* srcs = (int*)(_state + 5160);
-        int* xnout = (int*)(_state + 5560);
-        int* xsrcs = (int*)(_state + 5564);
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* title = __state + 0;
+        double* bounds = (double*)(__state + 320);
+        double* maxlon = (double*)(__state + 1920);
+        double* minlon = (double*)(__state + 1928);
+        double* outbds = (double*)(__state + 1936);
+        double* tol = (double*)(__state + 3536);
+        double* xbds = (double*)(__state + 3544);
+        int* maxn = (int*)(__state + 5144);
+        int* nivals = (int*)(__state + 5148);
+        int* nout = (int*)(__state + 5152);
+        int* size = (int*)(__state + 5156);
+        int* srcs = (int*)(__state + 5160);
+        int* xnout = (int*)(__state + 5560);
+        int* xsrcs = (int*)(__state + 5564);
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Initial values
@@ -192,7 +192,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 303736 /* "F_REGLON" */, 8);
+        _TestUtil.TOPEN(__text + 303736 /* "F_REGLON" */, 8);
 
         // **********************************************************************
         //
@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 303752 /* "Trivial case: one interval in [0,2pi], no change needed." */, 56);
+        Assign(title, 320, __text + 303752 /* "Trivial case: one interval in [0,2pi], no change needed." */, 56);
 
         _TestUtil.TCASE(title, 320);
 
@@ -216,20 +216,20 @@ public unsafe partial class TSpiceMain
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -237,19 +237,19 @@ public unsafe partial class TSpiceMain
         *size = 2 * *nout;
         _SpiceLib.MOVED(bounds, size, xbds);
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 303840 /* "Trivial case: one interval in [-pi,pi], no change needed." */, 57);
+        Assign(title, 320, __text + 303840 /* "Trivial case: one interval in [-pi,pi], no change needed." */, 57);
 
         _TestUtil.TCASE(title, 320);
 
@@ -261,20 +261,20 @@ public unsafe partial class TSpiceMain
         *maxn = 1;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -282,19 +282,19 @@ public unsafe partial class TSpiceMain
         *size = 2 * *nout;
         _SpiceLib.MOVED(bounds, size, xbds);
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 303904 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], bounds have mixed signs." */, 91);
+        Assign(title, 320, __text + 303904 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], bounds have mixed signs." */, 91);
 
         _TestUtil.TCASE(title, 320);
 
@@ -306,20 +306,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -331,18 +331,18 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304000 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], bounds are both negative." */, 92);
+        Assign(title, 320, __text + 304000 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], bounds are both negative." */, 92);
 
         _TestUtil.TCASE(title, 320);
 
@@ -354,14 +354,14 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -376,7 +376,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
@@ -384,12 +384,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 2), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 2), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304096 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], only interval on right of lower bound is produced." */, 117);
+        Assign(title, 320, __text + 304096 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], only interval on right of lower bound is produced." */, 117);
 
         _TestUtil.TCASE(title, 320);
 
@@ -401,21 +401,21 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range. We expect it to have been
         // adjusted.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -427,19 +427,19 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304216 /* "Two intervals, one interval has endpoints in reverse order, range is [-pi, pi]. For reversed interval, only interval on right of lower bound is produced." */, 153);
+        Assign(title, 320, __text + 304216 /* "Two intervals, one interval has endpoints in reverse order, range is [-pi, pi]. For reversed interval, only interval on right of lower bound is produced." */, 153);
 
         _TestUtil.TCASE(title, 320);
 
@@ -454,17 +454,17 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -479,7 +479,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
@@ -487,12 +487,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304376 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], only interval on left of upper bound is produced." */, 116);
+        Assign(title, 320, __text + 304376 /* "One interval, endpoints are in reverse order, range is  [-pi, pi], only interval on left of upper bound is produced." */, 116);
 
         _TestUtil.TCASE(title, 320);
 
@@ -504,20 +504,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -529,19 +529,19 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304496 /* "Two intervals, one interval has endpoints in reverse order, range is [-pi, pi]. For reversed interval, only interval on left of upper bound is produced." */, 152);
+        Assign(title, 320, __text + 304496 /* "Two intervals, one interval has endpoints in reverse order, range is [-pi, pi]. For reversed interval, only interval on left of upper bound is produced." */, 152);
 
         _TestUtil.TCASE(title, 320);
 
@@ -556,20 +556,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         //
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -584,7 +584,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
@@ -592,12 +592,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304656 /* "One interval, endpoints are in reverse order, range is  [0, 2*pi]." */, 66);
+        Assign(title, 320, __text + 304656 /* "One interval, endpoints are in reverse order, range is  [0, 2*pi]." */, 66);
 
         _TestUtil.TCASE(title, 320);
 
@@ -609,20 +609,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -637,7 +637,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
@@ -645,12 +645,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 2), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 2), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304728 /* "One interval, endpoints are in reverse order, range is  [0, 2*pi], only interval on right of lower bound is produced." */, 117);
+        Assign(title, 320, __text + 304728 /* "One interval, endpoints are in reverse order, range is  [0, 2*pi], only interval on right of lower bound is produced." */, 117);
 
         _TestUtil.TCASE(title, 320);
 
@@ -662,20 +662,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -687,19 +687,19 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 304848 /* "Two intervals, one interval has endpoints in reverse order, range is [0, 2*pi]. For reversed interval, only interval on right of lower bound is produced." */, 153);
+        Assign(title, 320, __text + 304848 /* "Two intervals, one interval has endpoints in reverse order, range is [0, 2*pi]. For reversed interval, only interval on right of lower bound is produced." */, 153);
 
         _TestUtil.TCASE(title, 320);
 
@@ -714,17 +714,17 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -739,7 +739,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
@@ -747,12 +747,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305008 /* "One interval, endpoints are in reverse order, range is  [0, 2*pi], only interval on left of upper bound is produced." */, 116);
+        Assign(title, 320, __text + 305008 /* "One interval, endpoints are in reverse order, range is  [0, 2*pi], only interval on left of upper bound is produced." */, 116);
 
         _TestUtil.TCASE(title, 320);
 
@@ -764,20 +764,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 1;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -789,19 +789,19 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
         //
         xsrcs[0] = 1;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, Arg(&__i1, 1), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305128 /* "Two intervals, one interval has endpoints in reverse order, range is [0, 2*pi]. For reversed interval, only interval on left of upper bound is produced." */, 152);
+        Assign(title, 320, __text + 305128 /* "Two intervals, one interval has endpoints in reverse order, range is [0, 2*pi]. For reversed interval, only interval on left of upper bound is produced." */, 152);
 
         _TestUtil.TCASE(title, 320);
 
@@ -816,17 +816,17 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -841,7 +841,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 252000 /* "~~" */, 2, xbds, size, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 252000 /* "~~" */, 2, xbds, size, Arg(&__d1, vtight), ok);
 
         //
         // Check source intervals.
@@ -849,12 +849,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305288 /* "Two intervals in [0,2pi], no change needed." */, 43);
+        Assign(title, 320, __text + 305288 /* "Two intervals in [0,2pi], no change needed." */, 43);
 
         _TestUtil.TCASE(title, 320);
 
@@ -869,20 +869,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.TWOPI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.TWOPI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -890,7 +890,7 @@ public unsafe partial class TSpiceMain
         *size = 2 * *nout;
         _SpiceLib.MOVED(bounds, size, xbds);
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -898,12 +898,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305336 /* "Two intervals in [0,2pi], one interval has reversed bounds." */, 59);
+        Assign(title, 320, __text + 305336 /* "Two intervals in [0,2pi], one interval has reversed bounds." */, 59);
 
         _TestUtil.TCASE(title, 320);
 
@@ -918,20 +918,20 @@ public unsafe partial class TSpiceMain
         *maxn = 3;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 3;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         xbds[4] = _SpiceLib.PI() / 3;
         xbds[5] = _SpiceLib.PI();
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -955,12 +955,12 @@ public unsafe partial class TSpiceMain
         xsrcs[1] = 2;
         xsrcs[2] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305400 /* "Two intervals in [0,2pi], both intervals have reversed bounds." */, 62);
+        Assign(title, 320, __text + 305400 /* "Two intervals in [0,2pi], both intervals have reversed bounds." */, 62);
 
         _TestUtil.TCASE(title, 320);
 
@@ -975,20 +975,20 @@ public unsafe partial class TSpiceMain
         *maxn = 4;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 4;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -1005,7 +1005,7 @@ public unsafe partial class TSpiceMain
         xbds[6] = _SpiceLib.PI() / 3;
         xbds[7] = _SpiceLib.PI();
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -1015,12 +1015,12 @@ public unsafe partial class TSpiceMain
         xsrcs[2] = 2;
         xsrcs[3] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305464 /* "Two intervals in [-pi,pi], no change needed." */, 44);
+        Assign(title, 320, __text + 305464 /* "Two intervals in [-pi,pi], no change needed." */, 44);
 
         _TestUtil.TCASE(title, 320);
 
@@ -1035,20 +1035,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -1056,7 +1056,7 @@ public unsafe partial class TSpiceMain
         *size = 2 * *nout;
         _SpiceLib.MOVED(bounds, size, xbds);
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -1064,12 +1064,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305512 /* "Two intervals in [-2pi, 2pi], one interval must be moved into the range [-pi, pi]." */, 82);
+        Assign(title, 320, __text + 305512 /* "Two intervals in [-2pi, 2pi], one interval must be moved into the range [-pi, pi]." */, 82);
 
         _TestUtil.TCASE(title, 320);
 
@@ -1084,20 +1084,20 @@ public unsafe partial class TSpiceMain
         *maxn = 2;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -1110,7 +1110,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -1118,12 +1118,12 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305600 /* "Two intervals in [-2pi, 2pi], one interval has reversed bounds and must be moved into the range [-pi, pi]." */, 106);
+        Assign(title, 320, __text + 305600 /* "Two intervals in [-2pi, 2pi], one interval has reversed bounds and must be moved into the range [-pi, pi]." */, 106);
 
         _TestUtil.TCASE(title, 320);
 
@@ -1138,20 +1138,20 @@ public unsafe partial class TSpiceMain
         *maxn = 3;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 3;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -1167,7 +1167,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -1176,12 +1176,12 @@ public unsafe partial class TSpiceMain
         xsrcs[1] = 1;
         xsrcs[2] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305712 /* "Two intervals in [-2pi, 2pi], both intervals have reversed bounds and must be moved into the range [-pi, pi]." */, 109);
+        Assign(title, 320, __text + 305712 /* "Two intervals in [-2pi, 2pi], both intervals have reversed bounds and must be moved into the range [-pi, pi]." */, 109);
 
         _TestUtil.TCASE(title, 320);
 
@@ -1196,20 +1196,20 @@ public unsafe partial class TSpiceMain
         *maxn = 4;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 4;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -1226,7 +1226,7 @@ public unsafe partial class TSpiceMain
         xbds[6] = _SpiceLib.PI() / 2;
         xbds[7] = _SpiceLib.PI();
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -1236,12 +1236,12 @@ public unsafe partial class TSpiceMain
         xsrcs[2] = 2;
         xsrcs[3] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 305824 /* "Two intervals in [-2pi, 2pi], both intervals have reversed bounds and must be moved into the range [-pi, pi]. For the first input interval, only the interval to the right of the lower bound is produced. For the second input interval, only the interval to the left of the upper bound is produced." */, 295);
+        Assign(title, 320, __text + 305824 /* "Two intervals in [-2pi, 2pi], both intervals have reversed bounds and must be moved into the range [-pi, pi]. For the first input interval, only the interval to the right of the lower bound is produced. For the second input interval, only the interval to the left of the upper bound is produced." */, 295);
 
         _TestUtil.TCASE(title, 320);
 
@@ -1256,20 +1256,20 @@ public unsafe partial class TSpiceMain
         *maxn = 4;
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the output range.
         //
-        _TestUtil.CHCKSD(_text + 134200 /* "MINLON" */, 6, minlon, _text + 3432 /* "~" */, 1, Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, vtight), ok);
-        _TestUtil.CHCKSD(_text + 134208 /* "MAXLON" */, 6, maxlon, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134200 /* "MINLON" */, 6, minlon, __text + 3432 /* "~" */, 1, Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, vtight), ok);
+        _TestUtil.CHCKSD(__text + 134208 /* "MAXLON" */, 6, maxlon, __text + 3432 /* "~" */, 1, Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, vtight), ok);
 
         //
         // Check number of output intervals.
         //
         *xnout = 2;
 
-        _TestUtil.CHCKSI(_text + 303816 /* "NOUT" */, 4, nout, _text + 1192 /* "=" */, 1, xnout, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 303816 /* "NOUT" */, 4, nout, __text + 1192 /* "=" */, 1, xnout, Arg(&__i1, 0), ok);
 
         //
         // Check output intervals.
@@ -1282,7 +1282,7 @@ public unsafe partial class TSpiceMain
 
         *size = 2 * *nout;
 
-        _TestUtil.CHCKAD(_text + 303824 /* "OUTBDS" */, 6, outbds, _text + 1192 /* "=" */, 1, xbds, size, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(__text + 303824 /* "OUTBDS" */, 6, outbds, __text + 1192 /* "=" */, 1, xbds, size, Arg(&__d1, 0.0), ok);
 
         //
         // Check source intervals.
@@ -1290,7 +1290,7 @@ public unsafe partial class TSpiceMain
         xsrcs[0] = 1;
         xsrcs[1] = 2;
 
-        _TestUtil.CHCKAI(_text + 303832 /* "SRCS" */, 4, srcs, _text + 1192 /* "=" */, 1, xsrcs, nout, ok);
+        _TestUtil.CHCKAI(__text + 303832 /* "SRCS" */, 4, srcs, __text + 1192 /* "=" */, 1, xsrcs, nout, ok);
 
         // **********************************************************************
         //
@@ -1301,7 +1301,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306120 /* "Output array is too small." */, 26);
+        _TestUtil.TCASE(__text + 306120 /* "Output array is too small." */, 26);
 
         *nivals = 2;
 
@@ -1314,12 +1314,12 @@ public unsafe partial class TSpiceMain
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306152 /* "Longitudes are out of range." */, 28);
+        _TestUtil.TCASE(__text + 306152 /* "Longitudes are out of range." */, 28);
 
         *nivals = 2;
 
@@ -1332,7 +1332,7 @@ public unsafe partial class TSpiceMain
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         bounds[0] = -(2 * _SpiceLib.PI());
         bounds[1] = 3 * _SpiceLib.PI();
@@ -1343,12 +1343,12 @@ public unsafe partial class TSpiceMain
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 306184 /* "Longitude bounds are equal." */, 27);
+        _TestUtil.TCASE(__text + 306184 /* "Longitude bounds are equal." */, 27);
 
         *nivals = 2;
 
@@ -1361,7 +1361,7 @@ public unsafe partial class TSpiceMain
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
 
         bounds[0] = -(2 * _SpiceLib.PI());
         bounds[1] = 2 * _SpiceLib.PI();
@@ -1372,7 +1372,7 @@ public unsafe partial class TSpiceMain
 
         _Support.REGLON(nivals, bounds, maxn, nout, minlon, maxlon, outbds, srcs);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 134976 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23, ok);
 
         //
         // Close out the test family.

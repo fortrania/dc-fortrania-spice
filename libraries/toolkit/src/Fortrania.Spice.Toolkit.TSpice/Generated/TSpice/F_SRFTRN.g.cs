@@ -33,14 +33,14 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SRFTRN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(440752);
-        byte* bodlst = _state + 0;
-        Assign(bodlst, 36, _text + 136856 /* "Mars" */, 4);
-        Assign(bodlst + 36, 36, _text + 368768 /* "Phobos" */, 6);
-        Assign(bodlst + 72, 36, _text + 368776 /* "Moon" */, 4);
-        _state_F_SRFTRN = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(440752);
+        byte* bodlst = __state + 0;
+        Assign(bodlst, 36, __text + 136856 /* "Mars" */, 4);
+        Assign(bodlst + 36, 36, __text + 368768 /* "Phobos" */, 6);
+        Assign(bodlst + 72, 36, __text + 368776 /* "Moon" */, 4);
+        _state_F_SRFTRN = __state;
+        return __state;
     }
 
     // $Procedure      F_SRFTRN ( Test surface name/ID mapping routines )
@@ -175,48 +175,48 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sfnmln = 36;
-        byte* _state = _state_F_SRFTRN;
-        if (_state == null)
+        byte* __state = _state_F_SRFTRN;
+        if (__state == null)
         {
-            _state = _load_F_SRFTRN();
+            __state = _load_F_SRFTRN();
         }
-        byte* bodlst = _state + 0;
-        byte* bodnam = _state + 112;
-        byte* bdnam2 = _state + 72112;
-        byte* bodstr = _state + 144224;
-        byte* kernam = _state + 144264;
-        byte* krnam2 = _state + 216264;
-        byte* label = _state + 288376;
-        byte* nornam = _state + 288456;
-        byte* numstr = _state + 360456;
-        byte* srfstr = _state + 360472;
-        byte* expstr = _state + 360512;
-        int* bodyid = (int*)(_state + 360548);
-        int* i = (int*)(_state + 360552);
-        int* j = (int*)(_state + 360556);
-        int* k = (int*)(_state + 360560);
-        int* kerbid = (int*)(_state + 360564);
-        int* krbid2 = (int*)(_state + 368564);
-        int* kersid = (int*)(_state + 376576);
-        int* krsid2 = (int*)(_state + 384576);
-        int* n = (int*)(_state + 392588);
-        int* ncase = (int*)(_state + 392592);
-        int* nkvar = (int*)(_state + 392596);
-        int* sidhls = (int*)(_state + 392600);
-        int* sidpol = (int*)(_state + 400612);
-        int* sididx = (int*)(_state + 408648);
-        int* snmhls = (int*)(_state + 416660);
-        int* snmpol = (int*)(_state + 424672);
-        int* snmidx = (int*)(_state + 432708);
-        int* surfid = (int*)(_state + 440720);
-        int* usrctr = (int*)(_state + 440724);
-        int* extker = (int*)(_state + 440732);
-        int* found = (int*)(_state + 440736);
-        int* isname = (int*)(_state + 440740);
-        int* update = (int*)(_state + 440744);
-        int _i1 = 0;
+        byte* bodlst = __state + 0;
+        byte* bodnam = __state + 112;
+        byte* bdnam2 = __state + 72112;
+        byte* bodstr = __state + 144224;
+        byte* kernam = __state + 144264;
+        byte* krnam2 = __state + 216264;
+        byte* label = __state + 288376;
+        byte* nornam = __state + 288456;
+        byte* numstr = __state + 360456;
+        byte* srfstr = __state + 360472;
+        byte* expstr = __state + 360512;
+        int* bodyid = (int*)(__state + 360548);
+        int* i = (int*)(__state + 360552);
+        int* j = (int*)(__state + 360556);
+        int* k = (int*)(__state + 360560);
+        int* kerbid = (int*)(__state + 360564);
+        int* krbid2 = (int*)(__state + 368564);
+        int* kersid = (int*)(__state + 376576);
+        int* krsid2 = (int*)(__state + 384576);
+        int* n = (int*)(__state + 392588);
+        int* ncase = (int*)(__state + 392592);
+        int* nkvar = (int*)(__state + 392596);
+        int* sidhls = (int*)(__state + 392600);
+        int* sidpol = (int*)(__state + 400612);
+        int* sididx = (int*)(__state + 408648);
+        int* snmhls = (int*)(__state + 416660);
+        int* snmpol = (int*)(__state + 424672);
+        int* snmidx = (int*)(__state + 432708);
+        int* surfid = (int*)(__state + 440720);
+        int* usrctr = (int*)(__state + 440724);
+        int* extker = (int*)(__state + 440732);
+        int* found = (int*)(__state + 440736);
+        int* isname = (int*)(__state + 440740);
+        int* update = (int*)(__state + 440744);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int j_value = *j;
         int nkvar_value = *nkvar;
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TOPEN(_text + 368784 /* "F_SRFTRN" */, 8);
+        _TestUtil.TOPEN(__text + 368784 /* "F_SRFTRN" */, 8);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -237,7 +237,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 368800 /* "Setup: create kernel variables" */, 30);
+        _TestUtil.TCASE(__text + 368800 /* "Setup: create kernel variables" */, 30);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -248,8 +248,8 @@ public unsafe partial class TSpiceMain
         //
         nkvar_value = 1998;
 
-        int _last1 = nkvar_value;
-        for (*i = 1; *i <= _last1; *i += 3)
+        int __last1 = nkvar_value;
+        for (*i = 1; *i <= __last1; *i += 3)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -263,24 +263,24 @@ public unsafe partial class TSpiceMain
                 found_value = *found;
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(__text + 8536 /* "FOUND" */, 5, found, Arg(&__i1, 1), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
-                var _writer1 = _io.BeginFormattedWrite(numstr, 11, 1, "(I4.4)"u8);
-                _writer1.Write(*i);
-                _io.Require(_writer1.End());
+                var __writer1 = _io.BeginFormattedWrite(numstr, 11, 1, "(I4.4)"u8);
+                __writer1.Write(*i);
+                _io.Require(__writer1.End());
 
-                Assign(kernam + (*k - 1) * 36, 36, _text + 368832 /* "Surface # name" */, 14);
+                Assign(kernam + (*k - 1) * 36, 36, __text + 368832 /* "Surface # name" */, 14);
 
-                _SpiceLib.REPMC(kernam + (*k - 1) * 36, 36, _text + 1000 /* "#" */, 1, numstr, 11, kernam + (*k - 1) * 36, 36);
+                _SpiceLib.REPMC(kernam + (*k - 1) * 36, 36, __text + 1000 /* "#" */, 1, numstr, 11, kernam + (*k - 1) * 36, 36);
             }
         }
 
@@ -313,7 +313,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 368848 /* "ZZSRFTRK: check update status before any other ZZSRFTRN entry point has been initialized." */, 89);
+        _TestUtil.TCASE(__text + 368848 /* "ZZSRFTRK: check update status before any other ZZSRFTRN entry point has been initialized." */, 89);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -321,7 +321,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZCTRUIN(usrctr);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -329,14 +329,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSRFTRK(usrctr, update);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(_text + 368944 /* "UPDATE 0" */, 8, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 368944 /* "UPDATE 0" */, 8, update, Arg(&__i1, 1), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -347,14 +347,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSRFTRK(usrctr, update);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(_text + 368960 /* "UPDATE 1" */, 8, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 368960 /* "UPDATE 1" */, 8, update, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -364,7 +364,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 368976 /* "ZZSRFTRK: check update status after a map update." */, 49);
+        _TestUtil.TCASE(__text + 368976 /* "ZZSRFTRK: check update status after a map update." */, 49);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -373,31 +373,31 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -405,14 +405,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSRFTRK(usrctr, update);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(_text + 368944 /* "UPDATE 0" */, 8, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 368944 /* "UPDATE 0" */, 8, update, Arg(&__i1, 1), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -423,14 +423,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZSRFTRK(usrctr, update);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(_text + 368960 /* "UPDATE 1" */, 8, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 368960 /* "UPDATE 1" */, 8, update, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369032 /* "ZZSRFKER: check EXTKER when map is not present" */, 46);
+        _TestUtil.TCASE(__text + 369032 /* "ZZSRFKER: check EXTKER when map is not present" */, 46);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -460,7 +460,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -469,13 +469,13 @@ public unsafe partial class TSpiceMain
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(_text + 369080 /* "EXTKER" */, 6, extker, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(__text + 369080 /* "EXTKER" */, 6, extker, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -485,7 +485,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369088 /* "ZZSRFKER: array size mismatch" */, 29);
+        _TestUtil.TCASE(__text + 369088 /* "ZZSRFKER: array size mismatch" */, 29);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -493,67 +493,30 @@ public unsafe partial class TSpiceMain
         //
         // Install variables in the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, 10), kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, 10), kernam, 36);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        _SpiceLib.ZZSRFKER(kernam, 36, nornam, 36, kersid, kerbid, extker, n, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
-
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
-        nkvar_value = *nkvar;
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, 10), kerbid);
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
-        nkvar_value = *nkvar;
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -562,35 +525,35 @@ public unsafe partial class TSpiceMain
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, Arg(&__i1, 10), kerbid);
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, 10), kersid);
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -599,7 +562,44 @@ public unsafe partial class TSpiceMain
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        *nkvar = nkvar_value;
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        nkvar_value = *nkvar;
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        *nkvar = nkvar_value;
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        nkvar_value = *nkvar;
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, Arg(&__i1, 10), kersid);
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        _SpiceLib.ZZSRFKER(kernam, 36, nornam, 36, kersid, kerbid, extker, n, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
+
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -609,7 +609,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369152 /* "ZZSRFKER: bad kernel variable data type" */, 39);
+        _TestUtil.TCASE(__text + 369152 /* "ZZSRFKER: bad kernel variable data type" */, 39);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -626,31 +626,31 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -659,7 +659,7 @@ public unsafe partial class TSpiceMain
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -669,7 +669,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369192 /* "ZZSRFKER: arrays too large" */, 26);
+        _TestUtil.TCASE(__text + 369192 /* "ZZSRFKER: arrays too large" */, 26);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -677,22 +677,22 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        int _last3 = nkvar_value;
-        for (*i = 1; *i <= _last3; *i += 1)
+        int __last3 = nkvar_value;
+        for (*i = 1; *i <= __last3; *i += 1)
         {
             Assign(krnam2 + (*i - 1) * 36, 36, kernam + (*i - 1) * 36, 36);
             krbid2[*i - 1] = kerbid[*i - 1];
             krsid2[*i - 1] = kersid[*i - 1];
         }
 
-        Assign(krnam2 + (nkvar_value + 1 - 1) * 36, 36, _text + 369224 /* "EXTRA 1" */, 7);
-        Assign(krnam2 + (nkvar_value + 2 - 1) * 36, 36, _text + 369232 /* "EXTRA 2" */, 7);
-        Assign(krnam2 + (nkvar_value + 3 - 1) * 36, 36, _text + 369240 /* "EXTRA 3" */, 7);
+        Assign(krnam2 + (nkvar_value + 1 - 1) * 36, 36, __text + 369224 /* "EXTRA 1" */, 7);
+        Assign(krnam2 + (nkvar_value + 2 - 1) * 36, 36, __text + 369232 /* "EXTRA 2" */, 7);
+        Assign(krnam2 + (nkvar_value + 3 - 1) * 36, 36, __text + 369240 /* "EXTRA 3" */, 7);
 
         krsid2[nkvar_value + 1 - 1] = 1;
         krsid2[nkvar_value + 1 - 1] = 2;
@@ -705,26 +705,26 @@ public unsafe partial class TSpiceMain
         //
         // Install variables in the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nkvar_value + 3), krnam2, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, Arg(&__i1, nkvar_value + 3), krnam2, 36);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, nkvar_value + 3), krbid2);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, Arg(&__i1, nkvar_value + 3), krbid2);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, nkvar_value + 3), krsid2);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, Arg(&__i1, nkvar_value + 3), krsid2);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -733,7 +733,7 @@ public unsafe partial class TSpiceMain
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369248 /* "SPICE(TOOMANYSURFACES)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 369248 /* "SPICE(TOOMANYSURFACES)" */, 22, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -743,7 +743,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369272 /* "ZZSRFKER: blank surface name" */, 28);
+        _TestUtil.TCASE(__text + 369272 /* "ZZSRFKER: blank surface name" */, 28);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -751,7 +751,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -759,34 +759,34 @@ public unsafe partial class TSpiceMain
         //
         // Install variables in the kernel pool.
         //
-        Assign(krnam2 + 999 * 36, 36, _text + 1072 /* " " */, 1);
+        Assign(krnam2 + 999 * 36, 36, __text + 1072 /* " " */, 1);
 
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -795,7 +795,7 @@ public unsafe partial class TSpiceMain
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369304 /* "SPICE(BLANKNAMEASSIGNED)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 369304 /* "SPICE(BLANKNAMEASSIGNED)" */, 24, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -811,7 +811,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369336 /* "SRFS2C: map names to codes" */, 26);
+        _TestUtil.TCASE(__text + 369336 /* "SRFS2C: map names to codes" */, 26);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -819,7 +819,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -828,79 +828,79 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last4 = *ncase;
-        for (*i = 1; *i <= _last4; *i += 1)
+        int __last4 = *ncase;
+        for (*i = 1; *i <= __last4; *i += 1)
         {
             _SpiceLib.SRFS2C(kernam + (*i - 1) * 36, 36, bodnam + (*i - 1) * 36, 36, surfid, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -912,15 +912,15 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369384 /* "SRFS2C: map integer surface and body strings to codes" */, 53);
+        _TestUtil.TCASE(__text + 369384 /* "SRFS2C: map integer surface and body strings to codes" */, 53);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last5 = *ncase;
-        for (*i = 1; *i <= _last5; *i += 1)
+        int __last5 = *ncase;
+        for (*i = 1; *i <= __last5; *i += 1)
         {
             _SpiceLib.INTSTR(&kersid[*i - 1], srfstr, 36);
             _SpiceLib.INTSTR(&kerbid[*i - 1], bodstr, 36);
@@ -929,41 +929,41 @@ public unsafe partial class TSpiceMain
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -975,12 +975,12 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369440 /* "SRFS2C: surface name not valid; body name valid" */, 47);
+        _TestUtil.TCASE(__text + 369440 /* "SRFS2C: surface name not valid; body name valid" */, 47);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        Assign(srfstr, 36, _text + 138760 /* "ZZZ" */, 3);
+        Assign(srfstr, 36, __text + 138760 /* "ZZZ" */, 3);
 
         _SpiceLib.INTSTR(&kerbid[0], bodstr, 36);
 
@@ -988,14 +988,14 @@ public unsafe partial class TSpiceMain
         found_value = *found;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1005,25 +1005,25 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369488 /* "SRFS2C: surface name valid; body name not valid" */, 47);
+        _TestUtil.TCASE(__text + 369488 /* "SRFS2C: surface name valid; body name not valid" */, 47);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        Assign(bodstr, 36, _text + 138760 /* "ZZZ" */, 3);
+        Assign(bodstr, 36, __text + 138760 /* "ZZZ" */, 3);
 
         _SpiceLib.SRFS2C(kernam, 36, bodstr, 36, surfid, found);
         found_value = *found;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1033,7 +1033,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369536 /* "SRFS2C: clear pool, make sure translations are not performed." */, 61);
+        _TestUtil.TCASE(__text + 369536 /* "SRFS2C: clear pool, make sure translations are not performed." */, 61);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1041,35 +1041,35 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        int _last6 = *ncase;
-        for (*i = 1; *i <= _last6; *i += 1)
+        int __last6 = *ncase;
+        for (*i = 1; *i <= __last6; *i += 1)
         {
             _SpiceLib.SRFS2C(kernam + (*i - 1) * 36, 36, bodnam + (*i - 1) * 36, 36, surfid, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
@@ -1080,7 +1080,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369600 /* "SRFS2C: map names to codes (change variables)" */, 45);
+        _TestUtil.TCASE(__text + 369600 /* "SRFS2C: map names to codes (change variables)" */, 45);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1089,12 +1089,12 @@ public unsafe partial class TSpiceMain
         // Create variables having reversed order of elements; also
         // negate surface IDs.
         //
-        int _last7 = nkvar_value;
-        for (*i = 1; *i <= _last7; *i += 1)
+        int __last7 = nkvar_value;
+        for (*i = 1; *i <= __last7; *i += 1)
         {
             j_value = nkvar_value + 1 - *i;
 
-            Concat(krnam2 + (j_value - 1) * 36, 36).Add(kernam + (*i - 1) * 36, 34).Add(_text + 369648 /* "ZZ" */, 2).Pad();
+            Concat(krnam2 + (j_value - 1) * 36, 36).Add(kernam + (*i - 1) * 36, 34).Add(__text + 369648 /* "ZZ" */, 2).Pad();
             krbid2[j_value - 1] = kerbid[*i - 1];
             Assign(bdnam2 + (j_value - 1) * 36, 36, bodnam + (*i - 1) * 36, 36);
             krsid2[j_value - 1] = -kersid[*i - 1];
@@ -1104,79 +1104,79 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last8 = *ncase;
-        for (*i = 1; *i <= _last8; *i += 1)
+        int __last8 = *ncase;
+        for (*i = 1; *i <= __last8; *i += 1)
         {
             _SpiceLib.SRFS2C(krnam2 + (*i - 1) * 36, 36, bdnam2 + (*i - 1) * 36, 36, surfid, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &krsid2[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &krsid2[*i - 1], Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1194,7 +1194,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369656 /* "SRFSCC: map names to codes" */, 26);
+        _TestUtil.TCASE(__text + 369656 /* "SRFSCC: map names to codes" */, 26);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1203,79 +1203,79 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last9 = *ncase;
-        for (*i = 1; *i <= _last9; *i += 1)
+        int __last9 = *ncase;
+        for (*i = 1; *i <= __last9; *i += 1)
         {
             _SpiceLib.SRFSCC(kernam + (*i - 1) * 36, 36, &kerbid[*i - 1], surfid, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1287,15 +1287,15 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369688 /* "SRFSCC: map integer surface strings to codes" */, 44);
+        _TestUtil.TCASE(__text + 369688 /* "SRFSCC: map integer surface strings to codes" */, 44);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last10 = *ncase;
-        for (*i = 1; *i <= _last10; *i += 1)
+        int __last10 = *ncase;
+        for (*i = 1; *i <= __last10; *i += 1)
         {
             _SpiceLib.INTSTR(&kersid[*i - 1], srfstr, 36);
 
@@ -1303,41 +1303,41 @@ public unsafe partial class TSpiceMain
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &kersid[*i - 1], Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1349,51 +1349,25 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369736 /* "SRFSCC: surface name not valid; body code valid" */, 47);
+        _TestUtil.TCASE(__text + 369736 /* "SRFSCC: surface name not valid; body code valid" */, 47);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        Assign(srfstr, 36, _text + 138760 /* "ZZZ" */, 3);
+        Assign(srfstr, 36, __text + 138760 /* "ZZZ" */, 3);
 
         _SpiceLib.SRFSCC(srfstr, 36, &kerbid[0], surfid, found);
         found_value = *found;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        //
-        // --- Case --------------------------------------------------------
-        //
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369784 /* "SRFSCC: surface name valid; body code not valid" */, 47);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        _SpiceLib.SRFSCC(kernam, 36, Arg(&_i1, -1), surfid, found);
-        found_value = *found;
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1403,7 +1377,33 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369832 /* "SRFSCC: clear pool, make sure translations are not performed." */, 61);
+        _TestUtil.TCASE(__text + 369784 /* "SRFSCC: surface name valid; body code not valid" */, 47);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        _SpiceLib.SRFSCC(kernam, 36, Arg(&__i1, -1), surfid, found);
+        found_value = *found;
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        //
+        // --- Case --------------------------------------------------------
+        //
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.TCASE(__text + 369832 /* "SRFSCC: clear pool, make sure translations are not performed." */, 61);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1411,35 +1411,35 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        int _last11 = *ncase;
-        for (*i = 1; *i <= _last11; *i += 1)
+        int __last11 = *ncase;
+        for (*i = 1; *i <= __last11; *i += 1)
         {
             _SpiceLib.SRFSCC(kernam + (*i - 1) * 36, 36, &kerbid[*i - 1], surfid, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
@@ -1449,31 +1449,31 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1489,54 +1489,54 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369896 /* "SRFC2S: map codes to names" */, 26);
+        _TestUtil.TCASE(__text + 369896 /* "SRFC2S: map codes to names" */, 26);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last12 = *ncase;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = *ncase;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             _SpiceLib.SRFC2S(&kersid[*i - 1], &kerbid[*i - 1], srfstr, 36, isname);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 369928 /* "ISNAME #" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 369928 /* "ISNAME #" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, isname, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, isname, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, kernam + (*i - 1) * 36, 36, ok);
+                _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, kernam + (*i - 1) * 36, 36, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1548,7 +1548,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 369960 /* "SRFCSS: surface code valid; body code not valid" */, 47);
+        _TestUtil.TCASE(__text + 369960 /* "SRFCSS: surface code valid; body code not valid" */, 47);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1558,32 +1558,32 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SRFC2S(&kersid[0], bodyid, srfstr, 36, isname);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(label, 80, isname, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(label, 80, isname, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         _SpiceLib.INTSTR(&kersid[0], expstr, 36);
 
-        Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-        _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+        Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+        _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, expstr, 36, ok);
+        _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, expstr, 36, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1593,7 +1593,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370008 /* "SRFC2S: map names to codes (change variables)" */, 45);
+        _TestUtil.TCASE(__text + 370008 /* "SRFC2S: map names to codes (change variables)" */, 45);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1602,12 +1602,12 @@ public unsafe partial class TSpiceMain
         // Create variables having reversed order of elements; also
         // negate surface IDs.
         //
-        int _last13 = nkvar_value;
-        for (*i = 1; *i <= _last13; *i += 1)
+        int __last13 = nkvar_value;
+        for (*i = 1; *i <= __last13; *i += 1)
         {
             j_value = nkvar_value + 1 - *i;
 
-            Concat(krnam2 + (j_value - 1) * 36, 36).Add(kernam + (*i - 1) * 36, 34).Add(_text + 369648 /* "ZZ" */, 2).Pad();
+            Concat(krnam2 + (j_value - 1) * 36, 36).Add(kernam + (*i - 1) * 36, 34).Add(__text + 369648 /* "ZZ" */, 2).Pad();
             krbid2[j_value - 1] = kerbid[*i - 1];
             Assign(bdnam2 + (j_value - 1) * 36, 36, bodnam + (*i - 1) * 36, 36);
             krsid2[j_value - 1] = -kersid[*i - 1];
@@ -1617,76 +1617,76 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        int _last14 = *ncase;
-        for (*i = 1; *i <= _last14; *i += 1)
+        int __last14 = *ncase;
+        for (*i = 1; *i <= __last14; *i += 1)
         {
             _SpiceLib.SRFC2S(&krsid2[*i - 1], &krbid2[*i - 1], srfstr, 36, isname);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 369928 /* "ISNAME #" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 369928 /* "ISNAME #" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, isname, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, isname, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, krnam2 + (*i - 1) * 36, 36, ok);
+                _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, krnam2 + (*i - 1) * 36, 36, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1704,7 +1704,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370056 /* "SRFCSS: map codes to names" */, 26);
+        _TestUtil.TCASE(__text + 370056 /* "SRFCSS: map codes to names" */, 26);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1713,78 +1713,78 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last15 = *ncase;
-        for (*i = 1; *i <= _last15; *i += 1)
+        int __last15 = *ncase;
+        for (*i = 1; *i <= __last15; *i += 1)
         {
             _SpiceLib.SRFCSS(&kersid[*i - 1], bodnam + (*i - 1) * 36, 36, srfstr, 36, isname);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 369928 /* "ISNAME #" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 369928 /* "ISNAME #" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, isname, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, isname, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, kernam + (*i - 1) * 36, 36, ok);
+                _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, kernam + (*i - 1) * 36, 36, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1796,56 +1796,56 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370088 /* "SRFCSS: map codes to names using body strings" */, 45);
+        _TestUtil.TCASE(__text + 370088 /* "SRFCSS: map codes to names using body strings" */, 45);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *ncase = nkvar_value;
 
-        int _last16 = *ncase;
-        for (*i = 1; *i <= _last16; *i += 1)
+        int __last16 = *ncase;
+        for (*i = 1; *i <= __last16; *i += 1)
         {
             _SpiceLib.INTSTR(&kerbid[*i - 1], bodstr, 36);
 
             _SpiceLib.SRFCSS(&kersid[*i - 1], bodstr, 36, srfstr, 36, isname);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 369928 /* "ISNAME #" */, 8);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 369928 /* "ISNAME #" */, 8);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, isname, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, isname, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, kernam + (*i - 1) * 36, 36, ok);
+                _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, kernam + (*i - 1) * 36, 36, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1857,42 +1857,42 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370136 /* "SRFCSS: surface code valid; body string not valid" */, 49);
+        _TestUtil.TCASE(__text + 370136 /* "SRFCSS: surface code valid; body string not valid" */, 49);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        Assign(bodstr, 36, _text + 138760 /* "ZZZ" */, 3);
+        Assign(bodstr, 36, __text + 138760 /* "ZZZ" */, 3);
 
         _SpiceLib.SRFCSS(&kersid[0], bodstr, 36, srfstr, 36, isname);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSL(label, 80, isname, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(label, 80, isname, Arg(&__i1, 0), ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         _SpiceLib.INTSTR(&kersid[0], expstr, 36);
 
-        Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-        _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+        Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+        _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, expstr, 36, ok);
+        _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, expstr, 36, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1908,7 +1908,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370192 /* "Check mapping of alias surface names to codes" */, 45);
+        _TestUtil.TCASE(__text + 370192 /* "Check mapping of alias surface names to codes" */, 45);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -1917,8 +1917,8 @@ public unsafe partial class TSpiceMain
         // Create a mapping such that, for each surface ID and body,
         // there are three names.
         //
-        int _last17 = nkvar_value;
-        for (*i = 1; *i <= _last17; *i += 3)
+        int __last17 = nkvar_value;
+        for (*i = 1; *i <= __last17; *i += 3)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -1926,19 +1926,19 @@ public unsafe partial class TSpiceMain
 
                 Assign(krnam2 + (*k - 1) * 36, 36, kernam + (*k - 1) * 36, 36);
 
-                _SpiceLib.REPMC(krnam2 + (*k - 1) * 36, 36, _text + 370240 /* "name" */, 4, _text + 370248 /* "name #" */, 6, krnam2 + (*k - 1) * 36, 36);
+                _SpiceLib.REPMC(krnam2 + (*k - 1) * 36, 36, __text + 370240 /* "name" */, 4, __text + 370248 /* "name #" */, 6, krnam2 + (*k - 1) * 36, 36);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
                 *j = j_value;
-                _SpiceLib.REPMI(krnam2 + (*k - 1) * 36, 36, _text + 1000 /* "#" */, 1, j, krnam2 + (*k - 1) * 36, 36);
+                _SpiceLib.REPMI(krnam2 + (*k - 1) * 36, 36, __text + 1000 /* "#" */, 1, j, krnam2 + (*k - 1) * 36, 36);
                 j_value = *j;
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -1953,77 +1953,77 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        int _last19 = nkvar_value;
-        for (*i = 1; *i <= _last19; *i += 1)
+        int __last19 = nkvar_value;
+        for (*i = 1; *i <= __last19; *i += 1)
         {
             _SpiceLib.ZZSRFN2C(krnam2 + (*i - 1) * 36, 36, &krbid2[*i - 1], surfid, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &krsid2[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &krsid2[*i - 1], Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -2035,7 +2035,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370256 /* "Check mapping of codes to aliased surface names" */, 47);
+        _TestUtil.TCASE(__text + 370256 /* "Check mapping of codes to aliased surface names" */, 47);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -2046,41 +2046,41 @@ public unsafe partial class TSpiceMain
         // Make sure the highest-priority name is selected.
         //
 
-        int _last20 = nkvar_value;
-        for (*i = 1; *i <= _last20; *i += 3)
+        int __last20 = nkvar_value;
+        for (*i = 1; *i <= __last20; *i += 3)
         {
             _SpiceLib.ZZSRFC2N(&krsid2[*i - 1], &krbid2[*i - 1], srfstr, 36, found);
             found_value = *found;
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
-            Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-            _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+            Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+            _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             *j = j_value;
             *nkvar = nkvar_value;
-            _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
             j_value = *j;
             nkvar_value = *nkvar;
             found_value = *found;
 
             if (found_value != 0)
             {
-                Assign(label, 80, _text + 370304 /* "Surf string #" */, 13);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 370304 /* "Surf string #" */, 13);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -2090,7 +2090,7 @@ public unsafe partial class TSpiceMain
                 //
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, krnam2 + (*i + 2 - 1) * 36, 36, ok);
+                _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, krnam2 + (*i + 2 - 1) * 36, 36, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -2102,7 +2102,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370320 /* "Check masking of surface names associated with multiple codes when mapping names to codes" */, 89);
+        _TestUtil.TCASE(__text + 370320 /* "Check masking of surface names associated with multiple codes when mapping names to codes" */, 89);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -2111,8 +2111,8 @@ public unsafe partial class TSpiceMain
         // Create a mapping such that, for each surface name and body,
         // there are three surface IDs.
         //
-        int _last21 = nkvar_value;
-        for (*i = 1; *i <= _last21; *i += 3)
+        int __last21 = nkvar_value;
+        for (*i = 1; *i <= __last21; *i += 3)
         {
             for (j_value = 1; j_value <= 3; j_value += 1)
             {
@@ -2129,37 +2129,37 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(__text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(__text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(__text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
 
-        int _last23 = nkvar_value;
-        for (*i = 1; *i <= _last23; *i += 3)
+        int __last23 = nkvar_value;
+        for (*i = 1; *i <= __last23; *i += 3)
         {
             //
             // The mapping in this direction need be performed for
@@ -2173,34 +2173,34 @@ public unsafe partial class TSpiceMain
                 found_value = *found;
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
-                Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 if (found_value != 0)
                 {
-                    Assign(label, 80, _text + 369368 /* "Surf ID #" */, 9);
-                    _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                    Assign(label, 80, __text + 369368 /* "Surf ID #" */, 9);
+                    _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                     *j = j_value;
                     *nkvar = nkvar_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     j_value = *j;
                     nkvar_value = *nkvar;
                     found_value = *found;
@@ -2210,7 +2210,7 @@ public unsafe partial class TSpiceMain
                     //
                     *j = j_value;
                     *nkvar = nkvar_value;
-                    _TestUtil.CHCKSI(label, 80, surfid, _text + 1192 /* "=" */, 1, &krsid2[*i + 2 - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(label, 80, surfid, __text + 1192 /* "=" */, 1, &krsid2[*i + 2 - 1], Arg(&__i1, 0), ok);
                     j_value = *j;
                     nkvar_value = *nkvar;
                     found_value = *found;
@@ -2223,7 +2223,7 @@ public unsafe partial class TSpiceMain
         //
         *j = j_value;
         *nkvar = nkvar_value;
-        _TestUtil.TCASE(_text + 370416 /* "Check masking of surface names associated with multiple codes when mapping codes to names" */, 89);
+        _TestUtil.TCASE(__text + 370416 /* "Check masking of surface names associated with multiple codes when mapping codes to names" */, 89);
         j_value = *j;
         nkvar_value = *nkvar;
         found_value = *found;
@@ -2232,8 +2232,8 @@ public unsafe partial class TSpiceMain
         // Use the mapping defined in the previous test case.
         //
 
-        int _last25 = nkvar_value;
-        for (*i = 1; *i <= _last25; *i += 3)
+        int __last25 = nkvar_value;
+        for (*i = 1; *i <= __last25; *i += 3)
         {
             //
             // The mapping in this direction can be performed for
@@ -2247,23 +2247,23 @@ public unsafe partial class TSpiceMain
                 found_value = *found;
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
-                Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 0), ok);
+                _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 0), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
@@ -2277,41 +2277,41 @@ public unsafe partial class TSpiceMain
                 found_value = *found;
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
-                Assign(label, 80, _text + 136792 /* "FOUND #" */, 7);
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, k, label, 80);
+                Assign(label, 80, __text + 136792 /* "FOUND #" */, 7);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, k, label, 80);
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 *j = j_value;
                 *nkvar = nkvar_value;
-                _TestUtil.CHCKSL(label, 80, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(label, 80, found, Arg(&__i1, 1), ok);
                 j_value = *j;
                 nkvar_value = *nkvar;
                 found_value = *found;
 
                 if (found_value != 0)
                 {
-                    Assign(label, 80, _text + 369944 /* "Surf name #" */, 11);
-                    _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, k, label, 80);
+                    Assign(label, 80, __text + 369944 /* "Surf name #" */, 11);
+                    _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, k, label, 80);
                     *j = j_value;
                     *nkvar = nkvar_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     j_value = *j;
                     nkvar_value = *nkvar;
                     found_value = *found;
 
                     *j = j_value;
                     *nkvar = nkvar_value;
-                    _TestUtil.CHCKSC(label, 80, srfstr, 36, _text + 1192 /* "=" */, 1, krnam2 + (*k - 1) * 36, 36, ok);
+                    _TestUtil.CHCKSC(label, 80, srfstr, 36, __text + 1192 /* "=" */, 1, krnam2 + (*k - 1) * 36, 36, ok);
                     j_value = *j;
                     nkvar_value = *nkvar;
                     found_value = *found;

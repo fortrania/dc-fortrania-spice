@@ -148,7 +148,7 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ovrstp = 19;
         const int nmeta = 17;
         const int mxmeta = 17;
@@ -168,16 +168,16 @@ public unsafe partial class TSpiceMain
         const int npkt = 12;
         const int nrsv = 14;
         const int pktsz = 15;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[104];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[104];
+            __locals = __onStack;
         }
-        double* dc = (double*)_locals;
-        double* descr = (double*)(_locals + 16);
+        double* dc = (double*)__locals;
+        double* descr = (double*)(__locals + 16);
         double value1 = 0;
-        int* cases = (int*)(_locals + 64);
+        int* cases = (int*)(__locals + 64);
         int dafadd = 0;
         int handl1 = 0;
         int handl2 = 0;
@@ -185,21 +185,21 @@ public unsafe partial class TSpiceMain
         int handl4 = 0;
         int handl5 = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 76);
+        int* ic = (int*)(__locals + 76);
         int value = 0;
         int found = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
+        double __d1 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 325648 /* "F_SGMETA" */, 8);
+        _TestUtil.TOPEN(__text + 325648 /* "F_SGMETA" */, 8);
 
-        _TestUtil.TCASE(_text + 325664 /* "Generic segment test DAF file creation" */, 38);
+        _TestUtil.TCASE(__text + 325664 /* "Generic segment test DAF file creation" */, 38);
 
         //
         // Create the first test DAF file.
@@ -214,20 +214,20 @@ public unsafe partial class TSpiceMain
         // The first file will contain the segments we'll use to test
         // the undersized meta data case, and the two nominal cases.
         //
-        _SGCTDF_core(_text + 325704 /* "sample1a.daf" */, 12, Arg(&_i1, 2), Arg(&_i2, 6), &value1, cases, Arg(&_i3, 3), &handl1);
+        _SGCTDF_core(__text + 325704 /* "sample1a.daf" */, 12, Arg(&__i1, 2), Arg(&__i2, 6), &value1, cases, Arg(&__i3, 3), &handl1);
 
         //
         // The second file will contain one segment of size 17.  We will
         // use it to verify that the meta data sequence SGMETA is extracting
         // is correct.
         //
-        _SGCTDF_core(_text + 325720 /* "sample2a.daf" */, 12, Arg(&_i1, 2), Arg(&_i2, 6), &value1, Arg(&_i3, 17), Arg(&_i4, 1), &handl2);
+        _SGCTDF_core(__text + 325720 /* "sample2a.daf" */, 12, Arg(&__i1, 2), Arg(&__i2, 6), &value1, Arg(&__i3, 17), Arg(&__i4, 1), &handl2);
 
         //
         // The third file will be used to check the alignment in the
         // case where the number of meta data items exceeds MXMETA.
         //
-        _SGCTDF_core(_text + 325736 /* "sample3a.daf" */, 12, Arg(&_i1, 2), Arg(&_i2, 6), &value1, Arg(&_i3, ovrstp), Arg(&_i4, 1), &handl3);
+        _SGCTDF_core(__text + 325736 /* "sample3a.daf" */, 12, Arg(&__i1, 2), Arg(&__i2, 6), &value1, Arg(&__i3, ovrstp), Arg(&__i4, 1), &handl3);
 
         //
         // This fourth and fifth file will be used to exercise the odd and
@@ -236,13 +236,13 @@ public unsafe partial class TSpiceMain
         cases[0] = 17;
         cases[1] = 17;
 
-        _SGCTDF_core(_text + 325752 /* "sample4a.daf" */, 12, Arg(&_i1, 2), Arg(&_i2, 5), &value1, cases, Arg(&_i3, 2), &handl4);
-        _SGCTDF_core(_text + 325768 /* "sample5a.daf" */, 12, Arg(&_i1, 2), Arg(&_i2, 6), &value1, cases, Arg(&_i3, 2), &handl5);
+        _SGCTDF_core(__text + 325752 /* "sample4a.daf" */, 12, Arg(&__i1, 2), Arg(&__i2, 5), &value1, cases, Arg(&__i3, 2), &handl4);
+        _SGCTDF_core(__text + 325768 /* "sample5a.daf" */, 12, Arg(&__i1, 2), Arg(&__i2, 6), &value1, cases, Arg(&__i3, 2), &handl5);
 
         //
         // No exceptions should be signaled. Check to make certain.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Test Case:
@@ -251,17 +251,17 @@ public unsafe partial class TSpiceMain
         //    meta data standards MNMETA, investigate SGMETA's capabilities
         //    for signaling this error.
         //
-        _TestUtil.TCASE(_text + 325784 /* "Check insufficient meta data error" */, 34);
+        _TestUtil.TCASE(__text + 325784 /* "Check insufficient meta data error" */, 34);
 
         _SpiceLib.DAFBFS(&handl1);
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SGMETA(&handl1, descr, Arg(&_i1, nmeta), &value);
+        _SpiceLib.SGMETA(&handl1, descr, Arg(&__i1, nmeta), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 325824 /* "SPICE(INVALIDMETADATA)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 325824 /* "SPICE(INVALIDMETADATA)" */, 22, ok);
 
         //
         // Test Case:
@@ -269,16 +269,16 @@ public unsafe partial class TSpiceMain
         //    Now force the unbuffered error where the requested meta data
         //    is out of scope, first the negative mnemonic.
         //
-        _TestUtil.TCASE(_text + 325848 /* "Unbuffered, non-positive mnemonic request" */, 41);
+        _TestUtil.TCASE(__text + 325848 /* "Unbuffered, non-positive mnemonic request" */, 41);
 
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SGMETA(&handl1, descr, Arg(&_i1, 0), &value);
+        _SpiceLib.SGMETA(&handl1, descr, Arg(&__i1, 0), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
 
         //
         // Test Case:
@@ -289,19 +289,19 @@ public unsafe partial class TSpiceMain
         // First we need to make certain we end up with the unbuffered
         // case again.  To force this, request data from another segment.
         //
-        _TestUtil.TCASE(_text + 325920 /* "Unbuffered, in excess of MXMETA mnemonic request" */, 48);
+        _TestUtil.TCASE(__text + 325920 /* "Unbuffered, in excess of MXMETA mnemonic request" */, 48);
 
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SGMETA(&handl1, descr, Arg(&_i1, nmeta), &value);
+        _SpiceLib.SGMETA(&handl1, descr, Arg(&__i1, nmeta), &value);
 
         //
         // Make certain an exception has not been signaled.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Now seek back, re-extract the descriptor.
@@ -309,9 +309,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DAFFPA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _SpiceLib.SGMETA(&handl1, descr, Arg(&_i1, (mxmeta + 1)), &value);
+        _SpiceLib.SGMETA(&handl1, descr, Arg(&__i1, (mxmeta + 1)), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
 
         //
         // Test Case:
@@ -319,22 +319,22 @@ public unsafe partial class TSpiceMain
         //    Now we want to repeat the tests for the buffered case.
         //    First buffered, non-positive mnemonics.
         //
-        _TestUtil.TCASE(_text + 325976 /* "Buffered, non-positive mnemonic request" */, 39);
+        _TestUtil.TCASE(__text + 325976 /* "Buffered, non-positive mnemonic request" */, 39);
 
-        _SpiceLib.SGMETA(&handl1, descr, Arg(&_i1, 0), &value);
+        _SpiceLib.SGMETA(&handl1, descr, Arg(&__i1, 0), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
 
         //
         // Test Case:
         //
         //    And the mnemonics in excess of MXMETA.
         //
-        _TestUtil.TCASE(_text + 326016 /* "Buffered, in excess of MXMETA mnemonic request" */, 46);
+        _TestUtil.TCASE(__text + 326016 /* "Buffered, in excess of MXMETA mnemonic request" */, 46);
 
-        _SpiceLib.SGMETA(&handl1, descr, Arg(&_i1, (mxmeta + 1)), &value);
+        _SpiceLib.SGMETA(&handl1, descr, Arg(&__i1, (mxmeta + 1)), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 325896 /* "SPICE(UNKNOWNMETAITEM)" */, 22, ok);
 
         //
         // Test Case:
@@ -342,37 +342,37 @@ public unsafe partial class TSpiceMain
         //    Now we need to verify that SGMETA is extracting the proper
         //    information from the file.
         //
-        _TestUtil.TCASE(_text + 326064 /* "Nominal meta data sequence alignment test" */, 41);
+        _TestUtil.TCASE(__text + 326064 /* "Nominal meta data sequence alignment test" */, 41);
 
         _SpiceLib.DAFBFS(&handl2);
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
-        _SpiceLib.DAFUS(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the first meta data item, CONBAS.  It should return the
         // start address of the segment, since a value of 1 was placed
         // into the array.
         //
-        _SpiceLib.SGMETA(&handl2, descr, Arg(&_i1, conbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326112 /* "CONBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &ic[4], Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl2, descr, Arg(&__i1, conbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326112 /* "CONBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &ic[4], Arg(&__i1, 0), ok);
 
         //
         // Now check the last meta data item before NMETA.
         //
-        _SpiceLib.SGMETA(&handl2, descr, Arg(&_i1, pktoff), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326120 /* "PKTOFF" */, 6, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl2, descr, Arg(&__i1, pktoff), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326120 /* "PKTOFF" */, 6, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Finally check NMETA.
         //
-        _SpiceLib.SGMETA(&handl2, descr, Arg(&_i1, nmeta), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326128 /* "NMETA" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, 17), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl2, descr, Arg(&__i1, nmeta), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326128 /* "NMETA" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, 17), Arg(&__i2, 0), ok);
 
         //
         // Test Case:
@@ -381,12 +381,12 @@ public unsafe partial class TSpiceMain
         //    meta data items exceeds MXMETA.  We want to be certain that
         //    SGMETA is capable of reading the meta data it is aware of.
         //
-        _TestUtil.TCASE(_text + 326136 /* "Extra meta data sequence alignment" */, 34);
+        _TestUtil.TCASE(__text + 326136 /* "Extra meta data sequence alignment" */, 34);
 
         _SpiceLib.DAFBFS(&handl3);
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
-        _SpiceLib.DAFUS(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
 
         //
         // Zero out the extra meta data components of which we are unaware.
@@ -402,12 +402,12 @@ public unsafe partial class TSpiceMain
         //
         //
         //
-        int _last1 = (ic[5] - 1);
-        for (i = (ic[4] + mxmeta - 1); i <= _last1; i += 1)
+        int __last1 = (ic[5] - 1);
+        for (i = (ic[4] + mxmeta - 1); i <= __last1; i += 1)
         {
-            _SpiceLib.DAFWDA(&handl3, &i, &i, Arg(&_d1, 0.0));
+            _SpiceLib.DAFWDA(&handl3, &i, &i, Arg(&__d1, 0.0));
         }
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check the first meta data item, CONBAS.  It should return the
@@ -415,23 +415,23 @@ public unsafe partial class TSpiceMain
         // into the array.
         //
 
-        _SpiceLib.SGMETA(&handl3, descr, Arg(&_i1, conbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326112 /* "CONBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &ic[4], Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl3, descr, Arg(&__i1, conbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326112 /* "CONBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &ic[4], Arg(&__i1, 0), ok);
 
         //
         // Now check the last meta data item before NMETA.
         //
-        _SpiceLib.SGMETA(&handl3, descr, Arg(&_i1, pktoff), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326120 /* "PKTOFF" */, 6, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl3, descr, Arg(&__i1, pktoff), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326120 /* "PKTOFF" */, 6, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Finally check NMETA.
         //
-        _SpiceLib.SGMETA(&handl3, descr, Arg(&_i1, nmeta), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326128 /* "NMETA" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, mxmeta), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl3, descr, Arg(&__i1, nmeta), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326128 /* "NMETA" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, mxmeta), Arg(&__i2, 0), ok);
 
         //
         // Test Case:
@@ -439,16 +439,16 @@ public unsafe partial class TSpiceMain
         //    Check to see whether the segment address decomposition code
         //    works properly for the unbuffered, even case.
         //
-        _TestUtil.TCASE(_text + 326176 /* "Unbuffered even NI, segment address decomposition" */, 49);
+        _TestUtil.TCASE(__text + 326176 /* "Unbuffered even NI, segment address decomposition" */, 49);
 
         _SpiceLib.DAFBFS(&handl5);
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _SpiceLib.SGMETA(&handl5, descr, Arg(&_i1, nmeta), &value);
+        _SpiceLib.SGMETA(&handl5, descr, Arg(&__i1, nmeta), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326128 /* "NMETA" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, mxmeta), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326128 /* "NMETA" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, mxmeta), Arg(&__i2, 0), ok);
 
         //
         // Test Case:
@@ -456,31 +456,31 @@ public unsafe partial class TSpiceMain
         //    Now check the buffered segment address decomposition code
         //    for the even case.
         //
-        _TestUtil.TCASE(_text + 326232 /* "Buffered even NI, segment address decomposition" */, 47);
+        _TestUtil.TCASE(__text + 326232 /* "Buffered even NI, segment address decomposition" */, 47);
 
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _SpiceLib.SGMETA(&handl5, descr, Arg(&_i1, nmeta), &value);
+        _SpiceLib.SGMETA(&handl5, descr, Arg(&__i1, nmeta), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326128 /* "NMETA" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, mxmeta), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326128 /* "NMETA" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, mxmeta), Arg(&__i2, 0), ok);
 
         //
         // Test Case:
         //
         //    Check the unbuffered odd segment address decomposition code.
         //
-        _TestUtil.TCASE(_text + 326280 /* "Unbuffered odd, segment address decomposition" */, 45);
+        _TestUtil.TCASE(__text + 326280 /* "Unbuffered odd, segment address decomposition" */, 45);
 
         _SpiceLib.DAFBFS(&handl4);
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, nmeta), &value);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, nmeta), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326128 /* "NMETA" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, mxmeta), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326128 /* "NMETA" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, mxmeta), Arg(&__i2, 0), ok);
 
         //
         // Test Case:
@@ -490,112 +490,112 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DAFFNA(&found);
         _SpiceLib.DAFGS(descr);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, nmeta), &value);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, nmeta), &value);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326128 /* "NMETA" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, mxmeta), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326128 /* "NMETA" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, mxmeta), Arg(&__i2, 0), ok);
 
-        _SpiceLib.DAFUS(descr, Arg(&_i1, 2), Arg(&_i2, 6), dc, ic);
+        _SpiceLib.DAFUS(descr, Arg(&__i1, 2), Arg(&__i2, 6), dc, ic);
         dafadd = ic[3];
 
         //
         // Now check each of the meta data entries for correctness.
         //
-        _TestUtil.TCASE(_text + 326328 /* "CONBAS - value check" */, 20);
+        _TestUtil.TCASE(__text + 326328 /* "CONBAS - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, conbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326112 /* "CONBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &dafadd, Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, conbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326112 /* "CONBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &dafadd, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 326352 /* "REFBAS - value check" */, 20);
+        _TestUtil.TCASE(__text + 326352 /* "REFBAS - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, refbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326376 /* "REFBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &dafadd, Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, refbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326376 /* "REFBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &dafadd, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 326384 /* "RDRBAS - value check" */, 20);
+        _TestUtil.TCASE(__text + 326384 /* "RDRBAS - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, rdrbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326408 /* "RDRBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &dafadd, Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, rdrbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326408 /* "RDRBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &dafadd, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 326416 /* "PDRBAS - value check" */, 20);
+        _TestUtil.TCASE(__text + 326416 /* "PDRBAS - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, pdrbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326440 /* "PDRBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &dafadd, Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, pdrbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326440 /* "PDRBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &dafadd, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 326448 /* "PKTBAS - value check" */, 20);
+        _TestUtil.TCASE(__text + 326448 /* "PKTBAS - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, pktbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326472 /* "PKTBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &dafadd, Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, pktbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326472 /* "PKTBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &dafadd, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 326480 /* "RSVBAS - value check" */, 20);
+        _TestUtil.TCASE(__text + 326480 /* "RSVBAS - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, rsvbas), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326504 /* "RSVBAS" */, 6, &value, _text + 1192 /* "=" */, 1, &dafadd, Arg(&_i1, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, rsvbas), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326504 /* "RSVBAS" */, 6, &value, __text + 1192 /* "=" */, 1, &dafadd, Arg(&__i1, 0), ok);
 
-        _TestUtil.TCASE(_text + 326512 /* "NCON - value check" */, 18);
+        _TestUtil.TCASE(__text + 326512 /* "NCON - value check" */, 18);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, ncon), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326536 /* "NCON" */, 4, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, ncon), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326536 /* "NCON" */, 4, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326544 /* "NRDR - value check" */, 18);
+        _TestUtil.TCASE(__text + 326544 /* "NRDR - value check" */, 18);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, nrdr), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326568 /* "NRDR" */, 4, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, nrdr), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326568 /* "NRDR" */, 4, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326576 /* "RDRTYP - value check" */, 20);
+        _TestUtil.TCASE(__text + 326576 /* "RDRTYP - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, rdrtyp), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326600 /* "RDRTYP" */, 6, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, rdrtyp), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326600 /* "RDRTYP" */, 6, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326608 /* "NREF - value check" */, 18);
+        _TestUtil.TCASE(__text + 326608 /* "NREF - value check" */, 18);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, nref), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326632 /* "NREF" */, 4, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, nref), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326632 /* "NREF" */, 4, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326640 /* "NPDR - value check" */, 18);
+        _TestUtil.TCASE(__text + 326640 /* "NPDR - value check" */, 18);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, npdr), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326664 /* "NPDR" */, 4, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, npdr), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326664 /* "NPDR" */, 4, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326672 /* "PDRTYP - value check" */, 20);
+        _TestUtil.TCASE(__text + 326672 /* "PDRTYP - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, pdrtyp), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326696 /* "PDRTYP" */, 6, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, pdrtyp), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326696 /* "PDRTYP" */, 6, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326704 /* "NPKT - value check" */, 18);
+        _TestUtil.TCASE(__text + 326704 /* "NPKT - value check" */, 18);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, npkt), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326728 /* "NPKT" */, 4, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, npkt), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326728 /* "NPKT" */, 4, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326736 /* "NRSV - value check" */, 18);
+        _TestUtil.TCASE(__text + 326736 /* "NRSV - value check" */, 18);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, nrsv), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326760 /* "NRSV" */, 4, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, nrsv), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326760 /* "NRSV" */, 4, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326768 /* "PKTSZ - value check" */, 19);
+        _TestUtil.TCASE(__text + 326768 /* "PKTSZ - value check" */, 19);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, pktsz), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326792 /* "PKTSZ" */, 5, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, pktsz), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326792 /* "PKTSZ" */, 5, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
-        _TestUtil.TCASE(_text + 326800 /* "PKTOFF - value check" */, 20);
+        _TestUtil.TCASE(__text + 326800 /* "PKTOFF - value check" */, 20);
 
-        _SpiceLib.SGMETA(&handl4, descr, Arg(&_i1, pktoff), &value);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 326120 /* "PKTOFF" */, 6, &value, _text + 1192 /* "=" */, 1, Arg(&_i1, (int)value1), Arg(&_i2, 0), ok);
+        _SpiceLib.SGMETA(&handl4, descr, Arg(&__i1, pktoff), &value);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 326120 /* "PKTOFF" */, 6, &value, __text + 1192 /* "=" */, 1, Arg(&__i1, (int)value1), Arg(&__i2, 0), ok);
 
         //
         // Close out the test family.
@@ -605,11 +605,11 @@ public unsafe partial class TSpiceMain
         //
         // Destroy the sample files.
         //
-        _TestUtil.KILFIL(_text + 325704 /* "sample1a.daf" */, 12);
-        _TestUtil.KILFIL(_text + 325720 /* "sample2a.daf" */, 12);
-        _TestUtil.KILFIL(_text + 325736 /* "sample3a.daf" */, 12);
-        _TestUtil.KILFIL(_text + 325752 /* "sample4a.daf" */, 12);
-        _TestUtil.KILFIL(_text + 325768 /* "sample5a.daf" */, 12);
+        _TestUtil.KILFIL(__text + 325704 /* "sample1a.daf" */, 12);
+        _TestUtil.KILFIL(__text + 325720 /* "sample2a.daf" */, 12);
+        _TestUtil.KILFIL(__text + 325736 /* "sample3a.daf" */, 12);
+        _TestUtil.KILFIL(__text + 325752 /* "sample4a.daf" */, 12);
+        _TestUtil.KILFIL(__text + 325768 /* "sample5a.daf" */, 12);
 
         return;
     }
@@ -618,14 +618,14 @@ public unsafe partial class TSpiceMain
     private void _F_SGMETA_scoped(int* ok)
     {
         // F_SGMETA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SGMETA_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

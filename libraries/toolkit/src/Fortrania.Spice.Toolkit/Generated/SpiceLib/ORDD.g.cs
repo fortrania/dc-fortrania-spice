@@ -227,9 +227,9 @@ public unsafe partial class SpiceLib
         // SPICELIB functions
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int ordd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard error handling:
@@ -241,15 +241,15 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 86600 /* "ORDD" */, 4);
+            CHKIN(__text + 86600 /* "ORDD" */, 4);
         }
 
         //
         // Given the structure of sets, there's not much to do.
         //
-        ordd = BSRCHD(item, Arg(&_i1, CARDD(set)), &set[6]);
+        ordd = BSRCHD(item, Arg(&__i1, CARDD(set)), &set[6]);
 
-        CHKOUT(_text + 86600 /* "ORDD" */, 4);
+        CHKOUT(__text + 86600 /* "ORDD" */, 4);
         return ordd;
     }
 }

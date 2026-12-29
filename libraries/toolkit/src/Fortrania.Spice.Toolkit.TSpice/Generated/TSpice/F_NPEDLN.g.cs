@@ -33,12 +33,12 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_NPEDLN()
     {
-        byte* _state = _stateMemory.Allocate(216);
-        double* smpa = (double*)(_state + 0);
-        double* smpb = (double*)(_state + 24);
-        double* smpc = (double*)(_state + 48);
-        double* smppt = (double*)(_state + 144);
-        double* smpdir = (double*)(_state + 72);
+        byte* __state = _stateMemory.Allocate(216);
+        double* smpa = (double*)(__state + 0);
+        double* smpb = (double*)(__state + 24);
+        double* smpc = (double*)(__state + 48);
+        double* smppt = (double*)(__state + 144);
+        double* smpdir = (double*)(__state + 72);
         smpa[0] = 10.0;
         smpb[0] = 200.0;
         smpc[0] = 3000.0;
@@ -58,8 +58,8 @@ public unsafe partial class TSpiceMain
         smppt[8] = 1.0;
         smpdir[7] = -2.0;
         smpdir[8] = -1.0;
-        _state_F_NPEDLN = _state;
-        return _state;
+        _state_F_NPEDLN = __state;
+        return __state;
     }
 
     // $Procedure F_NPEDLN ( NPEDLN tests )
@@ -218,47 +218,47 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nsimpl = 3;
         const int nrandm = 5000;
         const double tight = 1E-14;
-        byte* _state = _state_F_NPEDLN;
-        if (_state == null)
+        byte* __state = _state_F_NPEDLN;
+        if (__state == null)
         {
-            _state = _load_F_NPEDLN();
+            __state = _load_F_NPEDLN();
         }
-        double* smpa = (double*)(_state + 0);
-        double* smpb = (double*)(_state + 24);
-        double* smpc = (double*)(_state + 48);
-        double* smpdir = (double*)(_state + 72);
-        double* smppt = (double*)(_state + 144);
-        byte* _locals = _region.Start + 1024;
+        double* smpa = (double*)(__state + 0);
+        double* smpb = (double*)(__state + 24);
+        double* smpc = (double*)(__state + 48);
+        double* smpdir = (double*)(__state + 72);
+        double* smppt = (double*)(__state + 144);
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[520];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[520];
+            __locals = __onStack;
         }
-        byte* title = _locals + 120;
+        byte* title = __locals + 120;
         double a = 0;
         double b = 0;
         double c = 0;
         double dist = 0;
-        double* linedr = (double*)_locals;
-        double* linept = (double*)(_locals + 24);
-        double* negdir = (double*)(_locals + 48);
-        double* pnear = (double*)(_locals + 72);
+        double* linedr = (double*)__locals;
+        double* linept = (double*)(__locals + 24);
+        double* negdir = (double*)(__locals + 48);
+        double* pnear = (double*)(__locals + 72);
         double sfactr = 0;
-        double* xpt = (double*)(_locals + 96);
+        double* xpt = (double*)(__locals + 96);
         int i = 0;
         int seed = 0;
         int found = 0;
         int found2 = 0;
         int orthog = 0;
         int valpt = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // In this test family, we encapsulate some of the geometric
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 260120 /* "F_NPEDLN" */, 8);
+        _TestUtil.TOPEN(__text + 260120 /* "F_NPEDLN" */, 8);
 
         //
         // Run some simple tests where the correct results can be
@@ -303,13 +303,13 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 400, _text + 260136 /* "NPEDLN simple case #" */, 20);
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
+            Assign(title, 400, __text + 260136 /* "NPEDLN simple case #" */, 20);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
             _TestUtil.TCASE(title, 400);
 
             _SpiceLib.NPEDLN(&smpa[i - 1], &smpb[i - 1], &smpc[i - 1], &smppt[i * 3 - 3], &smpdir[i * 3 - 3], pnear, &dist);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Make sure the intersection ellipse we found is contained in
@@ -317,11 +317,11 @@ public unsafe partial class TSpiceMain
             //
             valpt = _T_ISEDPT_core(pnear, &smpa[i - 1], &smpb[i - 1], &smpc[i - 1], ok) ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&__i1, 1), ok);
 
             orthog = _T_ISNPLN_core(&smpa[i - 1], &smpb[i - 1], &smpc[i - 1], &smppt[i * 3 - 3], &smpdir[i * 3 - 3], pnear, &dist, ok) ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 260160 /* "Does extension of outward normal hit line orthogonally?  Is distance correct?" */, 77, &orthog, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 260160 /* "Does extension of outward normal hit line orthogonally?  Is distance correct?" */, 77, &orthog, Arg(&__i1, 1), ok);
         }
 
         //
@@ -347,21 +347,21 @@ public unsafe partial class TSpiceMain
             //
             // Get a scale factor.
             //
-            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&_d1, -290.0), Arg(&_d2, 290.0), &seed));
+            sfactr = Math.Pow(10.0, _TestUtil.T_RANDD(Arg(&__d1, -290.0), Arg(&__d2, 290.0), &seed));
 
             //
             // Make up ellipsoid axes and plane constant.
             //
-            a = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), &seed);
-            b = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), &seed);
-            c = sfactr * _TestUtil.T_RANDD(Arg(&_d1, 1.0), Arg(&_d2, 2.0), &seed);
+            a = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), &seed);
+            b = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), &seed);
+            c = sfactr * _TestUtil.T_RANDD(Arg(&__d1, 1.0), Arg(&__d2, 2.0), &seed);
 
             //
             // We gotta have a line direction vector.
             //
-            linedr[0] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linedr[1] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linedr[2] = sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            linedr[0] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linedr[1] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linedr[2] = sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
             _SpiceLib.VHATIP(linedr);
 
@@ -369,21 +369,21 @@ public unsafe partial class TSpiceMain
             // We also need a point on the line.  Scale the point up to
             // increase the likelihood of a non-intercept case.
             //
-            linept[0] = 10 * sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linept[1] = 10 * sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
-            linept[2] = 10 * sfactr * _TestUtil.T_RANDD(Arg(&_d1, -1.0), Arg(&_d2, 1.0), &seed);
+            linept[0] = 10 * sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linept[1] = 10 * sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
+            linept[2] = 10 * sfactr * _TestUtil.T_RANDD(Arg(&__d1, -1.0), Arg(&__d2, 1.0), &seed);
 
-            Assign(title, 400, _text + 260240 /* "NPEDLN Random case #.  A, B, C = # # #; LINEDR = (#, #, #); LINEPT = (#, #, #)" */, 78);
-            _SpiceLib.REPMI(title, 400, _text + 1000 /* "#" */, 1, &i, title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &a, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &b, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &c, Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &linedr[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &linedr[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &linedr[2], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &linept[0], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &linept[1], Arg(&_i1, 14), title, 400);
-            _SpiceLib.REPMD(title, 400, _text + 1000 /* "#" */, 1, &linept[2], Arg(&_i1, 14), title, 400);
+            Assign(title, 400, __text + 260240 /* "NPEDLN Random case #.  A, B, C = # # #; LINEDR = (#, #, #); LINEPT = (#, #, #)" */, 78);
+            _SpiceLib.REPMI(title, 400, __text + 1000 /* "#" */, 1, &i, title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &a, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &b, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &c, Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &linedr[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &linedr[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &linedr[2], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &linept[0], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &linept[1], Arg(&__i1, 14), title, 400);
+            _SpiceLib.REPMD(title, 400, __text + 1000 /* "#" */, 1, &linept[2], Arg(&__i1, 14), title, 400);
 
             _TestUtil.TCASE(title, 400);
 
@@ -391,7 +391,7 @@ public unsafe partial class TSpiceMain
             // Cross our fingers and toes and let 'er rip.
             //
             _SpiceLib.NPEDLN(&a, &b, &c, linept, linedr, pnear, &dist);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // Make sure the intersection ellipse we found is contained in
@@ -399,7 +399,7 @@ public unsafe partial class TSpiceMain
             //
             valpt = _T_ISEDPT_core(pnear, &a, &b, &c, ok) ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(__text + 258856 /* "Is near point on surface?" */, 25, &valpt, Arg(&__i1, 1), ok);
 
             //
             // Check for surface intercept.
@@ -422,9 +422,9 @@ public unsafe partial class TSpiceMain
             //
             if (found != 0 || found2 != 0)
             {
-                _TestUtil._CHCKAD_core(_text + 240352 /* "PNEAR" */, 5, pnear, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+                _TestUtil._CHCKAD_core(__text + 240352 /* "PNEAR" */, 5, pnear, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), Arg(&__d1, tight), ok);
 
-                _TestUtil._CHCKSD_core(_text + 260320 /* "DIST" */, 4, &dist, _text + 1192 /* "=" */, 1, Arg(&_d1, 0.0), Arg(&_d2, 0.0), ok);
+                _TestUtil._CHCKSD_core(__text + 260320 /* "DIST" */, 4, &dist, __text + 1192 /* "=" */, 1, Arg(&__d1, 0.0), Arg(&__d2, 0.0), ok);
             }
             else
             {
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
                 //
                 orthog = _T_ISNPLN_core(&a, &b, &c, linept, linedr, pnear, &dist, ok) ? 1 : 0;
 
-                _TestUtil._CHCKSL_core(_text + 260160 /* "Does extension of outward normal hit line orthogonally?  Is distance correct?" */, 77, &orthog, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKSL_core(__text + 260160 /* "Does extension of outward normal hit line orthogonally?  Is distance correct?" */, 77, &orthog, Arg(&__i1, 1), ok);
             }
         }
 
@@ -445,44 +445,44 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 260328 /* "NPEDLN: zero direction vector," */, 30);
+        _TestUtil.TCASE(__text + 260328 /* "NPEDLN: zero direction vector," */, 30);
 
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 3), linept);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), linedr);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 3), linept);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), linedr);
 
-        _SpiceLib.NPEDLN(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
-
-        //
-        // --- Case: ------------------------------------------------------
-        //
-        _TestUtil.TCASE(_text + 260360 /* "NPEDLN: ellipsoid has one zero-length axis." */, 43);
-
-        _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, 3), linept);
-        _SpiceLib.FILLD(Arg(&_d1, -1.0), Arg(&_i1, 3), linedr);
-
-        _SpiceLib.NPEDLN(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
-
-        _SpiceLib.NPEDLN(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
-
-        _SpiceLib.NPEDLN(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.NPEDLN(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 260408 /* "NPEDLN: ellipsoid has one negative-length axis." */, 47);
+        _TestUtil.TCASE(__text + 260360 /* "NPEDLN: ellipsoid has one zero-length axis." */, 43);
 
-        _SpiceLib.NPEDLN(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, 1.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.FILLD(Arg(&__d1, 10.0), Arg(&__i1, 3), linept);
+        _SpiceLib.FILLD(Arg(&__d1, -1.0), Arg(&__i1, 3), linedr);
 
-        _SpiceLib.NPEDLN(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.NPEDLN(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
 
-        _SpiceLib.NPEDLN(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), linept, linedr, pnear, &dist);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+        _SpiceLib.NPEDLN(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+
+        _SpiceLib.NPEDLN(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+
+        //
+        // --- Case: ------------------------------------------------------
+        //
+        _TestUtil.TCASE(__text + 260408 /* "NPEDLN: ellipsoid has one negative-length axis." */, 47);
+
+        _SpiceLib.NPEDLN(Arg(&__d1, -1.0), Arg(&__d2, 1.0), Arg(&__d3, 1.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+
+        _SpiceLib.NPEDLN(Arg(&__d1, 1.0), Arg(&__d2, -1.0), Arg(&__d3, 1.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
+
+        _SpiceLib.NPEDLN(Arg(&__d1, 1.0), Arg(&__d2, 1.0), Arg(&__d3, -1.0), linept, linedr, pnear, &dist);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -513,14 +513,14 @@ public unsafe partial class TSpiceMain
     private void _F_NPEDLN_scoped(int* ok)
     {
         // F_NPEDLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_NPEDLN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

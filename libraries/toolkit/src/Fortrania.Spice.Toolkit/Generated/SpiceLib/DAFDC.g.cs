@@ -323,14 +323,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[64];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[64];
+            __locals = __onStack;
         }
-        byte* ifname = _locals;
+        byte* ifname = __locals;
         int bward = 0;
         int free = 0;
         int fward = 0;
@@ -347,18 +347,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 22376 /* "DAFDC" */, 5);
+            _CHKIN_core(__text + 22376 /* "DAFDC" */, 5);
         }
 
         //
         // Verify that the DAF attached to HANDLE was opened with write
         // access.
         //
-        DAFSIH(handle, _text + 6944 /* "WRITE" */, 5);
+        DAFSIH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22376 /* "DAFDC" */, 5);
+            _CHKOUT_core(__text + 22376 /* "DAFDC" */, 5);
             return;
         }
 
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 22376 /* "DAFDC" */, 5);
+            _CHKOUT_core(__text + 22376 /* "DAFDC" */, 5);
             return;
         }
 
@@ -390,7 +390,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 22376 /* "DAFDC" */, 5);
+                _CHKOUT_core(__text + 22376 /* "DAFDC" */, 5);
                 return;
             }
         }
@@ -398,7 +398,7 @@ public unsafe partial class SpiceLib
         //
         // We're done now, so goodbye.
         //
-        _CHKOUT_core(_text + 22376 /* "DAFDC" */, 5);
+        _CHKOUT_core(__text + 22376 /* "DAFDC" */, 5);
         return;
     }
 
@@ -406,14 +406,14 @@ public unsafe partial class SpiceLib
     private void _DAFDC_scoped(int* handle)
     {
         // DAFDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFDC_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

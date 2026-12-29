@@ -262,17 +262,17 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int envlen = 32;
-        byte* _locals = _region.Start + 2176;
+        byte* __locals = _region.Start + 2176;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[544];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[544];
+            __locals = __onStack;
         }
-        byte* myenv = _locals;
-        byte* myfil = _locals + 32;
-        byte* myval = _locals + 287;
+        byte* myenv = __locals;
+        byte* myfil = __locals + 32;
+        byte* myval = __locals + 287;
         int blank = 0;
         int dollar = 0;
         int inlen = 0;
@@ -281,7 +281,7 @@ public unsafe partial class Support
         int vallen = 0;
         int slash = 0;
         int varlen = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -292,19 +292,19 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 34768 /* "EXPFNM_2" */, 8);
+            _SpiceLib._CHKIN_core(__text + 34768 /* "EXPFNM_2" */, 8);
         }
 
         //
         // If the input filename is blank, that's an error.
         //
-        if (IsEqual(instr, instr_len, _text + 48 /* " " */, 1))
+        if (IsEqual(instr, instr_len, __text + 48 /* " " */, 1))
         {
-            Assign(outfil, outfil_len, _text + 48 /* " " */, 1);
-            _SpiceLib.SETMSG(_text + 34480 /* "The input filename '#' was blank." */, 33);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, instr, instr_len);
-            _SpiceLib.SIGERR(_text + 34520 /* "SPICE(BADFILENAME)" */, 18);
-            _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+            Assign(outfil, outfil_len, __text + 48 /* " " */, 1);
+            _SpiceLib.SETMSG(__text + 34480 /* "The input filename '#' was blank." */, 33);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, instr, instr_len);
+            _SpiceLib.SIGERR(__text + 34520 /* "SPICE(BADFILENAME)" */, 18);
+            _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
             return;
         }
 
@@ -314,15 +314,15 @@ public unsafe partial class Support
         //
         _SpiceLib.LJUST(instr, instr_len, myfil, 255);
 
-        blank = _SpiceLib.POS(myfil, _SpiceLib.RTRIM(myfil, 255), _text + 48 /* " " */, 1, Arg(&_i1, 1));
+        blank = _SpiceLib.POS(myfil, _SpiceLib.RTRIM(myfil, 255), __text + 48 /* " " */, 1, Arg(&__i1, 1));
 
         if (blank != 0)
         {
-            Assign(outfil, outfil_len, _text + 48 /* " " */, 1);
-            _SpiceLib.SETMSG(_text + 34784 /* "The input filename '#' contained embedded blanks." */, 49);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myfil, 255);
-            _SpiceLib.SIGERR(_text + 34520 /* "SPICE(BADFILENAME)" */, 18);
-            _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+            Assign(outfil, outfil_len, __text + 48 /* " " */, 1);
+            _SpiceLib.SETMSG(__text + 34784 /* "The input filename '#' contained embedded blanks." */, 49);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myfil, 255);
+            _SpiceLib.SIGERR(__text + 34520 /* "SPICE(BADFILENAME)" */, 18);
+            _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
             return;
         }
 
@@ -341,7 +341,7 @@ public unsafe partial class Support
         //
         // We deal with each of these cases, in order, below.
         //
-        dollar = _SpiceLib.POS(myfil, 255, _text + 34840 /* "$" */, 1, Arg(&_i1, 1));
+        dollar = _SpiceLib.POS(myfil, 255, __text + 34840 /* "$" */, 1, Arg(&__i1, 1));
 
         if (dollar == 0)
         {
@@ -363,7 +363,7 @@ public unsafe partial class Support
             // environment variable. If there are no slashes, the entire
             // input name is the name of the environment variable.
             //
-            slash = _SpiceLib.POS(myfil, 255, _text + 1760 /* "/" */, 1, Arg(&_i1, 2));
+            slash = _SpiceLib.POS(myfil, 255, __text + 1760 /* "/" */, 1, Arg(&__i1, 2));
 
             if (slash == 0)
             {
@@ -376,12 +376,12 @@ public unsafe partial class Support
 
             if (varlen > envlen)
             {
-                Assign(outfil, outfil_len, _text + 48 /* " " */, 1);
-                _SpiceLib.SETMSG(_text + 34848 /* "The environment variable name '#' is too long. The maximum length for an environment variable name is #." */, 104);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myfil + 1, slash - 1 - 1);
-                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, Arg(&_i1, envlen));
-                _SpiceLib.SIGERR(_text + 34744 /* "SPICE(STRINGTOOSMALL)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+                Assign(outfil, outfil_len, __text + 48 /* " " */, 1);
+                _SpiceLib.SETMSG(__text + 34848 /* "The environment variable name '#' is too long. The maximum length for an environment variable name is #." */, 104);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myfil + 1, slash - 1 - 1);
+                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, Arg(&__i1, envlen));
+                _SpiceLib.SIGERR(__text + 34744 /* "SPICE(STRINGTOOSMALL)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
                 return;
             }
 
@@ -401,13 +401,13 @@ public unsafe partial class Support
             // If we got something, use it. We don't make any value
             // judgements.
             //
-            if (IsEqual(myval, 255, _text + 48 /* " " */, 1))
+            if (IsEqual(myval, 255, __text + 48 /* " " */, 1))
             {
-                Assign(outfil, outfil_len, _text + 48 /* " " */, 1);
-                _SpiceLib.SETMSG(_text + 34960 /* "The environment variable '#' was not defined." */, 45);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myenv, 32);
-                _SpiceLib.SIGERR(_text + 35008 /* "SPICE(NOENVVARIABLE)" */, 20);
-                _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+                Assign(outfil, outfil_len, __text + 48 /* " " */, 1);
+                _SpiceLib.SETMSG(__text + 34960 /* "The environment variable '#' was not defined." */, 45);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myenv, 32);
+                _SpiceLib.SIGERR(__text + 35008 /* "SPICE(NOENVVARIABLE)" */, 20);
+                _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
                 return;
             }
 
@@ -423,16 +423,16 @@ public unsafe partial class Support
             //
             if (need > outlen)
             {
-                Assign(outfil, outfil_len, _text + 48 /* " " */, 1);
-                _SpiceLib.SETMSG(_text + 34600 /* "The expanded filename for the input filename '#' exceeded the length of the output filename. The expanded name was # characters too long." */, 137);
-                _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myfil, 255);
-                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, Arg(&_i1, need - outlen));
-                _SpiceLib.SIGERR(_text + 34744 /* "SPICE(STRINGTOOSMALL)" */, 21);
-                _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+                Assign(outfil, outfil_len, __text + 48 /* " " */, 1);
+                _SpiceLib.SETMSG(__text + 34600 /* "The expanded filename for the input filename '#' exceeded the length of the output filename. The expanded name was # characters too long." */, 137);
+                _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myfil, 255);
+                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, Arg(&__i1, need - outlen));
+                _SpiceLib.SIGERR(__text + 34744 /* "SPICE(STRINGTOOSMALL)" */, 21);
+                _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
                 return;
             }
 
-            _SpiceLib._REPSUB_core(myfil, 255, Arg(&_i1, 1), &varlen, myval, vallen, outfil, outfil_len);
+            _SpiceLib._REPSUB_core(myfil, 255, Arg(&__i1, 1), &varlen, myval, vallen, outfil, outfil_len);
         }
         else
         {
@@ -442,15 +442,15 @@ public unsafe partial class Support
             // this. If an input filename contains a dollar sign, it must
             // be in the first nonblank position.
             //
-            Assign(outfil, outfil_len, _text + 48 /* " " */, 1);
-            _SpiceLib.SETMSG(_text + 35032 /* "The input filename '#' contained a dollar sign ($) that was not in the first nonblank position; this is not allowed. See the subroutine EXPFNM_2 for details." */, 157);
-            _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, myfil, 255);
-            _SpiceLib.SIGERR(_text + 34520 /* "SPICE(BADFILENAME)" */, 18);
-            _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+            Assign(outfil, outfil_len, __text + 48 /* " " */, 1);
+            _SpiceLib.SETMSG(__text + 35032 /* "The input filename '#' contained a dollar sign ($) that was not in the first nonblank position; this is not allowed. See the subroutine EXPFNM_2 for details." */, 157);
+            _SpiceLib._ERRCH_core(__text + 112 /* "#" */, 1, myfil, 255);
+            _SpiceLib.SIGERR(__text + 34520 /* "SPICE(BADFILENAME)" */, 18);
+            _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
             return;
         }
 
-        _SpiceLib._CHKOUT_core(_text + 34768 /* "EXPFNM_2" */, 8);
+        _SpiceLib._CHKOUT_core(__text + 34768 /* "EXPFNM_2" */, 8);
 
         return;
     }
@@ -459,14 +459,14 @@ public unsafe partial class Support
     private void _EXPFNM_2_scoped(byte* instr, int instr_len, byte* outfil, int outfil_len)
     {
         // EXPFNM_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXPFNM_2_core(instr, instr_len, outfil, outfil_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

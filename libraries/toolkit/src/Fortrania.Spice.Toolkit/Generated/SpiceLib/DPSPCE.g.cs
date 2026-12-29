@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DPSPCE()
     {
-        byte* _state = _stateMemory.Allocate(1160);
-        int* doinit = (int*)(_state + 1152);
-        int* first = (int*)(_state + 1156);
+        byte* __state = _stateMemory.Allocate(1160);
+        int* doinit = (int*)(__state + 1152);
+        int* first = (int*)(__state + 1156);
         doinit[0] = 1;
         first[0] = 1;
-        _state_DPSPCE = _state;
-        return _state;
+        _state_DPSPCE = __state;
+        return __state;
     }
 
     // $Procedure DPSPCE ( Evaluate "two-line" element data, deep-space )
@@ -594,143 +594,143 @@ public unsafe partial class SpiceLib
         // Set initialization flags
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numgeo = 8;
         const int numelm = 10;
         const double one = 1.0;
         const double tothrd = 0.6666666666666666;
         const double zero = 0.0;
         const double tol = 1E-06;
-        byte* _state = _state_DPSPCE;
-        if (_state == null)
+        byte* __state = _state_DPSPCE;
+        if (__state == null)
         {
-            _state = _load_DPSPCE();
+            __state = _load_DPSPCE();
         }
-        double* a3ovk2 = (double*)(_state + 0);
-        double* ae = (double*)(_state + 8);
-        double* ck2 = (double*)(_state + 16);
-        double* ck4 = (double*)(_state + 24);
-        double* qoms2t = (double*)(_state + 32);
-        double* s = (double*)(_state + 40);
-        double* xj2 = (double*)(_state + 48);
-        double* xj3 = (double*)(_state + 56);
-        double* xj4 = (double*)(_state + 64);
-        double* xke = (double*)(_state + 72);
-        double* xkmper = (double*)(_state + 80);
-        double* lstphs = (double*)(_state + 88);
-        double* bstar = (double*)(_state + 152);
-        double* eo = (double*)(_state + 160);
-        double* epoch = (double*)(_state + 168);
-        double* omegao = (double*)(_state + 176);
-        double* qo = (double*)(_state + 184);
-        double* so = (double*)(_state + 192);
-        double* xincl = (double*)(_state + 200);
-        double* xmo = (double*)(_state + 208);
-        double* xno = (double*)(_state + 216);
-        double* xnodeo = (double*)(_state + 224);
-        double* lstelm = (double*)(_state + 232);
-        double* a = (double*)(_state + 312);
-        double* a1 = (double*)(_state + 320);
-        double* ao = (double*)(_state + 328);
-        double* aodp = (double*)(_state + 336);
-        double* axn = (double*)(_state + 344);
-        double* aycof = (double*)(_state + 352);
-        double* ayn = (double*)(_state + 360);
-        double* aynl = (double*)(_state + 368);
-        double* betal = (double*)(_state + 376);
-        double* betao = (double*)(_state + 384);
-        double* betao2 = (double*)(_state + 392);
-        double* c1 = (double*)(_state + 400);
-        double* c2 = (double*)(_state + 408);
-        double* c4 = (double*)(_state + 416);
-        double* capu = (double*)(_state + 424);
-        double* coef = (double*)(_state + 432);
-        double* coef1 = (double*)(_state + 440);
-        double* cos2u = (double*)(_state + 448);
-        double* cosepw = (double*)(_state + 456);
-        double* cosio = (double*)(_state + 464);
-        double* cosu = (double*)(_state + 472);
-        double* cosuk = (double*)(_state + 480);
-        double* del1 = (double*)(_state + 488);
-        double* delo = (double*)(_state + 496);
-        double* e = (double*)(_state + 504);
-        double* ecose = (double*)(_state + 512);
-        double* eeta = (double*)(_state + 520);
-        double* elsq = (double*)(_state + 528);
-        double* em = (double*)(_state + 536);
-        double* epw = (double*)(_state + 544);
-        double* esine = (double*)(_state + 552);
-        double* eta = (double*)(_state + 560);
-        double* etasq = (double*)(_state + 568);
-        double* omgadf = (double*)(_state + 576);
-        double* omgdot = (double*)(_state + 584);
-        double* perige = (double*)(_state + 592);
-        double* pinvsq = (double*)(_state + 600);
-        double* pio2 = (double*)(_state + 608);
-        double* pix2 = (double*)(_state + 616);
-        double* pl = (double*)(_state + 624);
-        double* psisq = (double*)(_state + 632);
-        double* qoms24 = (double*)(_state + 640);
-        double* rdot = (double*)(_state + 648);
-        double* rdotk = (double*)(_state + 656);
-        double* rfdot = (double*)(_state + 664);
-        double* rfdotk = (double*)(_state + 672);
-        double* rk = (double*)(_state + 680);
-        double* s4 = (double*)(_state + 688);
-        double* scale = (double*)(_state + 696);
-        double* sin2u = (double*)(_state + 704);
-        double* sinepw = (double*)(_state + 712);
-        double* sinio = (double*)(_state + 720);
-        double* sinu = (double*)(_state + 728);
-        double* sinuk = (double*)(_state + 736);
-        double* t2cof = (double*)(_state + 744);
-        double* temp = (double*)(_state + 752);
-        double* temp1 = (double*)(_state + 760);
-        double* temp2 = (double*)(_state + 768);
-        double* temp3 = (double*)(_state + 776);
-        double* temp4 = (double*)(_state + 784);
-        double* temp5 = (double*)(_state + 792);
-        double* temp6 = (double*)(_state + 800);
-        double* tempa = (double*)(_state + 808);
-        double* tempe = (double*)(_state + 816);
-        double* templ = (double*)(_state + 824);
-        double* theta2 = (double*)(_state + 832);
-        double* tsi = (double*)(_state + 840);
-        double* tsince = (double*)(_state + 848);
-        double* tsq = (double*)(_state + 856);
-        double* uang = (double*)(_state + 864);
-        double* uk = (double*)(_state + 872);
-        double* x1m5th = (double*)(_state + 880);
-        double* x1mth2 = (double*)(_state + 888);
-        double* x3thm1 = (double*)(_state + 896);
-        double* x7thm1 = (double*)(_state + 904);
-        double* xhdot1 = (double*)(_state + 912);
-        double* xinc = (double*)(_state + 920);
-        double* xinck = (double*)(_state + 928);
-        double* xl = (double*)(_state + 936);
-        double* xlcof = (double*)(_state + 944);
-        double* xll = (double*)(_state + 952);
-        double* xlt = (double*)(_state + 960);
-        double* xmam = (double*)(_state + 968);
-        double* xmdf = (double*)(_state + 976);
-        double* xmdot = (double*)(_state + 984);
-        double* xn = (double*)(_state + 992);
-        double* xnodcf = (double*)(_state + 1000);
-        double* xnoddf = (double*)(_state + 1008);
-        double* xnode = (double*)(_state + 1016);
-        double* xnodek = (double*)(_state + 1024);
-        double* xnodot = (double*)(_state + 1032);
-        double* xnodp = (double*)(_state + 1040);
-        double* m = (double*)(_state + 1048);
-        double* n = (double*)(_state + 1072);
-        double* u = (double*)(_state + 1096);
-        double* v = (double*)(_state + 1120);
-        int* i = (int*)(_state + 1144);
-        int* cont = (int*)(_state + 1148);
-        int* doinit = (int*)(_state + 1152);
-        int* first = (int*)(_state + 1156);
-        double _d1 = 0;
-        double _d2 = 0;
+        double* a3ovk2 = (double*)(__state + 0);
+        double* ae = (double*)(__state + 8);
+        double* ck2 = (double*)(__state + 16);
+        double* ck4 = (double*)(__state + 24);
+        double* qoms2t = (double*)(__state + 32);
+        double* s = (double*)(__state + 40);
+        double* xj2 = (double*)(__state + 48);
+        double* xj3 = (double*)(__state + 56);
+        double* xj4 = (double*)(__state + 64);
+        double* xke = (double*)(__state + 72);
+        double* xkmper = (double*)(__state + 80);
+        double* lstphs = (double*)(__state + 88);
+        double* bstar = (double*)(__state + 152);
+        double* eo = (double*)(__state + 160);
+        double* epoch = (double*)(__state + 168);
+        double* omegao = (double*)(__state + 176);
+        double* qo = (double*)(__state + 184);
+        double* so = (double*)(__state + 192);
+        double* xincl = (double*)(__state + 200);
+        double* xmo = (double*)(__state + 208);
+        double* xno = (double*)(__state + 216);
+        double* xnodeo = (double*)(__state + 224);
+        double* lstelm = (double*)(__state + 232);
+        double* a = (double*)(__state + 312);
+        double* a1 = (double*)(__state + 320);
+        double* ao = (double*)(__state + 328);
+        double* aodp = (double*)(__state + 336);
+        double* axn = (double*)(__state + 344);
+        double* aycof = (double*)(__state + 352);
+        double* ayn = (double*)(__state + 360);
+        double* aynl = (double*)(__state + 368);
+        double* betal = (double*)(__state + 376);
+        double* betao = (double*)(__state + 384);
+        double* betao2 = (double*)(__state + 392);
+        double* c1 = (double*)(__state + 400);
+        double* c2 = (double*)(__state + 408);
+        double* c4 = (double*)(__state + 416);
+        double* capu = (double*)(__state + 424);
+        double* coef = (double*)(__state + 432);
+        double* coef1 = (double*)(__state + 440);
+        double* cos2u = (double*)(__state + 448);
+        double* cosepw = (double*)(__state + 456);
+        double* cosio = (double*)(__state + 464);
+        double* cosu = (double*)(__state + 472);
+        double* cosuk = (double*)(__state + 480);
+        double* del1 = (double*)(__state + 488);
+        double* delo = (double*)(__state + 496);
+        double* e = (double*)(__state + 504);
+        double* ecose = (double*)(__state + 512);
+        double* eeta = (double*)(__state + 520);
+        double* elsq = (double*)(__state + 528);
+        double* em = (double*)(__state + 536);
+        double* epw = (double*)(__state + 544);
+        double* esine = (double*)(__state + 552);
+        double* eta = (double*)(__state + 560);
+        double* etasq = (double*)(__state + 568);
+        double* omgadf = (double*)(__state + 576);
+        double* omgdot = (double*)(__state + 584);
+        double* perige = (double*)(__state + 592);
+        double* pinvsq = (double*)(__state + 600);
+        double* pio2 = (double*)(__state + 608);
+        double* pix2 = (double*)(__state + 616);
+        double* pl = (double*)(__state + 624);
+        double* psisq = (double*)(__state + 632);
+        double* qoms24 = (double*)(__state + 640);
+        double* rdot = (double*)(__state + 648);
+        double* rdotk = (double*)(__state + 656);
+        double* rfdot = (double*)(__state + 664);
+        double* rfdotk = (double*)(__state + 672);
+        double* rk = (double*)(__state + 680);
+        double* s4 = (double*)(__state + 688);
+        double* scale = (double*)(__state + 696);
+        double* sin2u = (double*)(__state + 704);
+        double* sinepw = (double*)(__state + 712);
+        double* sinio = (double*)(__state + 720);
+        double* sinu = (double*)(__state + 728);
+        double* sinuk = (double*)(__state + 736);
+        double* t2cof = (double*)(__state + 744);
+        double* temp = (double*)(__state + 752);
+        double* temp1 = (double*)(__state + 760);
+        double* temp2 = (double*)(__state + 768);
+        double* temp3 = (double*)(__state + 776);
+        double* temp4 = (double*)(__state + 784);
+        double* temp5 = (double*)(__state + 792);
+        double* temp6 = (double*)(__state + 800);
+        double* tempa = (double*)(__state + 808);
+        double* tempe = (double*)(__state + 816);
+        double* templ = (double*)(__state + 824);
+        double* theta2 = (double*)(__state + 832);
+        double* tsi = (double*)(__state + 840);
+        double* tsince = (double*)(__state + 848);
+        double* tsq = (double*)(__state + 856);
+        double* uang = (double*)(__state + 864);
+        double* uk = (double*)(__state + 872);
+        double* x1m5th = (double*)(__state + 880);
+        double* x1mth2 = (double*)(__state + 888);
+        double* x3thm1 = (double*)(__state + 896);
+        double* x7thm1 = (double*)(__state + 904);
+        double* xhdot1 = (double*)(__state + 912);
+        double* xinc = (double*)(__state + 920);
+        double* xinck = (double*)(__state + 928);
+        double* xl = (double*)(__state + 936);
+        double* xlcof = (double*)(__state + 944);
+        double* xll = (double*)(__state + 952);
+        double* xlt = (double*)(__state + 960);
+        double* xmam = (double*)(__state + 968);
+        double* xmdf = (double*)(__state + 976);
+        double* xmdot = (double*)(__state + 984);
+        double* xn = (double*)(__state + 992);
+        double* xnodcf = (double*)(__state + 1000);
+        double* xnoddf = (double*)(__state + 1008);
+        double* xnode = (double*)(__state + 1016);
+        double* xnodek = (double*)(__state + 1024);
+        double* xnodot = (double*)(__state + 1032);
+        double* xnodp = (double*)(__state + 1040);
+        double* m = (double*)(__state + 1048);
+        double* n = (double*)(__state + 1072);
+        double* u = (double*)(__state + 1096);
+        double* v = (double*)(__state + 1120);
+        int* i = (int*)(__state + 1144);
+        int* cont = (int*)(__state + 1148);
+        int* doinit = (int*)(__state + 1152);
+        int* first = (int*)(__state + 1156);
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double a3ovk2_value = *a3ovk2;
         double ae_value = *ae;
@@ -954,7 +954,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 39088 /* "DPSPCE" */, 6);
+            CHKIN(__text + 39088 /* "DPSPCE" */, 6);
         }
 
         //
@@ -1332,14 +1332,14 @@ public unsafe partial class SpiceLib
         // conversion of a unit vector where PI/2 + XNODEK is the longitude
         //
 
-        LATREC(Arg(&_d1, one), Arg(&_d2, pio2_value + *xnodek), xinck, m);
-        LATREC(Arg(&_d1, one), xnodek, Arg(&_d2, zero), n);
+        LATREC(Arg(&__d1, one), Arg(&__d2, pio2_value + *xnodek), xinck, m);
+        LATREC(Arg(&__d1, one), xnodek, Arg(&__d2, zero), n);
 
         //
         // Sum the components to obtain U and V
         //
         VLCOM(sinuk, m, cosuk, n, u);
-        VLCOM(cosuk, m, Arg(&_d1, -*sinuk), n, v);
+        VLCOM(cosuk, m, Arg(&__d1, -*sinuk), n, v);
 
         //
         // Determine the position and velocity then pack the STATE vector
@@ -1351,7 +1351,7 @@ public unsafe partial class SpiceLib
 
         scale_value = xkmper_value / ae_value;
 
-        VLCOM(Arg(&_d1, rk_value * scale_value), u, Arg(&_d2, zero), v, &state[0]);
+        VLCOM(Arg(&__d1, rk_value * scale_value), u, Arg(&__d2, zero), v, &state[0]);
 
         //
         // Now scale to KPS for the velocity component
@@ -1359,13 +1359,13 @@ public unsafe partial class SpiceLib
 
         scale_value = scale_value / 60.0;
 
-        VLCOM(Arg(&_d1, rdotk_value * scale_value), u, Arg(&_d2, rfdotk_value * scale_value), v, &state[3]);
+        VLCOM(Arg(&__d1, rdotk_value * scale_value), u, Arg(&__d2, rfdotk_value * scale_value), v, &state[3]);
 
         //
         // All done now....
         //
 
-        CHKOUT(_text + 39088 /* "DPSPCE" */, 6);
+        CHKOUT(__text + 39088 /* "DPSPCE" */, 6);
 
         *a3ovk2 = a3ovk2_value;
         *ae = ae_value;

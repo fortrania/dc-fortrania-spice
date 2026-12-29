@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EDTERM()
     {
-        byte* _state = _stateMemory.Allocate(216);
-        int* first = (int*)(_state + 164);
+        byte* __state = _stateMemory.Allocate(216);
+        int* first = (int*)(__state + 164);
         first[0] = 1;
-        _state_EDTERM = _state;
-        return _state;
+        _state_EDTERM = __state;
+        return __state;
     }
 
     // $Procedure EDTERM ( Ellipsoid terminator )
@@ -865,41 +865,41 @@ public unsafe partial class SpiceLib
         // Initial values.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_EDTERM;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_EDTERM;
+        if (__state == null)
         {
-            _state = _load_EDTERM();
+            __state = _load_EDTERM();
         }
-        int* svctr1 = (int*)(_state + 0);
-        byte* svtarg = _state + 8;
-        int* svtgid = (int*)(_state + 44);
-        int* svfnd1 = (int*)(_state + 48);
-        int* svctr2 = (int*)(_state + 52);
-        byte* svscre = _state + 64;
-        int* svsrci = (int*)(_state + 100);
-        int* svfnd2 = (int*)(_state + 104);
-        int* svctr3 = (int*)(_state + 108);
-        byte* svobsr = _state + 120;
-        int* svobsi = (int*)(_state + 156);
-        int* svfnd3 = (int*)(_state + 160);
-        int* first = (int*)(_state + 164);
-        int* svctr4 = (int*)(_state + 168);
-        byte* svfref = _state + 176;
-        int* svfrcd = (int*)(_state + 208);
+        int* svctr1 = (int*)(__state + 0);
+        byte* svtarg = __state + 8;
+        int* svtgid = (int*)(__state + 44);
+        int* svfnd1 = (int*)(__state + 48);
+        int* svctr2 = (int*)(__state + 52);
+        byte* svscre = __state + 64;
+        int* svsrci = (int*)(__state + 100);
+        int* svfnd2 = (int*)(__state + 104);
+        int* svctr3 = (int*)(__state + 108);
+        byte* svobsr = __state + 120;
+        int* svobsi = (int*)(__state + 156);
+        int* svfnd3 = (int*)(__state + 160);
+        int* first = (int*)(__state + 164);
+        int* svctr4 = (int*)(__state + 168);
+        byte* svfref = __state + 176;
+        int* svfrcd = (int*)(__state + 208);
         double ltsrc = 0;
         double lttarg = 0;
         double r = 0;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        double* srcpos = (double*)_locals;
-        double* srcrad = (double*)(_locals + 24);
-        double* trgpos = (double*)(_locals + 48);
-        double* trgrad = (double*)(_locals + 72);
+        double* srcpos = (double*)__locals;
+        double* srcrad = (double*)(__locals + 24);
+        double* trgpos = (double*)(__locals + 48);
+        double* trgrad = (double*)(__locals + 72);
         int center = 0;
         int clssid = 0;
         int frclas = 0;
@@ -920,7 +920,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 47872 /* "EDTERM" */, 6);
+        _CHKIN_core(__text + 47872 /* "EDTERM" */, 6);
 
         //
         // Initialization.
@@ -945,10 +945,10 @@ public unsafe partial class SpiceLib
 
         if (frcode == 0)
         {
-            SETMSG(_text + 47880 /* "Input frame # has no associated frame ID code." */, 46);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            SIGERR(_text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            SETMSG(__text + 47880 /* "Input frame # has no associated frame ID code." */, 46);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            SIGERR(__text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -957,11 +957,11 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 47928 /* "Input frame # has associated frame ID code #, but no info was found by FRINFO for this frame." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &frcode);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            SETMSG(__text + 47928 /* "Input frame # has associated frame ID code #, but no info was found by FRINFO for this frame." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &frcode);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -973,10 +973,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 48024 /* "Input target # has no associated body ID code." */, 46);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            SETMSG(__text + 48024 /* "Input target # has no associated body ID code." */, 46);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -985,10 +985,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 48072 /* "Input source # has no associated body ID code." */, 46);
-            _ERRCH_core(_text + 992 /* "#" */, 1, source, source_len);
-            SIGERR(_text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            SETMSG(__text + 48072 /* "Input source # has no associated body ID code." */, 46);
+            _ERRCH_core(__text + 992 /* "#" */, 1, source, source_len);
+            SIGERR(__text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -997,10 +997,10 @@ public unsafe partial class SpiceLib
 
         if (!(found != 0))
         {
-            SETMSG(_text + 48120 /* "Input observer # has no associated body ID code." */, 48);
-            _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
-            SIGERR(_text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            SETMSG(__text + 48120 /* "Input observer # has no associated body ID code." */, 48);
+            _ERRCH_core(__text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
+            SIGERR(__text + 4152 /* "SPICE(NOTRANSLATION)" */, 20);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -1010,11 +1010,11 @@ public unsafe partial class SpiceLib
         //
         if (center != trgid)
         {
-            SETMSG(_text + 48176 /* "Input frame # is not centered on target body #. This frame must be a body-fixed frame associated with the target." */, 113);
-            _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
-            _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
-            SIGERR(_text + 48296 /* "SPICE(INVALIDFIXREF)" */, 20);
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            SETMSG(__text + 48176 /* "Input frame # is not centered on target body #. This frame must be a body-fixed frame associated with the target." */, 113);
+            _ERRCH_core(__text + 992 /* "#" */, 1, fixref, fixref_len);
+            _ERRCH_core(__text + 992 /* "#" */, 1, target, target_len);
+            SIGERR(__text + 48296 /* "SPICE(INVALIDFIXREF)" */, 20);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -1026,7 +1026,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -1038,7 +1038,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -1053,7 +1053,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+            _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
             *first = first_value;
             return;
         }
@@ -1069,7 +1069,7 @@ public unsafe partial class SpiceLib
         //
         _ZZEDTERM_core(trmtyp, trmtyp_len, &trgrad[0], &trgrad[1], &trgrad[2], &r, srcpos, npts, trmpts);
 
-        _CHKOUT_core(_text + 47872 /* "EDTERM" */, 6);
+        _CHKOUT_core(__text + 47872 /* "EDTERM" */, 6);
         *first = first_value;
         return;
     }
@@ -1078,14 +1078,14 @@ public unsafe partial class SpiceLib
     private void _EDTERM_scoped(byte* trmtyp, int trmtyp_len, byte* source, int source_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, int* npts, double* trgepc, double* obspos, double* trmpts)
     {
         // EDTERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EDTERM_core(trmtyp, trmtyp_len, source, source_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, npts, trgepc, obspos, trmpts);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

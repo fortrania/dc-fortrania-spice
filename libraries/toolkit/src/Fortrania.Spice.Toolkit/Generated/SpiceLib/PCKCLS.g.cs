@@ -317,14 +317,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* access = _locals;
+        byte* access = __locals;
         int found = 0;
 
         //
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 88336 /* "PCKCLS" */, 6);
+        _CHKIN_core(__text + 88336 /* "PCKCLS" */, 6);
 
         //
         // Get the access method for the file. Currently, if HANDLE < 0, the
@@ -345,18 +345,18 @@ public unsafe partial class SpiceLib
         //
         if (*handle < 0)
         {
-            Assign(access, 5, _text + 6944 /* "WRITE" */, 5);
+            Assign(access, 5, __text + 6944 /* "WRITE" */, 5);
         }
         else if (*handle > 0)
         {
-            Assign(access, 5, _text + 6952 /* "READ" */, 4);
+            Assign(access, 5, __text + 6952 /* "READ" */, 4);
         }
 
         //
         // If the file is open for writing and there are segments in the file
         // fix the ID word and close the file, or just close the file.
         //
-        if (IsEqual(access, 5, _text + 6944 /* "WRITE" */, 5))
+        if (IsEqual(access, 5, __text + 6944 /* "WRITE" */, 5))
         {
             //
             // Check to see if there are any segments in the file. If there
@@ -369,16 +369,16 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 88336 /* "PCKCLS" */, 6);
+                _CHKOUT_core(__text + 88336 /* "PCKCLS" */, 6);
                 return;
             }
 
             if (!(found != 0))
             {
-                SETMSG(_text + 88344 /* "No segments were found in the PCK file '#'. There must be at least one segment in the file when this subroutine is called." */, 122);
-                _ERRHAN_core(_text + 992 /* "#" */, 1, handle);
-                SIGERR(_text + 7088 /* "SPICE(NOSEGMENTSFOUND)" */, 22);
-                _CHKOUT_core(_text + 88336 /* "PCKCLS" */, 6);
+                SETMSG(__text + 88344 /* "No segments were found in the PCK file '#'. There must be at least one segment in the file when this subroutine is called." */, 122);
+                _ERRHAN_core(__text + 992 /* "#" */, 1, handle);
+                SIGERR(__text + 7088 /* "SPICE(NOSEGMENTSFOUND)" */, 22);
+                _CHKOUT_core(__text + 88336 /* "PCKCLS" */, 6);
                 return;
             }
         }
@@ -392,7 +392,7 @@ public unsafe partial class SpiceLib
         // No need to check FAILED() here, since we just return. The caller
         // should check it though.
         //
-        _CHKOUT_core(_text + 88336 /* "PCKCLS" */, 6);
+        _CHKOUT_core(__text + 88336 /* "PCKCLS" */, 6);
         return;
     }
 
@@ -400,14 +400,14 @@ public unsafe partial class SpiceLib
     private void _PCKCLS_scoped(int* handle)
     {
         // PCKCLS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKCLS_core(handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

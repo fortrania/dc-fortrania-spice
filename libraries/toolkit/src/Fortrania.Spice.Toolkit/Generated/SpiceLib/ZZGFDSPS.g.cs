@@ -270,18 +270,18 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 208;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 208;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int i = 0;
         int iostat = 0;
         int l = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in.
@@ -297,12 +297,12 @@ public unsafe partial class SpiceLib
         // Write leading blank lines, if any. We use cursor control
         // here so as to avoid overwriting the last status line.
         //
-        int _last1 = *nlead;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nlead;
+        for (i = 1; i <= __last1; i += 1)
         {
-            var _writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-            _writer1.Write(_text + 206128 /* "\u001b[B" */, 3);
-            _io.Require(_writer1.End());
+            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
+            __writer1.Write(__text + 206128 /* "\u001b[B" */, 3);
+            _io.Require(__writer1.End());
         }
 
         //
@@ -310,19 +310,19 @@ public unsafe partial class SpiceLib
         // This places the cursor at the start of the line that
         // was just written.
         //
-        SUFFIX(_text + 206136 /* "\u001b[A" */, 3, Arg(&_i1, 0), tmpstr, 80);
+        SUFFIX(__text + 206136 /* "\u001b[A" */, 3, Arg(&__i1, 0), tmpstr, 80);
 
-        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-        _writer2.Write(tmpstr, RTRIM(tmpstr, 80));
-        iostat = _writer2.End();
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
+        __writer2.Write(tmpstr, RTRIM(tmpstr, 80));
+        iostat = __writer2.End();
 
         if (iostat != 0)
         {
-            _CHKIN_core(_text + 206144 /* "ZZGFDSPS" */, 8);
-            SETMSG(_text + 206160 /* "Error writing to standard output: IOSTAT = #." */, 45);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 94760 /* "SPICE(WRITEFAILED)" */, 18);
-            _CHKOUT_core(_text + 206144 /* "ZZGFDSPS" */, 8);
+            _CHKIN_core(__text + 206144 /* "ZZGFDSPS" */, 8);
+            SETMSG(__text + 206160 /* "Error writing to standard output: IOSTAT = #." */, 45);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 94760 /* "SPICE(WRITEFAILED)" */, 18);
+            _CHKOUT_core(__text + 206144 /* "ZZGFDSPS" */, 8);
             return;
         }
 
@@ -330,12 +330,12 @@ public unsafe partial class SpiceLib
         // Write trailing blank lines, if any. We use cursor control
         // here so as to avoid overwriting the last status line.
         //
-        int _last2 = *ntrail;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = *ntrail;
+        for (i = 1; i <= __last2; i += 1)
         {
-            var _writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-            _writer3.Write(_text + 206128 /* "\u001b[B" */, 3);
-            _io.Require(_writer3.End());
+            var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
+            __writer3.Write(__text + 206128 /* "\u001b[B" */, 3);
+            _io.Require(__writer3.End());
         }
 
         return;
@@ -345,14 +345,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFDSPS_scoped(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
     {
         // ZZGFDSPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZGFDSPS_core(nlead, @string, string_len, fmt, fmt_len, ntrail);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

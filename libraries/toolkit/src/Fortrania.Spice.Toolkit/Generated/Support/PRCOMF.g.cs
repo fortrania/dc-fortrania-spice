@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRCOMF()
     {
-        byte* _state = _stateMemory.Allocate(696);
-        _state_PRCOMF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(696);
+        _state_PRCOMF = __state;
+        return __state;
     }
 
     // $ Procedure
@@ -263,13 +263,13 @@ public unsafe partial class Support
     //
     public void PRCLR()
     {
-        byte* _state = _state_PRCOMF;
-        if (_state == null)
+        byte* __state = _state_PRCOMF;
+        if (__state == null)
         {
-            _state = _load_PRCOMF();
+            __state = _load_PRCOMF();
         }
-        int* nest = (int*)(_state + 0);
-        int* units = (int*)(_state + 648);
+        int* nest = (int*)(__state + 0);
+        int* units = (int*)(__state + 648);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nest_value = *nest;
 
@@ -363,16 +363,16 @@ public unsafe partial class Support
     //
     public void PRSTRT(byte* file, int file_len, byte* error, int error_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nfiles = 8;
-        byte* _state = _state_PRCOMF;
-        if (_state == null)
+        byte* __state = _state_PRCOMF;
+        if (__state == null)
         {
-            _state = _load_PRCOMF();
+            __state = _load_PRCOMF();
         }
-        int* nest = (int*)(_state + 0);
-        byte* files = _state + 8;
-        int* units = (int*)(_state + 648);
+        int* nest = (int*)(__state + 0);
+        byte* files = __state + 8;
+        int* units = (int*)(__state + 648);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nest_value = *nest;
 
@@ -466,14 +466,14 @@ public unsafe partial class Support
         //
         // No error yet.
         //
-        Assign(error, error_len, _text + 48 /* " " */, 1);
+        Assign(error, error_len, __text + 48 /* " " */, 1);
 
         //
         // Proceed only if the stack is not full.
         //
         if (nest_value == nfiles)
         {
-            Assign(error, error_len, _text + 53376 /* "PRSTRT: Command files are nested too deeply." */, 44);
+            Assign(error, error_len, __text + 53376 /* "PRSTRT: Command files are nested too deeply." */, 44);
             *nest = nest_value;
             return;
         }
@@ -517,17 +517,17 @@ public unsafe partial class Support
     // What PRREAD does, reached in its call scope.
     private void _PRREAD_core(byte* delim, int delim_len, byte* command, int command_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PRCOMF;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PRCOMF;
+        if (__state == null)
         {
-            _state = _load_PRCOMF();
+            __state = _load_PRCOMF();
         }
-        int* nest = (int*)(_state + 0);
-        int* units = (int*)(_state + 648);
-        int* iostat = (int*)(_state + 680);
-        int* i = (int*)(_state + 684);
-        int* j = (int*)(_state + 688);
+        int* nest = (int*)(__state + 0);
+        int* units = (int*)(__state + 648);
+        int* iostat = (int*)(__state + 680);
+        int* i = (int*)(__state + 684);
+        int* j = (int*)(__state + 688);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nest_value = *nest;
         int iostat_value = *iostat;
@@ -636,9 +636,9 @@ public unsafe partial class Support
         //
         // Keep trying to read until we run out of files.
         //
-        var _reader1 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
-        _reader1.Read(command, command_len);
-        iostat_value = _reader1.End();
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+        __reader1.Read(command, command_len);
+        iostat_value = __reader1.End();
 
         while (iostat_value != 0 && nest_value > 0)
         {
@@ -647,9 +647,9 @@ public unsafe partial class Support
 
             if (nest_value >= 1)
             {
-                var _reader2 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
-                _reader2.Read(command, command_len);
-                iostat_value = _reader2.End();
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+                __reader2.Read(command, command_len);
+                iostat_value = __reader2.End();
             }
         }
 
@@ -684,9 +684,9 @@ public unsafe partial class Support
             *(command + j_value - 1) = (byte)' ';
             j_value = j_value + 1;
 
-            var _reader3 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
-            _reader3.Read(command + j_value - 1, command_len - j_value + 1);
-            iostat_value = _reader3.End();
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+            __reader3.Read(command + j_value - 1, command_len - j_value + 1);
+            iostat_value = __reader3.End();
 
             PUTBUF(command + j_value - 1, command_len - j_value + 1);
             i_value = Index(command, command_len, delim, 1);
@@ -694,7 +694,7 @@ public unsafe partial class Support
 
         if (i_value > 0)
         {
-            Assign(command + i_value - 1, command_len - i_value + 1, _text + 48 /* " " */, 1);
+            Assign(command + i_value - 1, command_len - i_value + 1, __text + 48 /* " " */, 1);
         }
 
         *nest = nest_value;
@@ -708,14 +708,14 @@ public unsafe partial class Support
     private void _PRREAD_scoped(byte* delim, int delim_len, byte* command, int command_len)
     {
         // PRREAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _PRREAD_core(delim, delim_len, command, command_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -724,13 +724,13 @@ public unsafe partial class Support
     //
     public void PREXIT()
     {
-        byte* _state = _state_PRCOMF;
-        if (_state == null)
+        byte* __state = _state_PRCOMF;
+        if (__state == null)
         {
-            _state = _load_PRCOMF();
+            __state = _load_PRCOMF();
         }
-        int* nest = (int*)(_state + 0);
-        int* units = (int*)(_state + 648);
+        int* nest = (int*)(__state + 0);
+        int* units = (int*)(__state + 648);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int nest_value = *nest;
 
@@ -826,14 +826,14 @@ public unsafe partial class Support
     //
     public void PRTRCE(byte* level, int level_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_PRCOMF;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_PRCOMF;
+        if (__state == null)
         {
-            _state = _load_PRCOMF();
+            __state = _load_PRCOMF();
         }
-        int* nest = (int*)(_state + 0);
-        byte* files = _state + 8;
+        int* nest = (int*)(__state + 0);
+        byte* files = __state + 8;
 
         //
         // $ Abstract
@@ -922,11 +922,11 @@ public unsafe partial class Support
         // Not much to explain. Use LBUILD to build a list, delimited
         // by colons.
         //
-        Assign(level, level_len, _text + 48 /* " " */, 1);
+        Assign(level, level_len, __text + 48 /* " " */, 1);
 
         if (*nest > 0)
         {
-            _SpiceLib.LBUILD(files, 80, nest, _text + 4984 /* ":" */, 1, level, level_len);
+            _SpiceLib.LBUILD(files, 80, nest, __text + 4984 /* ":" */, 1, level, level_len);
         }
 
         return;

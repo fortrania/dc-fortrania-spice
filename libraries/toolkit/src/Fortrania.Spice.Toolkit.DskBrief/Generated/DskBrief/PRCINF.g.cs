@@ -33,11 +33,11 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRCINF()
     {
-        byte* _state = _stateMemory.Allocate(11048);
-        int* first = (int*)(_state + 11040);
+        byte* __state = _stateMemory.Allocate(11048);
+        int* first = (int*)(__state + 11040);
         first[0] = 1;
-        _state_PRCINF = _state;
-        return _state;
+        _state_PRCINF = __state;
+        return __state;
     }
 
     // $Procedure PRCINF ( Process an information request )
@@ -187,27 +187,27 @@ public unsafe partial class DskBriefMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int hsize = 105;
         const int usize = 32;
-        byte* _state = _state_PRCINF;
-        if (_state == null)
+        byte* __state = _state_PRCINF;
+        if (__state == null)
         {
-            _state = _load_PRCINF();
+            __state = _load_PRCINF();
         }
-        byte* hlptxt = _state + 0;
-        byte* usgtxt = _state + 8400;
-        byte* verstr = _state + 10960;
-        int* first = (int*)(_state + 11040);
+        byte* hlptxt = __state + 0;
+        byte* usgtxt = __state + 8400;
+        byte* verstr = __state + 10960;
+        int* first = (int*)(__state + 11040);
         int i = 0;
-        byte* _locals = _region.Start + 272;
+        byte* __locals = _region.Start + 272;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[136];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[136];
+            __locals = __onStack;
         }
-        byte* _s1 = _locals;
-        int _i1 = 0;
+        byte* __s1 = __locals;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (_SpiceLib.RETURN())
@@ -216,7 +216,7 @@ public unsafe partial class DskBriefMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 3752 /* "PRCINF" */, 6);
+        _SpiceLib.CHKIN(__text + 3752 /* "PRCINF" */, 6);
 
         if (first_value != 0)
         {
@@ -225,191 +225,191 @@ public unsafe partial class DskBriefMain
             // pipe.
             //
 
-            Assign(hlptxt, 80, _text + 3760 /* "   DSKBRIEF is a command-line utility program that displays a summary of" */, 72);
-            Assign(hlptxt + 1 * 80, 80, _text + 3840 /* "   one or more binary DSK files. The program usage is:" */, 54);
-            Assign(hlptxt + 2 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 3 * 80, 80, _text + 3896 /* "      % dskbrief [options] file [file...]" */, 41);
-            Assign(hlptxt + 4 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 5 * 80, 80, _text + 3944 /* "   where [file]s are binary DSK files, meta-kernels, or text kernels needed" */, 75);
-            Assign(hlptxt + 6 * 80, 80, _text + 4024 /* "   to support surface name-ID conversion or containing frame definitions" */, 72);
-            Assign(hlptxt + 7 * 80, 80, _text + 4104 /* "   (FKs), provided in any order. Meta-kernels may be used to specify sets" */, 73);
-            Assign(hlptxt + 8 * 80, 80, _text + 4184 /* "   of DSK files to summarize." */, 29);
-            Assign(hlptxt + 9 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 10 * 80, 80, _text + 4216 /* "   By default, DSKBRIEF summarizes groups of segments from each specified" */, 73);
-            Assign(hlptxt + 11 * 80, 80, _text + 4296 /* "   DSK file. Segments having matching attributes are grouped together. (See" */, 75);
-            Assign(hlptxt + 12 * 80, 80, _text + 4376 /* "   the section ``DSK segment matching'' below.)" */, 47);
-            Assign(hlptxt + 13 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 14 * 80, 80, _text + 4424 /* "   DSKBRIEF can also be commanded to treat all DSK files as a single file," */, 74);
-            Assign(hlptxt + 15 * 80, 80, _text + 4504 /* "   in which case segments from any file can be grouped together if their" */, 72);
-            Assign(hlptxt + 16 * 80, 80, _text + 4584 /* "   attributes match." */, 20);
-            Assign(hlptxt + 17 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 18 * 80, 80, _text + 4608 /* "   The user can command DSKBRIEF to display segment-by-segment summaries" */, 72);
-            Assign(hlptxt + 19 * 80, 80, _text + 4688 /* "   rather than grouped summaries." */, 33);
-            Assign(hlptxt + 20 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 21 * 80, 80, _text + 4728 /* "   The available options are shown below. The order of options is not" */, 69);
-            Assign(hlptxt + 22 * 80, 80, _text + 4800 /* "   significant. The option keys must be lowercase as shown below." */, 65);
-            Assign(hlptxt + 23 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 24 * 80, 80, _text + 4872 /* "         -a       Treat all DSK files as a single file." */, 55);
-            Assign(hlptxt + 25 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 26 * 80, 80, _text + 4928 /* "         -gaps    Display coverage gaps." */, 40);
-            Assign(hlptxt + 27 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 28 * 80, 80, _text + 4976 /* "         -ext     Display extended summaries: these include data type, data" */, 75);
-            Assign(hlptxt + 29 * 80, 80, _text + 5056 /* "                  class, and time bounds. This option applies to summaries" */, 74);
-            Assign(hlptxt + 30 * 80, 80, _text + 5136 /* "                  of groups of DSK segments." */, 44);
-            Assign(hlptxt + 31 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 32 * 80, 80, _text + 5184 /* "         -tg      Require segment time bounds to match when grouping" */, 68);
-            Assign(hlptxt + 33 * 80, 80, _text + 5256 /* "                  segments." */, 27);
-            Assign(hlptxt + 34 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 35 * 80, 80, _text + 5288 /* "         -seg     Display a segment-by-segment summary." */, 55);
-            Assign(hlptxt + 36 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 37 * 80, 80, _text + 5344 /* "         -full    Display a detailed summary for each segment, including" */, 72);
-            Assign(hlptxt + 38 * 80, 80, _text + 5424 /* "                  data-type-specific parameters. This option implies a" */, 70);
-            Assign(hlptxt + 39 * 80, 80, _text + 5496 /* "                  segment-by-segment summary." */, 45);
-            Assign(hlptxt + 40 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 41 * 80, 80, _text + 5544 /* "         -d <n>   Display n significant digits of floating point values." */, 72);
-            Assign(hlptxt + 42 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 43 * 80, 80, _text + 5624 /* "         -v       Display the version of this program." */, 54);
-            Assign(hlptxt + 44 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 45 * 80, 80, _text + 5680 /* "         -h       Display help text." */, 36);
-            Assign(hlptxt + 46 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 47 * 80, 80, _text + 5720 /* "         -u       Display usage text." */, 37);
-            Assign(hlptxt + 48 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 49 * 80, 80, _text + 5760 /* "   The options can be provided in any order and can appear before, after," */, 73);
-            Assign(hlptxt + 50 * 80, 80, _text + 5840 /* "   or intermixed with file names. The case of option keys is significant:" */, 73);
-            Assign(hlptxt + 51 * 80, 80, _text + 5920 /* "   they must be lowercase as shown above." */, 41);
-            Assign(hlptxt + 52 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 53 * 80, 80, _text + 5968 /* "   All option combinations are valid; however, some options override" */, 68);
-            Assign(hlptxt + 54 * 80, 80, _text + 6040 /* "   others:" */, 10);
-            Assign(hlptxt + 55 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 56 * 80, 80, _text + 6056 /* "       --   The options -full and -seg both override -a." */, 56);
-            Assign(hlptxt + 57 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 58 * 80, 80, _text + 6120 /* "       --   The option -ext has no effect when -full or -seg are present." */, 73);
-            Assign(hlptxt + 59 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 60 * 80, 80, _text + 6200 /* "       --   The option -tg invokes the option -ext." */, 51);
-            Assign(hlptxt + 61 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 62 * 80, 80, _text + 6256 /* "       --   The option -gaps applies to sets of DSK files only when -a is" */, 73);
-            Assign(hlptxt + 63 * 80, 80, _text + 6336 /* "            used. It applies to sets of matching segments within a given" */, 72);
-            Assign(hlptxt + 64 * 80, 80, _text + 6416 /* "            DSK file unless -full or -seg are used." */, 51);
-            Assign(hlptxt + 65 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 66 * 80, 80, _text + 6472 /* "       --   The program terminates after displaying the requested" */, 65);
-            Assign(hlptxt + 67 * 80, 80, _text + 6544 /* "            information when any of -h, -v, or -u are present." */, 62);
-            Assign(hlptxt + 68 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 69 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 70 * 80, 80, _text + 6608 /* "DSK segment matching" */, 20);
-            Assign(hlptxt + 71 * 80, 80, _text + 6632 /* "--------------------------------------------------------" */, 56);
-            Assign(hlptxt + 72 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 73 * 80, 80, _text + 6696 /* "   When DSKBRIEF summarizes groups of segments, either within a single DSK" */, 74);
-            Assign(hlptxt + 74 * 80, 80, _text + 6776 /* "   file, or taken over all specified DSK files, the set of segments is" */, 70);
-            Assign(hlptxt + 75 * 80, 80, _text + 6848 /* "   partitioned into subsets having matching attributes. Summaries are" */, 69);
-            Assign(hlptxt + 76 * 80, 80, _text + 6920 /* "   produced for these matching subsets." */, 39);
-            Assign(hlptxt + 77 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 78 * 80, 80, _text + 6960 /* "   DSK segments ``match'' if they have the same" */, 47);
-            Assign(hlptxt + 79 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 80 * 80, 80, _text + 7008 /* "       --   Body" */, 16);
-            Assign(hlptxt + 81 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 82 * 80, 80, _text + 7032 /* "       --   Surface" */, 19);
-            Assign(hlptxt + 83 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 84 * 80, 80, _text + 7056 /* "       --   Reference frame" */, 27);
-            Assign(hlptxt + 85 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 86 * 80, 80, _text + 7088 /* "       --   Coordinate system" */, 29);
-            Assign(hlptxt + 87 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 88 * 80, 80, _text + 7120 /* "       --   Coordinate system parameters, if applicable" */, 55);
-            Assign(hlptxt + 89 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 90 * 80, 80, _text + 7176 /* "       --   Data type" */, 21);
-            Assign(hlptxt + 91 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 92 * 80, 80, _text + 7200 /* "       --   Data class" */, 22);
-            Assign(hlptxt + 93 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 94 * 80, 80, _text + 7224 /* "   Optionally segment time bounds can be added to the list of attributes" */, 72);
-            Assign(hlptxt + 95 * 80, 80, _text + 7304 /* "   that must match in order for segments to be grouped. The" */, 59);
-            Assign(hlptxt + 96 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 97 * 80, 80, _text + 7368 /* "      -tg" */, 9);
-            Assign(hlptxt + 98 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 99 * 80, 80, _text + 7384 /* "   option invokes this behavior." */, 32);
-            Assign(hlptxt + 100 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(hlptxt + 101 * 80, 80, _text + 7424 /* "   Coordinate bounds displayed for such a group are minimum and maximum" */, 71);
-            Assign(hlptxt + 102 * 80, 80, _text + 7496 /* "   values, taken over the group. It is possible for coverage gaps to exist" */, 74);
-            Assign(hlptxt + 103 * 80, 80, _text + 7576 /* "   within these bounds. The gaps are not displayed by default; the option" */, 73);
-            Assign(hlptxt + 104 * 80, 80, _text + 7656 /* "   -gaps causes DSKBRIEF to display them." */, 41);
+            Assign(hlptxt, 80, __text + 3760 /* "   DSKBRIEF is a command-line utility program that displays a summary of" */, 72);
+            Assign(hlptxt + 1 * 80, 80, __text + 3840 /* "   one or more binary DSK files. The program usage is:" */, 54);
+            Assign(hlptxt + 2 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 3 * 80, 80, __text + 3896 /* "      % dskbrief [options] file [file...]" */, 41);
+            Assign(hlptxt + 4 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 5 * 80, 80, __text + 3944 /* "   where [file]s are binary DSK files, meta-kernels, or text kernels needed" */, 75);
+            Assign(hlptxt + 6 * 80, 80, __text + 4024 /* "   to support surface name-ID conversion or containing frame definitions" */, 72);
+            Assign(hlptxt + 7 * 80, 80, __text + 4104 /* "   (FKs), provided in any order. Meta-kernels may be used to specify sets" */, 73);
+            Assign(hlptxt + 8 * 80, 80, __text + 4184 /* "   of DSK files to summarize." */, 29);
+            Assign(hlptxt + 9 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 10 * 80, 80, __text + 4216 /* "   By default, DSKBRIEF summarizes groups of segments from each specified" */, 73);
+            Assign(hlptxt + 11 * 80, 80, __text + 4296 /* "   DSK file. Segments having matching attributes are grouped together. (See" */, 75);
+            Assign(hlptxt + 12 * 80, 80, __text + 4376 /* "   the section ``DSK segment matching'' below.)" */, 47);
+            Assign(hlptxt + 13 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 14 * 80, 80, __text + 4424 /* "   DSKBRIEF can also be commanded to treat all DSK files as a single file," */, 74);
+            Assign(hlptxt + 15 * 80, 80, __text + 4504 /* "   in which case segments from any file can be grouped together if their" */, 72);
+            Assign(hlptxt + 16 * 80, 80, __text + 4584 /* "   attributes match." */, 20);
+            Assign(hlptxt + 17 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 18 * 80, 80, __text + 4608 /* "   The user can command DSKBRIEF to display segment-by-segment summaries" */, 72);
+            Assign(hlptxt + 19 * 80, 80, __text + 4688 /* "   rather than grouped summaries." */, 33);
+            Assign(hlptxt + 20 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 21 * 80, 80, __text + 4728 /* "   The available options are shown below. The order of options is not" */, 69);
+            Assign(hlptxt + 22 * 80, 80, __text + 4800 /* "   significant. The option keys must be lowercase as shown below." */, 65);
+            Assign(hlptxt + 23 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 24 * 80, 80, __text + 4872 /* "         -a       Treat all DSK files as a single file." */, 55);
+            Assign(hlptxt + 25 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 26 * 80, 80, __text + 4928 /* "         -gaps    Display coverage gaps." */, 40);
+            Assign(hlptxt + 27 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 28 * 80, 80, __text + 4976 /* "         -ext     Display extended summaries: these include data type, data" */, 75);
+            Assign(hlptxt + 29 * 80, 80, __text + 5056 /* "                  class, and time bounds. This option applies to summaries" */, 74);
+            Assign(hlptxt + 30 * 80, 80, __text + 5136 /* "                  of groups of DSK segments." */, 44);
+            Assign(hlptxt + 31 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 32 * 80, 80, __text + 5184 /* "         -tg      Require segment time bounds to match when grouping" */, 68);
+            Assign(hlptxt + 33 * 80, 80, __text + 5256 /* "                  segments." */, 27);
+            Assign(hlptxt + 34 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 35 * 80, 80, __text + 5288 /* "         -seg     Display a segment-by-segment summary." */, 55);
+            Assign(hlptxt + 36 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 37 * 80, 80, __text + 5344 /* "         -full    Display a detailed summary for each segment, including" */, 72);
+            Assign(hlptxt + 38 * 80, 80, __text + 5424 /* "                  data-type-specific parameters. This option implies a" */, 70);
+            Assign(hlptxt + 39 * 80, 80, __text + 5496 /* "                  segment-by-segment summary." */, 45);
+            Assign(hlptxt + 40 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 41 * 80, 80, __text + 5544 /* "         -d <n>   Display n significant digits of floating point values." */, 72);
+            Assign(hlptxt + 42 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 43 * 80, 80, __text + 5624 /* "         -v       Display the version of this program." */, 54);
+            Assign(hlptxt + 44 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 45 * 80, 80, __text + 5680 /* "         -h       Display help text." */, 36);
+            Assign(hlptxt + 46 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 47 * 80, 80, __text + 5720 /* "         -u       Display usage text." */, 37);
+            Assign(hlptxt + 48 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 49 * 80, 80, __text + 5760 /* "   The options can be provided in any order and can appear before, after," */, 73);
+            Assign(hlptxt + 50 * 80, 80, __text + 5840 /* "   or intermixed with file names. The case of option keys is significant:" */, 73);
+            Assign(hlptxt + 51 * 80, 80, __text + 5920 /* "   they must be lowercase as shown above." */, 41);
+            Assign(hlptxt + 52 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 53 * 80, 80, __text + 5968 /* "   All option combinations are valid; however, some options override" */, 68);
+            Assign(hlptxt + 54 * 80, 80, __text + 6040 /* "   others:" */, 10);
+            Assign(hlptxt + 55 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 56 * 80, 80, __text + 6056 /* "       --   The options -full and -seg both override -a." */, 56);
+            Assign(hlptxt + 57 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 58 * 80, 80, __text + 6120 /* "       --   The option -ext has no effect when -full or -seg are present." */, 73);
+            Assign(hlptxt + 59 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 60 * 80, 80, __text + 6200 /* "       --   The option -tg invokes the option -ext." */, 51);
+            Assign(hlptxt + 61 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 62 * 80, 80, __text + 6256 /* "       --   The option -gaps applies to sets of DSK files only when -a is" */, 73);
+            Assign(hlptxt + 63 * 80, 80, __text + 6336 /* "            used. It applies to sets of matching segments within a given" */, 72);
+            Assign(hlptxt + 64 * 80, 80, __text + 6416 /* "            DSK file unless -full or -seg are used." */, 51);
+            Assign(hlptxt + 65 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 66 * 80, 80, __text + 6472 /* "       --   The program terminates after displaying the requested" */, 65);
+            Assign(hlptxt + 67 * 80, 80, __text + 6544 /* "            information when any of -h, -v, or -u are present." */, 62);
+            Assign(hlptxt + 68 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 69 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 70 * 80, 80, __text + 6608 /* "DSK segment matching" */, 20);
+            Assign(hlptxt + 71 * 80, 80, __text + 6632 /* "--------------------------------------------------------" */, 56);
+            Assign(hlptxt + 72 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 73 * 80, 80, __text + 6696 /* "   When DSKBRIEF summarizes groups of segments, either within a single DSK" */, 74);
+            Assign(hlptxt + 74 * 80, 80, __text + 6776 /* "   file, or taken over all specified DSK files, the set of segments is" */, 70);
+            Assign(hlptxt + 75 * 80, 80, __text + 6848 /* "   partitioned into subsets having matching attributes. Summaries are" */, 69);
+            Assign(hlptxt + 76 * 80, 80, __text + 6920 /* "   produced for these matching subsets." */, 39);
+            Assign(hlptxt + 77 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 78 * 80, 80, __text + 6960 /* "   DSK segments ``match'' if they have the same" */, 47);
+            Assign(hlptxt + 79 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 80 * 80, 80, __text + 7008 /* "       --   Body" */, 16);
+            Assign(hlptxt + 81 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 82 * 80, 80, __text + 7032 /* "       --   Surface" */, 19);
+            Assign(hlptxt + 83 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 84 * 80, 80, __text + 7056 /* "       --   Reference frame" */, 27);
+            Assign(hlptxt + 85 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 86 * 80, 80, __text + 7088 /* "       --   Coordinate system" */, 29);
+            Assign(hlptxt + 87 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 88 * 80, 80, __text + 7120 /* "       --   Coordinate system parameters, if applicable" */, 55);
+            Assign(hlptxt + 89 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 90 * 80, 80, __text + 7176 /* "       --   Data type" */, 21);
+            Assign(hlptxt + 91 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 92 * 80, 80, __text + 7200 /* "       --   Data class" */, 22);
+            Assign(hlptxt + 93 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 94 * 80, 80, __text + 7224 /* "   Optionally segment time bounds can be added to the list of attributes" */, 72);
+            Assign(hlptxt + 95 * 80, 80, __text + 7304 /* "   that must match in order for segments to be grouped. The" */, 59);
+            Assign(hlptxt + 96 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 97 * 80, 80, __text + 7368 /* "      -tg" */, 9);
+            Assign(hlptxt + 98 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 99 * 80, 80, __text + 7384 /* "   option invokes this behavior." */, 32);
+            Assign(hlptxt + 100 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(hlptxt + 101 * 80, 80, __text + 7424 /* "   Coordinate bounds displayed for such a group are minimum and maximum" */, 71);
+            Assign(hlptxt + 102 * 80, 80, __text + 7496 /* "   values, taken over the group. It is possible for coverage gaps to exist" */, 74);
+            Assign(hlptxt + 103 * 80, 80, __text + 7576 /* "   within these bounds. The gaps are not displayed by default; the option" */, 73);
+            Assign(hlptxt + 104 * 80, 80, __text + 7656 /* "   -gaps causes DSKBRIEF to display them." */, 41);
 
-            Assign(usgtxt, 80, _text + 3760 /* "   DSKBRIEF is a command-line utility program that displays a summary of" */, 72);
-            Assign(usgtxt + 1 * 80, 80, _text + 3840 /* "   one or more binary DSK files. The program usage is:" */, 54);
-            Assign(usgtxt + 2 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 3 * 80, 80, _text + 3896 /* "      % dskbrief [options] file [file...]" */, 41);
-            Assign(usgtxt + 4 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 5 * 80, 80, _text + 4728 /* "   The available options are shown below. The order of options is not" */, 69);
-            Assign(usgtxt + 6 * 80, 80, _text + 4800 /* "   significant. The option keys must be lowercase as shown below." */, 65);
-            Assign(usgtxt + 7 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 8 * 80, 80, _text + 4872 /* "         -a       Treat all DSK files as a single file." */, 55);
-            Assign(usgtxt + 9 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 10 * 80, 80, _text + 7704 /* "         -gaps    Display coverage gaps. Applies only when -a is used." */, 70);
-            Assign(usgtxt + 11 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 12 * 80, 80, _text + 4976 /* "         -ext     Display extended summaries: these include data type, data" */, 75);
-            Assign(usgtxt + 13 * 80, 80, _text + 5056 /* "                  class, and time bounds. This option applies to summaries" */, 74);
-            Assign(usgtxt + 14 * 80, 80, _text + 5136 /* "                  of groups of DSK segments." */, 44);
-            Assign(usgtxt + 15 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 16 * 80, 80, _text + 5184 /* "         -tg      Require segment time bounds to match when grouping" */, 68);
-            Assign(usgtxt + 17 * 80, 80, _text + 5256 /* "                  segments." */, 27);
-            Assign(usgtxt + 18 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 19 * 80, 80, _text + 5288 /* "         -seg     Display a segment-by-segment summary." */, 55);
-            Assign(usgtxt + 20 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 21 * 80, 80, _text + 5344 /* "         -full    Display a detailed summary for each segment, including" */, 72);
-            Assign(usgtxt + 22 * 80, 80, _text + 5424 /* "                  data-type-specific parameters. This option implies a" */, 70);
-            Assign(usgtxt + 23 * 80, 80, _text + 5496 /* "                  segment-by-segment summary." */, 45);
-            Assign(usgtxt + 24 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 25 * 80, 80, _text + 5544 /* "         -d <n>   Display n significant digits of floating point values." */, 72);
-            Assign(usgtxt + 26 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 27 * 80, 80, _text + 5624 /* "         -v       Display the version of this program." */, 54);
-            Assign(usgtxt + 28 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 29 * 80, 80, _text + 5680 /* "         -h       Display help text." */, 36);
-            Assign(usgtxt + 30 * 80, 80, _text + 80 /* " " */, 1);
-            Assign(usgtxt + 31 * 80, 80, _text + 5720 /* "         -u       Display usage text." */, 37);
+            Assign(usgtxt, 80, __text + 3760 /* "   DSKBRIEF is a command-line utility program that displays a summary of" */, 72);
+            Assign(usgtxt + 1 * 80, 80, __text + 3840 /* "   one or more binary DSK files. The program usage is:" */, 54);
+            Assign(usgtxt + 2 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 3 * 80, 80, __text + 3896 /* "      % dskbrief [options] file [file...]" */, 41);
+            Assign(usgtxt + 4 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 5 * 80, 80, __text + 4728 /* "   The available options are shown below. The order of options is not" */, 69);
+            Assign(usgtxt + 6 * 80, 80, __text + 4800 /* "   significant. The option keys must be lowercase as shown below." */, 65);
+            Assign(usgtxt + 7 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 8 * 80, 80, __text + 4872 /* "         -a       Treat all DSK files as a single file." */, 55);
+            Assign(usgtxt + 9 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 10 * 80, 80, __text + 7704 /* "         -gaps    Display coverage gaps. Applies only when -a is used." */, 70);
+            Assign(usgtxt + 11 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 12 * 80, 80, __text + 4976 /* "         -ext     Display extended summaries: these include data type, data" */, 75);
+            Assign(usgtxt + 13 * 80, 80, __text + 5056 /* "                  class, and time bounds. This option applies to summaries" */, 74);
+            Assign(usgtxt + 14 * 80, 80, __text + 5136 /* "                  of groups of DSK segments." */, 44);
+            Assign(usgtxt + 15 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 16 * 80, 80, __text + 5184 /* "         -tg      Require segment time bounds to match when grouping" */, 68);
+            Assign(usgtxt + 17 * 80, 80, __text + 5256 /* "                  segments." */, 27);
+            Assign(usgtxt + 18 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 19 * 80, 80, __text + 5288 /* "         -seg     Display a segment-by-segment summary." */, 55);
+            Assign(usgtxt + 20 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 21 * 80, 80, __text + 5344 /* "         -full    Display a detailed summary for each segment, including" */, 72);
+            Assign(usgtxt + 22 * 80, 80, __text + 5424 /* "                  data-type-specific parameters. This option implies a" */, 70);
+            Assign(usgtxt + 23 * 80, 80, __text + 5496 /* "                  segment-by-segment summary." */, 45);
+            Assign(usgtxt + 24 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 25 * 80, 80, __text + 5544 /* "         -d <n>   Display n significant digits of floating point values." */, 72);
+            Assign(usgtxt + 26 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 27 * 80, 80, __text + 5624 /* "         -v       Display the version of this program." */, 54);
+            Assign(usgtxt + 28 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 29 * 80, 80, __text + 5680 /* "         -h       Display help text." */, 36);
+            Assign(usgtxt + 30 * 80, 80, __text + 80 /* " " */, 1);
+            Assign(usgtxt + 31 * 80, 80, __text + 5720 /* "         -u       Display usage text." */, 37);
 
             first_value = 0;
         }
 
-        if (_SpiceLib.EQSTR(inftyp, inftyp_len, _text + 784 /* "VERSION" */, 7))
+        if (_SpiceLib.EQSTR(inftyp, inftyp_len, __text + 784 /* "VERSION" */, 7))
         {
             //
             // Create and display "version" message.
             //
-            _SpiceLib.TKVRSN(_text + 7776 /* "TOOLKIT" */, 7, verstr, 80);
+            _SpiceLib.TKVRSN(__text + 7776 /* "TOOLKIT" */, 7, verstr, 80);
 
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
-            _SpiceLib.TOSTDO(Concat(_s1, 136).Add(_text + 7784 /* "DSKBRIEF Program; Ver. 3.0.0, 02-NOV-2021; Toolkit Ver. " */, 56).Add(verstr, _SpiceLib.RTRIM(verstr, 80)).End(&_i1), _i1);
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(Concat(__s1, 136).Add(__text + 7784 /* "DSKBRIEF Program; Ver. 3.0.0, 02-NOV-2021; Toolkit Ver. " */, 56).Add(verstr, _SpiceLib.RTRIM(verstr, 80)).End(&__i1), __i1);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
         }
-        else if (_SpiceLib.EQSTR(inftyp, inftyp_len, _text + 912 /* "HELP" */, 4))
+        else if (_SpiceLib.EQSTR(inftyp, inftyp_len, __text + 912 /* "HELP" */, 4))
         {
             for (i = 1; i <= hsize; i += 1)
             {
                 _SpiceLib.TOSTDO(hlptxt + (i - 1) * 80, 80);
             }
 
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
         }
-        else if (_SpiceLib.EQSTR(inftyp, inftyp_len, _text + 792 /* "USAGE" */, 5))
+        else if (_SpiceLib.EQSTR(inftyp, inftyp_len, __text + 792 /* "USAGE" */, 5))
         {
             for (i = 1; i <= usize; i += 1)
             {
                 _SpiceLib.TOSTDO(usgtxt + (i - 1) * 80, 80);
             }
 
-            _SpiceLib.TOSTDO(_text + 80 /* " " */, 1);
+            _SpiceLib.TOSTDO(__text + 80 /* " " */, 1);
         }
         else
         {
             //
             // We shouldn't arrive here.
             //
-            _SpiceLib.SETMSG(_text + 7848 /* "Informational message type # is not supported." */, 46);
-            _SpiceLib.ERRCH(_text + 168 /* "#" */, 1, inftyp, inftyp_len);
-            _SpiceLib.SIGERR(_text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _SpiceLib.CHKOUT(_text + 3752 /* "PRCINF" */, 6);
+            _SpiceLib.SETMSG(__text + 7848 /* "Informational message type # is not supported." */, 46);
+            _SpiceLib.ERRCH(__text + 168 /* "#" */, 1, inftyp, inftyp_len);
+            _SpiceLib.SIGERR(__text + 1408 /* "SPICE(NOTSUPPORTED)" */, 19);
+            _SpiceLib.CHKOUT(__text + 3752 /* "PRCINF" */, 6);
             *first = first_value;
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 3752 /* "PRCINF" */, 6);
+        _SpiceLib.CHKOUT(__text + 3752 /* "PRCINF" */, 6);
         *first = first_value;
         return;
     }
@@ -418,14 +418,14 @@ public unsafe partial class DskBriefMain
     private void _PRCINF_scoped(byte* inftyp, int inftyp_len)
     {
         // PRCINF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRCINF_core(inftyp, inftyp_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

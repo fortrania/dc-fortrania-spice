@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TCHECK()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(544);
-        double* dinmon = (double*)(_state + 352);
-        byte* mnames = _state + 200;
-        byte* cname = _state + 322;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(544);
+        double* dinmon = (double*)(__state + 352);
+        byte* mnames = __state + 200;
+        byte* cname = __state + 322;
         dinmon[0] = 31.0;
         dinmon[1] = 28.0;
         dinmon[2] = 31.0;
@@ -50,24 +50,24 @@ public unsafe partial class SpiceLib
         dinmon[9] = 31.0;
         dinmon[10] = 30.0;
         dinmon[11] = 31.0;
-        Assign(mnames, 10, _text + 127888 /* "January" */, 7);
-        Assign(mnames + 10, 10, _text + 127896 /* "February" */, 8);
-        Assign(mnames + 20, 10, _text + 127912 /* "March" */, 5);
-        Assign(mnames + 30, 10, _text + 127920 /* "April" */, 5);
-        Assign(mnames + 40, 10, _text + 127928 /* "May" */, 3);
-        Assign(mnames + 50, 10, _text + 127936 /* "June" */, 4);
-        Assign(mnames + 60, 10, _text + 127944 /* "July" */, 4);
-        Assign(mnames + 70, 10, _text + 127952 /* "August" */, 6);
-        Assign(mnames + 80, 10, _text + 127960 /* "September" */, 9);
-        Assign(mnames + 90, 10, _text + 127976 /* "October" */, 7);
-        Assign(mnames + 100, 10, _text + 127984 /* "November" */, 8);
-        Assign(mnames + 110, 10, _text + 128000 /* "December" */, 8);
-        Assign(cname, 7, _text + 136432 /* "days" */, 4);
-        Assign(cname + 7, 7, _text + 136440 /* "hours" */, 5);
-        Assign(cname + 14, 7, _text + 136448 /* "minutes" */, 7);
-        Assign(cname + 21, 7, _text + 136456 /* "seconds" */, 7);
-        _state_TCHECK = _state;
-        return _state;
+        Assign(mnames, 10, __text + 127888 /* "January" */, 7);
+        Assign(mnames + 10, 10, __text + 127896 /* "February" */, 8);
+        Assign(mnames + 20, 10, __text + 127912 /* "March" */, 5);
+        Assign(mnames + 30, 10, __text + 127920 /* "April" */, 5);
+        Assign(mnames + 40, 10, __text + 127928 /* "May" */, 3);
+        Assign(mnames + 50, 10, __text + 127936 /* "June" */, 4);
+        Assign(mnames + 60, 10, __text + 127944 /* "July" */, 4);
+        Assign(mnames + 70, 10, __text + 127952 /* "August" */, 6);
+        Assign(mnames + 80, 10, __text + 127960 /* "September" */, 9);
+        Assign(mnames + 90, 10, __text + 127976 /* "October" */, 7);
+        Assign(mnames + 100, 10, __text + 127984 /* "November" */, 8);
+        Assign(mnames + 110, 10, __text + 128000 /* "December" */, 8);
+        Assign(cname, 7, __text + 136432 /* "days" */, 4);
+        Assign(cname + 7, 7, __text + 136440 /* "hours" */, 5);
+        Assign(cname + 14, 7, __text + 136448 /* "minutes" */, 7);
+        Assign(cname + 21, 7, __text + 136456 /* "seconds" */, 7);
+        _state_TCHECK = __state;
+        return __state;
     }
 
     // $Procedure TCHECK ( Time Check )
@@ -361,37 +361,37 @@ public unsafe partial class SpiceLib
         // by I,  it returns 0 otherwise.
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TCHECK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TCHECK;
+        if (__state == null)
         {
-            _state = _load_TCHECK();
+            __state = _load_TCHECK();
         }
-        byte* messge = _state + 0;
-        byte* mnames = _state + 200;
-        byte* cname = _state + 322;
-        double* dinmon = (double*)(_state + 352);
-        double* doy = (double*)(_state + 448);
-        double* dinyr = (double*)(_state + 456);
-        double* jun30 = (double*)(_state + 464);
-        double* hubnd = (double*)(_state + 472);
-        double* hlbnd = (double*)(_state + 480);
-        int* comp = (int*)(_state + 488);
-        int* day = (int*)(_state + 492);
-        int* hour = (int*)(_state + 496);
-        int* i = (int*)(_state + 500);
-        int* j = (int*)(_state + 504);
-        int* k = (int*)(_state + 508);
-        int* leapdy = (int*)(_state + 512);
-        int* minute = (int*)(_state + 516);
-        int* month = (int*)(_state + 520);
-        int* myear = (int*)(_state + 524);
-        int* second = (int*)(_state + 528);
-        int* year = (int*)(_state + 532);
-        int* dochck = (int*)(_state + 536);
-        int* modtru = (int*)(_state + 540);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* messge = __state + 0;
+        byte* mnames = __state + 200;
+        byte* cname = __state + 322;
+        double* dinmon = (double*)(__state + 352);
+        double* doy = (double*)(__state + 448);
+        double* dinyr = (double*)(__state + 456);
+        double* jun30 = (double*)(__state + 464);
+        double* hubnd = (double*)(__state + 472);
+        double* hlbnd = (double*)(__state + 480);
+        int* comp = (int*)(__state + 488);
+        int* day = (int*)(__state + 492);
+        int* hour = (int*)(__state + 496);
+        int* i = (int*)(__state + 500);
+        int* j = (int*)(__state + 504);
+        int* k = (int*)(__state + 508);
+        int* leapdy = (int*)(__state + 512);
+        int* minute = (int*)(__state + 516);
+        int* month = (int*)(__state + 520);
+        int* myear = (int*)(__state + 524);
+        int* second = (int*)(__state + 528);
+        int* year = (int*)(__state + 532);
+        int* dochck = (int*)(__state + 536);
+        int* modtru = (int*)(__state + 540);
+        int __i1 = 0;
+        double __d1 = 0;
         static int divble(int year, int i) => Math.Max(0, 1 + ((Math.Abs(year) / i) * i) - Math.Abs(year));
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int mods_value = *mods;
@@ -419,7 +419,7 @@ public unsafe partial class SpiceLib
         if (!(*dochck != 0))
         {
             *ok = 1;
-            Assign(error, error_len, _text + 488 /* " " */, 1);
+            Assign(error, error_len, __text + 488 /* " " */, 1);
             *doy = doy_value;
             *dinyr = dinyr_value;
             *jun30 = jun30_value;
@@ -448,7 +448,7 @@ public unsafe partial class SpiceLib
         modtru_value = 0;
         if (mods_value != 0)
         {
-            modtru_value = (IsEqual(modify, modify_len, _text + 56216 /* "B.C." */, 4)) ? 1 : 0;
+            modtru_value = (IsEqual(modify, modify_len, __text + 56216 /* "B.C." */, 4)) ? 1 : 0;
         }
 
         if (modtru_value != 0)
@@ -475,31 +475,31 @@ public unsafe partial class SpiceLib
         modtru_value = 0;
         if (mods_value != 0)
         {
-            modtru_value = (!IsEqual(modify + 3 * modify_len, modify_len, _text + 488 /* " " */, 1)) ? 1 : 0;
+            modtru_value = (!IsEqual(modify + 3 * modify_len, modify_len, __text + 488 /* " " */, 1)) ? 1 : 0;
         }
 
         if (modtru_value != 0)
         {
             hubnd_value = 13.0;
             hlbnd_value = 1.0;
-            Assign(messge, 200, _text + 136464 /* "The hours component of the time specified was #. When either A.M. or P.M. is specified with the time the hours component must be at least 1.0D0 and less than 13.0D0. " */, 166);
+            Assign(messge, 200, __text + 136464 /* "The hours component of the time specified was #. When either A.M. or P.M. is specified with the time the hours component must be at least 1.0D0 and less than 13.0D0. " */, 166);
         }
         else
         {
             hubnd_value = 24.0;
             hlbnd_value = 0.0;
-            Assign(messge, 200, _text + 136632 /* "The hours component of the time specified was #.  The hours component must be greater than or equal to 0.0D0 and less than 24.0D0. " */, 131);
+            Assign(messge, 200, __text + 136632 /* "The hours component of the time specified was #.  The hours component must be greater than or equal to 0.0D0 and less than 24.0D0. " */, 131);
         }
 
         //
         // We only check YD and YMD anything else is out of the
         // province of this routine.
         //
-        if (!IsEqual(type, type_len, _text + 56160 /* "YD" */, 2) && !IsEqual(type, type_len, _text + 56112 /* "YMD" */, 3))
+        if (!IsEqual(type, type_len, __text + 56160 /* "YD" */, 2) && !IsEqual(type, type_len, __text + 56112 /* "YMD" */, 3))
         {
             *ok = 0;
-            Assign(error, error_len, _text + 136768 /* "The type of the time vector specified was #, only 'YD' and 'YMD' are recognized. " */, 81);
-            REPMC(error, error_len, _text + 992 /* "#" */, 1, type, type_len, error, error_len);
+            Assign(error, error_len, __text + 136768 /* "The type of the time vector specified was #, only 'YD' and 'YMD' are recognized. " */, 81);
+            REPMC(error, error_len, __text + 992 /* "#" */, 1, type, type_len, error, error_len);
             *doy = doy_value;
             *dinyr = dinyr_value;
             *jun30 = jun30_value;
@@ -525,8 +525,8 @@ public unsafe partial class SpiceLib
         if (tvec[0] != (double)*year)
         {
             *ok = 0;
-            Assign(error, error_len, _text + 136856 /* "The year value was #.  This must be an integral value. " */, 55);
-            REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[0], Arg(&_i1, 8), error, error_len);
+            Assign(error, error_len, __text + 136856 /* "The year value was #.  This must be an integral value. " */, 55);
+            REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[0], Arg(&__i1, 8), error, error_len);
 
             *doy = doy_value;
             *dinyr = dinyr_value;
@@ -547,7 +547,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        if (IsEqual(type, type_len, _text + 56160 /* "YD" */, 2))
+        if (IsEqual(type, type_len, __text + 56160 /* "YD" */, 2))
         {
             day_value = 2;
             hour_value = 3;
@@ -558,11 +558,11 @@ public unsafe partial class SpiceLib
             if (tvec[1] >= dinyr_value + 1.0 || tvec[1] < 1.0)
             {
                 *ok = 0;
-                Assign(error, error_len, _text + 136912 /* "Day # has been specified for the year #. The correct range for the day of year for this year is from 1 to #. " */, 109);
+                Assign(error, error_len, __text + 136912 /* "Day # has been specified for the year #. The correct range for the day of year for this year is from 1 to #. " */, 109);
 
-                REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[1], Arg(&_i1, 8), error, error_len);
-                REPMI(error, error_len, _text + 992 /* "#" */, 1, year, error, error_len);
-                REPMI(error, error_len, _text + 992 /* "#" */, 1, Arg(&_i1, 365 + leapdy_value), error, error_len);
+                REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[1], Arg(&__i1, 8), error, error_len);
+                REPMI(error, error_len, __text + 992 /* "#" */, 1, year, error, error_len);
+                REPMI(error, error_len, __text + 992 /* "#" */, 1, Arg(&__i1, 365 + leapdy_value), error, error_len);
                 *doy = doy_value;
                 *dinyr = dinyr_value;
                 *jun30 = jun30_value;
@@ -582,7 +582,7 @@ public unsafe partial class SpiceLib
                 return;
             }
         }
-        else if (IsEqual(type, type_len, _text + 56112 /* "YMD" */, 3))
+        else if (IsEqual(type, type_len, __text + 56112 /* "YMD" */, 3))
         {
             month_value = Nint(tvec[1]);
             day_value = 3;
@@ -594,8 +594,8 @@ public unsafe partial class SpiceLib
             if (tvec[1] != (double)month_value)
             {
                 *ok = 0;
-                Assign(error, error_len, _text + 137024 /* "The month specified, #, was not an integer. The month must be an integer in the range from 1 to 12. " */, 100);
-                REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[1], Arg(&_i1, 3), error, error_len);
+                Assign(error, error_len, __text + 137024 /* "The month specified, #, was not an integer. The month must be an integer in the range from 1 to 12. " */, 100);
+                REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[1], Arg(&__i1, 3), error, error_len);
                 *doy = doy_value;
                 *dinyr = dinyr_value;
                 *jun30 = jun30_value;
@@ -617,9 +617,9 @@ public unsafe partial class SpiceLib
             else if (tvec[1] < 1.0 || tvec[1] > 12.0)
             {
                 *ok = 0;
-                Assign(error, error_len, _text + 137128 /* "The month specified was #.  The month must be an integer in the range from 1 to 12 (inclusive). " */, 96);
+                Assign(error, error_len, __text + 137128 /* "The month specified was #.  The month must be an integer in the range from 1 to 12 (inclusive). " */, 96);
                 *month = month_value;
-                REPMI(error, error_len, _text + 992 /* "#" */, 1, month, error, error_len);
+                REPMI(error, error_len, __text + 992 /* "#" */, 1, month, error, error_len);
                 month_value = *month;
                 *doy = doy_value;
                 *dinyr = dinyr_value;
@@ -642,11 +642,11 @@ public unsafe partial class SpiceLib
             else if (tvec[2] < 1.0 || tvec[2] >= dinmon[month_value - 1] + 1.0)
             {
                 *ok = 0;
-                Assign(error, error_len, _text + 137232 /* "The day of the month specified for the month of # was #.  For # the day must be at least 1.0D0 and less than #. " */, 112);
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, mnames + (month_value - 1) * 10, 10, error, error_len);
-                REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[2], Arg(&_i1, 3), error, error_len);
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, mnames + (month_value - 1) * 10, 10, error, error_len);
-                REPMD(error, error_len, _text + 992 /* "#" */, 1, Arg(&_d1, dinmon[month_value - 1] + 1.0), Arg(&_i1, 2), error, error_len);
+                Assign(error, error_len, __text + 137232 /* "The day of the month specified for the month of # was #.  For # the day must be at least 1.0D0 and less than #. " */, 112);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, mnames + (month_value - 1) * 10, 10, error, error_len);
+                REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[2], Arg(&__i1, 3), error, error_len);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, mnames + (month_value - 1) * 10, 10, error, error_len);
+                REPMD(error, error_len, __text + 992 /* "#" */, 1, Arg(&__d1, dinmon[month_value - 1] + 1.0), Arg(&__i1, 2), error, error_len);
                 *doy = doy_value;
                 *dinyr = dinyr_value;
                 *jun30 = jun30_value;
@@ -666,8 +666,8 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            int _last1 = month_value - 1;
-            for (*i = 1; *i <= _last1; *i += 1)
+            int __last1 = month_value - 1;
+            for (*i = 1; *i <= __last1; *i += 1)
             {
                 doy_value = doy_value + dinmon[*i - 1];
             }
@@ -682,7 +682,7 @@ public unsafe partial class SpiceLib
         {
             *ok = 0;
             Assign(error, error_len, messge, 200);
-            REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[hour_value - 1], Arg(&_i1, 2), error, error_len);
+            REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[hour_value - 1], Arg(&__i1, 2), error, error_len);
             *doy = doy_value;
             *dinyr = dinyr_value;
             *jun30 = jun30_value;
@@ -704,8 +704,8 @@ public unsafe partial class SpiceLib
         else if (tvec[minute_value - 1] >= 60.0 || tvec[minute_value - 1] < 0.0)
         {
             *ok = 0;
-            Assign(error, error_len, _text + 137352 /* "The minutes component of the time specified was #. This value must be greater than or equal to 0.0 and less than 60.0. " */, 119);
-            REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[minute_value - 1], Arg(&_i1, 2), error, error_len);
+            Assign(error, error_len, __text + 137352 /* "The minutes component of the time specified was #. This value must be greater than or equal to 0.0 and less than 60.0. " */, 119);
+            REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[minute_value - 1], Arg(&__i1, 2), error, error_len);
             *doy = doy_value;
             *dinyr = dinyr_value;
             *jun30 = jun30_value;
@@ -733,7 +733,7 @@ public unsafe partial class SpiceLib
             modtru_value = 0;
             if (mods_value != 0)
             {
-                modtru_value = (IsEqual(modify + 3 * modify_len, modify_len, _text + 55744 /* "P.M." */, 4)) ? 1 : 0;
+                modtru_value = (IsEqual(modify + 3 * modify_len, modify_len, __text + 55744 /* "P.M." */, 4)) ? 1 : 0;
             }
 
             if (tvec[second_value - 1] < 61.0 && tvec[second_value - 1] > 0.0 && tvec[minute_value - 1] == 59.0 && tvec[hour_value - 1] == 23.0 && (doy_value == dinyr_value || doy_value == jun30_value))
@@ -752,9 +752,9 @@ public unsafe partial class SpiceLib
                 //
 
                 *ok = 0;
-                Assign(error, error_len, _text + 137472 /* "The seconds component of time must be at least 0.0D0 and less than 60.0D0 (61.0D0 during the last minute of June 30 and December 31). The value supplied was #. " */, 160);
+                Assign(error, error_len, __text + 137472 /* "The seconds component of time must be at least 0.0D0 and less than 60.0D0 (61.0D0 during the last minute of June 30 and December 31). The value supplied was #. " */, 160);
 
-                REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[second_value - 1], Arg(&_i1, 8), error, error_len);
+                REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[second_value - 1], Arg(&__i1, 8), error, error_len);
                 *doy = doy_value;
                 *dinyr = dinyr_value;
                 *jun30 = jun30_value;
@@ -781,27 +781,27 @@ public unsafe partial class SpiceLib
         //
         comp_value = 0;
 
-        int _last2 = minute_value;
-        for (*i = day_value; *i <= _last2; *i += 1)
+        int __last2 = minute_value;
+        for (*i = day_value; *i <= __last2; *i += 1)
         {
             comp_value = comp_value + 1;
             k_value = comp_value;
 
             if (tvec[*i - 1] != Nint(tvec[*i - 1]))
             {
-                int _last3 = second_value;
-                for (j_value = *i + 1; j_value <= _last3; j_value += 1)
+                int __last3 = second_value;
+                for (j_value = *i + 1; j_value <= __last3; j_value += 1)
                 {
                     k_value = k_value + 1;
 
                     if (tvec[j_value - 1] != 0.0)
                     {
                         *ok = 0;
-                        Assign(error, error_len, _text + 137640 /* "The '#' component of the date has a fractional component.  This is allowed only if all components of lesser significance have value 0.0D0. However the '#' component has value #. " */, 178);
+                        Assign(error, error_len, __text + 137640 /* "The '#' component of the date has a fractional component.  This is allowed only if all components of lesser significance have value 0.0D0. However the '#' component has value #. " */, 178);
 
-                        REPMC(error, error_len, _text + 992 /* "#" */, 1, cname + (comp_value - 1) * 7, 7, error, error_len);
-                        REPMC(error, error_len, _text + 992 /* "#" */, 1, cname + (k_value - 1) * 7, 7, error, error_len);
-                        REPMD(error, error_len, _text + 992 /* "#" */, 1, &tvec[j_value - 1], Arg(&_i1, 2), error, error_len);
+                        REPMC(error, error_len, __text + 992 /* "#" */, 1, cname + (comp_value - 1) * 7, 7, error, error_len);
+                        REPMC(error, error_len, __text + 992 /* "#" */, 1, cname + (k_value - 1) * 7, 7, error, error_len);
+                        REPMD(error, error_len, __text + 992 /* "#" */, 1, &tvec[j_value - 1], Arg(&__i1, 2), error, error_len);
                         *doy = doy_value;
                         *dinyr = dinyr_value;
                         *jun30 = jun30_value;
@@ -829,7 +829,7 @@ public unsafe partial class SpiceLib
         // tests.
         //
         *ok = 1;
-        Assign(error, error_len, _text + 488 /* " " */, 1);
+        Assign(error, error_len, __text + 488 /* " " */, 1);
         *doy = doy_value;
         *dinyr = dinyr_value;
         *jun30 = jun30_value;
@@ -852,13 +852,13 @@ public unsafe partial class SpiceLib
     // $Procedure TPARCH ( Parse check---check format of strings )
     public void TPARCH(byte* type, int type_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TCHECK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TCHECK;
+        if (__state == null)
         {
-            _state = _load_TCHECK();
+            __state = _load_TCHECK();
         }
-        int* dochck = (int*)(_state + 536);
+        int* dochck = (int*)(__state + 536);
 
         // $ Abstract
         //
@@ -1144,7 +1144,7 @@ public unsafe partial class SpiceLib
         //
         // -&
 
-        *dochck = EQSTR(type, type_len, _text + 128368 /* "YES" */, 3) ? 1 : 0;
+        *dochck = EQSTR(type, type_len, __text + 128368 /* "YES" */, 3) ? 1 : 0;
 
         return;
     }
@@ -1152,13 +1152,13 @@ public unsafe partial class SpiceLib
     // $Procedure TCHCKD ( Time components are checked )
     public void TCHCKD(byte* type, int type_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TCHECK;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TCHECK;
+        if (__state == null)
         {
-            _state = _load_TCHECK();
+            __state = _load_TCHECK();
         }
-        int* dochck = (int*)(_state + 536);
+        int* dochck = (int*)(__state + 536);
 
         // $ Abstract
         //
@@ -1296,11 +1296,11 @@ public unsafe partial class SpiceLib
 
         if (*dochck != 0)
         {
-            Assign(type, type_len, _text + 128368 /* "YES" */, 3);
+            Assign(type, type_len, __text + 128368 /* "YES" */, 3);
         }
         else
         {
-            Assign(type, type_len, _text + 137824 /* "NO" */, 2);
+            Assign(type, type_len, __text + 137824 /* "NO" */, 2);
         }
 
         return;

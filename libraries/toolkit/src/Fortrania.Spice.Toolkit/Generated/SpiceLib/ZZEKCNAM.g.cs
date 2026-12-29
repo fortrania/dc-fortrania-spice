@@ -143,10 +143,10 @@ public unsafe partial class SpiceLib
 
         const int cnamsz = 32;
         int nambas = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        int _i4 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        int __i4 = 0;
 
         //
         // Use discovery check-in.
@@ -156,6 +156,6 @@ public unsafe partial class SpiceLib
         //
         nambas = coldsc[4];
 
-        DASRDC(handle, Arg(&_i1, nambas + 1), Arg(&_i2, nambas + cnamsz), Arg(&_i3, 1), Arg(&_i4, cnamsz), column, column_len);
+        DASRDC(handle, Arg(&__i1, nambas + 1), Arg(&__i2, nambas + cnamsz), Arg(&__i3, 1), Arg(&__i4, cnamsz), column, column_len);
     }
 }

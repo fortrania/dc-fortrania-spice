@@ -269,17 +269,17 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int dummy = 0;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         if (first_value != 0)
         {
-            CHKIN(_text + 232000 /* "ZZPINI" */, 6);
+            CHKIN(__text + 232000 /* "ZZPINI" */, 6);
 
-            int _last1 = *maxvar;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = *maxvar;
+            for (i = 1; i <= __last1; i += 1)
             {
                 namlst[i - 1] = 0;
                 datlst[i - 1] = 0;
@@ -292,8 +292,8 @@ public unsafe partial class SpiceLib
             dummy = ZZSHSH(maxvar);
             dummy = TOUCHI(&dummy);
 
-            Assign(begdat, begdat_len, _text + 96584 /* "\\begindata" */, 10);
-            Assign(begtxt, begtxt_len, _text + 96600 /* "\\begintext" */, 10);
+            Assign(begdat, begdat_len, __text + 96584 /* "\\begindata" */, 10);
+            Assign(begtxt, begtxt_len, __text + 96600 /* "\\begintext" */, 10);
 
             LNKINI(maxvar, nmpool);
             LNKINI(maxval, dppool);
@@ -315,7 +315,7 @@ public unsafe partial class SpiceLib
                 first_value = 0;
             }
 
-            CHKOUT(_text + 232000 /* "ZZPINI" */, 6);
+            CHKOUT(__text + 232000 /* "ZZPINI" */, 6);
             *first = first_value;
             return;
         }

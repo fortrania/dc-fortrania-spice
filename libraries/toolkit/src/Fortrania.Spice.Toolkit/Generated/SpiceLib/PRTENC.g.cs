@@ -191,7 +191,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int minlen = 5;
         const int chbase = 128;
         int @base = 0;
@@ -206,16 +206,16 @@ public unsafe partial class SpiceLib
         //
         if (string_len < minlen)
         {
-            CHKIN(_text + 95408 /* "PRTENC" */, 6);
-            SIGERR(_text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
-            CHKOUT(_text + 95408 /* "PRTENC" */, 6);
+            CHKIN(__text + 95408 /* "PRTENC" */, 6);
+            SIGERR(__text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
+            CHKOUT(__text + 95408 /* "PRTENC" */, 6);
             return;
         }
         else if (number_value < 0)
         {
-            CHKIN(_text + 95408 /* "PRTENC" */, 6);
-            SIGERR(_text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
-            CHKOUT(_text + 95408 /* "PRTENC" */, 6);
+            CHKIN(__text + 95408 /* "PRTENC" */, 6);
+            SIGERR(__text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
+            CHKOUT(__text + 95408 /* "PRTENC" */, 6);
             return;
         }
 
@@ -237,9 +237,9 @@ public unsafe partial class SpiceLib
         //
         if (num > 0)
         {
-            CHKIN(_text + 95408 /* "PRTENC" */, 6);
-            SIGERR(_text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
-            CHKOUT(_text + 95408 /* "PRTENC" */, 6);
+            CHKIN(__text + 95408 /* "PRTENC" */, 6);
+            SIGERR(__text + 53312 /* "SPICE(OUTOFRANGE)" */, 17);
+            CHKOUT(__text + 95408 /* "PRTENC" */, 6);
         }
 
         return;
@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
     // $Procedure PRTDEC ( Decode a character string )
     public void PRTDEC(byte* @string, int string_len, int* number)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int minlen = 5;
         const int chbase = 128;
         int @base = 0;
@@ -388,9 +388,9 @@ public unsafe partial class SpiceLib
 
         if (string_len < minlen)
         {
-            CHKIN(_text + 95416 /* "PRTDEC" */, 6);
-            SIGERR(_text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
-            CHKOUT(_text + 95416 /* "PRTDEC" */, 6);
+            CHKIN(__text + 95416 /* "PRTDEC" */, 6);
+            SIGERR(__text + 53288 /* "SPICE(INSUFFLEN)" */, 16);
+            CHKOUT(__text + 95416 /* "PRTDEC" */, 6);
             *number = number_value;
             return;
         }

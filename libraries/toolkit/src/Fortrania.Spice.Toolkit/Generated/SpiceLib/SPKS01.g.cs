@@ -201,14 +201,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 80;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[568];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[568];
+            __locals = __onStack;
         }
-        double* data = (double*)_locals;
+        double* data = (double*)__locals;
         int nrec = 0;
         int ndir = 0;
         int offe = 0;
@@ -216,8 +216,8 @@ public unsafe partial class SpiceLib
         int last = 0;
         int offset = 0;
         int i = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double begin_value = *begin;
         double end_value = *end;
@@ -231,7 +231,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 119592 /* "SPKS01" */, 6);
+            _CHKIN_core(__text + 119592 /* "SPKS01" */, 6);
         }
 
         //
@@ -276,10 +276,10 @@ public unsafe partial class SpiceLib
         first = 0;
         last = 0;
 
-        int _last1 = nrec;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nrec;
+        for (i = 1; i <= __last1; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
 
             if (first == 0 && data[0] >= begin_value)
             {
@@ -297,11 +297,11 @@ public unsafe partial class SpiceLib
         //
         offset = (*baddr - 1) + (first - 1) * 71;
 
-        int _last2 = last;
-        for (i = first; i <= _last2; i += 1)
+        int __last2 = last;
+        for (i = first; i <= __last2; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offset + 1), Arg(&_i2, offset + 71), data);
-            DAFADA(data, Arg(&_i1, 71));
+            DAFGDA(handle, Arg(&__i1, offset + 1), Arg(&__i2, offset + 71), data);
+            DAFADA(data, Arg(&__i1, 71));
 
             offset = offset + 71;
         }
@@ -309,30 +309,30 @@ public unsafe partial class SpiceLib
         //
         // Third pass. Move the epochs.
         //
-        int _last3 = last;
-        for (i = first; i <= _last3; i += 1)
+        int __last3 = last;
+        for (i = first; i <= __last3; i += 1)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
-            DAFADA(data, Arg(&_i1, 1));
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
+            DAFADA(data, Arg(&__i1, 1));
         }
 
         //
         // Get every 100'th epoch for the directory.
         //
-        int _last4 = last;
-        for (i = first + 99; i <= _last4; i += 100)
+        int __last4 = last;
+        for (i = first + 99; i <= __last4; i += 100)
         {
-            DAFGDA(handle, Arg(&_i1, offe + i), Arg(&_i2, offe + i), data);
-            DAFADA(data, Arg(&_i1, 1));
+            DAFGDA(handle, Arg(&__i1, offe + i), Arg(&__i2, offe + i), data);
+            DAFADA(data, Arg(&__i1, 1));
         }
 
         //
         // Add the number of records, and we're done.
         //
         data[0] = (double)(last - first + 1);
-        DAFADA(data, Arg(&_i1, 1));
+        DAFADA(data, Arg(&__i1, 1));
 
-        _CHKOUT_core(_text + 119592 /* "SPKS01" */, 6);
+        _CHKOUT_core(__text + 119592 /* "SPKS01" */, 6);
         return;
     }
 
@@ -340,14 +340,14 @@ public unsafe partial class SpiceLib
     private void _SPKS01_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS01_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDDHMAN()
     {
-        byte* _state = _stateMemory.Allocate(1435504);
-        int* first = (int*)(_state + 0);
-        int* opnfst = (int*)(_state + 4);
+        byte* __state = _stateMemory.Allocate(1435504);
+        int* first = (int*)(__state + 0);
+        int* opnfst = (int*)(__state + 4);
         first[0] = 1;
         opnfst[0] = 1;
-        _state_ZZDDHMAN = _state;
-        return _state;
+        _state_ZZDDHMAN = __state;
+        return __state;
     }
 
     // $Procedure ZZDDHMAN ( Private --- DAF/DAS Handle Manager )
@@ -327,7 +327,7 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -338,9 +338,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 158544 /* "ZZDDHMAN" */, 8);
-            SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-            CHKOUT(_text + 158544 /* "ZZDDHMAN" */, 8);
+            CHKIN(__text + 158544 /* "ZZDDHMAN" */, 8);
+            SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+            CHKOUT(__text + 158544 /* "ZZDDHMAN" */, 8);
         }
 
         return;
@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
     // What ZZDDHOPN does, reached from its entry and from the cores of the project that call it.
     internal void _ZZDDHOPN_core(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numamh = 4;
         const int numarc = 2;
         const int scrtch = 3;
@@ -372,43 +372,43 @@ public unsafe partial class SpiceLib
         const int write = 2;
         const int ftsize = 5000;
         const int recl = 1024;
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        int* opnfst = (int*)(_state + 4);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftamh = (int*)(_state + 20092);
-        int* ftarc = (int*)(_state + 40092);
-        int* ftbff = (int*)(_state + 60092);
-        int* fthan = (int*)(_state + 80092);
-        byte* ftnam = _state + 100096;
-        int* ftrtm = (int*)(_state + 1375096);
-        double* ftmnm = (double*)(_state + 1395096);
-        int* next = (int*)(_state + 1435096);
-        int* nut = (int*)(_state + 1435100);
-        int* utcst = (int*)(_state + 1435104);
-        int* uthan = (int*)(_state + 1435196);
-        int* utlck = (int*)(_state + 1435288);
-        int* utlun = (int*)(_state + 1435380);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
-        int* reqcnt = (int*)(_state + 1435496);
-        byte* _locals = _region.Start + 131496;
+        int* first = (int*)(__state + 0);
+        int* opnfst = (int*)(__state + 4);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftamh = (int*)(__state + 20092);
+        int* ftarc = (int*)(__state + 40092);
+        int* ftbff = (int*)(__state + 60092);
+        int* fthan = (int*)(__state + 80092);
+        byte* ftnam = __state + 100096;
+        int* ftrtm = (int*)(__state + 1375096);
+        double* ftmnm = (double*)(__state + 1395096);
+        int* next = (int*)(__state + 1435096);
+        int* nut = (int*)(__state + 1435100);
+        int* utcst = (int*)(__state + 1435104);
+        int* uthan = (int*)(__state + 1435196);
+        int* utlck = (int*)(__state + 1435288);
+        int* utlun = (int*)(__state + 1435380);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
+        int* reqcnt = (int*)(__state + 1435496);
+        byte* __locals = _region.Start + 131496;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[264];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[264];
+            __locals = __onStack;
         }
-        byte* locfnm = _locals;
-        byte* tmpstr = _locals + 255;
+        byte* locfnm = __locals;
+        byte* tmpstr = __locals + 255;
         double mnm = 0;
         int accmet = 0;
         int bff = 0;
@@ -426,7 +426,7 @@ public unsafe partial class SpiceLib
         int platok = 0;
         int findex = 0;
         int uindex = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         int opnfst_value = *opnfst;
@@ -662,7 +662,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+            _CHKIN_core(__text + 158560 /* "ZZDDHOPN" */, 8);
         }
 
         //
@@ -679,7 +679,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -702,7 +702,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -734,7 +734,7 @@ public unsafe partial class SpiceLib
         //
         Assign(tmpstr, 8, method, method_len);
         UCASE(tmpstr, 8, tmpstr, 8);
-        accmet = ISRCHC(tmpstr, 8, Arg(&_i1, numamh), stramh, 8);
+        accmet = ISRCHC(tmpstr, 8, Arg(&__i1, numamh), stramh, 8);
 
         //
         // Check if the code was located.
@@ -745,11 +745,11 @@ public unsafe partial class SpiceLib
             // Recall HANDLE was initialized to 0, and this invalid
             // value is returned to the caller.
             //
-            SETMSG(_text + 158576 /* "The attempt to load file, '#', with access method, '#', failed because this access method is unsupported." */, 105);
-            _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-            _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
-            SIGERR(_text + 158688 /* "SPICE(UNSUPPORTEDMETHOD)" */, 24);
-            _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+            SETMSG(__text + 158576 /* "The attempt to load file, '#', with access method, '#', failed because this access method is unsupported." */, 105);
+            _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+            _ERRCH_core(__text + 992 /* "#" */, 1, method, method_len);
+            SIGERR(__text + 158688 /* "SPICE(UNSUPPORTEDMETHOD)" */, 24);
+            _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
             *first = first_value;
             *opnfst = opnfst_value;
             *nft = nft_value;
@@ -763,7 +763,7 @@ public unsafe partial class SpiceLib
         //
         Assign(tmpstr, 8, arch, arch_len);
         UCASE(tmpstr, 8, tmpstr, 8);
-        filarc = ISRCHC(tmpstr, 8, Arg(&_i1, numarc), strarc, 8);
+        filarc = ISRCHC(tmpstr, 8, Arg(&__i1, numarc), strarc, 8);
 
         //
         // Check if the code was located.
@@ -774,11 +774,11 @@ public unsafe partial class SpiceLib
             // Recall HANDLE was initialized to 0, and this invalid
             // value is returned to the caller.
             //
-            SETMSG(_text + 158720 /* "The attempt to load file, '#', with architecture, '#', failed because this file architecture is unsupported." */, 108);
-            _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-            _ERRCH_core(_text + 992 /* "#" */, 1, arch, arch_len);
-            SIGERR(_text + 158832 /* "SPICE(UNSUPPORTEDARCH)" */, 22);
-            _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+            SETMSG(__text + 158720 /* "The attempt to load file, '#', with architecture, '#', failed because this file architecture is unsupported." */, 108);
+            _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+            _ERRCH_core(__text + 992 /* "#" */, 1, arch, arch_len);
+            SIGERR(__text + 158832 /* "SPICE(UNSUPPORTEDARCH)" */, 22);
+            _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
             *first = first_value;
             *opnfst = opnfst_value;
             *nft = nft_value;
@@ -806,9 +806,9 @@ public unsafe partial class SpiceLib
                 // Recall HANDLE was initialized to 0, and this invalid
                 // value is returned to the caller.
                 //
-                SETMSG(_text + 158856 /* "The maximum number of units are locked to handles.  As such, there is no room to open the requested scratch file." */, 113);
-                SIGERR(_text + 158976 /* "SPICE(UTFULL)" */, 13);
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                SETMSG(__text + 158856 /* "The maximum number of units are locked to handles.  As such, there is no room to open the requested scratch file." */, 113);
+                SIGERR(__text + 158976 /* "SPICE(UTFULL)" */, 13);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -826,15 +826,15 @@ public unsafe partial class SpiceLib
             //
             // Check for a non-blank file name.
             //
-            if (IsEqual(locfnm, 255, _text + 488 /* " " */, 1))
+            if (IsEqual(locfnm, 255, __text + 488 /* " " */, 1))
             {
                 //
                 // Recall HANDLE was initialized to 0, and this invalid
                 // value is returned to the caller.
                 //
-                SETMSG(_text + 158992 /* "The attempt to load the file has failed, because the filename is blank." */, 71);
-                SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                SETMSG(__text + 158992 /* "The attempt to load the file has failed, because the filename is blank." */, 71);
+                SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -866,7 +866,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -885,10 +885,10 @@ public unsafe partial class SpiceLib
                 // Recall HANDLE was initialized to 0, and this invalid
                 // value is returned to the caller.
                 //
-                SETMSG(_text + 36448 /* "The file '#' does not exist." */, 28);
-                _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                SIGERR(_text + 62048 /* "SPICE(FILENOTFOUND)" */, 19);
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                SETMSG(__text + 36448 /* "The file '#' does not exist." */, 28);
+                _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                SIGERR(__text + 62048 /* "SPICE(FILENOTFOUND)" */, 19);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -917,9 +917,9 @@ public unsafe partial class SpiceLib
                     // Recall HANDLE was initialized to 0, and this invalid
                     // value is returned to the caller.
                     //
-                    SETMSG(_text + 159064 /* "INQUIRE failed." */, 15);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                    SETMSG(__text + 159064 /* "INQUIRE failed." */, 15);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                     *first = first_value;
                     *opnfst = opnfst_value;
                     *nft = nft_value;
@@ -931,11 +931,11 @@ public unsafe partial class SpiceLib
                 // Signal the error. Recall HANDLE was initialized to 0, and
                 // this invalid value is returned to the caller.
                 //
-                SETMSG(_text + 159080 /* "The file '#' is already connected to unit #." */, 44);
-                _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &loclun);
-                SIGERR(_text + 159128 /* "SPICE(IMPROPEROPEN)" */, 19);
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                SETMSG(__text + 159080 /* "The file '#' is already connected to unit #." */, 44);
+                _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &loclun);
+                SIGERR(__text + 159128 /* "SPICE(IMPROPEROPEN)" */, 19);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -950,7 +950,7 @@ public unsafe partial class SpiceLib
             if (locfnd != 0)
             {
                 *nft = nft_value;
-                findex = BSRCHI(Arg(&_i1, Math.Abs(inqhan)), nft, ftabs);
+                findex = BSRCHI(Arg(&__i1, Math.Abs(inqhan)), nft, ftabs);
                 nft_value = *nft;
 
                 //
@@ -963,12 +963,12 @@ public unsafe partial class SpiceLib
                     // Recall HANDLE was initialized to 0, and this invalid
                     // value is returned to the caller.
                     //
-                    SETMSG(_text + 159152 /* "The attempt to load file '#' as a # has failed because it is already loaded as a #." */, 83);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (filarc - 1) * 8, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
-                    SIGERR(_text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
-                    _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                    SETMSG(__text + 159152 /* "The attempt to load file '#' as a # has failed because it is already loaded as a #." */, 83);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (filarc - 1) * 8, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
+                    SIGERR(__text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
+                    _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                     *first = first_value;
                     *opnfst = opnfst_value;
                     *nft = nft_value;
@@ -987,10 +987,10 @@ public unsafe partial class SpiceLib
                     // Recall HANDLE was initialized to 0, and this invalid
                     // value is returned to the caller.
                     //
-                    SETMSG(_text + 159264 /* "File '#' already loaded." */, 24);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                    SIGERR(_text + 159296 /* "SPICE(FILEOPENCONFLICT)" */, 23);
-                    _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                    SETMSG(__text + 159264 /* "File '#' already loaded." */, 24);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                    SIGERR(__text + 159296 /* "SPICE(FILEOPENCONFLICT)" */, 23);
+                    _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                     *first = first_value;
                     *opnfst = opnfst_value;
                     *nft = nft_value;
@@ -1010,12 +1010,12 @@ public unsafe partial class SpiceLib
                     // Recall HANDLE was initialized to 0, and this invalid
                     // value is returned to the caller.
                     //
-                    SETMSG(_text + 159320 /* "Unable to load file '#' for # access.  It is already loaded with the conflicting access #." */, 90);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, stramh + (accmet - 1) * 8, 8);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, stramh + (ftamh[findex - 1] - 1) * 8, 8);
-                    SIGERR(_text + 159416 /* "SPICE(RWCONFLICT)" */, 17);
-                    _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                    SETMSG(__text + 159320 /* "Unable to load file '#' for # access.  It is already loaded with the conflicting access #." */, 90);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, stramh + (accmet - 1) * 8, 8);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, stramh + (ftamh[findex - 1] - 1) * 8, 8);
+                    SIGERR(__text + 159416 /* "SPICE(RWCONFLICT)" */, 17);
+                    _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                     *first = first_value;
                     *opnfst = opnfst_value;
                     *nft = nft_value;
@@ -1030,7 +1030,7 @@ public unsafe partial class SpiceLib
                 //
                 *handle = fthan[findex - 1];
 
-                _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+                _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
                 *first = first_value;
                 *opnfst = opnfst_value;
                 *nft = nft_value;
@@ -1049,13 +1049,13 @@ public unsafe partial class SpiceLib
             // Recall HANDLE was initialized to 0, and this invalid
             // value is returned to the caller.
             //
-            SETMSG(_text + 159440 /* "The file table is full, with # entries. As a result, the file '#' could not be loaded." */, 86);
+            SETMSG(__text + 159440 /* "The file table is full, with # entries. As a result, the file '#' could not be loaded." */, 86);
             *nft = nft_value;
-            _ERRINT_core(_text + 992 /* "#" */, 1, nft);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nft);
             nft_value = *nft;
-            _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-            SIGERR(_text + 159528 /* "SPICE(FTFULL)" */, 13);
-            _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+            _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+            SIGERR(__text + 159528 /* "SPICE(FTFULL)" */, 13);
+            _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
             *first = first_value;
             *opnfst = opnfst_value;
             *nft = nft_value;
@@ -1081,7 +1081,7 @@ public unsafe partial class SpiceLib
         //
         if (FAILED())
         {
-            _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+            _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
             *first = first_value;
             *opnfst = opnfst_value;
             *nft = nft_value;
@@ -1200,21 +1200,21 @@ public unsafe partial class SpiceLib
             //
             if (accmet == scrtch)
             {
-                SETMSG(_text + 159544 /* "Attempt to open scratch file failed. IOSTAT was #." */, 50);
+                SETMSG(__text + 159544 /* "Attempt to open scratch file failed. IOSTAT was #." */, 50);
             }
             else if (accmet == @new)
             {
-                SETMSG(_text + 159600 /* "Attempt to create new file, '$' failed. IOSTAT was #." */, 53);
+                SETMSG(__text + 159600 /* "Attempt to create new file, '$' failed. IOSTAT was #." */, 53);
             }
             else
             {
-                SETMSG(_text + 159656 /* "Attempt to open file, '$' for % access failed. IOSTAT was #." */, 60);
+                SETMSG(__text + 159656 /* "Attempt to open file, '$' for % access failed. IOSTAT was #." */, 60);
             }
 
-            _ERRCH_core(_text + 77264 /* "$" */, 1, locfnm, 255);
-            _ERRCH_core(_text + 94192 /* "%" */, 1, stramh + (accmet - 1) * 8, 8);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 152824 /* "SPICE(FILEOPENFAIL)" */, 19);
+            _ERRCH_core(__text + 77264 /* "$" */, 1, locfnm, 255);
+            _ERRCH_core(__text + 94192 /* "%" */, 1, stramh + (accmet - 1) * 8, 8);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 152824 /* "SPICE(FILEOPENFAIL)" */, 19);
         }
         else if (accmet == scrtch)
         {
@@ -1229,8 +1229,8 @@ public unsafe partial class SpiceLib
             // the scratch file.  Set the initial value of LOCFNM, in case
             // the INQUIRE does not replace it.
             //
-            Assign(locfnm, 255, _text + 159720 /* "# SCRATCH FILE" */, 14);
-            REPMC(locfnm, 255, _text + 992 /* "#" */, 1, strarc + (filarc - 1) * 8, 8, locfnm, 255);
+            Assign(locfnm, 255, __text + 159720 /* "# SCRATCH FILE" */, 14);
+            REPMC(locfnm, 255, __text + 992 /* "#" */, 1, strarc + (filarc - 1) * 8, 8, locfnm, 255);
 
             iostat = _io.InquireUnit(ProgramUnits.ZZDDHMAN.Value, utlun[uindex - 1], name: locfnm, nameLength: 255);
 
@@ -1240,8 +1240,8 @@ public unsafe partial class SpiceLib
             //
             if (iostat != 0)
             {
-                Assign(locfnm, 255, _text + 159720 /* "# SCRATCH FILE" */, 14);
-                REPMC(locfnm, 255, _text + 992 /* "#" */, 1, strarc + (filarc - 1) * 8, 8, locfnm, 255);
+                Assign(locfnm, 255, __text + 159720 /* "# SCRATCH FILE" */, 14);
+                REPMC(locfnm, 255, __text + 992 /* "#" */, 1, strarc + (filarc - 1) * 8, 8, locfnm, 255);
             }
 
             //
@@ -1287,16 +1287,16 @@ public unsafe partial class SpiceLib
 
                         if (bff == 0)
                         {
-                            SETMSG(_text + 159736 /* "Attempt to open file, '#', for read access has failed.  This file utilizes an unknown binary file format.  This error may result from attempting to open a corrupt file or one of an unknown type." */, 194);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                            SIGERR(_text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+                            SETMSG(__text + 159736 /* "Attempt to open file, '#', for read access has failed.  This file utilizes an unknown binary file format.  This error may result from attempting to open a corrupt file or one of an unknown type." */, 194);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                            SIGERR(__text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
                         }
                         else
                         {
-                            SETMSG(_text + 159936 /* "Attempt to open file, '#', for read access has failed.  The non-native binary file format '#' is not currently supported on this platform.  Obtain a transfer format version, and convert it to the native format. See the Convert User's Guide for details." */, 252);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (bff - 1) * 8, 8);
-                            SIGERR(_text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+                            SETMSG(__text + 159936 /* "Attempt to open file, '#', for read access has failed.  The non-native binary file format '#' is not currently supported on this platform.  Obtain a transfer format version, and convert it to the native format. See the Convert User's Guide for details." */, 252);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                            _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (bff - 1) * 8, 8);
+                            SIGERR(__text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
                         }
                     }
                 }
@@ -1314,19 +1314,19 @@ public unsafe partial class SpiceLib
                     {
                         error = 1;
 
-                        SETMSG(_text + 160192 /* "Attempt to open file, '#', for write access has failed.  This file utilizes an unknown binary file format.  This error may result from attempting to open a corrupt file or one of an unknown type." */, 195);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                        SIGERR(_text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+                        SETMSG(__text + 160192 /* "Attempt to open file, '#', for write access has failed.  This file utilizes an unknown binary file format.  This error may result from attempting to open a corrupt file or one of an unknown type." */, 195);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                        SIGERR(__text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
                     }
                     else if (bff != natbff_value)
                     {
                         error = 1;
 
-                        SETMSG(_text + 160392 /* "Attempt to open file, '#', for write access has failed.  This file utilizes the non-native binary file format '#'.  At this time only files of the native format, '#', are supported for write access.  See the Convert User's Guide for details." */, 241);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, locfnm, 255);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (bff - 1) * 8, 8);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
-                        SIGERR(_text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
+                        SETMSG(__text + 160392 /* "Attempt to open file, '#', for write access has failed.  This file utilizes the non-native binary file format '#'.  At this time only files of the native format, '#', are supported for write access.  See the Convert User's Guide for details." */, 241);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, locfnm, 255);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (bff - 1) * 8, 8);
+                        _ERRCH_core(__text + 992 /* "#" */, 1, strbff + (natbff_value - 1) * 8, 8);
+                        SIGERR(__text + 24000 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
                     }
                 }
             }
@@ -1369,7 +1369,7 @@ public unsafe partial class SpiceLib
             // Recall HANDLE was initialized to 0, and this invalid
             // value is returned to the caller.
             //
-            _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+            _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
             *first = first_value;
             *opnfst = opnfst_value;
             *nft = nft_value;
@@ -1421,7 +1421,7 @@ public unsafe partial class SpiceLib
         //
         *handle = fthan[nft_value - 1];
 
-        _CHKOUT_core(_text + 158560 /* "ZZDDHOPN" */, 8);
+        _CHKOUT_core(__text + 158560 /* "ZZDDHOPN" */, 8);
         *first = first_value;
         *opnfst = opnfst_value;
         *nft = nft_value;
@@ -1433,14 +1433,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHOPN_scoped(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
         // ZZDDHOPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHOPN_core(fname, fname_len, method, method_len, arch, arch_len, handle);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1459,49 +1459,49 @@ public unsafe partial class SpiceLib
     // What ZZDDHCLS does, reached from its entry and from the cores of the project that call it.
     internal void _ZZDDHCLS_core(int* handle, byte* arch, int arch_len, int* kill)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numarc = 2;
         const int read = 1;
         const int scrtch = 3;
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftamh = (int*)(_state + 20092);
-        int* ftarc = (int*)(_state + 40092);
-        int* ftbff = (int*)(_state + 60092);
-        int* fthan = (int*)(_state + 80092);
-        byte* ftnam = _state + 100096;
-        int* ftrtm = (int*)(_state + 1375096);
-        double* ftmnm = (double*)(_state + 1395096);
-        int* nut = (int*)(_state + 1435100);
-        int* utcst = (int*)(_state + 1435104);
-        int* uthan = (int*)(_state + 1435196);
-        int* utlck = (int*)(_state + 1435288);
-        int* utlun = (int*)(_state + 1435380);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
-        byte* _locals = _region.Start + 132600;
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftamh = (int*)(__state + 20092);
+        int* ftarc = (int*)(__state + 40092);
+        int* ftbff = (int*)(__state + 60092);
+        int* fthan = (int*)(__state + 80092);
+        byte* ftnam = __state + 100096;
+        int* ftrtm = (int*)(__state + 1375096);
+        double* ftmnm = (double*)(__state + 1395096);
+        int* nut = (int*)(__state + 1435100);
+        int* utcst = (int*)(__state + 1435104);
+        int* uthan = (int*)(__state + 1435196);
+        int* utlck = (int*)(__state + 1435288);
+        int* utlun = (int*)(__state + 1435380);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
+        byte* __locals = _region.Start + 132600;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int accmet = 0;
         int filarc = 0;
         int i = 0;
         int findex = 0;
         int uindex = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int kill_value = *kill;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -1685,7 +1685,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+            _CHKIN_core(__text + 160640 /* "ZZDDHCLS" */, 8);
         }
 
         //
@@ -1701,7 +1701,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+                _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
                 *first = first_value;
                 *nft = nft_value;
                 return;
@@ -1717,7 +1717,7 @@ public unsafe partial class SpiceLib
         // Find the file in the handle table.
         //
         *nft = nft_value;
-        findex = BSRCHI(Arg(&_i1, Math.Abs(*handle)), nft, ftabs);
+        findex = BSRCHI(Arg(&__i1, Math.Abs(*handle)), nft, ftabs);
         nft_value = *nft;
 
         //
@@ -1725,14 +1725,14 @@ public unsafe partial class SpiceLib
         //
         if (findex == 0)
         {
-            _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+            _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
             *first = first_value;
             *nft = nft_value;
             return;
         }
         else if (fthan[findex - 1] != *handle)
         {
-            _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+            _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
             *first = first_value;
             *nft = nft_value;
             return;
@@ -1745,7 +1745,7 @@ public unsafe partial class SpiceLib
         //
         Assign(tmpstr, 8, arch, arch_len);
         UCASE(tmpstr, 8, tmpstr, 8);
-        filarc = ISRCHC(tmpstr, 8, Arg(&_i1, numarc), strarc, 8);
+        filarc = ISRCHC(tmpstr, 8, Arg(&__i1, numarc), strarc, 8);
 
         //
         // Check to see if FILARC matches the code stored in the FTARC
@@ -1754,12 +1754,12 @@ public unsafe partial class SpiceLib
         //
         if (filarc != ftarc[findex - 1])
         {
-            SETMSG(_text + 160656 /* "Logical unit associated with # file $, is trying to be closed by routines in in the % system." */, 93);
-            _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
-            _ERRCH_core(_text + 94192 /* "%" */, 1, tmpstr, 8);
-            _ERRCH_core(_text + 77264 /* "$" */, 1, ftnam + (findex - 1) * 255, 255);
-            SIGERR(_text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
-            _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+            SETMSG(__text + 160656 /* "Logical unit associated with # file $, is trying to be closed by routines in in the % system." */, 93);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
+            _ERRCH_core(__text + 94192 /* "%" */, 1, tmpstr, 8);
+            _ERRCH_core(__text + 77264 /* "$" */, 1, ftnam + (findex - 1) * 255, 255);
+            SIGERR(__text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
+            _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
             *first = first_value;
             *nft = nft_value;
             return;
@@ -1771,11 +1771,11 @@ public unsafe partial class SpiceLib
         //
         if ((kill_value != 0) && (ftamh[findex - 1] == read))
         {
-            SETMSG(_text + 160752 /* "# file $ is open for READ access.  Attempt to close and delete file has failed. " */, 80);
-            _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
-            _ERRCH_core(_text + 992 /* "#" */, 1, ftnam + (findex - 1) * 255, 255);
-            SIGERR(_text + 160840 /* "SPICE(INVALIDACCESS)" */, 20);
-            _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+            SETMSG(__text + 160752 /* "# file $ is open for READ access.  Attempt to close and delete file has failed. " */, 80);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
+            _ERRCH_core(__text + 992 /* "#" */, 1, ftnam + (findex - 1) * 255, 255);
+            SIGERR(__text + 160840 /* "SPICE(INVALIDACCESS)" */, 20);
+            _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
             *first = first_value;
             *nft = nft_value;
             return;
@@ -1791,8 +1791,8 @@ public unsafe partial class SpiceLib
         // If we reach here, we need to remove the row FINDEX from
         // the file table.
         //
-        int _last1 = nft_value;
-        for (i = findex + 1; i <= _last1; i += 1)
+        int __last1 = nft_value;
+        for (i = findex + 1; i <= __last1; i += 1)
         {
             ftabs[i - 1 - 1] = ftabs[i - 1];
             ftamh[i - 1 - 1] = ftamh[i - 1];
@@ -1840,9 +1840,9 @@ public unsafe partial class SpiceLib
             //
             if ((kill_value != 0) && (accmet != scrtch))
             {
-                SETMSG(_text + 160864 /* "File successfully closed.  Unable to delete file as requested.  File not currently present in the UNIT table. " */, 110);
-                SIGERR(_text + 160976 /* "SPICE(FILENOTCONNECTED)" */, 23);
-                _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+                SETMSG(__text + 160864 /* "File successfully closed.  Unable to delete file as requested.  File not currently present in the UNIT table. " */, 110);
+                SIGERR(__text + 160976 /* "SPICE(FILENOTCONNECTED)" */, 23);
+                _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
                 *first = first_value;
                 *nft = nft_value;
                 return;
@@ -1854,7 +1854,7 @@ public unsafe partial class SpiceLib
             //
             if (nft_value < *nut)
             {
-                uindex = ISRCHI(Arg(&_i1, 0), nut, uthan);
+                uindex = ISRCHI(Arg(&__i1, 0), nut, uthan);
 
                 //
                 // Now check to see if we located a zero valued handle.
@@ -1864,9 +1864,9 @@ public unsafe partial class SpiceLib
                 //
                 if (uindex == 0)
                 {
-                    SETMSG(_text + 161000 /* "There are less files in the file table than units in the unit table, and no row with a zero-valued handle can be found.  This should never occur." */, 145);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+                    SETMSG(__text + 161000 /* "There are less files in the file table than units in the unit table, and no row with a zero-valued handle can be found.  This should never occur." */, 145);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
                     *first = first_value;
                     *nft = nft_value;
                     return;
@@ -1880,8 +1880,8 @@ public unsafe partial class SpiceLib
                 //
                 // Compress the table.
                 //
-                int _last2 = *nut;
-                for (i = (uindex + 1); i <= _last2; i += 1)
+                int __last2 = *nut;
+                for (i = (uindex + 1); i <= __last2; i += 1)
                 {
                     utcst[i - 1 - 1] = utcst[i - 1];
                     uthan[i - 1 - 1] = uthan[i - 1];
@@ -1896,7 +1896,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 160640 /* "ZZDDHCLS" */, 8);
+        _CHKOUT_core(__text + 160640 /* "ZZDDHCLS" */, 8);
         *first = first_value;
         *nft = nft_value;
         return;
@@ -1906,14 +1906,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHCLS_scoped(int* handle, byte* arch, int arch_len, int* kill)
     {
         // ZZDDHCLS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHCLS_core(handle, arch, arch_len, kill);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -1932,7 +1932,7 @@ public unsafe partial class SpiceLib
     // What ZZDDHHLU does, reached from its entry and from the cores of the project that call it.
     internal void _ZZDDHHLU_core(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numarc = 2;
         const int @new = 4;
         const int write = 2;
@@ -1941,45 +1941,45 @@ public unsafe partial class SpiceLib
         const int utsize = 23;
         const int rsvunt = 2;
         const int scrunt = 1;
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftamh = (int*)(_state + 20092);
-        int* ftarc = (int*)(_state + 40092);
-        int* fthan = (int*)(_state + 80092);
-        byte* ftnam = _state + 100096;
-        int* ftrtm = (int*)(_state + 1375096);
-        int* nut = (int*)(_state + 1435100);
-        int* utcst = (int*)(_state + 1435104);
-        int* uthan = (int*)(_state + 1435196);
-        int* utlck = (int*)(_state + 1435288);
-        int* utlun = (int*)(_state + 1435380);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
-        int* reqcnt = (int*)(_state + 1435496);
-        byte* _locals = _region.Start + 156616;
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftamh = (int*)(__state + 20092);
+        int* ftarc = (int*)(__state + 40092);
+        int* fthan = (int*)(__state + 80092);
+        byte* ftnam = __state + 100096;
+        int* ftrtm = (int*)(__state + 1375096);
+        int* nut = (int*)(__state + 1435100);
+        int* utcst = (int*)(__state + 1435104);
+        int* uthan = (int*)(__state + 1435196);
+        int* utlck = (int*)(__state + 1435288);
+        int* utlun = (int*)(__state + 1435380);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
+        int* reqcnt = (int*)(__state + 1435496);
+        byte* __locals = _region.Start + 156616;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int filarc = 0;
         int iostat = 0;
         int locked = 0;
         int error = 0;
         int findex = 0;
         int uindex = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -2138,7 +2138,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+            _CHKIN_core(__text + 161152 /* "ZZDDHHLU" */, 8);
         }
 
         //
@@ -2155,7 +2155,7 @@ public unsafe partial class SpiceLib
             if (FAILED())
             {
                 *unit = 0;
-                _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+                _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2169,7 +2169,7 @@ public unsafe partial class SpiceLib
         //
         // Locate HANDLE in the file table.
         //
-        findex = BSRCHI(Arg(&_i1, Math.Abs(*handle)), nft, ftabs);
+        findex = BSRCHI(Arg(&__i1, Math.Abs(*handle)), nft, ftabs);
 
         if (findex == 0)
         {
@@ -2188,10 +2188,10 @@ public unsafe partial class SpiceLib
         {
             *unit = 0;
 
-            SETMSG(_text + 161168 /* "There is no file loaded with handle = #" */, 39);
-            _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 161208 /* "SPICE(NOSUCHHANDLE)" */, 19);
-            _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+            SETMSG(__text + 161168 /* "There is no file loaded with handle = #" */, 39);
+            _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 161208 /* "SPICE(NOSUCHHANDLE)" */, 19);
+            _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
             *first = first_value;
             return;
         }
@@ -2203,7 +2203,7 @@ public unsafe partial class SpiceLib
         //
         Assign(tmpstr, 8, arch, arch_len);
         UCASE(tmpstr, 8, tmpstr, 8);
-        filarc = ISRCHC(tmpstr, 8, Arg(&_i1, numarc), strarc, 8);
+        filarc = ISRCHC(tmpstr, 8, Arg(&__i1, numarc), strarc, 8);
 
         //
         // Check to see if FILARC matches the code stored in the FTARC
@@ -2214,12 +2214,12 @@ public unsafe partial class SpiceLib
         {
             *unit = 0;
 
-            SETMSG(_text + 161232 /* "Logical unit associated with # file $, is trying to be unlocked by routines in in the % system." */, 95);
-            _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
-            _ERRCH_core(_text + 94192 /* "%" */, 1, tmpstr, 8);
-            _ERRCH_core(_text + 77264 /* "$" */, 1, ftnam + (findex - 1) * 255, 255);
-            SIGERR(_text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
-            _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+            SETMSG(__text + 161232 /* "Logical unit associated with # file $, is trying to be unlocked by routines in in the % system." */, 95);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
+            _ERRCH_core(__text + 94192 /* "%" */, 1, tmpstr, 8);
+            _ERRCH_core(__text + 77264 /* "$" */, 1, ftnam + (findex - 1) * 255, 255);
+            SIGERR(__text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
+            _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
             *first = first_value;
             return;
         }
@@ -2255,7 +2255,7 @@ public unsafe partial class SpiceLib
             {
                 *unit = 0;
 
-                _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+                _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2276,9 +2276,9 @@ public unsafe partial class SpiceLib
             {
                 *unit = 0;
 
-                SETMSG(_text + 161328 /* "Invalid access method. This error should never be signaled." */, 59);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+                SETMSG(__text + 161328 /* "Invalid access method. This error should never be signaled." */, 59);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2303,11 +2303,11 @@ public unsafe partial class SpiceLib
                 //
                 *unit = 0;
 
-                SETMSG(_text + 161392 /* "Attempt to reconnect logical unit to file '#' failed. IOSTAT was #." */, 67);
-                _ERRCH_core(_text + 992 /* "#" */, 1, ftnam + (findex - 1) * 255, 255);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                SIGERR(_text + 152824 /* "SPICE(FILEOPENFAIL)" */, 19);
-                _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+                SETMSG(__text + 161392 /* "Attempt to reconnect logical unit to file '#' failed. IOSTAT was #." */, 67);
+                _ERRCH_core(__text + 992 /* "#" */, 1, ftnam + (findex - 1) * 255, 255);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                SIGERR(__text + 152824 /* "SPICE(FILEOPENFAIL)" */, 19);
+                _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2339,10 +2339,10 @@ public unsafe partial class SpiceLib
             {
                 *unit = 0;
 
-                SETMSG(_text + 161464 /* "Unable to lock handle for file '#' to a logical unit.  There are no rows available for locking in the unit table." */, 113);
-                _ERRCH_core(_text + 992 /* "#" */, 1, ftnam + (findex - 1) * 255, 255);
-                SIGERR(_text + 161584 /* "SPICE(HLULOCKFAILED)" */, 20);
-                _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+                SETMSG(__text + 161464 /* "Unable to lock handle for file '#' to a logical unit.  There are no rows available for locking in the unit table." */, 113);
+                _ERRCH_core(__text + 992 /* "#" */, 1, ftnam + (findex - 1) * 255, 255);
+                SIGERR(__text + 161584 /* "SPICE(HLULOCKFAILED)" */, 20);
+                _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2355,7 +2355,7 @@ public unsafe partial class SpiceLib
         //
         *unit = utlun[uindex - 1];
 
-        _CHKOUT_core(_text + 161152 /* "ZZDDHHLU" */, 8);
+        _CHKOUT_core(__text + 161152 /* "ZZDDHHLU" */, 8);
         *first = first_value;
         return;
     }
@@ -2364,14 +2364,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHHLU_scoped(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
         // ZZDDHHLU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHHLU_core(handle, arch, arch_len, @lock, unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
@@ -2390,41 +2390,41 @@ public unsafe partial class SpiceLib
     // What ZZDDHUNL does, reached from its entry and from the cores of the project that call it.
     internal void _ZZDDHUNL_core(int* handle, byte* arch, int arch_len)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int numarc = 2;
         const int scrtch = 3;
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftamh = (int*)(_state + 20092);
-        int* ftarc = (int*)(_state + 40092);
-        int* fthan = (int*)(_state + 80092);
-        byte* ftnam = _state + 100096;
-        int* nut = (int*)(_state + 1435100);
-        int* uthan = (int*)(_state + 1435196);
-        int* utlck = (int*)(_state + 1435288);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
-        byte* _locals = _region.Start;
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftamh = (int*)(__state + 20092);
+        int* ftarc = (int*)(__state + 40092);
+        int* fthan = (int*)(__state + 80092);
+        byte* ftnam = __state + 100096;
+        int* nut = (int*)(__state + 1435100);
+        int* uthan = (int*)(__state + 1435196);
+        int* utlck = (int*)(__state + 1435288);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int filarc = 0;
         int findex = 0;
         int uindex = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -2626,7 +2626,7 @@ public unsafe partial class SpiceLib
         // Now look up the handle in the table. Remember FTABS is a sorted
         // list in increasing order.
         //
-        findex = BSRCHI(Arg(&_i1, Math.Abs(*handle)), nft, ftabs);
+        findex = BSRCHI(Arg(&__i1, Math.Abs(*handle)), nft, ftabs);
 
         //
         // Check to see if HANDLE is in the file table.  We know it has
@@ -2635,21 +2635,21 @@ public unsafe partial class SpiceLib
         //
         if (findex == 0)
         {
-            _CHKIN_core(_text + 161608 /* "ZZDDHUNL" */, 8);
-            SETMSG(_text + 161624 /* "HANDLE # was not found in the file table but was located in the unit table.  This error should never occur." */, 107);
-            _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 161608 /* "ZZDDHUNL" */, 8);
+            _CHKIN_core(__text + 161608 /* "ZZDDHUNL" */, 8);
+            SETMSG(__text + 161624 /* "HANDLE # was not found in the file table but was located in the unit table.  This error should never occur." */, 107);
+            _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 161608 /* "ZZDDHUNL" */, 8);
             *first = first_value;
             return;
         }
         else if (fthan[findex - 1] != *handle)
         {
-            _CHKIN_core(_text + 161608 /* "ZZDDHUNL" */, 8);
-            SETMSG(_text + 161624 /* "HANDLE # was not found in the file table but was located in the unit table.  This error should never occur." */, 107);
-            _ERRINT_core(_text + 992 /* "#" */, 1, handle);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 161608 /* "ZZDDHUNL" */, 8);
+            _CHKIN_core(__text + 161608 /* "ZZDDHUNL" */, 8);
+            SETMSG(__text + 161624 /* "HANDLE # was not found in the file table but was located in the unit table.  This error should never occur." */, 107);
+            _ERRINT_core(__text + 992 /* "#" */, 1, handle);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 161608 /* "ZZDDHUNL" */, 8);
             *first = first_value;
             return;
         }
@@ -2661,7 +2661,7 @@ public unsafe partial class SpiceLib
         //
         Assign(tmpstr, 8, arch, arch_len);
         UCASE(tmpstr, 8, tmpstr, 8);
-        filarc = ISRCHC(tmpstr, 8, Arg(&_i1, numarc), strarc, 8);
+        filarc = ISRCHC(tmpstr, 8, Arg(&__i1, numarc), strarc, 8);
 
         //
         // Check to see if FILARC matches the code stored in the FTARC
@@ -2670,13 +2670,13 @@ public unsafe partial class SpiceLib
         //
         if (filarc != ftarc[findex - 1])
         {
-            _CHKIN_core(_text + 161608 /* "ZZDDHUNL" */, 8);
-            SETMSG(_text + 161232 /* "Logical unit associated with # file $, is trying to be unlocked by routines in in the % system." */, 95);
-            _ERRCH_core(_text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
-            _ERRCH_core(_text + 94192 /* "%" */, 1, tmpstr, 8);
-            _ERRCH_core(_text + 77264 /* "$" */, 1, ftnam + (findex - 1) * 255, 255);
-            SIGERR(_text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
-            _CHKOUT_core(_text + 161608 /* "ZZDDHUNL" */, 8);
+            _CHKIN_core(__text + 161608 /* "ZZDDHUNL" */, 8);
+            SETMSG(__text + 161232 /* "Logical unit associated with # file $, is trying to be unlocked by routines in in the % system." */, 95);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strarc + (ftarc[findex - 1] - 1) * 8, 8);
+            _ERRCH_core(__text + 94192 /* "%" */, 1, tmpstr, 8);
+            _ERRCH_core(__text + 77264 /* "$" */, 1, ftnam + (findex - 1) * 255, 255);
+            SIGERR(__text + 159240 /* "SPICE(FILARCMISMATCH)" */, 21);
+            _CHKOUT_core(__text + 161608 /* "ZZDDHUNL" */, 8);
             *first = first_value;
             return;
         }
@@ -2702,43 +2702,43 @@ public unsafe partial class SpiceLib
     private void _ZZDDHUNL_scoped(int* handle, byte* arch, int arch_len)
     {
         // ZZDDHUNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHUNL_core(handle, arch, arch_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZDDHNFO ( Private --- Get information about a Handle )
     public void ZZDDHNFO(int* handle, byte* fname, int fname_len, int* intarc, int* intbff, int* intamh, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftamh = (int*)(_state + 20092);
-        int* ftarc = (int*)(_state + 40092);
-        int* ftbff = (int*)(_state + 60092);
-        int* fthan = (int*)(_state + 80092);
-        byte* ftnam = _state + 100096;
-        int* ftrtm = (int*)(_state + 1375096);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftamh = (int*)(__state + 20092);
+        int* ftarc = (int*)(__state + 40092);
+        int* ftbff = (int*)(__state + 60092);
+        int* fthan = (int*)(__state + 80092);
+        byte* ftnam = __state + 100096;
+        int* ftrtm = (int*)(__state + 1375096);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
         int findex = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -2923,7 +2923,7 @@ public unsafe partial class SpiceLib
         // Look up the handle in the table.  Remember FTABS is sorted
         // listed in increasing order.
         //
-        findex = BSRCHI(Arg(&_i1, Math.Abs(handle_value)), nft, ftabs);
+        findex = BSRCHI(Arg(&__i1, Math.Abs(handle_value)), nft, ftabs);
 
         //
         // Check to see if HANDLE is in the handle table.  Remember that
@@ -2932,7 +2932,7 @@ public unsafe partial class SpiceLib
         //
         if (findex == 0)
         {
-            Assign(fname, fname_len, _text + 488 /* " " */, 1);
+            Assign(fname, fname_len, __text + 488 /* " " */, 1);
             *intarc = 0;
             *intbff = 0;
             *intamh = 0;
@@ -2942,7 +2942,7 @@ public unsafe partial class SpiceLib
         }
         else if (fthan[findex - 1] != handle_value)
         {
-            Assign(fname, fname_len, _text + 488 /* " " */, 1);
+            Assign(fname, fname_len, __text + 488 /* " " */, 1);
             *intarc = 0;
             *intbff = 0;
             *intamh = 0;
@@ -2968,24 +2968,24 @@ public unsafe partial class SpiceLib
     // $Procedure ZZDDHISN ( Private --- Is Handle Native? )
     public void ZZDDHISN(int* handle, int* native, int* found)
     {
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftbff = (int*)(_state + 60092);
-        int* fthan = (int*)(_state + 80092);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftbff = (int*)(__state + 60092);
+        int* fthan = (int*)(__state + 80092);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
         int findex = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int handle_value = *handle;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -3142,7 +3142,7 @@ public unsafe partial class SpiceLib
         // Look up the handle in the table. Remember FTABS is sorted
         // listed in increasing order.
         //
-        findex = BSRCHI(Arg(&_i1, Math.Abs(handle_value)), nft, ftabs);
+        findex = BSRCHI(Arg(&__i1, Math.Abs(handle_value)), nft, ftabs);
 
         //
         // Check to see if HANDLE is in the handle table.  Remember
@@ -3188,40 +3188,40 @@ public unsafe partial class SpiceLib
     // What ZZDDHFNH does, reached from its entry and from the cores of the project that call it.
     internal void _ZZDDHFNH_core(byte* fname, int fname_len, int* handle, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nft = (int*)(_state + 88);
-        int* ftabs = (int*)(_state + 92);
-        int* ftamh = (int*)(_state + 20092);
-        int* ftarc = (int*)(_state + 40092);
-        int* ftbff = (int*)(_state + 60092);
-        int* fthan = (int*)(_state + 80092);
-        byte* ftnam = _state + 100096;
-        int* ftrtm = (int*)(_state + 1375096);
-        double* ftmnm = (double*)(_state + 1395096);
-        int* nut = (int*)(_state + 1435100);
-        int* utcst = (int*)(_state + 1435104);
-        int* uthan = (int*)(_state + 1435196);
-        int* utlck = (int*)(_state + 1435288);
-        int* utlun = (int*)(_state + 1435380);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
-        byte* _locals = _region.Start + 1656;
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nft = (int*)(__state + 88);
+        int* ftabs = (int*)(__state + 92);
+        int* ftamh = (int*)(__state + 20092);
+        int* ftarc = (int*)(__state + 40092);
+        int* ftbff = (int*)(__state + 60092);
+        int* fthan = (int*)(__state + 80092);
+        byte* ftnam = __state + 100096;
+        int* ftrtm = (int*)(__state + 1375096);
+        double* ftmnm = (double*)(__state + 1395096);
+        int* nut = (int*)(__state + 1435100);
+        int* utcst = (int*)(__state + 1435104);
+        int* uthan = (int*)(__state + 1435196);
+        int* utlck = (int*)(__state + 1435288);
+        int* utlun = (int*)(__state + 1435380);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
+        byte* __locals = _region.Start + 1656;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[256];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[256];
+            __locals = __onStack;
         }
-        byte* locfnm = _locals;
+        byte* locfnm = __locals;
         double mnm = 0;
         int inqhan = 0;
         int inqext = 0;
@@ -3355,7 +3355,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 161736 /* "ZZDDHFNH" */, 8);
+            _CHKIN_core(__text + 161736 /* "ZZDDHFNH" */, 8);
         }
 
         //
@@ -3372,7 +3372,7 @@ public unsafe partial class SpiceLib
             if (FAILED())
             {
                 *handle = 0;
-                _CHKOUT_core(_text + 161736 /* "ZZDDHFNH" */, 8);
+                _CHKOUT_core(__text + 161736 /* "ZZDDHFNH" */, 8);
                 *first = first_value;
                 return;
             }
@@ -3407,7 +3407,7 @@ public unsafe partial class SpiceLib
             *handle = 0;
         }
 
-        _CHKOUT_core(_text + 161736 /* "ZZDDHFNH" */, 8);
+        _CHKOUT_core(__text + 161736 /* "ZZDDHFNH" */, 8);
         *first = first_value;
         return;
     }
@@ -3416,35 +3416,35 @@ public unsafe partial class SpiceLib
     private void _ZZDDHFNH_scoped(byte* fname, int fname_len, int* handle, int* found)
     {
         // ZZDDHFNH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHFNH_core(fname, fname_len, handle, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure ZZDDHLUH ( Private --- Logical Unit to Handle )
     public void ZZDDHLUH(int* unit, int* handle, int* found)
     {
-        byte* _state = _state_ZZDDHMAN;
-        if (_state == null)
+        byte* __state = _state_ZZDDHMAN;
+        if (__state == null)
         {
-            _state = _load_ZZDDHMAN();
+            __state = _load_ZZDDHMAN();
         }
-        int* first = (int*)(_state + 0);
-        byte* stramh = _state + 8;
-        byte* strarc = _state + 40;
-        byte* strbff = _state + 56;
-        int* nut = (int*)(_state + 1435100);
-        int* uthan = (int*)(_state + 1435196);
-        int* utlun = (int*)(_state + 1435380);
-        int* natbff = (int*)(_state + 1435472);
-        int* supbff = (int*)(_state + 1435476);
-        int* numsup = (int*)(_state + 1435492);
+        int* first = (int*)(__state + 0);
+        byte* stramh = __state + 8;
+        byte* strarc = __state + 40;
+        byte* strbff = __state + 56;
+        int* nut = (int*)(__state + 1435100);
+        int* uthan = (int*)(__state + 1435196);
+        int* utlun = (int*)(__state + 1435380);
+        int* natbff = (int*)(__state + 1435472);
+        int* supbff = (int*)(__state + 1435476);
+        int* numsup = (int*)(__state + 1435492);
         int uindex = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;

@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2WMCH()
     {
-        byte* _state = _stateMemory.Allocate(296);
-        _state_M2WMCH = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(296);
+        _state_M2WMCH = __state;
+        return __state;
     }
 
     // $Procedure            M2WMCH ( Match a word against a META/2 class )
@@ -236,35 +236,35 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2WMCH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2WMCH;
+        if (__state == null)
         {
-            _state = _load_M2WMCH();
+            __state = _load_M2WMCH();
         }
-        int* beg = (int*)(_state + 0);
-        int* end = (int*)(_state + 4);
-        int* wb = (int*)(_state + 8);
-        int* we = (int*)(_state + 12);
-        byte* @base = _state + 16;
-        byte* error = _state + 48;
-        int* key = (int*)(_state + 208);
-        int* temp = (int*)(_state + 212);
-        double* xin = (double*)(_state + 216);
-        double* xout = (double*)(_state + 224);
-        double* x = (double*)(_state + 232);
-        double* y = (double*)(_state + 240);
-        double* v = (double*)(_state + 248);
-        int* pntr = (int*)(_state + 256);
-        int* nb = (int*)(_state + 260);
-        int* ne = (int*)(_state + 264);
-        int* l = (int*)(_state + 268);
-        int* lbrace = (int*)(_state + 272);
-        int* rbrace = (int*)(_state + 276);
-        int* i = (int*)(_state + 280);
-        int* status = (int*)(_state + 284);
-        int* namfnd = (int*)(_state + 288);
-        int* tmplog = (int*)(_state + 292);
+        int* beg = (int*)(__state + 0);
+        int* end = (int*)(__state + 4);
+        int* wb = (int*)(__state + 8);
+        int* we = (int*)(__state + 12);
+        byte* @base = __state + 16;
+        byte* error = __state + 48;
+        int* key = (int*)(__state + 208);
+        int* temp = (int*)(__state + 212);
+        double* xin = (double*)(__state + 216);
+        double* xout = (double*)(__state + 224);
+        double* x = (double*)(__state + 232);
+        double* y = (double*)(__state + 240);
+        double* v = (double*)(__state + 248);
+        int* pntr = (int*)(__state + 256);
+        int* nb = (int*)(__state + 260);
+        int* ne = (int*)(__state + 264);
+        int* l = (int*)(__state + 268);
+        int* lbrace = (int*)(__state + 272);
+        int* rbrace = (int*)(__state + 276);
+        int* i = (int*)(__state + 280);
+        int* status = (int*)(__state + 284);
+        int* namfnd = (int*)(__state + 288);
+        int* tmplog = (int*)(__state + 292);
         int m2wmch = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int beg_value = *beg;
@@ -314,8 +314,8 @@ public unsafe partial class Support
         //
         beg_value = 1;
         l_value = class_len;
-        lbrace_value = (int)(_text + 48536 /* "[" */)[0];
-        rbrace_value = (int)(_text + 48544 /* "]" */)[0];
+        lbrace_value = (int)(__text + 48536 /* "[" */)[0];
+        rbrace_value = (int)(__text + 48544 /* "]" */)[0];
 
         //
         // Next see if there is a name attached to which we will write the
@@ -369,17 +369,17 @@ public unsafe partial class Support
         {
             m2wmch = _SpiceLib.EQSTR(@class, end_value, @string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if ((IsEqual(@base, 32, _text + 43912 /* "@int" */, 4)) || (IsEqual(@base, 32, _text + 44008 /* "@number" */, 7)))
+        else if ((IsEqual(@base, 32, __text + 43912 /* "@int" */, 4)) || (IsEqual(@base, 32, __text + 44008 /* "@number" */, 7)))
         {
             //
             // See if we are trying to match a numeric string.
             //
 
-            if (IsEqual(@base, 32, _text + 43912 /* "@int" */, 4))
+            if (IsEqual(@base, 32, __text + 43912 /* "@int" */, 4))
             {
                 m2wmch = M2INT(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
             }
-            else if (IsEqual(@base, 32, _text + 44008 /* "@number" */, 7))
+            else if (IsEqual(@base, 32, __text + 44008 /* "@number" */, 7))
             {
                 m2wmch = M2NUMB(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
             }
@@ -421,7 +421,7 @@ public unsafe partial class Support
             *namfnd = namfnd_value;
             return m2wmch != 0;
         }
-        else if (IsEqual(@base, 32, _text + 44016 /* "@unit" */, 5))
+        else if (IsEqual(@base, 32, __text + 44016 /* "@unit" */, 5))
         {
             m2wmch = M2UNIT(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
 
@@ -455,56 +455,56 @@ public unsafe partial class Support
             *namfnd = namfnd_value;
             return m2wmch != 0;
         }
-        else if (IsEqual(@base, 32, _text + 44120 /* "@name" */, 5))
+        else if (IsEqual(@base, 32, __text + 44120 /* "@name" */, 5))
         {
             m2wmch = M2NAME(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44072 /* "@body" */, 5))
+        else if (IsEqual(@base, 32, __text + 44072 /* "@body" */, 5))
         {
             m2wmch = M2BODY(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44088 /* "@english" */, 8))
+        else if (IsEqual(@base, 32, __text + 44088 /* "@english" */, 8))
         {
             m2wmch = M2ENGL(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44064 /* "@alpha" */, 6))
+        else if (IsEqual(@base, 32, __text + 44064 /* "@alpha" */, 6))
         {
             m2wmch = M2ALPH(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44128 /* "@time" */, 5))
+        else if (IsEqual(@base, 32, __text + 44128 /* "@time" */, 5))
         {
             m2wmch = M2TIME(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44104 /* "@epoch" */, 6))
+        else if (IsEqual(@base, 32, __text + 44104 /* "@epoch" */, 6))
         {
             m2wmch = M2EPOC(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44080 /* "@day" */, 4))
+        else if (IsEqual(@base, 32, __text + 44080 /* "@day" */, 4))
         {
             m2wmch = M2DAY(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44136 /* "@year" */, 5))
+        else if (IsEqual(@base, 32, __text + 44136 /* "@year" */, 5))
         {
             m2wmch = M2YEAR(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44112 /* "@month" */, 6))
+        else if (IsEqual(@base, 32, __text + 44112 /* "@month" */, 6))
         {
             m2wmch = M2MON(@string + wb_value - 1, we_value - wb_value + 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44184 /* "@calendar" */, 9))
+        else if (IsEqual(@base, 32, __text + 44184 /* "@calendar" */, 9))
         {
             *tmplog = _SpiceLib.ZZTOKNS(@string + wb_value - 1, we_value - wb_value + 1, error, 160) ? 1 : 0;
 
-            m2wmch = IsEqual(error, 160, _text + 48 /* " " */, 1) ? 1 : 0;
+            m2wmch = IsEqual(error, 160, __text + 48 /* " " */, 1) ? 1 : 0;
         }
-        else if (IsEqual(@base, 32, _text + 44144 /* "@word" */, 5))
+        else if (IsEqual(@base, 32, __text + 44144 /* "@word" */, 5))
         {
             m2wmch = 1;
         }
 
         if (m2wmch != 0 && temp_value != 0)
         {
-            m2wmch = MATCHM(@string + wb_value - 1, we_value - wb_value + 1, @class + beg_value + 1 - 1, end_value - 1 - (beg_value + 1) + 1, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1, _text + 4872 /* "~" */, 1, _text + 46592 /* "|" */, 1) ? 1 : 0;
+            m2wmch = MATCHM(@string + wb_value - 1, we_value - wb_value + 1, @class + beg_value + 1 - 1, end_value - 1 - (beg_value + 1) + 1, __text + 1744 /* "*" */, 1, __text + 48552 /* "%" */, 1, __text + 4872 /* "~" */, 1, __text + 46592 /* "|" */, 1) ? 1 : 0;
         }
 
         if (m2wmch != 0 && namfnd_value != 0)

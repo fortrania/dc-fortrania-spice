@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSINUTL()
     {
-        byte* _state = _stateMemory.Allocate(456);
-        _state_ZZSINUTL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(456);
+        _state_ZZSINUTL = __state;
+        return __state;
     }
 
     // $Procedure ZZSINUTL ( Utilities for generalized ray intercept )
@@ -252,7 +252,7 @@ public unsafe partial class SpiceLib
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Initial values
@@ -263,26 +263,26 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 243088 /* "ZZSINUTL" */, 8);
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
-        CHKOUT(_text + 243088 /* "ZZSINUTL" */, 8);
+        CHKIN(__text + 243088 /* "ZZSINUTL" */, 8);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        CHKOUT(__text + 243088 /* "ZZSINUTL" */, 8);
         return;
     }
 
     // $Procedure ZZSUELIN ( Initialize SINCPT utilities for ellipsoid )
     public void ZZSUELIN(int* trgcde)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int elltrg = 1;
-        byte* _state = _state_ZZSINUTL;
-        if (_state == null)
+        byte* __state = _state_ZZSINUTL;
+        if (__state == null)
         {
-            _state = _load_ZZSINUTL();
+            __state = _load_ZZSINUTL();
         }
-        double* savmnr = (double*)(_state + 0);
-        double* savmxr = (double*)(_state + 8);
-        double* savrad = (double*)(_state + 16);
-        int* savtyp = (int*)(_state + 452);
+        double* savmnr = (double*)(__state + 0);
+        double* savmxr = (double*)(__state + 8);
+        double* savrad = (double*)(__state + 16);
+        int* savtyp = (int*)(__state + 452);
 
         // $ Abstract
         //
@@ -438,7 +438,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 243104 /* "ZZSUELIN" */, 8);
+        CHKIN(__text + 243104 /* "ZZSUELIN" */, 8);
 
         *savtyp = elltrg;
 
@@ -446,37 +446,37 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            CHKOUT(_text + 243104 /* "ZZSUELIN" */, 8);
+            CHKOUT(__text + 243104 /* "ZZSUELIN" */, 8);
             return;
         }
 
         *savmnr = Math.Min(Math.Min(savrad[0], savrad[1]), savrad[2]);
         *savmxr = Math.Max(Math.Max(savrad[0], savrad[1]), savrad[2]);
 
-        CHKOUT(_text + 243104 /* "ZZSUELIN" */, 8);
+        CHKOUT(__text + 243104 /* "ZZSUELIN" */, 8);
         return;
     }
 
     // $Procedure ZZSUDSKI ( DSK, initialize SINCPT utilities for DSK target )
     public void ZZSUDSKI(int* trgcde, int* nsurf, int* srflst, int* fixfid)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dsktrg = 2;
         const int maxsrf = 100;
-        byte* _state = _state_ZZSINUTL;
-        if (_state == null)
+        byte* __state = _state_ZZSINUTL;
+        if (__state == null)
         {
-            _state = _load_ZZSINUTL();
+            __state = _load_ZZSINUTL();
         }
-        double* savmnr = (double*)(_state + 0);
-        double* savmxr = (double*)(_state + 8);
-        double* savrad = (double*)(_state + 16);
-        int* savfid = (int*)(_state + 40);
-        int* savnsf = (int*)(_state + 44);
-        int* savsrf = (int*)(_state + 48);
-        int* savtrg = (int*)(_state + 448);
-        int* savtyp = (int*)(_state + 452);
-        int _i1 = 0;
+        double* savmnr = (double*)(__state + 0);
+        double* savmxr = (double*)(__state + 8);
+        double* savrad = (double*)(__state + 16);
+        int* savfid = (int*)(__state + 40);
+        int* savnsf = (int*)(__state + 44);
+        int* savsrf = (int*)(__state + 48);
+        int* savtrg = (int*)(__state + 448);
+        int* savtyp = (int*)(__state + 452);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nsurf_value = *nsurf;
 
@@ -662,18 +662,18 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 243120 /* "ZZSUDSKI" */, 8);
+        CHKIN(__text + 243120 /* "ZZSUDSKI" */, 8);
 
         *savtyp = dsktrg;
 
         if ((nsurf_value < 0) || (nsurf_value > maxsrf))
         {
-            SETMSG(_text + 243136 /* "Surface count must be in the range 0:# but was #." */, 49);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxsrf));
-            ERRINT(_text + 992 /* "#" */, 1, nsurf);
+            SETMSG(__text + 243136 /* "Surface count must be in the range 0:# but was #." */, 49);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxsrf));
+            ERRINT(__text + 992 /* "#" */, 1, nsurf);
             nsurf_value = *nsurf;
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 243120 /* "ZZSUDSKI" */, 8);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 243120 /* "ZZSUDSKI" */, 8);
             return;
         }
 
@@ -684,11 +684,11 @@ public unsafe partial class SpiceLib
         *savfid = *fixfid;
         *savtrg = *trgcde;
 
-        CLEARD(Arg(&_i1, 3), savrad);
+        CLEARD(Arg(&__i1, 3), savrad);
 
         if (FAILED())
         {
-            CHKOUT(_text + 243120 /* "ZZSUDSKI" */, 8);
+            CHKOUT(__text + 243120 /* "ZZSUDSKI" */, 8);
             return;
         }
 
@@ -697,27 +697,27 @@ public unsafe partial class SpiceLib
         //
         ZZDSKSPH(trgcde, savnsf, savsrf, savmnr, savmxr);
 
-        CHKOUT(_text + 243120 /* "ZZSUDSKI" */, 8);
+        CHKOUT(__text + 243120 /* "ZZSUDSKI" */, 8);
         return;
     }
 
     // $Procedure ZZRAYSFX ( Callback for ray-surface intercept )
     public void ZZRAYSFX(double* vertex, double* raydir, double* et, double* spoint, int* found)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int elltrg = 1;
         const int dsktrg = 2;
-        byte* _state = _state_ZZSINUTL;
-        if (_state == null)
+        byte* __state = _state_ZZSINUTL;
+        if (__state == null)
         {
-            _state = _load_ZZSINUTL();
+            __state = _load_ZZSINUTL();
         }
-        double* savrad = (double*)(_state + 16);
-        int* savfid = (int*)(_state + 40);
-        int* savnsf = (int*)(_state + 44);
-        int* savsrf = (int*)(_state + 48);
-        int* savtrg = (int*)(_state + 448);
-        int* savtyp = (int*)(_state + 452);
+        double* savrad = (double*)(__state + 16);
+        int* savfid = (int*)(__state + 40);
+        int* savnsf = (int*)(__state + 44);
+        int* savsrf = (int*)(__state + 48);
+        int* savtrg = (int*)(__state + 448);
+        int* savtyp = (int*)(__state + 452);
 
         // $ Abstract
         //
@@ -898,7 +898,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 243192 /* "ZZRAYSFX" */, 8);
+        CHKIN(__text + 243192 /* "ZZRAYSFX" */, 8);
 
         if (*savtyp == elltrg)
         {
@@ -910,26 +910,26 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 243208 /* "Surface type code # is not supported. This code branch is not supposed to be reached." */, 85);
-            ERRINT(_text + 992 /* "#" */, 1, savtyp);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 243192 /* "ZZRAYSFX" */, 8);
+            SETMSG(__text + 243208 /* "Surface type code # is not supported. This code branch is not supposed to be reached." */, 85);
+            ERRINT(__text + 992 /* "#" */, 1, savtyp);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 243192 /* "ZZRAYSFX" */, 8);
             return;
         }
 
-        CHKOUT(_text + 243192 /* "ZZRAYSFX" */, 8);
+        CHKOUT(__text + 243192 /* "ZZRAYSFX" */, 8);
         return;
     }
 
     // $Procedure ZZMAXRAD ( Shape model, maximum radius )
     public void ZZMAXRAD(double* maxrad)
     {
-        byte* _state = _state_ZZSINUTL;
-        if (_state == null)
+        byte* __state = _state_ZZSINUTL;
+        if (__state == null)
         {
-            _state = _load_ZZSINUTL();
+            __state = _load_ZZSINUTL();
         }
-        double* savmxr = (double*)(_state + 8);
+        double* savmxr = (double*)(__state + 8);
 
         // $ Abstract
         //
@@ -1096,12 +1096,12 @@ public unsafe partial class SpiceLib
     // $Procedure ZZMINRAD ( Shape model, minimum radius )
     public void ZZMINRAD(double* minrad)
     {
-        byte* _state = _state_ZZSINUTL;
-        if (_state == null)
+        byte* __state = _state_ZZSINUTL;
+        if (__state == null)
         {
-            _state = _load_ZZSINUTL();
+            __state = _load_ZZSINUTL();
         }
-        double* savmnr = (double*)(_state + 0);
+        double* savmnr = (double*)(__state + 0);
 
         // $ Abstract
         //
@@ -1268,17 +1268,17 @@ public unsafe partial class SpiceLib
     // $Procedure ZZRAYNP ( Shape model, callback for ray-surface near point )
     public void ZZRAYNP(double* vertex, double* raydir, double* et, double* pnear, double* dist)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int elltrg = 1;
         const int dsktrg = 2;
-        byte* _state = _state_ZZSINUTL;
-        if (_state == null)
+        byte* __state = _state_ZZSINUTL;
+        if (__state == null)
         {
-            _state = _load_ZZSINUTL();
+            __state = _load_ZZSINUTL();
         }
-        double* savmxr = (double*)(_state + 8);
-        double* savrad = (double*)(_state + 16);
-        int* savtyp = (int*)(_state + 452);
+        double* savmxr = (double*)(__state + 8);
+        double* savrad = (double*)(__state + 16);
+        int* savtyp = (int*)(__state + 452);
 
         // $ Abstract
         //
@@ -1466,7 +1466,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 243296 /* "ZZRAYNP" */, 7);
+        CHKIN(__text + 243296 /* "ZZRAYNP" */, 7);
 
         if (*savtyp == elltrg)
         {
@@ -1486,14 +1486,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            SETMSG(_text + 243208 /* "Surface type code # is not supported. This code branch is not supposed to be reached." */, 85);
-            ERRINT(_text + 992 /* "#" */, 1, savtyp);
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            CHKOUT(_text + 243296 /* "ZZRAYNP" */, 7);
+            SETMSG(__text + 243208 /* "Surface type code # is not supported. This code branch is not supposed to be reached." */, 85);
+            ERRINT(__text + 992 /* "#" */, 1, savtyp);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            CHKOUT(__text + 243296 /* "ZZRAYNP" */, 7);
             return;
         }
 
-        CHKOUT(_text + 243296 /* "ZZRAYNP" */, 7);
+        CHKOUT(__text + 243296 /* "ZZRAYNP" */, 7);
         return;
     }
 }

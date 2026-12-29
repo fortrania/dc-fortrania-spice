@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTLIP()
     {
-        byte* _state = _stateMemory.Allocate(2496);
-        _state_TSTLIP = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(2496);
+        _state_TSTLIP = __state;
+        return __state;
     }
 
     // $Procedure      TSTLIP ( Test log if passed )
@@ -155,27 +155,27 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLIP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLIP;
+        if (__state == null)
         {
-            _state = _load_TSTLIP();
+            __state = _load_TSTLIP();
         }
-        byte* messge = _state + 0;
-        int* number = (int*)(_state + 2000);
-        int* logifp = (int*)(_state + 2004);
-        int* passed = (int*)(_state + 2008);
-        byte* good = _state + 2016;
-        byte* bad = _state + 2136;
-        byte* pass = _state + 2256;
-        byte* fail = _state + 2376;
-        int _i1 = 0;
-        Assign(pass, 120, _text + 29064 /* "LEFT 1 RIGHT 78 HARDSPACE $ FLAG Case$Passed:" */, 45);
-        Assign(fail, 120, _text + 29112 /* "LEFT 1 RIGHT 78 HARDSPACE $ FLAG CASE$FAILED!" */, 45);
+        byte* messge = __state + 0;
+        int* number = (int*)(__state + 2000);
+        int* logifp = (int*)(__state + 2004);
+        int* passed = (int*)(__state + 2008);
+        byte* good = __state + 2016;
+        byte* bad = __state + 2136;
+        byte* pass = __state + 2256;
+        byte* fail = __state + 2376;
+        int __i1 = 0;
+        Assign(pass, 120, __text + 29064 /* "LEFT 1 RIGHT 78 HARDSPACE $ FLAG Case$Passed:" */, 45);
+        Assign(fail, 120, __text + 29112 /* "LEFT 1 RIGHT 78 HARDSPACE $ FLAG CASE$FAILED!" */, 45);
 
         if (*logifp != 0 || VERBOS())
         {
-            Assign(messge, 2000, _text + 248 /* " " */, 1);
+            Assign(messge, 2000, __text + 248 /* " " */, 1);
 
             //
             // Copy the current logging style.
@@ -196,7 +196,7 @@ public unsafe partial class TestUtil
                 //
                 if (VERBOS())
                 {
-                    TSTLOG(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+                    TSTLOG(__text + 248 /* " " */, 1, Arg(&__i1, 0));
                 }
 
                 //
@@ -204,21 +204,21 @@ public unsafe partial class TestUtil
                 //
                 TSTLGS(pass, 120, pass, 120);
                 T_CNAME(messge, 2000);
-                TSTLOG(messge, 2000, Arg(&_i1, 0));
+                TSTLOG(messge, 2000, Arg(&__i1, 0));
             }
             else if (*number > 0)
             {
                 //
                 // Always print a blank line before a case that failed.
                 //
-                TSTLOG(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+                TSTLOG(__text + 248 /* " " */, 1, Arg(&__i1, 0));
 
                 //
                 // Set the logging style to FAIL and print the case name.
                 //
                 TSTLGS(fail, 120, fail, 120);
                 T_CNAME(messge, 2000);
-                TSTLOG(messge, 2000, Arg(&_i1, 0));
+                TSTLOG(messge, 2000, Arg(&__i1, 0));
             }
 
             TSTLGS(good, 120, bad, 120);
@@ -232,17 +232,17 @@ public unsafe partial class TestUtil
     //
     public void TSTCBL()
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TSTLIP;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TSTLIP;
+        if (__state == null)
         {
-            _state = _load_TSTLIP();
+            __state = _load_TSTLIP();
         }
-        int* logifp = (int*)(_state + 2004);
-        int _i1 = 0;
+        int* logifp = (int*)(__state + 2004);
+        int __i1 = 0;
         if (*logifp != 0 || VERBOS())
         {
-            TSTLOG(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+            TSTLOG(__text + 248 /* " " */, 1, Arg(&__i1, 0));
         }
         return;
     }
@@ -252,12 +252,12 @@ public unsafe partial class TestUtil
     //
     public void TSTLCY()
     {
-        byte* _state = _state_TSTLIP;
-        if (_state == null)
+        byte* __state = _state_TSTLIP;
+        if (__state == null)
         {
-            _state = _load_TSTLIP();
+            __state = _load_TSTLIP();
         }
-        int* logifp = (int*)(_state + 2004);
+        int* logifp = (int*)(__state + 2004);
         *logifp = 1;
         return;
     }
@@ -267,12 +267,12 @@ public unsafe partial class TestUtil
     //
     public void TSTLCN()
     {
-        byte* _state = _state_TSTLIP;
-        if (_state == null)
+        byte* __state = _state_TSTLIP;
+        if (__state == null)
         {
-            _state = _load_TSTLIP();
+            __state = _load_TSTLIP();
         }
-        int* logifp = (int*)(_state + 2004);
+        int* logifp = (int*)(__state + 2004);
         *logifp = 0;
         return;
     }

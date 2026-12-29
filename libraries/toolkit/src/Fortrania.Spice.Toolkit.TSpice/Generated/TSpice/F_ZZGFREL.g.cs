@@ -33,9 +33,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFREL()
     {
-        byte* _state = _stateMemory.Allocate(18264);
-        _state_F_ZZGFREL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(18264);
+        _state_F_ZZGFREL = __state;
+        return __state;
     }
 
     private static void _F_ZZGFREL_passes_GFSTEP(object target, double* a1, double* a2)
@@ -226,51 +226,51 @@ public unsafe partial class TSpiceMain
         // Save everything.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxwin = 100;
         const int nwmax = 15;
-        byte* _state = _state_F_ZZGFREL;
-        if (_state == null)
+        byte* __state = _state_F_ZZGFREL;
+        if (__state == null)
         {
-            _state = _load_F_ZZGFREL();
+            __state = _load_F_ZZGFREL();
         }
-        byte* qname = _state + 0;
-        byte* relate = _state + 80;
-        byte* srcpre = _state + 160;
-        byte* srcsuf = _state + 320;
-        double* adjust = (double*)(_state + 480);
-        double* cnfine = (double*)(_state + 488);
-        double* critpt = (double*)(_state + 1336);
-        double* delta = (double*)(_state + 2136);
-        double* e = (double*)(_state + 2144);
-        double* finish = (double*)(_state + 2152);
-        double* ftol = (double*)(_state + 2160);
-        double* refval = (double*)(_state + 2168);
-        double* result = (double*)(_state + 2176);
-        double* @short = (double*)(_state + 3024);
-        double* start = (double*)(_state + 3080);
-        double* stepsz = (double*)(_state + 3088);
-        double* tol = (double*)(_state + 3096);
-        double* value = (double*)(_state + 3104);
-        double* work = (double*)(_state + 3112);
-        double* xbeg = (double*)(_state + 15832);
-        double* xbegvl = (double*)(_state + 16232);
-        double* xend = (double*)(_state + 16632);
-        double* xendvl = (double*)(_state + 17032);
-        double* xtime = (double*)(_state + 17432);
-        double* xval = (double*)(_state + 17832);
-        int* i = (int*)(_state + 18232);
-        int* j = (int*)(_state + 18236);
-        int* mw = (int*)(_state + 18240);
-        int* n = (int*)(_state + 18244);
-        int* ncrit = (int*)(_state + 18248);
-        int* nw = (int*)(_state + 18252);
-        int* bail = (int*)(_state + 18256);
-        int* rpt = (int*)(_state + 18260);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        byte* qname = __state + 0;
+        byte* relate = __state + 80;
+        byte* srcpre = __state + 160;
+        byte* srcsuf = __state + 320;
+        double* adjust = (double*)(__state + 480);
+        double* cnfine = (double*)(__state + 488);
+        double* critpt = (double*)(__state + 1336);
+        double* delta = (double*)(__state + 2136);
+        double* e = (double*)(__state + 2144);
+        double* finish = (double*)(__state + 2152);
+        double* ftol = (double*)(__state + 2160);
+        double* refval = (double*)(__state + 2168);
+        double* result = (double*)(__state + 2176);
+        double* @short = (double*)(__state + 3024);
+        double* start = (double*)(__state + 3080);
+        double* stepsz = (double*)(__state + 3088);
+        double* tol = (double*)(__state + 3096);
+        double* value = (double*)(__state + 3104);
+        double* work = (double*)(__state + 3112);
+        double* xbeg = (double*)(__state + 15832);
+        double* xbegvl = (double*)(__state + 16232);
+        double* xend = (double*)(__state + 16632);
+        double* xendvl = (double*)(__state + 17032);
+        double* xtime = (double*)(__state + 17432);
+        double* xval = (double*)(__state + 17832);
+        int* i = (int*)(__state + 18232);
+        int* j = (int*)(__state + 18236);
+        int* mw = (int*)(__state + 18240);
+        int* n = (int*)(__state + 18244);
+        int* ncrit = (int*)(__state + 18248);
+        int* nw = (int*)(__state + 18252);
+        int* bail = (int*)(__state + 18256);
+        int* rpt = (int*)(__state + 18260);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double start_value = *start;
@@ -287,7 +287,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 524224 /* "F_ZZGFREL" */, 9);
+        _TestUtil.TOPEN(__text + 524224 /* "F_ZZGFREL" */, 9);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -305,37 +305,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524240 /* "Too few workspace windows." */, 26);
+        _TestUtil.TCASE(__text + 524240 /* "Too few workspace windows." */, 26);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -343,19 +343,19 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
         tol_value = 1E-06;
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -385,17 +385,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524344 /* "Workspace windows too short." */, 28);
+        _TestUtil.TCASE(__text + 524344 /* "Workspace windows too short." */, 28);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 1), @short);
+        _SpiceLib.SSIZED(Arg(&__i1, 1), @short);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -403,11 +403,11 @@ public unsafe partial class TSpiceMain
 
         @short[6] = _SpiceLib.PI();
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -415,19 +415,19 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
         tol_value = 1E-06;
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = 1;
@@ -445,7 +445,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -457,37 +457,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524376 /* "Result window too short; found before search" */, 44);
+        _TestUtil.TCASE(__text + 524376 /* "Result window too short; found before search" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 1), @short);
+        _SpiceLib.SSIZED(Arg(&__i1, 1), @short);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -495,19 +495,19 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
         tol_value = 1E-06;
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -525,7 +525,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215512 /* "SPICE(INVALIDDIMENSION)" */, 23, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -537,37 +537,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524424 /* "Result window too short; found during search" */, 44);
+        _TestUtil.TCASE(__text + 524424 /* "Result window too short; found during search" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, 12), result);
+        _SpiceLib.SSIZED(Arg(&__i1, 12), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -581,7 +581,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -589,19 +589,19 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 80, __text + 215048 /* "LOCMAX" */, 6);
         tol_value = 1E-06;
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -619,7 +619,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215656 /* "SPICE(OUTOFROOM)" */, 16, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215656 /* "SPICE(OUTOFROOM)" */, 16, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -631,37 +631,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524472 /* "Bad adjustment value" */, 20);
+        _TestUtil.TCASE(__text + 524472 /* "Bad adjustment value" */, 20);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -669,19 +669,19 @@ public unsafe partial class TSpiceMain
 
         *adjust = -1.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
         tol_value = 1E-06;
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -699,7 +699,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -711,37 +711,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515104 /* "Non-positive tolerance value" */, 28);
+        _TestUtil.TCASE(__text + 515104 /* "Non-positive tolerance value" */, 28);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -749,19 +749,19 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
         tol_value = -1E-06;
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -779,7 +779,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -799,7 +799,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 218056 /* "SPICE(INVALIDTOLERANCE)" */, 23, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -811,37 +811,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 218632 /* "Bad relational operator" */, 23);
+        _TestUtil.TCASE(__text + 218632 /* "Bad relational operator" */, 23);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -849,18 +849,18 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 226016 /* "==" */, 2);
+        Assign(relate, 80, __text + 226016 /* "==" */, 2);
 
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -878,7 +878,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 215704 /* "SPICE(NOTRECOGNIZED)" */, 20, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -896,7 +896,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524496 /* "Solve SIN(X) == 0.5 on [-pi,pi]" */, 31);
+        _TestUtil.TCASE(__text + 524496 /* "Solve SIN(X) == 0.5 on [-pi,pi]" */, 31);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -910,37 +910,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -948,7 +948,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -959,17 +959,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -979,7 +979,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1000,7 +1000,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1010,7 +1010,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1022,7 +1022,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1039,15 +1039,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last1 = *n;
-            for (*i = 1; *i <= _last1; *i += 1)
+            int __last1 = *n;
+            for (*i = 1; *i <= __last1; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1056,13 +1056,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xtime[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xtime[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1071,13 +1071,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure stop time exactly matches start time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 1192 /* "=" */, 1, start, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 1192 /* "=" */, 1, start, Arg(&__d1, 0.0), ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1089,8 +1089,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -1100,7 +1100,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xval[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xval[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1114,7 +1114,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524576 /* "Solve SIN(X) < 0.5 on [-pi,pi]" */, 30);
+        _TestUtil.TCASE(__text + 524576 /* "Solve SIN(X) < 0.5 on [-pi,pi]" */, 30);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1125,37 +1125,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1163,7 +1163,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 7688 /* "<" */, 1);
+        Assign(relate, 80, __text + 7688 /* "<" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -1174,17 +1174,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1194,7 +1194,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1215,7 +1215,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1225,7 +1225,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1237,7 +1237,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1258,15 +1258,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last2 = *n;
-            for (*i = 1; *i <= _last2; *i += 1)
+            int __last2 = *n;
+            for (*i = 1; *i <= __last2; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1275,13 +1275,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1293,8 +1293,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -1304,7 +1304,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1313,27 +1313,27 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1347,7 +1347,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524624 /* "Solve SIN(X) > 0.5 on [-pi,pi]" */, 30);
+        _TestUtil.TCASE(__text + 524624 /* "Solve SIN(X) > 0.5 on [-pi,pi]" */, 30);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1358,37 +1358,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -_SpiceLib.PI()), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -_SpiceLib.PI()), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1396,7 +1396,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 7344 /* ">" */, 1);
+        Assign(relate, 80, __text + 7344 /* ">" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -1407,17 +1407,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1427,7 +1427,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1448,7 +1448,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1458,7 +1458,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1470,7 +1470,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1487,15 +1487,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last3 = *n;
-            for (*i = 1; *i <= _last3; *i += 1)
+            int __last3 = *n;
+            for (*i = 1; *i <= __last3; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1504,13 +1504,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1522,8 +1522,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -1533,7 +1533,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1542,27 +1542,27 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1576,7 +1576,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524656 /* "Find local maxima of SIN(X) on [0,10*pi]" */, 40);
+        _TestUtil.TCASE(__text + 524656 /* "Find local maxima of SIN(X) on [0,10*pi]" */, 40);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1587,37 +1587,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1625,7 +1625,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 80, __text + 215048 /* "LOCMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -1636,17 +1636,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1656,7 +1656,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1677,7 +1677,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1687,7 +1687,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1699,7 +1699,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1718,15 +1718,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last5 = *n;
-            for (*i = 1; *i <= _last5; *i += 1)
+            int __last5 = *n;
+            for (*i = 1; *i <= __last5; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1735,13 +1735,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1753,8 +1753,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -1764,7 +1764,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1773,13 +1773,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check that stop time equals start time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 1192 /* "=" */, 1, start, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 1192 /* "=" */, 1, start, Arg(&__d1, 0.0), ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1793,7 +1793,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524704 /* "Find local minima of SIN(X) on [0,10*pi]" */, 40);
+        _TestUtil.TCASE(__text + 524704 /* "Find local minima of SIN(X) on [0,10*pi]" */, 40);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1804,37 +1804,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1842,7 +1842,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214872 /* "LOCMIN" */, 6);
+        Assign(relate, 80, __text + 214872 /* "LOCMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -1853,17 +1853,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1873,7 +1873,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1894,7 +1894,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1904,7 +1904,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1916,7 +1916,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1935,15 +1935,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last7 = *n;
-            for (*i = 1; *i <= _last7; *i += 1)
+            int __last7 = *n;
+            for (*i = 1; *i <= __last7; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1952,13 +1952,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1970,8 +1970,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -1981,7 +1981,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -1990,13 +1990,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check that stop time equals start time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 1192 /* "=" */, 1, start, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 1192 /* "=" */, 1, start, Arg(&__d1, 0.0), ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2010,7 +2010,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524752 /* "Find adjusted absolute maxima of SIN(X) on [0,10*pi]" */, 52);
+        _TestUtil.TCASE(__text + 524752 /* "Find adjusted absolute maxima of SIN(X) on [0,10*pi]" */, 52);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2021,37 +2021,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2059,7 +2059,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.5;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -2070,17 +2070,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2090,7 +2090,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2111,7 +2111,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2121,7 +2121,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2133,7 +2133,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2153,15 +2153,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last9 = *n;
-            for (*i = 1; *i <= _last9; *i += 1)
+            int __last9 = *n;
+            for (*i = 1; *i <= __last9; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2170,13 +2170,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2188,8 +2188,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -2199,7 +2199,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2208,13 +2208,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2226,8 +2226,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
@@ -2236,7 +2236,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2250,7 +2250,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524808 /* "Find adjusted absolute minima of SIN(X) on [0,10*pi]" */, 52);
+        _TestUtil.TCASE(__text + 524808 /* "Find adjusted absolute minima of SIN(X) on [0,10*pi]" */, 52);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2261,37 +2261,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2299,7 +2299,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.5;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -2310,17 +2310,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2330,7 +2330,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2351,7 +2351,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2361,7 +2361,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2373,7 +2373,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 5), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2393,15 +2393,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last11 = *n;
-            for (*i = 1; *i <= _last11; *i += 1)
+            int __last11 = *n;
+            for (*i = 1; *i <= __last11; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2410,13 +2410,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2428,8 +2428,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -2439,7 +2439,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2448,13 +2448,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2466,8 +2466,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
@@ -2476,7 +2476,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -2490,7 +2490,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524864 /* "Find absolute maximum of X on [-10*pi,10*pi]" */, 44);
+        _TestUtil.TCASE(__text + 524864 /* "Find absolute maximum of X on [-10*pi,10*pi]" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2501,37 +2501,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2539,7 +2539,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -2550,17 +2550,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 102184 /* "X" */, 1);
+        T_ZZGFREL_SET(__text + 102184 /* "X" */, 1);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2570,7 +2570,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2591,7 +2591,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2601,7 +2601,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2613,7 +2613,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2629,12 +2629,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2643,13 +2643,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2661,8 +2661,8 @@ public unsafe partial class TSpiceMain
             // function tolerance can be set equal to the time
             // tolerance.
             //
-            Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             T_ZZGFREL_GET(start, value);
             start_value = *start;
@@ -2672,7 +2672,7 @@ public unsafe partial class TSpiceMain
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[0], ftol, ok);
+            _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[0], ftol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2681,13 +2681,13 @@ public unsafe partial class TSpiceMain
             //
             // Check stop time.
             //
-            Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, finish, _text + 1192 /* "=" */, 1, start, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, finish, __text + 1192 /* "=" */, 1, start, Arg(&__d1, 0.0), ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2700,7 +2700,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524912 /* "Find absolute minimum of X on [-10*pi,10*pi]" */, 44);
+        _TestUtil.TCASE(__text + 524912 /* "Find absolute minimum of X on [-10*pi,10*pi]" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2711,37 +2711,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2749,7 +2749,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -2760,17 +2760,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 102184 /* "X" */, 1);
+        T_ZZGFREL_SET(__text + 102184 /* "X" */, 1);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2780,7 +2780,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2801,7 +2801,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2811,7 +2811,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2823,7 +2823,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2839,12 +2839,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2853,13 +2853,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2871,8 +2871,8 @@ public unsafe partial class TSpiceMain
             // function tolerance can be set equal to the time
             // tolerance.
             //
-            Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             T_ZZGFREL_GET(start, value);
             start_value = *start;
@@ -2882,7 +2882,7 @@ public unsafe partial class TSpiceMain
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[0], ftol, ok);
+            _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[0], ftol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2891,13 +2891,13 @@ public unsafe partial class TSpiceMain
             //
             // Check stop time.
             //
-            Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+            Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, finish, _text + 1192 /* "=" */, 1, start, Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKSD(qname, 80, finish, __text + 1192 /* "=" */, 1, start, Arg(&__d1, 0.0), ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -2910,7 +2910,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524960 /* "Find critical points of (X**2)SIN(X) on [-10*pi,10*pi]" */, 54);
+        _TestUtil.TCASE(__text + 524960 /* "Find critical points of (X**2)SIN(X) on [-10*pi,10*pi]" */, 54);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2921,37 +2921,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2959,7 +2959,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -2970,20 +2970,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to the derivative of (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
+        T_ZZGFREL_SET(__text + 525016 /* "D((X**2)*SIN(X))" */, 16);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2993,7 +2993,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3014,7 +3014,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3024,7 +3024,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3047,7 +3047,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 19), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 7344 /* ">" */, 1, Arg(&__i1, 19), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3055,8 +3055,8 @@ public unsafe partial class TSpiceMain
 
         *ncrit = *n;
 
-        int _last12 = *n;
-        for (*i = 1; *i <= _last12; *i += 1)
+        int __last12 = *n;
+        for (*i = 1; *i <= __last12; *i += 1)
         {
             _SpiceLib.WNFETD(result, i, start, finish);
             start_value = *start;
@@ -3082,15 +3082,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last14 = *n;
-            for (*i = 1; *i <= _last14; *i += 1)
+            int __last14 = *n;
+            for (*i = 1; *i <= __last14; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3102,8 +3102,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance must be at least 2 orders of magnitude
                 // looser than the time tolerance. Use 3 orders of magnitude.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -3113,7 +3113,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3127,7 +3127,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525040 /* "Find local maxima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
+        _TestUtil.TCASE(__text + 525040 /* "Find local maxima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3138,37 +3138,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3176,7 +3176,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 80, __text + 215048 /* "LOCMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -3187,20 +3187,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3210,7 +3210,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3231,7 +3231,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3241,7 +3241,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3253,7 +3253,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3277,15 +3277,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last16 = *n;
-            for (*i = 1; *i <= _last16; *i += 1)
+            int __last16 = *n;
+            for (*i = 1; *i <= __last16; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3294,13 +3294,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3315,15 +3315,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last17 = *n;
-            for (*i = 1; *i <= _last17; *i += 1)
+            int __last17 = *n;
+            for (*i = 1; *i <= __last17; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3333,14 +3333,14 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be positive.
                 //
-                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525112 /* "Function at time #" */, 18);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3352,7 +3352,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3361,14 +3361,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525136 /* "Derivative at time #" */, 20);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(__text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3380,7 +3380,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3389,14 +3389,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525160 /* "2nd derivative at time #" */, 24);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(__text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3408,7 +3408,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3422,7 +3422,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525216 /* "Find absolute maximum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
+        _TestUtil.TCASE(__text + 525216 /* "Find absolute maximum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3433,37 +3433,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3471,7 +3471,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -3482,20 +3482,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3505,7 +3505,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3526,7 +3526,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3536,7 +3536,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3548,7 +3548,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3568,12 +3568,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -3582,13 +3582,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -3601,7 +3601,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525272 /* "Find absolute maximum of (X**2)SIN(X) on [-9*pi,10*pi]" */, 54);
+        _TestUtil.TCASE(__text + 525272 /* "Find absolute maximum of (X**2)SIN(X) on [-9*pi,10*pi]" */, 54);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3612,37 +3612,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(9 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(9 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3650,7 +3650,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -3661,20 +3661,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3684,7 +3684,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3705,7 +3705,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3715,7 +3715,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3727,7 +3727,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3747,12 +3747,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -3761,13 +3761,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -3780,7 +3780,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525328 /* "Find local minima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
+        _TestUtil.TCASE(__text + 525328 /* "Find local minima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3791,37 +3791,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3829,7 +3829,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214872 /* "LOCMIN" */, 6);
+        Assign(relate, 80, __text + 214872 /* "LOCMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -3840,20 +3840,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3863,7 +3863,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3884,7 +3884,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3894,7 +3894,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3906,7 +3906,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3930,15 +3930,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last19 = *n;
-            for (*i = 1; *i <= _last19; *i += 1)
+            int __last19 = *n;
+            for (*i = 1; *i <= __last19; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3947,13 +3947,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3968,15 +3968,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last20 = *n;
-            for (*i = 1; *i <= _last20; *i += 1)
+            int __last20 = *n;
+            for (*i = 1; *i <= __last20; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -3986,14 +3986,14 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be negative.
                 //
-                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525112 /* "Function at time #" */, 18);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4005,7 +4005,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4014,14 +4014,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525136 /* "Derivative at time #" */, 20);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(__text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4033,7 +4033,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4042,14 +4042,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525160 /* "2nd derivative at time #" */, 24);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(__text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4061,7 +4061,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4075,7 +4075,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525384 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
+        _TestUtil.TCASE(__text + 525384 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4086,37 +4086,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 10 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 10 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4124,7 +4124,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -4135,20 +4135,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4158,7 +4158,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4179,7 +4179,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4189,7 +4189,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4201,7 +4201,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4221,12 +4221,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -4235,13 +4235,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -4254,7 +4254,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525440 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,9*pi]" */, 54);
+        _TestUtil.TCASE(__text + 525440 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,9*pi]" */, 54);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4265,37 +4265,37 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(10 * _SpiceLib.PI())), Arg(&_d2, 9 * _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(10 * _SpiceLib.PI())), Arg(&__d2, 9 * _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4303,7 +4303,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -4314,20 +4314,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4337,7 +4337,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4358,7 +4358,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4368,7 +4368,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4380,7 +4380,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4400,12 +4400,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -4414,13 +4414,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -4439,7 +4439,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525496 /* "Solve SIN(X) == 0.5 on { [0,pi/6], [pi/3,pi/2], [2pi/3,5pi/6] }" */, 63);
+        _TestUtil.TCASE(__text + 525496 /* "Solve SIN(X) == 0.5 on { [0,pi/6], [pi/3,pi/2], [2pi/3,5pi/6] }" */, 63);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4453,47 +4453,47 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.PI() / 6), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.PI() / 6), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, _SpiceLib.PI() / 3), Arg(&_d2, _SpiceLib.PI() / 2), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, _SpiceLib.PI() / 3), Arg(&__d2, _SpiceLib.PI() / 2), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 2 * _SpiceLib.PI() / 3), Arg(&_d2, 5 * _SpiceLib.PI() / 6), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 2 * _SpiceLib.PI() / 3), Arg(&__d2, 5 * _SpiceLib.PI() / 6), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4509,17 +4509,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4527,7 +4527,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 1192 /* "=" */, 1);
+        Assign(relate, 80, __text + 1192 /* "=" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -4538,17 +4538,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4558,7 +4558,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4579,7 +4579,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4589,7 +4589,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4601,7 +4601,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4618,15 +4618,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last21 = *n;
-            for (*i = 1; *i <= _last21; *i += 1)
+            int __last21 = *n;
+            for (*i = 1; *i <= __last21; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4635,13 +4635,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xtime[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xtime[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4650,13 +4650,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure stop time exactly matches start time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 1192 /* "=" */, 1, start, Arg(&_d1, 0.0), ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 1192 /* "=" */, 1, start, Arg(&__d1, 0.0), ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4668,8 +4668,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -4679,7 +4679,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xval[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xval[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4693,7 +4693,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525560 /* "Solve SIN(X) < 0.5 on { [-pi/2,-pi/4], [0,pi/6], [pi/3,2*pi/3], [5pi/6, pi] }" */, 77);
+        _TestUtil.TCASE(__text + 525560 /* "Solve SIN(X) < 0.5 on { [-pi/2,-pi/4], [0,pi/6], [pi/3,2*pi/3], [5pi/6, pi] }" */, 77);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4707,57 +4707,57 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(_SpiceLib.PI() / 2)), Arg(&_d2, -(_SpiceLib.PI() / 4)), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(_SpiceLib.PI() / 2)), Arg(&__d2, -(_SpiceLib.PI() / 4)), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 0.0), Arg(&_d2, _SpiceLib.PI() / 6), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 0.0), Arg(&__d2, _SpiceLib.PI() / 6), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, _SpiceLib.PI() / 3), Arg(&_d2, 3 * _SpiceLib.PI() / 3), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, _SpiceLib.PI() / 3), Arg(&__d2, 3 * _SpiceLib.PI() / 3), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 5 * _SpiceLib.PI() / 6), Arg(&_d2, _SpiceLib.PI()), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 5 * _SpiceLib.PI() / 6), Arg(&__d2, _SpiceLib.PI()), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4765,7 +4765,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 7688 /* "<" */, 1);
+        Assign(relate, 80, __text + 7688 /* "<" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -4776,17 +4776,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4796,7 +4796,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4817,7 +4817,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4827,7 +4827,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4839,7 +4839,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 3), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4864,15 +4864,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last22 = *n;
-            for (*i = 1; *i <= _last22; *i += 1)
+            int __last22 = *n;
+            for (*i = 1; *i <= __last22; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4881,13 +4881,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4899,8 +4899,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -4910,7 +4910,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4919,27 +4919,27 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -4953,7 +4953,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525640 /* "Solve SIN(X) > 0.5 on { [-pi/2,0], [pi/6, pi/3], [2*pi/3, 5*pi/6], [pi, 7*pi/6 }" */, 80);
+        _TestUtil.TCASE(__text + 525640 /* "Solve SIN(X) > 0.5 on { [-pi/2,0], [pi/6, pi/3], [2*pi/3, 5*pi/6], [pi, 7*pi/6 }" */, 80);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4967,57 +4967,57 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, -(_SpiceLib.PI() / 2)), Arg(&_d2, 0.0), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, -(_SpiceLib.PI() / 2)), Arg(&__d2, 0.0), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, _SpiceLib.PI() / 6), Arg(&_d2, _SpiceLib.PI() / 3), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, _SpiceLib.PI() / 6), Arg(&__d2, _SpiceLib.PI() / 3), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, 2 * _SpiceLib.PI() / 3), Arg(&_d2, 5 * _SpiceLib.PI() / 6), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, 2 * _SpiceLib.PI() / 3), Arg(&__d2, 5 * _SpiceLib.PI() / 6), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.WNINSD(Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, 7 * _SpiceLib.PI() / 6), cnfine);
+        _SpiceLib.WNINSD(Arg(&__d1, _SpiceLib.PI()), Arg(&__d2, 7 * _SpiceLib.PI() / 6), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5025,7 +5025,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.5;
-        Assign(relate, 80, _text + 7344 /* ">" */, 1);
+        Assign(relate, 80, __text + 7344 /* ">" */, 1);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -5036,17 +5036,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5056,7 +5056,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5077,7 +5077,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5087,7 +5087,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5099,7 +5099,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5120,15 +5120,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last23 = *n;
-            for (*i = 1; *i <= _last23; *i += 1)
+            int __last23 = *n;
+            for (*i = 1; *i <= __last23; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5137,13 +5137,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5155,8 +5155,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -5166,7 +5166,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5175,27 +5175,27 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5209,7 +5209,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525728 /* "Find local maxima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
+        _TestUtil.TCASE(__text + 525728 /* "Find local maxima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5220,17 +5220,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5245,31 +5245,31 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 525816 /* "NCRIT" */, 5, ncrit, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        int _last24 = *ncrit;
-        for (*i = 1; *i <= _last24; *i += 1)
+        int __last24 = *ncrit;
+        for (*i = 1; *i <= __last24; *i += 1)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, critpt[*i - 1] - delta_value), Arg(&_d2, critpt[*i - 1] + delta_value), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, critpt[*i - 1] - delta_value), Arg(&__d2, critpt[*i - 1] + delta_value), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5277,7 +5277,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 80, __text + 215048 /* "LOCMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -5288,20 +5288,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5311,7 +5311,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5332,7 +5332,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5342,7 +5342,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5354,7 +5354,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5378,15 +5378,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last26 = *n;
-            for (*i = 1; *i <= _last26; *i += 1)
+            int __last26 = *n;
+            for (*i = 1; *i <= __last26; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5395,13 +5395,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5416,15 +5416,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last27 = *n;
-            for (*i = 1; *i <= _last27; *i += 1)
+            int __last27 = *n;
+            for (*i = 1; *i <= __last27; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5434,14 +5434,14 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be positive.
                 //
-                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525112 /* "Function at time #" */, 18);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5453,7 +5453,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5462,14 +5462,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525136 /* "Derivative at time #" */, 20);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(__text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5481,7 +5481,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5490,14 +5490,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525160 /* "2nd derivative at time #" */, 24);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(__text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5509,7 +5509,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5523,7 +5523,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525824 /* "Find local minima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
+        _TestUtil.TCASE(__text + 525824 /* "Find local minima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5534,17 +5534,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5559,31 +5559,31 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 525816 /* "NCRIT" */, 5, ncrit, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        int _last28 = *ncrit;
-        for (*i = 1; *i <= _last28; *i += 1)
+        int __last28 = *ncrit;
+        for (*i = 1; *i <= __last28; *i += 1)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, critpt[*i - 1] - delta_value), Arg(&_d2, critpt[*i - 1] + delta_value), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, critpt[*i - 1] - delta_value), Arg(&__d2, critpt[*i - 1] + delta_value), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5591,7 +5591,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214872 /* "LOCMIN" */, 6);
+        Assign(relate, 80, __text + 214872 /* "LOCMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -5602,20 +5602,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5625,7 +5625,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5646,7 +5646,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5656,7 +5656,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5668,7 +5668,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 10), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5692,15 +5692,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last30 = *n;
-            for (*i = 1; *i <= _last30; *i += 1)
+            int __last30 = *n;
+            for (*i = 1; *i <= __last30; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5709,13 +5709,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5730,15 +5730,15 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            int _last31 = *n;
-            for (*i = 1; *i <= _last31; *i += 1)
+            int __last31 = *n;
+            for (*i = 1; *i <= __last31; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5748,14 +5748,14 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be negative.
                 //
-                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525112 /* "Function at time #" */, 18);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5767,7 +5767,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7688 /* "<" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7688 /* "<" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5776,14 +5776,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525136 /* "Derivative at time #" */, 20);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(__text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5795,7 +5795,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5804,14 +5804,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 525160 /* "2nd derivative at time #" */, 24);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(__text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5823,7 +5823,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 7344 /* ">" */, 1, Arg(&__d1, 0.0), ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -5837,7 +5837,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525912 /* "Find local maxima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
+        _TestUtil.TCASE(__text + 525912 /* "Find local maxima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5848,17 +5848,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5873,31 +5873,31 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 525816 /* "NCRIT" */, 5, ncrit, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        int _last32 = *ncrit;
-        for (*i = 1; *i <= _last32; *i += 1)
+        int __last32 = *ncrit;
+        for (*i = 1; *i <= __last32; *i += 1)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, critpt[*i - 1] + delta_value), Arg(&_d2, critpt[*i - 1] + 2 * delta_value), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, critpt[*i - 1] + delta_value), Arg(&__d2, critpt[*i - 1] + 2 * delta_value), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5905,7 +5905,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215048 /* "LOCMAX" */, 6);
+        Assign(relate, 80, __text + 215048 /* "LOCMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -5916,20 +5916,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5939,7 +5939,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5960,7 +5960,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5970,7 +5970,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5982,7 +5982,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5994,7 +5994,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525992 /* "Find local minima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
+        _TestUtil.TCASE(__text + 525992 /* "Find local minima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6005,17 +6005,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6030,31 +6030,31 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 525816 /* "NCRIT" */, 5, ncrit, __text + 1192 /* "=" */, 1, Arg(&__i1, 20), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        int _last33 = *ncrit;
-        for (*i = 1; *i <= _last33; *i += 1)
+        int __last33 = *ncrit;
+        for (*i = 1; *i <= __last33; *i += 1)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, critpt[*i - 1] + delta_value), Arg(&_d2, critpt[*i - 1] + 2 * delta_value), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, critpt[*i - 1] + delta_value), Arg(&__d2, critpt[*i - 1] + 2 * delta_value), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6062,7 +6062,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214872 /* "LOCMIN" */, 6);
+        Assign(relate, 80, __text + 214872 /* "LOCMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -6073,20 +6073,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6096,7 +6096,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6117,7 +6117,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6127,7 +6127,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6139,7 +6139,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6151,7 +6151,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526072 /* "Find absolute maximum of (X**2)SIN(X) on { [-10*pi,-9*pi], [-8pi,-7pi],...,[8pi,9pi] }" */, 86);
+        _TestUtil.TCASE(__text + 526072 /* "Find absolute maximum of (X**2)SIN(X) on { [-10*pi,-9*pi], [-8pi,-7pi],...,[8pi,9pi] }" */, 86);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6162,17 +6162,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6180,22 +6180,22 @@ public unsafe partial class TSpiceMain
 
         for (*i = -10; *i <= 8; *i += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, *i * _SpiceLib.PI()), Arg(&_d2, (*i + 1) * _SpiceLib.PI()), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, *i * _SpiceLib.PI()), Arg(&__d2, (*i + 1) * _SpiceLib.PI()), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6203,7 +6203,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -6214,20 +6214,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6237,7 +6237,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6258,7 +6258,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6268,7 +6268,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6280,7 +6280,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6300,12 +6300,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6314,13 +6314,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6333,7 +6333,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526160 /* "Find absolute maximum of (X**2)SIN(X) on { [-8*pi,-7*pi], [-6pi,-5pi],...,[8pi,9pi] }" */, 85);
+        _TestUtil.TCASE(__text + 526160 /* "Find absolute maximum of (X**2)SIN(X) on { [-8*pi,-7*pi], [-6pi,-5pi],...,[8pi,9pi] }" */, 85);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6344,17 +6344,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6362,22 +6362,22 @@ public unsafe partial class TSpiceMain
 
         for (*i = -8; *i <= 8; *i += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, *i * _SpiceLib.PI()), Arg(&_d2, (*i + 1) * _SpiceLib.PI()), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, *i * _SpiceLib.PI()), Arg(&__d2, (*i + 1) * _SpiceLib.PI()), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6385,7 +6385,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -6396,20 +6396,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6419,7 +6419,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6440,7 +6440,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6450,7 +6450,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6462,7 +6462,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6482,12 +6482,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6496,13 +6496,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6515,7 +6515,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526248 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[9pi,10pi] }" */, 86);
+        _TestUtil.TCASE(__text + 526248 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[9pi,10pi] }" */, 86);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6526,17 +6526,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6544,22 +6544,22 @@ public unsafe partial class TSpiceMain
 
         for (*i = -9; *i <= 9; *i += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, *i * _SpiceLib.PI()), Arg(&_d2, (*i + 1) * _SpiceLib.PI()), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, *i * _SpiceLib.PI()), Arg(&__d2, (*i + 1) * _SpiceLib.PI()), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6567,7 +6567,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -6578,20 +6578,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6601,7 +6601,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6622,7 +6622,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6632,7 +6632,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6644,7 +6644,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6664,12 +6664,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6678,13 +6678,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6697,7 +6697,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526336 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[7pi,8pi] }" */, 85);
+        _TestUtil.TCASE(__text + 526336 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[7pi,8pi] }" */, 85);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6708,17 +6708,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6726,22 +6726,22 @@ public unsafe partial class TSpiceMain
 
         for (*i = -9; *i <= 7; *i += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, *i * _SpiceLib.PI()), Arg(&_d2, (*i + 1) * _SpiceLib.PI()), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, *i * _SpiceLib.PI()), Arg(&__d2, (*i + 1) * _SpiceLib.PI()), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6749,7 +6749,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.0;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -6760,20 +6760,20 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(__text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6783,7 +6783,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6804,7 +6804,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6814,7 +6814,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6826,7 +6826,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6846,12 +6846,12 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            _SpiceLib.WNFETD(result, Arg(&_i1, 1), start, finish);
+            _SpiceLib.WNFETD(result, Arg(&__i1, 1), start, finish);
             start_value = *start;
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6860,13 +6860,13 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-            _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
+            Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+            _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 80);
 
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
+            _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[0], tol, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
@@ -6879,7 +6879,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526424 /* "Find adjusted absolute maxima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
+        _TestUtil.TCASE(__text + 526424 /* "Find adjusted absolute maxima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6890,17 +6890,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6908,22 +6908,22 @@ public unsafe partial class TSpiceMain
 
         for (*i = -9; *i <= 7; *i += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, *i * _SpiceLib.PI()), Arg(&_d2, (*i + 1) * _SpiceLib.PI()), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, *i * _SpiceLib.PI()), Arg(&__d2, (*i + 1) * _SpiceLib.PI()), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6931,7 +6931,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.5;
         *refval = 0.0;
-        Assign(relate, 80, _text + 215104 /* "ABSMAX" */, 6);
+        Assign(relate, 80, __text + 215104 /* "ABSMAX" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -6942,17 +6942,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6962,7 +6962,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6983,7 +6983,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6993,7 +6993,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7005,14 +7005,14 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 18), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 18), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        int _last39 = *n;
-        for (*i = 1; *i <= _last39; *i += 2)
+        int __last39 = *n;
+        for (*i = 1; *i <= __last39; *i += 2)
         {
             xbeg[*i - 1] = (*i - 1) * _SpiceLib.PI() - 9 * _SpiceLib.PI();
             xend[*i - 1] = (*i - 1) * _SpiceLib.PI() - 9 * _SpiceLib.PI() + _SpiceLib.PI() / 6;
@@ -7032,15 +7032,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last40 = *n;
-            for (*i = 1; *i <= _last40; *i += 1)
+            int __last40 = *n;
+            for (*i = 1; *i <= __last40; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7049,13 +7049,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7067,8 +7067,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -7078,7 +7078,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7087,13 +7087,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7105,8 +7105,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
@@ -7115,7 +7115,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7129,7 +7129,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526512 /* "Find adjusted absolute minima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
+        _TestUtil.TCASE(__text + 526512 /* "Find adjusted absolute minima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7140,17 +7140,17 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), cnfine);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), cnfine);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7158,22 +7158,22 @@ public unsafe partial class TSpiceMain
 
         for (*i = -9; *i <= 7; *i += 2)
         {
-            _SpiceLib.WNINSD(Arg(&_d1, *i * _SpiceLib.PI()), Arg(&_d2, (*i + 1) * _SpiceLib.PI()), cnfine);
+            _SpiceLib.WNINSD(Arg(&__d1, *i * _SpiceLib.PI()), Arg(&__d2, (*i + 1) * _SpiceLib.PI()), cnfine);
             *delta = delta_value;
             *tol = tol_value;
             *j = j_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             delta_value = *delta;
             start_value = *start;
             tol_value = *tol;
             j_value = *j;
         }
 
-        _SpiceLib.SSIZED(Arg(&_i1, maxwin), result);
+        _SpiceLib.SSIZED(Arg(&__i1, maxwin), result);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7181,7 +7181,7 @@ public unsafe partial class TSpiceMain
 
         *adjust = 0.5;
         *refval = 0.0;
-        Assign(relate, 80, _text + 214992 /* "ABSMIN" */, 6);
+        Assign(relate, 80, __text + 214992 /* "ABSMIN" */, 6);
 
         //
         // We should be able to work with a very tight tolerance, since
@@ -7192,17 +7192,17 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, __text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, __text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, __text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, __text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(__text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7212,7 +7212,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7233,7 +7233,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7243,7 +7243,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7255,14 +7255,14 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 7088 /* "N" */, 1, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 9), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 7088 /* "N" */, 1, n, __text + 1192 /* "=" */, 1, Arg(&__i1, 9), Arg(&__i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
         j_value = *j;
 
-        int _last42 = *n;
-        for (*i = 1; *i <= _last42; *i += 1)
+        int __last42 = *n;
+        for (*i = 1; *i <= __last42; *i += 1)
         {
             xbeg[*i - 1] = (*i - 1) * 2 * _SpiceLib.PI() - 9 * _SpiceLib.PI() + _SpiceLib.PI() / 6;
             xend[*i - 1] = (*i - 1) * 2 * _SpiceLib.PI() - 9 * _SpiceLib.PI() + 5 * _SpiceLib.PI() / 6;
@@ -7276,15 +7276,15 @@ public unsafe partial class TSpiceMain
         //
         if (*ok != 0)
         {
-            int _last43 = *n;
-            for (*i = 1; *i <= _last43; *i += 1)
+            int __last43 = *n;
+            for (*i = 1; *i <= __last43; *i += 1)
             {
                 _SpiceLib.WNFETD(result, i, start, finish);
                 start_value = *start;
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7293,13 +7293,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524528 /* "Start time #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, start, _text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, start, __text + 3432 /* "~" */, 1, &xbeg[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7311,8 +7311,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524560 /* "Start value #" */, 13);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
                 start_value = *start;
@@ -7322,7 +7322,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xbegvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7331,13 +7331,13 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524544 /* "Stop time #" */, 11);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, finish, _text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
+                _TestUtil.CHCKSD(qname, 80, finish, __text + 3432 /* "~" */, 1, &xend[*i - 1], tol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;
@@ -7349,8 +7349,8 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
-                _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
+                Assign(qname, 80, __text + 524608 /* "Stop value #" */, 12);
+                _SpiceLib.REPMI(qname, 80, __text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
 
@@ -7359,7 +7359,7 @@ public unsafe partial class TSpiceMain
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
-                _TestUtil.CHCKSD(qname, 80, value, _text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
+                _TestUtil.CHCKSD(qname, 80, value, __text + 3432 /* "~" */, 1, &xendvl[*i - 1], ftol, ok);
                 delta_value = *delta;
                 start_value = *start;
                 tol_value = *tol;

@@ -213,7 +213,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
 
         //
@@ -224,17 +224,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 149152 /* "WRITLA" */, 6);
+        CHKIN(__text + 149152 /* "WRITLA" */, 6);
 
         //
         // Check to see if the maximum number of lines is positive.
         //
         if (*numlin <= 0)
         {
-            SETMSG(_text + 149160 /* "The number of lines to be written was not positive. It was #." */, 61);
-            ERRINT(_text + 992 /* "#" */, 1, numlin);
-            SIGERR(_text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            CHKOUT(_text + 149152 /* "WRITLA" */, 6);
+            SETMSG(__text + 149160 /* "The number of lines to be written was not positive. It was #." */, 61);
+            ERRINT(__text + 992 /* "#" */, 1, numlin);
+            SIGERR(__text + 14560 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            CHKOUT(__text + 149152 /* "WRITLA" */, 6);
             return;
         }
 
@@ -242,8 +242,8 @@ public unsafe partial class SpiceLib
         // Begin writing the lines to UNIT. Stop when an error occurs, or
         // when we have finished writing all of the lines.
         //
-        int _last1 = *numlin;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *numlin;
+        for (i = 1; i <= __last1; i += 1)
         {
             WRITLN(array + (i - 1) * array_len, array_len, unit);
 
@@ -253,12 +253,12 @@ public unsafe partial class SpiceLib
                 // If the write failed, an appropriate error message has
                 // already been set, so we simply need to return.
                 //
-                CHKOUT(_text + 149152 /* "WRITLA" */, 6);
+                CHKOUT(__text + 149152 /* "WRITLA" */, 6);
                 return;
             }
         }
 
-        CHKOUT(_text + 149152 /* "WRITLA" */, 6);
+        CHKOUT(__text + 149152 /* "WRITLA" */, 6);
         return;
     }
 }

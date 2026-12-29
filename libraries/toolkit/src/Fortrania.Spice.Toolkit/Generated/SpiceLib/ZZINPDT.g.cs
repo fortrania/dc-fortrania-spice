@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZINPDT()
     {
-        byte* _state = _stateMemory.Allocate(72);
-        int* first = (int*)(_state + 64);
-        double* hpi = (double*)(_state + 48);
+        byte* __state = _stateMemory.Allocate(72);
+        int* first = (int*)(__state + 64);
+        double* hpi = (double*)(__state + 48);
         first[0] = 1;
         hpi[0] = -1.0;
-        _state_ZZINPDT = _state;
-        return _state;
+        _state_ZZINPDT = __state;
+        return __state;
     }
 
     // $Procedure ZZINPDT ( DSK, in planetodetic element? )
@@ -344,7 +344,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int latidx = 2;
         const double angmrg = 1E-12;
         const int lt = -1;
@@ -353,15 +353,15 @@ public unsafe partial class SpiceLib
         const int lonidx = 1;
         const double latmrg = 1E-08;
         const double lonali = 1E-12;
-        byte* _state = _state_ZZINPDT;
-        if (_state == null)
+        byte* __state = _state_ZZINPDT;
+        if (__state == null)
         {
-            _state = _load_ZZINPDT();
+            __state = _load_ZZINPDT();
         }
-        double* altbds = (double*)(_state + 0);
-        double* hpi = (double*)(_state + 48);
-        double* pi2 = (double*)(_state + 56);
-        int* first = (int*)(_state + 64);
+        double* altbds = (double*)(__state + 0);
+        double* hpi = (double*)(__state + 48);
+        double* pi2 = (double*)(__state + 56);
+        int* first = (int*)(__state + 64);
         double amnalt = 0;
         double amnlat = 0;
         double amnlon = 0;
@@ -384,8 +384,8 @@ public unsafe partial class SpiceLib
         int relmin = 0;
         int relmax = 0;
         int alpass = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double margin_value = *margin;
         int exclud_value = *exclud;
@@ -401,7 +401,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 226648 /* "ZZINPDT" */, 7);
+        CHKIN(__text + 226648 /* "ZZINPDT" */, 7);
 
         if (first_value != 0)
         {
@@ -423,11 +423,11 @@ public unsafe partial class SpiceLib
 
         if ((exclud_value < 0) || (exclud_value > 3))
         {
-            SETMSG(_text + 226600 /* "EXCLUD must be in the range 0:3 but was #." */, 42);
-            ERRINT(_text + 992 /* "#" */, 1, exclud);
+            SETMSG(__text + 226600 /* "EXCLUD must be in the range 0:3 but was #." */, 42);
+            ERRINT(__text + 992 /* "#" */, 1, exclud);
             exclud_value = *exclud;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
             *hpi = hpi_value;
             *pi2 = pi2_value;
             *first = first_value;
@@ -454,7 +454,7 @@ public unsafe partial class SpiceLib
             ZZINPDT0(p, &lon, bounds, corpar, exclud, inside);
             exclud_value = *exclud;
 
-            CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+            CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
             *hpi = hpi_value;
             *pi2 = pi2_value;
             *first = first_value;
@@ -462,11 +462,11 @@ public unsafe partial class SpiceLib
         }
         else if (margin_value < 0.0)
         {
-            SETMSG(_text + 226560 /* "Margin must be non-negative but was #." */, 38);
-            ERRDP(_text + 992 /* "#" */, 1, margin);
+            SETMSG(__text + 226560 /* "Margin must be non-negative but was #." */, 38);
+            ERRDP(__text + 992 /* "#" */, 1, margin);
             margin_value = *margin;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
             *hpi = hpi_value;
             *pi2 = pi2_value;
             *first = first_value;
@@ -519,7 +519,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+                CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
                 *hpi = hpi_value;
                 *pi2 = pi2_value;
                 *first = first_value;
@@ -532,7 +532,7 @@ public unsafe partial class SpiceLib
                 // The latitude of P is strictly outside of the element's
                 // latitude bounds.
                 //
-                CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+                CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
                 *hpi = hpi_value;
                 *pi2 = pi2_value;
                 *first = first_value;
@@ -567,11 +567,11 @@ public unsafe partial class SpiceLib
             altbds[4] = amnalt;
             altbds[5] = amxalt;
 
-            ZZINPDT0(p, &lon, altbds, corpar, Arg(&_i1, lonidx), &alpass);
+            ZZINPDT0(p, &lon, altbds, corpar, Arg(&__i1, lonidx), &alpass);
 
             if (!(alpass != 0))
             {
-                CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+                CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
                 *hpi = hpi_value;
                 *pi2 = pi2_value;
                 *first = first_value;
@@ -592,11 +592,11 @@ public unsafe partial class SpiceLib
             //
             // Start out by normalizing the element's longitude bounds.
             //
-            ZZNRMLON(&bounds[0], &bounds[1], Arg(&_d1, angmrg), &minlon, &maxlon);
+            ZZNRMLON(&bounds[0], &bounds[1], Arg(&__d1, angmrg), &minlon, &maxlon);
 
             if (FAILED())
             {
-                CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+                CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
                 *hpi = hpi_value;
                 *pi2 = pi2_value;
                 *first = first_value;
@@ -620,12 +620,12 @@ public unsafe partial class SpiceLib
             // We use planetocentric latitude to determine whether the point
             // is "close" to a pole.
             //
-            ZZPDCMPL(&re, &f, p, Arg(&_d1, hpi_value - latmrg), &relmax);
-            ZZPDCMPL(&re, &f, p, Arg(&_d1, -hpi_value + latmrg), &relmin);
+            ZZPDCMPL(&re, &f, p, Arg(&__d1, hpi_value - latmrg), &relmax);
+            ZZPDCMPL(&re, &f, p, Arg(&__d1, -hpi_value + latmrg), &relmin);
 
             if (FAILED())
             {
-                CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+                CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
                 *hpi = hpi_value;
                 *pi2 = pi2_value;
                 *first = first_value;
@@ -699,7 +699,7 @@ public unsafe partial class SpiceLib
 
                 if ((lon < amnlon) || (lon > amxlon))
                 {
-                    CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+                    CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
                     *hpi = hpi_value;
                     *pi2 = pi2_value;
                     *first = first_value;
@@ -750,7 +750,7 @@ public unsafe partial class SpiceLib
         //
         *inside = 1;
 
-        CHKOUT(_text + 226648 /* "ZZINPDT" */, 7);
+        CHKOUT(__text + 226648 /* "ZZINPDT" */, 7);
         *hpi = hpi_value;
         *pi2 = pi2_value;
         *first = first_value;

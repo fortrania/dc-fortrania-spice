@@ -211,25 +211,25 @@ public unsafe partial class Support
         // -&
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nattr = 3;
-        byte* _locals = _region.Start + 3072;
+        byte* __locals = _region.Start + 3072;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* item = _locals;
+        byte* item = __locals;
         int limit = 0;
         int i = 0;
-        Assign(item, 32, _text + 52896 /* "SYSTEM" */, 6);
-        Assign(item + 1 * 32, 32, _text + 52904 /* "COMPILER" */, 8);
-        Assign(item + 2 * 32, 32, _text + 52920 /* "O/S" */, 3);
+        Assign(item, 32, __text + 52896 /* "SYSTEM" */, 6);
+        Assign(item + 1 * 32, 32, __text + 52904 /* "COMPILER" */, 8);
+        Assign(item + 2 * 32, 32, __text + 52920 /* "O/S" */, 3);
 
         limit = Math.Max(0, Math.Min(nattr, *room));
 
-        int _last1 = limit;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = limit;
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.ZZPLATFM(item + (i - 1) * 32, 32, attr + (i - 1) * attr_len, attr_len);
         }
@@ -243,14 +243,14 @@ public unsafe partial class Support
     private void _PLTFRM_scoped(int* room, int* n, byte* attr, int attr_len)
     {
         // PLTFRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTFRM_core(room, n, attr, attr_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

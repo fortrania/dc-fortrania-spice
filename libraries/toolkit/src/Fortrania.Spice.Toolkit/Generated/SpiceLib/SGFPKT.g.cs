@@ -258,7 +258,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int npkt = 12;
         const int pdrtyp = 10;
         const int pktoff = 16;
@@ -266,13 +266,13 @@ public unsafe partial class SpiceLib
         const int pktbas = 11;
         const int pdrbas = 8;
         const int npdr = 9;
-        byte* _locals = _region.Start + 152664;
+        byte* __locals = _region.Start + 152664;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* dtemp = (double*)_locals;
+        double* dtemp = (double*)__locals;
         int b = 0;
         int begin1 = 0;
         int begin2 = 0;
@@ -288,7 +288,7 @@ public unsafe partial class SpiceLib
         int size = 0;
         int soffst = 0;
         int voffst = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         int last_value = *last;
@@ -301,20 +301,20 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 101416 /* "SGFPKT" */, 6);
+        _CHKIN_core(__text + 101416 /* "SGFPKT" */, 6);
 
         //
         // Perform the needed initialization
         //
-        _SGMETA_core(handle, descr, Arg(&_i1, npkt), &mynpkt);
-        _SGMETA_core(handle, descr, Arg(&_i1, pdrtyp), &mypdrt);
-        _SGMETA_core(handle, descr, Arg(&_i1, pktoff), &mypkto);
-        _SGMETA_core(handle, descr, Arg(&_i1, pktsz), &mypksz);
-        _SGMETA_core(handle, descr, Arg(&_i1, pktbas), &mypktb);
+        _SGMETA_core(handle, descr, Arg(&__i1, npkt), &mynpkt);
+        _SGMETA_core(handle, descr, Arg(&__i1, pdrtyp), &mypdrt);
+        _SGMETA_core(handle, descr, Arg(&__i1, pktoff), &mypkto);
+        _SGMETA_core(handle, descr, Arg(&__i1, pktsz), &mypksz);
+        _SGMETA_core(handle, descr, Arg(&__i1, pktbas), &mypktb);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+            _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
             return;
         }
 
@@ -323,26 +323,26 @@ public unsafe partial class SpiceLib
         //
         if ((first_value < 1) || (last_value > mynpkt))
         {
-            SETMSG(_text + 101424 /* "The range of packets requested extends beyond the available packet data.  The packet data is available for indexes 1 to #.  You've requested data from # to #. " */, 159);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &mynpkt);
-            _ERRINT_core(_text + 992 /* "#" */, 1, first);
+            SETMSG(__text + 101424 /* "The range of packets requested extends beyond the available packet data.  The packet data is available for indexes 1 to #.  You've requested data from # to #. " */, 159);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &mynpkt);
+            _ERRINT_core(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            _ERRINT_core(_text + 992 /* "#" */, 1, last);
+            _ERRINT_core(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            SIGERR(_text + 101264 /* "SPICE(REQUESTOUTOFBOUNDS)" */, 25);
-            _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+            SIGERR(__text + 101264 /* "SPICE(REQUESTOUTOFBOUNDS)" */, 25);
+            _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
             return;
         }
 
         if (last_value < first_value)
         {
-            SETMSG(_text + 101584 /* "The last packet requested, #, is before the first packet requested, #. " */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, last);
+            SETMSG(__text + 101584 /* "The last packet requested, #, is before the first packet requested, #. " */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, last);
             last_value = *last;
-            _ERRINT_core(_text + 992 /* "#" */, 1, first);
+            _ERRINT_core(__text + 992 /* "#" */, 1, first);
             first_value = *first;
-            SIGERR(_text + 101384 /* "SPICE(REQUESTOUTOFORDER)" */, 24);
-            _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+            SIGERR(__text + 101384 /* "SPICE(REQUESTOUTOFORDER)" */, 24);
+            _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
             return;
         }
 
@@ -393,8 +393,8 @@ public unsafe partial class SpiceLib
                 // address to the start of the packet data, we need to get
                 // the data one packet at a time rather than all at once.
                 //
-                int _last1 = last_value;
-                for (i = first_value; i <= _last1; i += 1)
+                int __last1 = last_value;
+                for (i = first_value; i <= __last1; i += 1)
                 {
                     soffst = (i - 1) * size + 1;
                     voffst = (i - first_value) * mypksz + 1;
@@ -406,7 +406,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+                        _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
                         return;
                     }
                 }
@@ -417,8 +417,8 @@ public unsafe partial class SpiceLib
             // same for both of the cases above because we have fixed size
             // data packets.
             //
-            int _last2 = last_value - first_value + 1;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = last_value - first_value + 1;
+            for (i = 1; i <= __last2; i += 1)
             {
                 ends[i - 1] = i * mypksz;
             }
@@ -429,12 +429,12 @@ public unsafe partial class SpiceLib
             // In addition to the other meta data items already retrieved, we
             // will also need a few others.
             //
-            _SGMETA_core(handle, descr, Arg(&_i1, pdrbas), &mypdrb);
-            _SGMETA_core(handle, descr, Arg(&_i1, npdr), &mynpdr);
+            _SGMETA_core(handle, descr, Arg(&__i1, pdrbas), &mypdrb);
+            _SGMETA_core(handle, descr, Arg(&__i1, npdr), &mynpdr);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+                _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
                 return;
             }
 
@@ -448,8 +448,8 @@ public unsafe partial class SpiceLib
             //
             voffst = 1;
 
-            int _last3 = last_value - first_value + 1;
-            for (i = 1; i <= _last3; i += 1)
+            int __last3 = last_value - first_value + 1;
+            for (i = 1; i <= __last3; i += 1)
             {
                 //
                 // Compute the addresses in the generic segment for the
@@ -467,7 +467,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+                    _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
                     return;
                 }
 
@@ -490,7 +490,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+                    _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
                     return;
                 }
 
@@ -502,7 +502,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 101416 /* "SGFPKT" */, 6);
+        _CHKOUT_core(__text + 101416 /* "SGFPKT" */, 6);
         return;
     }
 
@@ -510,14 +510,14 @@ public unsafe partial class SpiceLib
     private void _SGFPKT_scoped(int* handle, double* descr, int* first, int* last, double* values, int* ends)
     {
         // SGFPKT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGFPKT_core(handle, descr, first, last, values, ends);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

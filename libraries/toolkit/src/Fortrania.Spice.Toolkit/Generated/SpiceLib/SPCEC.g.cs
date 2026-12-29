@@ -262,19 +262,19 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxcpr = 1000;
-        byte* _locals = _region.Start + 8;
+        byte* __locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2064];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2064];
+            __locals = __onStack;
         }
-        byte* ifname = _locals;
-        byte* line = _locals + 60;
-        byte* record = _locals + 1060;
-        byte* eot = _locals + 2060;
-        byte* @null = _locals + 2061;
+        byte* ifname = __locals;
+        byte* line = __locals + 60;
+        byte* record = __locals + 1060;
+        byte* eot = __locals + 2060;
+        byte* @null = __locals + 2061;
         int bward = 0;
         int c = 0;
         int dafu = 0;
@@ -286,7 +286,7 @@ public unsafe partial class SpiceLib
         int nrr = 0;
         int pos = 0;
         int rec = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
 
@@ -299,17 +299,17 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 108680 /* "SPCEC" */, 5);
+            _CHKIN_core(__text + 108680 /* "SPCEC" */, 5);
         }
 
         //
         // First, check to see if HANDLE is a legitimate DAF handle.
         //
-        DAFSIH(handle, _text + 6952 /* "READ" */, 4);
+        DAFSIH(handle, __text + 6952 /* "READ" */, 4);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+            _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
             return;
         }
 
@@ -326,7 +326,7 @@ public unsafe partial class SpiceLib
 
         if (nrr == 0)
         {
-            _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+            _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
             return;
         }
 
@@ -334,11 +334,11 @@ public unsafe partial class SpiceLib
         // We need to read directly from the SPK or CK file, using a logical
         // unit instead of a handle.
         //
-        _ZZDDHHLU_core(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &dafu);
+        _ZZDDHHLU_core(handle, __text + 7552 /* "DAF" */, 3, Arg(&__i1, 0), &dafu);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+            _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
             return;
         }
 
@@ -354,24 +354,24 @@ public unsafe partial class SpiceLib
         *@null = *ToCharacter(0);
         *eot = *ToCharacter(4);
 
-        Assign(line, 1000, _text + 488 /* " " */, 1);
-        Assign(record, 1000, _text + 488 /* " " */, 1);
+        Assign(line, 1000, __text + 488 /* " " */, 1);
+        Assign(record, 1000, __text + 488 /* " " */, 1);
         pos = 0;
 
-        int _last1 = nrr;
-        for (rec = 1; rec <= _last1; rec += 1)
+        int __last1 = nrr;
+        for (rec = 1; rec <= __last1; rec += 1)
         {
-            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCEC.Value, dafu, record: rec + 1);
-            _reader1.Read(record, 1000, 1);
-            iostat = _reader1.End();
+            var __reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCEC.Value, dafu, record: rec + 1);
+            __reader1.Read(record, 1000, 1);
+            iostat = __reader1.End();
 
             if (iostat != 0)
             {
-                SETMSG(_text + 108688 /* "Error reading comment area of the binary file named FNM.  Value of IOSTAT is #." */, 79);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                _ERRFNM_core(_text + 108560 /* "FNM" */, 3, &dafu);
-                SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-                _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+                SETMSG(__text + 108688 /* "Error reading comment area of the binary file named FNM.  Value of IOSTAT is #." */, 79);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                _ERRFNM_core(__text + 108560 /* "FNM" */, 3, &dafu);
+                SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+                _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
                 return;
             }
 
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
                 //
                 if (*(record + c - 1) == *eot)
                 {
-                    _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+                    _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
                     return;
                 }
                 else if (*(record + c - 1) == *@null)
@@ -396,26 +396,26 @@ public unsafe partial class SpiceLib
 
                     if (pos == 0)
                     {
-                        var _writer2 = _io.BeginListWrite(ProgramUnits.SPCEC.Value, unit_value);
-                        iostat = _writer2.End();
+                        var __writer2 = _io.BeginListWrite(ProgramUnits.SPCEC.Value, unit_value);
+                        iostat = __writer2.End();
                     }
                     else
                     {
-                        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.SPCEC.Value, unit_value, "(A)"u8);
-                        _writer3.Write(line, pos);
-                        iostat = _writer3.End();
+                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.SPCEC.Value, unit_value, "(A)"u8);
+                        __writer3.Write(line, pos);
+                        iostat = __writer3.End();
                     }
 
                     if (iostat != 0)
                     {
-                        SETMSG(_text + 108768 /* "Error writing to the text file named FNM.  Value of IOSTAT is #." */, 64);
-                        _ERRINT_core(_text + 992 /* "#" */, 1, &iostat);
-                        SIGERR(_text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                        _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+                        SETMSG(__text + 108768 /* "Error writing to the text file named FNM.  Value of IOSTAT is #." */, 64);
+                        _ERRINT_core(__text + 992 /* "#" */, 1, &iostat);
+                        SIGERR(__text + 20120 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                        _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
                         return;
                     }
 
-                    Assign(line, 1000, _text + 488 /* " " */, 1);
+                    Assign(line, 1000, __text + 488 /* " " */, 1);
                     pos = 0;
                 }
                 else
@@ -430,7 +430,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 108680 /* "SPCEC" */, 5);
+        _CHKOUT_core(__text + 108680 /* "SPCEC" */, 5);
         return;
     }
 
@@ -438,14 +438,14 @@ public unsafe partial class SpiceLib
     private void _SPCEC_scoped(int* handle, int* unit)
     {
         // SPCEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCEC_core(handle, unit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -209,16 +209,16 @@ public unsafe partial class MkSpkMain
         // Size VALUEL declared in the include file.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int l = 0;
-        byte* _locals = _region.Start + 696;
+        byte* __locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        byte* value = _locals;
+        byte* value = __locals;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nparam_value = *nparam;
 
@@ -232,21 +232,21 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 13728 /* "PARSDO" */, 6);
+            _SpiceLib.CHKIN(__text + 13728 /* "PARSDO" */, 6);
         }
 
         //
         // Assign zero to PARAM array.
         //
-        int _last1 = *nval;
+        int __last1 = *nval;
         /* A long run is done at once and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            l = FillElements(param, _last1, 0);
+            l = FillElements(param, __last1, 0);
         }
         else
         {
-            for (l = 1; l <= _last1; l += 1)
+            for (l = 1; l <= __last1; l += 1)
             {
                 param[l - 1] = 0;
             }
@@ -281,14 +281,14 @@ public unsafe partial class MkSpkMain
                 //
                 // We can not recognize this value.
                 //
-                _SpiceLib.SETMSG(_text + 13736 /* "Can not recognize token '#' in the value of the setup file keyword '#'. Refer to the User's Guide for the program for complete list of allowed tokens." */, 150);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, value, 12);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10);
-                _SpiceLib.SIGERR(_text + 13888 /* "SPICE(BADDATAORDERTOKEN)" */, 24);
+                _SpiceLib.SETMSG(__text + 13736 /* "Can not recognize token '#' in the value of the setup file keyword '#'. Refer to the User's Guide for the program for complete list of allowed tokens." */, 150);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, value, 12);
+                _SpiceLib.ERRCH(__text + 160 /* "#" */, 1, __text + 168 /* KDATOR = "DATA_ORDER" */, 10);
+                _SpiceLib.SIGERR(__text + 13888 /* "SPICE(BADDATAORDERTOKEN)" */, 24);
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 13728 /* "PARSDO" */, 6);
+        _SpiceLib.CHKOUT(__text + 13728 /* "PARSDO" */, 6);
 
         *nparam = nparam_value;
         return;
@@ -298,14 +298,14 @@ public unsafe partial class MkSpkMain
     private void _PARSDO_scoped(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
     {
         // PARSDO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARSDO_core(line, line_len, doval, doval_len, nval, param, nparam);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

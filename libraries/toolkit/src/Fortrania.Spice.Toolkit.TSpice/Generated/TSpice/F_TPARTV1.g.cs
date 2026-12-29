@@ -172,24 +172,24 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1336];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1336];
+            __locals = __onStack;
         }
-        byte* @string = _locals + 112;
-        byte* error = _locals + 192;
-        byte* eerror = _locals + 492;
-        byte* pictur = _locals + 792;
-        byte* pic = _locals + 872;
-        byte* type = _locals + 952;
-        byte* etype = _locals + 984;
-        byte* modify = _locals + 1016;
-        byte* emodfy = _locals + 1176;
-        double* tvec = (double*)_locals;
-        double* etvec = (double*)(_locals + 56);
+        byte* @string = __locals + 112;
+        byte* error = __locals + 192;
+        byte* eerror = __locals + 492;
+        byte* pictur = __locals + 792;
+        byte* pic = __locals + 872;
+        byte* type = __locals + 952;
+        byte* etype = __locals + 984;
+        byte* modify = __locals + 1016;
+        byte* emodfy = __locals + 1176;
+        double* tvec = (double*)__locals;
+        double* etvec = (double*)(__locals + 56);
         int ntvec = 0;
         int entvec = 0;
         int mods = 0;
@@ -197,22 +197,22 @@ public unsafe partial class TSpiceMain
         int succes = 0;
         int esuccs = 0;
         int yabbrv = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 453872 /* "F_TPARTV1" */, 9);
+        _TestUtil.TOPEN(__text + 453872 /* "F_TPARTV1" */, 9);
 
         //
         // We are first going to check on q group of strings that we
         // think should be parsable.
         //
-        _TestUtil.TCASE(_text + 453888 /* "YMDHMS" */, 6);
+        _TestUtil.TCASE(__text + 453888 /* "YMDHMS" */, 6);
 
-        Assign(@string, 80, _text + 453896 /* "1994 Mar 12 12:28:18.281 " */, 25);
+        Assign(@string, 80, __text + 453896 /* "1994 Mar 12 12:28:18.281 " */, 25);
 
         etvec[0] = 1994.0;
         etvec[1] = 3.0;
@@ -222,37 +222,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 18.281;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, _text + 399864 /* "YMD" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, __text + 399864 /* "YMD" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 453888 /* "YMDHMS" */, 6);
+        _TestUtil.TCASE(__text + 453888 /* "YMDHMS" */, 6);
 
-        Assign(@string, 80, _text + 454032 /* "1994 3 12 12:18:18.282 TDT " */, 27);
+        Assign(@string, 80, __text + 454032 /* "1994 3 12 12:18:18.282 TDT " */, 27);
         etvec[0] = 1994.0;
         etvec[1] = 3.0;
         etvec[2] = 12.0;
@@ -261,37 +261,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 18.282;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 312272 /* "TDT" */, 3);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 312272 /* "TDT" */, 3);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, _text + 399864 /* "YMD" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, __text + 399864 /* "YMD" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454064 /* "DMYHMS" */, 6);
+        _TestUtil.TCASE(__text + 454064 /* "DMYHMS" */, 6);
 
-        Assign(@string, 80, _text + 454072 /* "3/APR/57 A.D. 12:18.1981 TDB " */, 29);
+        Assign(@string, 80, __text + 454072 /* "3/APR/57 A.D. 12:18.1981 TDB " */, 29);
         etvec[0] = 57.0;
         etvec[1] = 4.0;
         etvec[2] = 3.0;
@@ -300,37 +300,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
 
         entvec = 5;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 454104 /* "A.D." */, 4);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 96480 /* "TDB" */, 3);
+        Assign(emodfy, 32, __text + 454104 /* "A.D." */, 4);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 96480 /* "TDB" */, 3);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, _text + 399864 /* "YMD" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, __text + 399864 /* "YMD" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454112 /* "MDYHMS" */, 6);
+        _TestUtil.TCASE(__text + 454112 /* "MDYHMS" */, 6);
 
-        Assign(@string, 80, _text + 454120 /* "3/28/'96 18:28:28.289 PDT " */, 26);
+        Assign(@string, 80, __text + 454120 /* "3/28/'96 18:28:28.289 PDT " */, 26);
 
         etvec[0] = 96.0;
         etvec[1] = 3.0;
@@ -340,38 +340,38 @@ public unsafe partial class TSpiceMain
         etvec[5] = 28.289;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 438712 /* "UTC-7" */, 5);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 438712 /* "UTC-7" */, 5);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, _text + 399864 /* "YMD" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, __text + 399864 /* "YMD" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454152 /* "MDHMSY" */, 6);
+        _TestUtil.TCASE(__text + 454152 /* "MDHMSY" */, 6);
 
-        Assign(@string, 80, _text + 454160 /* "Mon Apr 22 09:40:36 PDT 1996 " */, 29);
+        Assign(@string, 80, __text + 454160 /* "Mon Apr 22 09:40:36 PDT 1996 " */, 29);
 
         etvec[0] = 1996.0;
         etvec[1] = 4.0;
@@ -381,39 +381,39 @@ public unsafe partial class TSpiceMain
         etvec[5] = 36.0;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 438712 /* "UTC-7" */, 5);
-        Assign(emodfy + 1 * 32, 32, _text + 454192 /* "MON" */, 3);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 438712 /* "UTC-7" */, 5);
+        Assign(emodfy + 1 * 32, 32, __text + 454192 /* "MON" */, 3);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, _text + 399864 /* "YMD" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, __text + 399864 /* "YMD" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454200 /* "YDHMS" */, 5);
+        _TestUtil.TCASE(__text + 454200 /* "YDHMS" */, 5);
 
-        Assign(@string, 80, _text + 454208 /* "1918-171/ 03:28:57.1819 (UTC) " */, 30);
+        Assign(@string, 80, __text + 454208 /* "1918-171/ 03:28:57.1819 (UTC) " */, 30);
 
         etvec[0] = 1918.0;
         etvec[1] = 171.0;
@@ -422,37 +422,37 @@ public unsafe partial class TSpiceMain
         etvec[4] = 57.1819;
 
         entvec = 5;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 97032 /* "UTC" */, 3);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 97032 /* "UTC" */, 3);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454200 /* "YDHMS" */, 5);
-        Assign(@string, 80, _text + 454240 /* "1986 32// 02:18:09. CDT " */, 24);
+        _TestUtil.TCASE(__text + 454200 /* "YDHMS" */, 5);
+        Assign(@string, 80, __text + 454240 /* "1986 32// 02:18:09. CDT " */, 24);
 
         etvec[0] = 1986.0;
         etvec[1] = 32.0;
@@ -461,177 +461,177 @@ public unsafe partial class TSpiceMain
         etvec[4] = 9.0;
 
         entvec = 5;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 438688 /* "UTC-5" */, 5);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 438688 /* "UTC-5" */, 5);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454272 /* "JD" */, 2);
+        _TestUtil.TCASE(__text + 454272 /* "JD" */, 2);
 
-        Assign(@string, 80, _text + 454280 /* "2441889.18997917 JDUTC " */, 23);
+        Assign(@string, 80, __text + 454280 /* "2441889.18997917 JDUTC " */, 23);
 
         etvec[0] = 2441889.18997917;
 
         entvec = 1;
-        Assign(etype, 32, _text + 454272 /* "JD" */, 2);
+        Assign(etype, 32, __text + 454272 /* "JD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 97032 /* "UTC" */, 3);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 97032 /* "UTC" */, 3);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 1), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 1), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454272 /* "JD" */, 2);
-        Assign(@string, 80, _text + 454304 /* "2451545.5000000 JDTDB " */, 22);
+        _TestUtil.TCASE(__text + 454272 /* "JD" */, 2);
+        Assign(@string, 80, __text + 454304 /* "2451545.5000000 JDTDB " */, 22);
 
         etvec[0] = 2451545.5;
 
         entvec = 1;
-        Assign(etype, 32, _text + 454272 /* "JD" */, 2);
+        Assign(etype, 32, __text + 454272 /* "JD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 96480 /* "TDB" */, 3);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 96480 /* "TDB" */, 3);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 1), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 1), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454272 /* "JD" */, 2);
-        Assign(@string, 80, _text + 454328 /* "2451792.1827191 JD " */, 19);
+        _TestUtil.TCASE(__text + 454272 /* "JD" */, 2);
+        Assign(@string, 80, __text + 454328 /* "2451792.1827191 JD " */, 19);
 
         etvec[0] = 2451792.1827191;
 
         entvec = 1;
-        Assign(etype, 32, _text + 454272 /* "JD" */, 2);
+        Assign(etype, 32, __text + 454272 /* "JD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 1), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 1), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454272 /* "JD" */, 2);
+        _TestUtil.TCASE(__text + 454272 /* "JD" */, 2);
 
-        Assign(@string, 80, _text + 454352 /* "2431829.28719 (JD) " */, 19);
+        Assign(@string, 80, __text + 454352 /* "2431829.28719 (JD) " */, 19);
         etvec[0] = 2431829.28719;
 
         entvec = 1;
-        Assign(etype, 32, _text + 454272 /* "JD" */, 2);
+        Assign(etype, 32, __text + 454272 /* "JD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 1), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 1), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454376 /* "ISO1" */, 4);
+        _TestUtil.TCASE(__text + 454376 /* "ISO1" */, 4);
 
-        Assign(@string, 80, _text + 454384 /* "1992-12-18T12:18:18 " */, 20);
+        Assign(@string, 80, __text + 454384 /* "1992-12-18T12:18:18 " */, 20);
 
         etvec[0] = 1992.0;
         etvec[1] = 12.0;
@@ -641,37 +641,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 18.0;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, _text + 399864 /* "YMD" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, __text + 399864 /* "YMD" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454408 /* "ISO2" */, 4);
+        _TestUtil.TCASE(__text + 454408 /* "ISO2" */, 4);
 
-        Assign(@string, 80, _text + 454416 /* "1995-12T " */, 9);
+        Assign(@string, 80, __text + 454416 /* "1995-12T " */, 9);
 
         etvec[0] = 1995.0;
         etvec[1] = 12.0;
@@ -680,37 +680,37 @@ public unsafe partial class TSpiceMain
         etvec[4] = 0.0;
 
         entvec = 2;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454432 /* "ISO3" */, 4);
+        _TestUtil.TCASE(__text + 454432 /* "ISO3" */, 4);
 
-        Assign(@string, 80, _text + 454440 /* "1996-1-18T " */, 11);
+        Assign(@string, 80, __text + 454440 /* "1996-1-18T " */, 11);
 
         etvec[0] = 1996.0;
         etvec[1] = 1.0;
@@ -720,37 +720,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
 
         entvec = 3;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454456 /* "ISO4" */, 4);
+        _TestUtil.TCASE(__text + 454456 /* "ISO4" */, 4);
 
-        Assign(@string, 80, _text + 454464 /* "1996-3-18T12 " */, 13);
+        Assign(@string, 80, __text + 454464 /* "1996-3-18T12 " */, 13);
 
         etvec[0] = 1996.0;
         etvec[1] = 3.0;
@@ -760,38 +760,38 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
 
         entvec = 4;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, @string, 80);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, @string, 80);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
-        _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 1072 /* " " */, 1);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil.TSTMSG(__text + 1000 /* "#" */, 1, __text + 1072 /* " " */, 1);
 
-        _TestUtil.TCASE(_text + 454480 /* "ISO5" */, 4);
-        Assign(@string, 80, _text + 454488 /* "1996-3-18T12:28.187 " */, 20);
+        _TestUtil.TCASE(__text + 454480 /* "ISO5" */, 4);
+        Assign(@string, 80, __text + 454488 /* "1996-3-18T12:28.187 " */, 20);
 
         etvec[0] = 1996.0;
         etvec[1] = 3.0;
@@ -801,37 +801,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
 
         entvec = 5;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454512 /* "ISO6" */, 4);
+        _TestUtil.TCASE(__text + 454512 /* "ISO6" */, 4);
 
-        Assign(@string, 80, _text + 454520 /* "1993-172T12:18:18.1879292 " */, 26);
+        Assign(@string, 80, __text + 454520 /* "1993-172T12:18:18.1879292 " */, 26);
 
         etvec[0] = 1993.0;
         etvec[1] = 172.0;
@@ -840,36 +840,36 @@ public unsafe partial class TSpiceMain
         etvec[4] = 18.1879292;
 
         entvec = 5;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 399864 /* "YMD" */, 3);
-        Assign(@string, 80, _text + 454552 /* "105 B.C. 3/4 " */, 13);
+        _TestUtil.TCASE(__text + 399864 /* "YMD" */, 3);
+        Assign(@string, 80, __text + 454552 /* "105 B.C. 3/4 " */, 13);
 
         etvec[0] = 105.0;
         etvec[1] = 3.0;
@@ -879,37 +879,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
 
         entvec = 3;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy, 32, _text + 401816 /* "B.C." */, 4);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 401816 /* "B.C." */, 4);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454568 /* "YDM" */, 3);
-        Assign(@string, 80, _text + 454576 /* "18 A.D. 4 March " */, 16);
+        _TestUtil.TCASE(__text + 454568 /* "YDM" */, 3);
+        Assign(@string, 80, __text + 454576 /* "18 A.D. 4 March " */, 16);
 
         etvec[0] = 18.0;
         etvec[1] = 3.0;
@@ -919,37 +919,37 @@ public unsafe partial class TSpiceMain
         etvec[5] = 0.0;
 
         entvec = 3;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy, 32, _text + 454104 /* "A.D." */, 4);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 454104 /* "A.D." */, 4);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 453888 /* "YMDHMS" */, 6);
-        Assign(@string, 80, _text + 454600 /* "1919 12 02 12 18 19.19 " */, 23);
+        _TestUtil.TCASE(__text + 453888 /* "YMDHMS" */, 6);
+        Assign(@string, 80, __text + 454600 /* "1919 12 02 12 18 19.19 " */, 23);
 
         etvec[0] = 1919.0;
         etvec[1] = 12.0;
@@ -959,36 +959,36 @@ public unsafe partial class TSpiceMain
         etvec[5] = 19.19;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454624 /* "YHMSDM" */, 6);
-        Assign(@string, 80, _text + 454632 /* "1991 12:18:03.182 7 JAN " */, 24);
+        _TestUtil.TCASE(__text + 454624 /* "YHMSDM" */, 6);
+        Assign(@string, 80, __text + 454632 /* "1991 12:18:03.182 7 JAN " */, 24);
 
         etvec[0] = 1991.0;
         etvec[1] = 1.0;
@@ -998,36 +998,36 @@ public unsafe partial class TSpiceMain
         etvec[5] = 3.182;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454664 /* "HMSMDY" */, 6);
-        Assign(@string, 80, _text + 454672 /* "12:18:07 March 18, 1828 " */, 24);
+        _TestUtil.TCASE(__text + 454664 /* "HMSMDY" */, 6);
+        Assign(@string, 80, __text + 454672 /* "12:18:07 March 18, 1828 " */, 24);
 
         etvec[0] = 1828.0;
         etvec[1] = 3.0;
@@ -1037,36 +1037,36 @@ public unsafe partial class TSpiceMain
         etvec[5] = 7.0;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454704 /* "DYHMS" */, 5);
-        Assign(@string, 80, _text + 454712 /* "261-1998/17:18:21.1879 " */, 23);
+        _TestUtil.TCASE(__text + 454704 /* "DYHMS" */, 5);
+        Assign(@string, 80, __text + 454712 /* "261-1998/17:18:21.1879 " */, 23);
 
         etvec[0] = 1998.0;
         etvec[1] = 261.0;
@@ -1075,36 +1075,36 @@ public unsafe partial class TSpiceMain
         etvec[4] = 21.1879;
 
         entvec = 5;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454704 /* "DYHMS" */, 5);
-        Assign(@string, 80, _text + 454736 /* "217-1998::12:18:21.2987 " */, 24);
+        _TestUtil.TCASE(__text + 454704 /* "DYHMS" */, 5);
+        Assign(@string, 80, __text + 454736 /* "217-1998::12:18:21.2987 " */, 24);
 
         etvec[0] = 1998.0;
         etvec[1] = 217.0;
@@ -1113,37 +1113,37 @@ public unsafe partial class TSpiceMain
         etvec[4] = 21.2987;
 
         entvec = 5;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454704 /* "DYHMS" */, 5);
+        _TestUtil.TCASE(__text + 454704 /* "DYHMS" */, 5);
 
-        Assign(@string, 80, _text + 454768 /* "178-1872//12:18:17.1879 " */, 24);
+        Assign(@string, 80, __text + 454768 /* "178-1872//12:18:17.1879 " */, 24);
 
         etvec[0] = 1872.0;
         etvec[1] = 178.0;
@@ -1152,37 +1152,37 @@ public unsafe partial class TSpiceMain
         etvec[4] = 17.1879;
 
         entvec = 5;
-        Assign(etype, 32, _text + 400840 /* "YD" */, 2);
+        Assign(etype, 32, __text + 400840 /* "YD" */, 2);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 5), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 5), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 453888 /* "YMDHMS" */, 6);
+        _TestUtil.TCASE(__text + 453888 /* "YMDHMS" */, 6);
 
-        Assign(@string, 80, _text + 454800 /* "1982-JAN 57 12:72:93.2987 " */, 26);
+        Assign(@string, 80, __text + 454800 /* "1982-JAN 57 12:72:93.2987 " */, 26);
 
         etvec[0] = 1982.0;
         etvec[1] = 1.0;
@@ -1192,38 +1192,38 @@ public unsafe partial class TSpiceMain
         etvec[5] = 93.2987;
 
         entvec = 6;
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454832 /* "UNIX Date/Time" */, 14);
+        _TestUtil.TCASE(__text + 454832 /* "UNIX Date/Time" */, 14);
 
-        Assign(@string, 80, _text + 454848 /* "Tue Apr 30 09:08:46 PDT 1996" */, 28);
-        Assign(pic, 80, _text + 454880 /* "Wkd Mon DD HR:MN:SC PDT YYYY ::UTC-7" */, 36);
+        Assign(@string, 80, __text + 454848 /* "Tue Apr 30 09:08:46 PDT 1996" */, 28);
+        Assign(pic, 80, __text + 454880 /* "Wkd Mon DD HR:MN:SC PDT YYYY ::UTC-7" */, 36);
         entvec = 6;
 
         etvec[0] = 1996.0;
@@ -1233,38 +1233,38 @@ public unsafe partial class TSpiceMain
         etvec[4] = 8.0;
         etvec[5] = 46.0;
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 454920 /* "TUE" */, 3);
-        Assign(emodfy + 2 * 32, 32, _text + 438712 /* "UTC-7" */, 5);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 454920 /* "TUE" */, 3);
+        Assign(emodfy + 2 * 32, 32, __text + 438712 /* "UTC-7" */, 5);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 454936 /* "UNIX MAIL Time Stamp" */, 20);
+        _TestUtil.TCASE(__text + 454936 /* "UNIX MAIL Time Stamp" */, 20);
 
-        Assign(@string, 80, _text + 454960 /* "Tue, Apr 30 09:08:46 PDT 1996" */, 29);
-        Assign(pic, 80, _text + 454992 /* "Wkd, Mon DD HR:MN:SC PDT YYYY ::UTC-7" */, 37);
+        Assign(@string, 80, __text + 454960 /* "Tue, Apr 30 09:08:46 PDT 1996" */, 29);
+        Assign(pic, 80, __text + 454992 /* "Wkd, Mon DD HR:MN:SC PDT YYYY ::UTC-7" */, 37);
         entvec = 6;
 
         etvec[0] = 1996.0;
@@ -1274,77 +1274,77 @@ public unsafe partial class TSpiceMain
         etvec[4] = 8.0;
         etvec[5] = 46.0;
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 454920 /* "TUE" */, 3);
-        Assign(emodfy + 2 * 32, 32, _text + 438712 /* "UTC-7" */, 5);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 454920 /* "TUE" */, 3);
+        Assign(emodfy + 2 * 32, 32, __text + 438712 /* "UTC-7" */, 5);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 1;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 455032 /* "UNIX Date/Time Abbreviated" */, 26);
+        _TestUtil.TCASE(__text + 455032 /* "UNIX Date/Time Abbreviated" */, 26);
 
-        Assign(@string, 80, _text + 455064 /* "Tue Apr 30 09:08:46 PDT 96" */, 26);
-        Assign(pic, 80, _text + 1072 /* " " */, 1);
-
-        _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
-
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil.TCASE(_text + 455096 /* "Leading Delimiter " */, 18);
-
-        Assign(@string, 80, _text + 455120 /* "-1996 Jan 12" */, 12);
-        Assign(pic, 80, _text + 1072 /* " " */, 1);
+        Assign(@string, 80, __text + 455064 /* "Tue Apr 30 09:08:46 PDT 96" */, 26);
+        Assign(pic, 80, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 455136 /* "Trailing Delimiter " */, 19);
+        _TestUtil.TCASE(__text + 455096 /* "Leading Delimiter " */, 18);
 
-        Assign(@string, 80, _text + 455160 /* "1997 Jan 12 ," */, 13);
-        Assign(pic, 80, _text + 1072 /* " " */, 1);
+        Assign(@string, 80, __text + 455120 /* "-1996 Jan 12" */, 12);
+        Assign(pic, 80, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.TCASE(_text + 455176 /* "YMDT " */, 5);
+        _TestUtil.TCASE(__text + 455136 /* "Trailing Delimiter " */, 19);
 
-        Assign(@string, 80, _text + 455184 /* "1996-12-18T" */, 11);
-        Assign(pic, 80, _text + 455200 /* "YYYY-MM-DDT" */, 11);
+        Assign(@string, 80, __text + 455160 /* "1997 Jan 12 ," */, 13);
+        Assign(pic, 80, __text + 1072 /* " " */, 1);
+
+        _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
+
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
+
+        _TestUtil.TCASE(__text + 455176 /* "YMDT " */, 5);
+
+        Assign(@string, 80, __text + 455184 /* "1996-12-18T" */, 11);
+        Assign(pic, 80, __text + 455200 /* "YYYY-MM-DDT" */, 11);
         entvec = 3;
 
         etvec[0] = 1996.0;
@@ -1354,38 +1354,38 @@ public unsafe partial class TSpiceMain
         etvec[4] = 0.0;
         etvec[5] = 0.0;
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 455216 /* "YMDTHM " */, 7);
+        _TestUtil.TCASE(__text + 455216 /* "YMDTHM " */, 7);
 
-        Assign(@string, 80, _text + 455224 /* "1827-12-27T02:28" */, 16);
-        Assign(pic, 80, _text + 455248 /* "YYYY-MM-DDTHR:MN" */, 16);
+        Assign(@string, 80, __text + 455224 /* "1827-12-27T02:28" */, 16);
+        Assign(pic, 80, __text + 455248 /* "YYYY-MM-DDTHR:MN" */, 16);
         entvec = 5;
 
         etvec[0] = 1827.0;
@@ -1395,46 +1395,46 @@ public unsafe partial class TSpiceMain
         etvec[4] = 28.0;
         etvec[5] = 0.0;
 
-        Assign(emodfy, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 3 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(emodfy + 4 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(emodfy, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 3 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(emodfy + 4 * 32, 32, __text + 1072 /* " " */, 1);
 
         emods = 0;
         esuccs = 1;
-        Assign(eerror, 300, _text + 1072 /* " " */, 1);
-        Assign(etype, 32, _text + 399864 /* "YMD" */, 3);
+        Assign(eerror, 300, __text + 1072 /* " " */, 1);
+        Assign(etype, 32, __text + 399864 /* "YMD" */, 3);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAD_core(_text + 453928 /* "TVEC" */, 4, tvec, _text + 1192 /* "=" */, 1, etvec, Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, &entvec, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 277576 /* "TYPE" */, 4, type, 32, _text + 1192 /* "=" */, 1, etype, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 1192 /* "=" */, 1, eerror, 300, ok);
-        _TestUtil._CHCKSL_core(_text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKAD_core(__text + 453928 /* "TVEC" */, 4, tvec, __text + 1192 /* "=" */, 1, etvec, Arg(&__i1, 6), Arg(&__d1, 0.0), ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, &entvec, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 277576 /* "TYPE" */, 4, type, 32, __text + 1192 /* "=" */, 1, etype, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 1192 /* "=" */, 1, eerror, 300, ok);
+        _TestUtil._CHCKSL_core(__text + 453944 /* "MODS" */, 4, &mods, &emods, ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, &esuccs, ok);
 
-        _TestUtil._CHCKSC_core(_text + 453952 /* "MODIFY(1)" */, 9, modify, 32, _text + 1192 /* "=" */, 1, emodfy, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
-        _TestUtil._CHCKSC_core(_text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, _text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453952 /* "MODIFY(1)" */, 9, modify, 32, __text + 1192 /* "=" */, 1, emodfy, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453968 /* "MODIFY(2)" */, 9, modify + 1 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 1 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 453984 /* "MODIFY(3)" */, 9, modify + 2 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 2 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454000 /* "MODIFY(4)" */, 9, modify + 3 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 3 * 32, 32, ok);
+        _TestUtil._CHCKSC_core(__text + 454016 /* "MODIFY(5)" */, 9, modify + 4 * 32, 32, __text + 1192 /* "=" */, 1, emodfy + 4 * 32, 32, ok);
 
-        _TestUtil.TCASE(_text + 455272 /* "YMDTHM and trailing colon " */, 26);
+        _TestUtil.TCASE(__text + 455272 /* "YMDTHM and trailing colon " */, 26);
 
-        Assign(@string, 80, _text + 455304 /* "1827-12-27T02:28:" */, 17);
-        Assign(pic, 80, _text + 1072 /* " " */, 1);
+        Assign(@string, 80, __text + 455304 /* "1827-12-27T02:28:" */, 17);
+        Assign(pic, 80, __text + 1072 /* " " */, 1);
 
         _SpiceLib.TPARTV(@string, 80, tvec, &ntvec, type, 32, modify, 32, &mods, &yabbrv, &succes, pictur, 80, error, 300);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 453936 /* "NTVEC" */, 5, &ntvec, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 454928 /* "PICTUR" */, 6, pictur, 80, _text + 1192 /* "=" */, 1, pic, 80, ok);
-        _TestUtil._CHCKSC_core(_text + 170696 /* "ERROR" */, 5, error, 300, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSI_core(__text + 453936 /* "NTVEC" */, 5, &ntvec, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
+        _TestUtil._CHCKSL_core(__text + 439392 /* "SUCCES" */, 6, &succes, Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSC_core(__text + 454928 /* "PICTUR" */, 6, pictur, 80, __text + 1192 /* "=" */, 1, pic, 80, ok);
+        _TestUtil._CHCKSC_core(__text + 170696 /* "ERROR" */, 5, error, 300, __text + 75104 /* "!=" */, 2, __text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);
 
@@ -1445,14 +1445,14 @@ public unsafe partial class TSpiceMain
     private void _F_TPARTV1_scoped(int* ok)
     {
         // F_TPARTV1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TPARTV1_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

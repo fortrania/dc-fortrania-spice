@@ -223,7 +223,7 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int col = 0;
         int colsiz = 0;
         int i = 0;
@@ -236,7 +236,7 @@ public unsafe partial class Support
         int remain = 0;
         int row = 0;
         int found = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nrows_value = *nrows;
         int ncols_value = *ncols;
@@ -249,11 +249,11 @@ public unsafe partial class Support
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 35216 /* "FNDCMP" */, 6);
+        _SpiceLib.CHKIN(__text + 35216 /* "FNDCMP" */, 6);
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), vset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-        _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), vset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
 
         //
         // First step: make a pass through the grid, and store the ID
@@ -261,11 +261,11 @@ public unsafe partial class Support
         //
         // Proceed in column-major order.
         //
-        int _last1 = ncols_value;
-        for (col = 1; col <= _last1; col += 1)
+        int __last1 = ncols_value;
+        for (col = 1; col <= __last1; col += 1)
         {
-            int _last2 = nrows_value;
-            for (row = 1; row <= _last2; row += 1)
+            int __last2 = nrows_value;
+            for (row = 1; row <= __last2; row += 1)
             {
                 if (grid[row + (col - 1) * (nrows_value) - 1] != 0 == (value_value != 0))
                 {
@@ -285,7 +285,7 @@ public unsafe partial class Support
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 35216 /* "FNDCMP" */, 6);
+                        _SpiceLib.CHKOUT(__text + 35216 /* "FNDCMP" */, 6);
                         *ncomp = ncomp_value;
                         return;
                     }
@@ -296,7 +296,7 @@ public unsafe partial class Support
         //
         // Now find rectangular sets of pixels equal to VALUE.
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
 
         remain = _SpiceLib.CARDI(vset);
 
@@ -438,8 +438,8 @@ public unsafe partial class Support
                     //
                     id = (maxcol - 1) * nrows_value + minrow;
 
-                    int _last3 = colsiz;
-                    for (i = 1; i <= _last3; i += 1)
+                    int __last3 = colsiz;
+                    for (i = 1; i <= __last3; i += 1)
                     {
                         j = id - 1 + i;
 
@@ -447,7 +447,7 @@ public unsafe partial class Support
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 35216 /* "FNDCMP" */, 6);
+                            _SpiceLib.CHKOUT(__text + 35216 /* "FNDCMP" */, 6);
                             *ncomp = ncomp_value;
                             return;
                         }
@@ -486,12 +486,12 @@ public unsafe partial class Support
             _SpiceLib.DIFFI(vset, mrkset, tmpset);
             _SpiceLib.COPYI(tmpset, vset);
 
-            _SpiceLib.SCARDI(Arg(&_i1, 0), mrkset);
-            _SpiceLib.SCARDI(Arg(&_i1, 0), tmpset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), mrkset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), tmpset);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 35216 /* "FNDCMP" */, 6);
+                _SpiceLib.CHKOUT(__text + 35216 /* "FNDCMP" */, 6);
                 *ncomp = ncomp_value;
                 return;
             }
@@ -512,20 +512,20 @@ public unsafe partial class Support
                 //
                 // We're out of room.
                 //
-                _SpiceLib.SETMSG(_text + 35224 /* "There are more output rectangles than can be accommodated in the output rectangle boundary arrays. So far, # components have been found; the maximum supported number is #." */, 171);
+                _SpiceLib.SETMSG(__text + 35224 /* "There are more output rectangles than can be accommodated in the output rectangle boundary arrays. So far, # components have been found; the maximum supported number is #." */, 171);
                 *ncomp = ncomp_value;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, ncomp);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, ncomp);
                 ncomp_value = *ncomp;
-                _SpiceLib.ERRINT(_text + 112 /* "#" */, 1, maxn);
+                _SpiceLib.ERRINT(__text + 112 /* "#" */, 1, maxn);
                 maxn_value = *maxn;
-                _SpiceLib.SIGERR(_text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
-                _SpiceLib.CHKOUT(_text + 35216 /* "FNDCMP" */, 6);
+                _SpiceLib.SIGERR(__text + 35400 /* "SPICE(ARRAYTOOSMALL)" */, 20);
+                _SpiceLib.CHKOUT(__text + 35216 /* "FNDCMP" */, 6);
                 *ncomp = ncomp_value;
                 return;
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 35216 /* "FNDCMP" */, 6);
+        _SpiceLib.CHKOUT(__text + 35216 /* "FNDCMP" */, 6);
         *ncomp = ncomp_value;
         return;
     }

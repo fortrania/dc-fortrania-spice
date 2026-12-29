@@ -297,22 +297,22 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int succes = 0;
         const int failur = 1;
-        byte* _locals = _region.Start + 374784;
+        byte* __locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[8];
+            __locals = __onStack;
         }
-        byte* chstat = _locals;
+        byte* chstat = __locals;
         int mystat = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         LJUST(status, status_len, chstat, 7);
         UCASE(chstat, 7, chstat, 7);
 
-        if (IsEqual(chstat, 7, _text + 4176 /* "SUCCESS" */, 7))
+        if (IsEqual(chstat, 7, __text + 4176 /* "SUCCESS" */, 7))
         {
             mystat = 1;
         }
@@ -323,11 +323,11 @@ public unsafe partial class SpiceLib
 
         if (mystat != 0)
         {
-            _context.Exit(this, ProgramUnits.BYEBYE.Value, Arg(&_i1, succes));
+            _context.Exit(this, ProgramUnits.BYEBYE.Value, Arg(&__i1, succes));
         }
         else
         {
-            _context.Exit(this, ProgramUnits.BYEBYE.Value, Arg(&_i1, failur));
+            _context.Exit(this, ProgramUnits.BYEBYE.Value, Arg(&__i1, failur));
         }
 
         //
@@ -341,14 +341,14 @@ public unsafe partial class SpiceLib
     private void _BYEBYE_scoped(byte* status, int status_len)
     {
         // BYEBYE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BYEBYE_core(status, status_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

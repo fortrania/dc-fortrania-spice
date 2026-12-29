@@ -1029,7 +1029,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int zzget = -1;
         const int gf_tol = 3;
         const double cnvtol = 1E-06;
@@ -1037,8 +1037,8 @@ public unsafe partial class SpiceLib
         const bool nobail = false;
         double tol = 0;
         int ok = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -1048,17 +1048,17 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 71520 /* "GFUDB" */, 5);
+        CHKIN(__text + 71520 /* "GFUDB" */, 5);
 
         //
         // Check the result window size.
         //
-        if ((SIZED(result) < 2) || ODD(Arg(&_i1, SIZED(result))))
+        if ((SIZED(result) < 2) || ODD(Arg(&__i1, SIZED(result))))
         {
-            SETMSG(_text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, SIZED(result)));
-            SIGERR(_text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
-            CHKOUT(_text + 71520 /* "GFUDB" */, 5);
+            SETMSG(__text + 70528 /* "Result window size was #; size must be at least 2 and an even value." */, 68);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, SIZED(result)));
+            SIGERR(__text + 60776 /* "SPICE(INVALIDDIMENSION)" */, 23);
+            CHKOUT(__text + 71520 /* "GFUDB" */, 5);
             return;
         }
 
@@ -1070,7 +1070,7 @@ public unsafe partial class SpiceLib
         //
         // Retrieve the convergence tolerance, if set.
         //
-        ZZHOLDD(Arg(&_i1, zzget), Arg(&_i2, gf_tol), &ok, &tol);
+        ZZHOLDD(Arg(&__i1, zzget), Arg(&__i2, gf_tol), &ok, &tol);
 
         //
         // Use the default value CNVTOL if no stored tolerance value.
@@ -1083,11 +1083,11 @@ public unsafe partial class SpiceLib
         //
         // Initialize the RESULT window to empty.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
-        ZZGFUDB(udfuns, udfuns_target, udfunb, udfunb_target, &tol, (void*)(delegate*<object, double*, double*, void>)&_GFUDB_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFUDB_passes_GFREFN, this, Arg(&_i1, norpt ? 1 : 0), &_GFUDB_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFUDB_passes_GFREPU, this, &_GFUDB_passes_GFREPF, this, Arg(&_i2, nobail ? 1 : 0), &_GFUDB_passes_GFBAIL, this, cnfine, result);
+        ZZGFUDB(udfuns, udfuns_target, udfunb, udfunb_target, &tol, (void*)(delegate*<object, double*, double*, void>)&_GFUDB_passes_GFSTEP, this, (void*)(delegate*<object, double*, double*, int*, int*, double*, void>)&_GFUDB_passes_GFREFN, this, Arg(&__i1, norpt ? 1 : 0), &_GFUDB_passes_GFREPI, this, (void*)(delegate*<object, double*, double*, double*, void>)&_GFUDB_passes_GFREPU, this, &_GFUDB_passes_GFREPF, this, Arg(&__i2, nobail ? 1 : 0), &_GFUDB_passes_GFBAIL, this, cnfine, result);
 
-        CHKOUT(_text + 71520 /* "GFUDB" */, 5);
+        CHKOUT(__text + 71520 /* "GFUDB" */, 5);
 
         return;
     }

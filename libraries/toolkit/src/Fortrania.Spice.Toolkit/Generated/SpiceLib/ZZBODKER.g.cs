@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZBODKER()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(64);
-        byte* nbc = _state + 0;
-        byte* nbn = _state + 32;
-        Assign(nbc, 32, _text + 154128 /* "NAIF_BODY_CODE" */, 14);
-        Assign(nbn, 32, _text + 154144 /* "NAIF_BODY_NAME" */, 14);
-        _state_ZZBODKER = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(64);
+        byte* nbc = __state + 0;
+        byte* nbn = __state + 32;
+        Assign(nbc, 32, __text + 154128 /* "NAIF_BODY_CODE" */, 14);
+        Assign(nbn, 32, __text + 154144 /* "NAIF_BODY_NAME" */, 14);
+        _state_ZZBODKER = __state;
+        return __state;
     }
 
     // $Procedure ZZBODKER ( Private --- Process Body-Name Kernel Pool Maps )
@@ -293,29 +293,29 @@ public unsafe partial class SpiceLib
         // Data Statements
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nroom = 14983;
-        byte* _state = _state_ZZBODKER;
-        if (_state == null)
+        byte* __state = _state_ZZBODKER;
+        if (__state == null)
         {
-            _state = _load_ZZBODKER();
+            __state = _load_ZZBODKER();
         }
-        byte* nbc = _state + 0;
-        byte* nbn = _state + 32;
-        byte* _locals = _region.Start + 150136;
+        byte* nbc = __state + 0;
+        byte* nbn = __state + 32;
+        byte* __locals = _region.Start + 150136;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* type = _locals + 24;
+        byte* type = __locals + 24;
         int i = 0;
-        int* nsiz = (int*)_locals;
-        int* num = (int*)(_locals + 8);
+        int* nsiz = (int*)__locals;
+        int* num = (int*)(__locals + 8);
         int found = 0;
-        int* plfind = (int*)(_locals + 16);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* plfind = (int*)(__locals + 16);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -326,7 +326,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 154160 /* "ZZBODKER" */, 8);
+            _CHKIN_core(__text + 154160 /* "ZZBODKER" */, 8);
         }
 
         //
@@ -338,12 +338,12 @@ public unsafe partial class SpiceLib
         //
         // Check for the external body ID variables in the kernel pool.
         //
-        GCPOOL(nbn, 32, Arg(&_i1, 1), Arg(&_i2, nroom), &num[0], names, 36, &plfind[0]);
-        GIPOOL(nbc, 32, Arg(&_i1, 1), Arg(&_i2, nroom), &num[1], codes, &plfind[1]);
+        GCPOOL(nbn, 32, Arg(&__i1, 1), Arg(&__i2, nroom), &num[0], names, 36, &plfind[0]);
+        GIPOOL(nbc, 32, Arg(&__i1, 1), Arg(&__i2, nroom), &num[1], codes, &plfind[1]);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
 
@@ -355,21 +355,21 @@ public unsafe partial class SpiceLib
             //
             // If they are not both present or absent, signal an error.
             //
-            SETMSG(_text + 154176 /* "The kernel pool vector, #, used in mapping between names and ID-codes is absent, while # is not.  This is often due to an improperly constructed text kernel.  Check loaded kernels for these keywords." */, 199);
+            SETMSG(__text + 154176 /* "The kernel pool vector, #, used in mapping between names and ID-codes is absent, while # is not.  This is often due to an improperly constructed text kernel.  Check loaded kernels for these keywords." */, 199);
 
             if (plfind[0] != 0)
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, nbc, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, nbn, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, nbc, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, nbn, 32);
             }
             else
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, nbn, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, nbc, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, nbn, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, nbc, 32);
             }
 
-            SIGERR(_text + 154376 /* "SPICE(MISSINGKPV)" */, 17);
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            SIGERR(__text + 154376 /* "SPICE(MISSINGKPV)" */, 17);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
         else if (!(plfind[0] != 0))
@@ -377,7 +377,7 @@ public unsafe partial class SpiceLib
             //
             // Return if both keywords are absent.
             //
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
 
@@ -390,27 +390,27 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
 
         if ((nsiz[0] > nroom) || (nsiz[1] > nroom))
         {
-            SETMSG(_text + 154400 /* "The kernel pool vectors used to define the names/ID-codes mappingexceeds the max size. The size of the NAME vector is #1. The size of the CODE vector is #2. The max number allowed of elements is #3." */, 198);
-            _ERRINT_core(_text + 24184 /* "#1" */, 2, &nsiz[0]);
-            _ERRINT_core(_text + 24192 /* "#2" */, 2, &nsiz[1]);
-            _ERRINT_core(_text + 93712 /* "#3" */, 2, Arg(&_i1, nroom));
-            SIGERR(_text + 154600 /* "SPICE(KERVARTOOBIG)" */, 19);
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            SETMSG(__text + 154400 /* "The kernel pool vectors used to define the names/ID-codes mappingexceeds the max size. The size of the NAME vector is #1. The size of the CODE vector is #2. The max number allowed of elements is #3." */, 198);
+            _ERRINT_core(__text + 24184 /* "#1" */, 2, &nsiz[0]);
+            _ERRINT_core(__text + 24192 /* "#2" */, 2, &nsiz[1]);
+            _ERRINT_core(__text + 93712 /* "#3" */, 2, Arg(&__i1, nroom));
+            SIGERR(__text + 154600 /* "SPICE(KERVARTOOBIG)" */, 19);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
         else if (nsiz[0] != nsiz[1])
         {
-            SETMSG(_text + 154624 /* "The kernel pool vectors used for mapping between names and ID-codes are not the same size.  The size of the name vector, NAIF_BODY_NAME is #. The size of the ID-code vector, NAIF_BODY_CODE is #. You need to examine the ID-code kernel you loaded and correct the mismatch." */, 270);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nsiz[0]);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nsiz[1]);
-            SIGERR(_text + 149704 /* "SPICE(BADDIMENSIONS)" */, 20);
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            SETMSG(__text + 154624 /* "The kernel pool vectors used for mapping between names and ID-codes are not the same size.  The size of the name vector, NAIF_BODY_NAME is #. The size of the ID-code vector, NAIF_BODY_CODE is #. You need to examine the ID-code kernel you loaded and correct the mismatch." */, 270);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nsiz[0]);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nsiz[1]);
+            SIGERR(__text + 149704 /* "SPICE(BADDIMENSIONS)" */, 20);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
 
@@ -423,35 +423,35 @@ public unsafe partial class SpiceLib
         //
         *nvals = num[0];
 
-        int _last1 = *nvals;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nvals;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Check for blank strings.
             //
-            if (IsEqual(names + (i - 1) * 36, 36, _text + 488 /* " " */, 1))
+            if (IsEqual(names + (i - 1) * 36, 36, __text + 488 /* " " */, 1))
             {
-                SETMSG(_text + 154896 /* "An attempt to assign the code, #, to a blank string was made.  Check loaded text kernels for a blank string in the NAIF_BODY_NAME array." */, 136);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &i);
-                SIGERR(_text + 155040 /* "SPICE(BLANKNAMEASSIGNED)" */, 24);
-                _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+                SETMSG(__text + 154896 /* "An attempt to assign the code, #, to a blank string was made.  Check loaded text kernels for a blank string in the NAIF_BODY_NAME array." */, 136);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &i);
+                SIGERR(__text + 155040 /* "SPICE(BLANKNAMEASSIGNED)" */, 24);
+                _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
                 return;
             }
 
             //
             // Compute the canonical member of the equivalence class.
             //
-            LJUCRS(Arg(&_i1, 1), names + (i - 1) * 36, 36, nornam + (i - 1) * 36, 36);
+            LJUCRS(Arg(&__i1, 1), names + (i - 1) * 36, 36, nornam + (i - 1) * 36, 36);
         }
 
         //
         // Populate hashes required by ZZBODTRN.
         //
-        ZZBODINI(names, 36, nornam, 36, codes, nvals, Arg(&_i1, nroom), bnmlst, bnmpol, bnmnms, 36, bnmidx, bidlst, bidpol, bidids, bididx);
+        ZZBODINI(names, 36, nornam, 36, codes, nvals, Arg(&__i1, nroom), bnmlst, bnmpol, bnmnms, 36, bnmidx, bidlst, bidpol, bidids, bididx);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+            _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
             return;
         }
 
@@ -461,7 +461,7 @@ public unsafe partial class SpiceLib
         //
         *extker = 1;
 
-        _CHKOUT_core(_text + 154160 /* "ZZBODKER" */, 8);
+        _CHKOUT_core(__text + 154160 /* "ZZBODKER" */, 8);
         return;
     }
 
@@ -469,14 +469,14 @@ public unsafe partial class SpiceLib
     private void _ZZBODKER_scoped(byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals, int* extker, int* bnmlst, int* bnmpol, byte* bnmnms, int bnmnms_len, int* bnmidx, int* bidlst, int* bidpol, int* bidids, int* bididx)
     {
         // ZZBODKER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZBODKER_core(names, names_len, nornam, nornam_len, codes, nvals, extker, bnmlst, bnmpol, bnmnms, bnmnms_len, bnmidx, bidlst, bidpol, bidids, bididx);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -266,7 +266,7 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int bgroup_1 = 0;
         int length = 0;
         int lglen = 0;
@@ -301,7 +301,7 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text /* "BGROUP_1" */, 8);
+            _SpiceLib.CHKIN(__text /* "BGROUP_1" */, 8);
         }
 
         //
@@ -324,14 +324,14 @@ public unsafe partial class InspektMain
         //
         // Check for dumb errors
         //
-        if (IsEqual(sgr, sgr_len, _text + 16 /* " " */, 1))
+        if (IsEqual(sgr, sgr_len, __text + 16 /* " " */, 1))
         {
             super = 0;
 
             if ((IsEqual(rgr, rgr_len, lgr, minlr)) || (IsEqual(lgr, lgr_len, rgr, minlr)))
             {
-                _SpiceLib.SIGERR(_text + 24 /* "SPICE(NONDISTINCTPAIR)" */, 22);
-                _SpiceLib.CHKOUT(_text /* "BGROUP_1" */, 8);
+                _SpiceLib.SIGERR(__text + 24 /* "SPICE(NONDISTINCTPAIR)" */, 22);
+                _SpiceLib.CHKOUT(__text /* "BGROUP_1" */, 8);
                 return bgroup_1;
             }
         }
@@ -341,8 +341,8 @@ public unsafe partial class InspektMain
 
             if ((IsEqual(rgr, rgr_len, lgr, minlr)) || (IsEqual(lgr, lgr_len, rgr, minlr)) || (IsEqual(rgr, rgr_len, sgr, minrs)) || (IsEqual(sgr, sgr_len, rgr, minrs)) || (IsEqual(lgr, lgr_len, sgr, minsl)) || (IsEqual(sgr, sgr_len, lgr, minsl)))
             {
-                _SpiceLib.SIGERR(_text + 24 /* "SPICE(NONDISTINCTPAIR)" */, 22);
-                _SpiceLib.CHKOUT(_text /* "BGROUP_1" */, 8);
+                _SpiceLib.SIGERR(__text + 24 /* "SPICE(NONDISTINCTPAIR)" */, 22);
+                _SpiceLib.CHKOUT(__text /* "BGROUP_1" */, 8);
                 return bgroup_1;
             }
         }
@@ -372,7 +372,7 @@ public unsafe partial class InspektMain
                 if (nest == 0)
                 {
                     bgroup_1 = i;
-                    _SpiceLib.CHKOUT(_text /* "BGROUP_1" */, 8);
+                    _SpiceLib.CHKOUT(__text /* "BGROUP_1" */, 8);
                     return bgroup_1;
                 }
 
@@ -397,7 +397,7 @@ public unsafe partial class InspektMain
 
         bgroup_1 = nest;
 
-        _SpiceLib.CHKOUT(_text /* "BGROUP_1" */, 8);
+        _SpiceLib.CHKOUT(__text /* "BGROUP_1" */, 8);
 
         return bgroup_1;
     }

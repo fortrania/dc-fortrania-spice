@@ -249,7 +249,7 @@ public unsafe partial class SpiceLib
         int state = 0;
         int trust = 0;
         int overfl = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Use discovery check-in for speed.
@@ -410,7 +410,7 @@ public unsafe partial class SpiceLib
                     //
                     // Save the first key from NODE.
                     //
-                    ZZEKTRKI(handle, tree, &lkey, Arg(&_i1, 1), &trust);
+                    ZZEKTRKI(handle, tree, &lkey, Arg(&__i1, 1), &trust);
                 }
                 else
                 {

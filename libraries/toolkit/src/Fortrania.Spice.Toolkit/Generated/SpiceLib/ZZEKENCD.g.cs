@@ -189,33 +189,33 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eqimin = 27869;
         const int maxqnm = 100;
         const int maxtok = 500;
-        byte* _locals = _region.Start + 114488;
+        byte* __locals = _region.Start + 114488;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2800];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2800];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 117288;
+        byte* __large = _region.Start + 117288;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[12000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[12000];
+            __large = __largeOnStack;
         }
-        byte* chrbuf = _locals + 800;
-        double* numvls = (double*)_locals;
-        int* chbegs = (int*)_large;
-        int* chends = (int*)(_large + 2000);
-        int* lxbegs = (int*)(_large + 4000);
-        int* lxends = (int*)(_large + 6000);
+        byte* chrbuf = __locals + 800;
+        double* numvls = (double*)__locals;
+        int* chbegs = (int*)__large;
+        int* chends = (int*)(__large + 2000);
+        int* lxbegs = (int*)(__large + 4000);
+        int* lxends = (int*)(__large + 6000);
         int ntoken = 0;
-        int* tokens = (int*)(_large + 8000);
-        int* values = (int*)(_large + 10000);
-        int _i1 = 0;
-        int _i2 = 0;
+        int* tokens = (int*)(__large + 8000);
+        int* values = (int*)(__large + 10000);
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -226,23 +226,23 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 180656 /* "ZZEKENCD" */, 8);
+            _CHKIN_core(__text + 180656 /* "ZZEKENCD" */, 8);
         }
 
         //
         // Initialize the encoded query each time, for safety.
         //
-        ZZEKQINI(Arg(&_i1, eqimin), Arg(&_i2, maxqnm), eqryi, eqryc, eqryc_len, eqryd);
+        ZZEKQINI(Arg(&__i1, eqimin), Arg(&__i2, maxqnm), eqryi, eqryc, eqryc_len, eqryd);
 
         //
         // Find the tokens in the input query.
         //
-        ZZEKSCAN(query, query_len, Arg(&_i1, maxtok), Arg(&_i2, maxqnm), &ntoken, tokens, lxbegs, lxends, values, numvls, chrbuf, 2000, chbegs, chends, error, errmsg, errmsg_len);
+        ZZEKSCAN(query, query_len, Arg(&__i1, maxtok), Arg(&__i2, maxqnm), &ntoken, tokens, lxbegs, lxends, values, numvls, chrbuf, 2000, chbegs, chends, error, errmsg, errmsg_len);
 
         if (*error != 0)
         {
             *errptr = 1;
-            _CHKOUT_core(_text + 180656 /* "ZZEKENCD" */, 8);
+            _CHKOUT_core(__text + 180656 /* "ZZEKENCD" */, 8);
             return;
         }
 
@@ -254,7 +254,7 @@ public unsafe partial class SpiceLib
         if (*error != 0)
         {
             *errptr = 1;
-            _CHKOUT_core(_text + 180656 /* "ZZEKENCD" */, 8);
+            _CHKOUT_core(__text + 180656 /* "ZZEKENCD" */, 8);
             return;
         }
 
@@ -265,7 +265,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 180656 /* "ZZEKENCD" */, 8);
+            _CHKOUT_core(__text + 180656 /* "ZZEKENCD" */, 8);
             return;
         }
 
@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 180656 /* "ZZEKENCD" */, 8);
+            _CHKOUT_core(__text + 180656 /* "ZZEKENCD" */, 8);
             return;
         }
 
@@ -287,11 +287,11 @@ public unsafe partial class SpiceLib
 
         if (*error != 0)
         {
-            _CHKOUT_core(_text + 180656 /* "ZZEKENCD" */, 8);
+            _CHKOUT_core(__text + 180656 /* "ZZEKENCD" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 180656 /* "ZZEKENCD" */, 8);
+        _CHKOUT_core(__text + 180656 /* "ZZEKENCD" */, 8);
         return;
     }
 
@@ -299,14 +299,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKENCD_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKENCD_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

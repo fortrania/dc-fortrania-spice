@@ -33,12 +33,12 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDFFDI()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(3752);
-        byte* fmtsav = _state + 424;
-        Assign(fmtsav, 255, _text + 18008 /* "X" */, 1);
-        _state_RDFFDI = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(3752);
+        byte* fmtsav = __state + 424;
+        Assign(fmtsav, 255, __text + 18008 /* "X" */, 1);
+        _state_RDFFDI = __state;
+        return __state;
     }
 
     // $Procedure RDFFDI ( read and parse flatfile records )
@@ -328,27 +328,27 @@ public unsafe partial class MkDskMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxstr = 255;
         const int maxitm = 6;
         const int maxwd = 40;
-        byte* _state = _state_RDFFDI;
-        if (_state == null)
+        byte* __state = _state_RDFFDI;
+        if (__state == null)
         {
-            _state = _load_RDFFDI();
+            __state = _load_RDFFDI();
         }
-        int* nfmt = (int*)(_state + 0);
-        byte* error = _state + 8;
-        byte* line = _state + 168;
-        byte* fmtsav = _state + 424;
-        byte* fmtitm = _state + 680;
-        byte* datitm = _state + 2216;
+        int* nfmt = (int*)(__state + 0);
+        byte* error = __state + 8;
+        byte* line = __state + 168;
+        byte* fmtsav = __state + 424;
+        byte* fmtitm = __state + 680;
+        byte* datitm = __state + 2216;
         int i = 0;
         int ptr = 0;
         int ndat = 0;
         int dati = 0;
         double datd = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nd_value = *nd;
         int ni_value = *ni;
@@ -368,7 +368,7 @@ public unsafe partial class MkDskMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 18016 /* "RDFFDI" */, 6);
+            _SpiceLib.CHKIN(__text + 18016 /* "RDFFDI" */, 6);
         }
 
         //
@@ -385,9 +385,9 @@ public unsafe partial class MkDskMain
 
         if (_SpiceLib.LASTNB(format, format_len) > maxstr)
         {
-            _SpiceLib.SETMSG(_text + 18024 /* "Format string length exceeds limit in line #." */, 45);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-            _SpiceLib.SIGERR(_text + 18072 /* "SPICE(FORMATSTRINGTOOLONG)" */, 26);
+            _SpiceLib.SETMSG(__text + 18024 /* "Format string length exceeds limit in line #." */, 45);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+            _SpiceLib.SIGERR(__text + 18072 /* "SPICE(FORMATSTRINGTOOLONG)" */, 26);
         }
 
         //
@@ -400,22 +400,22 @@ public unsafe partial class MkDskMain
             //
             if (_SpiceLib.WDCNT(format, format_len) > maxitm)
             {
-                _SpiceLib.SETMSG(_text + 18104 /* "Too many format items at line #" */, 31);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-                _SpiceLib.SIGERR(_text + 18136 /* "SPICE(FMTITEMLIMITEXCEEDED)" */, 27);
+                _SpiceLib.SETMSG(__text + 18104 /* "Too many format items at line #" */, 31);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+                _SpiceLib.SIGERR(__text + 18136 /* "SPICE(FMTITEMLIMITEXCEEDED)" */, 27);
             }
 
-            _SpiceLib.LPARSE(format, format_len, _text + 96 /* " " */, 1, Arg(&_i1, maxitm), nfmt, fmtitm, 255);
+            _SpiceLib.LPARSE(format, format_len, __text + 96 /* " " */, 1, Arg(&__i1, maxitm), nfmt, fmtitm, 255);
             nfmt_value = *nfmt;
 
-            int _last1 = nfmt_value;
-            for (i = 1; i <= _last1; i += 1)
+            int __last1 = nfmt_value;
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (_SpiceLib.LASTNB(fmtitm + (i - 1) * 255, 255) > 1)
                 {
-                    _SpiceLib.SETMSG(_text + 18168 /* "Format error detected at line #." */, 32);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-                    _SpiceLib.SIGERR(_text + 18208 /* "SPICE(BADFORMATSPECIFIER)" */, 25);
+                    _SpiceLib.SETMSG(__text + 18168 /* "Format error detected at line #." */, 32);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+                    _SpiceLib.SIGERR(__text + 18208 /* "SPICE(BADFORMATSPECIFIER)" */, 25);
                 }
             }
 
@@ -430,7 +430,7 @@ public unsafe partial class MkDskMain
 
         if (*eof != 0)
         {
-            _SpiceLib.CHKOUT(_text + 18016 /* "RDFFDI" */, 6);
+            _SpiceLib.CHKOUT(__text + 18016 /* "RDFFDI" */, 6);
             *nd = nd_value;
             *ni = ni_value;
             *nc = nc_value;
@@ -440,8 +440,8 @@ public unsafe partial class MkDskMain
         //
         // Convert any tabs or carriage returns to blanks.
         //
-        _SpiceLib.REPLCH(line, 255, ToCharacter(9), 1, _text + 96 /* " " */, 1, line, 255);
-        _SpiceLib.REPLCH(line, 255, ToCharacter(13), 1, _text + 96 /* " " */, 1, line, 255);
+        _SpiceLib.REPLCH(line, 255, ToCharacter(9), 1, __text + 96 /* " " */, 1, line, 255);
+        _SpiceLib.REPLCH(line, 255, ToCharacter(13), 1, __text + 96 /* " " */, 1, line, 255);
 
         //
         // Does the number of data items exceed MAXITM?
@@ -450,9 +450,9 @@ public unsafe partial class MkDskMain
 
         if (ndat > maxitm)
         {
-            _SpiceLib.SETMSG(_text + 18240 /* "Too many data items, line #" */, 27);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-            _SpiceLib.SIGERR(_text + 18272 /* "SPICE(DATAITEMLIMITEXCEEDED)" */, 28);
+            _SpiceLib.SETMSG(__text + 18240 /* "Too many data items, line #" */, 27);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+            _SpiceLib.SIGERR(__text + 18272 /* "SPICE(DATAITEMLIMITEXCEEDED)" */, 28);
         }
 
         //
@@ -461,38 +461,38 @@ public unsafe partial class MkDskMain
         //
         if (nfmt_value < ndat)
         {
-            _SpiceLib.SETMSG(_text + 18304 /* "Too many data items in line #. The PLATE_TYPE setting may not  match the data file format." */, 90);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-            _SpiceLib.SIGERR(_text + 18400 /* "SPICE(FORMATDATAMISMATCH)" */, 25);
+            _SpiceLib.SETMSG(__text + 18304 /* "Too many data items in line #. The PLATE_TYPE setting may not  match the data file format." */, 90);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+            _SpiceLib.SIGERR(__text + 18400 /* "SPICE(FORMATDATAMISMATCH)" */, 25);
         }
         else if (nfmt_value > ndat)
         {
-            _SpiceLib.SETMSG(_text + 18432 /* "Too many format items in line # The PLATE_TYPE setting may not  match the data file format." */, 91);
-            _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-            _SpiceLib.SIGERR(_text + 18400 /* "SPICE(FORMATDATAMISMATCH)" */, 25);
+            _SpiceLib.SETMSG(__text + 18432 /* "Too many format items in line # The PLATE_TYPE setting may not  match the data file format." */, 91);
+            _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+            _SpiceLib.SIGERR(__text + 18400 /* "SPICE(FORMATDATAMISMATCH)" */, 25);
         }
 
         //
         // Parse data, verify that values fit within MAXWD field width.
         //
-        _SpiceLib.LPARSE(line, 255, _text + 96 /* " " */, 1, Arg(&_i1, maxitm), &ndat, datitm, 255);
+        _SpiceLib.LPARSE(line, 255, __text + 96 /* " " */, 1, Arg(&__i1, maxitm), &ndat, datitm, 255);
 
-        int _last2 = ndat;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = ndat;
+        for (i = 1; i <= __last2; i += 1)
         {
             if (_SpiceLib.LASTNB(datitm + (i - 1) * 255, 255) >= maxwd)
             {
-                _SpiceLib.SETMSG(_text + 18528 /* "Possible data error in line #." */, 30);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-                _SpiceLib.SIGERR(_text + 18560 /* "SPICE(DATAWIDTHERROR)" */, 21);
+                _SpiceLib.SETMSG(__text + 18528 /* "Possible data error in line #." */, 30);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+                _SpiceLib.SIGERR(__text + 18560 /* "SPICE(DATAWIDTHERROR)" */, 21);
             }
         }
 
         //
         // Process each data field according to its format.
         //
-        int _last3 = ndat;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = ndat;
+        for (i = 1; i <= __last3; i += 1)
         {
             //
             // Convert the data field to requested type.
@@ -505,10 +505,10 @@ public unsafe partial class MkDskMain
                 _SpiceLib.NPARSI(datitm + (i - 1) * 255, 255, &dati, error, 160, &ptr);
                 if (ptr != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 18584 /* "Integer error (#) in line #." */, 28);
-                    _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, error, 160);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-                    _SpiceLib.SIGERR(_text + 18616 /* "SPICE(BADINTEGER)" */, 17);
+                    _SpiceLib.SETMSG(__text + 18584 /* "Integer error (#) in line #." */, 28);
+                    _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, error, 160);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+                    _SpiceLib.SIGERR(__text + 18616 /* "SPICE(BADINTEGER)" */, 17);
                 }
 
                 ni_value = ni_value + 1;
@@ -522,10 +522,10 @@ public unsafe partial class MkDskMain
                 _SpiceLib.NPARSD(datitm + (i - 1) * 255, 255, &datd, error, 160, &ptr);
                 if (ptr != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 18640 /* "D.P. error (#) in line #." */, 25);
-                    _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, error, 160);
-                    _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-                    _SpiceLib.SIGERR(_text + 18672 /* "SPICE(BADDOUBLEPRECISION)" */, 25);
+                    _SpiceLib.SETMSG(__text + 18640 /* "D.P. error (#) in line #." */, 25);
+                    _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, error, 160);
+                    _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+                    _SpiceLib.SIGERR(__text + 18672 /* "SPICE(BADDOUBLEPRECISION)" */, 25);
                 }
 
                 nd_value = nd_value + 1;
@@ -547,14 +547,14 @@ public unsafe partial class MkDskMain
                 //
                 // Problem with format specifier.
                 //
-                _SpiceLib.SETMSG(_text + 18704 /* "Bad format specifier # used in line #." */, 38);
-                _SpiceLib.ERRCH(_text + 464 /* "#" */, 1, fmtitm + (i - 1) * 255, 255);
-                _SpiceLib.ERRINT(_text + 464 /* "#" */, 1, nrec);
-                _SpiceLib.SIGERR(_text + 18208 /* "SPICE(BADFORMATSPECIFIER)" */, 25);
+                _SpiceLib.SETMSG(__text + 18704 /* "Bad format specifier # used in line #." */, 38);
+                _SpiceLib.ERRCH(__text + 464 /* "#" */, 1, fmtitm + (i - 1) * 255, 255);
+                _SpiceLib.ERRINT(__text + 464 /* "#" */, 1, nrec);
+                _SpiceLib.SIGERR(__text + 18208 /* "SPICE(BADFORMATSPECIFIER)" */, 25);
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 18016 /* "RDFFDI" */, 6);
+        _SpiceLib.CHKOUT(__text + 18016 /* "RDFFDI" */, 6);
 
         *nd = nd_value;
         *ni = ni_value;

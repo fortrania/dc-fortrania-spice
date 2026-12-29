@@ -433,23 +433,23 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ndc = 2;
         const int nic = 6;
         const int dtype = 2;
         int beg = 0;
         int end = 0;
         int arrsiz = 0;
-        byte* _locals = _region.Start + 104;
+        byte* __locals = _region.Start + 104;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[40];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[40];
+            __locals = __onStack;
         }
-        int* icd = (int*)(_locals + 16);
-        double* dcd = (double*)_locals;
-        int _i1 = 0;
-        int _i2 = 0;
+        int* icd = (int*)(__locals + 16);
+        double* dcd = (double*)__locals;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -460,7 +460,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 10136 /* "CKNR02" */, 6);
+            _CHKIN_core(__text + 10136 /* "CKNR02" */, 6);
         }
 
         //
@@ -477,7 +477,7 @@ public unsafe partial class SpiceLib
         //    ICD(6)  Final address of segment data
         //
         //
-        _DAFUS_core(descr, Arg(&_i1, ndc), Arg(&_i2, nic), dcd, icd);
+        _DAFUS_core(descr, Arg(&__i1, ndc), Arg(&__i2, nic), dcd, icd);
 
         //
         // If this segment is not of data type 2, then signal an error.
@@ -485,10 +485,10 @@ public unsafe partial class SpiceLib
 
         if (icd[2] != dtype)
         {
-            SETMSG(_text + 9328 /* "Data type of the segment should be 2: Passed descriptor shows type = #." */, 71);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &icd[2]);
-            SIGERR(_text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
-            _CHKOUT_core(_text + 10136 /* "CKNR02" */, 6);
+            SETMSG(__text + 9328 /* "Data type of the segment should be 2: Passed descriptor shows type = #." */, 71);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &icd[2]);
+            SIGERR(__text + 9192 /* "SPICE(CKWRONGDATATYPE)" */, 22);
+            _CHKOUT_core(__text + 10136 /* "CKNR02" */, 6);
             return;
         }
 
@@ -540,7 +540,7 @@ public unsafe partial class SpiceLib
 
         *nrec = Nint((100.0 * ((double)arrsiz) + 1.0) / 1001.0);
 
-        _CHKOUT_core(_text + 10136 /* "CKNR02" */, 6);
+        _CHKOUT_core(__text + 10136 /* "CKNR02" */, 6);
         return;
     }
 
@@ -548,14 +548,14 @@ public unsafe partial class SpiceLib
     private void _CKNR02_scoped(int* handle, double* descr, int* nrec)
     {
         // CKNR02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKNR02_core(handle, descr, nrec);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

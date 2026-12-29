@@ -60,23 +60,23 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double lvltol = 1E-12;
         int t_isedpt = 0;
-        byte* _locals = _region.Start + 1688;
+        byte* __locals = _region.Start + 1688;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* elpt = (double*)_locals;
+        double* elpt = (double*)__locals;
         double level = 0;
         double scale = 0;
         double scla = 0;
         double sclb = 0;
         double sclc = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -91,14 +91,14 @@ public unsafe partial class TSpiceMain
         sclb = b_value / scale;
         sclc = c_value / scale;
 
-        _SpiceLib.VSCL(Arg(&_d1, 1.0 / scale), pt, elpt);
+        _SpiceLib.VSCL(Arg(&__d1, 1.0 / scale), pt, elpt);
 
         //
         // Check the `level' of the point.
         //
         level = (Pow(elpt[0], 2) / (scla * scla)) + (Pow(elpt[1], 2) / (sclb * sclb)) + (Pow(elpt[2], 2) / (sclc * sclc));
 
-        _TestUtil._CHCKSD_core(_text + 633248 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+        _TestUtil._CHCKSD_core(__text + 633248 /* "LEVEL" */, 5, &level, __text + 3432 /* "~" */, 1, Arg(&__d1, 1.0), Arg(&__d2, lvltol), ok);
 
         t_isedpt = *ok != 0 ? 1 : 0;
 
@@ -109,14 +109,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISEDPT_scoped(double* pt, double* a, double* b, double* c, int* ok)
     {
         // T_ISEDPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISEDPT_core(pt, a, b, c, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

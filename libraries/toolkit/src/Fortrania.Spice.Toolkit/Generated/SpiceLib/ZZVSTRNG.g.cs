@@ -33,14 +33,14 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZVSTRNG()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(80);
-        byte* @string = _state + 0;
-        byte* myfill = _state + 30;
-        Assign(@string, 30, _text + 257936 /* " 0.0000000000000E+00 " */, 21);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(80);
+        byte* @string = __state + 0;
+        byte* myfill = __state + 30;
+        Assign(@string, 30, __text + 257936 /* " 0.0000000000000E+00 " */, 21);
         *myfill = (byte)' ';
-        _state_ZZVSTRNG = _state;
-        return _state;
+        _state_ZZVSTRNG = __state;
+        return __state;
     }
 
     // $Procedure       ZZVSTRNG ( Virtual String )
@@ -251,25 +251,25 @@ public unsafe partial class SpiceLib
     // $Procedure      ZZVSTSTR ( Set Virtual String)
     public void ZZVSTSTR(double* x, byte* fill, int fill_len, int* expont)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsig = 14;
         const int esgn = 18;
         const int efst = 19;
         const int escd = 20;
-        byte* _state = _state_ZZVSTRNG;
-        if (_state == null)
+        byte* __state = _state_ZZVSTRNG;
+        if (__state == null)
         {
-            _state = _load_ZZVSTRNG();
+            __state = _load_ZZVSTRNG();
         }
-        byte* @string = _state + 0;
-        byte* myfill = _state + 30;
-        int* blank = (int*)(_state + 32);
-        int* code = (int*)(_state + 36);
-        int* code0 = (int*)(_state + 40);
-        int* exp = (int*)(_state + 44);
-        int* i = (int*)(_state + 48);
-        int* minus = (int*)(_state + 68);
-        int _i1 = 0;
+        byte* @string = __state + 0;
+        byte* myfill = __state + 30;
+        int* blank = (int*)(__state + 32);
+        int* code = (int*)(__state + 36);
+        int* code0 = (int*)(__state + 40);
+        int* exp = (int*)(__state + 44);
+        int* i = (int*)(__state + 48);
+        int* minus = (int*)(__state + 68);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int blank_value = *blank;
         int code_value = *code;
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
 
         *myfill = *fill;
 
-        DPSTR(x, Arg(&_i1, maxsig), @string, 30);
+        DPSTR(x, Arg(&__i1, maxsig), @string, 30);
 
         //
         // Parse the exponent, string looks like the pattern presented
@@ -412,10 +412,10 @@ public unsafe partial class SpiceLib
         //                  ESGN = MAXSIG + 4
         //
 
-        code0_value = (int)(_text + 22080 /* "0" */)[0];
-        blank_value = (int)(_text + 488 /* " " */)[0];
+        code0_value = (int)(__text + 22080 /* "0" */)[0];
+        blank_value = (int)(__text + 488 /* " " */)[0];
 
-        minus_value = (int)(@string + 17)[0] == (int)(_text + 38184 /* "-" */)[0] ? 1 : 0;
+        minus_value = (int)(@string + 17)[0] == (int)(__text + 38184 /* "-" */)[0] ? 1 : 0;
         code_value = (int)(@string + 18)[0];
         exp_value = code_value - code0_value;
 
@@ -448,25 +448,25 @@ public unsafe partial class SpiceLib
     // $Procedure      ZZVSBSTR ( Virtual String Character )
     public void ZZVSBSTR(int* from, int* to, int* rnd, byte* substr, int substr_len, int* did)
     {
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxsig = 14;
         const bool no = false;
-        byte* _state = _state_ZZVSTRNG;
-        if (_state == null)
+        byte* __state = _state_ZZVSTRNG;
+        if (__state == null)
         {
-            _state = _load_ZZVSTRNG();
+            __state = _load_ZZVSTRNG();
         }
-        byte* @string = _state + 0;
-        byte* myfill = _state + 30;
-        byte* letter = _state + 31;
-        int* code0 = (int*)(_state + 40);
-        int* exp = (int*)(_state + 44);
-        int* i = (int*)(_state + 48);
-        int* j = (int*)(_state + 52);
-        int* lsub = (int*)(_state + 56);
-        int* slot = (int*)(_state + 60);
-        int* value = (int*)(_state + 64);
-        int* incr = (int*)(_state + 72);
+        byte* @string = __state + 0;
+        byte* myfill = __state + 30;
+        byte* letter = __state + 31;
+        int* code0 = (int*)(__state + 40);
+        int* exp = (int*)(__state + 44);
+        int* i = (int*)(__state + 48);
+        int* j = (int*)(__state + 52);
+        int* lsub = (int*)(__state + 56);
+        int* slot = (int*)(__state + 60);
+        int* value = (int*)(__state + 64);
+        int* incr = (int*)(__state + 72);
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int from_value = *from;
         int to_value = *to;
@@ -684,7 +684,7 @@ public unsafe partial class SpiceLib
         //
         if (j_value < lsub_value)
         {
-            Assign(substr + j_value + 1 - 1, substr_len - (j_value + 1) + 1, _text + 488 /* " " */, 1);
+            Assign(substr + j_value + 1 - 1, substr_len - (j_value + 1) + 1, __text + 488 /* " " */, 1);
         }
 
         //
@@ -736,7 +736,7 @@ public unsafe partial class SpiceLib
                 *letter = (byte)'0';
             }
 
-            incr_value = Compare(letter, 1, _text + 84160 /* "5" */, 1) >= 0 ? 1 : 0;
+            incr_value = Compare(letter, 1, __text + 84160 /* "5" */, 1) >= 0 ? 1 : 0;
         }
         else
         {
@@ -748,8 +748,8 @@ public unsafe partial class SpiceLib
         // digits as required.  Note that once we don't round up
         // some value, we are done incrementing.
         //
-        int _last1 = from_value;
-        for (slot_value = to_value; slot_value >= _last1; slot_value -= 1)
+        int __last1 = from_value;
+        for (slot_value = to_value; slot_value >= __last1; slot_value -= 1)
         {
             if (slot_value == 0)
             {

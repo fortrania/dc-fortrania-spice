@@ -269,7 +269,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int i = 0;
         int item = 0;
         int @new = 0;
@@ -279,12 +279,12 @@ public unsafe partial class SpiceLib
         //
         if (*maxval < *nvals)
         {
-            CHKIN(_text + 153872 /* "ZZBODINI" */, 8);
-            SETMSG(_text + 153888 /* "There is an inconsistency between the number of input bodies and the size of the output hashes. The number of input bodies was #. The size of the output hashes was #." */, 166);
-            ERRINT(_text + 992 /* "#" */, 1, nvals);
-            ERRINT(_text + 992 /* "#" */, 1, maxval);
-            SIGERR(_text + 124424 /* "SPICE(BUG1)" */, 11);
-            CHKOUT(_text + 153872 /* "ZZBODINI" */, 8);
+            CHKIN(__text + 153872 /* "ZZBODINI" */, 8);
+            SETMSG(__text + 153888 /* "There is an inconsistency between the number of input bodies and the size of the output hashes. The number of input bodies was #. The size of the output hashes was #." */, 166);
+            ERRINT(__text + 992 /* "#" */, 1, nvals);
+            ERRINT(__text + 992 /* "#" */, 1, maxval);
+            SIGERR(__text + 124424 /* "SPICE(BUG1)" */, 11);
+            CHKOUT(__text + 153872 /* "ZZBODINI" */, 8);
             return;
         }
 
@@ -314,11 +314,11 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    CHKIN(_text + 153872 /* "ZZBODINI" */, 8);
-                    SETMSG(_text + 154056 /* "Could not add name # to the hash." */, 33);
-                    ERRCH(_text + 992 /* "#" */, 1, nornam + (i - 1) * 36, 36);
-                    SIGERR(_text + 151368 /* "SPICE(BUG3)" */, 11);
-                    CHKOUT(_text + 153872 /* "ZZBODINI" */, 8);
+                    CHKIN(__text + 153872 /* "ZZBODINI" */, 8);
+                    SETMSG(__text + 154056 /* "Could not add name # to the hash." */, 33);
+                    ERRCH(__text + 992 /* "#" */, 1, nornam + (i - 1) * 36, 36);
+                    SIGERR(__text + 151368 /* "SPICE(BUG3)" */, 11);
+                    CHKOUT(__text + 153872 /* "ZZBODINI" */, 8);
                 }
             }
 
@@ -343,11 +343,11 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        CHKIN(_text + 153872 /* "ZZBODINI" */, 8);
-                        SETMSG(_text + 154096 /* "Could not add ID # to the hash." */, 31);
-                        ERRINT(_text + 992 /* "#" */, 1, &codes[i - 1]);
-                        SIGERR(_text + 125000 /* "SPICE(BUG2)" */, 11);
-                        CHKOUT(_text + 153872 /* "ZZBODINI" */, 8);
+                        CHKIN(__text + 153872 /* "ZZBODINI" */, 8);
+                        SETMSG(__text + 154096 /* "Could not add ID # to the hash." */, 31);
+                        ERRINT(__text + 992 /* "#" */, 1, &codes[i - 1]);
+                        SIGERR(__text + 125000 /* "SPICE(BUG2)" */, 11);
+                        CHKOUT(__text + 153872 /* "ZZBODINI" */, 8);
                         return;
                     }
                 }

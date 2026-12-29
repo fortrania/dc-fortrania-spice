@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_XDDA()
     {
-        byte* _state = _stateMemory.Allocate(120760);
-        int* next = (int*)(_state + 688);
+        byte* __state = _stateMemory.Allocate(120760);
+        int* next = (int*)(__state + 688);
         next[0] = 2;
         next[1] = 3;
         next[2] = 1;
-        _state_F_XDDA = _state;
-        return _state;
+        _state_F_XDDA = __state;
+        return __state;
     }
 
     // $Procedure F_XDDA ( XDDA tests )
@@ -172,54 +172,54 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxlst = 10000;
         const double grdtol = 1E-12;
-        byte* _state = _state_F_XDDA;
-        if (_state == null)
+        byte* __state = _state_F_XDDA;
+        if (__state == null)
         {
-            _state = _load_F_XDDA();
+            __state = _load_F_XDDA();
         }
-        byte* label = _state + 0;
-        byte* title = _state + 80;
-        double* boxvtx = (double*)(_state + 400);
-        double* center = (double*)(_state + 424);
-        double* d = (double*)(_state + 448);
-        double* dlat = (double*)(_state + 456);
-        double* dlon = (double*)(_state + 464);
-        double* dxtent = (double*)(_state + 472);
-        double* egress = (double*)(_state + 496);
-        double* lat = (double*)(_state + 520);
-        double* lon = (double*)(_state + 528);
-        double* raydir = (double*)(_state + 536);
-        double* vertex = (double*)(_state + 560);
-        double* voxori = (double*)(_state + 584);
-        double* vtemp = (double*)(_state + 608);
-        double* xpt = (double*)(_state + 632);
-        int* extent = (int*)(_state + 656);
-        int* i = (int*)(_state + 668);
-        int* j = (int*)(_state + 672);
-        int* k = (int*)(_state + 676);
-        int* m = (int*)(_state + 680);
-        int* maxnvx = (int*)(_state + 684);
-        int* next = (int*)(_state + 688);
-        int* nvx = (int*)(_state + 700);
-        int* s = (int*)(_state + 704);
-        int* ub = (int*)(_state + 708);
-        int* vc = (int*)(_state + 712);
-        int* vcoord = (int*)(_state + 716);
-        int* voxlst = (int*)(_state + 724);
-        int* vr = (int*)(_state + 120724);
-        int* xc = (int*)(_state + 120728);
-        int* xcoord = (int*)(_state + 120732);
-        int* xr = (int*)(_state + 120740);
-        int* xvox = (int*)(_state + 120744);
-        int* found = (int*)(_state + 120756);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        byte* label = __state + 0;
+        byte* title = __state + 80;
+        double* boxvtx = (double*)(__state + 400);
+        double* center = (double*)(__state + 424);
+        double* d = (double*)(__state + 448);
+        double* dlat = (double*)(__state + 456);
+        double* dlon = (double*)(__state + 464);
+        double* dxtent = (double*)(__state + 472);
+        double* egress = (double*)(__state + 496);
+        double* lat = (double*)(__state + 520);
+        double* lon = (double*)(__state + 528);
+        double* raydir = (double*)(__state + 536);
+        double* vertex = (double*)(__state + 560);
+        double* voxori = (double*)(__state + 584);
+        double* vtemp = (double*)(__state + 608);
+        double* xpt = (double*)(__state + 632);
+        int* extent = (int*)(__state + 656);
+        int* i = (int*)(__state + 668);
+        int* j = (int*)(__state + 672);
+        int* k = (int*)(__state + 676);
+        int* m = (int*)(__state + 680);
+        int* maxnvx = (int*)(__state + 684);
+        int* next = (int*)(__state + 688);
+        int* nvx = (int*)(__state + 700);
+        int* s = (int*)(__state + 704);
+        int* ub = (int*)(__state + 708);
+        int* vc = (int*)(__state + 712);
+        int* vcoord = (int*)(__state + 716);
+        int* voxlst = (int*)(__state + 724);
+        int* vr = (int*)(__state + 120724);
+        int* xc = (int*)(__state + 120728);
+        int* xcoord = (int*)(__state + 120732);
+        int* xr = (int*)(__state + 120740);
+        int* xvox = (int*)(__state + 120744);
+        int* found = (int*)(__state + 120756);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -253,7 +253,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TOPEN(_text + 465648 /* "F_XDDA" */, 6);
+        _TestUtil.TOPEN(__text + 465648 /* "F_XDDA" */, 6);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TCASE(_text + 243120 /* "Ray direction is zero vector." */, 29);
+        _TestUtil.TCASE(__text + 243120 /* "Ray direction is zero vector." */, 29);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -319,15 +319,15 @@ public unsafe partial class TSpiceMain
         extent[1] = 20;
         extent[2] = 10;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         *maxnvx = maxlst;
 
         //
         // Zero out the direction vector.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.XDDA(vertex, raydir, extent, maxnvx, nvx, voxlst);
         *dlat = dlat_value;
@@ -343,7 +343,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -359,7 +359,7 @@ public unsafe partial class TSpiceMain
         xc_value = *xc;
         xr_value = *xr;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         //
         // --- Case: ------------------------------------------------------
@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TCASE(_text + 465656 /* "Non-positive extents" */, 20);
+        _TestUtil.TCASE(__text + 465656 /* "Non-positive extents" */, 20);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -399,8 +399,8 @@ public unsafe partial class TSpiceMain
         extent[1] = 20;
         extent[2] = 10;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 40.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 40.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         *maxnvx = maxlst;
 
@@ -425,7 +425,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -459,7 +459,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -493,7 +493,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -561,7 +561,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -627,7 +627,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TCASE(_text + 465680 /* "Vertex is not in voxel grid" */, 27);
+        _TestUtil.TCASE(__text + 465680 /* "Vertex is not in voxel grid" */, 27);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -651,7 +651,7 @@ public unsafe partial class TSpiceMain
 
         *maxnvx = maxlst;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         //
         // Vertex is outside of grid by one unit.
@@ -662,7 +662,7 @@ public unsafe partial class TSpiceMain
             {
                 s_value = 2 * j_value - 1;
 
-                _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 10.0), Arg(&_d3, 5.0), vertex);
+                _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 10.0), Arg(&__d3, 5.0), vertex);
 
                 vertex[i_value - 1] = vertex[i_value - 1] + s_value * ((extent[i_value - 1] / 2.0) + 1);
 
@@ -680,7 +680,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 465712 /* "SPICE(VERTEXNOTINGRID)" */, 22, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 465712 /* "SPICE(VERTEXNOTINGRID)" */, 22, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -707,7 +707,7 @@ public unsafe partial class TSpiceMain
             {
                 s_value = 2 * j_value - 1;
 
-                _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 10.0), Arg(&_d3, 5.0), vertex);
+                _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 10.0), Arg(&__d3, 5.0), vertex);
 
                 vertex[i_value - 1] = vertex[i_value - 1] + s_value * (extent[i_value - 1] * (1.0 + grdtol) / 2);
 
@@ -725,7 +725,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -759,7 +759,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TCASE(_text + 465736 /* "Output array size is non-positive" */, 33);
+        _TestUtil.TCASE(__text + 465736 /* "Output array size is non-positive" */, 33);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -781,8 +781,8 @@ public unsafe partial class TSpiceMain
         extent[1] = 20;
         extent[2] = 10;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 10.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 10.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         //
         // Set an invalid array size value.
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2736 /* "SPICE(INVALIDSIZE)" */, 18, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -835,7 +835,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TCASE(_text + 465776 /* "Output array size is too small" */, 30);
+        _TestUtil.TCASE(__text + 465776 /* "Output array size is too small" */, 30);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -857,8 +857,8 @@ public unsafe partial class TSpiceMain
         extent[1] = 20;
         extent[2] = 10;
 
-        _SpiceLib.VPACK(Arg(&_d1, 15.0), Arg(&_d2, 10.0), Arg(&_d3, 10.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 15.0), Arg(&__d2, 10.0), Arg(&__d3, 10.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         //
         // Set an invalid array size value.
@@ -879,7 +879,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 5944 /* "SPICE(ARRAYTOOSMALL)" */, 20, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -931,13 +931,13 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 320, _text + 465808 /* "Vertex is not in voxel grid; intersection exists. I = #; J = #." */, 63);
+                Assign(title, 320, __text + 465808 /* "Vertex is not in voxel grid; intersection exists. I = #; J = #." */, 63);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                 j_value = *j;
                 *dlat = dlat_value;
                 *dlon = dlon_value;
@@ -952,7 +952,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1011,7 +1011,7 @@ public unsafe partial class TSpiceMain
                 // WRITE (*,*) 'VERTEX(xcoord(1)) = ', VERTEX(XCOORD(1))
                 // WRITE (*,*) 'VERTEX(xcoord(2)) = ', VERTEX(XCOORD(2))
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
                 raydir[i_value - 1] = -s_value;
                 raydir[xcoord[0] - 1] = 2 * Math.Abs(s_value);
                 raydir[xcoord[1] - 1] = 3 * Math.Abs(s_value);
@@ -1030,7 +1030,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1049,12 +1049,12 @@ public unsafe partial class TSpiceMain
                 //
                 // In all cases at least 3 voxels should be hit.
                 //
-                Assign(label, 80, _text + 465872 /* "NVX (#,#)" */, 9);
+                Assign(label, 80, __text + 465872 /* "NVX (#,#)" */, 9);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *dlat = dlat_value;
                 *dlon = dlon_value;
@@ -1069,7 +1069,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1098,7 +1098,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKSI(label, 80, nvx, _text + 104224 /* ">=" */, 2, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(label, 80, nvx, __text + 104224 /* ">=" */, 2, Arg(&__i1, 3), Arg(&__i2, 0), ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1127,16 +1127,16 @@ public unsafe partial class TSpiceMain
                     xvox[i_value - 1] = extent[i_value - 1];
                 }
 
-                xvox[xcoord[0] - 1] = _SpiceLib.BRCKTI(Arg(&_i1, 1 + (int)vertex[xcoord[0] - 1]), Arg(&_i2, 1), &extent[xcoord[0] - 1]);
+                xvox[xcoord[0] - 1] = _SpiceLib.BRCKTI(Arg(&__i1, 1 + (int)vertex[xcoord[0] - 1]), Arg(&__i2, 1), &extent[xcoord[0] - 1]);
 
-                xvox[xcoord[1] - 1] = _SpiceLib.BRCKTI(Arg(&_i1, 1 + (int)vertex[xcoord[1] - 1]), Arg(&_i2, 1), &extent[xcoord[1] - 1]);
+                xvox[xcoord[1] - 1] = _SpiceLib.BRCKTI(Arg(&__i1, 1 + (int)vertex[xcoord[1] - 1]), Arg(&__i2, 1), &extent[xcoord[1] - 1]);
 
-                Assign(label, 80, _text + 465888 /* "VOXEL 1 (#,#)" */, 13);
+                Assign(label, 80, __text + 465888 /* "VOXEL 1 (#,#)" */, 13);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *dlat = dlat_value;
                 *dlon = dlon_value;
@@ -1151,7 +1151,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1180,7 +1180,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKAI(label, 80, &voxlst[0], _text + 1192 /* "=" */, 1, xvox, Arg(&_i1, 3), ok);
+                _TestUtil.CHCKAI(label, 80, &voxlst[0], __text + 1192 /* "=" */, 1, xvox, Arg(&__i1, 3), ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1213,8 +1213,8 @@ public unsafe partial class TSpiceMain
 
                 for (*k = 1; *k <= 3; *k += 1)
                 {
-                    Assign(label, 80, _text + 465904 /* "VOXEL 2 (#) " */, 12);
-                    _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, k, label, 80);
+                    Assign(label, 80, __text + 465904 /* "VOXEL 2 (#) " */, 12);
+                    _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, k, label, 80);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1257,7 +1257,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 2], _text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 2], __text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&__i1, 0), ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1283,8 +1283,8 @@ public unsafe partial class TSpiceMain
 
                 for (*k = 1; *k <= 3; *k += 1)
                 {
-                    Assign(label, 80, _text + 465920 /* "VOXEL 3 (#) " */, 12);
-                    _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, k, label, 80);
+                    Assign(label, 80, __text + 465920 /* "VOXEL 3 (#) " */, 12);
+                    _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, k, label, 80);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1298,7 +1298,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1327,7 +1327,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 5], _text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 5], __text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&__i1, 0), ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1375,13 +1375,13 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 320, _text + 465936 /* "Vertex is just inside voxel grid; intersection exists. I = #; J = #." */, 68);
+                Assign(title, 320, __text + 465936 /* "Vertex is just inside voxel grid; intersection exists. I = #; J = #." */, 68);
 
                 *i = i_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                 j_value = *j;
                 *dlat = dlat_value;
                 *dlon = dlon_value;
@@ -1396,7 +1396,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1456,7 +1456,7 @@ public unsafe partial class TSpiceMain
                 // WRITE (*,*) 'VERTEX(xcoord(1)) = ', VERTEX(XCOORD(1))
                 // WRITE (*,*) 'VERTEX(xcoord(2)) = ', VERTEX(XCOORD(2))
 
-                _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+                _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
                 raydir[i_value - 1] = -s_value;
                 raydir[xcoord[0] - 1] = 2 * Math.Abs(s_value);
                 raydir[xcoord[1] - 1] = 3 * Math.Abs(s_value);
@@ -1475,7 +1475,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1494,12 +1494,12 @@ public unsafe partial class TSpiceMain
                 //
                 // In all cases at least 3 voxels should be hit.
                 //
-                Assign(label, 80, _text + 465872 /* "NVX (#,#)" */, 9);
+                Assign(label, 80, __text + 465872 /* "NVX (#,#)" */, 9);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *dlat = dlat_value;
                 *dlon = dlon_value;
@@ -1514,7 +1514,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1543,7 +1543,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKSI(label, 80, nvx, _text + 104224 /* ">=" */, 2, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+                _TestUtil.CHCKSI(label, 80, nvx, __text + 104224 /* ">=" */, 2, Arg(&__i1, 3), Arg(&__i2, 0), ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1572,16 +1572,16 @@ public unsafe partial class TSpiceMain
                     xvox[i_value - 1] = extent[i_value - 1];
                 }
 
-                xvox[xcoord[0] - 1] = _SpiceLib.BRCKTI(Arg(&_i1, 1 + (int)vertex[xcoord[0] - 1]), Arg(&_i2, 1), &extent[xcoord[0] - 1]);
+                xvox[xcoord[0] - 1] = _SpiceLib.BRCKTI(Arg(&__i1, 1 + (int)vertex[xcoord[0] - 1]), Arg(&__i2, 1), &extent[xcoord[0] - 1]);
 
-                xvox[xcoord[1] - 1] = _SpiceLib.BRCKTI(Arg(&_i1, 1 + (int)vertex[xcoord[1] - 1]), Arg(&_i2, 1), &extent[xcoord[1] - 1]);
+                xvox[xcoord[1] - 1] = _SpiceLib.BRCKTI(Arg(&__i1, 1 + (int)vertex[xcoord[1] - 1]), Arg(&__i2, 1), &extent[xcoord[1] - 1]);
 
-                Assign(label, 80, _text + 465888 /* "VOXEL 1 (#,#)" */, 13);
+                Assign(label, 80, __text + 465888 /* "VOXEL 1 (#,#)" */, 13);
                 *i = i_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, i, label, 80);
                 i_value = *i;
                 *j = j_value;
-                _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
+                _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
                 *dlat = dlat_value;
                 *dlon = dlon_value;
@@ -1596,7 +1596,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1625,7 +1625,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKAI(label, 80, &voxlst[0], _text + 1192 /* "=" */, 1, xvox, Arg(&_i1, 3), ok);
+                _TestUtil.CHCKAI(label, 80, &voxlst[0], __text + 1192 /* "=" */, 1, xvox, Arg(&__i1, 3), ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -1658,8 +1658,8 @@ public unsafe partial class TSpiceMain
 
                 for (*k = 1; *k <= 3; *k += 1)
                 {
-                    Assign(label, 80, _text + 465904 /* "VOXEL 2 (#) " */, 12);
-                    _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, k, label, 80);
+                    Assign(label, 80, __text + 465904 /* "VOXEL 2 (#) " */, 12);
+                    _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, k, label, 80);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1673,7 +1673,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 2], _text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 2], __text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&__i1, 0), ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1728,8 +1728,8 @@ public unsafe partial class TSpiceMain
 
                 for (*k = 1; *k <= 3; *k += 1)
                 {
-                    Assign(label, 80, _text + 465920 /* "VOXEL 3 (#) " */, 12);
-                    _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, k, label, 80);
+                    Assign(label, 80, __text + 465920 /* "VOXEL 3 (#) " */, 12);
+                    _SpiceLib.REPMI(label, 80, __text + 1000 /* "#" */, 1, k, label, 80);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1743,7 +1743,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1772,7 +1772,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 5], _text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&_i1, 0), ok);
+                    _TestUtil.CHCKSI(label, 80, &voxlst[*k + 5], __text + 1192 /* "=" */, 1, &xvox[*k - 1], Arg(&__i1, 0), ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1819,15 +1819,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 466008 /* "Ray is nearly parallel to  coordinate axis test: I = #; J = #; K = #. Vertex is at face center." */, 95);
+                    Assign(title, 320, __text + 466008 /* "Ray is nearly parallel to  coordinate axis test: I = #; J = #; K = #. Vertex is at face center." */, 95);
 
                     *i = i_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                     j_value = *j;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1841,7 +1841,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1897,7 +1897,7 @@ public unsafe partial class TSpiceMain
                     raydir[xcoord[0] - 1] = (2 * j_value - 1) * 1E-300;
                     raydir[xcoord[1] - 1] = (2 * *k - 1) * 1E-30;
 
-                    _SpiceLib.XDDA(vertex, raydir, extent, Arg(&_i1, maxlst), nvx, voxlst);
+                    _SpiceLib.XDDA(vertex, raydir, extent, Arg(&__i1, maxlst), nvx, voxlst);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1911,7 +1911,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1944,7 +1944,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -1963,15 +1963,15 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 466104 /* "Ray is nearly parallel to  coordinate axis test: I = #; J = #; K = #. Vertex is at face edge." */, 93);
+                    Assign(title, 320, __text + 466104 /* "Ray is nearly parallel to  coordinate axis test: I = #; J = #; K = #. Vertex is at face edge." */, 93);
 
                     *i = i_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                     i_value = *i;
                     *j = j_value;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                     j_value = *j;
-                    _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                    _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -1985,7 +1985,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2041,7 +2041,7 @@ public unsafe partial class TSpiceMain
                     raydir[xcoord[0] - 1] = (2 * j_value - 1) * 1E-300;
                     raydir[xcoord[1] - 1] = (2 * *k - 1) * 1E-30;
 
-                    _SpiceLib.XDDA(vertex, raydir, extent, Arg(&_i1, maxlst), nvx, voxlst);
+                    _SpiceLib.XDDA(vertex, raydir, extent, Arg(&__i1, maxlst), nvx, voxlst);
                     *dlat = dlat_value;
                     *dlon = dlon_value;
                     *lat = lat_value;
@@ -2055,7 +2055,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2079,7 +2079,7 @@ public unsafe partial class TSpiceMain
                     // for which the components orthogonal to the Ith axis
                     // have been zeroed out.
                     //
-                    _SpiceLib.CLEARD(Arg(&_i1, 3), vtemp);
+                    _SpiceLib.CLEARD(Arg(&__i1, 3), vtemp);
                     vtemp[i_value - 1] = 1.0;
 
                     T_CHKVOX(vertex, vtemp, extent, nvx, voxlst);
@@ -2096,7 +2096,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     dlat_value = *dlat;
                     dlon_value = *dlon;
@@ -2137,7 +2137,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.TCASE(_text + 466200 /* "Trivial case: grid has one voxel. Vertex is in the middle of the X = 1 face. Ray points inward." */, 95);
+        _TestUtil.TCASE(__text + 466200 /* "Trivial case: grid has one voxel. Vertex is in the middle of the X = 1 face. Ray points inward." */, 95);
         dlat_value = *dlat;
         dlon_value = *dlon;
         lat_value = *lat;
@@ -2152,14 +2152,14 @@ public unsafe partial class TSpiceMain
         xc_value = *xc;
         xr_value = *xr;
 
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.5), Arg(&_d3, 0.5), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.5), Arg(&__d3, 0.5), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         extent[0] = 1;
         extent[1] = 1;
         extent[2] = 1;
 
-        _SpiceLib.XDDA(vertex, raydir, extent, Arg(&_i1, 10), nvx, voxlst);
+        _SpiceLib.XDDA(vertex, raydir, extent, Arg(&__i1, 10), nvx, voxlst);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -2173,7 +2173,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2202,7 +2202,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKSI(_text + 466296 /* "NVX" */, 3, nvx, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 466296 /* "NVX" */, 3, nvx, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2232,7 +2232,7 @@ public unsafe partial class TSpiceMain
         *vr = vr_value;
         *xc = xc_value;
         *xr = xr_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         dlat_value = *dlat;
         dlon_value = *dlon;
@@ -2264,9 +2264,9 @@ public unsafe partial class TSpiceMain
 
         *maxnvx = maxlst;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), egress);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), egress);
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
@@ -2311,8 +2311,8 @@ public unsafe partial class TSpiceMain
                     // face must be on the opposite side of the grid
                     // from the vertex.
                     //
-                    int _last19 = ub_value;
-                    for (m_value = 0; m_value <= _last19; m_value += 1)
+                    int __last19 = ub_value;
+                    for (m_value = 0; m_value <= __last19; m_value += 1)
                     {
                         //
                         // S is (1-J) on the first pass; J on the second.
@@ -2324,44 +2324,44 @@ public unsafe partial class TSpiceMain
                         // containing the vertex. VR is the row index for the
                         // vertex; VC is the column index.
                         //
-                        int _last20 = extent[vcoord[0] - 1];
-                        for (vr_value = 1; vr_value <= _last20; vr_value += 1)
+                        int __last20 = extent[vcoord[0] - 1];
+                        for (vr_value = 1; vr_value <= __last20; vr_value += 1)
                         {
-                            int _last21 = extent[vcoord[1] - 1];
-                            for (vc_value = 1; vc_value <= _last21; vc_value += 1)
+                            int __last21 = extent[vcoord[1] - 1];
+                            for (vc_value = 1; vc_value <= __last21; vc_value += 1)
                             {
-                                int _last22 = extent[xcoord[0] - 1];
-                                for (xr_value = 1; xr_value <= _last22; xr_value += 1)
+                                int __last22 = extent[xcoord[0] - 1];
+                                for (xr_value = 1; xr_value <= __last22; xr_value += 1)
                                 {
-                                    int _last23 = extent[xcoord[1] - 1];
-                                    for (xc_value = 1; xc_value <= _last23; xc_value += 1)
+                                    int __last23 = extent[xcoord[1] - 1];
+                                    for (xc_value = 1; xc_value <= __last23; xc_value += 1)
                                     {
                                         //
                                         // --- Case: ------------------------------------------------------
                                         //
-                                        Assign(title, 320, _text + 466304 /* "Voxel face center to voxel face center test: I = #; J = #; K = #; M = #; VR = #; VC = #; XR = #; XC = #." */, 104);
+                                        Assign(title, 320, __text + 466304 /* "Voxel face center to voxel face center test: I = #; J = #; K = #; M = #; VR = #; VC = #; XR = #; XC = #." */, 104);
 
                                         *i = i_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                                         i_value = *i;
                                         *j = j_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                                         j_value = *j;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                                         m_value = *m;
                                         *vr = vr_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, vr, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, vr, title, 320);
                                         vr_value = *vr;
                                         *vc = vc_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, vc, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, vc, title, 320);
                                         vc_value = *vc;
                                         *xr = xr_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, xr, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, xr, title, 320);
                                         xr_value = *xr;
                                         *xc = xc_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, xc, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, xc, title, 320);
                                         xc_value = *xc;
                                         *dlat = dlat_value;
                                         *dlon = dlon_value;
@@ -2376,7 +2376,7 @@ public unsafe partial class TSpiceMain
                                         *vr = vr_value;
                                         *xc = xc_value;
                                         *xr = xr_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         ok_value = *ok;
                                         dlat_value = *dlat;
                                         dlon_value = *dlon;
@@ -2458,7 +2458,7 @@ public unsafe partial class TSpiceMain
                                         *vr = vr_value;
                                         *xc = xc_value;
                                         *xr = xr_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         ok_value = *ok;
                                         dlat_value = *dlat;
                                         dlon_value = *dlon;
@@ -2491,7 +2491,7 @@ public unsafe partial class TSpiceMain
                                         *vr = vr_value;
                                         *xc = xc_value;
                                         *xr = xr_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         ok_value = *ok;
                                         dlat_value = *dlat;
                                         dlon_value = *dlon;
@@ -2531,9 +2531,9 @@ public unsafe partial class TSpiceMain
 
         *maxnvx = maxlst;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), vertex);
-        _SpiceLib.CLEARD(Arg(&_i1, 3), egress);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), vertex);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), egress);
 
         for (i_value = 1; i_value <= 3; i_value += 1)
         {
@@ -2578,8 +2578,8 @@ public unsafe partial class TSpiceMain
                     // face must be on the opposite side of the grid
                     // from the vertex.
                     //
-                    int _last27 = ub_value;
-                    for (m_value = 0; m_value <= _last27; m_value += 1)
+                    int __last27 = ub_value;
+                    for (m_value = 0; m_value <= __last27; m_value += 1)
                     {
                         //
                         // S is (1-J) on the first pass; J on the second.
@@ -2591,44 +2591,44 @@ public unsafe partial class TSpiceMain
                         // containing the vertex. VR is the row index for the
                         // vertex; VC is the column index.
                         //
-                        int _last28 = extent[vcoord[0] - 1];
-                        for (vr_value = 0; vr_value <= _last28; vr_value += 1)
+                        int __last28 = extent[vcoord[0] - 1];
+                        for (vr_value = 0; vr_value <= __last28; vr_value += 1)
                         {
-                            int _last29 = extent[vcoord[1] - 1];
-                            for (vc_value = 0; vc_value <= _last29; vc_value += 1)
+                            int __last29 = extent[vcoord[1] - 1];
+                            for (vc_value = 0; vc_value <= __last29; vc_value += 1)
                             {
-                                int _last30 = extent[xcoord[0] - 1];
-                                for (xr_value = 0; xr_value <= _last30; xr_value += 1)
+                                int __last30 = extent[xcoord[0] - 1];
+                                for (xr_value = 0; xr_value <= __last30; xr_value += 1)
                                 {
-                                    int _last31 = extent[xcoord[1] - 1];
-                                    for (xc_value = 0; xc_value <= _last31; xc_value += 1)
+                                    int __last31 = extent[xcoord[1] - 1];
+                                    for (xc_value = 0; xc_value <= __last31; xc_value += 1)
                                     {
                                         //
                                         // --- Case: ------------------------------------------------------
                                         //
-                                        Assign(title, 320, _text + 466416 /* "Voxel face corner to voxel face corner test: I = #; J = #; K = #; M = #; VR = #; VC = #; XR = #; XC = #." */, 104);
+                                        Assign(title, 320, __text + 466416 /* "Voxel face corner to voxel face corner test: I = #; J = #; K = #; M = #; VR = #; VC = #; XR = #; XC = #." */, 104);
 
                                         *i = i_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, i, title, 320);
                                         i_value = *i;
                                         *j = j_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, j, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, j, title, 320);
                                         j_value = *j;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, k, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, k, title, 320);
                                         *m = m_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, m, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, m, title, 320);
                                         m_value = *m;
                                         *vr = vr_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, vr, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, vr, title, 320);
                                         vr_value = *vr;
                                         *vc = vc_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, vc, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, vc, title, 320);
                                         vc_value = *vc;
                                         *xr = xr_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, xr, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, xr, title, 320);
                                         xr_value = *xr;
                                         *xc = xc_value;
-                                        _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, xc, title, 320);
+                                        _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, xc, title, 320);
                                         xc_value = *xc;
                                         *dlat = dlat_value;
                                         *dlon = dlon_value;
@@ -2643,7 +2643,7 @@ public unsafe partial class TSpiceMain
                                         *vr = vr_value;
                                         *xc = xc_value;
                                         *xr = xr_value;
-                                        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                         ok_value = *ok;
                                         dlat_value = *dlat;
                                         dlon_value = *dlon;
@@ -2727,7 +2727,7 @@ public unsafe partial class TSpiceMain
                                             *vr = vr_value;
                                             *xc = xc_value;
                                             *xr = xr_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dlat_value = *dlat;
                                             dlon_value = *dlon;
@@ -2760,7 +2760,7 @@ public unsafe partial class TSpiceMain
                                             *vr = vr_value;
                                             *xc = xc_value;
                                             *xr = xr_value;
-                                            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                                            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                                             ok_value = *ok;
                                             dlat_value = *dlat;
                                             dlon_value = *dlon;
@@ -2819,17 +2819,17 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 320, _text + 466528 /* "Spear test: lon = # deg.; lat = # deg., extents are # # #." */, 58);
+                Assign(title, 320, __text + 466528 /* "Spear test: lon = # deg.; lat = # deg., extents are # # #." */, 58);
 
                 *lon = lon_value;
-                _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, lon, Arg(&_i1, 14), title, 320);
+                _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, lon, Arg(&__i1, 14), title, 320);
                 lon_value = *lon;
                 *lat = lat_value;
-                _SpiceLib.REPMD(title, 320, _text + 1000 /* "#" */, 1, lat, Arg(&_i1, 14), title, 320);
+                _SpiceLib.REPMD(title, 320, __text + 1000 /* "#" */, 1, lat, Arg(&__i1, 14), title, 320);
                 lat_value = *lat;
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &extent[0], title, 320);
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &extent[1], title, 320);
-                _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &extent[2], title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, &extent[0], title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, &extent[1], title, 320);
+                _SpiceLib.REPMI(title, 320, __text + 1000 /* "#" */, 1, &extent[2], title, 320);
                 *dlat = dlat_value;
                 *dlon = dlon_value;
                 *lat = lat_value;
@@ -2843,7 +2843,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -2887,7 +2887,7 @@ public unsafe partial class TSpiceMain
                 xc_value = *xc;
                 xr_value = *xr;
 
-                _SpiceLib.LATREC(d, Arg(&_d1, lon_value * _SpiceLib.RPD()), Arg(&_d2, lat_value * _SpiceLib.RPD()), vertex);
+                _SpiceLib.LATREC(d, Arg(&__d1, lon_value * _SpiceLib.RPD()), Arg(&__d2, lat_value * _SpiceLib.RPD()), vertex);
                 _SpiceLib.VMINUS(vertex, raydir);
 
                 _SpiceLib.VADD(vertex, center, vtemp);
@@ -2910,7 +2910,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -2928,7 +2928,7 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.VEQU(xpt, boxvtx);
 
-                _SpiceLib.XDDA(boxvtx, raydir, extent, Arg(&_i1, maxlst), nvx, voxlst);
+                _SpiceLib.XDDA(boxvtx, raydir, extent, Arg(&__i1, maxlst), nvx, voxlst);
                 *dlat = dlat_value;
                 *dlon = dlon_value;
                 *lat = lat_value;
@@ -2942,7 +2942,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;
@@ -2972,7 +2972,7 @@ public unsafe partial class TSpiceMain
                 *vr = vr_value;
                 *xc = xc_value;
                 *xr = xr_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 dlat_value = *dlat;
                 dlon_value = *dlon;

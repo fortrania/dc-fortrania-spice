@@ -88,25 +88,25 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2344];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2344];
+            __locals = __onStack;
         }
-        byte* ident = _locals + 528;
-        byte* buffer = _locals + 568;
-        byte* thsfrm = _locals + 2168;
-        double* descr = (double*)_locals;
+        byte* ident = __locals + 528;
+        byte* buffer = __locals + 568;
+        byte* thsfrm = __locals + 2168;
+        double* descr = (double*)__locals;
         double et = 0;
         double gm = 0;
-        double* cstate = (double*)(_locals + 40);
-        double* estate = (double*)(_locals + 88);
-        double* state = (double*)(_locals + 136);
-        double* xform = (double*)(_locals + 184);
+        double* cstate = (double*)(__locals + 40);
+        double* estate = (double*)(__locals + 88);
+        double* state = (double*)(__locals + 136);
+        double* xform = (double*)(__locals + 184);
         int i = 0;
-        int* body = (int*)(_locals + 472);
+        int* body = (int*)(__locals + 472);
         int ecentr = 0;
         int center = 0;
         int eframe = 0;
@@ -118,44 +118,44 @@ public unsafe partial class TSpiceMain
         int handle = 0;
         int nlines = 0;
         int found = 0;
-        byte* _s1 = _locals + 2328;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        byte* __s1 = __locals + 2328;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 363208 /* "F_SPKPVN" */, 8);
+        _TestUtil.TOPEN(__text + 363208 /* "F_SPKPVN" */, 8);
 
         //
         // Create a test kernels for use with this test family.
         //
-        Assign(buffer, 80, _text + 1072 /* " " */, 1);
-        Assign(buffer + 1 * 80, 80, _text + 363224 /* "This is a test frame kernel for use in testing various " */, 55);
-        Assign(buffer + 2 * 80, 80, _text + 363280 /* "aspects of the SPK system.  It is intended for testing " */, 55);
-        Assign(buffer + 3 * 80, 80, _text + 363336 /* "purposes only. " */, 15);
-        Assign(buffer + 4 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(buffer + 5 * 80, 80, _TestUtil.BEGDAT(_s1, 12), 12);
-        Assign(buffer + 6 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(buffer + 7 * 80, 80, _text + 189032 /* "FRAME_-9999_CLASS      =  3 " */, 28);
-        Assign(buffer + 8 * 80, 80, _text + 189064 /* "FRAME_-9999_CENTER     = -9 " */, 28);
-        Assign(buffer + 9 * 80, 80, _text + 189096 /* "FRAME_-9999_CLASS_ID   = -9999 " */, 31);
-        Assign(buffer + 10 * 80, 80, _text + 189128 /* "FRAME_-9999_NAME       = 'PHOENIX' " */, 35);
-        Assign(buffer + 11 * 80, 80, _text + 189168 /* "FRAME_PHOENIX          = -9999 " */, 31);
-        Assign(buffer + 12 * 80, 80, _text + 1072 /* " " */, 1);
+        Assign(buffer, 80, __text + 1072 /* " " */, 1);
+        Assign(buffer + 1 * 80, 80, __text + 363224 /* "This is a test frame kernel for use in testing various " */, 55);
+        Assign(buffer + 2 * 80, 80, __text + 363280 /* "aspects of the SPK system.  It is intended for testing " */, 55);
+        Assign(buffer + 3 * 80, 80, __text + 363336 /* "purposes only. " */, 15);
+        Assign(buffer + 4 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(buffer + 5 * 80, 80, _TestUtil.BEGDAT(__s1, 12), 12);
+        Assign(buffer + 6 * 80, 80, __text + 1072 /* " " */, 1);
+        Assign(buffer + 7 * 80, 80, __text + 189032 /* "FRAME_-9999_CLASS      =  3 " */, 28);
+        Assign(buffer + 8 * 80, 80, __text + 189064 /* "FRAME_-9999_CENTER     = -9 " */, 28);
+        Assign(buffer + 9 * 80, 80, __text + 189096 /* "FRAME_-9999_CLASS_ID   = -9999 " */, 31);
+        Assign(buffer + 10 * 80, 80, __text + 189128 /* "FRAME_-9999_NAME       = 'PHOENIX' " */, 35);
+        Assign(buffer + 11 * 80, 80, __text + 189168 /* "FRAME_PHOENIX          = -9999 " */, 31);
+        Assign(buffer + 12 * 80, 80, __text + 1072 /* " " */, 1);
         nlines = 13;
 
         _SpiceLib.CLPOOL();
-        _TestUtil.KILFIL(_text + 296320 /* "test_pck.ker" */, 12);
-        _TestUtil.TSTTXT(_text + 363352 /* "frames.ker" */, 10, buffer, 80, &nlines, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._TSTSPK_core(_text + 348176 /* "test_spk.bsp" */, 12, Arg(&_i1, 1), &spkhan);
-        _TestUtil.TSTPCK(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.TSTCK3(_text + 363368 /* "test_ck.bc" */, 10, _text + 363384 /* "test_sclk.ker" */, 13, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &ckhan);
-        _SpiceLib.CKLPF(_text + 363368 /* "test_ck.bc" */, 10, &ckhan);
+        _TestUtil.KILFIL(__text + 296320 /* "test_pck.ker" */, 12);
+        _TestUtil.TSTTXT(__text + 363352 /* "frames.ker" */, 10, buffer, 80, &nlines, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil._TSTSPK_core(__text + 348176 /* "test_spk.bsp" */, 12, Arg(&__i1, 1), &spkhan);
+        _TestUtil.TSTPCK(__text + 296320 /* "test_pck.ker" */, 12, Arg(&__i1, 1), Arg(&__i2, 0));
+        _TestUtil.TSTCK3(__text + 363368 /* "test_ck.bc" */, 10, __text + 363384 /* "test_sclk.ker" */, 13, Arg(&__i1, 0), Arg(&__i2, 1), Arg(&__i3, 0), &ckhan);
+        _SpiceLib.CKLPF(__text + 363368 /* "test_ck.bc" */, 10, &ckhan);
 
-        _TestUtil.TCASE(_text + 363400 /* "Make sure that we can get the recorded states that are written from TSTSPK. " */, 76);
+        _TestUtil.TCASE(__text + 363400 /* "Make sure that we can get the recorded states that are written from TSTSPK. " */, 76);
 
         body[0] = 1;
         body[1] = 2;
@@ -184,53 +184,53 @@ public unsafe partial class TSpiceMain
 
             if (!(found != 0))
             {
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
             }
             else
             {
                 _SpiceLib.SPKPVN(&handle, descr, &et, &frame, state, &center);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKSI_core(_text + 180464 /* "CENTER" */, 6, &center, _text + 1192 /* "=" */, 1, &ecentr, Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 98024 /* "FRAME" */, 5, &frame, _text + 1192 /* "=" */, 1, &eframe, Arg(&_i1, 0), ok);
-                _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3432 /* "~" */, 1, estate, Arg(&_i1, 6), Arg(&_d1, 1E-13), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKSI_core(__text + 180464 /* "CENTER" */, 6, &center, __text + 1192 /* "=" */, 1, &ecentr, Arg(&__i1, 0), ok);
+                _TestUtil._CHCKSI_core(__text + 98024 /* "FRAME" */, 5, &frame, __text + 1192 /* "=" */, 1, &eframe, Arg(&__i1, 0), ok);
+                _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3432 /* "~" */, 1, estate, Arg(&__i1, 6), Arg(&__d1, 1E-13), ok);
             }
         }
 
-        _TestUtil.TCASE(_text + 363480 /* "Examine the results of SPKPV to make sure that they are compatible with what is expected using the states returned by TSTST " */, 124);
+        _TestUtil.TCASE(__text + 363480 /* "Examine the results of SPKPV to make sure that they are compatible with what is expected using the states returned by TSTST " */, 124);
 
-        Assign(thsfrm, 32, _text /* "J2000" */, 5);
-        Assign(thsfrm + 1 * 32, 32, _text + 16 /* "B1950" */, 5);
-        Assign(thsfrm + 2 * 32, 32, _text /* "J2000" */, 5);
-        Assign(thsfrm + 3 * 32, 32, _text + 4456 /* "IAU_EARTH" */, 9);
-        Assign(thsfrm + 4 * 32, 32, _text + 342840 /* "PHOENIX" */, 7);
+        Assign(thsfrm, 32, __text /* "J2000" */, 5);
+        Assign(thsfrm + 1 * 32, 32, __text + 16 /* "B1950" */, 5);
+        Assign(thsfrm + 2 * 32, 32, __text /* "J2000" */, 5);
+        Assign(thsfrm + 3 * 32, 32, __text + 4456 /* "IAU_EARTH" */, 9);
+        Assign(thsfrm + 4 * 32, 32, __text + 342840 /* "PHOENIX" */, 7);
 
         nframes = 5;
 
-        _TestUtil.TSTST(Arg(&_i1, 301), &et, ident, 40, &eframe, estate, &ecentr, &gm);
-        _SpiceLib.SPKSFS(Arg(&_i1, 301), &et, &handle, descr, ident, 40, &found);
+        _TestUtil.TSTST(Arg(&__i1, 301), &et, ident, 40, &eframe, estate, &ecentr, &gm);
+        _SpiceLib.SPKSFS(Arg(&__i1, 301), &et, &handle, descr, ident, 40, &found);
 
         if (!(found != 0))
         {
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSL_core(__text + 8536 /* "FOUND" */, 5, &found, Arg(&__i1, 1), ok);
         }
         else
         {
-            int _last2 = nframes;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nframes;
+            for (i = 1; i <= __last2; i += 1)
             {
                 _SpiceLib.NAMFRM(thsfrm + (i - 1) * 32, 32, &oframe);
 
                 _SpiceLib.FRMCHG(&eframe, &oframe, &et, xform);
-                _SpiceLib.MXVG(xform, estate, Arg(&_i1, 6), Arg(&_i2, 6), cstate);
+                _SpiceLib.MXVG(xform, estate, Arg(&__i1, 6), Arg(&__i2, 6), cstate);
 
                 _SpiceLib.SPKPV(&handle, descr, &et, thsfrm + (i - 1) * 32, 32, state, &center);
 
-                _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                _TestUtil._CHCKSI_core(_text + 180464 /* "CENTER" */, 6, &center, _text + 1192 /* "=" */, 1, &ecentr, Arg(&_i1, 0), ok);
-                _TestUtil._CHCKAD_core(_text + 335280 /* "STATE" */, 5, state, _text + 3432 /* "~" */, 1, cstate, Arg(&_i1, 6), Arg(&_d1, 1E-13), ok);
+                _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
+                _TestUtil._CHCKSI_core(__text + 180464 /* "CENTER" */, 6, &center, __text + 1192 /* "=" */, 1, &ecentr, Arg(&__i1, 0), ok);
+                _TestUtil._CHCKAD_core(__text + 335280 /* "STATE" */, 5, state, __text + 3432 /* "~" */, 1, cstate, Arg(&__i1, 6), Arg(&__d1, 1E-13), ok);
             }
         }
 
@@ -240,8 +240,8 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&spkhan);
         _SpiceLib.CKUPF(&ckhan);
 
-        _TestUtil.KILFIL(_text + 348176 /* "test_spk.bsp" */, 12);
-        _TestUtil.KILFIL(_text + 363368 /* "test_ck.bc" */, 10);
+        _TestUtil.KILFIL(__text + 348176 /* "test_spk.bsp" */, 12);
+        _TestUtil.KILFIL(__text + 363368 /* "test_ck.bc" */, 10);
 
         _TestUtil.T_SUCCESS(ok);
         return;
@@ -251,14 +251,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKPVN_scoped(int* ok)
     {
         // F_SPKPVN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SPKPVN_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

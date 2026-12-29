@@ -33,12 +33,12 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PUTLMS()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(1840);
-        byte* savmsg = _state + 0;
-        Assign(savmsg, 1840, _text + 488 /* " " */, 1);
-        _state_PUTLMS = _state;
-        return _state;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(1840);
+        byte* savmsg = __state + 0;
+        Assign(savmsg, 1840, __text + 488 /* " " */, 1);
+        _state_PUTLMS = __state;
+        return __state;
     }
 
     // $Procedure PUTLMS ( Store Long Error Message )
@@ -201,12 +201,12 @@ public unsafe partial class SpiceLib
         // Initial values:
         //
 
-        byte* _state = _state_PUTLMS;
-        if (_state == null)
+        byte* __state = _state_PUTLMS;
+        if (__state == null)
         {
-            _state = _load_PUTLMS();
+            __state = _load_PUTLMS();
         }
-        byte* savmsg = _state + 0;
+        byte* savmsg = __state + 0;
 
         //
         // Executable Code:
@@ -219,12 +219,12 @@ public unsafe partial class SpiceLib
     // $Procedure GETLMS ( Get Long Error Message )
     public void GETLMS(byte* msg, int msg_len)
     {
-        byte* _state = _state_PUTLMS;
-        if (_state == null)
+        byte* __state = _state_PUTLMS;
+        if (__state == null)
         {
-            _state = _load_PUTLMS();
+            __state = _load_PUTLMS();
         }
-        byte* savmsg = _state + 0;
+        byte* savmsg = __state + 0;
 
         // $ Abstract
         //

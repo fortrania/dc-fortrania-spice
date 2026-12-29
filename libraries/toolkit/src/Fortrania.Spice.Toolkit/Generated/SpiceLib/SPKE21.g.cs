@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKE21()
     {
-        byte* _state = _stateMemory.Allocate(1536);
-        double* fc = (double*)(_state + 872);
+        byte* __state = _stateMemory.Allocate(1536);
+        double* fc = (double*)(__state + 872);
         fc[0] = 1.0;
-        _state_SPKE21 = _state;
-        return _state;
+        _state_SPKE21 = __state;
+        return __state;
     }
 
     // $Procedure SPKE21 ( S/P Kernel, evaluate, type 21 )
@@ -228,35 +228,35 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtrm = 25;
-        byte* _state = _state_SPKE21;
-        if (_state == null)
+        byte* __state = _state_SPKE21;
+        if (__state == null)
         {
-            _state = _load_SPKE21();
+            __state = _load_SPKE21();
         }
-        double* tl = (double*)(_state + 0);
-        double* g = (double*)(_state + 8);
-        double* refpos = (double*)(_state + 208);
-        double* refvel = (double*)(_state + 232);
-        double* dt = (double*)(_state + 256);
-        int* kqmax1 = (int*)(_state + 856);
-        int* kq = (int*)(_state + 860);
-        double* fc = (double*)(_state + 872);
-        double* sum = (double*)(_state + 1072);
-        double* delta = (double*)(_state + 1080);
-        double* tp = (double*)(_state + 1088);
-        double* wc = (double*)(_state + 1096);
-        double* w = (double*)(_state + 1288);
-        int* maxdim = (int*)(_state + 1504);
-        int* mq2 = (int*)(_state + 1508);
-        int* ks1 = (int*)(_state + 1512);
-        int* ks = (int*)(_state + 1516);
-        int* kqq = (int*)(_state + 1520);
-        int* i = (int*)(_state + 1524);
-        int* j = (int*)(_state + 1528);
-        int* jx = (int*)(_state + 1532);
-        int _i1 = 0;
+        double* tl = (double*)(__state + 0);
+        double* g = (double*)(__state + 8);
+        double* refpos = (double*)(__state + 208);
+        double* refvel = (double*)(__state + 232);
+        double* dt = (double*)(__state + 256);
+        int* kqmax1 = (int*)(__state + 856);
+        int* kq = (int*)(__state + 860);
+        double* fc = (double*)(__state + 872);
+        double* sum = (double*)(__state + 1072);
+        double* delta = (double*)(__state + 1080);
+        double* tp = (double*)(__state + 1088);
+        double* wc = (double*)(__state + 1096);
+        double* w = (double*)(__state + 1288);
+        int* maxdim = (int*)(__state + 1504);
+        int* mq2 = (int*)(__state + 1508);
+        int* ks1 = (int*)(__state + 1512);
+        int* ks = (int*)(__state + 1516);
+        int* kqq = (int*)(__state + 1520);
+        int* i = (int*)(__state + 1524);
+        int* j = (int*)(__state + 1528);
+        int* jx = (int*)(__state + 1532);
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int kqmax1_value = *kqmax1;
         double sum_value = *sum;
@@ -299,12 +299,12 @@ public unsafe partial class SpiceLib
 
         if (*maxdim > maxtrm)
         {
-            CHKIN(_text + 113488 /* "SPKE21" */, 6);
-            SETMSG(_text + 113496 /* "The input record has a maximum table dimension of #, while the maximum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 183);
-            ERRINT(_text + 992 /* "#" */, 1, maxdim);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, maxtrm));
-            SIGERR(_text + 113680 /* "SPICE(DIFFLINETOOLARGE)" */, 23);
-            CHKOUT(_text + 113488 /* "SPKE21" */, 6);
+            CHKIN(__text + 113488 /* "SPKE21" */, 6);
+            SETMSG(__text + 113496 /* "The input record has a maximum table dimension of #, while the maximum supported by this routine is #. It is possible that this problem is due to your SPICE Toolkit being out of date." */, 183);
+            ERRINT(__text + 992 /* "#" */, 1, maxdim);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, maxtrm));
+            SIGERR(__text + 113680 /* "SPICE(DIFFLINETOOLARGE)" */, 23);
+            CHKOUT(__text + 113488 /* "SPKE21" */, 6);
             *kqmax1 = kqmax1_value;
             *sum = sum_value;
             *delta = delta_value;
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
         // For our purposes, NTE is always 3.
         //
 
-        MOVED(&record[1], Arg(&_i1, 1), tl);
+        MOVED(&record[1], Arg(&__i1, 1), tl);
         MOVED(&record[2], maxdim, g);
 
         //
@@ -386,21 +386,21 @@ public unsafe partial class SpiceLib
         // difference line's reference epoch. We then change it from DELTA
         // by the components of the stepsize vector G.
         //
-        int _last2 = mq2_value;
-        for (j_value = 1; j_value <= _last2; j_value += 1)
+        int __last2 = mq2_value;
+        for (j_value = 1; j_value <= __last2; j_value += 1)
         {
             //
             // Make sure we're not about to attempt division by zero.
             //
             if (g[j_value - 1] == 0.0)
             {
-                CHKIN(_text + 113488 /* "SPKE21" */, 6);
-                SETMSG(_text + 113704 /* "A  value of zero was found at index # of the step size vector." */, 62);
+                CHKIN(__text + 113488 /* "SPKE21" */, 6);
+                SETMSG(__text + 113704 /* "A  value of zero was found at index # of the step size vector." */, 62);
                 *j = j_value;
-                ERRINT(_text + 992 /* "#" */, 1, j);
+                ERRINT(__text + 992 /* "#" */, 1, j);
                 j_value = *j;
-                SIGERR(_text + 113768 /* "SPICE(ZEROSTEP)" */, 15);
-                CHKOUT(_text + 113488 /* "SPKE21" */, 6);
+                SIGERR(__text + 113768 /* "SPICE(ZEROSTEP)" */, 15);
+                CHKOUT(__text + 113488 /* "SPKE21" */, 6);
                 *kqmax1 = kqmax1_value;
                 *sum = sum_value;
                 *delta = delta_value;
@@ -423,8 +423,8 @@ public unsafe partial class SpiceLib
         //
         // Collect KQMAX1 reciprocals.
         //
-        int _last3 = kqmax1_value;
-        for (j_value = 1; j_value <= _last3; j_value += 1)
+        int __last3 = kqmax1_value;
+        for (j_value = 1; j_value <= __last3; j_value += 1)
         {
             w[j_value - 1] = 1.0 / (double)j_value;
         }
@@ -442,8 +442,8 @@ public unsafe partial class SpiceLib
         {
             jx_value = jx_value + 1;
 
-            int _last4 = jx_value;
-            for (j_value = 1; j_value <= _last4; j_value += 1)
+            int __last4 = jx_value;
+            for (j_value = 1; j_value <= __last4; j_value += 1)
             {
                 w[j_value + ks_value - 1] = fc[j_value + 1 - 1] * w[j_value + ks1_value - 1] - wc[j_value - 1] * w[j_value + ks_value - 1];
             }
@@ -474,8 +474,8 @@ public unsafe partial class SpiceLib
         // going to be used in the velocity interpolation.
         // (Note, at this point, KS = 1, KS1 = 0.)
         //
-        int _last7 = jx_value;
-        for (j_value = 1; j_value <= _last7; j_value += 1)
+        int __last7 = jx_value;
+        for (j_value = 1; j_value <= __last7; j_value += 1)
         {
             w[j_value + ks_value - 1] = fc[j_value + 1 - 1] * w[j_value + ks1_value - 1] - wc[j_value - 1] * w[j_value + ks_value - 1];
         }

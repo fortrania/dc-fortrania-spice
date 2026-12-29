@@ -433,7 +433,7 @@ public unsafe partial class SpiceLib
         double ltsign = 0;
         double scale = 0;
         int col = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // Determine the sign of the light time correction.
@@ -452,7 +452,7 @@ public unsafe partial class SpiceLib
         // the lower left, first copy the input matrix
         // to the output matrix.
         //
-        MOVED(xform, Arg(&_i1, 36), corxfm);
+        MOVED(xform, Arg(&__i1, 36), corxfm);
 
         //
         // Adjust the rotation derivative block for

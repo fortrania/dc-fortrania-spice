@@ -33,8 +33,8 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INTSTR()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        byte* digits = _state + 0;
+        byte* __state = _stateMemory.Allocate(16);
+        byte* digits = __state + 0;
         *digits = (byte)'0';
         *(digits + 1) = (byte)'1';
         *(digits + 2) = (byte)'2';
@@ -45,8 +45,8 @@ public unsafe partial class SpiceLib
         *(digits + 7) = (byte)'7';
         *(digits + 8) = (byte)'8';
         *(digits + 9) = (byte)'9';
-        _state_INTSTR = _state;
-        return _state;
+        _state_INTSTR = __state;
+        return __state;
     }
 
     // $Procedure INTSTR  ( Integer to character string )
@@ -240,21 +240,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int @base = 10;
-        byte* _state = _state_INTSTR;
-        if (_state == null)
+        byte* __state = _state_INTSTR;
+        if (__state == null)
         {
-            _state = _load_INTSTR();
+            __state = _load_INTSTR();
         }
-        byte* digits = _state + 0;
-        byte* _locals = _region.Start + 380104;
+        byte* digits = __state + 0;
+        byte* __locals = _region.Start + 380104;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* tmpstr = _locals;
+        byte* tmpstr = __locals;
         int tmpnum = 0;
         int result = 0;
         int remndr = 0;
@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
         // Initialize the temporary character buffer used to store the
         // character string as it is generated to blanks.
         //
-        Assign(tmpstr, 80, _text + 488 /* " " */, 1);
+        Assign(tmpstr, 80, __text + 488 /* " " */, 1);
 
         //
         // We need to do different things for the cases where the number to
@@ -350,14 +350,14 @@ public unsafe partial class SpiceLib
     private void _INTSTR_scoped(int* number, byte* @string, int string_len)
     {
         // INTSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INTSTR_core(number, @string, string_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

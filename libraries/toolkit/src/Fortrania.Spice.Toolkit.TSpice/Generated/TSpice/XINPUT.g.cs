@@ -33,13 +33,13 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_XINPUT()
     {
-        byte* _state = _stateMemory.Allocate(280);
-        double* angles = (double*)(_state + 0);
-        int* axes = (int*)(_state + 264);
-        double* p231 = (double*)(_state + 48);
-        double* p312 = (double*)(_state + 120);
-        int* pass1 = (int*)(_state + 276);
-        double* offset = (double*)(_state + 24);
+        byte* __state = _stateMemory.Allocate(280);
+        double* angles = (double*)(__state + 0);
+        int* axes = (int*)(__state + 264);
+        double* p231 = (double*)(__state + 48);
+        double* p312 = (double*)(__state + 120);
+        int* pass1 = (int*)(__state + 276);
+        double* offset = (double*)(__state + 24);
         angles[0] = 30.0;
         angles[1] = -50.0;
         angles[2] = 85.0;
@@ -56,8 +56,8 @@ public unsafe partial class TSpiceMain
         offset[0] = 1000.0;
         offset[1] = -70000.0;
         offset[2] = 30000000000.0;
-        _state_XINPUT = _state;
-        return _state;
+        _state_XINPUT = __state;
+        return __state;
     }
 
     //
@@ -98,31 +98,31 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _state = _state_XINPUT;
-        if (_state == null)
+        byte* __state = _state_XINPUT;
+        if (__state == null)
         {
-            _state = _load_XINPUT();
+            __state = _load_XINPUT();
         }
-        double* angles = (double*)(_state + 0);
-        double* offset = (double*)(_state + 24);
-        double* p231 = (double*)(_state + 48);
-        double* p312 = (double*)(_state + 120);
-        double* r = (double*)(_state + 192);
-        int* axes = (int*)(_state + 264);
-        int* pass1 = (int*)(_state + 276);
-        byte* _locals = _region.Start + 1856;
+        double* angles = (double*)(__state + 0);
+        double* offset = (double*)(__state + 24);
+        double* p231 = (double*)(__state + 48);
+        double* p312 = (double*)(__state + 120);
+        double* r = (double*)(__state + 192);
+        int* axes = (int*)(__state + 264);
+        int* pass1 = (int*)(__state + 276);
+        byte* __locals = _region.Start + 1856;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[168];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[168];
+            __locals = __onStack;
         }
-        double* m1 = (double*)_locals;
-        double* m2 = (double*)(_locals + 72);
-        double* vtemp = (double*)(_locals + 144);
+        double* m1 = (double*)__locals;
+        double* m2 = (double*)(__locals + 72);
+        double* vtemp = (double*)(__locals + 144);
         int i = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int pass1_value = *pass1;
         if (pass1_value != 0)
@@ -131,7 +131,7 @@ public unsafe partial class TSpiceMain
             // Create the rotation matrix that we'll use to transform
             // all input vectors.
             //
-            _SpiceLib.EUL2M(Arg(&_d1, angles[2] * _SpiceLib.RPD()), Arg(&_d2, angles[1] * _SpiceLib.RPD()), Arg(&_d3, angles[0] * _SpiceLib.RPD()), &axes[2], &axes[1], &axes[0], r);
+            _SpiceLib.EUL2M(Arg(&__d1, angles[2] * _SpiceLib.RPD()), Arg(&__d2, angles[1] * _SpiceLib.RPD()), Arg(&__d3, angles[0] * _SpiceLib.RPD()), &axes[2], &axes[1], &axes[0], r);
 
             pass1_value = 0;
         }
@@ -174,14 +174,14 @@ public unsafe partial class TSpiceMain
     private void _XINPUT_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2, double* oview, double* octr1, double* oax1, double* octr2, double* oax2)
     {
         // XINPUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XINPUT_core(viewpt, centr1, semax1, centr2, semax2, oview, octr1, oax1, octr2, oax2);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

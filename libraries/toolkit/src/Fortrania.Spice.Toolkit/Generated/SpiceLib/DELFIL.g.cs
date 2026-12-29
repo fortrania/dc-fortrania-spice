@@ -168,7 +168,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
         int lunit = 0;
         int exists = 0;
@@ -183,18 +183,18 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 36360 /* "DELFIL" */, 6);
+            CHKIN(__text + 36360 /* "DELFIL" */, 6);
         }
 
         //
         // Check to see if the filename we got is blank. If it is, signal an
         // error and return.
         //
-        if (IsEqual(filnam, filnam_len, _text + 488 /* " " */, 1))
+        if (IsEqual(filnam, filnam_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 36368 /* "The file name is blank." */, 23);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+            SETMSG(__text + 36368 /* "The file name is blank." */, 23);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 36360 /* "DELFIL" */, 6);
             return;
         }
 
@@ -210,11 +210,11 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            SETMSG(_text + 36392 /* "INQUIRE statement failed for file '#'. IOSTAT = #." */, 50);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+            SETMSG(__text + 36392 /* "INQUIRE statement failed for file '#'. IOSTAT = #." */, 50);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            CHKOUT(__text + 36360 /* "DELFIL" */, 6);
             return;
         }
 
@@ -224,10 +224,10 @@ public unsafe partial class SpiceLib
         //
         if (!(exists != 0))
         {
-            SETMSG(_text + 36448 /* "The file '#' does not exist." */, 28);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            SIGERR(_text + 36480 /* "SPICE(NOSUCHFILE)" */, 17);
-            CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+            SETMSG(__text + 36448 /* "The file '#' does not exist." */, 28);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            SIGERR(__text + 36480 /* "SPICE(NOSUCHFILE)" */, 17);
+            CHKOUT(__text + 36360 /* "DELFIL" */, 6);
             return;
         }
 
@@ -238,10 +238,10 @@ public unsafe partial class SpiceLib
         //
         if (opened != 0)
         {
-            SETMSG(_text + 36504 /* "The file '#' is currently open and cannot be deleted." */, 53);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            SIGERR(_text + 36560 /* "SPICE(FILECURRENTLYOPEN)" */, 24);
-            CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+            SETMSG(__text + 36504 /* "The file '#' is currently open and cannot be deleted." */, 53);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            SIGERR(__text + 36560 /* "SPICE(FILECURRENTLYOPEN)" */, 24);
+            CHKOUT(__text + 36360 /* "DELFIL" */, 6);
             return;
         }
 
@@ -258,10 +258,10 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            SETMSG(_text + 36592 /* "Attempt to open the file '#' failed." */, 36);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-            CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+            SETMSG(__text + 36592 /* "Attempt to open the file '#' failed." */, 36);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+            CHKOUT(__text + 36360 /* "DELFIL" */, 6);
             return;
         }
 
@@ -275,14 +275,14 @@ public unsafe partial class SpiceLib
         if (iostat != 0)
         {
             _io.Require(_io.Close(ProgramUnits.DELFIL.Value, lunit));
-            SETMSG(_text + 36632 /* "Attempt to delete the file '#' failed." */, 38);
-            ERRCH(_text + 992 /* "#" */, 1, filnam, filnam_len);
-            SIGERR(_text + 36672 /* "SPICE(FILEDELETEFAILED)" */, 23);
-            CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+            SETMSG(__text + 36632 /* "Attempt to delete the file '#' failed." */, 38);
+            ERRCH(__text + 992 /* "#" */, 1, filnam, filnam_len);
+            SIGERR(__text + 36672 /* "SPICE(FILEDELETEFAILED)" */, 23);
+            CHKOUT(__text + 36360 /* "DELFIL" */, 6);
             return;
         }
 
-        CHKOUT(_text + 36360 /* "DELFIL" */, 6);
+        CHKOUT(__text + 36360 /* "DELFIL" */, 6);
         return;
     }
 }

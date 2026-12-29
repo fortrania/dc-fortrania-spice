@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2NUMB()
     {
-        byte* _state = _stateMemory.Allocate(112);
-        _state_M2NUMB = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(112);
+        _state_M2NUMB = __state;
+        return __state;
     }
 
     // $Procedure      M2NUMB ( Determine whether or not a word is a number )
@@ -175,18 +175,18 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2NUMB;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2NUMB;
+        if (__state == null)
         {
-            _state = _load_M2NUMB();
+            __state = _load_M2NUMB();
         }
-        int* length = (int*)(_state + 0);
-        int* start = (int*)(_state + 4);
-        int* end = (int*)(_state + 8);
-        double* x = (double*)(_state + 16);
-        byte* error = _state + 24;
-        int* pointr = (int*)(_state + 104);
+        int* length = (int*)(__state + 0);
+        int* start = (int*)(__state + 4);
+        int* end = (int*)(__state + 8);
+        double* x = (double*)(__state + 16);
+        byte* error = __state + 24;
+        int* pointr = (int*)(__state + 104);
         int m2numb = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int length_value = *length;
@@ -205,7 +205,7 @@ public unsafe partial class Support
         //
         if (length_value == 1)
         {
-            m2numb = Compare(_text + 4968 /* "0" */, 1, word, word_len) <= 0 && Compare(_text + 37296 /* "9" */, 1, word, word_len) >= 0 ? 1 : 0;
+            m2numb = Compare(__text + 4968 /* "0" */, 1, word, word_len) <= 0 && Compare(__text + 37296 /* "9" */, 1, word, word_len) >= 0 ? 1 : 0;
             *length = length_value;
             *start = start_value;
             *end = end_value;
@@ -223,7 +223,7 @@ public unsafe partial class Support
                 return m2numb != 0;
             }
 
-            if ((IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48688 /* "+E" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48696 /* "-E" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48704 /* "+D" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48712 /* "-D" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48720 /* "-e" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48728 /* "+e" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48736 /* "-d" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48744 /* "+d" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48752 /* ".E" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48760 /* ".D" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48768 /* ".e" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, _text + 48776 /* ".d" */, 2)))
+            if ((IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48688 /* "+E" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48696 /* "-E" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48704 /* "+D" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48712 /* "-D" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48720 /* "-e" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48728 /* "+e" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48736 /* "-d" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48744 /* "+d" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48752 /* ".E" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48760 /* ".D" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48768 /* ".e" */, 2)) || (IsEqual(word + start_value - 1, start_value + 1 - start_value + 1, __text + 48776 /* ".d" */, 2)))
             {
                 m2numb = 0;
                 *length = length_value;
@@ -235,7 +235,7 @@ public unsafe partial class Support
 
         if (length_value >= 3)
         {
-            if ((IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, _text + 48784 /* "+.E" */, 3)) || (IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, _text + 48792 /* "-.E" */, 3)) || (IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, _text + 48800 /* "+.D" */, 3)) || (IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, _text + 48808 /* "-.D" */, 3)))
+            if ((IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, __text + 48784 /* "+.E" */, 3)) || (IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, __text + 48792 /* "-.E" */, 3)) || (IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, __text + 48800 /* "+.D" */, 3)) || (IsEqual(word + start_value - 1, start_value + 2 - start_value + 1, __text + 48808 /* "-.D" */, 3)))
             {
                 m2numb = 0;
                 *length = length_value;
@@ -248,14 +248,14 @@ public unsafe partial class Support
         //
         // Ok.  Now just hit the word with NPARSD.
         //
-        Assign(error, 80, _text + 48 /* " " */, 1);
+        Assign(error, 80, __text + 48 /* " " */, 1);
 
         _SpiceLib.NPARSD(word, word_len, x, error, 80, pointr);
 
         //
         // Any errors indicate we don't have a number.
         //
-        if (!IsEqual(error, 80, _text + 48 /* " " */, 1))
+        if (!IsEqual(error, 80, __text + 48 /* " " */, 1))
         {
             m2numb = 0;
         }

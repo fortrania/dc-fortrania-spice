@@ -185,23 +185,23 @@ public unsafe partial class InspektMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int mxcrec = 1024;
         const int bsize = 12;
         const int lnsize = 132;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[3888];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[3888];
+            __locals = __onStack;
         }
-        byte* idword = _locals;
-        byte* ifname = _locals + 8;
-        byte* buffer = _locals + 68;
-        byte* style = _locals + 2444;
-        byte* line = _locals + 2576;
-        byte* crecrd = _locals + 2831;
-        byte* respns = _locals + 3855;
+        byte* idword = __locals;
+        byte* ifname = __locals + 8;
+        byte* buffer = __locals + 68;
+        byte* style = __locals + 2444;
+        byte* line = __locals + 2576;
+        byte* crecrd = __locals + 2831;
+        byte* respns = __locals + 3855;
         int daslun = 0;
         int fetch = 0;
         int i = 0;
@@ -217,7 +217,7 @@ public unsafe partial class InspektMain
         int didpmt = 0;
         int send = 0;
         int some = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
 
@@ -245,7 +245,7 @@ public unsafe partial class InspektMain
         //
         // There is currently nothing to output.
         //
-        Assign(line, 255, _text + 16 /* " " */, 1);
+        Assign(line, 255, __text + 16 /* " " */, 1);
         putat = 1;
         some = 0;
         send = 0;
@@ -255,19 +255,19 @@ public unsafe partial class InspektMain
         // hard space.
         //
         _Support.NSPMRG(style, 132);
-        _SpiceLib.SUFFIX(_text + 11768 /* "HARDSPACE" */, 9, Arg(&_i1, 1), style, 132);
-        _SpiceLib.SUFFIX(ToCharacter(@null), 1, Arg(&_i1, 1), style, 132);
+        _SpiceLib.SUFFIX(__text + 11768 /* "HARDSPACE" */, 9, Arg(&__i1, 1), style, 132);
+        _SpiceLib.SUFFIX(ToCharacter(@null), 1, Arg(&__i1, 1), style, 132);
 
         //
         // Finally, all comments go to the body section of the
         // page.
         //
-        _Support.PAGSCN(_text + 3984 /* "BODY" */, 4);
+        _Support.PAGSCN(__text + 3984 /* "BODY" */, 4);
 
-        int _last1 = ncomr;
-        for (nrec = 1; nrec <= _last1; nrec += 1)
+        int __last1 = ncomr;
+        for (nrec = 1; nrec <= __last1; nrec += 1)
         {
-            _SpiceLib.DASIOC(_text + 11784 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
+            _SpiceLib.DASIOC(__text + 11784 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
 
             if (_SpiceLib.FAILED())
             {
@@ -279,8 +279,8 @@ public unsafe partial class InspektMain
             fetch = Math.Min(mxcrec, toget);
             toget = toget - fetch;
 
-            int _last2 = fetch;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = fetch;
+            for (i = 1; i <= __last2; i += 1)
             {
                 //
                 // Lines in the comment area are delimited by the
@@ -289,16 +289,16 @@ public unsafe partial class InspektMain
                 //
                 if ((int)(crecrd + i - 1)[0] == @null)
                 {
-                    int _last3 = _SpiceLib.LTRIM(line, 255) - 1;
-                    for (j = 1; j <= _last3; j += 1)
+                    int __last3 = _SpiceLib.LTRIM(line, 255) - 1;
+                    for (j = 1; j <= __last3; j += 1)
                     {
                         *(line + j - 1) = *ToCharacter(@null);
                     }
 
-                    _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+                    _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
                     _Support.NICEBT_1(line, 255, style, 132, buffer, 132);
 
-                    Assign(line, 255, _text + 16 /* " " */, 1);
+                    Assign(line, 255, __text + 16 /* " " */, 1);
                     putat = 1;
                     some = 0;
                     send = 1;
@@ -309,16 +309,16 @@ public unsafe partial class InspektMain
                     // The line might fill up.  If it does we just have
                     // to shop out what we have.
                     //
-                    int _last4 = _SpiceLib.LTRIM(line, 255) - 1;
-                    for (j = 1; j <= _last4; j += 1)
+                    int __last4 = _SpiceLib.LTRIM(line, 255) - 1;
+                    for (j = 1; j <= __last4; j += 1)
                     {
                         *(line + j - 1) = *ToCharacter(@null);
                     }
 
-                    _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+                    _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
                     _Support.NICEBT_1(line, 255, style, 132, buffer, 132);
 
-                    Assign(line, 255, _text + 16 /* " " */, 1);
+                    Assign(line, 255, __text + 16 /* " " */, 1);
                     *line = *(crecrd + i - 1);
                     putat = 2;
                     some = 1;
@@ -341,12 +341,12 @@ public unsafe partial class InspektMain
                 {
                     if (_SpiceLib.CARDC(buffer, 132) == 0)
                     {
-                        Assign(buffer + 6 * 132, 132, _text + 16 /* " " */, 1);
-                        _SpiceLib.SCARDC(Arg(&_i1, 1), buffer, 132);
+                        Assign(buffer + 6 * 132, 132, __text + 16 /* " " */, 1);
+                        _SpiceLib.SCARDC(Arg(&__i1, 1), buffer, 132);
                     }
 
-                    int _last5 = _SpiceLib.CARDC(buffer, 132);
-                    for (j = 1; j <= _last5; j += 1)
+                    int __last5 = _SpiceLib.CARDC(buffer, 132);
+                    for (j = 1; j <= __last5; j += 1)
                     {
                         _Support.PAGPUT(buffer + (j + 5) * 132, 132);
                         _Support.PAGPMT(&didpmt, respns, 32);
@@ -356,7 +356,7 @@ public unsafe partial class InspektMain
                         // We give the user the chance to bail out of
                         // a dump of comments.
                         //
-                        if (didpmt != 0 && IsEqual(respns, 32, _text + 3376 /* "Q" */, 1))
+                        if (didpmt != 0 && IsEqual(respns, 32, __text + 3376 /* "Q" */, 1))
                         {
                             *quit = 1;
                             return;
@@ -376,8 +376,8 @@ public unsafe partial class InspektMain
             // We keep the spaces at the beginning of the line
             // as hard spaces.
             //
-            int _last6 = _SpiceLib.LTRIM(line, 255) - 1;
-            for (j = 1; j <= _last6; j += 1)
+            int __last6 = _SpiceLib.LTRIM(line, 255) - 1;
+            for (j = 1; j <= __last6; j += 1)
             {
                 *(line + j - 1) = *ToCharacter(@null);
             }
@@ -385,14 +385,14 @@ public unsafe partial class InspektMain
             //
             // Use NICEBT to format this line.
             //
-            _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
+            _SpiceLib.SSIZEC(Arg(&__i1, bsize), buffer, 132);
             _Support.NICEBT_1(line, 255, style, 132, buffer, 132);
 
             //
             // Now ship out the contents of BUFFER.
             //
-            int _last7 = _SpiceLib.CARDC(buffer, 132);
-            for (j = 1; j <= _last7; j += 1)
+            int __last7 = _SpiceLib.CARDC(buffer, 132);
+            for (j = 1; j <= __last7; j += 1)
             {
                 _Support.PAGPUT(buffer + (j + 5) * 132, 132);
                 _Support.PAGPMT(&didpmt, respns, 32);
@@ -402,7 +402,7 @@ public unsafe partial class InspektMain
                 // We give the user the chance to bail out of
                 // a dump of comments.
                 //
-                if (didpmt != 0 && IsEqual(respns, 32, _text + 3376 /* "Q" */, 1))
+                if (didpmt != 0 && IsEqual(respns, 32, __text + 3376 /* "Q" */, 1))
                 {
                     *quit = 1;
                     return;
@@ -417,14 +417,14 @@ public unsafe partial class InspektMain
     private void _NSPSHC_scoped(int* handle, int* quit)
     {
         // NSPSHC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPSHC_core(handle, quit);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -185,9 +185,9 @@ public unsafe partial class SpiceLib
         int mbase = 0;
         int loc = 0;
         int tree = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int type_value = *type;
         int p_value = *p;
@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
 
             if (segdsc[15] == p_value)
             {
-                DASUDI(handle, Arg(&_i1, mbase + lcwidx), Arg(&_i2, mbase + lcwidx), Arg(&_i3, cpsize));
+                DASUDI(handle, Arg(&__i1, mbase + lcwidx), Arg(&__i2, mbase + lcwidx), Arg(&__i3, cpsize));
             }
 
             if (p_value == segdsc[15])
@@ -237,7 +237,7 @@ public unsafe partial class SpiceLib
 
             if (segdsc[16] == p_value)
             {
-                DASUDI(handle, Arg(&_i1, mbase + ldwidx), Arg(&_i2, mbase + ldwidx), Arg(&_i3, dpsize));
+                DASUDI(handle, Arg(&__i1, mbase + ldwidx), Arg(&__i2, mbase + ldwidx), Arg(&__i3, dpsize));
             }
 
             if (p_value == segdsc[16])
@@ -256,7 +256,7 @@ public unsafe partial class SpiceLib
 
             if (segdsc[17] == p_value)
             {
-                DASUDI(handle, Arg(&_i1, mbase + liwidx), Arg(&_i2, mbase + liwidx), Arg(&_i3, ipsize));
+                DASUDI(handle, Arg(&__i1, mbase + liwidx), Arg(&__i2, mbase + liwidx), Arg(&__i3, ipsize));
             }
 
             if (p_value == segdsc[17])

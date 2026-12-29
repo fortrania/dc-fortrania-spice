@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZNRMLON()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 8);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 8);
         first[0] = 1;
-        _state_ZZNRMLON = _state;
-        return _state;
+        _state_ZZNRMLON = __state;
+        return __state;
     }
 
     // $Procedure ZZNRMLON ( Normalize longitude bounds )
@@ -221,16 +221,16 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_ZZNRMLON;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_ZZNRMLON;
+        if (__state == null)
         {
-            _state = _load_ZZNRMLON();
+            __state = _load_ZZNRMLON();
         }
-        double* pi2 = (double*)(_state + 0);
-        int* first = (int*)(_state + 8);
+        double* pi2 = (double*)(__state + 0);
+        int* first = (int*)(__state + 8);
         double delta = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double inmin_value = *inmin;
         double inmax_value = *inmax;
@@ -255,12 +255,12 @@ public unsafe partial class SpiceLib
         //
         if (tol_value < 0.0)
         {
-            CHKIN(_text + 230240 /* "ZZNRMLON" */, 8);
-            SETMSG(_text + 230256 /* "Tolerance must be non-negative but was #." */, 41);
-            ERRDP(_text + 992 /* "#" */, 1, tol);
+            CHKIN(__text + 230240 /* "ZZNRMLON" */, 8);
+            SETMSG(__text + 230256 /* "Tolerance must be non-negative but was #." */, 41);
+            ERRDP(__text + 992 /* "#" */, 1, tol);
             tol_value = *tol;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 230240 /* "ZZNRMLON" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 230240 /* "ZZNRMLON" */, 8);
             *outmin = outmin_value;
             *outmax = outmax_value;
             *pi2 = pi2_value;
@@ -274,15 +274,15 @@ public unsafe partial class SpiceLib
         //
         if ((inmin_value < -pi2_value - tol_value) || (inmin_value > pi2_value + tol_value))
         {
-            CHKIN(_text + 230240 /* "ZZNRMLON" */, 8);
-            SETMSG(_text + 230304 /* "Longitude lower bound INMIN = # (radians),  = # (deg). The minimum allowed value is  -2*pi - TOL = # (radians), = # (deg)." */, 122);
-            ERRDP(_text + 992 /* "#" */, 1, inmin);
+            CHKIN(__text + 230240 /* "ZZNRMLON" */, 8);
+            SETMSG(__text + 230304 /* "Longitude lower bound INMIN = # (radians),  = # (deg). The minimum allowed value is  -2*pi - TOL = # (radians), = # (deg)." */, 122);
+            ERRDP(__text + 992 /* "#" */, 1, inmin);
             inmin_value = *inmin;
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, inmin_value * DPR()));
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, -pi2_value - tol_value));
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, (-pi2_value - tol_value) * DPR()));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 230240 /* "ZZNRMLON" */, 8);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, inmin_value * DPR()));
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, -pi2_value - tol_value));
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, (-pi2_value - tol_value) * DPR()));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 230240 /* "ZZNRMLON" */, 8);
             *outmin = outmin_value;
             *outmax = outmax_value;
             *pi2 = pi2_value;
@@ -295,13 +295,13 @@ public unsafe partial class SpiceLib
         //
         if (inmin_value == inmax_value)
         {
-            CHKIN(_text + 230240 /* "ZZNRMLON" */, 8);
-            SETMSG(_text + 230432 /* "Longitude lower bound INMIN = # (radians),  = # (deg), is equal to upper bound." */, 79);
-            ERRDP(_text + 992 /* "#" */, 1, inmin);
+            CHKIN(__text + 230240 /* "ZZNRMLON" */, 8);
+            SETMSG(__text + 230432 /* "Longitude lower bound INMIN = # (radians),  = # (deg), is equal to upper bound." */, 79);
+            ERRDP(__text + 992 /* "#" */, 1, inmin);
             inmin_value = *inmin;
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, inmin_value * DPR()));
-            SIGERR(_text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
-            CHKOUT(_text + 230240 /* "ZZNRMLON" */, 8);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, inmin_value * DPR()));
+            SIGERR(__text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
+            CHKOUT(__text + 230240 /* "ZZNRMLON" */, 8);
             *outmin = outmin_value;
             *outmax = outmax_value;
             *pi2 = pi2_value;
@@ -320,15 +320,15 @@ public unsafe partial class SpiceLib
         //
         if ((inmax_value < -pi2_value - tol_value) || (inmax_value > pi2_value + tol_value))
         {
-            CHKIN(_text + 230240 /* "ZZNRMLON" */, 8);
-            SETMSG(_text + 230512 /* "Longitude upper bound INMAX = # (radians),  = # (deg). The minimum allowed value is  -2*pi - TOL = # (radians), = # (deg)." */, 122);
-            ERRDP(_text + 992 /* "#" */, 1, inmax);
+            CHKIN(__text + 230240 /* "ZZNRMLON" */, 8);
+            SETMSG(__text + 230512 /* "Longitude upper bound INMAX = # (radians),  = # (deg). The minimum allowed value is  -2*pi - TOL = # (radians), = # (deg)." */, 122);
+            ERRDP(__text + 992 /* "#" */, 1, inmax);
             inmax_value = *inmax;
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, inmax_value * DPR()));
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, -pi2_value - tol_value));
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, (-pi2_value - tol_value) * DPR()));
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 230240 /* "ZZNRMLON" */, 8);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, inmax_value * DPR()));
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, -pi2_value - tol_value));
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, (-pi2_value - tol_value) * DPR()));
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 230240 /* "ZZNRMLON" */, 8);
             *outmin = outmin_value;
             *outmax = outmax_value;
             *pi2 = pi2_value;
@@ -346,7 +346,7 @@ public unsafe partial class SpiceLib
         // less than TOL, the bounds are considered to be "out of
         // order."
         //
-        if (outmax_value <= TOUCHD(Arg(&_d1, outmin_value + tol_value)))
+        if (outmax_value <= TOUCHD(Arg(&__d1, outmin_value + tol_value)))
         {
             //
             // Shift one of the bounds by 2*pi, while keeping
@@ -357,7 +357,7 @@ public unsafe partial class SpiceLib
                 //
                 // OUTMAX is non-positive. Shift it to the right.
                 //
-                outmax_value = Math.Min(TOUCHD(Arg(&_d1, outmax_value + pi2_value)), pi2_value);
+                outmax_value = Math.Min(TOUCHD(Arg(&__d1, outmax_value + pi2_value)), pi2_value);
 
                 if (outmax_value < outmin_value)
                 {
@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
                     // If the bounds are still out of order, shift the lower
                     // bound left.
                     //
-                    outmin_value = Math.Max(TOUCHD(Arg(&_d1, outmin_value - pi2_value)), -pi2_value);
+                    outmin_value = Math.Max(TOUCHD(Arg(&__d1, outmin_value - pi2_value)), -pi2_value);
                 }
             }
             else
@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
                 //
                 // OUTMAX is > 0. Shift the lower bound left.
                 //
-                outmin_value = Math.Max(TOUCHD(Arg(&_d1, outmin_value - pi2_value)), -pi2_value);
+                outmin_value = Math.Max(TOUCHD(Arg(&__d1, outmin_value - pi2_value)), -pi2_value);
             }
         }
 
@@ -381,14 +381,14 @@ public unsafe partial class SpiceLib
         // If the bounds are too far apart, move them together. Note
         // that OUTMIN and OUTMAX are already set at this point.
         //
-        delta = TOUCHD(Arg(&_d1, outmax_value - outmin_value));
+        delta = TOUCHD(Arg(&__d1, outmax_value - outmin_value));
 
-        if (delta > TOUCHD(Arg(&_d1, pi2_value + tol_value)))
+        if (delta > TOUCHD(Arg(&__d1, pi2_value + tol_value)))
         {
             //
             // Shift the upper bound lower by 2*pi.
             //
-            outmax_value = TOUCHD(Arg(&_d1, outmax_value - pi2_value));
+            outmax_value = TOUCHD(Arg(&__d1, outmax_value - pi2_value));
         }
 
         //
@@ -399,16 +399,16 @@ public unsafe partial class SpiceLib
         //
         if (outmin_value == outmax_value)
         {
-            CHKIN(_text + 230240 /* "ZZNRMLON" */, 8);
-            SETMSG(_text + 230640 /* "After adjustment, input longitude lower bound INMIN = # (radians),  = # (deg), is equal to adjusted longitude upper bound. Input upper bound = # (radians),  = # (deg). When the input upper bound is less than the input lower bound, the difference must not be an integer multiple of 2*pi." */, 286);
-            ERRDP(_text + 992 /* "#" */, 1, inmin);
+            CHKIN(__text + 230240 /* "ZZNRMLON" */, 8);
+            SETMSG(__text + 230640 /* "After adjustment, input longitude lower bound INMIN = # (radians),  = # (deg), is equal to adjusted longitude upper bound. Input upper bound = # (radians),  = # (deg). When the input upper bound is less than the input lower bound, the difference must not be an integer multiple of 2*pi." */, 286);
+            ERRDP(__text + 992 /* "#" */, 1, inmin);
             inmin_value = *inmin;
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, inmin_value * DPR()));
-            ERRDP(_text + 992 /* "#" */, 1, inmax);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, inmin_value * DPR()));
+            ERRDP(__text + 992 /* "#" */, 1, inmax);
             inmax_value = *inmax;
-            ERRDP(_text + 992 /* "#" */, 1, Arg(&_d1, inmax_value * DPR()));
-            SIGERR(_text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
-            CHKOUT(_text + 230240 /* "ZZNRMLON" */, 8);
+            ERRDP(__text + 992 /* "#" */, 1, Arg(&__d1, inmax_value * DPR()));
+            SIGERR(__text + 43248 /* "SPICE(ZEROBOUNDSEXTENT)" */, 23);
+            CHKOUT(__text + 230240 /* "ZZNRMLON" */, 8);
             *outmin = outmin_value;
             *outmax = outmax_value;
             *pi2 = pi2_value;

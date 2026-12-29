@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_SUBSOL()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_T_SUBSOL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_T_SUBSOL = __state;
+        return __state;
     }
 
     // $Procedure      T_SUBSOL ( Sub-solar point )
@@ -464,25 +464,25 @@ public unsafe partial class TestUtil
         // Initial values
         //
 
-        byte* _text = _textBlock;
-        byte* _state = _state_T_SUBSOL;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_SUBSOL;
+        if (__state == null)
         {
-            _state = _load_T_SUBSOL();
+            __state = _load_T_SUBSOL();
         }
-        double* origin = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1632;
+        double* origin = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1632;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[128];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[128];
+            __locals = __onStack;
         }
-        byte* frname = _locals + 48;
+        byte* frname = __locals + 48;
         double alt = 0;
         double ettarg = 0;
         double lt = 0;
-        double* pos = (double*)_locals;
-        double* radii = (double*)(_locals + 24);
+        double* pos = (double*)__locals;
+        double* radii = (double*)(__locals + 24);
         double sunlt = 0;
         int frcode = 0;
         int nradii = 0;
@@ -499,7 +499,7 @@ public unsafe partial class TestUtil
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 196272 /* "T_SUBSOL" */, 8);
+            _SpiceLib.CHKIN(__text + 196272 /* "T_SUBSOL" */, 8);
         }
 
         //
@@ -509,10 +509,10 @@ public unsafe partial class TestUtil
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 55848 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
-            _SpiceLib.SIGERR(_text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 196272 /* "T_SUBSOL" */, 8);
+            _SpiceLib.SETMSG(__text + 55848 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, target, target_len);
+            _SpiceLib.SIGERR(__text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _SpiceLib.CHKOUT(__text + 196272 /* "T_SUBSOL" */, 8);
             return;
         }
 
@@ -520,17 +520,17 @@ public unsafe partial class TestUtil
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 56032 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, obsrvr, obsrvr_len);
-            _SpiceLib.SIGERR(_text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 196272 /* "T_SUBSOL" */, 8);
+            _SpiceLib.SETMSG(__text + 56032 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, obsrvr, obsrvr_len);
+            _SpiceLib.SIGERR(__text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
+            _SpiceLib.CHKOUT(__text + 196272 /* "T_SUBSOL" */, 8);
             return;
         }
 
         //
         // Get the radii of the target body from the kernel pool.
         //
-        _SpiceLib.BODVAR(&trgcde, _text + 6920 /* "RADII" */, 5, &nradii, radii);
+        _SpiceLib.BODVAR(&trgcde, __text + 6920 /* "RADII" */, 5, &nradii, radii);
 
         //
         // Find the name of the body-fixed frame associated with the
@@ -541,10 +541,10 @@ public unsafe partial class TestUtil
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 196288 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
-            _SpiceLib.SIGERR(_text + 56456 /* "SPICE(NOFRAME)" */, 14);
-            _SpiceLib.CHKOUT(_text + 196272 /* "T_SUBSOL" */, 8);
+            _SpiceLib.SETMSG(__text + 196288 /* "No body-fixed frame is associated with target body #; a frame kernel must be loaded to make this association.  Consult the FRAMES Required Reading for details." */, 159);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, target, target_len);
+            _SpiceLib.SIGERR(__text + 56456 /* "SPICE(NOFRAME)" */, 14);
+            _SpiceLib.CHKOUT(__text + 196272 /* "T_SUBSOL" */, 8);
             return;
         }
 
@@ -556,7 +556,7 @@ public unsafe partial class TestUtil
         // The correction is not needed when the target and observer
         // coincide.
         //
-        if (_SpiceLib.EQSTR(abcorr, abcorr_len, _text + 6960 /* "NONE" */, 4))
+        if (_SpiceLib.EQSTR(abcorr, abcorr_len, __text + 6960 /* "NONE" */, 4))
         {
             lt = 0.0;
             ettarg = *et;
@@ -565,7 +565,7 @@ public unsafe partial class TestUtil
         {
             if (obscde != trgcde)
             {
-                _SpiceLib.LTIME(et, &obscde, _text + 196448 /* "<-" */, 2, &trgcde, &ettarg, &lt);
+                _SpiceLib.LTIME(et, &obscde, __text + 196448 /* "<-" */, 2, &trgcde, &ettarg, &lt);
             }
             else
             {
@@ -586,19 +586,19 @@ public unsafe partial class TestUtil
         // target body, using aberration corrections specified by the input
         // argument ABCORR.
         //
-        _SpiceLib.SPKPOS(_text + 6968 /* "SUN" */, 3, &ettarg, frname, 80, abcorr, abcorr_len, target, target_len, pos, &sunlt);
+        _SpiceLib.SPKPOS(__text + 6968 /* "SUN" */, 3, &ettarg, frname, 80, abcorr, abcorr_len, target, target_len, pos, &sunlt);
 
         //
         // Find the sub-solar point using the specified geometric definition.
         //
-        if (_SpiceLib.EQSTR(method, method_len, _text + 196456 /* "Near point" */, 10))
+        if (_SpiceLib.EQSTR(method, method_len, __text + 196456 /* "Near point" */, 10))
         {
             //
             // Locate the nearest point to the sun on the target.
             //
             _SpiceLib.NEARPT(pos, &radii[0], &radii[1], &radii[2], spoint, &alt);
         }
-        else if (_SpiceLib.EQSTR(method, method_len, _text + 196472 /* "Intercept" */, 9))
+        else if (_SpiceLib.EQSTR(method, method_len, __text + 196472 /* "Intercept" */, 9))
         {
             _SpiceLib.SURFPT(origin, pos, &radii[0], &radii[1], &radii[2], spoint, &found);
 
@@ -609,22 +609,22 @@ public unsafe partial class TestUtil
             //
             if (!(found != 0))
             {
-                _SpiceLib.SETMSG(_text + 196488 /* "Call to SURFPT returned FOUND=FALSE even though vertex of ray is at target center. This indicates a bug. Please contact NAIF." */, 125);
-                _SpiceLib.SIGERR(_text + 27624 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 196272 /* "T_SUBSOL" */, 8);
+                _SpiceLib.SETMSG(__text + 196488 /* "Call to SURFPT returned FOUND=FALSE even though vertex of ray is at target center. This indicates a bug. Please contact NAIF." */, 125);
+                _SpiceLib.SIGERR(__text + 27624 /* "SPICE(BUG)" */, 10);
+                _SpiceLib.CHKOUT(__text + 196272 /* "T_SUBSOL" */, 8);
                 return;
             }
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 196616 /* "The computation method # was not recognized. Allowed values are \"Near point\" and \"Intercept.\"" */, 93);
-            _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, method, method_len);
-            _SpiceLib.SIGERR(_text + 196712 /* "SPICE(DUBIOUSMETHOD)" */, 20);
-            _SpiceLib.CHKOUT(_text + 196272 /* "T_SUBSOL" */, 8);
+            _SpiceLib.SETMSG(__text + 196616 /* "The computation method # was not recognized. Allowed values are \"Near point\" and \"Intercept.\"" */, 93);
+            _SpiceLib.ERRCH(__text + 240 /* "#" */, 1, method, method_len);
+            _SpiceLib.SIGERR(__text + 196712 /* "SPICE(DUBIOUSMETHOD)" */, 20);
+            _SpiceLib.CHKOUT(__text + 196272 /* "T_SUBSOL" */, 8);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 196272 /* "T_SUBSOL" */, 8);
+        _SpiceLib.CHKOUT(__text + 196272 /* "T_SUBSOL" */, 8);
         return;
     }
 
@@ -632,14 +632,14 @@ public unsafe partial class TestUtil
     private void _T_SUBSOL_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
         // T_SUBSOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SUBSOL_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

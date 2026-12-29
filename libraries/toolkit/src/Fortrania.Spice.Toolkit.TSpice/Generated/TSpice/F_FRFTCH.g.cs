@@ -33,15 +33,15 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_FRFTCH()
     {
-        byte* _state = _stateMemory.Allocate(76928);
-        int* nclass = (int*)(_state + 46904);
+        byte* __state = _stateMemory.Allocate(76928);
+        int* nclass = (int*)(__state + 46904);
         nclass[1] = 5;
         nclass[2] = 6;
         nclass[3] = 7;
         nclass[4] = 8;
         nclass[5] = 2;
-        _state_F_FRFTCH = _state;
-        return _state;
+        _state_F_FRFTCH = __state;
+        return __state;
     }
 
     // $Procedure      F_FRFTCH ( Family of tests for frame fetch APIs )
@@ -190,7 +190,7 @@ public unsafe partial class TSpiceMain
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ninert = 21;
         const int nninrt = 124;
         const int maxbfr = 146;
@@ -199,45 +199,45 @@ public unsafe partial class TSpiceMain
         const int inertl = 1;
         const int maxfrm = 145;
         const int bufsiz = 5000;
-        byte* _state = _state_F_FRFTCH;
-        if (_state == null)
+        byte* __state = _state_F_FRFTCH;
+        if (__state == null)
         {
-            _state = _load_F_FRFTCH();
+            __state = _load_F_FRFTCH();
         }
-        byte* frname = _state + 0;
-        byte* kvname = _state + 32;
-        byte* names = _state + 64;
-        byte* title = _state + 4704;
-        int* bign = (int*)(_state + 5104);
-        int* centrd = (int*)(_state + 5108);
-        int* clsidx = (int*)(_state + 5688);
-        int* ctrs = (int*)(_state + 5692);
-        int* frclss = (int*)(_state + 6272);
-        int* frclid = (int*)(_state + 6276);
-        int* frcode = (int*)(_state + 6280);
-        int* frcent = (int*)(_state + 6284);
-        int* frmid = (int*)(_state + 6288);
-        int* i = (int*)(_state + 6292);
-        int* idcdes = (int*)(_state + 6296);
-        int* idset = (int*)(_state + 6876);
-        int* idlist = (int*)(_state + 26900);
-        int* n = (int*)(_state + 46900);
-        int* nclass = (int*)(_state + 46904);
-        int* ncount = (int*)(_state + 46928);
-        int* types = (int*)(_state + 46932);
-        int* typids = (int*)(_state + 47512);
-        int* xidset = (int*)(_state + 48092);
-        int* bnmlst = (int*)(_state + 68116);
-        int* bnmpol = (int*)(_state + 68700);
-        byte* bnmnms = _state + 69312;
-        int* bnmidx = (int*)(_state + 73984);
-        int* bidlst = (int*)(_state + 74568);
-        int* bidpol = (int*)(_state + 75152);
-        int* bidids = (int*)(_state + 75760);
-        int* bididx = (int*)(_state + 76344);
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
+        byte* frname = __state + 0;
+        byte* kvname = __state + 32;
+        byte* names = __state + 64;
+        byte* title = __state + 4704;
+        int* bign = (int*)(__state + 5104);
+        int* centrd = (int*)(__state + 5108);
+        int* clsidx = (int*)(__state + 5688);
+        int* ctrs = (int*)(__state + 5692);
+        int* frclss = (int*)(__state + 6272);
+        int* frclid = (int*)(__state + 6276);
+        int* frcode = (int*)(__state + 6280);
+        int* frcent = (int*)(__state + 6284);
+        int* frmid = (int*)(__state + 6288);
+        int* i = (int*)(__state + 6292);
+        int* idcdes = (int*)(__state + 6296);
+        int* idset = (int*)(__state + 6876);
+        int* idlist = (int*)(__state + 26900);
+        int* n = (int*)(__state + 46900);
+        int* nclass = (int*)(__state + 46904);
+        int* ncount = (int*)(__state + 46928);
+        int* types = (int*)(__state + 46932);
+        int* typids = (int*)(__state + 47512);
+        int* xidset = (int*)(__state + 48092);
+        int* bnmlst = (int*)(__state + 68116);
+        int* bnmpol = (int*)(__state + 68700);
+        byte* bnmnms = __state + 69312;
+        int* bnmidx = (int*)(__state + 73984);
+        int* bidlst = (int*)(__state + 74568);
+        int* bidpol = (int*)(__state + 75152);
+        int* bidids = (int*)(__state + 75760);
+        int* bididx = (int*)(__state + 76344);
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -255,7 +255,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TOPEN(_text + 182760 /* "F_FRFTCH" */, 8);
+        _TestUtil.TOPEN(__text + 182760 /* "F_FRFTCH" */, 8);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -278,7 +278,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 182776 /* "BLTFRM test setup: get data for built-in frames." */, 48);
+        _TestUtil.TCASE(__text + 182776 /* "BLTFRM test setup: get data for built-in frames." */, 48);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -291,7 +291,7 @@ public unsafe partial class TSpiceMain
         ncount_value = ninert + nninrt;
 
         *ncount = ncount_value;
-        _SpiceLib.ZZFDAT(ncount, Arg(&_i1, maxbfr), names, 32, idcdes, ctrs, types, typids, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
+        _SpiceLib.ZZFDAT(ncount, Arg(&__i1, maxbfr), names, 32, idcdes, ctrs, types, typids, centrd, bnmlst, bnmpol, bnmnms, 32, bnmidx, bidlst, bidpol, bidids, bididx);
         ncount_value = *ncount;
 
         *clsidx = clsidx_value;
@@ -299,7 +299,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -310,13 +310,13 @@ public unsafe partial class TSpiceMain
         //
         // Initialize sets.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxblt), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxblt), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -324,13 +324,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxblt), xidset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxblt), xidset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -347,16 +347,16 @@ public unsafe partial class TSpiceMain
         //
         for (clsidx_value = 1; clsidx_value <= 6; clsidx_value += 1)
         {
-            Assign(title, 400, _text + 182832 /* "BLTFRM test: fetch class <class> built-in frames." */, 49);
+            Assign(title, 400, __text + 182832 /* "BLTFRM test: fetch class <class> built-in frames." */, 49);
             *clsidx = clsidx_value;
-            _SpiceLib.REPMI(title, 400, _text + 182888 /* "<class>" */, 7, clsidx, title, 400);
+            _SpiceLib.REPMI(title, 400, __text + 182888 /* "<class>" */, 7, clsidx, title, 400);
             clsidx_value = *clsidx;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -382,13 +382,13 @@ public unsafe partial class TSpiceMain
             //
             // Empty the sets.
             //
-            _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -396,13 +396,13 @@ public unsafe partial class TSpiceMain
             n_value = *n;
             ncount_value = *ncount;
 
-            _SpiceLib.SCARDI(Arg(&_i1, 0), xidset);
+            _SpiceLib.SCARDI(Arg(&__i1, 0), xidset);
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -415,8 +415,8 @@ public unsafe partial class TSpiceMain
             //
             n_value = 0;
 
-            int _last2 = ncount_value;
-            for (i_value = 1; i_value <= _last2; i_value += 1)
+            int __last2 = ncount_value;
+            for (i_value = 1; i_value <= __last2; i_value += 1)
             {
                 if (types[i_value - 1] == clsidx_value)
                 {
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
                     *i = i_value;
                     *n = n_value;
                     *ncount = ncount_value;
-                    _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                    _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                     ok_value = *ok;
                     clsidx_value = *clsidx;
                     frmid_value = *frmid;
@@ -439,14 +439,14 @@ public unsafe partial class TSpiceMain
             }
 
             *n = n_value;
-            _SpiceLib.VALIDI(Arg(&_i1, maxblt), n, xidset);
+            _SpiceLib.VALIDI(Arg(&__i1, maxblt), n, xidset);
             n_value = *n;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -481,7 +481,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKSI(_text + 182896 /* "Card(IDSET)" */, 11, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xidset)), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 182896 /* "Card(IDSET)" */, 11, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xidset)), Arg(&__i3, 0), ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -499,7 +499,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKAI(_text + 182912 /* "IDSET" */, 5, idset, _text + 1192 /* "=" */, 1, xidset, Arg(&_i1, _SpiceLib.CARDI(idset)), ok);
+                _TestUtil.CHCKAI(__text + 182912 /* "IDSET" */, 5, idset, __text + 1192 /* "=" */, 1, xidset, Arg(&__i1, _SpiceLib.CARDI(idset)), ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
         //      Check the ability of BLTFRM to fetch all IDs of built-in
         //      frames.
         //
-        Assign(title, 400, _text + 182920 /* "BLTFRM test: fetch IDs of all built-in frames." */, 46);
+        Assign(title, 400, __text + 182920 /* "BLTFRM test: fetch IDs of all built-in frames." */, 46);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -536,13 +536,13 @@ public unsafe partial class TSpiceMain
         //
         // Empty the sets.
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -550,13 +550,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), xidset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), xidset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -577,7 +577,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -586,14 +586,14 @@ public unsafe partial class TSpiceMain
         ncount_value = *ncount;
 
         *n = n_value;
-        _SpiceLib.VALIDI(Arg(&_i1, maxblt), n, xidset);
+        _SpiceLib.VALIDI(Arg(&__i1, maxblt), n, xidset);
         n_value = *n;
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -604,13 +604,13 @@ public unsafe partial class TSpiceMain
         //
         // Now fetch the inertial, built-in frames from BLTFRM.
         //
-        _SpiceLib.BLTFRM(Arg(&_i1, all), idset);
+        _SpiceLib.BLTFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -626,7 +626,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 182896 /* "Card(IDSET)" */, 11, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xidset)), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 182896 /* "Card(IDSET)" */, 11, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xidset)), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -644,7 +644,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKAI(_text + 182912 /* "IDSET" */, 5, idset, _text + 1192 /* "=" */, 1, xidset, Arg(&_i1, _SpiceLib.CARDI(idset)), ok);
+            _TestUtil.CHCKAI(__text + 182912 /* "IDSET" */, 5, idset, __text + 1192 /* "=" */, 1, xidset, Arg(&__i1, _SpiceLib.CARDI(idset)), ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -667,7 +667,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 182968 /* "BLTFRM: bad frame class." */, 24);
+        _TestUtil.TCASE(__text + 182968 /* "BLTFRM: bad frame class." */, 24);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -677,13 +677,13 @@ public unsafe partial class TSpiceMain
         //
         // Class 0:
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -691,13 +691,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.BLTFRM(Arg(&_i1, 0), idset);
+        _SpiceLib.BLTFRM(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -708,13 +708,13 @@ public unsafe partial class TSpiceMain
         //
         // Class -2:
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -722,13 +722,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.BLTFRM(Arg(&_i1, -2), idset);
+        _SpiceLib.BLTFRM(Arg(&__i1, -2), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -739,13 +739,13 @@ public unsafe partial class TSpiceMain
         //
         // Class 7:
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -753,13 +753,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.BLTFRM(Arg(&_i1, 7), idset);
+        _SpiceLib.BLTFRM(Arg(&__i1, 7), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -775,7 +775,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183024 /* "BLTFRM: output set too small." */, 29);
+        _TestUtil.TCASE(__text + 183024 /* "BLTFRM: output set too small." */, 29);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -785,13 +785,13 @@ public unsafe partial class TSpiceMain
         //
         // Set the frame ID set size to 3.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, 3), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -802,13 +802,13 @@ public unsafe partial class TSpiceMain
         //
         // Try to fetch the built-in inertial frames.
         //
-        _SpiceLib.BLTFRM(Arg(&_i1, inertl), idset);
+        _SpiceLib.BLTFRM(Arg(&__i1, inertl), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183056 /* "SPICE(SETTOOSMALL)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183056 /* "SPICE(SETTOOSMALL)" */, 18, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183080 /* "KPLFRM: setup: insert frame specs into pool." */, 44);
+        _TestUtil.TCASE(__text + 183080 /* "KPLFRM: setup: insert frame specs into pool." */, 44);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -847,19 +847,19 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last4 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -868,14 +868,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -883,14 +883,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -907,14 +907,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -926,16 +926,16 @@ public unsafe partial class TSpiceMain
                 // Create a frame name assignment and insert this
                 // into the pool.
                 //
-                Assign(kvname, 32, _text + 183192 /* "FRAME_<ID>_NAME" */, 15);
+                Assign(kvname, 32, __text + 183192 /* "FRAME_<ID>_NAME" */, 15);
                 *frmid = frmid_value;
-                _SpiceLib.REPMI(kvname, 32, _text + 183208 /* "<ID>" */, 4, frmid, kvname, 32);
+                _SpiceLib.REPMI(kvname, 32, __text + 183208 /* "<ID>" */, 4, frmid, kvname, 32);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -943,13 +943,13 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), frname, 32);
+                _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), frname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -960,14 +960,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert the frame class into the pool.
                 //
-                Assign(kvname, 32, _text + 183216 /* "FRAME_<name>_CLASS" */, 18);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183216 /* "FRAME_<name>_CLASS" */, 18);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -976,13 +976,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frclss = clsidx_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frclss);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frclss);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -994,14 +994,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame class ID into the pool. Make
                 // the class ID the negative of the ID.
                 //
-                Assign(kvname, 32, _text + 183240 /* "FRAME_<name>_CLASS_ID" */, 21);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183240 /* "FRAME_<name>_CLASS_ID" */, 21);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1010,13 +1010,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frclid = -frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frclid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frclid);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1028,14 +1028,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame center into the pool. Make
                 // the center 10x the ID.
                 //
-                Assign(kvname, 32, _text + 183264 /* "FRAME_<name>_CENTER" */, 19);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183264 /* "FRAME_<name>_CENTER" */, 19);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1044,13 +1044,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frcent = 10 * frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frcent);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frcent);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1069,16 +1069,16 @@ public unsafe partial class TSpiceMain
         //
         for (clsidx_value = 1; clsidx_value <= 6; clsidx_value += 1)
         {
-            Assign(title, 400, _text + 183288 /* "KPLFRM test: fetch class <class> kernel pool frames." */, 52);
+            Assign(title, 400, __text + 183288 /* "KPLFRM test: fetch class <class> kernel pool frames." */, 52);
             *clsidx = clsidx_value;
-            _SpiceLib.REPMI(title, 400, _text + 182888 /* "<class>" */, 7, clsidx, title, 400);
+            _SpiceLib.REPMI(title, 400, __text + 182888 /* "<class>" */, 7, clsidx, title, 400);
             clsidx_value = *clsidx;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1104,13 +1104,13 @@ public unsafe partial class TSpiceMain
             //
             // Initialize the sets.
             //
-            _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1118,13 +1118,13 @@ public unsafe partial class TSpiceMain
             n_value = *n;
             ncount_value = *ncount;
 
-            _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), xidset);
+            _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), xidset);
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1137,8 +1137,8 @@ public unsafe partial class TSpiceMain
             //
             n_value = 0;
 
-            int _last6 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last6; i_value += 1)
+            int __last6 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last6; i_value += 1)
             {
                 *frcode = (100000 * clsidx_value) + i_value;
 
@@ -1148,7 +1148,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1160,14 +1160,14 @@ public unsafe partial class TSpiceMain
             }
 
             *n = n_value;
-            _SpiceLib.VALIDI(Arg(&_i1, maxfrm), n, xidset);
+            _SpiceLib.VALIDI(Arg(&__i1, maxfrm), n, xidset);
             n_value = *n;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1187,7 +1187,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1203,7 +1203,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKSI(_text + 182896 /* "Card(IDSET)" */, 11, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xidset)), Arg(&_i3, 0), ok);
+            _TestUtil.CHCKSI(__text + 182896 /* "Card(IDSET)" */, 11, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xidset)), Arg(&__i3, 0), ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1221,7 +1221,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKAI(_text + 182912 /* "IDSET" */, 5, idset, _text + 1192 /* "=" */, 1, xidset, Arg(&_i1, _SpiceLib.CARDI(idset)), ok);
+                _TestUtil.CHCKAI(__text + 182912 /* "IDSET" */, 5, idset, __text + 1192 /* "=" */, 1, xidset, Arg(&__i1, _SpiceLib.CARDI(idset)), ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1243,7 +1243,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183344 /* "KPLFRM: fetch IDs of all loaded frames." */, 39);
+        _TestUtil.TCASE(__text + 183344 /* "KPLFRM: fetch IDs of all loaded frames." */, 39);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -1253,13 +1253,13 @@ public unsafe partial class TSpiceMain
         //
         // Empty the sets.
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1267,13 +1267,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.SCARDI(Arg(&_i1, 0), xidset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), xidset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1288,8 +1288,8 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last8 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last8; i_value += 1)
+            int __last8 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last8; i_value += 1)
             {
                 //
                 // Create an ID code for this frame.
@@ -1304,7 +1304,7 @@ public unsafe partial class TSpiceMain
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1317,14 +1317,14 @@ public unsafe partial class TSpiceMain
         }
 
         *n = n_value;
-        _SpiceLib.VALIDI(Arg(&_i1, maxfrm), n, xidset);
+        _SpiceLib.VALIDI(Arg(&__i1, maxfrm), n, xidset);
         n_value = *n;
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1335,13 +1335,13 @@ public unsafe partial class TSpiceMain
         //
         // Now fetch from KPLFRM the IDs of the kernel pool frames.
         //
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1357,7 +1357,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 182896 /* "Card(IDSET)" */, 11, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, _SpiceLib.CARDI(xidset)), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 182896 /* "Card(IDSET)" */, 11, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, _SpiceLib.CARDI(xidset)), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1375,7 +1375,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKAI(_text + 182912 /* "IDSET" */, 5, idset, _text + 1192 /* "=" */, 1, xidset, Arg(&_i1, _SpiceLib.CARDI(idset)), ok);
+            _TestUtil.CHCKAI(__text + 182912 /* "IDSET" */, 5, idset, __text + 1192 /* "=" */, 1, xidset, Arg(&__i1, _SpiceLib.CARDI(idset)), ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -1396,20 +1396,20 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183384 /* "KPLFRM: make sure no error is signaled on an attempt to fetch IDs of class 1 frames. The returned set should be empty." */, 118);
+        _TestUtil.TCASE(__text + 183384 /* "KPLFRM: make sure no error is signaled on an attempt to fetch IDs of class 1 frames. The returned set should be empty." */, 118);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1417,13 +1417,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, inertl), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, inertl), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1439,7 +1439,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 182896 /* "Card(IDSET)" */, 11, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 182896 /* "Card(IDSET)" */, 11, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1455,7 +1455,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183504 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> assignments are present." */, 108);
+        _TestUtil.TCASE(__text + 183504 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> assignments are present." */, 108);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -1468,7 +1468,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1484,19 +1484,19 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last10 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last10; i_value += 1)
+            int __last10 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last10; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1505,14 +1505,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1520,14 +1520,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1544,14 +1544,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1564,13 +1564,13 @@ public unsafe partial class TSpiceMain
         //
         // Fetch all of the frames. We shouldn't find any.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1578,13 +1578,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1597,7 +1597,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1613,7 +1613,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183632 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> and FRAME_<ID code>_NAME assignments are present." */, 133);
+        _TestUtil.TCASE(__text + 183632 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> and FRAME_<ID code>_NAME assignments are present." */, 133);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -1626,7 +1626,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1642,19 +1642,19 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last12 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last12; i_value += 1)
+            int __last12 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last12; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1663,14 +1663,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1678,14 +1678,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1702,14 +1702,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1721,16 +1721,16 @@ public unsafe partial class TSpiceMain
                 // Create a frame name assignment and insert this
                 // into the pool.
                 //
-                Assign(kvname, 32, _text + 183192 /* "FRAME_<ID>_NAME" */, 15);
+                Assign(kvname, 32, __text + 183192 /* "FRAME_<ID>_NAME" */, 15);
                 *frmid = frmid_value;
-                _SpiceLib.REPMI(kvname, 32, _text + 183208 /* "<ID>" */, 4, frmid, kvname, 32);
+                _SpiceLib.REPMI(kvname, 32, __text + 183208 /* "<ID>" */, 4, frmid, kvname, 32);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1738,13 +1738,13 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), frname, 32);
+                _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), frname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1757,13 +1757,13 @@ public unsafe partial class TSpiceMain
         //
         // Fetch all of the frames. We shouldn't find any.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1771,13 +1771,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1790,7 +1790,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1806,7 +1806,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183768 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> and FRAME_<name>_CLASS assignments are present." */, 131);
+        _TestUtil.TCASE(__text + 183768 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> and FRAME_<name>_CLASS assignments are present." */, 131);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -1819,7 +1819,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1835,19 +1835,19 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last14 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last14; i_value += 1)
+            int __last14 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last14; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1856,14 +1856,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1871,14 +1871,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1895,14 +1895,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1913,14 +1913,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert the frame class into the pool.
                 //
-                Assign(kvname, 32, _text + 183216 /* "FRAME_<name>_CLASS" */, 18);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183216 /* "FRAME_<name>_CLASS" */, 18);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1929,13 +1929,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frclss = clsidx_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frclss);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frclss);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -1948,13 +1948,13 @@ public unsafe partial class TSpiceMain
         //
         // Fetch all of the frames. We shouldn't find any.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1962,13 +1962,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1981,7 +1981,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -1997,7 +1997,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 183904 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> and FRAME_<ID code>_CLASS assignments are present." */, 134);
+        _TestUtil.TCASE(__text + 183904 /* "KPLFRM: make sure no error is signaled and no frames are found if only FRAME_<name> and FRAME_<ID code>_CLASS assignments are present." */, 134);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -2010,7 +2010,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2026,19 +2026,19 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last16 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last16; i_value += 1)
+            int __last16 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last16; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2047,14 +2047,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2062,14 +2062,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2086,14 +2086,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2104,16 +2104,16 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert the frame class into the pool.
                 //
-                Assign(kvname, 32, _text + 184040 /* "FRAME_<code>_CLASS" */, 18);
+                Assign(kvname, 32, __text + 184040 /* "FRAME_<code>_CLASS" */, 18);
                 *frmid = frmid_value;
-                _SpiceLib.REPMI(kvname, 32, _text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
+                _SpiceLib.REPMI(kvname, 32, __text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2122,13 +2122,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frclss = clsidx_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frclss);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frclss);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2141,13 +2141,13 @@ public unsafe partial class TSpiceMain
         //
         // Fetch all of the frames. We shouldn't find any.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2155,13 +2155,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2174,7 +2174,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2190,7 +2190,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 184072 /* "KPLFRM: make sure no error is signaled and no frames are found if FRAME_<name> and FRAME_<ID code>_NAME assignments are present and the frame names don't match." */, 160);
+        _TestUtil.TCASE(__text + 184072 /* "KPLFRM: make sure no error is signaled and no frames are found if FRAME_<name> and FRAME_<ID code>_NAME assignments are present and the frame names don't match." */, 160);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -2203,7 +2203,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2219,19 +2219,19 @@ public unsafe partial class TSpiceMain
 
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last18 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last18; i_value += 1)
+            int __last18 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last18; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2240,14 +2240,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2255,14 +2255,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2279,14 +2279,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2297,16 +2297,16 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert a non-matching frame name into the pool.
                 //
-                Assign(kvname, 32, _text + 184240 /* "FRAME_<code>_NAME" */, 17);
+                Assign(kvname, 32, __text + 184240 /* "FRAME_<code>_NAME" */, 17);
                 *frmid = frmid_value;
-                _SpiceLib.REPMI(kvname, 32, _text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
+                _SpiceLib.REPMI(kvname, 32, __text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2314,13 +2314,13 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 131952 /* "XXX" */, 3);
+                _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), __text + 131952 /* "XXX" */, 3);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2333,13 +2333,13 @@ public unsafe partial class TSpiceMain
         //
         // Fetch all of the frames. We shouldn't find any.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, maxfrm), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, maxfrm), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2347,13 +2347,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2366,7 +2366,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&_i1, _SpiceLib.CARDI(idset)), _text + 1192 /* "=" */, 1, Arg(&_i2, 0), Arg(&_i3, 0), ok);
+        _TestUtil.CHCKSI(__text + 183616 /* "CARDI(IDSET)" */, 12, Arg(&__i1, _SpiceLib.CARDI(idset)), __text + 1192 /* "=" */, 1, Arg(&__i2, 0), Arg(&__i3, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2383,20 +2383,20 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 184264 /* "Check frame buffer handling for large frame counts." */, 51);
+        _TestUtil.TCASE(__text + 184264 /* "Check frame buffer handling for large frame counts." */, 51);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.SSIZEI(Arg(&_i1, bufsiz), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, bufsiz), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2410,7 +2410,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2425,21 +2425,21 @@ public unsafe partial class TSpiceMain
         //
         *bign = bufsiz;
 
-        int _last19 = *bign;
-        for (i_value = 1; i_value <= _last19; i_value += 1)
+        int __last19 = *bign;
+        for (i_value = 1; i_value <= __last19; i_value += 1)
         {
             clsidx_value = i_value % 3 + 1;
 
-            Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+            Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
             *clsidx = clsidx_value;
-            _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+            _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
             clsidx_value = *clsidx;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2448,14 +2448,14 @@ public unsafe partial class TSpiceMain
             ncount_value = *ncount;
 
             *i = i_value;
-            _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+            _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
             i_value = *i;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2463,14 +2463,14 @@ public unsafe partial class TSpiceMain
             n_value = *n;
             ncount_value = *ncount;
 
-            Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-            _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+            Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+            _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2487,14 +2487,14 @@ public unsafe partial class TSpiceMain
             // Insert the frame ID assignment into the pool.
             //
             *frmid = frmid_value;
-            _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+            _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
             frmid_value = *frmid;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2511,16 +2511,16 @@ public unsafe partial class TSpiceMain
             // Insert the assignment of the frame name into
             // the kernel pool.
             //
-            Assign(kvname, 32, _text + 184240 /* "FRAME_<code>_NAME" */, 17);
+            Assign(kvname, 32, __text + 184240 /* "FRAME_<code>_NAME" */, 17);
             *frmid = frmid_value;
-            _SpiceLib.REPMI(kvname, 32, _text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
+            _SpiceLib.REPMI(kvname, 32, __text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
             frmid_value = *frmid;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2528,13 +2528,13 @@ public unsafe partial class TSpiceMain
             n_value = *n;
             ncount_value = *ncount;
 
-            _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), frname, 32);
+            _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), frname, 32);
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2545,16 +2545,16 @@ public unsafe partial class TSpiceMain
             //
             // Insert the frame's class into the pool.
             //
-            Assign(kvname, 32, _text + 184040 /* "FRAME_<code>_CLASS" */, 18);
+            Assign(kvname, 32, __text + 184040 /* "FRAME_<code>_CLASS" */, 18);
             *frmid = frmid_value;
-            _SpiceLib.REPMI(kvname, 32, _text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
+            _SpiceLib.REPMI(kvname, 32, __text + 184064 /* "<code>" */, 6, frmid, kvname, 32);
             frmid_value = *frmid;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2563,14 +2563,14 @@ public unsafe partial class TSpiceMain
             ncount_value = *ncount;
 
             *clsidx = clsidx_value;
-            _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), clsidx);
+            _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), clsidx);
             clsidx_value = *clsidx;
             *clsidx = clsidx_value;
             *frmid = frmid_value;
             *i = i_value;
             *n = n_value;
             *ncount = ncount_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
             clsidx_value = *clsidx;
             frmid_value = *frmid;
@@ -2582,13 +2582,13 @@ public unsafe partial class TSpiceMain
         //
         // Now fetch the frame names.
         //
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2603,7 +2603,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKSI(_text + 184320 /* "IDSET card" */, 10, i, _text + 1192 /* "=" */, 1, bign, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(__text + 184320 /* "IDSET card" */, 10, i, __text + 1192 /* "=" */, 1, bign, Arg(&__i1, 0), ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2620,7 +2620,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2637,7 +2637,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKAI(_text + 182912 /* "IDSET" */, 5, &idset[6], _text + 1192 /* "=" */, 1, idlist, bign, ok);
+        _TestUtil.CHCKAI(__text + 182912 /* "IDSET" */, 5, &idset[6], __text + 1192 /* "=" */, 1, idlist, bign, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2651,7 +2651,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2667,7 +2667,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 184336 /* "Setup: restore frame specs." */, 27);
+        _TestUtil.TCASE(__text + 184336 /* "Setup: restore frame specs." */, 27);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -2679,19 +2679,19 @@ public unsafe partial class TSpiceMain
         //
         for (clsidx_value = 2; clsidx_value <= 6; clsidx_value += 1)
         {
-            int _last21 = nclass[clsidx_value - 1];
-            for (i_value = 1; i_value <= _last21; i_value += 1)
+            int __last21 = nclass[clsidx_value - 1];
+            for (i_value = 1; i_value <= __last21; i_value += 1)
             {
-                Assign(frname, 32, _text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
+                Assign(frname, 32, __text + 183128 /* "FRCLASS_<class>_FRAME_<n>" */, 25);
                 *clsidx = clsidx_value;
-                _SpiceLib.REPMI(frname, 32, _text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 182888 /* "<class>" */, 7, clsidx, frname, 32);
                 clsidx_value = *clsidx;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2700,14 +2700,14 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *i = i_value;
-                _SpiceLib.REPMI(frname, 32, _text + 183160 /* "<n>" */, 3, i, frname, 32);
+                _SpiceLib.REPMI(frname, 32, __text + 183160 /* "<n>" */, 3, i, frname, 32);
                 i_value = *i;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2715,14 +2715,14 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                Assign(kvname, 32, _text + 183168 /* "FRAME_<name>" */, 12);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183168 /* "FRAME_<name>" */, 12);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2739,14 +2739,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame ID assignment into the pool.
                 //
                 *frmid = frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frmid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frmid);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2758,16 +2758,16 @@ public unsafe partial class TSpiceMain
                 // Create a frame name assignment and insert this
                 // into the pool.
                 //
-                Assign(kvname, 32, _text + 183192 /* "FRAME_<ID>_NAME" */, 15);
+                Assign(kvname, 32, __text + 183192 /* "FRAME_<ID>_NAME" */, 15);
                 *frmid = frmid_value;
-                _SpiceLib.REPMI(kvname, 32, _text + 183208 /* "<ID>" */, 4, frmid, kvname, 32);
+                _SpiceLib.REPMI(kvname, 32, __text + 183208 /* "<ID>" */, 4, frmid, kvname, 32);
                 frmid_value = *frmid;
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2775,13 +2775,13 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 ncount_value = *ncount;
 
-                _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), frname, 32);
+                _SpiceLib.PCPOOL(kvname, 32, Arg(&__i1, 1), frname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2792,14 +2792,14 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert the frame class into the pool.
                 //
-                Assign(kvname, 32, _text + 183216 /* "FRAME_<name>_CLASS" */, 18);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183216 /* "FRAME_<name>_CLASS" */, 18);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2808,13 +2808,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frclss = clsidx_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frclss);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frclss);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2826,14 +2826,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame class ID into the pool. Make
                 // the class ID the negative of the ID.
                 //
-                Assign(kvname, 32, _text + 183240 /* "FRAME_<name>_CLASS_ID" */, 21);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183240 /* "FRAME_<name>_CLASS_ID" */, 21);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2842,13 +2842,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frclid = -frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frclid);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frclid);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2860,14 +2860,14 @@ public unsafe partial class TSpiceMain
                 // Insert the frame center into the pool. Make
                 // the center 10x the ID.
                 //
-                Assign(kvname, 32, _text + 183264 /* "FRAME_<name>_CENTER" */, 19);
-                _SpiceLib.REPMC(kvname, 32, _text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
+                Assign(kvname, 32, __text + 183264 /* "FRAME_<name>_CENTER" */, 19);
+                _SpiceLib.REPMC(kvname, 32, __text + 183184 /* "<name>" */, 6, frname, 32, kvname, 32);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2876,13 +2876,13 @@ public unsafe partial class TSpiceMain
                 ncount_value = *ncount;
 
                 *frcent = 10 * frmid_value;
-                _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), frcent);
+                _SpiceLib.PIPOOL(kvname, 32, Arg(&__i1, 1), frcent);
                 *clsidx = clsidx_value;
                 *frmid = frmid_value;
                 *i = i_value;
                 *n = n_value;
                 *ncount = ncount_value;
-                _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+                _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 ok_value = *ok;
                 clsidx_value = *clsidx;
                 frmid_value = *frmid;
@@ -2903,7 +2903,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 184368 /* "KPLFRM: bad frame class." */, 24);
+        _TestUtil.TCASE(__text + 184368 /* "KPLFRM: bad frame class." */, 24);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -2913,13 +2913,13 @@ public unsafe partial class TSpiceMain
         //
         // Class 0:
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2927,13 +2927,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, 0), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2944,13 +2944,13 @@ public unsafe partial class TSpiceMain
         //
         // Class -2:
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2958,13 +2958,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, -2), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, -2), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2975,13 +2975,13 @@ public unsafe partial class TSpiceMain
         //
         // Class 7:
         //
-        _SpiceLib.SCARDI(Arg(&_i1, 0), idset);
+        _SpiceLib.SCARDI(Arg(&__i1, 0), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -2989,13 +2989,13 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         ncount_value = *ncount;
 
-        _SpiceLib.KPLFRM(Arg(&_i1, 7), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, 7), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183000 /* "SPICE(BADFRAMECLASS)" */, 20, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -3011,7 +3011,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.TCASE(_text + 184400 /* "KPLFRM: output set too small." */, 29);
+        _TestUtil.TCASE(__text + 184400 /* "KPLFRM: output set too small." */, 29);
         clsidx_value = *clsidx;
         frmid_value = *frmid;
         i_value = *i;
@@ -3021,13 +3021,13 @@ public unsafe partial class TSpiceMain
         //
         // Set the frame ID set size to 3.
         //
-        _SpiceLib.SSIZEI(Arg(&_i1, 3), idset);
+        _SpiceLib.SSIZEI(Arg(&__i1, 3), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;
@@ -3038,13 +3038,13 @@ public unsafe partial class TSpiceMain
         //
         // Try to fetch all kernel pool frames.
         //
-        _SpiceLib.KPLFRM(Arg(&_i1, all), idset);
+        _SpiceLib.KPLFRM(Arg(&__i1, all), idset);
         *clsidx = clsidx_value;
         *frmid = frmid_value;
         *i = i_value;
         *n = n_value;
         *ncount = ncount_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 183056 /* "SPICE(SETTOOSMALL)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 183056 /* "SPICE(SETTOOSMALL)" */, 18, ok);
         ok_value = *ok;
         clsidx_value = *clsidx;
         frmid_value = *frmid;

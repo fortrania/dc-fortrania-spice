@@ -359,7 +359,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
 
         //
@@ -371,14 +371,14 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 146368 /* "TXTOPN" */, 6);
+            CHKIN(__text + 146368 /* "TXTOPN" */, 6);
         }
 
-        if (IsEqual(fname, fname_len, _text + 488 /* " " */, 1))
+        if (IsEqual(fname, fname_len, __text + 488 /* " " */, 1))
         {
-            SETMSG(_text + 146376 /* "A blank string is unacceptable as a file name" */, 45);
-            SIGERR(_text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
-            CHKOUT(_text + 146368 /* "TXTOPN" */, 6);
+            SETMSG(__text + 146376 /* "A blank string is unacceptable as a file name" */, 45);
+            SIGERR(__text + 28856 /* "SPICE(BLANKFILENAME)" */, 20);
+            CHKOUT(__text + 146368 /* "TXTOPN" */, 6);
             return;
         }
 
@@ -388,15 +388,15 @@ public unsafe partial class SpiceLib
 
         if (iostat != 0)
         {
-            SETMSG(_text + 146424 /* "Could not open file #. IOSTAT was #. " */, 37);
-            ERRCH(_text + 992 /* "#" */, 1, fname, fname_len);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-            CHKOUT(_text + 146368 /* "TXTOPN" */, 6);
+            SETMSG(__text + 146424 /* "Could not open file #. IOSTAT was #. " */, 37);
+            ERRCH(__text + 992 /* "#" */, 1, fname, fname_len);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+            CHKOUT(__text + 146368 /* "TXTOPN" */, 6);
             return;
         }
 
-        CHKOUT(_text + 146368 /* "TXTOPN" */, 6);
+        CHKOUT(__text + 146368 /* "TXTOPN" */, 6);
         return;
     }
 }

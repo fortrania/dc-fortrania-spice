@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRYTPDT()
     {
-        byte* _state = _stateMemory.Allocate(848);
-        double* z = (double*)(_state + 808);
+        byte* __state = _stateMemory.Allocate(848);
+        double* z = (double*)(__state + 808);
         z[2] = 1.0;
-        _state_F_ZZRYTPDT = _state;
-        return _state;
+        _state_F_ZZRYTPDT = __state;
+        return __state;
     }
 
     // $Procedure F_ZZRYTPDT ( ZZRYTPDT tests )
@@ -159,75 +159,75 @@ public unsafe partial class TSpiceMain
         // Saved variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double vtight = 1E-14;
         const double tight = 1E-11;
-        byte* _state = _state_F_ZZRYTPDT;
-        if (_state == null)
+        byte* __state = _state_F_ZZRYTPDT;
+        if (__state == null)
         {
-            _state = _load_F_ZZRYTPDT();
+            __state = _load_F_ZZRYTPDT();
         }
-        double* a = (double*)(_state + 0);
-        double* alt = (double*)(_state + 8);
-        double* angle = (double*)(_state + 16);
-        double* apex = (double*)(_state + 24);
-        double* b = (double*)(_state + 48);
-        double* bounds = (double*)(_state + 56);
-        double* colat = (double*)(_state + 104);
-        double* @const = (double*)(_state + 112);
-        double* corpar = (double*)(_state + 120);
-        double* emax = (double*)(_state + 200);
-        double* emin = (double*)(_state + 208);
-        double* endpt1 = (double*)(_state + 216);
-        double* endpt2 = (double*)(_state + 240);
-        double* f = (double*)(_state + 264);
-        double* h = (double*)(_state + 272);
-        double* h2 = (double*)(_state + 280);
-        double* lat = (double*)(_state + 288);
-        double* lon = (double*)(_state + 296);
-        double* margin = (double*)(_state + 304);
-        double* maxalt = (double*)(_state + 312);
-        double* maxd = (double*)(_state + 320);
-        double* minalt = (double*)(_state + 328);
-        double* negdir = (double*)(_state + 336);
-        double* offset = (double*)(_state + 360);
-        double* origin = (double*)(_state + 384);
-        double* p = (double*)(_state + 408);
-        double* pmax = (double*)(_state + 432);
-        double* pmin = (double*)(_state + 440);
-        double* raydir = (double*)(_state + 448);
-        double* re = (double*)(_state + 472);
-        double* rp = (double*)(_state + 480);
-        double* s = (double*)(_state + 488);
-        double* target = (double*)(_state + 496);
-        double* targt2 = (double*)(_state + 520);
-        double* tol = (double*)(_state + 544);
-        double* udir = (double*)(_state + 552);
-        double* uplnml = (double*)(_state + 576);
-        double* veast = (double*)(_state + 600);
-        double* vertex = (double*)(_state + 624);
-        double* vwest = (double*)(_state + 648);
-        double* xincpt = (double*)(_state + 672);
-        double* xpt = (double*)(_state + 680);
-        double* xpt1 = (double*)(_state + 704);
-        double* xpt2 = (double*)(_state + 728);
-        double* xxpt = (double*)(_state + 752);
-        double* xyx = (double*)(_state + 776);
-        double* yincpt = (double*)(_state + 800);
-        double* z = (double*)(_state + 808);
-        int* nxpts = (int*)(_state + 832);
-        int* xnxpts = (int*)(_state + 836);
-        int* found = (int*)(_state + 840);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double* a = (double*)(__state + 0);
+        double* alt = (double*)(__state + 8);
+        double* angle = (double*)(__state + 16);
+        double* apex = (double*)(__state + 24);
+        double* b = (double*)(__state + 48);
+        double* bounds = (double*)(__state + 56);
+        double* colat = (double*)(__state + 104);
+        double* @const = (double*)(__state + 112);
+        double* corpar = (double*)(__state + 120);
+        double* emax = (double*)(__state + 200);
+        double* emin = (double*)(__state + 208);
+        double* endpt1 = (double*)(__state + 216);
+        double* endpt2 = (double*)(__state + 240);
+        double* f = (double*)(__state + 264);
+        double* h = (double*)(__state + 272);
+        double* h2 = (double*)(__state + 280);
+        double* lat = (double*)(__state + 288);
+        double* lon = (double*)(__state + 296);
+        double* margin = (double*)(__state + 304);
+        double* maxalt = (double*)(__state + 312);
+        double* maxd = (double*)(__state + 320);
+        double* minalt = (double*)(__state + 328);
+        double* negdir = (double*)(__state + 336);
+        double* offset = (double*)(__state + 360);
+        double* origin = (double*)(__state + 384);
+        double* p = (double*)(__state + 408);
+        double* pmax = (double*)(__state + 432);
+        double* pmin = (double*)(__state + 440);
+        double* raydir = (double*)(__state + 448);
+        double* re = (double*)(__state + 472);
+        double* rp = (double*)(__state + 480);
+        double* s = (double*)(__state + 488);
+        double* target = (double*)(__state + 496);
+        double* targt2 = (double*)(__state + 520);
+        double* tol = (double*)(__state + 544);
+        double* udir = (double*)(__state + 552);
+        double* uplnml = (double*)(__state + 576);
+        double* veast = (double*)(__state + 600);
+        double* vertex = (double*)(__state + 624);
+        double* vwest = (double*)(__state + 648);
+        double* xincpt = (double*)(__state + 672);
+        double* xpt = (double*)(__state + 680);
+        double* xpt1 = (double*)(__state + 704);
+        double* xpt2 = (double*)(__state + 728);
+        double* xxpt = (double*)(__state + 752);
+        double* xyx = (double*)(__state + 776);
+        double* yincpt = (double*)(__state + 800);
+        double* z = (double*)(__state + 808);
+        int* nxpts = (int*)(__state + 832);
+        int* xnxpts = (int*)(__state + 836);
+        int* found = (int*)(__state + 840);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 579424 /* "F_ZZRYTPDT" */, 10);
+        _TestUtil.TOPEN(__text + 579424 /* "F_ZZRYTPDT" */, 10);
 
         // ***********************************************************************
         //
@@ -238,7 +238,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 533760 /* "Error: negative margin." */, 23);
+        _TestUtil.TCASE(__text + 533760 /* "Error: negative margin." */, 23);
 
         *re = 3000.0;
         *f = 0.1;
@@ -255,44 +255,44 @@ public unsafe partial class TSpiceMain
         corpar[0] = *re;
         corpar[1] = *f;
 
-        _SpiceLib.VPACK(Arg(&_d1, 3010.0), Arg(&_d2, 3020.0), Arg(&_d3, 2800.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 3010.0), Arg(&__d2, 3020.0), Arg(&__d3, 2800.0), vertex);
 
         *margin = -1E-06;
 
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579440 /* "Error: zero direction vector." */, 29);
+        _TestUtil.TCASE(__text + 579440 /* "Error: zero direction vector." */, 29);
 
         *margin = 1E-06;
 
-        _SpiceLib.CLEARD(Arg(&_i1, 3), raydir);
+        _SpiceLib.CLEARD(Arg(&__i1, 3), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579472 /* "Error: longitude bound out of range." */, 36);
+        _TestUtil.TCASE(__text + 579472 /* "Error: longitude bound out of range." */, 36);
 
         _SpiceLib.VMINUS(vertex, raydir);
 
         bounds[0] = -(3 * _SpiceLib.PI());
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         bounds[0] = -(2 * _SpiceLib.PI());
         bounds[1] = 3 * _SpiceLib.PI();
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 1), __text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22, ok);
 
         // ***********************************************************************
         //
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579512 /* "Setup for simple oblate cases." */, 30);
+        _TestUtil.TCASE(__text + 579512 /* "Setup for simple oblate cases." */, 30);
 
         //
         //
@@ -357,12 +357,12 @@ public unsafe partial class TSpiceMain
         *maxalt = bounds[5] + *margin * Math.Abs(bounds[5]);
 
         _SpiceLib.ZZELLBDS(re, rp, maxalt, minalt, emax, pmax, emin, pmin);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579544 /* "Ray's vertex is inside element." */, 31);
+        _TestUtil.TCASE(__text + 579544 /* "Ray's vertex is inside element." */, 31);
 
         //
         // Create a vertex at maximum altitude. This point will be
@@ -374,83 +374,83 @@ public unsafe partial class TSpiceMain
         *alt = bounds[5];
 
         _SpiceLib.GEOREC(lon, lat, alt, re, f, vertex);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = vtight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, vertex, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, vertex, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579576 /* "Ray misses outer bounding spheroid." */, 35);
+        _TestUtil.TCASE(__text + 579576 /* "Ray misses outer bounding spheroid." */, 35);
 
-        _SpiceLib.VPACK(re, Arg(&_d1, 0.0), re, vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(re, Arg(&__d1, 0.0), re, vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579616 /* "Ray hits outer bounding spheroid but misses element." */, 52);
+        _TestUtil.TCASE(__text + 579616 /* "Ray hits outer bounding spheroid but misses element." */, 52);
 
-        _SpiceLib.VPACK(re, Arg(&_d1, 0.0), Arg(&_d2, *rp * 0.99), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(re, Arg(&__d1, 0.0), Arg(&__d2, *rp * 0.99), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579672 /* "Ray hits element on outer bounding spheroid." */, 44);
+        _TestUtil.TCASE(__text + 579672 /* "Ray hits element on outer bounding spheroid." */, 44);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2 * *re), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 2 * *re), Arg(&__d2, 0.0), Arg(&__d3, *rp / 2), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
         //
         _SpiceLib.SURFPT(vertex, raydir, emax, emax, pmax, xxpt, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 579720 /* "SURFPT found" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579736 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
+        _TestUtil.TCASE(__text + 579736 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
 
-        _SpiceLib.VPACK(Arg(&_d1, -(4 * *re)), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, -(4 * *re)), Arg(&__d2, 0.0), Arg(&__d3, *rp / 2), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept. We need to approach the
@@ -465,56 +465,56 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SURFPT(endpt2, negdir, emin, emin, pmin, xxpt, found);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 579720 /* "SURFPT found" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579816 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
+        _TestUtil.TCASE(__text + 579816 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, *rp / 2), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
         //
         _SpiceLib.SURFPT(vertex, raydir, emin, emin, pmin, xxpt, found);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 579720 /* "SURFPT found" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579896 /* "Ray hits element from west side." */, 32);
+        _TestUtil.TCASE(__text + 579896 /* "Ray hits element from west side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, *s * *re - 10.0), Arg(&_d2, -(2 * *re)), Arg(&_d3, 0.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, *s * *re - 10.0), Arg(&__d2, -(2 * *re)), Arg(&__d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -522,7 +522,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the normal vector for the western boundary.
         //
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), &bounds[0], Arg(&_d2, 0.0), vwest);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), &bounds[0], Arg(&__d2, 0.0), vwest);
         _SpiceLib.UCRSS(vwest, z, uplnml);
 
         //
@@ -535,29 +535,29 @@ public unsafe partial class TSpiceMain
         *maxd = 4 * *re;
 
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579952 /* "Ray hits element from east side." */, 32);
+        _TestUtil.TCASE(__text + 579952 /* "Ray hits element from east side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, *s * *re - 10.0), Arg(&_d2, 2 * *re), Arg(&_d3, 0.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, *s * *re - 10.0), Arg(&__d2, 2 * *re), Arg(&__d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -565,7 +565,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the normal vector for the eastern boundary.
         //
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), &bounds[1], Arg(&_d2, 0.0), veast);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), &bounds[1], Arg(&__d2, 0.0), veast);
         _SpiceLib.UCRSS(z, veast, uplnml);
 
         //
@@ -578,25 +578,25 @@ public unsafe partial class TSpiceMain
         *maxd = 4 * *re;
 
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579992 /* "Ray hits element from north side." */, 33);
+        _TestUtil.TCASE(__text + 579992 /* "Ray hits element from north side." */, 33);
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], Arg(&_d2, 0.0), re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], Arg(&__d2, 0.0), re, f, vertex);
 
         _SpiceLib.RECGEO(vertex, re, f, lon, lat, alt);
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -605,12 +605,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = 2 * *re;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -629,26 +629,26 @@ public unsafe partial class TSpiceMain
         *angle = _SpiceLib.HALFPI() - bounds[3];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580048 /* "Ray hits element from south side." */, 33);
+        _TestUtil.TCASE(__text + 580048 /* "Ray hits element from south side." */, 33);
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -657,12 +657,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = -(2 * *re);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -683,18 +683,18 @@ public unsafe partial class TSpiceMain
         *lat = bounds[2];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // In the following cases, we change the latitude bounds of
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580088 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
+        _TestUtil.TCASE(__text + 580088 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = 0.0;
@@ -714,7 +714,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -723,12 +723,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = 2 * *re;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -750,24 +750,24 @@ public unsafe partial class TSpiceMain
         *lat = bounds[3];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580168 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
+        _TestUtil.TCASE(__text + 580168 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = -(_SpiceLib.PI() / 6);
@@ -776,7 +776,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -785,12 +785,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = 2 * *re;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -812,24 +812,24 @@ public unsafe partial class TSpiceMain
         *lat = bounds[3];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580256 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
+        _TestUtil.TCASE(__text + 580256 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
 
         bounds[2] = 0.0;
         bounds[3] = _SpiceLib.PI() / 3;
@@ -838,7 +838,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and minimum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -847,12 +847,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = -(2 * *re);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -875,24 +875,24 @@ public unsafe partial class TSpiceMain
         *lat = bounds[2];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580336 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
+        _TestUtil.TCASE(__text + 580336 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -901,7 +901,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and minimum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -910,12 +910,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = -(2 * *re);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -938,18 +938,18 @@ public unsafe partial class TSpiceMain
         *lat = bounds[2];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // The following latitude boundary intercept cases test the handling
@@ -961,7 +961,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580424 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(__text + 580424 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -970,7 +970,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and maximum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex in the -X direction. and lower it below the outer
@@ -983,12 +983,12 @@ public unsafe partial class TSpiceMain
         // This ray should hit the upper latitude cone twice. The second
         // intercept is the one we want.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1008,7 +1008,7 @@ public unsafe partial class TSpiceMain
         // The cone's apex should be on the -Z axis.
         //
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
@@ -1018,17 +1018,17 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt2, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580512 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(__text + 580512 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1037,7 +1037,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and minimum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex in the -X direction. and raise it below the outer
@@ -1050,12 +1050,12 @@ public unsafe partial class TSpiceMain
         // This ray should hit the lower latitude cone twice. The second
         // intercept is the one we want.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1075,7 +1075,7 @@ public unsafe partial class TSpiceMain
         // The cone's apex should be on the +Z axis.
         //
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
@@ -1085,11 +1085,11 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt2, Arg(&__i1, 3), tol, ok);
 
         // ***********************************************************************
         //
@@ -1106,7 +1106,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 580600 /* "Setup for simple prolate cases." */, 31);
+        _TestUtil.TCASE(__text + 580600 /* "Setup for simple prolate cases." */, 31);
 
         //
         //
@@ -1156,12 +1156,12 @@ public unsafe partial class TSpiceMain
         // with prolate ellipsoids.
         //
         _SpiceLib.ZZELLBDS(rp, re, maxalt, minalt, pmax, emax, pmin, emin);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579544 /* "Ray's vertex is inside element." */, 31);
+        _TestUtil.TCASE(__text + 579544 /* "Ray's vertex is inside element." */, 31);
 
         //
         // Create a vertex at maximum altitude. This point will be
@@ -1173,83 +1173,83 @@ public unsafe partial class TSpiceMain
         *alt = bounds[5];
 
         _SpiceLib.GEOREC(lon, lat, alt, re, f, vertex);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VMINUS(vertex, raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = vtight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, vertex, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, vertex, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579576 /* "Ray misses outer bounding spheroid." */, 35);
+        _TestUtil.TCASE(__text + 579576 /* "Ray misses outer bounding spheroid." */, 35);
 
-        _SpiceLib.VPACK(rp, Arg(&_d1, 0.0), rp, vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(rp, Arg(&__d1, 0.0), rp, vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579616 /* "Ray hits outer bounding spheroid but misses element." */, 52);
+        _TestUtil.TCASE(__text + 579616 /* "Ray hits outer bounding spheroid but misses element." */, 52);
 
-        _SpiceLib.VPACK(Arg(&_d1, *rp * 0.99), Arg(&_d2, 0.0), re, vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, *rp * 0.99), Arg(&__d2, 0.0), re, vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579672 /* "Ray hits element on outer bounding spheroid." */, 44);
+        _TestUtil.TCASE(__text + 579672 /* "Ray hits element on outer bounding spheroid." */, 44);
 
-        _SpiceLib.VPACK(Arg(&_d1, 2 * *re), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 2 * *re), Arg(&__d2, 0.0), Arg(&__d3, *rp / 2), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
         //
         _SpiceLib.SURFPT(vertex, raydir, emax, emax, pmax, xxpt, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 579720 /* "SURFPT found" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579736 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
+        _TestUtil.TCASE(__text + 579736 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
 
-        _SpiceLib.VPACK(Arg(&_d1, -(4 * *re)), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, -(4 * *re)), Arg(&__d2, 0.0), Arg(&__d3, *rp / 2), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept. We need to approach the
@@ -1266,56 +1266,56 @@ public unsafe partial class TSpiceMain
 
         // CALL SURFPT ( VERTEX, RAYDIR, EMAX, EMAX, PMAX, XXPT, FOUND )
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 579720 /* "SURFPT found" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579816 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
+        _TestUtil.TCASE(__text + 579816 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, *rp / 2), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
         //
         _SpiceLib.SURFPT(vertex, raydir, emin, emin, pmin, xxpt, found);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(__text + 579720 /* "SURFPT found" */, 12, found, Arg(&__i1, 1), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579896 /* "Ray hits element from west side." */, 32);
+        _TestUtil.TCASE(__text + 579896 /* "Ray hits element from west side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, *s * *re - 10.0), Arg(&_d2, -(2 * *re)), Arg(&_d3, 0.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, *s * *re - 10.0), Arg(&__d2, -(2 * *re)), Arg(&__d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 1.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1323,7 +1323,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the normal vector for the western boundary.
         //
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), &bounds[0], Arg(&_d2, 0.0), vwest);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), &bounds[0], Arg(&__d2, 0.0), vwest);
         _SpiceLib.UCRSS(vwest, z, uplnml);
 
         //
@@ -1336,29 +1336,29 @@ public unsafe partial class TSpiceMain
         *maxd = 4 * *re;
 
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579952 /* "Ray hits element from east side." */, 32);
+        _TestUtil.TCASE(__text + 579952 /* "Ray hits element from east side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
-        _SpiceLib.VPACK(Arg(&_d1, *s * *re - 10.0), Arg(&_d2, 2 * *re), Arg(&_d3, 0.0), vertex);
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -1.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, *s * *re - 10.0), Arg(&__d2, 2 * *re), Arg(&__d3, 0.0), vertex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, -1.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1366,7 +1366,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the normal vector for the eastern boundary.
         //
-        _SpiceLib.LATREC(Arg(&_d1, 1.0), &bounds[1], Arg(&_d2, 0.0), veast);
+        _SpiceLib.LATREC(Arg(&__d1, 1.0), &bounds[1], Arg(&__d2, 0.0), veast);
         _SpiceLib.UCRSS(z, veast, uplnml);
 
         //
@@ -1379,25 +1379,25 @@ public unsafe partial class TSpiceMain
         *maxd = 4 * *re;
 
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xxpt, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579992 /* "Ray hits element from north side." */, 33);
+        _TestUtil.TCASE(__text + 579992 /* "Ray hits element from north side." */, 33);
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], Arg(&_d2, 0.0), re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], Arg(&__d2, 0.0), re, f, vertex);
 
         _SpiceLib.RECGEO(vertex, re, f, lon, lat, alt);
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -1406,12 +1406,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = 2 * *re;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1430,26 +1430,26 @@ public unsafe partial class TSpiceMain
         *angle = _SpiceLib.HALFPI() - bounds[3];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580048 /* "Ray hits element from south side." */, 33);
+        _TestUtil.TCASE(__text + 580048 /* "Ray hits element from south side." */, 33);
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -1458,12 +1458,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = -(2 * *re);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1484,18 +1484,18 @@ public unsafe partial class TSpiceMain
         *lat = bounds[2];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // In the following cases, we change the latitude bounds of
@@ -1506,7 +1506,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580088 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
+        _TestUtil.TCASE(__text + 580088 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = 0.0;
@@ -1515,7 +1515,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -1524,12 +1524,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = 2 * *re;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1551,24 +1551,24 @@ public unsafe partial class TSpiceMain
         *lat = bounds[3];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580168 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
+        _TestUtil.TCASE(__text + 580168 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = -(_SpiceLib.PI() / 6);
@@ -1577,7 +1577,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -1586,12 +1586,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = 2 * *re;
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, -1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1613,24 +1613,24 @@ public unsafe partial class TSpiceMain
         *lat = bounds[3];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580256 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
+        _TestUtil.TCASE(__text + 580256 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
 
         bounds[2] = 0.0;
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1639,7 +1639,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and minimum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -1648,12 +1648,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = -(2 * *re);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1676,24 +1676,24 @@ public unsafe partial class TSpiceMain
         *lat = bounds[2];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580336 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
+        _TestUtil.TCASE(__text + 580336 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and minimum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex toward the origin in the X direction and
@@ -1711,12 +1711,12 @@ public unsafe partial class TSpiceMain
         vertex[0] = vertex[0] - 100.0;
         vertex[2] = -(2 * *re);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), Arg(&__d3, 1.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1739,18 +1739,18 @@ public unsafe partial class TSpiceMain
         *lat = bounds[2];
 
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt1, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt1, Arg(&__i1, 3), tol, ok);
 
         //
         // The following latitude boundary intercept cases test the handling
@@ -1762,7 +1762,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580424 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(__text + 580424 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1771,7 +1771,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and maximum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[3], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex in the -X direction. and lower it below the outer
@@ -1784,12 +1784,12 @@ public unsafe partial class TSpiceMain
         // This ray should hit the upper latitude cone twice. The second
         // intercept is the one we want.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1809,7 +1809,7 @@ public unsafe partial class TSpiceMain
         // The cone's apex should be on the -Z axis.
         //
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
@@ -1819,17 +1819,17 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt2, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580512 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(__text + 580512 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1838,7 +1838,7 @@ public unsafe partial class TSpiceMain
         // Find the point on the reference ellipsoid at maximum altitude
         // and minimum latitude, longitude zero.
         //
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
         //
         // Shift the vertex in the -X direction. and raise it below the outer
@@ -1851,12 +1851,12 @@ public unsafe partial class TSpiceMain
         // This ray should hit the lower latitude cone twice. The second
         // intercept is the one we want.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // Compute the expected intercept.
@@ -1876,7 +1876,7 @@ public unsafe partial class TSpiceMain
         // The cone's apex should be on the +Z axis.
         //
         _SpiceLib.ZZELNAXX(re, rp, lat, xincpt, yincpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.VEQU(origin, apex);
         apex[2] = *yincpt;
@@ -1886,17 +1886,17 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 2), Arg(&__i2, 0), ok);
 
         *tol = tight;
 
-        _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xpt2, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, xpt2, Arg(&__i1, 3), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580632 /* "Oblate case: ray hits positive latitude cone below X-Y plane. No valid roots." */, 77);
+        _TestUtil.TCASE(__text + 580632 /* "Oblate case: ray hits positive latitude cone below X-Y plane. No valid roots." */, 77);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -1929,16 +1929,16 @@ public unsafe partial class TSpiceMain
         //
         *lat = bounds[3];
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), lat, Arg(&_d2, 0.0), re, f, p);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), lat, Arg(&__d2, 0.0), re, f, p);
 
         *a = *re;
         *b = *re * (1.0 - *f);
 
         _SpiceLib.ZZELNAXX(a, b, lat, xincpt, yincpt);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), yincpt, apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), yincpt, apex);
 
-        _SpiceLib.VPACK(xincpt, Arg(&_d1, 0.0), Arg(&_d2, 0.0), xyx);
+        _SpiceLib.VPACK(xincpt, Arg(&__d1, 0.0), Arg(&__d2, 0.0), xyx);
 
         //
         // Pick a lower altitude bound that will get past ZZELLBDS.
@@ -1957,7 +1957,7 @@ public unsafe partial class TSpiceMain
 
         *h = -*b - (bounds[4] / 2);
 
-        _SpiceLib.VPACK(Arg(&_d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&_d2, 0.0), h, target);
+        _SpiceLib.VPACK(Arg(&__d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&__d2, 0.0), h, target);
 
         //
         // Check target's off-axis angle: the target should lie on the cone.
@@ -1967,8 +1967,8 @@ public unsafe partial class TSpiceMain
         //
         // Create a horizontal ray that contacts the cone at TARGET.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 2 * *a), Arg(&_d2, 0.0), h, vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 2 * *a), Arg(&__d2, 0.0), h, vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         //
         // Find the intercept of the ray with the boundary of the
@@ -1977,15 +1977,15 @@ public unsafe partial class TSpiceMain
         // case.
         //
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580712 /* "Oblate case: ray hits positive latitude cone below X-Y plane, then above X-Y plane. First root is invalid; second root is valid." */, 128);
+        _TestUtil.TCASE(__text + 580712 /* "Oblate case: ray hits positive latitude cone below X-Y plane, then above X-Y plane. First root is invalid; second root is valid." */, 128);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -2018,16 +2018,16 @@ public unsafe partial class TSpiceMain
         //
         *lat = bounds[3];
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), lat, Arg(&_d2, 0.0), re, f, p);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), lat, Arg(&__d2, 0.0), re, f, p);
 
         *a = *re;
         *b = *re * (1.0 - *f);
 
         _SpiceLib.ZZELNAXX(a, b, lat, xincpt, yincpt);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), yincpt, apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), yincpt, apex);
 
-        _SpiceLib.VPACK(xincpt, Arg(&_d1, 0.0), Arg(&_d2, 0.0), xyx);
+        _SpiceLib.VPACK(xincpt, Arg(&__d1, 0.0), Arg(&__d2, 0.0), xyx);
 
         //
         // Pick a lower altitude bound that will get past ZZELLBDS.
@@ -2046,7 +2046,7 @@ public unsafe partial class TSpiceMain
 
         *h = -*b - (bounds[4] / 2);
 
-        _SpiceLib.VPACK(Arg(&_d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&_d2, 0.0), h, target);
+        _SpiceLib.VPACK(Arg(&__d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&__d2, 0.0), h, target);
 
         //
         // Create a second target point that does have latitude within
@@ -2054,7 +2054,7 @@ public unsafe partial class TSpiceMain
         //
         *h2 = *b / 8;
 
-        _SpiceLib.VPACK(Arg(&_d1, -(Math.Tan(*colat) * (*h2 - *yincpt))), Arg(&_d2, 0.0), h2, targt2);
+        _SpiceLib.VPACK(Arg(&__d1, -(Math.Tan(*colat) * (*h2 - *yincpt))), Arg(&__d2, 0.0), h2, targt2);
 
         //
         // Check second target's off-axis angle: the target should lie on
@@ -2078,9 +2078,9 @@ public unsafe partial class TSpiceMain
         // case.
         //
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // The intercept that was found should be the second target.
@@ -2088,14 +2088,14 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, targt2, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, targt2, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580848 /* "Oblate case: ray hits negative latitude cone above X-Y plane. No valid roots." */, 77);
+        _TestUtil.TCASE(__text + 580848 /* "Oblate case: ray hits negative latitude cone above X-Y plane. No valid roots." */, 77);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -2128,16 +2128,16 @@ public unsafe partial class TSpiceMain
         //
         *lat = bounds[2];
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), lat, Arg(&_d2, 0.0), re, f, p);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), lat, Arg(&__d2, 0.0), re, f, p);
 
         *a = *re;
         *b = *re * (1.0 - *f);
 
         _SpiceLib.ZZELNAXX(a, b, lat, xincpt, yincpt);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), yincpt, apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), yincpt, apex);
 
-        _SpiceLib.VPACK(xincpt, Arg(&_d1, 0.0), Arg(&_d2, 0.0), xyx);
+        _SpiceLib.VPACK(xincpt, Arg(&__d1, 0.0), Arg(&__d2, 0.0), xyx);
 
         //
         // Pick a lower altitude bound that will get past ZZELLBDS.
@@ -2156,7 +2156,7 @@ public unsafe partial class TSpiceMain
 
         *h = *b - (bounds[4] / 2);
 
-        _SpiceLib.VPACK(Arg(&_d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&_d2, 0.0), h, target);
+        _SpiceLib.VPACK(Arg(&__d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&__d2, 0.0), h, target);
 
         //
         // Check target's off-axis angle: the target should lie on the cone.
@@ -2166,8 +2166,8 @@ public unsafe partial class TSpiceMain
         //
         // Create a horizontal ray that contacts the cone at TARGET.
         //
-        _SpiceLib.VPACK(Arg(&_d1, 2 * *a), Arg(&_d2, 0.0), h, vertex);
-        _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
+        _SpiceLib.VPACK(Arg(&__d1, 2 * *a), Arg(&__d2, 0.0), h, vertex);
+        _SpiceLib.VPACK(Arg(&__d1, -1.0), Arg(&__d2, 0.0), Arg(&__d3, 0.0), raydir);
 
         //
         // Find the intercept of the ray with the boundary of the
@@ -2176,15 +2176,15 @@ public unsafe partial class TSpiceMain
         // case.
         //
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 0), Arg(&__i2, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580928 /* "Oblate case: ray hits negative latitude cone above X-Y plane, then below X-Y plane. First root is invalid; second root is valid." */, 128);
+        _TestUtil.TCASE(__text + 580928 /* "Oblate case: ray hits negative latitude cone above X-Y plane, then below X-Y plane. First root is invalid; second root is valid." */, 128);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -2217,16 +2217,16 @@ public unsafe partial class TSpiceMain
         //
         *lat = bounds[2];
 
-        _SpiceLib.GEOREC(Arg(&_d1, 0.0), lat, Arg(&_d2, 0.0), re, f, p);
+        _SpiceLib.GEOREC(Arg(&__d1, 0.0), lat, Arg(&__d2, 0.0), re, f, p);
 
         *a = *re;
         *b = *re * (1.0 - *f);
 
         _SpiceLib.ZZELNAXX(a, b, lat, xincpt, yincpt);
 
-        _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), yincpt, apex);
+        _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), yincpt, apex);
 
-        _SpiceLib.VPACK(xincpt, Arg(&_d1, 0.0), Arg(&_d2, 0.0), xyx);
+        _SpiceLib.VPACK(xincpt, Arg(&__d1, 0.0), Arg(&__d2, 0.0), xyx);
 
         //
         // Pick a lower altitude bound that will get past ZZELLBDS.
@@ -2245,7 +2245,7 @@ public unsafe partial class TSpiceMain
 
         *h = *b - (bounds[4] / 2);
 
-        _SpiceLib.VPACK(Arg(&_d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&_d2, 0.0), h, target);
+        _SpiceLib.VPACK(Arg(&__d1, -(Math.Tan(*colat) * (*yincpt - *h))), Arg(&__d2, 0.0), h, target);
 
         //
         // Create a second target point that does have latitude within
@@ -2253,7 +2253,7 @@ public unsafe partial class TSpiceMain
         //
         *h2 = -(*b / 8);
 
-        _SpiceLib.VPACK(Arg(&_d1, Math.Tan(*colat) * (*yincpt - *h2)), Arg(&_d2, 0.0), h2, targt2);
+        _SpiceLib.VPACK(Arg(&__d1, Math.Tan(*colat) * (*yincpt - *h2)), Arg(&__d2, 0.0), h2, targt2);
 
         //
         // Check second target's off-axis angle: the target should lie on
@@ -2277,9 +2277,9 @@ public unsafe partial class TSpiceMain
         // case.
         //
         _SpiceLib.ZZRYTPDT(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil.CHCKXC(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 237784 /* "NXPTS" */, 5, nxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(__text + 237784 /* "NXPTS" */, 5, nxpts, __text + 1192 /* "=" */, 1, Arg(&__i1, 1), Arg(&__i2, 0), ok);
 
         //
         // The intercept that was found should be the second target.
@@ -2287,7 +2287,7 @@ public unsafe partial class TSpiceMain
 
         if (*ok != 0)
         {
-            _TestUtil.CHCKAD(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, targt2, Arg(&_i1, 3), Arg(&_d1, tight), ok);
+            _TestUtil.CHCKAD(__text + 136264 /* "XPT" */, 3, xpt, __text + 3584 /* "~~/" */, 3, targt2, Arg(&__i1, 3), Arg(&__d1, tight), ok);
         }
 
         //

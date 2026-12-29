@@ -54,34 +54,34 @@ public unsafe partial class TSpiceMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwi = 256;
-        byte* _locals = _region.Start + 3224;
+        byte* __locals = _region.Start + 3224;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* title = _locals;
+        byte* title = __locals;
         int i = 0;
-        int _i1 = 0;
-        _TestUtil._CHCKSI_core(_text + 1184 /* "BWD ptr" */, 7, &cdrec[0], _text + 1192 /* "=" */, 1, &xcdrec[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1200 /* "FWD ptr" */, 7, &cdrec[1], _text + 1192 /* "=" */, 1, &xcdrec[1], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1208 /* "Min CHAR addr" */, 13, &cdrec[2], _text + 1192 /* "=" */, 1, &xcdrec[2], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1224 /* "Max CHAR addr" */, 13, &cdrec[3], _text + 1192 /* "=" */, 1, &xcdrec[3], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1240 /* "Min DP addr" */, 11, &cdrec[4], _text + 1192 /* "=" */, 1, &xcdrec[4], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1256 /* "Max DP addr" */, 11, &cdrec[5], _text + 1192 /* "=" */, 1, &xcdrec[5], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1272 /* "Min INT addr" */, 12, &cdrec[6], _text + 1192 /* "=" */, 1, &xcdrec[6], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1288 /* "Max INT addr" */, 12, &cdrec[7], _text + 1192 /* "=" */, 1, &xcdrec[7], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1304 /* "1st type" */, 8, &cdrec[8], _text + 1192 /* "=" */, 1, &xcdrec[8], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 1320 /* "1st count" */, 9, &cdrec[9], _text + 1192 /* "=" */, 1, &xcdrec[9], Arg(&_i1, 0), ok);
+        int __i1 = 0;
+        _TestUtil._CHCKSI_core(__text + 1184 /* "BWD ptr" */, 7, &cdrec[0], __text + 1192 /* "=" */, 1, &xcdrec[0], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1200 /* "FWD ptr" */, 7, &cdrec[1], __text + 1192 /* "=" */, 1, &xcdrec[1], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1208 /* "Min CHAR addr" */, 13, &cdrec[2], __text + 1192 /* "=" */, 1, &xcdrec[2], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1224 /* "Max CHAR addr" */, 13, &cdrec[3], __text + 1192 /* "=" */, 1, &xcdrec[3], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1240 /* "Min DP addr" */, 11, &cdrec[4], __text + 1192 /* "=" */, 1, &xcdrec[4], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1256 /* "Max DP addr" */, 11, &cdrec[5], __text + 1192 /* "=" */, 1, &xcdrec[5], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1272 /* "Min INT addr" */, 12, &cdrec[6], __text + 1192 /* "=" */, 1, &xcdrec[6], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1288 /* "Max INT addr" */, 12, &cdrec[7], __text + 1192 /* "=" */, 1, &xcdrec[7], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1304 /* "1st type" */, 8, &cdrec[8], __text + 1192 /* "=" */, 1, &xcdrec[8], Arg(&__i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 1320 /* "1st count" */, 9, &cdrec[9], __text + 1192 /* "=" */, 1, &xcdrec[9], Arg(&__i1, 0), ok);
 
         for (i = 11; i <= nwi; i += 1)
         {
-            Assign(title, 80, _text + 1336 /* "the # cluster count" */, 19);
-            _SpiceLib.REPMOT(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, i - 9), _text + 1360 /* "L" */, 1, title, 80);
+            Assign(title, 80, __text + 1336 /* "the # cluster count" */, 19);
+            _SpiceLib.REPMOT(title, 80, __text + 1000 /* "#" */, 1, Arg(&__i1, i - 9), __text + 1360 /* "L" */, 1, title, 80);
 
-            _TestUtil._CHCKSI_core(title, 80, &cdrec[i - 1], _text + 1192 /* "=" */, 1, &xcdrec[i - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(title, 80, &cdrec[i - 1], __text + 1192 /* "=" */, 1, &xcdrec[i - 1], Arg(&__i1, 0), ok);
         }
 
         return;
@@ -91,14 +91,14 @@ public unsafe partial class TSpiceMain
     private void _CHKCDS_scoped(int* cdrec, int* xcdrec, int* ok)
     {
         // CHKCDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHKCDS_core(cdrec, xcdrec, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

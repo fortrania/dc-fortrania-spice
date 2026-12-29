@@ -246,40 +246,40 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ifalse = -1;
         const int tkid = 2;
         const int tkdot = 9;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1656];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1656];
+            __locals = __onStack;
         }
-        byte* alslst = _locals + 120;
-        byte* chrbuf = _locals + 760;
-        byte* tablst = _locals + 920;
-        byte* tmpcol = _locals + 1560;
-        byte* tmptab = _locals + 1592;
-        double* numvls = (double*)_locals;
-        int* attdsc = (int*)(_locals + 24);
+        byte* alslst = __locals + 120;
+        byte* chrbuf = __locals + 760;
+        byte* tablst = __locals + 920;
+        byte* tmpcol = __locals + 1560;
+        byte* tmptab = __locals + 1592;
+        double* numvls = (double*)__locals;
+        int* attdsc = (int*)(__locals + 24);
         int cc = 0;
-        int* chbegs = (int*)(_locals + 48);
-        int* chends = (int*)(_locals + 60);
+        int* chbegs = (int*)(__locals + 48);
+        int* chends = (int*)(__locals + 60);
         int i = 0;
         int icheck = 0;
         int j = 0;
-        int* lxbegs = (int*)(_locals + 72);
-        int* lxends = (int*)(_locals + 84);
+        int* lxbegs = (int*)(__locals + 72);
+        int* lxends = (int*)(__locals + 84);
         int nmatch = 0;
         int ntab = 0;
         int ntoken = 0;
-        int* tokens = (int*)(_locals + 96);
-        int* values = (int*)(_locals + 108);
+        int* tokens = (int*)(__locals + 96);
+        int* values = (int*)(__locals + 108);
         int fnd = 0;
         int qual = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int tabidx_value = *tabidx;
         int error_value = *error;
@@ -288,9 +288,9 @@ public unsafe partial class SpiceLib
         // Use discovery check-in.
         //
         error_value = 0;
-        Assign(errmsg, errmsg_len, _text + 488 /* " " */, 1);
+        Assign(errmsg, errmsg_len, __text + 488 /* " " */, 1);
 
-        ZZEKREQI(eqryi, _text + 187000 /* "SEM_CHECKED" */, 11, &icheck);
+        ZZEKREQI(eqryi, __text + 187000 /* "SEM_CHECKED" */, 11, &icheck);
 
         if (FAILED())
         {
@@ -304,10 +304,10 @@ public unsafe partial class SpiceLib
         //
         if (icheck == ifalse)
         {
-            _CHKIN_core(_text + 187016 /* "ZZEKPCOL" */, 8);
-            SETMSG(_text + 187032 /* "Encoded query has not yet been semantically checked." */, 52);
-            SIGERR(_text + 187088 /* "SPICE(NOTSEMCHECKED)" */, 20);
-            _CHKOUT_core(_text + 187016 /* "ZZEKPCOL" */, 8);
+            _CHKIN_core(__text + 187016 /* "ZZEKPCOL" */, 8);
+            SETMSG(__text + 187032 /* "Encoded query has not yet been semantically checked." */, 52);
+            SIGERR(__text + 187088 /* "SPICE(NOTSEMCHECKED)" */, 20);
+            _CHKOUT_core(__text + 187016 /* "ZZEKPCOL" */, 8);
             *tabidx = tabidx_value;
             *error = error_value;
             return;
@@ -324,7 +324,7 @@ public unsafe partial class SpiceLib
         // ZZEKSCAN should therefore return 1 or 3 tokens.
         //
         *error = error_value;
-        ZZEKSCAN(qcol, qcol_len, Arg(&_i1, 3), Arg(&_i2, 0), &ntoken, tokens, lxbegs, lxends, values, numvls, chrbuf, 160, chbegs, chends, error, errmsg, errmsg_len);
+        ZZEKSCAN(qcol, qcol_len, Arg(&__i1, 3), Arg(&__i2, 0), &ntoken, tokens, lxbegs, lxends, values, numvls, chrbuf, 160, chbegs, chends, error, errmsg, errmsg_len);
         error_value = *error;
 
         if (error_value != 0)
@@ -339,7 +339,7 @@ public unsafe partial class SpiceLib
             if (tokens[0] != tkid)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187112 /* "Invalid column name; name should consist of an identifier." */, 58);
+                Assign(errmsg, errmsg_len, __text + 187112 /* "Invalid column name; name should consist of an identifier." */, 58);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
             if (tokens[0] != tkid)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187176 /* "Invalid table name; name should consist of an identifier." */, 57);
+                Assign(errmsg, errmsg_len, __text + 187176 /* "Invalid table name; name should consist of an identifier." */, 57);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -361,7 +361,7 @@ public unsafe partial class SpiceLib
             else if (tokens[1] != tkdot)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187240 /* "Invalid qualified column name; table name should be followed by a period." */, 73);
+                Assign(errmsg, errmsg_len, __text + 187240 /* "Invalid qualified column name; table name should be followed by a period." */, 73);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -369,7 +369,7 @@ public unsafe partial class SpiceLib
             else if (tokens[2] != tkid)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187112 /* "Invalid column name; name should consist of an identifier." */, 58);
+                Assign(errmsg, errmsg_len, __text + 187112 /* "Invalid column name; name should consist of an identifier." */, 58);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -384,7 +384,7 @@ public unsafe partial class SpiceLib
         else
         {
             error_value = 1;
-            Assign(errmsg, errmsg_len, _text + 187320 /* "Invalid tokens present in qualified column name. Valid syntax is <column> or <table>.<column>" */, 93);
+            Assign(errmsg, errmsg_len, __text + 187320 /* "Invalid tokens present in qualified column name. Valid syntax is <column> or <table>.<column>" */, 93);
             *tabidx = tabidx_value;
             *error = error_value;
             return;
@@ -398,10 +398,10 @@ public unsafe partial class SpiceLib
         // If we got this far, we'll need to look up the table names and
         // aliases from the query.
         //
-        ZZEKREQI(eqryi, _text + 52192 /* "NUM_TABLES" */, 10, &ntab);
+        ZZEKREQI(eqryi, __text + 52192 /* "NUM_TABLES" */, 10, &ntab);
 
-        int _last1 = ntab;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ntab;
+        for (i = 1; i <= __last1; i += 1)
         {
             ZZEKQTAB(eqryi, eqryc, eqryc_len, &i, tablst + (i - 1) * 64, 64, alslst + (i - 1) * 64, 64);
         }
@@ -426,8 +426,8 @@ public unsafe partial class SpiceLib
             if (tabidx_value == 0)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187416 /* "Table name <#> does not match table or alias from query." */, 56);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, tmptab, 64, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 187416 /* "Table name <#> does not match table or alias from query." */, 56);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, tmptab, 64, errmsg, errmsg_len);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -467,9 +467,9 @@ public unsafe partial class SpiceLib
             if (!(fnd != 0))
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187480 /* "Column name <#> does not appear in the qualifying table <#>." */, 60);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, column, column_len, errmsg, errmsg_len);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, tmptab, 64, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 187480 /* "Column name <#> does not appear in the qualifying table <#>." */, 60);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, column, column_len, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, tmptab, 64, errmsg, errmsg_len);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -490,8 +490,8 @@ public unsafe partial class SpiceLib
             //
             nmatch = 0;
 
-            int _last2 = ntab;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = ntab;
+            for (i = 1; i <= __last2; i += 1)
             {
                 EKCCNT(tablst + (i - 1) * 64, 64, &cc);
 
@@ -502,8 +502,8 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                int _last3 = cc;
-                for (j = 1; j <= _last3; j += 1)
+                int __last3 = cc;
+                for (j = 1; j <= __last3; j += 1)
                 {
                     EKCII(tablst + (i - 1) * 64, 64, &j, tmpcol, 32, attdsc);
 
@@ -524,8 +524,8 @@ public unsafe partial class SpiceLib
             if (nmatch == 0)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187544 /* "Column name <#> does not appear in any table in FROM clause of query." */, 69);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, column, column_len, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 187544 /* "Column name <#> does not appear in any table in FROM clause of query." */, 69);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, column, column_len, errmsg, errmsg_len);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -533,8 +533,8 @@ public unsafe partial class SpiceLib
             else if (nmatch > 1)
             {
                 error_value = 1;
-                Assign(errmsg, errmsg_len, _text + 187616 /* "Column name <#> is ambiguous without a qualifying table name." */, 61);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, column, column_len, errmsg, errmsg_len);
+                Assign(errmsg, errmsg_len, __text + 187616 /* "Column name <#> is ambiguous without a qualifying table name." */, 61);
+                REPMC(errmsg, errmsg_len, __text + 992 /* "#" */, 1, column, column_len, errmsg, errmsg_len);
                 *tabidx = tabidx_value;
                 *error = error_value;
                 return;
@@ -562,14 +562,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKPCOL_scoped(byte* qcol, int qcol_len, int* eqryi, byte* eqryc, int eqryc_len, byte* table, int table_len, byte* alias, int alias_len, int* tabidx, byte* column, int column_len, int* colidx, int* error, byte* errmsg, int errmsg_len)
     {
         // ZZEKPCOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKPCOL_core(qcol, qcol_len, eqryi, eqryc, eqryc_len, table, table_len, alias, alias_len, tabidx, column, column_len, colidx, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

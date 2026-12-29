@@ -208,11 +208,11 @@ public unsafe partial class SpiceLib
         // Perform the multiplication
         //
         vtmvg = 0.0;
-        int _last1 = nrow_value;
-        for (k = 1; k <= _last1; k += 1)
+        int __last1 = nrow_value;
+        for (k = 1; k <= __last1; k += 1)
         {
-            int _last2 = ncol_value;
-            for (l = 1; l <= _last2; l += 1)
+            int __last2 = ncol_value;
+            for (l = 1; l <= __last2; l += 1)
             {
                 vtmvg = vtmvg + v1[k - 1] * matrix[k + (l - 1) * (nrow_value) - 1] * v2[l - 1];
             }

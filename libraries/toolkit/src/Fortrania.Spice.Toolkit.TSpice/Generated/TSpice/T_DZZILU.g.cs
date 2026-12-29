@@ -246,19 +246,19 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double delta = 240.0;
         double f = 0;
         double retval = 0;
         int nterms = 0;
         int nrtain = 0;
-        double _d1 = 0;
+        double __d1 = 0;
         if (_SpiceLib.RETURN())
         {
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 632832 /* "T_DZZILU" */, 8);
+        _SpiceLib.CHKIN(__text + 632832 /* "T_DZZILU" */, 8);
 
         //
         // Initialize angle computation functions:
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 632832 /* "T_DZZILU" */, 8);
+            _SpiceLib.CHKOUT(__text + 632832 /* "T_DZZILU" */, 8);
             return;
         }
 
@@ -283,11 +283,11 @@ public unsafe partial class TSpiceMain
         // Estimate the derivatives of the illumination angles
         // at ET.
         //
-        _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUPHS, this, et, Arg(&_d1, delta), &nterms, &nrtain, &f, dphase);
-        _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUINC, this, et, Arg(&_d1, delta), &nterms, &nrtain, &f, dincdn);
-        _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUEMI, this, et, Arg(&_d1, delta), &nterms, &nrtain, &f, demssn);
+        _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUPHS, this, et, Arg(&__d1, delta), &nterms, &nrtain, &f, dphase);
+        _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUINC, this, et, Arg(&__d1, delta), &nterms, &nrtain, &f, dincdn);
+        _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUEMI, this, et, Arg(&__d1, delta), &nterms, &nrtain, &f, demssn);
 
-        _SpiceLib.CHKOUT(_text + 632832 /* "T_DZZILU" */, 8);
+        _SpiceLib.CHKOUT(__text + 632832 /* "T_DZZILU" */, 8);
         return;
     }
 }

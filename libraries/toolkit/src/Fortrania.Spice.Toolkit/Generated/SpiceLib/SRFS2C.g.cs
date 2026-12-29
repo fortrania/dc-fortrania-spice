@@ -432,14 +432,14 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[80];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[80];
+            __locals = __onStack;
         }
-        byte* errmsg = _locals;
+        byte* errmsg = __locals;
         int bodyid = 0;
         int ptr = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -450,7 +450,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 126144 /* "SRFS2C" */, 6);
+        _CHKIN_core(__text + 126144 /* "SRFS2C" */, 6);
 
         //
         // No result has been found yet.
@@ -466,7 +466,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 126144 /* "SRFS2C" */, 6);
+            _CHKOUT_core(__text + 126144 /* "SRFS2C" */, 6);
             *found = found_value;
             return;
         }
@@ -484,7 +484,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 126144 /* "SRFS2C" */, 6);
+                _CHKOUT_core(__text + 126144 /* "SRFS2C" */, 6);
                 *found = found_value;
                 return;
             }
@@ -511,7 +511,7 @@ public unsafe partial class SpiceLib
         //
         // CODE and FOUND are set.
         //
-        _CHKOUT_core(_text + 126144 /* "SRFS2C" */, 6);
+        _CHKOUT_core(__text + 126144 /* "SRFS2C" */, 6);
         *found = found_value;
         return;
     }
@@ -520,14 +520,14 @@ public unsafe partial class SpiceLib
     private void _SRFS2C_scoped(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
     {
         // SRFS2C called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFS2C_core(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

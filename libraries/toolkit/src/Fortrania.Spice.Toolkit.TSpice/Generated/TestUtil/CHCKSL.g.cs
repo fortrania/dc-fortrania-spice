@@ -179,27 +179,27 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1437128;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1437128;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[560];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[560];
+            __locals = __onStack;
         }
-        byte* messge = _locals;
+        byte* messge = __locals;
         int fail = 0;
-        byte* good = _locals + 320;
-        byte* bad = _locals + 440;
+        byte* good = __locals + 320;
+        byte* bad = __locals + 440;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int val_value = *val;
         int ok_value = *ok;
         TSTSTY(good, 120, bad, 120);
-        TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
+        TSTLGS(__text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, __text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
         //
         // Set placeholder message.
         //
-        Assign(messge, 320, _text + 5688 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKSL bug." */, 95);
+        Assign(messge, 320, __text + 5688 /* "This is a placeholder message that should have never been displayed. It indicates a CHCKSL bug." */, 95);
 
         //
         // Just make sure that the values of VAL and EXP are the same.
@@ -212,12 +212,12 @@ public unsafe partial class TestUtil
             {
                 if (VERBOS())
                 {
-                    Assign(messge, 320, _text + 5784 /* "The value of # was TRUE as expected. " */, 37);
+                    Assign(messge, 320, __text + 5784 /* "The value of # was TRUE as expected. " */, 37);
                 }
             }
             else
             {
-                Assign(messge, 320, _text + 5824 /* "The expected value of # was TRUE.  The actual value was FALSE" */, 61);
+                Assign(messge, 320, __text + 5824 /* "The expected value of # was TRUE.  The actual value was FALSE" */, 61);
             }
         }
         else
@@ -228,12 +228,12 @@ public unsafe partial class TestUtil
             {
                 if (VERBOS())
                 {
-                    Assign(messge, 320, _text + 5888 /* "The value of # was FALSE as expected. " */, 38);
+                    Assign(messge, 320, __text + 5888 /* "The value of # was FALSE as expected. " */, 38);
                 }
             }
             else
             {
-                Assign(messge, 320, _text + 5928 /* "The expected value of # was FALSE.  The actual value was TRUE" */, 61);
+                Assign(messge, 320, __text + 5928 /* "The expected value of # was FALSE.  The actual value was TRUE" */, 61);
             }
         }
 
@@ -241,20 +241,20 @@ public unsafe partial class TestUtil
 
         if (fail != 0 || VERBOS())
         {
-            _SpiceLib.REPMC(messge, 320, _text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
+            _SpiceLib.REPMC(messge, 320, __text + 240 /* "#" */, 1, name, _SpiceLib.RTRIM(name, name_len), messge, 320);
         }
 
         if (ok_value != 0)
         {
             if (VERBOS())
             {
-                _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+                _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
                 _TSTLOG_core(messge, 320, &fail);
             }
         }
         else
         {
-            _TSTLOG_core(_text + 248 /* " " */, 1, &fail);
+            _TSTLOG_core(__text + 248 /* " " */, 1, &fail);
             _TSTLOG_core(messge, 320, &fail);
         }
 
@@ -268,14 +268,14 @@ public unsafe partial class TestUtil
     private void _CHCKSL_scoped(byte* name, int name_len, int* val, int* exp, int* ok)
     {
         // CHCKSL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKSL_core(name, name_len, val, exp, ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

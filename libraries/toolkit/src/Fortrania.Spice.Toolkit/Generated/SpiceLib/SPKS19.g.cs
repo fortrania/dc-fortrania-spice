@@ -33,13 +33,13 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKS19()
     {
-        byte* _state = _stateMemory.Allocate(1272);
-        int* pktszs = (int*)(_state + 1228);
+        byte* __state = _stateMemory.Allocate(1272);
+        int* pktszs = (int*)(__state + 1228);
         pktszs[0] = 12;
         pktszs[1] = 6;
         pktszs[2] = 6;
-        _state_SPKS19 = _state;
-        return _state;
+        _state_SPKS19 = __state;
+        return __state;
     }
 
     // $Procedure SPKS19 ( S/P Kernel, subset, type 19 )
@@ -256,62 +256,62 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int dirsiz = 100;
         const int bufsiz = 100;
         const int ctrlsz = 3;
         const int s19nst = 3;
-        byte* _state = _state_SPKS19;
-        if (_state == null)
+        byte* __state = _state_SPKS19;
+        if (__state == null)
         {
-            _state = _load_SPKS19();
+            __state = _load_SPKS19();
         }
-        byte* spk = _state + 0;
-        double* contrl = (double*)(_state + 256);
-        double* data = (double*)(_state + 280);
-        double* iv1beg = (double*)(_state + 1080);
-        double* iv1end = (double*)(_state + 1088);
-        double* ivfbeg = (double*)(_state + 1096);
-        double* ivfend = (double*)(_state + 1104);
-        double* ivlbeg = (double*)(_state + 1112);
-        double* ivlend = (double*)(_state + 1120);
-        int* begidx = (int*)(_state + 1128);
-        int* bepidx = (int*)(_state + 1132);
-        int* bufbas = (int*)(_state + 1136);
-        int* curivl = (int*)(_state + 1140);
-        int* eepidx = (int*)(_state + 1144);
-        int* endidx = (int*)(_state + 1148);
-        int* i = (int*)(_state + 1152);
-        int* isel = (int*)(_state + 1156);
-        int* ivlbas = (int*)(_state + 1160);
-        int* l = (int*)(_state + 1164);
-        int* min1sz = (int*)(_state + 1168);
-        int* minbep = (int*)(_state + 1172);
-        int* minfsz = (int*)(_state + 1176);
-        int* minib = (int*)(_state + 1180);
-        int* minie = (int*)(_state + 1184);
-        int* minndr = (int*)(_state + 1188);
-        int* minnpk = (int*)(_state + 1192);
-        int* ndir = (int*)(_state + 1196);
-        int* nintvl = (int*)(_state + 1200);
-        int* noivl = (int*)(_state + 1204);
-        int* npad = (int*)(_state + 1208);
-        int* npkt = (int*)(_state + 1212);
-        int* nread = (int*)(_state + 1216);
-        int* nsdir = (int*)(_state + 1220);
-        int* pktsiz = (int*)(_state + 1224);
-        int* pktszs = (int*)(_state + 1228);
-        int* ptrbas = (int*)(_state + 1240);
-        int* remain = (int*)(_state + 1244);
-        int* shift = (int*)(_state + 1248);
-        int* start = (int*)(_state + 1252);
-        int* subtyp = (int*)(_state + 1256);
-        int* ub = (int*)(_state + 1260);
-        int* wndsiz = (int*)(_state + 1264);
-        int* final = (int*)(_state + 1268);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        byte* spk = __state + 0;
+        double* contrl = (double*)(__state + 256);
+        double* data = (double*)(__state + 280);
+        double* iv1beg = (double*)(__state + 1080);
+        double* iv1end = (double*)(__state + 1088);
+        double* ivfbeg = (double*)(__state + 1096);
+        double* ivfend = (double*)(__state + 1104);
+        double* ivlbeg = (double*)(__state + 1112);
+        double* ivlend = (double*)(__state + 1120);
+        int* begidx = (int*)(__state + 1128);
+        int* bepidx = (int*)(__state + 1132);
+        int* bufbas = (int*)(__state + 1136);
+        int* curivl = (int*)(__state + 1140);
+        int* eepidx = (int*)(__state + 1144);
+        int* endidx = (int*)(__state + 1148);
+        int* i = (int*)(__state + 1152);
+        int* isel = (int*)(__state + 1156);
+        int* ivlbas = (int*)(__state + 1160);
+        int* l = (int*)(__state + 1164);
+        int* min1sz = (int*)(__state + 1168);
+        int* minbep = (int*)(__state + 1172);
+        int* minfsz = (int*)(__state + 1176);
+        int* minib = (int*)(__state + 1180);
+        int* minie = (int*)(__state + 1184);
+        int* minndr = (int*)(__state + 1188);
+        int* minnpk = (int*)(__state + 1192);
+        int* ndir = (int*)(__state + 1196);
+        int* nintvl = (int*)(__state + 1200);
+        int* noivl = (int*)(__state + 1204);
+        int* npad = (int*)(__state + 1208);
+        int* npkt = (int*)(__state + 1212);
+        int* nread = (int*)(__state + 1216);
+        int* nsdir = (int*)(__state + 1220);
+        int* pktsiz = (int*)(__state + 1224);
+        int* pktszs = (int*)(__state + 1228);
+        int* ptrbas = (int*)(__state + 1240);
+        int* remain = (int*)(__state + 1244);
+        int* shift = (int*)(__state + 1248);
+        int* start = (int*)(__state + 1252);
+        int* subtyp = (int*)(__state + 1256);
+        int* ub = (int*)(__state + 1260);
+        int* wndsiz = (int*)(__state + 1264);
+        int* final = (int*)(__state + 1268);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int baddr_value = *baddr;
         double begin_value = *begin;
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 120128 /* "SPKS19" */, 6);
+        CHKIN(__text + 120128 /* "SPKS19" */, 6);
 
         //
         // Terminology
@@ -572,7 +572,7 @@ public unsafe partial class SpiceLib
         //
         if (begin_value > end_value)
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -633,11 +633,11 @@ public unsafe partial class SpiceLib
         //
         // Read the input segment structure control area.
         //
-        DAFGDA(handle, Arg(&_i1, *eaddr - 1), eaddr, data);
+        DAFGDA(handle, Arg(&__i1, *eaddr - 1), eaddr, data);
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -726,11 +726,11 @@ public unsafe partial class SpiceLib
         //
         // NREAD is at least 1 here.
         //
-        DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+        DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -783,11 +783,11 @@ public unsafe partial class SpiceLib
             //
             // NREAD is at least 1 here.
             //
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -853,11 +853,11 @@ public unsafe partial class SpiceLib
         // In order to extract data from the mini-segment, we'll need its
         // address range.
         //
-        DAFGDA(handle, Arg(&_i1, ptrbas_value + begidx_value), Arg(&_i2, ptrbas_value + begidx_value + 1), data);
+        DAFGDA(handle, Arg(&__i1, ptrbas_value + begidx_value), Arg(&__i2, ptrbas_value + begidx_value + 1), data);
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -906,11 +906,11 @@ public unsafe partial class SpiceLib
         //
         bufbas_value = minie_value - ctrlsz;
 
-        DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + ctrlsz), contrl);
+        DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + ctrlsz), contrl);
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -959,15 +959,15 @@ public unsafe partial class SpiceLib
         //
         if ((subtyp_value < 0) || (subtyp_value >= s19nst))
         {
-            SETMSG(_text + 119288 /* "Unexpected SPK type 19 subtype # found in type 19 segment within mini-segment #." */, 80);
+            SETMSG(__text + 119288 /* "Unexpected SPK type 19 subtype # found in type 19 segment within mini-segment #." */, 80);
             *subtyp = subtyp_value;
-            ERRINT(_text + 992 /* "#" */, 1, subtyp);
+            ERRINT(__text + 992 /* "#" */, 1, subtyp);
             subtyp_value = *subtyp;
             *begidx = begidx_value;
-            ERRINT(_text + 992 /* "#" */, 1, begidx);
+            ERRINT(__text + 992 /* "#" */, 1, begidx);
             begidx_value = *begidx;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -1024,11 +1024,11 @@ public unsafe partial class SpiceLib
 
         bufbas_value = minbep_value;
 
-        DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+        DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -1086,11 +1086,11 @@ public unsafe partial class SpiceLib
             // Since REMAIN was positive at the beginning of this
             // loop iteration, NREAD is positive here.
             //
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1173,12 +1173,12 @@ public unsafe partial class SpiceLib
         //
         bufbas_value = ivlbas_value + begidx_value;
 
-        DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), ivlend);
+        DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), ivlend);
         ivlend_value = *ivlend;
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -1261,21 +1261,21 @@ public unsafe partial class SpiceLib
                 //
                 DAFHFN(handle, spk, 255);
 
-                SETMSG(_text + 120136 /* "Input file: #. Segment address range: #:#. Structural error found: NREAD is #; end time of interval # is #." */, 107);
-                ERRCH(_text + 992 /* "#" */, 1, spk, 255);
-                ERRINT(_text + 992 /* "#" */, 1, baddr);
+                SETMSG(__text + 120136 /* "Input file: #. Segment address range: #:#. Structural error found: NREAD is #; end time of interval # is #." */, 107);
+                ERRCH(__text + 992 /* "#" */, 1, spk, 255);
+                ERRINT(__text + 992 /* "#" */, 1, baddr);
                 baddr_value = *baddr;
-                ERRINT(_text + 992 /* "#" */, 1, eaddr);
+                ERRINT(__text + 992 /* "#" */, 1, eaddr);
                 *nread = nread_value;
-                ERRINT(_text + 992 /* "#" */, 1, nread);
+                ERRINT(__text + 992 /* "#" */, 1, nread);
                 nread_value = *nread;
                 *begidx = begidx_value;
-                ERRINT(_text + 992 /* "#" */, 1, begidx);
+                ERRINT(__text + 992 /* "#" */, 1, begidx);
                 begidx_value = *begidx;
-                ERRDP(_text + 992 /* "#" */, 1, ivlend);
+                ERRDP(__text + 992 /* "#" */, 1, ivlend);
                 ivlend_value = *ivlend;
-                SIGERR(_text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                SIGERR(__text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1318,11 +1318,11 @@ public unsafe partial class SpiceLib
             //
             bufbas_value = minbep_value + bepidx_value - 1;
 
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1374,11 +1374,11 @@ public unsafe partial class SpiceLib
                 // NREAD is at least 1 since REMAIN was positive
                 // at the top of the loop.
                 //
-                DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+                DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -1450,19 +1450,19 @@ public unsafe partial class SpiceLib
                 //
                 DAFHFN(handle, spk, 255);
 
-                SETMSG(_text + 120280 /* "Input file: #. Segment address range: #:#. Structural error found: last epoch is #; end time of interval # is #." */, 112);
-                ERRCH(_text + 992 /* "#" */, 1, spk, 255);
-                ERRINT(_text + 992 /* "#" */, 1, baddr);
+                SETMSG(__text + 120280 /* "Input file: #. Segment address range: #:#. Structural error found: last epoch is #; end time of interval # is #." */, 112);
+                ERRCH(__text + 992 /* "#" */, 1, spk, 255);
+                ERRINT(__text + 992 /* "#" */, 1, baddr);
                 baddr_value = *baddr;
-                ERRINT(_text + 992 /* "#" */, 1, eaddr);
-                ERRDP(_text + 992 /* "#" */, 1, &data[nread_value - 1]);
+                ERRINT(__text + 992 /* "#" */, 1, eaddr);
+                ERRDP(__text + 992 /* "#" */, 1, &data[nread_value - 1]);
                 *begidx = begidx_value;
-                ERRINT(_text + 992 /* "#" */, 1, begidx);
+                ERRINT(__text + 992 /* "#" */, 1, begidx);
                 begidx_value = *begidx;
-                ERRDP(_text + 992 /* "#" */, 1, ivlend);
+                ERRDP(__text + 992 /* "#" */, 1, ivlend);
                 ivlend_value = *ivlend;
-                SIGERR(_text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                SIGERR(__text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1535,12 +1535,12 @@ public unsafe partial class SpiceLib
         // We'll use this below when we compute the interval start
         // time of the first output mini-segment.
         //
-        DAFGDA(handle, Arg(&_i1, ivlbas_value + begidx_value), Arg(&_i2, ivlbas_value + begidx_value), ivlbeg);
+        DAFGDA(handle, Arg(&__i1, ivlbas_value + begidx_value), Arg(&__i2, ivlbas_value + begidx_value), ivlbeg);
         ivlbeg_value = *ivlbeg;
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -1581,12 +1581,12 @@ public unsafe partial class SpiceLib
         // first mini-segment of the output segment will contain packets
         // BEPIDX through EEPIDX of the input mini-segment at index BEGIDX.
         //
-        int _last1 = eepidx_value;
-        for (i_value = bepidx_value; i_value <= _last1; i_value += 1)
+        int __last1 = eepidx_value;
+        for (i_value = bepidx_value; i_value <= __last1; i_value += 1)
         {
             bufbas_value = minib_value - 1 + ((i_value - 1) * pktsiz_value);
 
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + pktsiz_value), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + pktsiz_value), data);
 
             *pktsiz = pktsiz_value;
             DAFADA(data, pktsiz);
@@ -1594,7 +1594,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1640,18 +1640,18 @@ public unsafe partial class SpiceLib
         // bound of the input interval, or a boundary epoch (first or last)
         // of the output epoch list, whichever is most restrictive.
         //
-        int _last2 = eepidx_value;
-        for (i_value = bepidx_value; i_value <= _last2; i_value += 1)
+        int __last2 = eepidx_value;
+        for (i_value = bepidx_value; i_value <= __last2; i_value += 1)
         {
             bufbas_value = (minib_value - 1) + (npkt_value * pktsiz_value) + (i_value - 1);
 
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
-            DAFADA(data, Arg(&_i1, 1));
+            DAFADA(data, Arg(&__i1, 1));
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1725,8 +1725,8 @@ public unsafe partial class SpiceLib
 
         minndr_value = (minnpk_value - 1) / dirsiz;
 
-        int _last3 = minndr_value;
-        for (i_value = 1; i_value <= _last3; i_value += 1)
+        int __last3 = minndr_value;
+        for (i_value = 1; i_value <= __last3; i_value += 1)
         {
             //
             // Set BUFBAS to the address that immediately precedes the
@@ -1736,13 +1736,13 @@ public unsafe partial class SpiceLib
             //
             bufbas_value = (minib_value - 1) + (npkt_value * pktsiz_value) + (bepidx_value - 1) + (i_value * dirsiz) - 1;
 
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
-            DAFADA(data, Arg(&_i1, 1));
+            DAFADA(data, Arg(&__i1, 1));
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1783,13 +1783,13 @@ public unsafe partial class SpiceLib
         //
         // Finally, write out the control area for the first mini-segment.
         //
-        DAFADA(Arg(&_d1, (double)subtyp_value), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)wndsiz_value), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)minnpk_value), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)subtyp_value), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)wndsiz_value), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)minnpk_value), Arg(&__i1, 1));
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -1887,12 +1887,12 @@ public unsafe partial class SpiceLib
             //
             bufbas_value = ivlbas_value + curivl_value;
 
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), ivlend);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), ivlend);
             ivlend_value = *ivlend;
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -1943,11 +1943,11 @@ public unsafe partial class SpiceLib
                 //
                 bufbas_value = ptrbas_value + curivl_value - 1;
 
-                DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 2), data);
+                DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 2), data);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -1999,7 +1999,7 @@ public unsafe partial class SpiceLib
 
                 while (remain_value > 0)
                 {
-                    DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+                    DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
                     *nread = nread_value;
                     DAFADA(data, nread);
@@ -2007,7 +2007,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                         *begidx = begidx_value;
                         *bepidx = bepidx_value;
                         *bufbas = bufbas_value;
@@ -2070,12 +2070,12 @@ public unsafe partial class SpiceLib
                 {
                     bufbas_value = ivlbas_value + curivl_value;
 
-                    DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), ivlend);
+                    DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), ivlend);
                     ivlend_value = *ivlend;
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                         *begidx = begidx_value;
                         *bepidx = bepidx_value;
                         *bufbas = bufbas_value;
@@ -2164,11 +2164,11 @@ public unsafe partial class SpiceLib
                 // In order to extract data from the mini-segment, we'll need
                 // its address range.
                 //
-                DAFGDA(handle, Arg(&_i1, ptrbas_value + endidx_value), Arg(&_i2, ptrbas_value + endidx_value + 1), data);
+                DAFGDA(handle, Arg(&__i1, ptrbas_value + endidx_value), Arg(&__i2, ptrbas_value + endidx_value + 1), data);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2213,11 +2213,11 @@ public unsafe partial class SpiceLib
                 //
                 bufbas_value = minie_value - ctrlsz;
 
-                DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + ctrlsz), contrl);
+                DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + ctrlsz), contrl);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2266,15 +2266,15 @@ public unsafe partial class SpiceLib
                 //
                 if ((subtyp_value < 0) || (subtyp_value >= s19nst))
                 {
-                    SETMSG(_text + 119288 /* "Unexpected SPK type 19 subtype # found in type 19 segment within mini-segment #." */, 80);
+                    SETMSG(__text + 119288 /* "Unexpected SPK type 19 subtype # found in type 19 segment within mini-segment #." */, 80);
                     *subtyp = subtyp_value;
-                    ERRINT(_text + 992 /* "#" */, 1, subtyp);
+                    ERRINT(__text + 992 /* "#" */, 1, subtyp);
                     subtyp_value = *subtyp;
                     *curivl = curivl_value;
-                    ERRINT(_text + 992 /* "#" */, 1, curivl);
+                    ERRINT(__text + 992 /* "#" */, 1, curivl);
                     curivl_value = *curivl;
-                    SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2332,11 +2332,11 @@ public unsafe partial class SpiceLib
 
                 bufbas_value = minbep_value;
 
-                DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+                DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2385,11 +2385,11 @@ public unsafe partial class SpiceLib
 
                     nread_value = Math.Min(bufsiz, remain_value);
 
-                    DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + nread_value), data);
+                    DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + nread_value), data);
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                         *begidx = begidx_value;
                         *bepidx = bepidx_value;
                         *bufbas = bufbas_value;
@@ -2463,18 +2463,18 @@ public unsafe partial class SpiceLib
                     //
                     DAFHFN(handle, spk, 255);
 
-                    SETMSG(_text + 120400 /* "Input file: #. Segment address range: #:#. Structural error found: no epochs in final input interval exceed END. Interval index is #; END is #." */, 143);
-                    ERRCH(_text + 992 /* "#" */, 1, spk, 255);
-                    ERRINT(_text + 992 /* "#" */, 1, baddr);
+                    SETMSG(__text + 120400 /* "Input file: #. Segment address range: #:#. Structural error found: no epochs in final input interval exceed END. Interval index is #; END is #." */, 143);
+                    ERRCH(__text + 992 /* "#" */, 1, spk, 255);
+                    ERRINT(__text + 992 /* "#" */, 1, baddr);
                     baddr_value = *baddr;
-                    ERRINT(_text + 992 /* "#" */, 1, eaddr);
+                    ERRINT(__text + 992 /* "#" */, 1, eaddr);
                     *endidx = endidx_value;
-                    ERRINT(_text + 992 /* "#" */, 1, endidx);
+                    ERRINT(__text + 992 /* "#" */, 1, endidx);
                     endidx_value = *endidx;
-                    ERRDP(_text + 992 /* "#" */, 1, end);
+                    ERRDP(__text + 992 /* "#" */, 1, end);
                     end_value = *end;
-                    SIGERR(_text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    SIGERR(__text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2564,27 +2564,27 @@ public unsafe partial class SpiceLib
                     //
                     DAFHFN(handle, spk, 255);
 
-                    SETMSG(_text + 120544 /* "Input file: #. Segment address range: #:#. BEPIDX = #; EEPIDX = #; NPKT = #.Interval index is #; END is #." */, 106);
-                    ERRCH(_text + 992 /* "#" */, 1, spk, 255);
-                    ERRINT(_text + 992 /* "#" */, 1, baddr);
+                    SETMSG(__text + 120544 /* "Input file: #. Segment address range: #:#. BEPIDX = #; EEPIDX = #; NPKT = #.Interval index is #; END is #." */, 106);
+                    ERRCH(__text + 992 /* "#" */, 1, spk, 255);
+                    ERRINT(__text + 992 /* "#" */, 1, baddr);
                     baddr_value = *baddr;
-                    ERRINT(_text + 992 /* "#" */, 1, eaddr);
+                    ERRINT(__text + 992 /* "#" */, 1, eaddr);
                     *bepidx = bepidx_value;
-                    ERRINT(_text + 992 /* "#" */, 1, bepidx);
+                    ERRINT(__text + 992 /* "#" */, 1, bepidx);
                     bepidx_value = *bepidx;
                     *eepidx = eepidx_value;
-                    ERRINT(_text + 992 /* "#" */, 1, eepidx);
+                    ERRINT(__text + 992 /* "#" */, 1, eepidx);
                     eepidx_value = *eepidx;
                     *npkt = npkt_value;
-                    ERRINT(_text + 992 /* "#" */, 1, npkt);
+                    ERRINT(__text + 992 /* "#" */, 1, npkt);
                     npkt_value = *npkt;
                     *endidx = endidx_value;
-                    ERRINT(_text + 992 /* "#" */, 1, endidx);
+                    ERRINT(__text + 992 /* "#" */, 1, endidx);
                     endidx_value = *endidx;
-                    ERRDP(_text + 992 /* "#" */, 1, end);
+                    ERRDP(__text + 992 /* "#" */, 1, end);
                     end_value = *end;
-                    SIGERR(_text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    SIGERR(__text + 120248 /* "SPICE(SPKSTRUCTUREERROR)" */, 24);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2624,12 +2624,12 @@ public unsafe partial class SpiceLib
                 //
                 // Write the packets of the last mini-segment.
                 //
-                int _last4 = eepidx_value;
-                for (i_value = 1; i_value <= _last4; i_value += 1)
+                int __last4 = eepidx_value;
+                for (i_value = 1; i_value <= __last4; i_value += 1)
                 {
                     bufbas_value = (minib_value - 1) + ((i_value - 1) * pktsiz_value);
 
-                    DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + pktsiz_value), data);
+                    DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + pktsiz_value), data);
 
                     *pktsiz = pktsiz_value;
                     DAFADA(data, pktsiz);
@@ -2637,7 +2637,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                         *begidx = begidx_value;
                         *bepidx = bepidx_value;
                         *bufbas = bufbas_value;
@@ -2679,18 +2679,18 @@ public unsafe partial class SpiceLib
                 // Write the epochs of the last mini-segment. Save the
                 // final epoch; we'll need it later.
                 //
-                int _last5 = eepidx_value;
-                for (i_value = 1; i_value <= _last5; i_value += 1)
+                int __last5 = eepidx_value;
+                for (i_value = 1; i_value <= __last5; i_value += 1)
                 {
                     bufbas_value = (minib_value - 1) + (npkt_value * pktsiz_value) + (i_value - 1);
 
-                    DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+                    DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
-                    DAFADA(data, Arg(&_i1, 1));
+                    DAFADA(data, Arg(&__i1, 1));
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                         *begidx = begidx_value;
                         *bepidx = bepidx_value;
                         *bufbas = bufbas_value;
@@ -2746,18 +2746,18 @@ public unsafe partial class SpiceLib
 
                 minndr_value = (minnpk_value - 1) / dirsiz;
 
-                int _last6 = minndr_value;
-                for (i_value = 1; i_value <= _last6; i_value += 1)
+                int __last6 = minndr_value;
+                for (i_value = 1; i_value <= __last6; i_value += 1)
                 {
                     bufbas_value = (minib_value - 1) + (npkt_value * pktsiz_value) + (i_value * dirsiz) - 1;
 
-                    DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+                    DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
-                    DAFADA(data, Arg(&_i1, 1));
+                    DAFADA(data, Arg(&__i1, 1));
 
                     if (FAILED())
                     {
-                        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                         *begidx = begidx_value;
                         *bepidx = bepidx_value;
                         *bufbas = bufbas_value;
@@ -2799,13 +2799,13 @@ public unsafe partial class SpiceLib
                 // Finally, write out the control area for the last
                 // mini-segment.
                 //
-                DAFADA(Arg(&_d1, (double)subtyp_value), Arg(&_i1, 1));
-                DAFADA(Arg(&_d1, (double)wndsiz_value), Arg(&_i1, 1));
-                DAFADA(Arg(&_d1, (double)minnpk_value), Arg(&_i1, 1));
+                DAFADA(Arg(&__d1, (double)subtyp_value), Arg(&__i1, 1));
+                DAFADA(Arg(&__d1, (double)wndsiz_value), Arg(&__i1, 1));
+                DAFADA(Arg(&__d1, (double)minnpk_value), Arg(&__i1, 1));
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -2876,11 +2876,11 @@ public unsafe partial class SpiceLib
         //
         // The first interval start time is IV1BEG.
         //
-        DAFADA(iv1beg, Arg(&_i1, 1));
+        DAFADA(iv1beg, Arg(&__i1, 1));
 
         if (FAILED())
         {
-            CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+            CHKOUT(__text + 120128 /* "SPKS19" */, 6);
             *begidx = begidx_value;
             *bepidx = bepidx_value;
             *bufbas = bufbas_value;
@@ -2926,11 +2926,11 @@ public unsafe partial class SpiceLib
             // The final interval boundary is the stop time of
             // the first interval.
             //
-            DAFADA(iv1end, Arg(&_i1, 1));
+            DAFADA(iv1end, Arg(&__i1, 1));
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -2998,18 +2998,18 @@ public unsafe partial class SpiceLib
             //
             // Transfer interval boundaries from the middle group.
             //
-            int _last7 = ub_value;
-            for (i_value = 2; i_value <= _last7; i_value += 1)
+            int __last7 = ub_value;
+            for (i_value = 2; i_value <= __last7; i_value += 1)
             {
                 bufbas_value = ivlbas_value + (begidx_value - 1) + (i_value - 1);
 
-                DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+                DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
-                DAFADA(&data[0], Arg(&_i1, 1));
+                DAFADA(&data[0], Arg(&__i1, 1));
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -3061,12 +3061,12 @@ public unsafe partial class SpiceLib
                 // mini-segment was written, and it was updated if necessary
                 // in the block of code that transferred the middle group.
                 //
-                DAFADA(ivfbeg, Arg(&_i1, 1));
-                DAFADA(ivfend, Arg(&_i1, 1));
+                DAFADA(ivfbeg, Arg(&__i1, 1));
+                DAFADA(ivfend, Arg(&__i1, 1));
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -3128,8 +3128,8 @@ public unsafe partial class SpiceLib
         //
         nsdir_value = noivl_value / dirsiz;
 
-        int _last8 = nsdir_value;
-        for (i_value = 1; i_value <= _last8; i_value += 1)
+        int __last8 = nsdir_value;
+        for (i_value = 1; i_value <= __last8; i_value += 1)
         {
             //
             // Look up the interval boundary at offset I*DIRSIZ from
@@ -3137,16 +3137,16 @@ public unsafe partial class SpiceLib
             //
             bufbas_value = ivlbas_value + (begidx_value - 1) + (i_value * dirsiz) - 1;
 
-            DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+            DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
             //
             // Write this directory entry to the output segment.
             //
-            DAFADA(data, Arg(&_i1, 1));
+            DAFADA(data, Arg(&__i1, 1));
 
             if (FAILED())
             {
-                CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                 *begidx = begidx_value;
                 *bepidx = bepidx_value;
                 *bufbas = bufbas_value;
@@ -3190,7 +3190,7 @@ public unsafe partial class SpiceLib
         // The first output mini-segment ranges from relative
         // addresses 1 : MIN1SZ.
         //
-        DAFADA(Arg(&_d1, (double)1), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)1), Arg(&__i1, 1));
 
         if (noivl_value == 1)
         {
@@ -3201,7 +3201,7 @@ public unsafe partial class SpiceLib
             // Note that MIN1SZ was initialized after the first output
             // mini-segment was written.
             //
-            DAFADA(Arg(&_d1, (double)(min1sz_value + 1)), Arg(&_i1, 1));
+            DAFADA(Arg(&__d1, (double)(min1sz_value + 1)), Arg(&__i1, 1));
         }
         else
         {
@@ -3252,15 +3252,15 @@ public unsafe partial class SpiceLib
             // final address of the first output mini-segment and the final
             // address of the input mini-segment at index BEGIDX.
             //
-            int _last9 = ub_value;
-            for (i_value = 2; i_value <= _last9; i_value += 1)
+            int __last9 = ub_value;
+            for (i_value = 2; i_value <= __last9; i_value += 1)
             {
                 //
                 // Look up the Ith start pointer.
                 //
                 bufbas_value = ptrbas_value + (begidx_value - 1) + (i_value - 1);
 
-                DAFGDA(handle, Arg(&_i1, bufbas_value + 1), Arg(&_i2, bufbas_value + 1), data);
+                DAFGDA(handle, Arg(&__i1, bufbas_value + 1), Arg(&__i2, bufbas_value + 1), data);
 
                 //
                 // On the first pass, compute the pointer shift amount.
@@ -3272,11 +3272,11 @@ public unsafe partial class SpiceLib
 
                 start_value = Nint(data[0]) + shift_value;
 
-                DAFADA(Arg(&_d1, (double)start_value), Arg(&_i1, 1));
+                DAFADA(Arg(&__d1, (double)start_value), Arg(&__i1, 1));
 
                 if (FAILED())
                 {
-                    CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+                    CHKOUT(__text + 120128 /* "SPKS19" */, 6);
                     *begidx = begidx_value;
                     *bepidx = bepidx_value;
                     *bufbas = bufbas_value;
@@ -3329,7 +3329,7 @@ public unsafe partial class SpiceLib
                 //
                 // Write the pointer.
                 //
-                DAFADA(Arg(&_d1, (double)(start_value + minfsz_value)), Arg(&_i1, 1));
+                DAFADA(Arg(&__d1, (double)(start_value + minfsz_value)), Arg(&__i1, 1));
             }
         }
 
@@ -3337,10 +3337,10 @@ public unsafe partial class SpiceLib
         // Write the interval count and selection flag to the
         // new segment.
         //
-        DAFADA(Arg(&_d1, (double)isel_value), Arg(&_i1, 1));
-        DAFADA(Arg(&_d1, (double)noivl_value), Arg(&_i1, 1));
+        DAFADA(Arg(&__d1, (double)isel_value), Arg(&__i1, 1));
+        DAFADA(Arg(&__d1, (double)noivl_value), Arg(&__i1, 1));
 
-        CHKOUT(_text + 120128 /* "SPKS19" */, 6);
+        CHKOUT(__text + 120128 /* "SPKS19" */, 6);
         *begidx = begidx_value;
         *bepidx = bepidx_value;
         *bufbas = bufbas_value;

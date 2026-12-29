@@ -191,15 +191,15 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double kepleq = 0;
-        byte* _locals = _region.Start + 143648;
+        byte* __locals = _region.Start + 143648;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[16];
+            __locals = __onStack;
         }
-        double* evec = (double*)_locals;
+        double* evec = (double*)__locals;
         double e2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double ml_value = *ml;
@@ -214,16 +214,16 @@ public unsafe partial class SpiceLib
         if (e2 >= 0.81)
         {
             kepleq = 0.0;
-            _CHKIN_core(_text + 77928 /* "KEPLEQ" */, 6);
-            SETMSG(_text + 77936 /* "The values of H and K supplied to KEPLEQ must satisfy the inequality H*H + K*K < ECC**2 where ECC is the eccentricity threshold of 0.9.  The values of H and K are: # and # respectively. H*H + K*K = #. " */, 201);
+            _CHKIN_core(__text + 77928 /* "KEPLEQ" */, 6);
+            SETMSG(__text + 77936 /* "The values of H and K supplied to KEPLEQ must satisfy the inequality H*H + K*K < ECC**2 where ECC is the eccentricity threshold of 0.9.  The values of H and K are: # and # respectively. H*H + K*K = #. " */, 201);
 
-            _ERRDP_core(_text + 992 /* "#" */, 1, h);
+            _ERRDP_core(__text + 992 /* "#" */, 1, h);
             h_value = *h;
-            _ERRDP_core(_text + 992 /* "#" */, 1, k);
+            _ERRDP_core(__text + 992 /* "#" */, 1, k);
             k_value = *k;
-            _ERRDP_core(_text + 992 /* "#" */, 1, &e2);
-            SIGERR(_text + 78144 /* "SPICE(ECCOUTOFBOUNDS)" */, 21);
-            _CHKOUT_core(_text + 77928 /* "KEPLEQ" */, 6);
+            _ERRDP_core(__text + 992 /* "#" */, 1, &e2);
+            SIGERR(__text + 78144 /* "SPICE(ECCOUTOFBOUNDS)" */, 21);
+            _CHKOUT_core(__text + 77928 /* "KEPLEQ" */, 6);
             return kepleq;
         }
 
@@ -293,14 +293,14 @@ public unsafe partial class SpiceLib
     private double _KEPLEQ_scoped(double* ml, double* h, double* k)
     {
         // KEPLEQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _KEPLEQ_core(ml, h, k);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

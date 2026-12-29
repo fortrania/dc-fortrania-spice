@@ -148,7 +148,7 @@ public unsafe partial class FrmDiffMain
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double ticks = 0;
         double sclkd = 0;
 
@@ -161,20 +161,20 @@ public unsafe partial class FrmDiffMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 15064 /* "ET2STR" */, 6);
+            _SpiceLib.CHKIN(__text + 15064 /* "ET2STR" */, 6);
         }
 
         //
         // Convert ET to string depending on specified type.
         //
-        if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3632 /* ETVAL = "et" */, 2))
+        if (_SpiceLib.EQSTR(timfmt, timfmt_len, __text + 3632 /* ETVAL = "et" */, 2))
         {
             //
             // Output string should contain ET seconds. Use DPSTRP.
             //
             DPSTRP(et, sigdig, @string, string_len);
         }
-        else if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3656 /* SCTVAL = "ticks" */, 5))
+        else if (_SpiceLib.EQSTR(timfmt, timfmt_len, __text + 3656 /* SCTVAL = "ticks" */, 5))
         {
             //
             // Output string should contain SCLK ticks. Use SCE2C and
@@ -183,14 +183,14 @@ public unsafe partial class FrmDiffMain
             _SpiceLib.SCE2C(sclkid, et, &ticks);
             _Support.DPSTRE(&ticks, sigdig, @string, string_len);
         }
-        else if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3640 /* SCSVAL = "sclk" */, 4))
+        else if (_SpiceLib.EQSTR(timfmt, timfmt_len, __text + 3640 /* SCSVAL = "sclk" */, 4))
         {
             //
             // Output string should contain SCLK string. Use SCE2S.
             //
             _SpiceLib.SCE2S(sclkid, et, @string, string_len);
         }
-        else if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3648 /* SCDVAL = "sclkd" */, 5))
+        else if (_SpiceLib.EQSTR(timfmt, timfmt_len, __text + 3648 /* SCDVAL = "sclkd" */, 5))
         {
             //
             // Output string should contain decimal SCLK. Convert ET to SCLK
@@ -212,7 +212,7 @@ public unsafe partial class FrmDiffMain
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 15064 /* "ET2STR" */, 6);
+        _SpiceLib.CHKOUT(__text + 15064 /* "ET2STR" */, 6);
 
         return;
     }

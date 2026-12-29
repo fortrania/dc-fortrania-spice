@@ -216,7 +216,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int size = 0;
         if (RETURN())
         {
@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 98744 /* "SCARDC" */, 6);
+            CHKIN(__text + 98744 /* "SCARDC" */, 6);
         }
 
         //
@@ -236,10 +236,10 @@ public unsafe partial class SpiceLib
 
         if ((*card < 0) || (*card > size))
         {
-            SETMSG(_text + 98752 /* "Attempt to set cardinality of cell to invalid value.  The value was #." */, 70);
-            ERRINT(_text + 992 /* "#" */, 1, card);
-            SIGERR(_text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
-            CHKOUT(_text + 98744 /* "SCARDC" */, 6);
+            SETMSG(__text + 98752 /* "Attempt to set cardinality of cell to invalid value.  The value was #." */, 70);
+            ERRINT(__text + 992 /* "#" */, 1, card);
+            SIGERR(__text + 4312 /* "SPICE(INVALIDCARDINALITY)" */, 25);
+            CHKOUT(__text + 98744 /* "SCARDC" */, 6);
             return;
         }
 
@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
         //
         ENCHAR(card, cell + 5 * cell_len, cell_len);
 
-        CHKOUT(_text + 98744 /* "SCARDC" */, 6);
+        CHKOUT(__text + 98744 /* "SCARDC" */, 6);
         return;
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPDCMPL()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        _state_ZZPDCMPL = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(24);
+        _state_ZZPDCMPL = __state;
+        return __state;
     }
 
     // $Procedure ZZPDCMPL (Planetodetic coordinates, compare latitudes )
@@ -232,25 +232,25 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int eq = 0;
         const int gt = 1;
         const int lt = -1;
-        byte* _state = _state_ZZPDCMPL;
-        if (_state == null)
+        byte* __state = _state_ZZPDCMPL;
+        if (__state == null)
         {
-            _state = _load_ZZPDCMPL();
+            __state = _load_ZZPDCMPL();
         }
-        double* apex = (double*)(_state + 0);
+        double* apex = (double*)(__state + 0);
         double lon = 0;
         double offpcl = 0;
-        byte* _locals = _region.Start + 105592;
+        byte* __locals = _region.Start + 105592;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[24];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[24];
+            __locals = __onStack;
         }
-        double* offset = (double*)_locals;
+        double* offset = (double*)__locals;
         double r = 0;
         double rp = 0;
         double xincpt = 0;
@@ -262,7 +262,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 231368 /* "ZZPDCMPL" */, 8);
+        _CHKIN_core(__text + 231368 /* "ZZPDCMPL" */, 8);
 
         //
         // Treat points on the Z axis as a special case. The
@@ -316,7 +316,7 @@ public unsafe partial class SpiceLib
                 }
             }
 
-            _CHKOUT_core(_text + 231368 /* "ZZPDCMPL" */, 8);
+            _CHKOUT_core(__text + 231368 /* "ZZPDCMPL" */, 8);
             return;
         }
 
@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 231368 /* "ZZPDCMPL" */, 8);
+            _CHKOUT_core(__text + 231368 /* "ZZPDCMPL" */, 8);
             return;
         }
 
@@ -358,7 +358,7 @@ public unsafe partial class SpiceLib
                 *rel = lt;
             }
 
-            _CHKOUT_core(_text + 231368 /* "ZZPDCMPL" */, 8);
+            _CHKOUT_core(__text + 231368 /* "ZZPDCMPL" */, 8);
             return;
         }
 
@@ -490,7 +490,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 231368 /* "ZZPDCMPL" */, 8);
+        _CHKOUT_core(__text + 231368 /* "ZZPDCMPL" */, 8);
         return;
     }
 
@@ -498,14 +498,14 @@ public unsafe partial class SpiceLib
     private void _ZZPDCMPL_scoped(double* re, double* f, double* p, double* lat, int* rel)
     {
         // ZZPDCMPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPDCMPL_core(re, f, p, lat, rel);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

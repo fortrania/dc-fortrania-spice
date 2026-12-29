@@ -176,19 +176,19 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double a = 0;
         double argp = 0;
         double decpol = 0;
         double ecc = 0;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1720];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1720];
+            __locals = __onStack;
         }
-        double* elts = (double*)_locals;
-        double* eqel = (double*)(_locals + 64);
+        double* elts = (double*)__locals;
+        double* eqel = (double*)(__locals + 64);
         double et = 0;
         double fivdpd = 0;
         double gm = 0;
@@ -201,33 +201,33 @@ public unsafe partial class TSpiceMain
         double t0 = 0;
         double tendpd = 0;
         double theta = 0;
-        double* rot = (double*)(_locals + 136);
-        double* toinrt = (double*)(_locals + 208);
-        double* state = (double*)(_locals + 280);
-        double* state1 = (double*)(_locals + 328);
-        double* state2 = (double*)(_locals + 376);
-        double* tmpsta = (double*)(_locals + 424);
-        double* xform = (double*)(_locals + 472);
-        double* rotto = (double*)(_locals + 760);
-        double* rotfrm = (double*)(_locals + 1048);
-        double* temp = (double*)(_locals + 1336);
-        double* k = (double*)(_locals + 1624);
-        double* x = (double*)(_locals + 1648);
-        double* y = (double*)(_locals + 1672);
-        double* z = (double*)(_locals + 1696);
+        double* rot = (double*)(__locals + 136);
+        double* toinrt = (double*)(__locals + 208);
+        double* state = (double*)(__locals + 280);
+        double* state1 = (double*)(__locals + 328);
+        double* state2 = (double*)(__locals + 376);
+        double* tmpsta = (double*)(__locals + 424);
+        double* xform = (double*)(__locals + 472);
+        double* rotto = (double*)(__locals + 760);
+        double* rotfrm = (double*)(__locals + 1048);
+        double* temp = (double*)(__locals + 1336);
+        double* k = (double*)(__locals + 1624);
+        double* x = (double*)(__locals + 1648);
+        double* y = (double*)(__locals + 1672);
+        double* z = (double*)(__locals + 1696);
         int i = 0;
         int j = 0;
-        int _i1 = 0;
-        int _i2 = 0;
-        int _i3 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
+        int __i3 = 0;
+        double __d1 = 0;
 
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 173624 /* "F_EQNCPV" */, 8);
+        _TestUtil.TOPEN(__text + 173624 /* "F_EQNCPV" */, 8);
 
-        _TestUtil.TCASE(_text + 173640 /* "This compares EQNCPV with CONICS for the case when the rates of node and argument of periapse are zero and the pole of the central frame is aligned with the pole of an inertial frame. " */, 184);
+        _TestUtil.TCASE(__text + 173640 /* "This compares EQNCPV with CONICS for the case when the rates of node and argument of periapse are zero and the pole of the central frame is aligned with the pole of an inertial frame. " */, 184);
 
         p = 10000.0;
         gm = 398600.436;
@@ -271,13 +271,13 @@ public unsafe partial class TSpiceMain
             _SpiceLib.CONICS(elts, &et, state1);
             _SpiceLib.EQNCPV(&et, &t0, eqel, &rapol, &decpol, state2);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 173832 /* "POSITION" */, 8, &state2[0], _text + 3440 /* "~/" */, 2, &state1[0], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
-            _TestUtil._CHCKAD_core(_text + 173848 /* "VELOCITY" */, 8, &state2[3], _text + 3440 /* "~/" */, 2, &state1[3], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173832 /* "POSITION" */, 8, &state2[0], __text + 3440 /* "~/" */, 2, &state1[0], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173848 /* "VELOCITY" */, 8, &state2[3], __text + 3440 /* "~/" */, 2, &state1[3], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
         }
 
-        _TestUtil.TCASE(_text + 173864 /* "Test to make sure we can accurately compute the state of an object that has non-zero rates for the longitude of the ascending node. " */, 132);
+        _TestUtil.TCASE(__text + 173864 /* "Test to make sure we can accurately compute the state of an object that has non-zero rates for the longitude of the ascending node. " */, 132);
 
         p = 10000.0;
         gm = 398600.436;
@@ -368,17 +368,17 @@ public unsafe partial class TSpiceMain
             xform[35] = 1.0;
 
             _SpiceLib.CONICS(elts, &et, state);
-            _SpiceLib.MXVG(xform, state, Arg(&_i1, 6), Arg(&_i2, 6), state1);
+            _SpiceLib.MXVG(xform, state, Arg(&__i1, 6), Arg(&__i2, 6), state1);
 
             _SpiceLib.EQNCPV(&et, &t0, eqel, &rapol, &decpol, state2);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 173832 /* "POSITION" */, 8, &state2[0], _text + 3440 /* "~/" */, 2, &state1[0], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
-            _TestUtil._CHCKAD_core(_text + 173848 /* "VELOCITY" */, 8, &state2[3], _text + 3440 /* "~/" */, 2, &state1[3], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173832 /* "POSITION" */, 8, &state2[0], __text + 3440 /* "~/" */, 2, &state1[0], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173848 /* "VELOCITY" */, 8, &state2[3], __text + 3440 /* "~/" */, 2, &state1[3], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
         }
 
-        _TestUtil.TCASE(_text + 174000 /* "Test to make sure that we can accurately compute the state of an object that has a non-zero rate for the argument of periapse. " */, 127);
+        _TestUtil.TCASE(__text + 174000 /* "Test to make sure that we can accurately compute the state of an object that has a non-zero rate for the argument of periapse. " */, 127);
 
         p = 10000.0;
         gm = 398600.436;
@@ -441,7 +441,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.XPOSEG(rotto, Arg(&_i1, 6), Arg(&_i2, 6), rotfrm);
+        _SpiceLib.XPOSEG(rotto, Arg(&__i1, 6), Arg(&__i2, 6), rotfrm);
 
         et = t0 - 10000.0;
 
@@ -492,21 +492,21 @@ public unsafe partial class TSpiceMain
             xform[34] = 0.0;
             xform[35] = 1.0;
 
-            _SpiceLib.MXMG(xform, rotfrm, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), temp);
-            _SpiceLib.MXMG(rotto, temp, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xform);
+            _SpiceLib.MXMG(xform, rotfrm, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), temp);
+            _SpiceLib.MXMG(rotto, temp, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xform);
 
             _SpiceLib.CONICS(elts, &et, state);
-            _SpiceLib.MXVG(xform, state, Arg(&_i1, 6), Arg(&_i2, 6), state1);
+            _SpiceLib.MXVG(xform, state, Arg(&__i1, 6), Arg(&__i2, 6), state1);
 
             _SpiceLib.EQNCPV(&et, &t0, eqel, &rapol, &decpol, state2);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 173832 /* "POSITION" */, 8, &state2[0], _text + 3440 /* "~/" */, 2, &state1[0], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
-            _TestUtil._CHCKAD_core(_text + 173848 /* "VELOCITY" */, 8, &state2[3], _text + 3440 /* "~/" */, 2, &state1[3], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173832 /* "POSITION" */, 8, &state2[0], __text + 3440 /* "~/" */, 2, &state1[0], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173848 /* "VELOCITY" */, 8, &state2[3], __text + 3440 /* "~/" */, 2, &state1[3], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
         }
 
-        _TestUtil.TCASE(_text + 174128 /* "Test the equinoctial propagator when precession of both the node and argument of periapse are non-zero. " */, 104);
+        _TestUtil.TCASE(__text + 174128 /* "Test the equinoctial propagator when precession of both the node and argument of periapse are non-zero. " */, 104);
 
         p = 10000.0;
         gm = 398600.436;
@@ -569,7 +569,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.XPOSEG(rotto, Arg(&_i1, 6), Arg(&_i2, 6), rotfrm);
+        _SpiceLib.XPOSEG(rotto, Arg(&__i1, 6), Arg(&__i2, 6), rotfrm);
 
         et = t0 - 10000.0;
 
@@ -620,11 +620,11 @@ public unsafe partial class TSpiceMain
             xform[34] = 0.0;
             xform[35] = 1.0;
 
-            _SpiceLib.MXMG(xform, rotfrm, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), temp);
-            _SpiceLib.MXMG(rotto, temp, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xform);
+            _SpiceLib.MXMG(xform, rotfrm, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), temp);
+            _SpiceLib.MXMG(rotto, temp, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xform);
 
             _SpiceLib.CONICS(elts, &et, state1);
-            _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state);
+            _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state);
 
             theta = (et - t0) * tendpd;
 
@@ -670,17 +670,17 @@ public unsafe partial class TSpiceMain
             xform[34] = 0.0;
             xform[35] = 1.0;
 
-            _SpiceLib.MXVG(xform, state, Arg(&_i1, 6), Arg(&_i2, 6), state1);
+            _SpiceLib.MXVG(xform, state, Arg(&__i1, 6), Arg(&__i2, 6), state1);
 
             _SpiceLib.EQNCPV(&et, &t0, eqel, &rapol, &decpol, state2);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 173832 /* "POSITION" */, 8, &state2[0], _text + 3440 /* "~/" */, 2, &state1[0], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
-            _TestUtil._CHCKAD_core(_text + 173848 /* "VELOCITY" */, 8, &state2[3], _text + 3440 /* "~/" */, 2, &state1[3], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173832 /* "POSITION" */, 8, &state2[0], __text + 3440 /* "~/" */, 2, &state1[0], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173848 /* "VELOCITY" */, 8, &state2[3], __text + 3440 /* "~/" */, 2, &state1[3], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
         }
 
-        _TestUtil.TCASE(_text + 174240 /* "Apply the same test as the previous case with the RA and DEC of the pole of the equatorial frame set so that the axes of the equatorial frame are not aligned with the inertial frame. " */, 183);
+        _TestUtil.TCASE(__text + 174240 /* "Apply the same test as the previous case with the RA and DEC of the pole of the equatorial frame set so that the axes of the equatorial frame are not aligned with the inertial frame. " */, 183);
 
         p = 10000.0;
         gm = 398600.436;
@@ -766,7 +766,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.XPOSEG(rotto, Arg(&_i1, 6), Arg(&_i2, 6), rotfrm);
+        _SpiceLib.XPOSEG(rotto, Arg(&__i1, 6), Arg(&__i2, 6), rotfrm);
 
         et = t0 - 10000.0;
 
@@ -817,11 +817,11 @@ public unsafe partial class TSpiceMain
             xform[34] = 0.0;
             xform[35] = 1.0;
 
-            _SpiceLib.MXMG(xform, rotfrm, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), temp);
-            _SpiceLib.MXMG(rotto, temp, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xform);
+            _SpiceLib.MXMG(xform, rotfrm, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), temp);
+            _SpiceLib.MXMG(rotto, temp, Arg(&__i1, 6), Arg(&__i2, 6), Arg(&__i3, 6), xform);
 
             _SpiceLib.CONICS(elts, &et, state1);
-            _SpiceLib.MXVG(xform, state1, Arg(&_i1, 6), Arg(&_i2, 6), state);
+            _SpiceLib.MXVG(xform, state1, Arg(&__i1, 6), Arg(&__i2, 6), state);
 
             theta = (et - t0) * tendpd;
 
@@ -867,17 +867,17 @@ public unsafe partial class TSpiceMain
             xform[34] = 0.0;
             xform[35] = 1.0;
 
-            _SpiceLib.MXVG(xform, state, Arg(&_i1, 6), Arg(&_i2, 6), state1);
+            _SpiceLib.MXVG(xform, state, Arg(&__i1, 6), Arg(&__i2, 6), state1);
             _SpiceLib.MXV(toinrt, state1, tmpsta);
             _SpiceLib.MXV(toinrt, &state1[3], &tmpsta[3]);
-            _SpiceLib.MOVED(tmpsta, Arg(&_i1, 6), state1);
+            _SpiceLib.MOVED(tmpsta, Arg(&__i1, 6), state1);
 
             _SpiceLib.EQNCPV(&et, &t0, eqel, &rapol, &decpol, state2);
 
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _TestUtil._CHCKAD_core(_text + 173832 /* "POSITION" */, 8, &state2[0], _text + 3440 /* "~/" */, 2, &state1[0], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
-            _TestUtil._CHCKAD_core(_text + 173848 /* "VELOCITY" */, 8, &state2[3], _text + 3440 /* "~/" */, 2, &state1[3], Arg(&_i1, 3), Arg(&_d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173832 /* "POSITION" */, 8, &state2[0], __text + 3440 /* "~/" */, 2, &state1[0], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
+            _TestUtil._CHCKAD_core(__text + 173848 /* "VELOCITY" */, 8, &state2[3], __text + 3440 /* "~/" */, 2, &state1[3], Arg(&__i1, 3), Arg(&__d1, 5E-12), ok);
         }
 
         _TestUtil.T_SUCCESS(ok);
@@ -888,14 +888,14 @@ public unsafe partial class TSpiceMain
     private void _F_EQNCPV_scoped(int* ok)
     {
         // F_EQNCPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_EQNCPV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

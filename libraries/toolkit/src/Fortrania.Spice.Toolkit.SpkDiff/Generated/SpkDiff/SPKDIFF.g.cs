@@ -33,9 +33,9 @@ public unsafe partial class SpkDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKDIFF()
     {
-        byte* _state = _stateMemory.Allocate(112046456);
-        _state_SPKDIFF = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(112046456);
+        _state_SPKDIFF = __state;
+        return __state;
     }
 
     // $Procedure   SPKDIFF ( Compare two SPK files. )
@@ -154,68 +154,68 @@ public unsafe partial class SpkDiffMain
         // version.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int winsiz = 1000000;
         const int maxitr = 1000000;
         const double stppad = 0.5;
         const int infmax = 27;
-        byte* _state = _state_SPKDIFF;
-        if (_state == null)
+        byte* __state = _state_SPKDIFF;
+        if (__state == null)
         {
-            _state = _load_SPKDIFF();
+            __state = _load_SPKDIFF();
         }
-        byte* hlline = _state + 0;
-        byte* error = _state + 5120;
-        byte* gapstr = _state + 6960;
-        byte* infmsg = _state + 7984;
-        byte* kernls = _state + 35632;
-        byte* line = _state + 38704;
-        byte* spk = _state + 39728;
-        byte* stpstr = _state + 41776;
-        byte* time = _state + 42800;
-        byte* timfmt = _state + 44848;
-        byte* bodnam = _state + 45872;
-        byte* cennam = _state + 45936;
-        byte* diftyp = _state + 46000;
-        byte* frame = _state + 46032;
-        byte* hword = _state + 46096;
-        double* cmpwin = (double*)(_state + 46128);
-        double* epoch = (double*)(_state + 8046176);
-        double* et = (double*)(_state + 16046176);
-        double* hdp1 = (double*)(_state + 16046192);
-        double* hdp2 = (double*)(_state + 16046200);
-        double* hdp3 = (double*)(_state + 16046208);
-        double* hdp4 = (double*)(_state + 16046216);
-        double* state1 = (double*)(_state + 16046224);
-        double* state2 = (double*)(_state + 64046224);
-        double* step = (double*)(_state + 112046224);
-        double* stepsv = (double*)(_state + 112046232);
-        double* winmes = (double*)(_state + 112046240);
-        int* bodid = (int*)(_state + 112046248);
-        int* cenid = (int*)(_state + 112046256);
-        int* count = (int*)(_state + 112046264);
-        int* erridx = (int*)(_state + 112046268);
-        int* i = (int*)(_state + 112046272);
-        int* infcnt = (int*)(_state + 112046276);
-        int* j = (int*)(_state + 112046280);
-        int* nitr = (int*)(_state + 112046284);
-        int* nsgcnt = (int*)(_state + 112046288);
-        int* sigdig = (int*)(_state + 112046292);
-        int* sgtcnt = (int*)(_state + 112046296);
-        int* day = (int*)(_state + 112046300);
-        int* hour = (int*)(_state + 112046304);
-        int* minuts = (int*)(_state + 112046308);
-        int* sec = (int*)(_state + 112046312);
-        int* msec = (int*)(_state + 112046316);
-        int* trycnt = (int*)(_state + 112046320);
-        int* done = (int*)(_state + 112046324);
-        int* eponly = (int*)(_state + 112046328);
-        int* infprt = (int*)(_state + 112046332);
-        int* ok = (int*)(_state + 112046440);
-        int* ovrflw = (int*)(_state + 112046444);
-        int* sample = (int*)(_state + 112046448);
-        int _i1 = 0;
-        double _d1 = 0;
+        byte* hlline = __state + 0;
+        byte* error = __state + 5120;
+        byte* gapstr = __state + 6960;
+        byte* infmsg = __state + 7984;
+        byte* kernls = __state + 35632;
+        byte* line = __state + 38704;
+        byte* spk = __state + 39728;
+        byte* stpstr = __state + 41776;
+        byte* time = __state + 42800;
+        byte* timfmt = __state + 44848;
+        byte* bodnam = __state + 45872;
+        byte* cennam = __state + 45936;
+        byte* diftyp = __state + 46000;
+        byte* frame = __state + 46032;
+        byte* hword = __state + 46096;
+        double* cmpwin = (double*)(__state + 46128);
+        double* epoch = (double*)(__state + 8046176);
+        double* et = (double*)(__state + 16046176);
+        double* hdp1 = (double*)(__state + 16046192);
+        double* hdp2 = (double*)(__state + 16046200);
+        double* hdp3 = (double*)(__state + 16046208);
+        double* hdp4 = (double*)(__state + 16046216);
+        double* state1 = (double*)(__state + 16046224);
+        double* state2 = (double*)(__state + 64046224);
+        double* step = (double*)(__state + 112046224);
+        double* stepsv = (double*)(__state + 112046232);
+        double* winmes = (double*)(__state + 112046240);
+        int* bodid = (int*)(__state + 112046248);
+        int* cenid = (int*)(__state + 112046256);
+        int* count = (int*)(__state + 112046264);
+        int* erridx = (int*)(__state + 112046268);
+        int* i = (int*)(__state + 112046272);
+        int* infcnt = (int*)(__state + 112046276);
+        int* j = (int*)(__state + 112046280);
+        int* nitr = (int*)(__state + 112046284);
+        int* nsgcnt = (int*)(__state + 112046288);
+        int* sigdig = (int*)(__state + 112046292);
+        int* sgtcnt = (int*)(__state + 112046296);
+        int* day = (int*)(__state + 112046300);
+        int* hour = (int*)(__state + 112046304);
+        int* minuts = (int*)(__state + 112046308);
+        int* sec = (int*)(__state + 112046312);
+        int* msec = (int*)(__state + 112046316);
+        int* trycnt = (int*)(__state + 112046320);
+        int* done = (int*)(__state + 112046324);
+        int* eponly = (int*)(__state + 112046328);
+        int* infprt = (int*)(__state + 112046332);
+        int* ok = (int*)(__state + 112046440);
+        int* ovrflw = (int*)(__state + 112046444);
+        int* sample = (int*)(__state + 112046448);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double hdp1_value = *hdp1;
         double hdp2_value = *hdp2;
@@ -239,17 +239,17 @@ public unsafe partial class SpkDiffMain
         //
         // Check in.
         //
-        _SpiceLib.CHKIN(_text + 1600 /* PGMNAM = "spkdiff" */, 7);
+        _SpiceLib.CHKIN(__text + 1600 /* PGMNAM = "spkdiff" */, 7);
 
         //
         // Reset default error messages.
         //
-        _SpiceLib.ERRPRT(_text + 9784 /* "SET" */, 3, _text + 10016 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
+        _SpiceLib.ERRPRT(__text + 9784 /* "SET" */, 3, __text + 10016 /* "NONE, SHORT, LONG, TRACEBACK" */, 28);
 
         //
         // Initialize comparison window.
         //
-        _SpiceLib.SSIZED(Arg(&_i1, winsiz), cmpwin);
+        _SpiceLib.SSIZED(Arg(&__i1, winsiz), cmpwin);
 
         //
         // Get command line and call the "big kahuna" deal-with-command-line
@@ -275,10 +275,10 @@ public unsafe partial class SpkDiffMain
             // for which we will compute states using the simple loop used
             // in the version 1.0.0.
             //
-            _SpiceLib.WNFETD(cmpwin, Arg(&_i1, 1), &et[0], &et[1]);
+            _SpiceLib.WNFETD(cmpwin, Arg(&__i1, 1), &et[0], &et[1]);
 
-            int _last1 = nitr_value - 2;
-            for (j_value = 0; j_value <= _last1; j_value += 1)
+            int __last1 = nitr_value - 2;
+            for (j_value = 0; j_value <= __last1; j_value += 1)
             {
                 epoch[j_value + 1 - 1] = et[0] + (double)j_value * step_value;
             }
@@ -301,8 +301,8 @@ public unsafe partial class SpkDiffMain
             sgtcnt_value = 0;
             nsgcnt_value = 0;
 
-            int _last2 = _SpiceLib.CARDD(cmpwin);
-            for (i_value = 1; i_value <= _last2; i_value += 2)
+            int __last2 = _SpiceLib.CARDD(cmpwin);
+            for (i_value = 1; i_value <= __last2; i_value += 2)
             {
                 winmes_value = winmes_value + (cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]);
 
@@ -393,8 +393,8 @@ public unsafe partial class SpkDiffMain
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 3632 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-                            _SpiceLib.SIGERR(_text + 10048 /* "SPICE(SPKDIFFBUG3)" */, 18);
+                            _SpiceLib.SETMSG(__text + 3632 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+                            _SpiceLib.SIGERR(__text + 10048 /* "SPICE(SPKDIFFBUG3)" */, 18);
                         }
                     }
                 }
@@ -409,8 +409,8 @@ public unsafe partial class SpkDiffMain
                 // we go.
                 //
                 nitr_value = 0;
-                int _last3 = _SpiceLib.WNCARD(cmpwin);
-                for (i_value = 1; i_value <= _last3; i_value += 1)
+                int __last3 = _SpiceLib.WNCARD(cmpwin);
+                for (i_value = 1; i_value <= __last3; i_value += 1)
                 {
                     //
                     // Fetch endpoints of the next interval.
@@ -499,14 +499,14 @@ public unsafe partial class SpkDiffMain
         // Make string representing step. Step is included in the report as
         // the number of seconds and as DDDAYS:HR:MN:SC.MSECND.
         //
-        Assign(stpstr, 1024, _text + 10072 /* "# second (#)" */, 12);
+        Assign(stpstr, 1024, __text + 10072 /* "# second (#)" */, 12);
         *step = step_value;
-        _SpiceLib.REPMF(stpstr, 1024, _text + 1592 /* "#" */, 1, step, Arg(&_i1, 15), _text + 10088 /* "F" */, 1, stpstr, 1024);
+        _SpiceLib.REPMF(stpstr, 1024, __text + 1592 /* "#" */, 1, step, Arg(&__i1, 15), __text + 10088 /* "F" */, 1, stpstr, 1024);
         step_value = *step;
         *step = step_value;
         DR2STR(step, hword, 32);
         step_value = *step;
-        _SpiceLib.REPMC(stpstr, 1024, _text + 1592 /* "#" */, 1, hword, 32, stpstr, 1024);
+        _SpiceLib.REPMC(stpstr, 1024, __text + 1592 /* "#" */, 1, hword, 32, stpstr, 1024);
 
         //
         // Make strings representing start and stop times.
@@ -514,26 +514,26 @@ public unsafe partial class SpkDiffMain
         _SpiceLib.ETCAL(&cmpwin[6], time, 1024);
         _SpiceLib.ETCAL(&cmpwin[_SpiceLib.CARDD(cmpwin) + 5], time + 1 * 1024, 1024);
 
-        _SpiceLib.PREFIX(_text + 10096 /* "'" */, 1, Arg(&_i1, 0), time, 1024);
-        _SpiceLib.PREFIX(_text + 10096 /* "'" */, 1, Arg(&_i1, 0), time + 1 * 1024, 1024);
+        _SpiceLib.PREFIX(__text + 10096 /* "'" */, 1, Arg(&__i1, 0), time, 1024);
+        _SpiceLib.PREFIX(__text + 10096 /* "'" */, 1, Arg(&__i1, 0), time + 1 * 1024, 1024);
 
-        _SpiceLib.SUFFIX(_text + 10104 /* " TDB' (# TDB seconds)" */, 21, Arg(&_i1, 0), time, 1024);
-        _SpiceLib.SUFFIX(_text + 10104 /* " TDB' (# TDB seconds)" */, 21, Arg(&_i1, 0), time + 1 * 1024, 1024);
+        _SpiceLib.SUFFIX(__text + 10104 /* " TDB' (# TDB seconds)" */, 21, Arg(&__i1, 0), time, 1024);
+        _SpiceLib.SUFFIX(__text + 10104 /* " TDB' (# TDB seconds)" */, 21, Arg(&__i1, 0), time + 1 * 1024, 1024);
 
-        _SpiceLib.REPMF(time, 1024, _text + 1592 /* "#" */, 1, &cmpwin[6], Arg(&_i1, 15), _text + 10088 /* "F" */, 1, time, 1024);
-        _SpiceLib.REPMF(time + 1 * 1024, 1024, _text + 1592 /* "#" */, 1, &cmpwin[_SpiceLib.CARDD(cmpwin) + 5], Arg(&_i1, 15), _text + 10088 /* "F" */, 1, time + 1 * 1024, 1024);
+        _SpiceLib.REPMF(time, 1024, __text + 1592 /* "#" */, 1, &cmpwin[6], Arg(&__i1, 15), __text + 10088 /* "F" */, 1, time, 1024);
+        _SpiceLib.REPMF(time + 1 * 1024, 1024, __text + 1592 /* "#" */, 1, &cmpwin[_SpiceLib.CARDD(cmpwin) + 5], Arg(&__i1, 15), __text + 10088 /* "F" */, 1, time + 1 * 1024, 1024);
 
         //
         // Make string indicating whether comparison window has gaps.
         //
         if (_SpiceLib.WNCARD(cmpwin) == 1)
         {
-            Assign(gapstr, 1024, _text + 10128 /* "continuous" */, 10);
+            Assign(gapstr, 1024, __text + 10128 /* "continuous" */, 10);
         }
         else
         {
-            Assign(gapstr, 1024, _text + 10144 /* "non-continuous (with # gaps)" */, 28);
-            _SpiceLib.REPMI(gapstr, 1024, _text + 1592 /* "#" */, 1, Arg(&_i1, _SpiceLib.WNCARD(cmpwin) - 1), gapstr, 1024);
+            Assign(gapstr, 1024, __text + 10144 /* "non-continuous (with # gaps)" */, 28);
+            _SpiceLib.REPMI(gapstr, 1024, __text + 1592 /* "#" */, 1, Arg(&__i1, _SpiceLib.WNCARD(cmpwin) - 1), gapstr, 1024);
         }
 
         //
@@ -560,24 +560,24 @@ public unsafe partial class SpkDiffMain
             // Fill in the sampling report header for all sampling cases. Set
             // header template.
             //
-            Assign(infmsg, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 1 * 1024, 1024, _text + 10176 /* "# Sampling of $ '$'-referenced geometric states" */, 47);
-            Assign(infmsg + 2 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 3 * 1024, 1024, _text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
-            Assign(infmsg + 4 * 1024, 1024, _text + 10264 /* "#    computed using" */, 19);
-            Assign(infmsg + 5 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 6 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 7 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 8 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 9 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 10 * 1024, 1024, _text + 10304 /* "# with a $ step size" */, 20);
-            Assign(infmsg + 11 * 1024, 1024, _text + 10328 /* "# within the $ time period" */, 26);
-            Assign(infmsg + 12 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 13 * 1024, 1024, _text + 10360 /* "#    from $" */, 11);
-            Assign(infmsg + 14 * 1024, 1024, _text + 10376 /* "#    to   $" */, 11);
-            Assign(infmsg + 15 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 16 * 1024, 1024, _text + 10392 /* "# Times $." */, 10);
-            Assign(infmsg + 17 * 1024, 1024, _text + 1592 /* "#" */, 1);
+            Assign(infmsg, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 1 * 1024, 1024, __text + 10176 /* "# Sampling of $ '$'-referenced geometric states" */, 47);
+            Assign(infmsg + 2 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 3 * 1024, 1024, __text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
+            Assign(infmsg + 4 * 1024, 1024, __text + 10264 /* "#    computed using" */, 19);
+            Assign(infmsg + 5 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 6 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 7 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 8 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 9 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 10 * 1024, 1024, __text + 10304 /* "# with a $ step size" */, 20);
+            Assign(infmsg + 11 * 1024, 1024, __text + 10328 /* "# within the $ time period" */, 26);
+            Assign(infmsg + 12 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 13 * 1024, 1024, __text + 10360 /* "#    from $" */, 11);
+            Assign(infmsg + 14 * 1024, 1024, __text + 10376 /* "#    to   $" */, 11);
+            Assign(infmsg + 15 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 16 * 1024, 1024, __text + 10392 /* "# Times $." */, 10);
+            Assign(infmsg + 17 * 1024, 1024, __text + 1592 /* "#" */, 1);
 
             infcnt_value = 18;
 
@@ -585,61 +585,61 @@ public unsafe partial class SpkDiffMain
             // Substitute values.
             //
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
             nitr_value = *nitr;
-            _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, bodnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, &bodid[0], infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, cennam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, &cenid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, bodnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, &bodid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, cennam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, &cenid[0], infmsg + 3 * 1024, 1024);
 
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
             }
             else
             {
                 infprt[6] = 0;
             }
 
-            if (!IsEqual(kernls, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
             }
             else
             {
                 infprt[7] = 0;
             }
 
-            if (!IsEqual(spk, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(spk, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, spk, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, spk, 1024, infmsg + 8 * 1024, 1024);
             }
-            else if (!IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1))
+            else if (!IsEqual(spk + 1 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
             }
             else
             {
                 infprt[8] = 0;
             }
 
-            _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, _text + 10408 /* "$" */, 1, stpstr, 1024, infmsg + 10 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, __text + 10408 /* "$" */, 1, stpstr, 1024, infmsg + 10 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, _text + 10408 /* "$" */, 1, gapstr, 1024, infmsg + 11 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, __text + 10408 /* "$" */, 1, gapstr, 1024, infmsg + 11 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 13 * 1024, 1024, _text + 10408 /* "$" */, 1, time, 1024, infmsg + 13 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 13 * 1024, 1024, __text + 10408 /* "$" */, 1, time, 1024, infmsg + 13 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 14 * 1024, 1024, _text + 10408 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 14 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 14 * 1024, 1024, __text + 10408 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 14 * 1024, 1024);
 
             //
             // For coverage reports, change some wording.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* DGVAL = "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, __text + 2840 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 2848 /* DGVAL = "dumpg" */, 5))
             {
-                Assign(infmsg + 1 * 1024, 1024, _text + 10416 /* "# Coverage for '$'-referenced geometric states" */, 46);
-                _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
+                Assign(infmsg + 1 * 1024, 1024, __text + 10416 /* "# Coverage for '$'-referenced geometric states" */, 46);
+                _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
             }
 
             //
@@ -647,30 +647,30 @@ public unsafe partial class SpkDiffMain
             //
             if (eponly_value != 0)
             {
-                Assign(infmsg + 10 * 1024, 1024, _text + 10464 /* "# at continuous coverage intervals' endpoints" */, 45);
+                Assign(infmsg + 10 * 1024, 1024, __text + 10464 /* "# at continuous coverage intervals' endpoints" */, 45);
             }
 
             //
             // Finally, fill in time type for dump and coverage reports.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2808 /* BSCVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2816 /* STSVAL = "stats" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, __text + 2808 /* BSCVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 2816 /* STSVAL = "stats" */, 5))
             {
                 infcnt_value = 16;
             }
             else
             {
-                if (IsEqual(timfmt, 1024, _text + 184 /* " " */, 1))
+                if (IsEqual(timfmt, 1024, __text + 184 /* " " */, 1))
                 {
-                    _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, _text + 10408 /* "$" */, 1, _text + 10512 /* "are TDB seconds past J2000" */, 26, infmsg + 16 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, __text + 10408 /* "$" */, 1, __text + 10512 /* "are TDB seconds past J2000" */, 26, infmsg + 16 * 1024, 1024);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, _text + 10408 /* "$" */, 1, _text + 10544 /* "were generated by TIMOUT using '$' format" */, 41, infmsg + 16 * 1024, 1024);
-                    _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, _text + 10408 /* "$" */, 1, timfmt, 1024, infmsg + 16 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, __text + 10408 /* "$" */, 1, __text + 10544 /* "were generated by TIMOUT using '$' format" */, 41, infmsg + 16 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, __text + 10408 /* "$" */, 1, timfmt, 1024, infmsg + 16 * 1024, 1024);
                 }
             }
         }
-        else if (_SpiceLib.WNCARD(cmpwin) == 1 && !IsEqual(spk, 1024, _text + 184 /* " " */, 1) && !IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1) && IsEqual(kernls, 1024, _text + 184 /* " " */, 1) && IsEqual(kernls + 1 * 1024, 1024, _text + 184 /* " " */, 1) && (!_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* DCVAL = "dumpc" */, 5)) && (!_SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* DGVAL = "dumpg" */, 5)))
+        else if (_SpiceLib.WNCARD(cmpwin) == 1 && !IsEqual(spk, 1024, __text + 184 /* " " */, 1) && !IsEqual(spk + 1 * 1024, 1024, __text + 184 /* " " */, 1) && IsEqual(kernls, 1024, __text + 184 /* " " */, 1) && IsEqual(kernls + 1 * 1024, 1024, __text + 184 /* " " */, 1) && (!_SpiceLib.EQSTR(diftyp, 32, __text + 2840 /* DCVAL = "dumpc" */, 5)) && (!_SpiceLib.EQSTR(diftyp, 32, __text + 2848 /* DGVAL = "dumpg" */, 5)))
         {
             //
             // Done filling out sampling report header.
@@ -682,54 +682,54 @@ public unsafe partial class SpkDiffMain
             // kernels (for compatibility with version 1.0.0). Set header
             // template.
             //
-            Assign(infmsg, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 1 * 1024, 1024, _text + 10600 /* "# Comparison of $ '$'-referenced geometric states" */, 49);
-            Assign(infmsg + 2 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 3 * 1024, 1024, _text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
-            Assign(infmsg + 4 * 1024, 1024, _text + 10656 /* "#    from SPK '$'" */, 17);
-            Assign(infmsg + 5 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 6 * 1024, 1024, _text + 10680 /* "# with $ '$'-referenced geometric states" */, 40);
-            Assign(infmsg + 7 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 8 * 1024, 1024, _text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
-            Assign(infmsg + 9 * 1024, 1024, _text + 10656 /* "#    from SPK '$'" */, 17);
-            Assign(infmsg + 10 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 11 * 1024, 1024, _text + 10728 /* "# evenly-spaced with $ second ($) step size" */, 43);
-            Assign(infmsg + 12 * 1024, 1024, _text + 10776 /* "# within the time interval" */, 26);
-            Assign(infmsg + 13 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 14 * 1024, 1024, _text + 10360 /* "#    from $" */, 11);
-            Assign(infmsg + 15 * 1024, 1024, _text + 10376 /* "#    to   $" */, 11);
-            Assign(infmsg + 16 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 17 * 1024, 1024, _text + 10808 /* "# using additional data from these kernels" */, 42);
-            Assign(infmsg + 18 * 1024, 1024, _text + 10592 /* "# " */, 2);
-            Assign(infmsg + 19 * 1024, 1024, _text + 10856 /* "#    '$'" */, 8);
-            Assign(infmsg + 20 * 1024, 1024, _text + 10592 /* "# " */, 2);
+            Assign(infmsg, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 1 * 1024, 1024, __text + 10600 /* "# Comparison of $ '$'-referenced geometric states" */, 49);
+            Assign(infmsg + 2 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 3 * 1024, 1024, __text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
+            Assign(infmsg + 4 * 1024, 1024, __text + 10656 /* "#    from SPK '$'" */, 17);
+            Assign(infmsg + 5 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 6 * 1024, 1024, __text + 10680 /* "# with $ '$'-referenced geometric states" */, 40);
+            Assign(infmsg + 7 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 8 * 1024, 1024, __text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
+            Assign(infmsg + 9 * 1024, 1024, __text + 10656 /* "#    from SPK '$'" */, 17);
+            Assign(infmsg + 10 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 11 * 1024, 1024, __text + 10728 /* "# evenly-spaced with $ second ($) step size" */, 43);
+            Assign(infmsg + 12 * 1024, 1024, __text + 10776 /* "# within the time interval" */, 26);
+            Assign(infmsg + 13 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 14 * 1024, 1024, __text + 10360 /* "#    from $" */, 11);
+            Assign(infmsg + 15 * 1024, 1024, __text + 10376 /* "#    to   $" */, 11);
+            Assign(infmsg + 16 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 17 * 1024, 1024, __text + 10808 /* "# using additional data from these kernels" */, 42);
+            Assign(infmsg + 18 * 1024, 1024, __text + 10592 /* "# " */, 2);
+            Assign(infmsg + 19 * 1024, 1024, __text + 10856 /* "#    '$'" */, 8);
+            Assign(infmsg + 20 * 1024, 1024, __text + 10592 /* "# " */, 2);
 
             //
             // Substitute values.
             //
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
             nitr_value = *nitr;
-            _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, bodnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, &bodid[0], infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, cennam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, &cenid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, bodnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, &bodid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, cennam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, &cenid[0], infmsg + 3 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 4 * 1024, 1024, _text + 10408 /* "$" */, 1, spk, 1024, infmsg + 4 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 4 * 1024, 1024, __text + 10408 /* "$" */, 1, spk, 1024, infmsg + 4 * 1024, 1024);
 
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 6 * 1024, 1024, _text + 10408 /* "$" */, 1, nitr, infmsg + 6 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 6 * 1024, 1024, __text + 10408 /* "$" */, 1, nitr, infmsg + 6 * 1024, 1024);
             nitr_value = *nitr;
-            _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 10408 /* "$" */, 1, frame + 1 * 32, 32, infmsg + 6 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 10408 /* "$" */, 1, frame + 1 * 32, 32, infmsg + 6 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, bodnam + 1 * 32, 32, infmsg + 8 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, &bodid[1], infmsg + 8 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, cennam + 1 * 32, 32, infmsg + 8 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, &cenid[1], infmsg + 8 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, bodnam + 1 * 32, 32, infmsg + 8 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, &bodid[1], infmsg + 8 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, cennam + 1 * 32, 32, infmsg + 8 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, &cenid[1], infmsg + 8 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 9 * 1024, 1024, _text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 9 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 9 * 1024, 1024, __text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 9 * 1024, 1024);
 
             //
             // For backward compatibility with version 1.0.0 this in-line
@@ -739,30 +739,30 @@ public unsafe partial class SpkDiffMain
             // as #d #h #m #.######s (for more clarity.)
             //
             *step = step_value;
-            _SpiceLib.REPMF(infmsg + 11 * 1024, 1024, _text + 10408 /* "$" */, 1, step, Arg(&_i1, 15), _text + 10088 /* "F" */, 1, infmsg + 11 * 1024, 1024);
+            _SpiceLib.REPMF(infmsg + 11 * 1024, 1024, __text + 10408 /* "$" */, 1, step, Arg(&__i1, 15), __text + 10088 /* "F" */, 1, infmsg + 11 * 1024, 1024);
             step_value = *step;
 
             *hdp1 = hdp1_value;
             *hdp2 = hdp2_value;
             *step = step_value;
-            _SpiceLib.RMAIND(step, Arg(&_d1, _SpiceLib.SPD()), hdp1, hdp2);
+            _SpiceLib.RMAIND(step, Arg(&__d1, _SpiceLib.SPD()), hdp1, hdp2);
             hdp1_value = *hdp1;
             hdp2_value = *hdp2;
             step_value = *step;
             *day = (int)hdp1_value;
             *hdp1 = hdp1_value;
             *hdp2 = hdp2_value;
-            _SpiceLib.RMAIND(hdp2, Arg(&_d1, 3600.0), hdp1, hdp3);
+            _SpiceLib.RMAIND(hdp2, Arg(&__d1, 3600.0), hdp1, hdp3);
             hdp1_value = *hdp1;
             hdp2_value = *hdp2;
             *hour = (int)hdp1_value;
             *hdp1 = hdp1_value;
-            _SpiceLib.RMAIND(hdp3, Arg(&_d1, 60.0), hdp1, hdp4);
+            _SpiceLib.RMAIND(hdp3, Arg(&__d1, 60.0), hdp1, hdp4);
             hdp1_value = *hdp1;
             *minuts = (int)hdp1_value;
             *hdp1 = hdp1_value;
             *hdp2 = hdp2_value;
-            _SpiceLib.RMAIND(hdp4, Arg(&_d1, 1.0), hdp1, hdp2);
+            _SpiceLib.RMAIND(hdp4, Arg(&__d1, 1.0), hdp1, hdp2);
             hdp1_value = *hdp1;
             hdp2_value = *hdp2;
             *sec = (int)hdp1_value;
@@ -777,30 +777,30 @@ public unsafe partial class SpkDiffMain
             msec_value = *msec;
             while (_SpiceLib.RTRIM(hword, 32) < 6)
             {
-                _SpiceLib.PREFIX(_text + 10872 /* "0" */, 1, Arg(&_i1, 0), hword, 32);
+                _SpiceLib.PREFIX(__text + 10872 /* "0" */, 1, Arg(&__i1, 0), hword, 32);
             }
 
-            Assign(line, 1024, _text + 10880 /* "#d #h #m #.#s" */, 13);
-            _SpiceLib.REPMI(line, 1024, _text + 1592 /* "#" */, 1, day, line, 1024);
-            _SpiceLib.REPMI(line, 1024, _text + 1592 /* "#" */, 1, hour, line, 1024);
-            _SpiceLib.REPMI(line, 1024, _text + 1592 /* "#" */, 1, minuts, line, 1024);
-            _SpiceLib.REPMI(line, 1024, _text + 1592 /* "#" */, 1, sec, line, 1024);
-            _SpiceLib.REPMC(line, 1024, _text + 1592 /* "#" */, 1, hword, 32, line, 1024);
+            Assign(line, 1024, __text + 10880 /* "#d #h #m #.#s" */, 13);
+            _SpiceLib.REPMI(line, 1024, __text + 1592 /* "#" */, 1, day, line, 1024);
+            _SpiceLib.REPMI(line, 1024, __text + 1592 /* "#" */, 1, hour, line, 1024);
+            _SpiceLib.REPMI(line, 1024, __text + 1592 /* "#" */, 1, minuts, line, 1024);
+            _SpiceLib.REPMI(line, 1024, __text + 1592 /* "#" */, 1, sec, line, 1024);
+            _SpiceLib.REPMC(line, 1024, __text + 1592 /* "#" */, 1, hword, 32, line, 1024);
 
-            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, _text + 10408 /* "$" */, 1, line, 1024, infmsg + 11 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, __text + 10408 /* "$" */, 1, line, 1024, infmsg + 11 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, _text + 10408 /* "$" */, 1, stpstr, 1024, infmsg + 11 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 11 * 1024, 1024, __text + 10408 /* "$" */, 1, stpstr, 1024, infmsg + 11 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 14 * 1024, 1024, _text + 10408 /* "$" */, 1, time, 1024, infmsg + 14 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 14 * 1024, 1024, __text + 10408 /* "$" */, 1, time, 1024, infmsg + 14 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 15 * 1024, 1024, _text + 10408 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 15 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 15 * 1024, 1024, __text + 10408 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 15 * 1024, 1024);
 
             //
             // If no additional kernels were provided, don't report them.
             //
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 19 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 19 * 1024, 1024);
                 infcnt_value = 21;
             }
             else
@@ -819,33 +819,33 @@ public unsafe partial class SpkDiffMain
             // Fill in the comparison report header for all other comparison
             // cases. Set header template.
             //
-            Assign(infmsg, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 1 * 1024, 1024, _text + 10600 /* "# Comparison of $ '$'-referenced geometric states" */, 49);
-            Assign(infmsg + 2 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 3 * 1024, 1024, _text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
-            Assign(infmsg + 4 * 1024, 1024, _text + 10264 /* "#    computed using" */, 19);
-            Assign(infmsg + 5 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 6 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 7 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 8 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 9 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 10 * 1024, 1024, _text + 10680 /* "# with $ '$'-referenced geometric states" */, 40);
-            Assign(infmsg + 11 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 12 * 1024, 1024, _text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
-            Assign(infmsg + 13 * 1024, 1024, _text + 10264 /* "#    computed using" */, 19);
-            Assign(infmsg + 14 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 15 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 16 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 17 * 1024, 1024, _text + 10288 /* "#       $" */, 9);
-            Assign(infmsg + 18 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 19 * 1024, 1024, _text + 10304 /* "# with a $ step size" */, 20);
-            Assign(infmsg + 20 * 1024, 1024, _text + 10328 /* "# within the $ time period" */, 26);
-            Assign(infmsg + 21 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 22 * 1024, 1024, _text + 10360 /* "#    from $" */, 11);
-            Assign(infmsg + 23 * 1024, 1024, _text + 10376 /* "#    to   $" */, 11);
-            Assign(infmsg + 24 * 1024, 1024, _text + 1592 /* "#" */, 1);
-            Assign(infmsg + 25 * 1024, 1024, _text + 10392 /* "# Times $." */, 10);
-            Assign(infmsg + 26 * 1024, 1024, _text + 1592 /* "#" */, 1);
+            Assign(infmsg, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 1 * 1024, 1024, __text + 10600 /* "# Comparison of $ '$'-referenced geometric states" */, 49);
+            Assign(infmsg + 2 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 3 * 1024, 1024, __text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
+            Assign(infmsg + 4 * 1024, 1024, __text + 10264 /* "#    computed using" */, 19);
+            Assign(infmsg + 5 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 6 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 7 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 8 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 9 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 10 * 1024, 1024, __text + 10680 /* "# with $ '$'-referenced geometric states" */, 40);
+            Assign(infmsg + 11 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 12 * 1024, 1024, __text + 10224 /* "#    of '$' ($) relative to '$' ($)" */, 35);
+            Assign(infmsg + 13 * 1024, 1024, __text + 10264 /* "#    computed using" */, 19);
+            Assign(infmsg + 14 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 15 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 16 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 17 * 1024, 1024, __text + 10288 /* "#       $" */, 9);
+            Assign(infmsg + 18 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 19 * 1024, 1024, __text + 10304 /* "# with a $ step size" */, 20);
+            Assign(infmsg + 20 * 1024, 1024, __text + 10328 /* "# within the $ time period" */, 26);
+            Assign(infmsg + 21 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 22 * 1024, 1024, __text + 10360 /* "#    from $" */, 11);
+            Assign(infmsg + 23 * 1024, 1024, __text + 10376 /* "#    to   $" */, 11);
+            Assign(infmsg + 24 * 1024, 1024, __text + 1592 /* "#" */, 1);
+            Assign(infmsg + 25 * 1024, 1024, __text + 10392 /* "# Times $." */, 10);
+            Assign(infmsg + 26 * 1024, 1024, __text + 1592 /* "#" */, 1);
 
             infcnt_value = 27;
 
@@ -853,40 +853,40 @@ public unsafe partial class SpkDiffMain
             // Substitute values.
             //
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, nitr, infmsg + 1 * 1024, 1024);
             nitr_value = *nitr;
-            _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, bodnam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, &bodid[0], infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, cennam, 32, infmsg + 3 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, _text + 10408 /* "$" */, 1, &cenid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, bodnam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, &bodid[0], infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, cennam, 32, infmsg + 3 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 3 * 1024, 1024, __text + 10408 /* "$" */, 1, &cenid[0], infmsg + 3 * 1024, 1024);
 
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 6 * 1024, 1024);
             }
             else
             {
                 infprt[6] = 0;
             }
 
-            if (!IsEqual(kernls, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 7 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls, 1024, infmsg + 7 * 1024, 1024);
             }
             else
             {
                 infprt[7] = 0;
             }
 
-            if (!IsEqual(spk, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(spk, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, spk, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, spk, 1024, infmsg + 8 * 1024, 1024);
             }
-            else if (!IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1))
+            else if (!IsEqual(spk + 1 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, _text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 8 * 1024, 1024, __text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 8 * 1024, 1024);
             }
             else
             {
@@ -894,60 +894,60 @@ public unsafe partial class SpkDiffMain
             }
 
             *nitr = nitr_value;
-            _SpiceLib.REPMI(infmsg + 10 * 1024, 1024, _text + 10408 /* "$" */, 1, nitr, infmsg + 10 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 10 * 1024, 1024, __text + 10408 /* "$" */, 1, nitr, infmsg + 10 * 1024, 1024);
             nitr_value = *nitr;
-            _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, _text + 10408 /* "$" */, 1, frame + 1 * 32, 32, infmsg + 10 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, __text + 10408 /* "$" */, 1, frame + 1 * 32, 32, infmsg + 10 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, _text + 10408 /* "$" */, 1, bodnam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, _text + 10408 /* "$" */, 1, &bodid[1], infmsg + 12 * 1024, 1024);
-            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, _text + 10408 /* "$" */, 1, cennam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
-            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, _text + 10408 /* "$" */, 1, &cenid[1], infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, __text + 10408 /* "$" */, 1, bodnam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, __text + 10408 /* "$" */, 1, &bodid[1], infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, __text + 10408 /* "$" */, 1, cennam + 1 * 32, 32, infmsg + 12 * 1024, 1024);
+            _SpiceLib.REPMI(infmsg + 12 * 1024, 1024, __text + 10408 /* "$" */, 1, &cenid[1], infmsg + 12 * 1024, 1024);
 
-            if (!IsEqual(kernls + 2 * 1024, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls + 2 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 15 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 15 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 15 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls + 2 * 1024, 1024, infmsg + 15 * 1024, 1024);
             }
             else
             {
                 infprt[15] = 0;
             }
 
-            if (!IsEqual(kernls + 1 * 1024, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(kernls + 1 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, _text + 10408 /* "$" */, 1, kernls + 1 * 1024, 1024, infmsg + 16 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 16 * 1024, 1024, __text + 10408 /* "$" */, 1, kernls + 1 * 1024, 1024, infmsg + 16 * 1024, 1024);
             }
             else
             {
                 infprt[16] = 0;
             }
 
-            if (!IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1))
+            if (!IsEqual(spk + 1 * 1024, 1024, __text + 184 /* " " */, 1))
             {
-                _SpiceLib.REPMC(infmsg + 17 * 1024, 1024, _text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 17 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 17 * 1024, 1024, __text + 10408 /* "$" */, 1, spk + 1 * 1024, 1024, infmsg + 17 * 1024, 1024);
             }
             else
             {
                 infprt[17] = 0;
             }
 
-            _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, _text + 10408 /* "$" */, 1, stpstr, 1024, infmsg + 19 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, __text + 10408 /* "$" */, 1, stpstr, 1024, infmsg + 19 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 20 * 1024, 1024, _text + 10408 /* "$" */, 1, gapstr, 1024, infmsg + 20 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 20 * 1024, 1024, __text + 10408 /* "$" */, 1, gapstr, 1024, infmsg + 20 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 22 * 1024, 1024, _text + 10408 /* "$" */, 1, time, 1024, infmsg + 22 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 22 * 1024, 1024, __text + 10408 /* "$" */, 1, time, 1024, infmsg + 22 * 1024, 1024);
 
-            _SpiceLib.REPMC(infmsg + 23 * 1024, 1024, _text + 10408 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 23 * 1024, 1024);
+            _SpiceLib.REPMC(infmsg + 23 * 1024, 1024, __text + 10408 /* "$" */, 1, time + 1 * 1024, 1024, infmsg + 23 * 1024, 1024);
 
             //
             // For coverage reports, change some wording.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* DGVAL = "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, __text + 2840 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 2848 /* DGVAL = "dumpg" */, 5))
             {
-                Assign(infmsg + 1 * 1024, 1024, _text + 10896 /* "# Coverage overlap for '$'-referenced geometric states" */, 54);
-                _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
+                Assign(infmsg + 1 * 1024, 1024, __text + 10896 /* "# Coverage overlap for '$'-referenced geometric states" */, 54);
+                _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, __text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
 
-                Assign(infmsg + 10 * 1024, 1024, _text + 10952 /* "# and '$'-referenced geometric states" */, 37);
-                _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, _text + 10408 /* "$" */, 1, frame + 1 * 32, 32, infmsg + 10 * 1024, 1024);
+                Assign(infmsg + 10 * 1024, 1024, __text + 10952 /* "# and '$'-referenced geometric states" */, 37);
+                _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, __text + 10408 /* "$" */, 1, frame + 1 * 32, 32, infmsg + 10 * 1024, 1024);
             }
 
             //
@@ -955,26 +955,26 @@ public unsafe partial class SpkDiffMain
             //
             if (eponly_value != 0)
             {
-                Assign(infmsg + 19 * 1024, 1024, _text + 10464 /* "# at continuous coverage intervals' endpoints" */, 45);
+                Assign(infmsg + 19 * 1024, 1024, __text + 10464 /* "# at continuous coverage intervals' endpoints" */, 45);
             }
 
             //
             // Finally, fill in time type for dump and coverage reports
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2808 /* BSCVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2816 /* STSVAL = "stats" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, __text + 2808 /* BSCVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, __text + 2816 /* STSVAL = "stats" */, 5))
             {
                 infcnt_value = 25;
             }
             else
             {
-                if (IsEqual(timfmt, 1024, _text + 184 /* " " */, 1))
+                if (IsEqual(timfmt, 1024, __text + 184 /* " " */, 1))
                 {
-                    _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, _text + 10408 /* "$" */, 1, _text + 10512 /* "are TDB seconds past J2000" */, 26, infmsg + 25 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, __text + 10408 /* "$" */, 1, __text + 10512 /* "are TDB seconds past J2000" */, 26, infmsg + 25 * 1024, 1024);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, _text + 10408 /* "$" */, 1, _text + 10544 /* "were generated by TIMOUT using '$' format" */, 41, infmsg + 25 * 1024, 1024);
-                    _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, _text + 10408 /* "$" */, 1, timfmt, 1024, infmsg + 25 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, __text + 10408 /* "$" */, 1, __text + 10544 /* "were generated by TIMOUT using '$' format" */, 41, infmsg + 25 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 25 * 1024, 1024, __text + 10408 /* "$" */, 1, timfmt, 1024, infmsg + 25 * 1024, 1024);
                 }
             }
 
@@ -986,8 +986,8 @@ public unsafe partial class SpkDiffMain
         //
         // Display report header.
         //
-        int _last5 = infcnt_value;
-        for (i_value = 1; i_value <= _last5; i_value += 1)
+        int __last5 = infcnt_value;
+        for (i_value = 1; i_value <= __last5; i_value += 1)
         {
             if (infprt[i_value - 1] != 0)
             {
@@ -1002,9 +1002,9 @@ public unsafe partial class SpkDiffMain
         // also set states in the second set to zero which they have to be
         // for sampling runs; for comparison runs they fill in as needed.
         //
-        _SpiceLib.CLEARD(Arg(&_i1, nitr_value * 6), state2);
+        _SpiceLib.CLEARD(Arg(&__i1, nitr_value * 6), state2);
 
-        if (!IsEqual(spk, 1024, _text + 184 /* " " */, 1) && !IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1))
+        if (!IsEqual(spk, 1024, __text + 184 /* " " */, 1) && !IsEqual(spk + 1 * 1024, 1024, __text + 184 /* " " */, 1))
         {
             //
             // Two SPKs were provided on the command line.
@@ -1018,49 +1018,49 @@ public unsafe partial class SpkDiffMain
             //
             _SpiceLib.KCLEAR();
 
-            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
+            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
             LDKLST(hlline, 5120);
 
             *nitr = nitr_value;
-            GETSTA(Arg(&_i1, 1), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
+            GETSTA(Arg(&__i1, 1), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
             nitr_value = *nitr;
 
             if (!(*ok != 0))
             {
                 _SpiceLib.ETCAL(&epoch[*erridx - 1], line, 1024);
-                _SpiceLib.SETMSG(_text + 10992 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the first SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 240);
-                _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &bodid[0]);
-                _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &cenid[0]);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, frame, 32);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, line, 1024);
-                _SpiceLib.ERRDP(_text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk, 1024);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.SIGERR(_text + 11240 /* "SPICE(JEOPARDIZEDRUN1)" */, 22);
+                _SpiceLib.SETMSG(__text + 10992 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the first SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 240);
+                _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &bodid[0]);
+                _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &cenid[0]);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, frame, 32);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, line, 1024);
+                _SpiceLib.ERRDP(__text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk, 1024);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                _SpiceLib.SIGERR(__text + 11240 /* "SPICE(JEOPARDIZEDRUN1)" */, 22);
             }
 
             LDKLST(spk, 1024);
 
             *nitr = nitr_value;
-            GETSTA(Arg(&_i1, 0), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
+            GETSTA(Arg(&__i1, 0), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
             nitr_value = *nitr;
 
             if (!(*ok != 0))
             {
                 if (sample_value != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 11264 /* "The trajectory that is being sampled must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
+                    _SpiceLib.SETMSG(__text + 11264 /* "The trajectory that is being sampled must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 11408 /* "The first trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 138);
+                    _SpiceLib.SETMSG(__text + 11408 /* "The first trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 138);
                 }
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk, 1024);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* KE1KEY = "-k1" */, 3);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
-                _SpiceLib.SIGERR(_text + 11552 /* "SPICE(NOTENOUGHDATA1)" */, 21);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk, 1024);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 64 /* KERKEY = "-k" */, 2);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 24 /* KE1KEY = "-k1" */, 3);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, error, 1840);
+                _SpiceLib.SIGERR(__text + 11552 /* "SPICE(NOTENOUGHDATA1)" */, 21);
             }
 
             //
@@ -1079,46 +1079,46 @@ public unsafe partial class SpkDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETSTA(Arg(&_i1, 1), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
+                GETSTA(Arg(&__i1, 1), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
                     _SpiceLib.ETCAL(&epoch[*erridx - 1], line, 1024);
-                    _SpiceLib.SETMSG(_text + 11576 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the second SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 241);
-                    _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &bodid[1]);
-                    _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &cenid[1]);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, frame + 1 * 32, 32);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, line, 1024);
-                    _SpiceLib.ERRDP(_text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.SIGERR(_text + 11824 /* "SPICE(JEOPARDIZEDRUN2)" */, 22);
+                    _SpiceLib.SETMSG(__text + 11576 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the second SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 241);
+                    _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &bodid[1]);
+                    _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &cenid[1]);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, frame + 1 * 32, 32);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, line, 1024);
+                    _SpiceLib.ERRDP(__text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.SIGERR(__text + 11824 /* "SPICE(JEOPARDIZEDRUN2)" */, 22);
                 }
 
                 LDKLST(spk + 1 * 1024, 1024);
 
                 *nitr = nitr_value;
-                GETSTA(Arg(&_i1, 0), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
+                GETSTA(Arg(&__i1, 0), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 11848 /* "The second trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 11992 /* "SPICE(NOTENOUGHDATA2)" */, 21);
+                    _SpiceLib.SETMSG(__text + 11848 /* "The second trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 64 /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 56 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 11992 /* "SPICE(NOTENOUGHDATA2)" */, 21);
                 }
             }
         }
-        else if (!IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1))
+        else if (!IsEqual(spk + 1 * 1024, 1024, __text + 184 /* " " */, 1))
         {
             //
             // Only one SPK was provided on the command line.
@@ -1132,49 +1132,49 @@ public unsafe partial class SpkDiffMain
             //
             _SpiceLib.KCLEAR();
 
-            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
+            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
             LDKLST(hlline, 5120);
 
             *nitr = nitr_value;
-            GETSTA(Arg(&_i1, 1), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
+            GETSTA(Arg(&__i1, 1), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
             nitr_value = *nitr;
 
             if (!(*ok != 0))
             {
                 _SpiceLib.ETCAL(&epoch[*erridx - 1], line, 1024);
-                _SpiceLib.SETMSG(_text + 12016 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 234);
-                _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &bodid[0]);
-                _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &cenid[0]);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, frame, 32);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, line, 1024);
-                _SpiceLib.ERRDP(_text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.SIGERR(_text + 12256 /* "SPICE(JEOPARDIZEDRUN3)" */, 22);
+                _SpiceLib.SETMSG(__text + 12016 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 234);
+                _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &bodid[0]);
+                _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &cenid[0]);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, frame, 32);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, line, 1024);
+                _SpiceLib.ERRDP(__text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                _SpiceLib.SIGERR(__text + 12256 /* "SPICE(JEOPARDIZEDRUN3)" */, 22);
             }
 
             LDKLST(spk + 1 * 1024, 1024);
 
             *nitr = nitr_value;
-            GETSTA(Arg(&_i1, 0), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
+            GETSTA(Arg(&__i1, 0), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
             nitr_value = *nitr;
 
             if (!(*ok != 0))
             {
                 if (sample_value != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 11264 /* "The trajectory that is being sampled must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
+                    _SpiceLib.SETMSG(__text + 11264 /* "The trajectory that is being sampled must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 11408 /* "The first trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 138);
+                    _SpiceLib.SETMSG(__text + 11408 /* "The first trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 138);
                 }
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* KE1KEY = "-k1" */, 3);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
-                _SpiceLib.SIGERR(_text + 12280 /* "SPICE(NOTENOUGHDATA3)" */, 21);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 64 /* KERKEY = "-k" */, 2);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 24 /* KE1KEY = "-k1" */, 3);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, error, 1840);
+                _SpiceLib.SIGERR(__text + 12280 /* "SPICE(NOTENOUGHDATA3)" */, 21);
             }
 
             //
@@ -1193,42 +1193,42 @@ public unsafe partial class SpkDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETSTA(Arg(&_i1, 1), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
+                GETSTA(Arg(&__i1, 1), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
                     _SpiceLib.ETCAL(&epoch[*erridx - 1], line, 1024);
-                    _SpiceLib.SETMSG(_text + 12016 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 234);
-                    _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &bodid[1]);
-                    _SpiceLib.ERRINT(_text + 1592 /* "#" */, 1, &cenid[1]);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, frame + 1 * 32, 32);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, line, 1024);
-                    _SpiceLib.ERRDP(_text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.SIGERR(_text + 12304 /* "SPICE(JEOPARDIZEDRUN4)" */, 22);
+                    _SpiceLib.SETMSG(__text + 12016 /* "Oops ... It looks like we can compute geometric state of # with respect to # in '#' frame at '# TDB' (ET #), even without loading the SPK file '#'. It means that supporting kernel(s) '#' already contain data for this center/body pair." */, 234);
+                    _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &bodid[1]);
+                    _SpiceLib.ERRINT(__text + 1592 /* "#" */, 1, &cenid[1]);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, frame + 1 * 32, 32);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, line, 1024);
+                    _SpiceLib.ERRDP(__text + 1592 /* "#" */, 1, &epoch[*erridx - 1]);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.SIGERR(__text + 12304 /* "SPICE(JEOPARDIZEDRUN4)" */, 22);
                 }
 
                 LDKLST(spk + 1 * 1024, 1024);
 
                 *nitr = nitr_value;
-                GETSTA(Arg(&_i1, 0), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
+                GETSTA(Arg(&__i1, 0), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 11848 /* "The second trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 12328 /* "SPICE(NOTENOUGHDATA4)" */, 21);
+                    _SpiceLib.SETMSG(__text + 11848 /* "The second trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 64 /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 56 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 12328 /* "SPICE(NOTENOUGHDATA4)" */, 21);
                 }
             }
         }
@@ -1243,28 +1243,28 @@ public unsafe partial class SpkDiffMain
             //
             _SpiceLib.KCLEAR();
 
-            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
+            Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
             LDKLST(hlline, 5120);
 
             *nitr = nitr_value;
-            GETSTA(Arg(&_i1, 0), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
+            GETSTA(Arg(&__i1, 0), &bodid[0], &cenid[0], frame, 32, epoch, nitr, state1, ok, error, 1840, erridx);
             nitr_value = *nitr;
 
             if (!(*ok != 0))
             {
                 if (sample_value != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 12352 /* "The trajectory that is being sampled must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 127);
+                    _SpiceLib.SETMSG(__text + 12352 /* "The trajectory that is being sampled must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 127);
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 12480 /* "The first trajectory to be compared must be computable using the supporting kernels '#' provided after the keys '#' and  '#'. #" */, 127);
+                    _SpiceLib.SETMSG(__text + 12480 /* "The first trajectory to be compared must be computable using the supporting kernels '#' provided after the keys '#' and  '#'. #" */, 127);
                 }
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* KE1KEY = "-k1" */, 3);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
-                _SpiceLib.SIGERR(_text + 12608 /* "SPICE(NOTENOUGHDATA5)" */, 21);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 64 /* KERKEY = "-k" */, 2);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 24 /* KE1KEY = "-k1" */, 3);
+                _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, error, 1840);
+                _SpiceLib.SIGERR(__text + 12608 /* "SPICE(NOTENOUGHDATA5)" */, 21);
             }
 
             //
@@ -1281,21 +1281,21 @@ public unsafe partial class SpkDiffMain
                 //
                 _SpiceLib.KCLEAR();
 
-                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
+                Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls + 1 * 1024, 1024).Pad();
                 LDKLST(hlline, 5120);
 
                 *nitr = nitr_value;
-                GETSTA(Arg(&_i1, 0), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
+                GETSTA(Arg(&__i1, 0), &bodid[1], &cenid[1], frame + 1 * 32, 32, epoch, nitr, state2, ok, error, 1840, erridx);
                 nitr_value = *nitr;
 
                 if (!(*ok != 0))
                 {
-                    _SpiceLib.SETMSG(_text + 12632 /* "The second trajectory to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 127);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* KE2KEY = "-k2" */, 3);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
-                    _SpiceLib.SIGERR(_text + 12760 /* "SPICE(NOTENOUGHDATA6)" */, 21);
+                    _SpiceLib.SETMSG(__text + 12632 /* "The second trajectory to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 127);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, hlline, 5120);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 64 /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, __text + 56 /* KE2KEY = "-k2" */, 3);
+                    _SpiceLib.ERRCH(__text + 1592 /* "#" */, 1, error, 1840);
+                    _SpiceLib.SIGERR(__text + 12760 /* "SPICE(NOTENOUGHDATA6)" */, 21);
                 }
             }
         }
@@ -1304,7 +1304,7 @@ public unsafe partial class SpkDiffMain
         // Load kernels that may be needed for time conversions in the
         // routine that does the rest of display.
         //
-        Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls + 1 * 1024, _SpiceLib.RTRIM(kernls + 1 * 1024, 1024)).Add(_text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
+        Concat(hlline, 5120).Add(kernls + 2 * 1024, _SpiceLib.RTRIM(kernls + 2 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls + 1 * 1024, _SpiceLib.RTRIM(kernls + 1 * 1024, 1024)).Add(__text + 184 /* " " */, 1).Add(kernls, 1024).Pad();
 
         _SpiceLib.KCLEAR();
         LDKLST(hlline, 5120);
@@ -1321,7 +1321,7 @@ public unsafe partial class SpkDiffMain
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text + 1600 /* PGMNAM = "spkdiff" */, 7);
+        _SpiceLib.CHKOUT(__text + 1600 /* PGMNAM = "spkdiff" */, 7);
 
         //
         // We are done. :-)

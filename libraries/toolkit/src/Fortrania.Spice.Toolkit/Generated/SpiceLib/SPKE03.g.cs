@@ -259,7 +259,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int ncof = 0;
         int degp = 0;
         int cofloc = 0;
@@ -284,11 +284,11 @@ public unsafe partial class SpiceLib
 
         if (ncof < 1)
         {
-            CHKIN(_text + 111896 /* "SPKE03" */, 6);
-            SETMSG(_text + 111824 /* "The input record's coefficient count NCOF should be positive but was #." */, 71);
-            ERRINT(_text + 992 /* "#" */, 1, &ncof);
-            SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            CHKOUT(_text + 111896 /* "SPKE03" */, 6);
+            CHKIN(__text + 111896 /* "SPKE03" */, 6);
+            SETMSG(__text + 111824 /* "The input record's coefficient count NCOF should be positive but was #." */, 71);
+            ERRINT(__text + 992 /* "#" */, 1, &ncof);
+            SIGERR(__text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
+            CHKOUT(__text + 111896 /* "SPKE03" */, 6);
             return;
         }
 
@@ -297,11 +297,11 @@ public unsafe partial class SpiceLib
         //
         if (record[2] <= 0.0)
         {
-            CHKIN(_text + 111896 /* "SPKE03" */, 6);
-            SETMSG(_text + 4560 /* "Interval radius must be positive but was #." */, 43);
-            ERRDP(_text + 992 /* "#" */, 1, &record[2]);
-            SIGERR(_text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
-            CHKOUT(_text + 111896 /* "SPKE03" */, 6);
+            CHKIN(__text + 111896 /* "SPKE03" */, 6);
+            SETMSG(__text + 4560 /* "Interval radius must be positive but was #." */, 43);
+            ERRDP(__text + 992 /* "#" */, 1, &record[2]);
+            SIGERR(__text + 4608 /* "SPICE(INVALIDRADIUS)" */, 20);
+            CHKOUT(__text + 111896 /* "SPKE03" */, 6);
             return;
         }
 

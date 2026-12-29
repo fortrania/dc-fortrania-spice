@@ -233,21 +233,21 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int sdscsz = 24;
         const int cdoff = 24;
         const int cdscsz = 11;
         const int @int = 3;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[176];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[176];
+            __locals = __onStack;
         }
-        byte* column = _locals + 140;
+        byte* column = __locals + 140;
         int @base = 0;
         int @class = 0;
-        int* coldsc = (int*)_locals;
+        int* coldsc = (int*)__locals;
         int dscbas = 0;
         int i = 0;
         int mbase = 0;
@@ -257,10 +257,10 @@ public unsafe partial class SpiceLib
         int nrec = 0;
         int p = 0;
         int recptr = 0;
-        int* segdsc = (int*)(_locals + 44);
+        int* segdsc = (int*)(__locals + 44);
         int unit = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
 
         //
         // Standard SPICE error handling.
@@ -271,7 +271,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 49568 /* "EKDELR" */, 6);
+            _CHKIN_core(__text + 49568 /* "EKDELR" */, 6);
         }
 
         //
@@ -281,11 +281,11 @@ public unsafe partial class SpiceLib
         // Is this file handle valid--is the file open for paged write
         // access?  Signal an error if not.
         //
-        ZZEKPGCH(handle, _text + 6944 /* "WRITE" */, 5);
+        ZZEKPGCH(handle, __text + 6944 /* "WRITE" */, 5);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49568 /* "EKDELR" */, 6);
+            _CHKOUT_core(__text + 49568 /* "EKDELR" */, 6);
             return;
         }
 
@@ -298,18 +298,18 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 49568 /* "EKDELR" */, 6);
+            _CHKOUT_core(__text + 49568 /* "EKDELR" */, 6);
             return;
         }
 
-        DASRDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASRDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
         //
         // In case the target EK is shadowed, let the shadow system know
         // about the deletion.  This must be done before the data is
         // deleted.  The argument COLDSC is unused on this call.
         //
-        _ZZEKRBCK_core(_text + 49576 /* "DELETE" */, 6, handle, segdsc, coldsc, recno);
+        _ZZEKRBCK_core(__text + 49576 /* "DELETE" */, 6, handle, segdsc, coldsc, recno);
 
         //
         // We'll need to know how many columns the segment has in order to
@@ -326,11 +326,11 @@ public unsafe partial class SpiceLib
 
         if ((*recno < 1) || (*recno > nrec))
         {
-            SETMSG(_text + 49584 /* "Record number = #; valid range is 1:#." */, 38);
-            _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-            _ERRINT_core(_text + 992 /* "#" */, 1, &nrec);
-            SIGERR(_text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
-            _CHKOUT_core(_text + 49568 /* "EKDELR" */, 6);
+            SETMSG(__text + 49584 /* "Record number = #; valid range is 1:#." */, 38);
+            _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+            _ERRINT_core(__text + 992 /* "#" */, 1, &nrec);
+            SIGERR(__text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+            _CHKOUT_core(__text + 49568 /* "EKDELR" */, 6);
             return;
         }
 
@@ -341,15 +341,15 @@ public unsafe partial class SpiceLib
         //
         ZZEKTRDP(handle, &segdsc[6], recno, &recptr);
 
-        int _last1 = ncols;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = ncols;
+        for (i = 1; i <= __last1; i += 1)
         {
             //
             // Get the descriptor of the Ith column.
             //
             dscbas = mbase + cdoff + (i - 1) * cdscsz;
 
-            DASRDI(handle, Arg(&_i1, dscbas + 1), Arg(&_i2, dscbas + cdscsz), coldsc);
+            DASRDI(handle, Arg(&__i1, dscbas + 1), Arg(&__i2, dscbas + cdscsz), coldsc);
 
             @class = coldsc[0];
 
@@ -390,14 +390,14 @@ public unsafe partial class SpiceLib
                 DASHLU(handle, &unit);
                 ZZEKCNAM(handle, coldsc, column, 32);
 
-                SETMSG(_text + 49624 /* "Class # from input column descriptor is not supported.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 97);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &@class);
-                _ERRCH_core(_text + 992 /* "#" */, 1, column, 32);
-                _ERRINT_core(_text + 992 /* "#" */, 1, recno);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &segdsc[1]);
-                _ERRFNM_core(_text + 992 /* "#" */, 1, &unit);
-                SIGERR(_text + 48544 /* "SPICE(NOCLASS)" */, 14);
-                _CHKOUT_core(_text + 49568 /* "EKDELR" */, 6);
+                SETMSG(__text + 49624 /* "Class # from input column descriptor is not supported.  COLUMN = #; RECNO = #; SEGNO = #; EK = #." */, 97);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &@class);
+                _ERRCH_core(__text + 992 /* "#" */, 1, column, 32);
+                _ERRINT_core(__text + 992 /* "#" */, 1, recno);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &segdsc[1]);
+                _ERRFNM_core(__text + 992 /* "#" */, 1, &unit);
+                SIGERR(__text + 48544 /* "SPICE(NOCLASS)" */, 14);
+                _CHKOUT_core(__text + 49568 /* "EKDELR" */, 6);
                 return;
             }
         }
@@ -405,7 +405,7 @@ public unsafe partial class SpiceLib
         //
         // Find the page containing the record pointer.
         //
-        ZZEKPGPG(Arg(&_i1, @int), Arg(&_i2, recptr + 1), &p, &@base);
+        ZZEKPGPG(Arg(&__i1, @int), Arg(&__i2, recptr + 1), &p, &@base);
 
         //
         // Get the link count for the page.  If we have more
@@ -413,11 +413,11 @@ public unsafe partial class SpiceLib
         // we're down to one link, this deletion will finish off the
         // page:  we'll deallocate it.
         //
-        ZZEKGLNK(handle, Arg(&_i1, @int), &p, &nlinks);
+        ZZEKGLNK(handle, Arg(&__i1, @int), &p, &nlinks);
 
         if (nlinks > 1)
         {
-            ZZEKSLNK(handle, Arg(&_i1, @int), &p, Arg(&_i2, nlinks - 1));
+            ZZEKSLNK(handle, Arg(&__i1, @int), &p, Arg(&__i2, nlinks - 1));
         }
         else
         {
@@ -426,7 +426,7 @@ public unsafe partial class SpiceLib
             // the page.  ZZEKDPS adjusts the segment's metadata
             // to reflect the deallocation.
             //
-            ZZEKDPS(handle, segdsc, Arg(&_i1, @int), &p);
+            ZZEKDPS(handle, segdsc, Arg(&__i1, @int), &p);
         }
 
         //
@@ -441,9 +441,9 @@ public unsafe partial class SpiceLib
         //
         // Write out the updated segment descriptor.
         //
-        DASUDI(handle, Arg(&_i1, mbase + 1), Arg(&_i2, mbase + sdscsz), segdsc);
+        DASUDI(handle, Arg(&__i1, mbase + 1), Arg(&__i2, mbase + sdscsz), segdsc);
 
-        _CHKOUT_core(_text + 49568 /* "EKDELR" */, 6);
+        _CHKOUT_core(__text + 49568 /* "EKDELR" */, 6);
         return;
     }
 
@@ -451,14 +451,14 @@ public unsafe partial class SpiceLib
     private void _EKDELR_scoped(int* handle, int* segno, int* recno)
     {
         // EKDELR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKDELR_core(handle, segno, recno);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,13 +33,13 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RTDIFF()
     {
-        byte* _state = _stateMemory.Allocate(36544);
-        byte* axisnm = _state + 3168;
+        byte* __state = _stateMemory.Allocate(36544);
+        byte* axisnm = __state + 3168;
         *axisnm = (byte)'X';
         *(axisnm + 1) = (byte)'Y';
         *(axisnm + 2) = (byte)'Z';
-        _state_RTDIFF = _state;
-        return _state;
+        _state_RTDIFF = __state;
+        return __state;
     }
 
     // $Procedure      RTDIFF ( Rotation differences )
@@ -186,47 +186,47 @@ public unsafe partial class FrmDiffMain
         // Axis names.
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int infmax = 32;
         const int defsdg = 14;
-        byte* _state = _state_RTDIFF;
-        if (_state == null)
+        byte* __state = _state_RTDIFF;
+        if (__state == null)
         {
-            _state = _load_RTDIFF();
+            __state = _load_RTDIFF();
         }
-        int* i = (int*)(_state + 0);
-        int* j = (int*)(_state + 4);
-        int* k = (int*)(_state + 8);
-        byte* hlpstr = _state + 16;
-        byte* dmpstr = _state + 96;
-        byte* datstr = _state + 1120;
-        byte* hdrstr = _state + 2144;
-        byte* axisnm = _state + 3168;
-        double* m1 = (double*)(_state + 3176);
-        double* m2 = (double*)(_state + 3248);
-        double* mdiff = (double*)(_state + 3320);
-        double* qdiffs = (double*)(_state + 3392);
-        double* qdiffo = (double*)(_state + 3424);
-        double* avdiff = (double*)(_state + 3456);
-        double* avdtmp = (double*)(_state + 3480);
-        double* angle = (double*)(_state + 3504);
-        double* raxis = (double*)(_state + 3528);
-        double* rangle = (double*)(_state + 3552);
-        double* hdp = (double*)(_state + 3560);
-        double* avnorm = (double*)(_state + 3568);
-        double* ranmax = (double*)(_state + 3576);
-        double* avdmax = (double*)(_state + 3584);
-        double* ranmet = (double*)(_state + 3592);
-        double* avdmet = (double*)(_state + 3600);
-        double* ranav = (double*)(_state + 3608);
-        double* avdav = (double*)(_state + 3616);
-        double* ranrms = (double*)(_state + 3624);
-        double* avdrms = (double*)(_state + 3632);
-        int* infcnt = (int*)(_state + 3640);
-        byte* infmsg = _state + 3648;
-        int* infprt = (int*)(_state + 36416);
-        int _i1 = 0;
-        double _d1 = 0;
+        int* i = (int*)(__state + 0);
+        int* j = (int*)(__state + 4);
+        int* k = (int*)(__state + 8);
+        byte* hlpstr = __state + 16;
+        byte* dmpstr = __state + 96;
+        byte* datstr = __state + 1120;
+        byte* hdrstr = __state + 2144;
+        byte* axisnm = __state + 3168;
+        double* m1 = (double*)(__state + 3176);
+        double* m2 = (double*)(__state + 3248);
+        double* mdiff = (double*)(__state + 3320);
+        double* qdiffs = (double*)(__state + 3392);
+        double* qdiffo = (double*)(__state + 3424);
+        double* avdiff = (double*)(__state + 3456);
+        double* avdtmp = (double*)(__state + 3480);
+        double* angle = (double*)(__state + 3504);
+        double* raxis = (double*)(__state + 3528);
+        double* rangle = (double*)(__state + 3552);
+        double* hdp = (double*)(__state + 3560);
+        double* avnorm = (double*)(__state + 3568);
+        double* ranmax = (double*)(__state + 3576);
+        double* avdmax = (double*)(__state + 3584);
+        double* ranmet = (double*)(__state + 3592);
+        double* avdmet = (double*)(__state + 3600);
+        double* ranav = (double*)(__state + 3608);
+        double* avdav = (double*)(__state + 3616);
+        double* ranrms = (double*)(__state + 3624);
+        double* avdrms = (double*)(__state + 3632);
+        int* infcnt = (int*)(__state + 3640);
+        byte* infmsg = __state + 3648;
+        int* infprt = (int*)(__state + 36416);
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nitr_value = *nitr;
         int avflg_value = *avflg;
@@ -266,24 +266,24 @@ public unsafe partial class FrmDiffMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 19200 /* "RTDIFF" */, 6);
+            _SpiceLib.CHKIN(__text + 19200 /* "RTDIFF" */, 6);
         }
 
         //
         // Generate reports based on requested report type.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* DCVAL = "dumpc" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3720 /* DCVAL = "dumpc" */, 5))
         {
             //
             // Do coverage interval dump.
             //
-            Assign(hdrstr, 1024, _text + 19208 /* "# interval_start, interval_stop, interval_duration_sec, interval_duration_string" */, 80);
-            Assign(datstr, 1024, _text + 19296 /* "# #" */, 3);
+            Assign(hdrstr, 1024, __text + 19208 /* "# interval_start, interval_stop, interval_duration_sec, interval_duration_string" */, 80);
+            Assign(datstr, 1024, __text + 19296 /* "# #" */, 3);
 
             _SpiceLib.TOSTDO(hdrstr, 1024);
 
-            int _last1 = _SpiceLib.WNCARD(cmpwin) * 2;
-            for (i_value = 1; i_value <= _last1; i_value += 2)
+            int __last1 = _SpiceLib.WNCARD(cmpwin) * 2;
+            for (i_value = 1; i_value <= __last1; i_value += 2)
             {
                 //
                 // Reset output line template.
@@ -294,17 +294,17 @@ public unsafe partial class FrmDiffMain
                 // Insert interval start and end.
                 //
                 ET2STR(&cmpwin[i_value + 5], timfmt, timfmt_len, sclkid, sigdig, hlpstr, 80);
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 ET2STR(&cmpwin[i_value + 1 + 5], timfmt, timfmt_len, sclkid, sigdig, hlpstr, 80);
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 19304 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), __text + 19304 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
-                DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                DR2STR(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 //
                 // Print output string.
@@ -312,7 +312,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.TOSTDO(dmpstr, 1024);
             }
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* DGVAL = "dumpg" */, 5))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3728 /* DGVAL = "dumpg" */, 5))
         {
             //
             // End of coverage interval dump.
@@ -322,8 +322,8 @@ public unsafe partial class FrmDiffMain
             // Do coverage gap dump.
             //
 
-            Assign(hdrstr, 1024, _text + 19328 /* "# gap_start, gap_stop, gap_duration_sec, gap_duration_string" */, 60);
-            Assign(datstr, 1024, _text + 19296 /* "# #" */, 3);
+            Assign(hdrstr, 1024, __text + 19328 /* "# gap_start, gap_stop, gap_duration_sec, gap_duration_string" */, 60);
+            Assign(datstr, 1024, __text + 19296 /* "# #" */, 3);
 
             //
             // Display table header is there is at least one gap.
@@ -333,8 +333,8 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.TOSTDO(hdrstr, 1024);
             }
 
-            int _last2 = (_SpiceLib.WNCARD(cmpwin) - 1) * 2;
-            for (i_value = 2; i_value <= _last2; i_value += 2)
+            int __last2 = (_SpiceLib.WNCARD(cmpwin) - 1) * 2;
+            for (i_value = 2; i_value <= __last2; i_value += 2)
             {
                 //
                 // Reset output line template.
@@ -345,17 +345,17 @@ public unsafe partial class FrmDiffMain
                 // Insert gap start and end.
                 //
                 ET2STR(&cmpwin[i_value + 5], timfmt, timfmt_len, sclkid, sigdig, hlpstr, 80);
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 ET2STR(&cmpwin[i_value + 1 + 5], timfmt, timfmt_len, sclkid, sigdig, hlpstr, 80);
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 19304 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), __text + 19304 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
-                DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                DR2STR(Arg(&__d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 //
                 // Print output string.
@@ -368,12 +368,12 @@ public unsafe partial class FrmDiffMain
             //
             if (_SpiceLib.WNCARD(cmpwin) == 1)
             {
-                _SpiceLib.TOSTDO(_text + 216 /* " " */, 1);
-                _SpiceLib.TOSTDO(_text + 19392 /* "There are no gaps in coverage." */, 30);
-                _SpiceLib.TOSTDO(_text + 216 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 216 /* " " */, 1);
+                _SpiceLib.TOSTDO(__text + 19392 /* "There are no gaps in coverage." */, 30);
+                _SpiceLib.TOSTDO(__text + 216 /* " " */, 1);
             }
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3688 /* DMVAL = "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3696 /* DQSVAL = "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3704 /* DQOVAL = "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3680 /* DAAVAL = "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3712 /* DEAVAL = "dumpea" */, 6))
         {
             //
             // End of coverage gap dump.
@@ -387,48 +387,48 @@ public unsafe partial class FrmDiffMain
             // Set header and data line strings depending on requested dump
             // type.
             //
-            if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3688 /* DMVAL = "dumpm" */, 5))
             {
-                Assign(hdrstr, 1024, _text + 19424 /* "# time, m11, m12, m13, m21, m22, m23, m31, m32, m33" */, 51);
-                Assign(datstr, 1024, _text + 19480 /* "# # # # # # # # # #" */, 19);
+                Assign(hdrstr, 1024, __text + 19424 /* "# time, m11, m12, m13, m21, m22, m23, m31, m32, m33" */, 51);
+                Assign(datstr, 1024, __text + 19480 /* "# # # # # # # # # #" */, 19);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3696 /* DQSVAL = "dumpqs" */, 6))
             {
-                Assign(hdrstr, 1024, _text + 19504 /* "# time, q_cos, q_sin1, q_sin2, q_sin3" */, 37);
-                Assign(datstr, 1024, _text + 19544 /* "# # # # #" */, 9);
+                Assign(hdrstr, 1024, __text + 19504 /* "# time, q_cos, q_sin1, q_sin2, q_sin3" */, 37);
+                Assign(datstr, 1024, __text + 19544 /* "# # # # #" */, 9);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3704 /* DQOVAL = "dumpqo" */, 6))
             {
-                Assign(hdrstr, 1024, _text + 19560 /* "# time, q_sin1, q_sin2, q_sin3, q_cos" */, 37);
-                Assign(datstr, 1024, _text + 19544 /* "# # # # #" */, 9);
+                Assign(hdrstr, 1024, __text + 19560 /* "# time, q_sin1, q_sin2, q_sin3, q_cos" */, 37);
+                Assign(datstr, 1024, __text + 19544 /* "# # # # #" */, 9);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3712 /* DEAVAL = "dumpea" */, 6))
             {
-                Assign(hdrstr, 1024, _text + 19600 /* "# angles are shown in $." */, 24);
-                _SpiceLib.REPMC(hdrstr, 1024, _text + 18088 /* "$" */, 1, aunits, aunits_len, hdrstr, 1024);
+                Assign(hdrstr, 1024, __text + 19600 /* "# angles are shown in $." */, 24);
+                _SpiceLib.REPMC(hdrstr, 1024, __text + 18088 /* "$" */, 1, aunits, aunits_len, hdrstr, 1024);
                 _SpiceLib.TOSTDO(hdrstr, 1024);
 
-                Assign(hdrstr, 1024, _text + 2040 /* "#" */, 1);
+                Assign(hdrstr, 1024, __text + 2040 /* "#" */, 1);
                 _SpiceLib.TOSTDO(hdrstr, 1024);
 
-                Assign(hdrstr, 1024, _text + 19632 /* "# time, ang3_about_$, ang2_about_$, ang1_about_$" */, 48);
+                Assign(hdrstr, 1024, __text + 19632 /* "# time, ang3_about_$, ang2_about_$, ang1_about_$" */, 48);
                 for (i_value = 1; i_value <= 3; i_value += 1)
                 {
-                    _SpiceLib.REPMC(hdrstr, 1024, _text + 18088 /* "$" */, 1, axisnm + (axes[i_value - 1] - 1), 1, hdrstr, 1024);
+                    _SpiceLib.REPMC(hdrstr, 1024, __text + 18088 /* "$" */, 1, axisnm + (axes[i_value - 1] - 1), 1, hdrstr, 1024);
                 }
-                Assign(datstr, 1024, _text + 19688 /* "# # # #" */, 7);
+                Assign(datstr, 1024, __text + 19688 /* "# # # #" */, 7);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3680 /* DAAVAL = "dumpaa" */, 6))
             {
-                Assign(hdrstr, 1024, _text + 19696 /* "# angle is shown in $." */, 22);
-                _SpiceLib.REPMC(hdrstr, 1024, _text + 18088 /* "$" */, 1, aunits, aunits_len, hdrstr, 1024);
+                Assign(hdrstr, 1024, __text + 19696 /* "# angle is shown in $." */, 22);
+                _SpiceLib.REPMC(hdrstr, 1024, __text + 18088 /* "$" */, 1, aunits, aunits_len, hdrstr, 1024);
                 _SpiceLib.TOSTDO(hdrstr, 1024);
 
-                Assign(hdrstr, 1024, _text + 2040 /* "#" */, 1);
+                Assign(hdrstr, 1024, __text + 2040 /* "#" */, 1);
                 _SpiceLib.TOSTDO(hdrstr, 1024);
 
-                Assign(hdrstr, 1024, _text + 19720 /* "# time, angle, axis_x, axis_y, axis_z" */, 37);
-                Assign(datstr, 1024, _text + 19544 /* "# # # # #" */, 9);
+                Assign(hdrstr, 1024, __text + 19720 /* "# time, angle, axis_x, axis_y, axis_z" */, 37);
+                Assign(datstr, 1024, __text + 19544 /* "# # # # #" */, 9);
             }
 
             //
@@ -436,13 +436,13 @@ public unsafe partial class FrmDiffMain
             //
             if (avflg_value != 0)
             {
-                _SpiceLib.SUFFIX(_text + 19760 /* ", av_x, av_y, av_z" */, 18, Arg(&_i1, 0), hdrstr, 1024);
-                _SpiceLib.SUFFIX(_text + 19784 /* " # # #" */, 6, Arg(&_i1, 0), datstr, 1024);
+                _SpiceLib.SUFFIX(__text + 19760 /* ", av_x, av_y, av_z" */, 18, Arg(&__i1, 0), hdrstr, 1024);
+                _SpiceLib.SUFFIX(__text + 19784 /* " # # #" */, 6, Arg(&__i1, 0), datstr, 1024);
 
-                if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
+                if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3680 /* DAAVAL = "dumpaa" */, 6))
                 {
-                    _SpiceLib.SUFFIX(_text + 19792 /* ", av_magnitude" */, 14, Arg(&_i1, 0), hdrstr, 1024);
-                    _SpiceLib.SUFFIX(_text + 19808 /* " #" */, 2, Arg(&_i1, 0), datstr, 1024);
+                    _SpiceLib.SUFFIX(__text + 19792 /* ", av_magnitude" */, 14, Arg(&__i1, 0), hdrstr, 1024);
+                    _SpiceLib.SUFFIX(__text + 19808 /* " #" */, 2, Arg(&__i1, 0), datstr, 1024);
                 }
             }
 
@@ -454,8 +454,8 @@ public unsafe partial class FrmDiffMain
             //
             // Compute and print difference for each point.
             //
-            int _last4 = nitr_value;
-            for (i_value = 1; i_value <= _last4; i_value += 1)
+            int __last4 = nitr_value;
+            for (i_value = 1; i_value <= __last4; i_value += 1)
             {
                 //
                 // Reset output line template.
@@ -466,7 +466,7 @@ public unsafe partial class FrmDiffMain
                 // Put time in the output string.
                 //
                 ET2STR(&epoch[i_value - 1], timfmt, timfmt_len, sclkid, sigdig, hlpstr, 80);
-                _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                 //
                 // Compute rotation difference.
@@ -479,7 +479,7 @@ public unsafe partial class FrmDiffMain
                 // Put rotation difference in the output string in requested
                 // format.
                 //
-                if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5))
+                if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3688 /* DMVAL = "dumpm" */, 5))
                 {
                     //
                     // Package matrix.
@@ -489,11 +489,11 @@ public unsafe partial class FrmDiffMain
                         for (k_value = 1; k_value <= 3; k_value += 1)
                         {
                             DPSTRP(&mdiff[j_value + k_value * 3 - 4], sigdig, hlpstr, 80);
-                            _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                            _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                         }
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3696 /* DQSVAL = "dumpqs" */, 6))
                 {
                     //
                     // Compute and package SPICE quaternion.
@@ -503,10 +503,10 @@ public unsafe partial class FrmDiffMain
                     for (j_value = 1; j_value <= 4; j_value += 1)
                     {
                         DPSTRP(&qdiffs[j_value - 1], sigdig, hlpstr, 80);
-                        _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                        _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3704 /* DQOVAL = "dumpqo" */, 6))
                 {
                     //
                     // Compute and package ``other'' quaternion.
@@ -521,10 +521,10 @@ public unsafe partial class FrmDiffMain
                     for (j_value = 1; j_value <= 4; j_value += 1)
                     {
                         DPSTRP(&qdiffo[j_value - 1], sigdig, hlpstr, 80);
-                        _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                        _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3712 /* DEAVAL = "dumpea" */, 6))
                 {
                     //
                     // Compute and package Euler angles.
@@ -533,12 +533,12 @@ public unsafe partial class FrmDiffMain
 
                     for (j_value = 1; j_value <= 3; j_value += 1)
                     {
-                        _SpiceLib.CONVRT(&angle[j_value - 1], _text + 14464 /* "RADIANS" */, 7, aunits, aunits_len, hdp);
+                        _SpiceLib.CONVRT(&angle[j_value - 1], __text + 14464 /* "RADIANS" */, 7, aunits, aunits_len, hdp);
                         DPSTRP(hdp, sigdig, hlpstr, 80);
-                        _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                        _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3680 /* DAAVAL = "dumpaa" */, 6))
                 {
                     //
                     // Compute and package angle/axis.
@@ -546,21 +546,21 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.RAXISA(mdiff, raxis, rangle);
                     rangle_value = *rangle;
 
-                    _SpiceLib.CONVRT(rangle, _text + 14464 /* "RADIANS" */, 7, aunits, aunits_len, hdp);
+                    _SpiceLib.CONVRT(rangle, __text + 14464 /* "RADIANS" */, 7, aunits, aunits_len, hdp);
                     rangle_value = *rangle;
                     DPSTRP(hdp, sigdig, hlpstr, 80);
-                    _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                    _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
 
                     for (j_value = 1; j_value <= 3; j_value += 1)
                     {
                         DPSTRP(&raxis[j_value - 1], sigdig, hlpstr, 80);
-                        _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                        _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-                    _SpiceLib.SIGERR(_text + 19816 /* "SPICE(FRMDIFFBUG7)" */, 18);
+                    _SpiceLib.SETMSG(__text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+                    _SpiceLib.SIGERR(__text + 19816 /* "SPICE(FRMDIFFBUG7)" */, 18);
                 }
 
                 //
@@ -578,23 +578,23 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.Q2M(&q1[i_value * 4 - 4], m1);
                         _SpiceLib.MXV(m1, avdiff, avdtmp);
-                        _SpiceLib.MOVED(avdtmp, Arg(&_i1, 3), avdiff);
+                        _SpiceLib.MOVED(avdtmp, Arg(&__i1, 3), avdiff);
                     }
 
                     for (j_value = 1; j_value <= 3; j_value += 1)
                     {
                         DPSTRP(&avdiff[j_value - 1], sigdig, hlpstr, 80);
-                        _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                        _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
 
                     //
                     // If we dump angle/axis, add AV difference magnitude to
                     // output.
                     //
-                    if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
+                    if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3680 /* DAAVAL = "dumpaa" */, 6))
                     {
-                        DPSTRP(Arg(&_d1, _SpiceLib.VNORM(avdiff)), sigdig, hlpstr, 80);
-                        _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
+                        DPSTRP(Arg(&__d1, _SpiceLib.VNORM(avdiff)), sigdig, hlpstr, 80);
+                        _SpiceLib.REPMC(dmpstr, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
 
@@ -604,7 +604,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.TOSTDO(dmpstr, 1024);
             }
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* STSVAL = "stats" */, 5))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3672 /* STSVAL = "stats" */, 5))
         {
             //
             // End of difference dumps.
@@ -630,8 +630,8 @@ public unsafe partial class FrmDiffMain
             // Compute difference for each point and accumulate statistics
             // as we go.
             //
-            int _last12 = nitr_value;
-            for (i_value = 1; i_value <= _last12; i_value += 1)
+            int __last12 = nitr_value;
+            for (i_value = 1; i_value <= __last12; i_value += 1)
             {
                 //
                 // Compute rotation difference and angle/axis. Reset maximum
@@ -688,8 +688,8 @@ public unsafe partial class FrmDiffMain
             // Tag all lines as printable.
             //
             infcnt_value = infmax;
-            int _last13 = infcnt_value;
-            for (i_value = 1; i_value <= _last13; i_value += 1)
+            int __last13 = infcnt_value;
+            for (i_value = 1; i_value <= __last13; i_value += 1)
             {
                 infprt[i_value - 1] = 1;
             }
@@ -697,19 +697,19 @@ public unsafe partial class FrmDiffMain
             //
             // Populate report text based report type.
             //
-            if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* BASVAL = "basic" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3664 /* BASVAL = "basic" */, 5))
             {
                 //
                 // Set template for basic report.
                 //
-                Assign(infmsg, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 1 * 1024, 1024, _text + 19840 /* "Absolute difference magnitudes:" */, 31);
-                Assign(infmsg + 2 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 3 * 1024, 1024, _text + 19872 /* "                                     maximum                 average" */, 68);
-                Assign(infmsg + 4 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 5 * 1024, 1024, _text + 19944 /* "  Rotation (rad):             #      #" */, 38);
-                Assign(infmsg + 6 * 1024, 1024, _text + 19984 /* "  Angular Velocity (rad/s):   #      #" */, 38);
-                Assign(infmsg + 7 * 1024, 1024, _text + 216 /* " " */, 1);
+                Assign(infmsg, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 1 * 1024, 1024, __text + 19840 /* "Absolute difference magnitudes:" */, 31);
+                Assign(infmsg + 2 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 3 * 1024, 1024, __text + 19872 /* "                                     maximum                 average" */, 68);
+                Assign(infmsg + 4 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 5 * 1024, 1024, __text + 19944 /* "  Rotation (rad):             #      #" */, 38);
+                Assign(infmsg + 6 * 1024, 1024, __text + 19984 /* "  Angular Velocity (rad/s):   #      #" */, 38);
+                Assign(infmsg + 7 * 1024, 1024, __text + 216 /* " " */, 1);
 
                 infcnt_value = 8;
 
@@ -718,21 +718,21 @@ public unsafe partial class FrmDiffMain
                 //
                 if (sample_value != 0)
                 {
-                    Assign(infmsg + 1 * 1024, 1024, _text + 20024 /* "Absolute magnitudes:" */, 20);
+                    Assign(infmsg + 1 * 1024, 1024, __text + 20024 /* "Absolute magnitudes:" */, 20);
                 }
 
                 //
                 // Fill in maximum and average rotation value.
                 //
                 *ranmax = ranmax_value;
-                DPSTRP(ranmax, Arg(&_i1, defsdg), hlpstr, 80);
+                DPSTRP(ranmax, Arg(&__i1, defsdg), hlpstr, 80);
                 ranmax_value = *ranmax;
-                _SpiceLib.REPMC(infmsg + 5 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 5 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 5 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 5 * 1024, 1024);
 
                 *ranav = ranav_value;
-                DPSTRP(ranav, Arg(&_i1, defsdg), hlpstr, 80);
+                DPSTRP(ranav, Arg(&__i1, defsdg), hlpstr, 80);
                 ranav_value = *ranav;
-                _SpiceLib.REPMC(infmsg + 5 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 5 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 5 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 5 * 1024, 1024);
 
                 //
                 // If requested, fill in maximum and average AV values.
@@ -740,14 +740,14 @@ public unsafe partial class FrmDiffMain
                 if (avflg_value != 0)
                 {
                     *avdmax = avdmax_value;
-                    DPSTRP(avdmax, Arg(&_i1, defsdg), hlpstr, 80);
+                    DPSTRP(avdmax, Arg(&__i1, defsdg), hlpstr, 80);
                     avdmax_value = *avdmax;
-                    _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 6 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 6 * 1024, 1024);
 
                     *avdav = avdav_value;
-                    DPSTRP(avdav, Arg(&_i1, defsdg), hlpstr, 80);
+                    DPSTRP(avdav, Arg(&__i1, defsdg), hlpstr, 80);
                     avdav_value = *avdav;
-                    _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 6 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 6 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 6 * 1024, 1024);
                 }
                 else
                 {
@@ -757,43 +757,43 @@ public unsafe partial class FrmDiffMain
                     infprt[6] = 0;
                 }
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* STSVAL = "stats" */, 5))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, __text + 3672 /* STSVAL = "stats" */, 5))
             {
                 //
                 // Set template for stats report.
                 //
-                Assign(infmsg, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 1 * 1024, 1024, _text + 20048 /* "1) Average difference" */, 21);
-                Assign(infmsg + 2 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 3 * 1024, 1024, _text + 20072 /* "   1a) Rotation (rad):                               #" */, 54);
-                Assign(infmsg + 4 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 5 * 1024, 1024, _text + 20128 /* "   1b) Angular velocity (rad/s):                     #" */, 54);
-                Assign(infmsg + 6 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 7 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 8 * 1024, 1024, _text + 20184 /* "2) RMS of difference" */, 20);
-                Assign(infmsg + 9 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 10 * 1024, 1024, _text + 20208 /* "   2a) Rotation (rad):                               #" */, 54);
-                Assign(infmsg + 11 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 12 * 1024, 1024, _text + 20264 /* "   2b) Angular velocity (rad/s):                     #" */, 54);
-                Assign(infmsg + 13 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 14 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 15 * 1024, 1024, _text + 20320 /* "3) Maximum rotation difference" */, 30);
-                Assign(infmsg + 16 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 17 * 1024, 1024, _text + 20352 /* "   3a) Rotation (rad):                               #" */, 54);
-                Assign(infmsg + 18 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 19 * 1024, 1024, _text + 20408 /* "   3b) Epoch (TDB, seconds past J2000):              #" */, 54);
-                Assign(infmsg + 20 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 21 * 1024, 1024, _text + 20464 /* "   3c) Epoch (TDB, calendar format):                 #" */, 54);
-                Assign(infmsg + 22 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 23 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 24 * 1024, 1024, _text + 20520 /* "4) Maximum angular velocity difference" */, 38);
-                Assign(infmsg + 25 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 26 * 1024, 1024, _text + 20560 /* "   4a) Angular velocity (rad/s):                     #" */, 54);
-                Assign(infmsg + 27 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 28 * 1024, 1024, _text + 20616 /* "   4b) Epoch (TDB, seconds past J2000):              #" */, 54);
-                Assign(infmsg + 29 * 1024, 1024, _text + 216 /* " " */, 1);
-                Assign(infmsg + 30 * 1024, 1024, _text + 20672 /* "   4c) Epoch (TDB, calendar format):                 #" */, 54);
-                Assign(infmsg + 31 * 1024, 1024, _text + 216 /* " " */, 1);
+                Assign(infmsg, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 1 * 1024, 1024, __text + 20048 /* "1) Average difference" */, 21);
+                Assign(infmsg + 2 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 3 * 1024, 1024, __text + 20072 /* "   1a) Rotation (rad):                               #" */, 54);
+                Assign(infmsg + 4 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 5 * 1024, 1024, __text + 20128 /* "   1b) Angular velocity (rad/s):                     #" */, 54);
+                Assign(infmsg + 6 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 7 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 8 * 1024, 1024, __text + 20184 /* "2) RMS of difference" */, 20);
+                Assign(infmsg + 9 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 10 * 1024, 1024, __text + 20208 /* "   2a) Rotation (rad):                               #" */, 54);
+                Assign(infmsg + 11 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 12 * 1024, 1024, __text + 20264 /* "   2b) Angular velocity (rad/s):                     #" */, 54);
+                Assign(infmsg + 13 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 14 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 15 * 1024, 1024, __text + 20320 /* "3) Maximum rotation difference" */, 30);
+                Assign(infmsg + 16 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 17 * 1024, 1024, __text + 20352 /* "   3a) Rotation (rad):                               #" */, 54);
+                Assign(infmsg + 18 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 19 * 1024, 1024, __text + 20408 /* "   3b) Epoch (TDB, seconds past J2000):              #" */, 54);
+                Assign(infmsg + 20 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 21 * 1024, 1024, __text + 20464 /* "   3c) Epoch (TDB, calendar format):                 #" */, 54);
+                Assign(infmsg + 22 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 23 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 24 * 1024, 1024, __text + 20520 /* "4) Maximum angular velocity difference" */, 38);
+                Assign(infmsg + 25 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 26 * 1024, 1024, __text + 20560 /* "   4a) Angular velocity (rad/s):                     #" */, 54);
+                Assign(infmsg + 27 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 28 * 1024, 1024, __text + 20616 /* "   4b) Epoch (TDB, seconds past J2000):              #" */, 54);
+                Assign(infmsg + 29 * 1024, 1024, __text + 216 /* " " */, 1);
+                Assign(infmsg + 30 * 1024, 1024, __text + 20672 /* "   4c) Epoch (TDB, calendar format):                 #" */, 54);
+                Assign(infmsg + 31 * 1024, 1024, __text + 216 /* " " */, 1);
 
                 infcnt_value = 32;
 
@@ -802,38 +802,38 @@ public unsafe partial class FrmDiffMain
                 //
                 if (sample_value != 0)
                 {
-                    Assign(infmsg + 1 * 1024, 1024, _text + 20728 /* "1) Average" */, 10);
-                    Assign(infmsg + 8 * 1024, 1024, _text + 20744 /* "2) RMS of" */, 9);
-                    Assign(infmsg + 15 * 1024, 1024, _text + 20760 /* "3) Maximum rotation" */, 19);
-                    Assign(infmsg + 24 * 1024, 1024, _text + 20784 /* "4) Maximum angular velocity" */, 27);
+                    Assign(infmsg + 1 * 1024, 1024, __text + 20728 /* "1) Average" */, 10);
+                    Assign(infmsg + 8 * 1024, 1024, __text + 20744 /* "2) RMS of" */, 9);
+                    Assign(infmsg + 15 * 1024, 1024, __text + 20760 /* "3) Maximum rotation" */, 19);
+                    Assign(infmsg + 24 * 1024, 1024, __text + 20784 /* "4) Maximum angular velocity" */, 27);
                 }
 
                 //
                 // Fill in rotation values and accompanying times.
                 //
                 *ranav = ranav_value;
-                _SpiceLib.DPSTRF(ranav, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
+                _SpiceLib.DPSTRF(ranav, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
                 ranav_value = *ranav;
-                _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 3 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 3 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 3 * 1024, 1024);
 
                 *ranrms = ranrms_value;
-                _SpiceLib.DPSTRF(ranrms, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
+                _SpiceLib.DPSTRF(ranrms, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
                 ranrms_value = *ranrms;
-                _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 10 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 10 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 10 * 1024, 1024);
 
                 *ranmax = ranmax_value;
-                _SpiceLib.DPSTRF(ranmax, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
+                _SpiceLib.DPSTRF(ranmax, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
                 ranmax_value = *ranmax;
-                _SpiceLib.REPMC(infmsg + 17 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 17 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 17 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 17 * 1024, 1024);
 
-                _SpiceLib.DPSTRF(ranmet, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
-                _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 19 * 1024, 1024);
+                _SpiceLib.DPSTRF(ranmet, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
+                _SpiceLib.REPMC(infmsg + 19 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 19 * 1024, 1024);
 
                 _SpiceLib.ETCAL(ranmet, hlpstr, 80);
                 *(hlpstr + 4) = (byte)'-';
                 *(hlpstr + 8) = (byte)'-';
                 *(hlpstr + 11) = (byte)'-';
-                _SpiceLib.REPMC(infmsg + 21 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 21 * 1024, 1024);
+                _SpiceLib.REPMC(infmsg + 21 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 21 * 1024, 1024);
 
                 //
                 // If requested, fill in AV values and accompanying times.
@@ -841,28 +841,28 @@ public unsafe partial class FrmDiffMain
                 if (avflg_value != 0)
                 {
                     *avdav = avdav_value;
-                    _SpiceLib.DPSTRF(avdav, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
+                    _SpiceLib.DPSTRF(avdav, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
                     avdav_value = *avdav;
-                    _SpiceLib.REPMC(infmsg + 5 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 5 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 5 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 5 * 1024, 1024);
 
                     *avdrms = avdrms_value;
-                    _SpiceLib.DPSTRF(avdrms, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
+                    _SpiceLib.DPSTRF(avdrms, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
                     avdrms_value = *avdrms;
-                    _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 12 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 12 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 12 * 1024, 1024);
 
                     *avdmax = avdmax_value;
-                    _SpiceLib.DPSTRF(avdmax, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
+                    _SpiceLib.DPSTRF(avdmax, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
                     avdmax_value = *avdmax;
-                    _SpiceLib.REPMC(infmsg + 26 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 26 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 26 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 26 * 1024, 1024);
 
-                    _SpiceLib.DPSTRF(avdmet, Arg(&_i1, defsdg), _text + 17720 /* "F" */, 1, hlpstr, 80);
-                    _SpiceLib.REPMC(infmsg + 28 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 28 * 1024, 1024);
+                    _SpiceLib.DPSTRF(avdmet, Arg(&__i1, defsdg), __text + 17720 /* "F" */, 1, hlpstr, 80);
+                    _SpiceLib.REPMC(infmsg + 28 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 28 * 1024, 1024);
 
                     _SpiceLib.ETCAL(avdmet, hlpstr, 80);
                     *(hlpstr + 4) = (byte)'-';
                     *(hlpstr + 8) = (byte)'-';
                     *(hlpstr + 11) = (byte)'-';
-                    _SpiceLib.REPMC(infmsg + 30 * 1024, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 30 * 1024, 1024);
+                    _SpiceLib.REPMC(infmsg + 30 * 1024, 1024, __text + 2040 /* "#" */, 1, hlpstr, 80, infmsg + 30 * 1024, 1024);
                 }
                 else
                 {
@@ -883,15 +883,15 @@ public unsafe partial class FrmDiffMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-                _SpiceLib.SIGERR(_text + 20816 /* "SPICE(FRMDIFFBUG8)" */, 18);
+                _SpiceLib.SETMSG(__text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+                _SpiceLib.SIGERR(__text + 20816 /* "SPICE(FRMDIFFBUG8)" */, 18);
             }
 
             //
             // Display report.
             //
-            int _last15 = infcnt_value;
-            for (i_value = 1; i_value <= _last15; i_value += 1)
+            int __last15 = infcnt_value;
+            for (i_value = 1; i_value <= __last15; i_value += 1)
             {
                 if (infprt[i_value - 1] != 0)
                 {
@@ -905,14 +905,14 @@ public unsafe partial class FrmDiffMain
             // End of basic and stats dumps.
             //
 
-            _SpiceLib.SETMSG(_text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
-            _SpiceLib.SIGERR(_text + 20840 /* "SPICE(FRMDIFFBUG9)" */, 18);
+            _SpiceLib.SETMSG(__text + 8840 /* "There is a bug in the program. Please, contact NAIF." */, 52);
+            _SpiceLib.SIGERR(__text + 20840 /* "SPICE(FRMDIFFBUG9)" */, 18);
         }
 
         //
         // All done.
         //
-        _SpiceLib.CHKOUT(_text + 19200 /* "RTDIFF" */, 6);
+        _SpiceLib.CHKOUT(__text + 19200 /* "RTDIFF" */, 6);
 
         *i = i_value;
         *j = j_value;

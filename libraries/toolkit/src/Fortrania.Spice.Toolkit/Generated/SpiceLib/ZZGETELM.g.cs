@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGETELM()
     {
-        byte* _state = _stateMemory.Allocate(5376);
-        int* first = (int*)(_state + 5368);
+        byte* __state = _stateMemory.Allocate(5376);
+        int* first = (int*)(__state + 5368);
         first[0] = 1;
-        _state_ZZGETELM = _state;
-        return _state;
+        _state_ZZGETELM = __state;
+        return __state;
     }
 
     // $Procedure ZZGETELM ( Get the components from two-line elements)
@@ -416,55 +416,55 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double one = 1.0;
         const int maxp = 37;
         const double ten = 10.0;
         const double mnpday = 1440.0;
-        byte* _state = _state_ZZGETELM;
-        if (_state == null)
+        byte* __state = _state_ZZGETELM;
+        if (__state == null)
         {
-            _state = _load_ZZGETELM();
+            __state = _load_ZZGETELM();
         }
-        byte* errprs = _state + 0;
-        byte* term = _state + 2080;
-        byte* cyear = _state + 4160;
-        byte* cday = _state + 4192;
-        byte* cndt20 = _state + 4224;
-        byte* cndd60 = _state + 4256;
-        byte* ciexp = _state + 4288;
-        byte* cbstar = _state + 4320;
-        byte* cibexp = _state + 4352;
-        byte* cincl = _state + 4384;
-        byte* cnode0 = _state + 4416;
-        byte* cecc = _state + 4448;
-        byte* comega = _state + 4480;
-        byte* cmo = _state + 4512;
-        byte* cno = _state + 4544;
-        double* bstar = (double*)(_state + 4576);
-        double* day = (double*)(_state + 4584);
-        double* ecc = (double*)(_state + 4592);
-        double* incl = (double*)(_state + 4600);
-        double* mo = (double*)(_state + 4608);
-        double* ndd60 = (double*)(_state + 4616);
-        double* ndt20 = (double*)(_state + 4624);
-        double* no = (double*)(_state + 4632);
-        double* node0 = (double*)(_state + 4640);
-        double* omega = (double*)(_state + 4648);
-        double* d2r = (double*)(_state + 4656);
-        double* pi2 = (double*)(_state + 4664);
-        double* power = (double*)(_state + 4672);
-        double* tvec = (double*)(_state + 5272);
-        int* bexp = (int*)(_state + 5336);
-        int* begyr = (int*)(_state + 5340);
-        int* i = (int*)(_state + 5344);
-        int* nexp = (int*)(_state + 5348);
-        int* ptr = (int*)(_state + 5352);
-        int* year = (int*)(_state + 5356);
-        int* yr = (int*)(_state + 5360);
-        int* k = (int*)(_state + 5364);
-        int* first = (int*)(_state + 5368);
-        int _i1 = 0;
+        byte* errprs = __state + 0;
+        byte* term = __state + 2080;
+        byte* cyear = __state + 4160;
+        byte* cday = __state + 4192;
+        byte* cndt20 = __state + 4224;
+        byte* cndd60 = __state + 4256;
+        byte* ciexp = __state + 4288;
+        byte* cbstar = __state + 4320;
+        byte* cibexp = __state + 4352;
+        byte* cincl = __state + 4384;
+        byte* cnode0 = __state + 4416;
+        byte* cecc = __state + 4448;
+        byte* comega = __state + 4480;
+        byte* cmo = __state + 4512;
+        byte* cno = __state + 4544;
+        double* bstar = (double*)(__state + 4576);
+        double* day = (double*)(__state + 4584);
+        double* ecc = (double*)(__state + 4592);
+        double* incl = (double*)(__state + 4600);
+        double* mo = (double*)(__state + 4608);
+        double* ndd60 = (double*)(__state + 4616);
+        double* ndt20 = (double*)(__state + 4624);
+        double* no = (double*)(__state + 4632);
+        double* node0 = (double*)(__state + 4640);
+        double* omega = (double*)(__state + 4648);
+        double* d2r = (double*)(__state + 4656);
+        double* pi2 = (double*)(__state + 4664);
+        double* power = (double*)(__state + 4672);
+        double* tvec = (double*)(__state + 5272);
+        int* bexp = (int*)(__state + 5336);
+        int* begyr = (int*)(__state + 5340);
+        int* i = (int*)(__state + 5344);
+        int* nexp = (int*)(__state + 5348);
+        int* ptr = (int*)(__state + 5352);
+        int* year = (int*)(__state + 5356);
+        int* yr = (int*)(__state + 5360);
+        int* k = (int*)(__state + 5364);
+        int* first = (int*)(__state + 5368);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int frstyr_value = *frstyr;
         double epoch_value = *epoch;
@@ -509,13 +509,13 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 201816 /* "ZZGETELM" */, 8);
+        CHKIN(__text + 201816 /* "ZZGETELM" */, 8);
 
         //
         // Initialize the error indicators and the elements to zero.
         //
         *ok = 1;
-        Assign(error, error_len, _text + 488 /* " " */, 1);
+        Assign(error, error_len, __text + 488 /* " " */, 1);
         elems[0] = 0.0;
         elems[1] = 0.0;
         elems[2] = 0.0;
@@ -550,31 +550,31 @@ public unsafe partial class SpiceLib
                 power[-i_value + 37] = one / power[i_value + 37];
             }
 
-            Assign(term, 160, _text + 201832 /* "\"YEAR\" (characters 19 to 20 of the first line of a two-line element set)" */, 72);
+            Assign(term, 160, __text + 201832 /* "\"YEAR\" (characters 19 to 20 of the first line of a two-line element set)" */, 72);
 
-            Assign(term + 1 * 160, 160, _text + 201912 /* "\"DAY\" (characters 21 to 32 of the first line of a two-line element set)" */, 71);
+            Assign(term + 1 * 160, 160, __text + 201912 /* "\"DAY\" (characters 21 to 32 of the first line of a two-line element set)" */, 71);
 
-            Assign(term + 2 * 160, 160, _text + 201984 /* "\"NDT20\" (characters 34 to 43 of the first line of a two-line element set)" */, 73);
+            Assign(term + 2 * 160, 160, __text + 201984 /* "\"NDT20\" (characters 34 to 43 of the first line of a two-line element set)" */, 73);
 
-            Assign(term + 3 * 160, 160, _text + 202064 /* "\"NDD60\" (characters 45 to 45 of the first line of a two-line element set)" */, 73);
+            Assign(term + 3 * 160, 160, __text + 202064 /* "\"NDD60\" (characters 45 to 45 of the first line of a two-line element set)" */, 73);
 
-            Assign(term + 4 * 160, 160, _text + 202144 /* "\"IEXP\" (characters 51 to 52 of the first line of a two-line element set)" */, 72);
+            Assign(term + 4 * 160, 160, __text + 202144 /* "\"IEXP\" (characters 51 to 52 of the first line of a two-line element set)" */, 72);
 
-            Assign(term + 5 * 160, 160, _text + 202224 /* "\"BSTAR\" (characters 54 to 54 of the first line of a two-line element set)" */, 73);
+            Assign(term + 5 * 160, 160, __text + 202224 /* "\"BSTAR\" (characters 54 to 54 of the first line of a two-line element set)" */, 73);
 
-            Assign(term + 6 * 160, 160, _text + 202304 /* "\"IBEXP\" (characters 60 to 61 of the first line of a two-line element set)" */, 73);
+            Assign(term + 6 * 160, 160, __text + 202304 /* "\"IBEXP\" (characters 60 to 61 of the first line of a two-line element set)" */, 73);
 
-            Assign(term + 7 * 160, 160, _text + 202384 /* "\"INCL\" (characters 9 to 16 of the second line of a two-line element set)" */, 72);
+            Assign(term + 7 * 160, 160, __text + 202384 /* "\"INCL\" (characters 9 to 16 of the second line of a two-line element set)" */, 72);
 
-            Assign(term + 8 * 160, 160, _text + 202464 /* "\"NODE0\" (characters 18 to 25 of the second line of a two-line element set)" */, 74);
+            Assign(term + 8 * 160, 160, __text + 202464 /* "\"NODE0\" (characters 18 to 25 of the second line of a two-line element set)" */, 74);
 
-            Assign(term + 9 * 160, 160, _text + 202544 /* "\"ECC\" (characters 27 to 33 of the second line of a two-line element set)" */, 72);
+            Assign(term + 9 * 160, 160, __text + 202544 /* "\"ECC\" (characters 27 to 33 of the second line of a two-line element set)" */, 72);
 
-            Assign(term + 10 * 160, 160, _text + 202624 /* "\"OMEGA\" (characters 35 to 42 of the second line of a two-line element set)" */, 74);
+            Assign(term + 10 * 160, 160, __text + 202624 /* "\"OMEGA\" (characters 35 to 42 of the second line of a two-line element set)" */, 74);
 
-            Assign(term + 11 * 160, 160, _text + 202704 /* "\"MO\" (characters 44 to 51 of the second line of a two-line element set)" */, 71);
+            Assign(term + 11 * 160, 160, __text + 202704 /* "\"MO\" (characters 44 to 51 of the second line of a two-line element set)" */, 71);
 
-            Assign(term + 12 * 160, 160, _text + 202776 /* "\"NO\" (characters 53 to 63 of the second line of a two-line element set)" */, 71);
+            Assign(term + 12 * 160, 160, __text + 202776 /* "\"NO\" (characters 53 to 63 of the second line of a two-line element set)" */, 71);
         }
 
         //
@@ -585,13 +585,13 @@ public unsafe partial class SpiceLib
             //
             // Vehicle IDs do not match. Flag an error.
             //
-            Assign(error, error_len, _text + 202848 /* "Line 1 of the TLE pair tagged with vehicle ID #1,  line 2 of TLE pair tagged with vehicle ID #2" */, 95);
-            REPMC(error, error_len, _text + 24184 /* "#1" */, 2, lines + 1, 6, error, error_len);
-            REPMC(error, error_len, _text + 24192 /* "#2" */, 2, lines + 1 * lines_len + 1, 6, error, error_len);
+            Assign(error, error_len, __text + 202848 /* "Line 1 of the TLE pair tagged with vehicle ID #1,  line 2 of TLE pair tagged with vehicle ID #2" */, 95);
+            REPMC(error, error_len, __text + 24184 /* "#1" */, 2, lines + 1, 6, error, error_len);
+            REPMC(error, error_len, __text + 24192 /* "#2" */, 2, lines + 1 * lines_len + 1, 6, error, error_len);
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -622,16 +622,16 @@ public unsafe partial class SpiceLib
                 // The TLE data line was not 68 or 69 characters long (ignoring
                 // trailing whitespace). Flag an error.
                 //
-                Assign(error, error_len, _text + 202944 /* "Line #1 of the TLE has incorrect data length. Expected length 68 or 69 elements, actual length: #2. TLE line value: #3" */, 118);
+                Assign(error, error_len, __text + 202944 /* "Line #1 of the TLE has incorrect data length. Expected length 68 or 69 elements, actual length: #2. TLE line value: #3" */, 118);
                 *k = k_value;
-                REPMI(error, error_len, _text + 24184 /* "#1" */, 2, k, error, error_len);
+                REPMI(error, error_len, __text + 24184 /* "#1" */, 2, k, error, error_len);
                 k_value = *k;
-                REPMI(error, error_len, _text + 24192 /* "#2" */, 2, Arg(&_i1, LASTNB(lines + (k_value - 1) * lines_len, lines_len)), error, error_len);
-                REPMC(error, error_len, _text + 93712 /* "#3" */, 2, lines + (k_value - 1) * lines_len, lines_len, error, error_len);
+                REPMI(error, error_len, __text + 24192 /* "#2" */, 2, Arg(&__i1, LASTNB(lines + (k_value - 1) * lines_len, lines_len)), error, error_len);
+                REPMC(error, error_len, __text + 93712 /* "#3" */, 2, lines + (k_value - 1) * lines_len, lines_len, error, error_len);
 
                 *ok = 0;
 
-                CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+                CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
                 *epoch = epoch_value;
                 *bstar = bstar_value;
                 *incl = incl_value;
@@ -683,14 +683,14 @@ public unsafe partial class SpiceLib
         Assign(cyear, 32, lines + 18, 2);
         Assign(cday, 32, lines + 20, 12);
         Assign(cndt20, 32, lines + 33, 10);
-        Concat(cndd60, 32).Add(lines + 44, 1).Add(_text + 2680 /* "." */, 1).Add(lines + 45, 5).Pad();
+        Concat(cndd60, 32).Add(lines + 44, 1).Add(__text + 2680 /* "." */, 1).Add(lines + 45, 5).Pad();
         Assign(ciexp, 32, lines + 50, 2);
-        Concat(cbstar, 32).Add(lines + 53, 1).Add(_text + 2680 /* "." */, 1).Add(lines + 54, 5).Pad();
+        Concat(cbstar, 32).Add(lines + 53, 1).Add(__text + 2680 /* "." */, 1).Add(lines + 54, 5).Pad();
         Assign(cibexp, 32, lines + 59, 2);
 
         Assign(cincl, 32, lines + 1 * lines_len + 8, 8);
         Assign(cnode0, 32, lines + 1 * lines_len + 17, 8);
-        Concat(cecc, 32).Add(_text + 203064 /* "0." */, 2).Add(lines + 1 * lines_len + 26, 7).Pad();
+        Concat(cecc, 32).Add(__text + 203064 /* "0." */, 2).Add(lines + 1 * lines_len + 26, 7).Pad();
         Assign(comega, 32, lines + 1 * lines_len + 34, 8);
         Assign(cmo, 32, lines + 1 * lines_len + 43, 8);
         Assign(cno, 32, lines + 1 * lines_len + 52, 11);
@@ -733,19 +733,19 @@ public unsafe partial class SpiceLib
         //
         for (i_value = 1; i_value <= 13; i_value += 1)
         {
-            if (!IsEqual(errprs + (i_value - 1) * 160, 160, _text + 488 /* " " */, 1))
+            if (!IsEqual(errprs + (i_value - 1) * 160, 160, __text + 488 /* " " */, 1))
             {
                 //
                 // Something could not parse. Set the error message then
                 // return.
                 //
-                Assign(error, error_len, _text + 203072 /* "An error occurred while trying to parse the term #. The diagnostic was:  # " */, 75);
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, term + (i_value - 1) * 160, 160, error, error_len);
-                REPMC(error, error_len, _text + 992 /* "#" */, 1, errprs + (i_value - 1) * 160, 160, error, error_len);
+                Assign(error, error_len, __text + 203072 /* "An error occurred while trying to parse the term #. The diagnostic was:  # " */, 75);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, term + (i_value - 1) * 160, 160, error, error_len);
+                REPMC(error, error_len, __text + 992 /* "#" */, 1, errprs + (i_value - 1) * 160, 160, error, error_len);
 
                 *ok = 0;
 
-                CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+                CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
                 *epoch = epoch_value;
                 *bstar = bstar_value;
                 *incl = incl_value;
@@ -772,12 +772,12 @@ public unsafe partial class SpiceLib
         //
         if (Math.Abs(*nexp) > 9)
         {
-            Assign(error, error_len, _text + 203152 /* "NEXP (exponent) not a single digit. Actual value #1" */, 51);
-            REPMI(error, error_len, _text + 24184 /* "#1" */, 2, nexp, error, error_len);
+            Assign(error, error_len, __text + 203152 /* "NEXP (exponent) not a single digit. Actual value #1" */, 51);
+            REPMI(error, error_len, __text + 24184 /* "#1" */, 2, nexp, error, error_len);
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -799,12 +799,12 @@ public unsafe partial class SpiceLib
 
         if (Math.Abs(*bexp) > 9)
         {
-            Assign(error, error_len, _text + 203208 /* "BEXP (exponent) not a single digit. Actual value #1" */, 51);
-            REPMI(error, error_len, _text + 24184 /* "#1" */, 2, bexp, error, error_len);
+            Assign(error, error_len, __text + 203208 /* "BEXP (exponent) not a single digit. Actual value #1" */, 51);
+            REPMI(error, error_len, __text + 24184 /* "#1" */, 2, bexp, error, error_len);
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -831,14 +831,14 @@ public unsafe partial class SpiceLib
         //
         if (node0_value < 0.0 || node0_value >= 360.0)
         {
-            Assign(error, error_len, _text + 203264 /* "NODE0 (RA acend node) expected bounds [0,360). Actual value #1" */, 62);
+            Assign(error, error_len, __text + 203264 /* "NODE0 (RA acend node) expected bounds [0,360). Actual value #1" */, 62);
             *node0 = node0_value;
-            REPMD(error, error_len, _text + 24184 /* "#1" */, 2, node0, Arg(&_i1, 4), error, error_len);
+            REPMD(error, error_len, __text + 24184 /* "#1" */, 2, node0, Arg(&__i1, 4), error, error_len);
             node0_value = *node0;
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -863,14 +863,14 @@ public unsafe partial class SpiceLib
         //
         if (omega_value < 0.0 || omega_value >= 360.0)
         {
-            Assign(error, error_len, _text + 203328 /* "OMEGA (arg periap) expected bounds [0,360). Actual value #1" */, 59);
+            Assign(error, error_len, __text + 203328 /* "OMEGA (arg periap) expected bounds [0,360). Actual value #1" */, 59);
             *omega = omega_value;
-            REPMD(error, error_len, _text + 24184 /* "#1" */, 2, omega, Arg(&_i1, 4), error, error_len);
+            REPMD(error, error_len, __text + 24184 /* "#1" */, 2, omega, Arg(&__i1, 4), error, error_len);
             omega_value = *omega;
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -895,14 +895,14 @@ public unsafe partial class SpiceLib
         //
         if (mo_value < 0.0 || mo_value >= 360.0)
         {
-            Assign(error, error_len, _text + 203392 /* "MO (mean anomoly) expected bounds [0,360). Actual value #1" */, 58);
+            Assign(error, error_len, __text + 203392 /* "MO (mean anomoly) expected bounds [0,360). Actual value #1" */, 58);
             *mo = mo_value;
-            REPMD(error, error_len, _text + 24184 /* "#1" */, 2, mo, Arg(&_i1, 4), error, error_len);
+            REPMD(error, error_len, __text + 24184 /* "#1" */, 2, mo, Arg(&__i1, 4), error, error_len);
             mo_value = *mo;
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -927,14 +927,14 @@ public unsafe partial class SpiceLib
         //
         if (incl_value < 0.0 || incl_value > 180.0)
         {
-            Assign(error, error_len, _text + 203456 /* "INCL (inclination) expected bounds [0,180). Actual value #1" */, 59);
+            Assign(error, error_len, __text + 203456 /* "INCL (inclination) expected bounds [0,180). Actual value #1" */, 59);
             *incl = incl_value;
-            REPMD(error, error_len, _text + 24184 /* "#1" */, 2, incl, Arg(&_i1, 4), error, error_len);
+            REPMD(error, error_len, __text + 24184 /* "#1" */, 2, incl, Arg(&__i1, 4), error, error_len);
             incl_value = *incl;
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -959,14 +959,14 @@ public unsafe partial class SpiceLib
         //
         if (no_value > 20.0 || no_value < 0.0)
         {
-            Assign(error, error_len, _text + 203520 /* "NO (mean motion) expected bounds (0,20). Actual value #1" */, 56);
+            Assign(error, error_len, __text + 203520 /* "NO (mean motion) expected bounds (0,20). Actual value #1" */, 56);
             *no = no_value;
-            REPMD(error, error_len, _text + 24184 /* "#1" */, 2, no, Arg(&_i1, 4), error, error_len);
+            REPMD(error, error_len, __text + 24184 /* "#1" */, 2, no, Arg(&__i1, 4), error, error_len);
             no_value = *no;
 
             *ok = 0;
 
-            CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+            CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
             *epoch = epoch_value;
             *bstar = bstar_value;
             *incl = incl_value;
@@ -1027,7 +1027,7 @@ public unsafe partial class SpiceLib
         tvec[0] = (double)year_value;
         tvec[1] = *day;
 
-        TTRANS(_text + 203584 /* "YD.D" */, 4, _text + 8264 /* "TDB" */, 3, tvec);
+        TTRANS(__text + 203584 /* "YD.D" */, 4, __text + 8264 /* "TDB" */, 3, tvec);
 
         epoch_value = tvec[0];
 
@@ -1046,7 +1046,7 @@ public unsafe partial class SpiceLib
         elems[8] = no_value;
         elems[9] = epoch_value;
 
-        CHKOUT(_text + 201816 /* "ZZGETELM" */, 8);
+        CHKOUT(__text + 201816 /* "ZZGETELM" */, 8);
         *epoch = epoch_value;
         *bstar = bstar_value;
         *incl = incl_value;

@@ -201,11 +201,11 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double fact = 0;
         int i = 0;
         int j = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int neq_value = *neq;
@@ -214,7 +214,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 197520 /* "T_TAYHRM" */, 8);
+        _SpiceLib.CHKIN(__text + 197520 /* "T_TAYHRM" */, 8);
 
         //
         // Solve the systems of equations
@@ -225,12 +225,12 @@ public unsafe partial class TestUtil
         // where M is the coefficient matrix packed into MBUFF.
         //
 
-        T_SOLVEG_2(rsys, Arg(&_i1, 2 * n_value), neq, mbuff, derivs, found);
+        T_SOLVEG_2(rsys, Arg(&__i1, 2 * n_value), neq, mbuff, derivs, found);
         neq_value = *neq;
 
         if (!(*found != 0))
         {
-            _SpiceLib.CHKOUT(_text + 197520 /* "T_TAYHRM" */, 8);
+            _SpiceLib.CHKOUT(__text + 197520 /* "T_TAYHRM" */, 8);
             return;
         }
 
@@ -239,22 +239,22 @@ public unsafe partial class TestUtil
         //
         fact = 1.0;
 
-        int _last1 = 2 * n_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = 2 * n_value;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (i > 2)
             {
                 fact = fact * (i - 1);
             }
 
-            int _last2 = neq_value;
-            for (j = 1; j <= _last2; j += 1)
+            int __last2 = neq_value;
+            for (j = 1; j <= __last2; j += 1)
             {
                 derivs[i + (j - 1) * (2 * n_value) - 1] = derivs[i + (j - 1) * (2 * n_value) - 1] * fact;
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 197520 /* "T_TAYHRM" */, 8);
+        _SpiceLib.CHKOUT(__text + 197520 /* "T_TAYHRM" */, 8);
         return;
     }
 }

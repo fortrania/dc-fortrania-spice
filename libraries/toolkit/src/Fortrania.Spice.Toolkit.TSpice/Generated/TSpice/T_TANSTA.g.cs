@@ -71,16 +71,16 @@ public unsafe partial class TSpiceMain
         double dval = 0;
         double floor = 0;
         int ifloor = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;
         int state_value = *state;
         if (x_value < 1.0)
         {
             state_value = 0;
-            _SpiceLib.CLEARD(Arg(&_i1, 3), point);
+            _SpiceLib.CLEARD(Arg(&__i1, 3), point);
         }
         else
         {
@@ -108,11 +108,11 @@ public unsafe partial class TSpiceMain
 
         if (state_value != 0)
         {
-            _SpiceLib.VPACK(&dval, Arg(&_d1, dval + 1.0), Arg(&_d2, dval + 2.0), point);
+            _SpiceLib.VPACK(&dval, Arg(&__d1, dval + 1.0), Arg(&__d2, dval + 2.0), point);
         }
         else
         {
-            _SpiceLib.CLEARD(Arg(&_i1, 3), point);
+            _SpiceLib.CLEARD(Arg(&__i1, 3), point);
         }
 
         *state = state_value;

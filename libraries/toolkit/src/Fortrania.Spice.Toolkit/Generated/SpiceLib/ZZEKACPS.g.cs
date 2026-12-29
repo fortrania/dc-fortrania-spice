@@ -191,8 +191,8 @@ public unsafe partial class SpiceLib
         int idx = 0;
         int p2 = 0;
         int tree = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int p_value = *p;
@@ -206,8 +206,8 @@ public unsafe partial class SpiceLib
         ZZEKPGAN(handle, type, p, @base);
         p_value = *p;
 
-        int _last1 = n_value;
-        for (i = 2; i <= _last1; i += 1)
+        int __last1 = n_value;
+        for (i = 2; i <= __last1; i += 1)
         {
             ZZEKPGAN(handle, type, &p2, &b);
         }
@@ -220,14 +220,14 @@ public unsafe partial class SpiceLib
         //
         // Initialize the pages.
         //
-        int _last2 = n_value;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = n_value;
+        for (i = 1; i <= __last2; i += 1)
         {
             //
             // Zero out the page's link count and forward pointer.
             //
-            ZZEKSLNK(handle, type, Arg(&_i1, p_value + i - 1), Arg(&_i2, 0));
-            ZZEKSFWD(handle, type, Arg(&_i1, p_value + i - 1), Arg(&_i2, 0));
+            ZZEKSLNK(handle, type, Arg(&__i1, p_value + i - 1), Arg(&__i2, 0));
+            ZZEKSFWD(handle, type, Arg(&__i1, p_value + i - 1), Arg(&__i2, 0));
         }
 
         //
@@ -252,10 +252,10 @@ public unsafe partial class SpiceLib
             tree = segdsc[9];
         }
 
-        int _last3 = n_value;
-        for (i = 1; i <= _last3; i += 1)
+        int __last3 = n_value;
+        for (i = 1; i <= __last3; i += 1)
         {
-            ZZEKTRAP(handle, &tree, Arg(&_i1, p_value + i - 1), &idx);
+            ZZEKTRAP(handle, &tree, Arg(&__i1, p_value + i - 1), &idx);
         }
 
         return;

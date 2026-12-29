@@ -188,7 +188,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
 
         //
@@ -197,21 +197,21 @@ public unsafe partial class SpiceLib
         //
         // Read in the next line from the text file attached to UNIT.
         //
-        var _reader1 = _io.BeginFormattedRead(ProgramUnits.READLN.Value, *unit, "(A)"u8);
-        _reader1.Read(line, line_len);
-        iostat = _reader1.End();
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.READLN.Value, *unit, "(A)"u8);
+        __reader1.Read(line, line_len);
+        iostat = __reader1.End();
 
         //
         // Check to see if we got a read error, and signal it if we did.
         //
         if (iostat > 0)
         {
-            CHKIN(_text + 96920 /* "READLN" */, 6);
-            SETMSG(_text + 96928 /* "Error reading from file: #. IOSTAT = #." */, 39);
-            ERRFNM(_text + 992 /* "#" */, 1, unit);
-            ERRINT(_text + 992 /* "#" */, 1, &iostat);
-            SIGERR(_text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
-            CHKOUT(_text + 96920 /* "READLN" */, 6);
+            CHKIN(__text + 96920 /* "READLN" */, 6);
+            SETMSG(__text + 96928 /* "Error reading from file: #. IOSTAT = #." */, 39);
+            ERRFNM(__text + 992 /* "#" */, 1, unit);
+            ERRINT(__text + 992 /* "#" */, 1, &iostat);
+            SIGERR(__text + 18976 /* "SPICE(FILEREADFAILED)" */, 21);
+            CHKOUT(__text + 96920 /* "READLN" */, 6);
             return;
         }
 
@@ -235,14 +235,14 @@ public unsafe partial class SpiceLib
     private void _READLN_scoped(int* unit, byte* line, int line_len, int* eof)
     {
         // READLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _READLN_core(unit, line, line_len, eof);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

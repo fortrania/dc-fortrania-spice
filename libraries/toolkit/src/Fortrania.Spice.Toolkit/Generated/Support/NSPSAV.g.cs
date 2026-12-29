@@ -64,17 +64,17 @@ public unsafe partial class Support
         // Interface to SPICELIB error handling.
         //
 
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         //
         // Not much to this, just call the correct routine from NSPIO.
         //
-        NSPOPN(_text + 1416 /* "SAVE" */, 4, file, file_len);
+        NSPOPN(__text + 1416 /* "SAVE" */, 4, file, file_len);
 
         if (HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 52296 /* "NSPSAV: " */, 8, Arg(&_i1, 1), error, error_len);
+            _SpiceLib.PREFIX(__text + 52296 /* "NSPSAV: " */, 8, Arg(&__i1, 1), error, error_len);
             return;
         }
 

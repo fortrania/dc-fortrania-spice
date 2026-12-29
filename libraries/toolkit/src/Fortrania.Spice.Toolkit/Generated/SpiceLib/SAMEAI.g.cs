@@ -172,8 +172,8 @@ public unsafe partial class SpiceLib
         //
         sameai = 1;
 
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             if (a1[i - 1] != a2[i - 1])
             {

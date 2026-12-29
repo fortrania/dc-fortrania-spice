@@ -168,38 +168,38 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 1024;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[48];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[48];
+            __locals = __onStack;
         }
-        byte* loctyp = _locals + 40;
-        double* descr = (double*)_locals;
+        byte* loctyp = __locals + 40;
+        double* descr = (double*)__locals;
         int handle = 0;
         int i = 0;
-        int _i1 = 0;
-        _SpiceLib.CHKIN(_text + 631728 /* "T_CRDAF2" */, 8);
+        int __i1 = 0;
+        _SpiceLib.CHKIN(__text + 631728 /* "T_CRDAF2" */, 8);
 
         _SpiceLib.LJUST(type, type_len, loctyp, 3);
         _SpiceLib.UCASE(loctyp, 3, loctyp, 3);
 
-        if (IsEqual(loctyp, 3, _text + 7896 /* "SPK" */, 3))
+        if (IsEqual(loctyp, 3, __text + 7896 /* "SPK" */, 3))
         {
-            _SpiceLib.SPKOPN(name, name_len, ifname, ifname_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.SPKOPN(name, name_len, ifname, ifname_len, Arg(&__i1, 0), &handle);
         }
-        else if (IsEqual(loctyp, 3, _text + 88960 /* "CK" */, 2))
+        else if (IsEqual(loctyp, 3, __text + 88960 /* "CK" */, 2))
         {
-            _SpiceLib.CKOPN(name, name_len, ifname, ifname_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.CKOPN(name, name_len, ifname, ifname_len, Arg(&__i1, 0), &handle);
         }
         else
         {
-            _SpiceLib.PCKOPN(name, name_len, ifname, ifname_len, Arg(&_i1, 0), &handle);
+            _SpiceLib.PCKOPN(name, name_len, ifname, ifname_len, Arg(&__i1, 0), &handle);
         }
 
-        int _last1 = *nseg;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *nseg;
+        for (i = 1; i <= __last1; i += 1)
         {
             _T_CRDESC_core(loctyp, 3, &i, &ids[i - 1], &tbegs[i - 1], &tends[i - 1], descr);
 
@@ -209,21 +209,21 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DAFCLS(&handle);
 
-        _SpiceLib.CHKOUT(_text + 631728 /* "T_CRDAF2" */, 8);
+        _SpiceLib.CHKOUT(__text + 631728 /* "T_CRDAF2" */, 8);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CRDAF2_scoped(byte* type, int type_len, byte* name, int name_len, byte* ifname, int ifname_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)
     {
         // T_CRDAF2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CRDAF2_core(type, type_len, name, name_len, ifname, ifname_len, nseg, ids, tbegs, tends, segids, segids_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

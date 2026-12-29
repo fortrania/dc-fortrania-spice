@@ -33,20 +33,20 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFLONG()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(72);
-        byte* ops = _state + 0;
-        double* y = (double*)(_state + 48);
-        Assign(ops, 6, _text + 1712 /* "<" */, 1);
-        Assign(ops + 6, 6, _text + 1704 /* "=" */, 1);
-        Assign(ops + 12, 6, _text + 1720 /* ">" */, 1);
-        Assign(ops + 18, 6, _text + 68816 /* "LOCMIN" */, 6);
-        Assign(ops + 24, 6, _text + 68800 /* "ABSMIN" */, 6);
-        Assign(ops + 30, 6, _text + 68808 /* "LOCMAX" */, 6);
-        Assign(ops + 36, 6, _text + 68792 /* "ABSMAX" */, 6);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(72);
+        byte* ops = __state + 0;
+        double* y = (double*)(__state + 48);
+        Assign(ops, 6, __text + 1712 /* "<" */, 1);
+        Assign(ops + 6, 6, __text + 1704 /* "=" */, 1);
+        Assign(ops + 12, 6, __text + 1720 /* ">" */, 1);
+        Assign(ops + 18, 6, __text + 68816 /* "LOCMIN" */, 6);
+        Assign(ops + 24, 6, __text + 68800 /* "ABSMIN" */, 6);
+        Assign(ops + 30, 6, __text + 68808 /* "LOCMAX" */, 6);
+        Assign(ops + 36, 6, __text + 68792 /* "ABSMAX" */, 6);
         y[1] = 1.0;
-        _state_ZZGFLONG = _state;
-        return _state;
+        _state_ZZGFLONG = __state;
+        return __state;
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOSD(object target, void* a1, object a1_target, double* a2, int* a3)
@@ -1025,38 +1025,38 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nwmax = 15;
         const int nwlong = 7;
         const int nwrel = 5;
         const int nc = 7;
         const double lcxmrg = 1E-12;
         const double bcamrg = 1E-11;
-        byte* _state = _state_ZZGFLONG;
-        if (_state == null)
+        byte* __state = _state_ZZGFLONG;
+        if (__state == null)
         {
-            _state = _load_ZZGFLONG();
+            __state = _load_ZZGFLONG();
         }
-        byte* ops = _state + 0;
-        double* y = (double*)(_state + 48);
-        byte* _locals = _region.Start + 5224;
+        byte* ops = __state + 0;
+        double* y = (double*)(__state + 48);
+        byte* __locals = _region.Start + 5224;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1048];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1048];
+            __locals = __onStack;
         }
-        byte* nrmcrd = _locals + 196;
-        byte* nrmsys = _locals + 228;
-        byte* prxcrd = _locals + 260;
-        byte* prxfun = _locals + 292;
-        byte* prxsys = _locals + 342;
-        byte* rctrnm = _locals + 374;
-        byte* rptpre = _locals + 410;
-        byte* rptsuf = _locals + 570;
-        byte* tmplat = _locals + 730;
-        byte* rlist = _locals + 810;
-        byte* uop = _locals + 1034;
-        byte* prxrel = _locals + 1040;
+        byte* nrmcrd = __locals + 196;
+        byte* nrmsys = __locals + 228;
+        byte* prxcrd = __locals + 260;
+        byte* prxfun = __locals + 292;
+        byte* prxsys = __locals + 342;
+        byte* rctrnm = __locals + 374;
+        byte* rptpre = __locals + 410;
+        byte* rptsuf = __locals + 570;
+        byte* tmplat = __locals + 730;
+        byte* rlist = __locals + 810;
+        byte* uop = __locals + 1034;
+        byte* prxrel = __locals + 1040;
         double alt = 0;
         double cmpval = 0;
         double cv = 0;
@@ -1083,7 +1083,7 @@ public unsafe partial class SpiceLib
         int i = 0;
         int left = 0;
         int n = 0;
-        int* needwn = (int*)_locals;
+        int* needwn = (int*)__locals;
         int next = 0;
         int nl = 0;
         int node = 0;
@@ -1093,7 +1093,7 @@ public unsafe partial class SpiceLib
         int q4 = 0;
         int quad = 0;
         int refctr = 0;
-        int* region = (int*)(_locals + 52);
+        int* region = (int*)(__locals + 52);
         int res = 0;
         int res1 = 0;
         int res2 = 0;
@@ -1102,13 +1102,13 @@ public unsafe partial class SpiceLib
         int top = 0;
         int total = 0;
         int wh = 0;
-        int* wix = (int*)(_locals + 64);
-        int* wwpool = (int*)(_locals + 92);
+        int* wix = (int*)(__locals + 64);
+        int* wwpool = (int*)(__locals + 92);
         int flip = 0;
         int found = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double refval_value = *refval;
         double adjust_value = *adjust;
@@ -1123,7 +1123,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            _CHKIN_core(__text + 208200 /* "ZZGFLONG" */, 8);
         }
 
         //
@@ -1304,11 +1304,11 @@ public unsafe partial class SpiceLib
         //
         if (*nw < nwmax)
         {
-            SETMSG(_text + 205720 /* "Workspace window count was # but must be at least #." */, 52);
-            _ERRINT_core(_text + 992 /* "#" */, 1, nw);
-            _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, nwmax));
-            SIGERR(_text + 205776 /* "SPICE(TOOFEWWINDOWS)" */, 20);
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            SETMSG(__text + 205720 /* "Workspace window count was # but must be at least #." */, 52);
+            _ERRINT_core(__text + 992 /* "#" */, 1, nw);
+            _ERRINT_core(__text + 992 /* "#" */, 1, Arg(&__i1, nwmax));
+            SIGERR(__text + 205776 /* "SPICE(TOOFEWWINDOWS)" */, 20);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -1325,7 +1325,7 @@ public unsafe partial class SpiceLib
         // Initialize the workspace window pool. Set up the parallel
         // array of window indices.
         //
-        LNKINI(Arg(&_i1, nwlong), wwpool);
+        LNKINI(Arg(&__i1, nwlong), wwpool);
 
         for (i = 1; i <= nwlong; i += 1)
         {
@@ -1344,14 +1344,14 @@ public unsafe partial class SpiceLib
         //
         // Use the original operator string in the error message.
         //
-        i = ISRCHC(uop, 6, Arg(&_i1, nc), ops, 6);
+        i = ISRCHC(uop, 6, Arg(&__i1, nc), ops, 6);
 
         if (i == 0)
         {
-            SETMSG(_text + 208216 /* "The comparison operator, # is not recognized.  Supported quantities are: <, =, >, LOCMIN, ABSMIN, LOCMAX, ABSMAX." */, 113);
-            _ERRCH_core(_text + 992 /* "#" */, 1, relate, relate_len);
-            SIGERR(_text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            SETMSG(__text + 208216 /* "The comparison operator, # is not recognized.  Supported quantities are: <, =, >, LOCMIN, ABSMIN, LOCMAX, ABSMAX." */, 113);
+            _ERRCH_core(__text + 992 /* "#" */, 1, relate, relate_len);
+            SIGERR(__text + 69560 /* "SPICE(NOTRECOGNIZED)" */, 20);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -1360,10 +1360,10 @@ public unsafe partial class SpiceLib
         //
         if (*tol <= 0.0)
         {
-            SETMSG(_text + 205920 /* "TOL was #; must be positive." */, 28);
-            _ERRDP_core(_text + 992 /* "#" */, 1, tol);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            SETMSG(__text + 205920 /* "TOL was #; must be positive." */, 28);
+            _ERRDP_core(__text + 992 /* "#" */, 1, tol);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -1379,11 +1379,11 @@ public unsafe partial class SpiceLib
         //
         if (adjust_value < 0.0)
         {
-            SETMSG(_text + 205880 /* "ADJUST was #; must be non-negative." */, 35);
-            _ERRDP_core(_text + 992 /* "#" */, 1, adjust);
+            SETMSG(__text + 205880 /* "ADJUST was #; must be non-negative." */, 35);
+            _ERRDP_core(__text + 992 /* "#" */, 1, adjust);
             adjust_value = *adjust;
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -1391,13 +1391,13 @@ public unsafe partial class SpiceLib
         // Confirm ADJUST equals zero unless UOP (RELATE) has value
         // "ABSMAX" or "ABSMIN."
         //
-        if ((!IsEqual(uop, 6, _text + 68800 /* "ABSMIN" */, 6)) && (!IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6)))
+        if ((!IsEqual(uop, 6, __text + 68800 /* "ABSMIN" */, 6)) && (!IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6)))
         {
             if (adjust_value != 0.0)
             {
-                SETMSG(_text + 208336 /* "ADJUST should have value zero for all comparison operators except ABSMAX and ABSMIN" */, 83);
-                SIGERR(_text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                SETMSG(__text + 208336 /* "ADJUST should have value zero for all comparison operators except ABSMAX and ABSMIN" */, 83);
+                SIGERR(__text + 10872 /* "SPICE(INVALIDVALUE)" */, 19);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
         }
@@ -1407,11 +1407,11 @@ public unsafe partial class SpiceLib
         // coordinate system and coordinate names.
         //
         LJUST(crdsys, crdsys_len, nrmsys, 32);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), nrmsys, 32, nrmsys, 32);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 0), nrmsys, 32, nrmsys, 32);
         UCASE(nrmsys, 32, nrmsys, 32);
 
         LJUST(crdnam, crdnam_len, nrmcrd, 32);
-        CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 1), nrmcrd, 32, nrmcrd, 32);
+        CMPRSS(__text + 488 /* " " */, 1, Arg(&__i1, 1), nrmcrd, 32, nrmcrd, 32);
         UCASE(nrmcrd, 32, nrmcrd, 32);
 
         //
@@ -1424,7 +1424,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -1434,9 +1434,9 @@ public unsafe partial class SpiceLib
         //
         if (WNCARD(cnfine) == 0)
         {
-            SCARDD(Arg(&_i1, 0), result);
+            SCARDD(Arg(&__i1, 0), result);
 
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -1449,24 +1449,24 @@ public unsafe partial class SpiceLib
         // To eliminate special cases, we'll check for inequality
         // constraints that are always met or can't be met.
         //
-        if ((IsEqual(nrmsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11)) || (IsEqual(nrmsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)) || (IsEqual(nrmsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6)))
+        if ((IsEqual(nrmsys, 32, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11)) || (IsEqual(nrmsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)) || (IsEqual(nrmsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6)))
         {
             if (Math.Cos(refval_value) == 1.0)
             {
                 //
                 // The reference value lies on the branch cut at 0.
                 //
-                if (IsEqual(uop, 6, _text + 1712 /* "<" */, 1))
+                if (IsEqual(uop, 6, __text + 1712 /* "<" */, 1))
                 {
                     //
                     // These coordinates can never be less than zero.
                     //
-                    SCARDD(Arg(&_i1, 0), result);
+                    SCARDD(Arg(&__i1, 0), result);
 
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
-                else if (IsEqual(uop, 6, _text + 1720 /* ">" */, 1))
+                else if (IsEqual(uop, 6, __text + 1720 /* ">" */, 1))
                 {
                     //
                     // The solution is the whole confinement window. This
@@ -1477,37 +1477,37 @@ public unsafe partial class SpiceLib
                     //
                     COPYD(cnfine, result);
 
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
         }
-        else if ((IsEqual(nrmsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(nrmsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11)) || (IsEqual(nrmsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9)))
+        else if ((IsEqual(nrmsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(nrmsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11)) || (IsEqual(nrmsys, 32, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9)))
         {
             if (Math.Cos(refval_value) == -1.0)
             {
                 //
                 // The reference value lies on the branch cut at pi.
                 //
-                if (IsEqual(uop, 6, _text + 1712 /* "<" */, 1))
+                if (IsEqual(uop, 6, __text + 1712 /* "<" */, 1))
                 {
                     //
                     // The solution is the whole confinement window.
                     //
                     COPYD(cnfine, result);
 
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
-                else if (IsEqual(uop, 6, _text + 1720 /* ">" */, 1))
+                else if (IsEqual(uop, 6, __text + 1720 /* ">" */, 1))
                 {
                     //
                     // These coordinates can never be greater
                     // than pi.
                     //
-                    SCARDD(Arg(&_i1, 0), result);
+                    SCARDD(Arg(&__i1, 0), result);
 
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
@@ -1549,21 +1549,21 @@ public unsafe partial class SpiceLib
         //
         xrfval = refval_value;
 
-        if (IsEqual(nrmsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
+        if (IsEqual(nrmsys, 32, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
-            Assign(nrmsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
+            Assign(nrmsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
             xrfval = refval_value;
         }
-        else if (IsEqual(nrmsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
+        else if (IsEqual(nrmsys, 32, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
-            Assign(nrmsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
-            Assign(nrmcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+            Assign(nrmsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6);
+            Assign(nrmcrd, 32, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
             xrfval = refval_value;
         }
-        else if (IsEqual(nrmsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(nrmsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
-            Assign(nrmsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
-            Assign(nrmcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+            Assign(nrmsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6);
+            Assign(nrmcrd, 32, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
 
             //
             // If the planetographic coordinates are positive West, we'll
@@ -1579,17 +1579,17 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
             if (!(found != 0))
             {
-                SETMSG(_text + 208424 /* "FRINFO didn't find data for frame # which has frame ID code #. This frame should have been validated by ZZGFCOIN." */, 113);
-                _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
-                _ERRINT_core(_text + 992 /* "#" */, 1, &frcode);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                SETMSG(__text + 208424 /* "FRINFO didn't find data for frame # which has frame ID code #. This frame should have been validated by ZZGFCOIN." */, 113);
+                _ERRCH_core(__text + 992 /* "#" */, 1, @ref, ref_len);
+                _ERRINT_core(__text + 992 /* "#" */, 1, &frcode);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
@@ -1602,7 +1602,7 @@ public unsafe partial class SpiceLib
             // equatorial radius and flattening factor: 1 and 0,
             // respectively, are just fine.
             //
-            _RECPGR_core(rctrnm, 36, y, Arg(&_d1, 1.0), Arg(&_d2, 0.0), &lon, &lat, &alt);
+            _RECPGR_core(rctrnm, 36, y, Arg(&__d1, 1.0), Arg(&__d2, 0.0), &lon, &lat, &alt);
 
             //
             // Planetographic longitude ranges from 0 to 2*pi, so
@@ -1618,34 +1618,34 @@ public unsafe partial class SpiceLib
                 // Note that no action is required to modify non-zero
                 // extremum adjustment values.
                 //
-                if (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))
+                if (IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6))
                 {
-                    Assign(uop, 6, _text + 68800 /* "ABSMIN" */, 6);
+                    Assign(uop, 6, __text + 68800 /* "ABSMIN" */, 6);
                 }
-                else if (IsEqual(uop, 6, _text + 68800 /* "ABSMIN" */, 6))
+                else if (IsEqual(uop, 6, __text + 68800 /* "ABSMIN" */, 6))
                 {
-                    Assign(uop, 6, _text + 68792 /* "ABSMAX" */, 6);
+                    Assign(uop, 6, __text + 68792 /* "ABSMAX" */, 6);
                 }
-                else if (IsEqual(uop, 6, _text + 68808 /* "LOCMAX" */, 6))
+                else if (IsEqual(uop, 6, __text + 68808 /* "LOCMAX" */, 6))
                 {
-                    Assign(uop, 6, _text + 68816 /* "LOCMIN" */, 6);
+                    Assign(uop, 6, __text + 68816 /* "LOCMIN" */, 6);
                 }
-                else if (IsEqual(uop, 6, _text + 68816 /* "LOCMIN" */, 6))
+                else if (IsEqual(uop, 6, __text + 68816 /* "LOCMIN" */, 6))
                 {
-                    Assign(uop, 6, _text + 68808 /* "LOCMAX" */, 6);
+                    Assign(uop, 6, __text + 68808 /* "LOCMAX" */, 6);
                 }
-                else if (IsEqual(uop, 6, _text + 1704 /* "=" */, 1))
+                else if (IsEqual(uop, 6, __text + 1704 /* "=" */, 1))
                 {
                     xrfval = TWOPI() - refval_value;
                 }
-                else if (IsEqual(uop, 6, _text + 1712 /* "<" */, 1))
+                else if (IsEqual(uop, 6, __text + 1712 /* "<" */, 1))
                 {
-                    Assign(uop, 6, _text + 1720 /* ">" */, 1);
+                    Assign(uop, 6, __text + 1720 /* ">" */, 1);
                     xrfval = TWOPI() - refval_value;
                 }
-                else if (IsEqual(uop, 6, _text + 1720 /* ">" */, 1))
+                else if (IsEqual(uop, 6, __text + 1720 /* ">" */, 1))
                 {
-                    Assign(uop, 6, _text + 1712 /* "<" */, 1);
+                    Assign(uop, 6, __text + 1712 /* "<" */, 1);
                     xrfval = TWOPI() - refval_value;
                 }
                 else
@@ -1653,10 +1653,10 @@ public unsafe partial class SpiceLib
                     //
                     // We shouldn't get here.
                     //
-                    SETMSG(_text + 208544 /* "Unexpected UOP value: #" */, 23);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, uop, 6);
-                    SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    SETMSG(__text + 208544 /* "Unexpected UOP value: #" */, 23);
+                    _ERRCH_core(__text + 992 /* "#" */, 1, uop, 6);
+                    SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
@@ -1683,7 +1683,7 @@ public unsafe partial class SpiceLib
         // system (usually a user application). We simply empty the result
         // window here.
         //
-        SCARDD(Arg(&_i1, 0), result);
+        SCARDD(Arg(&__i1, 0), result);
 
         //
         // We use the constant 0.5 * 2**0.5 quite a bit.  Create a
@@ -1694,13 +1694,13 @@ public unsafe partial class SpiceLib
         //
         // Set the progress report suffix strings.
         //
-        Assign(rptsuf, 80, _text + 69392 /* "done." */, 5);
-        Assign(rptsuf + 1 * 80, 80, _text + 69392 /* "done." */, 5);
+        Assign(rptsuf, 80, __text + 69392 /* "done." */, 5);
+        Assign(rptsuf + 1 * 80, 80, __text + 69392 /* "done." */, 5);
 
         //
         // Case:  '='
         //
-        if (IsEqual(uop, 6, _text + 1704 /* "=" */, 1))
+        if (IsEqual(uop, 6, __text + 1704 /* "=" */, 1))
         {
             //
             // Equality constraints are the simplest to handle, so we'll get
@@ -1734,13 +1734,13 @@ public unsafe partial class SpiceLib
                 // used later to delete solutions with matching sines but
                 // non-matching cosines.
                 //
-                Assign(prxfun, 50, _text + 208568 /* "COS" */, 3);
+                Assign(prxfun, 50, __text + 208568 /* "COS" */, 3);
                 prxval = cv;
                 cmpval = sv;
             }
             else
             {
-                Assign(prxfun, 50, _text + 208576 /* "SIN" */, 3);
+                Assign(prxfun, 50, __text + 208576 /* "SIN" */, 3);
                 prxval = sv;
                 cmpval = cv;
             }
@@ -1749,8 +1749,8 @@ public unsafe partial class SpiceLib
             // Set up the progress reporting prefix strings. We have one
             // ZZGFREL call which performs two passes.
             //
-            Assign(rptpre, 80, _text + 208584 /* "Coordinate pass 1 of 2" */, 22);
-            Assign(rptpre + 1 * 80, 80, _text + 208608 /* "Coordinate pass 2 of 2" */, 22);
+            Assign(rptpre, 80, __text + 208584 /* "Coordinate pass 1 of 2" */, 22);
+            Assign(rptpre + 1 * 80, 80, __text + 208608 /* "Coordinate pass 2 of 2" */, 22);
 
             //
             // Allocate a workspace window.
@@ -1768,14 +1768,14 @@ public unsafe partial class SpiceLib
             // Now we're ready to compute the window in which our proxy
             // function satisfies the proxy constraint.
             //
-            if (IsEqual(prxfun, 50, _text + 208576 /* "SIN" */, 3))
+            if (IsEqual(prxfun, 50, __text + 208576 /* "SIN" */, 3))
             {
                 //
                 // Find the window where the sine of the coordinate satisfies
                 // the proxy constraint.
                 //
 
-                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOSD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOSG, this, _text + 1704 /* "=" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f1 - 1) * (*mw - -5 + 1)]);
+                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOSD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOSG, this, __text + 1704 /* "=" */, 1, &prxval, &loctol, Arg(&__d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f1 - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
             }
             else
@@ -1785,13 +1785,13 @@ public unsafe partial class SpiceLib
                 // satisfies the proxy constraint.
                 //
 
-                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, _text + 1704 /* "=" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f1 - 1) * (*mw - -5 + 1)]);
+                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, __text + 1704 /* "=" */, 1, &prxval, &loctol, Arg(&__d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f1 - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
             }
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
@@ -1802,7 +1802,7 @@ public unsafe partial class SpiceLib
             {
                 if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
@@ -1812,12 +1812,12 @@ public unsafe partial class SpiceLib
             //
             n = CARDD(&work[(f1 - 1) * (*mw - -5 + 1)]);
 
-            int _last3 = n;
-            for (i = 1; i <= _last3; i += 2)
+            int __last3 = n;
+            for (i = 1; i <= __last3; i += 2)
             {
                 start = work[i + (f1 - 1) * (*mw - -5 + 1) + 5];
 
-                if (IsEqual(prxfun, 50, _text + 208576 /* "SIN" */, 3))
+                if (IsEqual(prxfun, 50, __text + 208576 /* "SIN" */, 3))
                 {
                     //
                     // Get the cosine of the coordinate at the interval start
@@ -1848,26 +1848,26 @@ public unsafe partial class SpiceLib
             //
             // All done.
             //
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
         //
         // Case: local minimum or local maximum
         //
-        if ((IsEqual(uop, 6, _text + 68808 /* "LOCMAX" */, 6)) || (IsEqual(uop, 6, _text + 68816 /* "LOCMIN" */, 6)))
+        if ((IsEqual(uop, 6, __text + 68808 /* "LOCMAX" */, 6)) || (IsEqual(uop, 6, __text + 68816 /* "LOCMIN" */, 6)))
         {
             //
             // This algorithm uses 4 ZZGFREL calls, 2 of which perform
             // 2 passes and 2 of which perform 1 pass.
             //
-            Assign(rptsuf, 80, _text + 69392 /* "done." */, 5);
-            Assign(rptsuf + 1 * 80, 80, _text + 69392 /* "done." */, 5);
+            Assign(rptsuf, 80, __text + 69392 /* "done." */, 5);
+            Assign(rptsuf + 1 * 80, 80, __text + 69392 /* "done." */, 5);
 
             //
             // Empty the result window.
             //
-            SCARDD(Arg(&_i1, 0), result);
+            SCARDD(Arg(&__i1, 0), result);
 
             //
             // We'll first find two windows covering the left and right
@@ -1879,15 +1879,15 @@ public unsafe partial class SpiceLib
             LNKAN(wwpool, &node);
             left = wix[node - 1];
 
-            Assign(rptpre, 80, _text + 208632 /* "Coordinate pass 1 of 6" */, 22);
-            Assign(rptpre + 1 * 80, 80, _text + 208656 /* "Coordinate pass 2 of 6" */, 22);
+            Assign(rptpre, 80, __text + 208632 /* "Coordinate pass 1 of 6" */, 22);
+            Assign(rptpre + 1 * 80, 80, __text + 208656 /* "Coordinate pass 2 of 6" */, 22);
 
-            Assign(prxrel, 6, _text + 1712 /* "<" */, 1);
+            Assign(prxrel, 6, __text + 1712 /* "<" */, 1);
             prxval = Math.Cos(lcxmrg);
 
             _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
-            _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, prxrel, 6, &prxval, &loctol, Arg(&_d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(left - 1) * (*mw - -5 + 1)]);
+            _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, prxrel, 6, &prxval, &loctol, Arg(&__d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(left - 1) * (*mw - -5 + 1)]);
             bail_value = *bail;
 
             //
@@ -1897,7 +1897,7 @@ public unsafe partial class SpiceLib
             {
                 if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
@@ -1915,15 +1915,15 @@ public unsafe partial class SpiceLib
             LNKAN(wwpool, &node);
             right = wix[node - 1];
 
-            Assign(rptpre, 80, _text + 208680 /* "Coordinate pass 3 of 6" */, 22);
-            Assign(rptpre + 1 * 80, 80, _text + 208704 /* "Coordinate pass 4 of 6" */, 22);
+            Assign(rptpre, 80, __text + 208680 /* "Coordinate pass 3 of 6" */, 22);
+            Assign(rptpre + 1 * 80, 80, __text + 208704 /* "Coordinate pass 4 of 6" */, 22);
 
-            Assign(prxrel, 6, _text + 1712 /* "<" */, 1);
+            Assign(prxrel, 6, __text + 1712 /* "<" */, 1);
             prxval = -Math.Cos(lcxmrg);
 
             _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
-            _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, prxrel, 6, &prxval, &loctol, Arg(&_d1, 0.0), &work[(left - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(compl - 1) * (*mw - -5 + 1)]);
+            _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, prxrel, 6, &prxval, &loctol, Arg(&__d1, 0.0), &work[(left - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(compl - 1) * (*mw - -5 + 1)]);
             bail_value = *bail;
 
             //
@@ -1933,7 +1933,7 @@ public unsafe partial class SpiceLib
             {
                 if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
@@ -1958,33 +1958,33 @@ public unsafe partial class SpiceLib
                     // singularity on the left half circle.
                     //
                     s = left;
-                    Assign(prxsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
-                    Assign(prxcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                    Assign(prxsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6);
+                    Assign(prxcrd, 32, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
 
                     LNKAN(wwpool, &node);
                     res1 = wix[node - 1];
                     res = res1;
 
-                    Assign(rptpre, 80, _text + 208728 /* "Coordinate pass 5 of 6" */, 22);
-                    Assign(rptpre + 1 * 80, 80, _text + 488 /* " " */, 1);
+                    Assign(rptpre, 80, __text + 208728 /* "Coordinate pass 5 of 6" */, 22);
+                    Assign(rptpre + 1 * 80, 80, __text + 488 /* " " */, 1);
                 }
                 else
                 {
                     s = right;
-                    Assign(prxsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
-                    Assign(prxcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                    Assign(prxsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
+                    Assign(prxcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
 
                     LNKAN(wwpool, &node);
                     res2 = wix[node - 1];
                     res = res2;
 
-                    Assign(rptpre, 80, _text + 208752 /* "Coordinate pass 6 of 6" */, 22);
-                    Assign(rptpre + 1 * 80, 80, _text + 488 /* " " */, 1);
+                    Assign(rptpre, 80, __text + 208752 /* "Coordinate pass 6 of 6" */, 22);
+                    Assign(rptpre + 1 * 80, 80, __text + 488 /* " " */, 1);
                 }
 
                 _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, prxsys, 32, prxcrd, 32);
 
-                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, uop, 6, Arg(&_d1, 0.0), &loctol, Arg(&_d2, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(res - 1) * (*mw - -5 + 1)]);
+                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, uop, 6, Arg(&__d1, 0.0), &loctol, Arg(&__d2, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(res - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
 
                 //
@@ -1994,7 +1994,7 @@ public unsafe partial class SpiceLib
                 {
                     if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
-                        _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                        _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                         return;
                     }
                 }
@@ -2008,7 +2008,7 @@ public unsafe partial class SpiceLib
             //
             // End of the LOCMIN and LOCMAX cases. RESULT is set.
             //
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
@@ -2040,15 +2040,15 @@ public unsafe partial class SpiceLib
         //
         // The ZZGFREL call below involves two passes.
         //
-        if ((IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6)) || (IsEqual(uop, 6, _text + 68800 /* "ABSMIN" */, 6)))
+        if ((IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6)) || (IsEqual(uop, 6, __text + 68800 /* "ABSMIN" */, 6)))
         {
             if (adjust_value == 0)
             {
-                Assign(tmplat, 80, _text + 208776 /* "Coordinate pass # of 7" */, 22);
+                Assign(tmplat, 80, __text + 208776 /* "Coordinate pass # of 7" */, 22);
             }
             else
             {
-                Assign(tmplat, 80, _text + 208800 /* "Coordinate pass # of 7-9" */, 24);
+                Assign(tmplat, 80, __text + 208800 /* "Coordinate pass # of 7-9" */, 24);
             }
         }
         else
@@ -2056,12 +2056,12 @@ public unsafe partial class SpiceLib
             //
             // Ordinary inequality searches use 8 passes.
             //
-            Assign(tmplat, 80, _text + 208832 /* "Coordinate pass # of 8" */, 22);
+            Assign(tmplat, 80, __text + 208832 /* "Coordinate pass # of 8" */, 22);
         }
 
         for (i = 1; i <= 2; i += 1)
         {
-            _REPMI_core(tmplat, 80, _text + 992 /* "#" */, 1, &i, rptpre + (i - 1) * 80, 80);
+            _REPMI_core(tmplat, 80, __text + 992 /* "#" */, 1, &i, rptpre + (i - 1) * 80, 80);
         }
 
         //
@@ -2079,7 +2079,7 @@ public unsafe partial class SpiceLib
 
         _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
-        _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOSD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOSG, this, _text + 1720 /* ">" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(top - 1) * (*mw - -5 + 1)]);
+        _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOSD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOSG, this, __text + 1720 /* ">" */, 1, &prxval, &loctol, Arg(&__d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(top - 1) * (*mw - -5 + 1)]);
         bail_value = *bail;
 
         //
@@ -2091,7 +2091,7 @@ public unsafe partial class SpiceLib
         {
             if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
         }
@@ -2107,7 +2107,7 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 2; i += 1)
         {
-            _REPMI_core(tmplat, 80, _text + 992 /* "#" */, 1, Arg(&_i1, total + i), rptpre + (i - 1) * 80, 80);
+            _REPMI_core(tmplat, 80, __text + 992 /* "#" */, 1, Arg(&__i1, total + i), rptpre + (i - 1) * 80, 80);
         }
 
         LNKAN(wwpool, &node);
@@ -2118,7 +2118,7 @@ public unsafe partial class SpiceLib
 
         _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
-        _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOSD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOSG, this, _text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(bot - 1) * (*mw - -5 + 1)]);
+        _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOSD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOSG, this, __text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&__d1, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(bot - 1) * (*mw - -5 + 1)]);
         bail_value = *bail;
 
         //
@@ -2130,7 +2130,7 @@ public unsafe partial class SpiceLib
         {
             if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
         }
@@ -2144,7 +2144,7 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= 2; i += 1)
         {
-            _REPMI_core(tmplat, 80, _text + 992 /* "#" */, 1, Arg(&_i1, total + i), rptpre + (i - 1) * 80, 80);
+            _REPMI_core(tmplat, 80, __text + 992 /* "#" */, 1, Arg(&__i1, total + i), rptpre + (i - 1) * 80, 80);
         }
 
         //
@@ -2160,7 +2160,7 @@ public unsafe partial class SpiceLib
 
         _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
-        _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, _text + 1720 /* ">" */, 1, Arg(&_d1, 0.0), &loctol, Arg(&_d2, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(right - 1) * (*mw - -5 + 1)]);
+        _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCOCD, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, __text + 1720 /* ">" */, 1, Arg(&__d1, 0.0), &loctol, Arg(&__d2, 0.0), cnfine, mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(right - 1) * (*mw - -5 + 1)]);
         bail_value = *bail;
 
         //
@@ -2172,21 +2172,21 @@ public unsafe partial class SpiceLib
         {
             if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+            _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
             return;
         }
 
         //
         // Now find the absolute extremum, if this was requested.
         //
-        if ((IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6)) || (IsEqual(uop, 6, _text + 68800 /* "ABSMIN" */, 6)))
+        if ((IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6)) || (IsEqual(uop, 6, __text + 68800 /* "ABSMIN" */, 6)))
         {
             //
             // If we're looking for an absolute extremum and the
@@ -2194,7 +2194,7 @@ public unsafe partial class SpiceLib
             // on search pass; otherwise these calls execute two
             // search passes.
             //
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 //
                 // We need windows when the coordinate is in quadrants 2 and
@@ -2218,7 +2218,7 @@ public unsafe partial class SpiceLib
                 WNDIFD(&work[(top - 1) * (*mw - -5 + 1)], &work[(right - 1) * (*mw - -5 + 1)], &work[(q2 - 1) * (*mw - -5 + 1)]);
                 WNDIFD(&work[(bot - 1) * (*mw - -5 + 1)], &work[(right - 1) * (*mw - -5 + 1)], &work[(q3 - 1) * (*mw - -5 + 1)]);
 
-                if (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))
+                if (IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6))
                 {
                     region[0] = q2;
                     region[1] = right;
@@ -2231,7 +2231,7 @@ public unsafe partial class SpiceLib
                     region[2] = q2;
                 }
             }
-            else if (IsEqual(nrmcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15))
+            else if (IsEqual(nrmcrd, 32, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15))
             {
                 //
                 // We need windows when the coordinate is in quadrants 1 and
@@ -2262,7 +2262,7 @@ public unsafe partial class SpiceLib
                 _WNINTD_core(&work[(right - 1) * (*mw - -5 + 1)], &work[(bot - 1) * (*mw - -5 + 1)], &work[(q4 - 1) * (*mw - -5 + 1)]);
                 WNDIFD(cnfine, &work[(right - 1) * (*mw - -5 + 1)], &work[(left - 1) * (*mw - -5 + 1)]);
 
-                if (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))
+                if (IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6))
                 {
                     region[0] = q4;
                     region[1] = left;
@@ -2281,10 +2281,10 @@ public unsafe partial class SpiceLib
                 // We're not expecting to see a coordinate other than
                 // longitude or RA here.
                 //
-                SETMSG(_text + 208856 /* "Unexpected coordinate # (0)" */, 27);
-                _ERRCH_core(_text + 992 /* "#" */, 1, nrmcrd, 32);
-                SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                SETMSG(__text + 208856 /* "Unexpected coordinate # (0)" */, 27);
+                _ERRCH_core(__text + 992 /* "#" */, 1, nrmcrd, 32);
+                SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
@@ -2305,10 +2305,10 @@ public unsafe partial class SpiceLib
                 // doing an absolute extremum search with 0 adjustment
                 // value (even if ADJUST is non-zero).
                 //
-                _REPMI_core(tmplat, 80, _text + 992 /* "#" */, 1, Arg(&_i1, total + 1), rptpre, 80);
-                Assign(rptpre + 1 * 80, 80, _text + 488 /* " " */, 1);
+                _REPMI_core(tmplat, 80, __text + 992 /* "#" */, 1, Arg(&__i1, total + 1), rptpre, 80);
+                Assign(rptpre + 1 * 80, 80, __text + 488 /* " " */, 1);
 
-                SCARDD(Arg(&_i1, 0), result);
+                SCARDD(Arg(&__i1, 0), result);
 
                 //
                 // Perform our searches with functions that have no branch
@@ -2316,18 +2316,18 @@ public unsafe partial class SpiceLib
                 //
                 if ((region[i - 1] == q1) || (region[i - 1] == q4) || (region[i - 1] == right))
                 {
-                    Assign(prxsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
-                    Assign(prxcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                    Assign(prxsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
+                    Assign(prxcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
                 else
                 {
-                    Assign(prxsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
-                    Assign(prxcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                    Assign(prxsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6);
+                    Assign(prxcrd, 32, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
 
                 _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, prxsys, 32, prxcrd, 32);
 
-                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, uop, 6, Arg(&_d1, 0.0), &loctol, Arg(&_d2, 0.0), &work[(region[i - 1] - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, result);
+                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOCG, this, uop, 6, Arg(&__d1, 0.0), &loctol, Arg(&__d2, 0.0), &work[(region[i - 1] - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, result);
                 bail_value = *bail;
 
                 //
@@ -2346,7 +2346,7 @@ public unsafe partial class SpiceLib
                 {
                     if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
-                        _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                        _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                         return;
                     }
                 }
@@ -2369,7 +2369,7 @@ public unsafe partial class SpiceLib
                 //
                 // The result we have is the final result.
                 //
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
@@ -2389,9 +2389,9 @@ public unsafe partial class SpiceLib
             // Re-set the operator and reference value to enable
             // us to conduct an inequality search.
             //
-            if (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))
+            if (IsEqual(uop, 6, __text + 68792 /* "ABSMAX" */, 6))
             {
-                if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+                if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
                 {
                     xrfval = Math.Max(extval - adjust_value, -PI());
                 }
@@ -2400,11 +2400,11 @@ public unsafe partial class SpiceLib
                     xrfval = Math.Max(extval - adjust_value, 0.0);
                 }
 
-                Assign(uop, 6, _text + 1720 /* ">" */, 1);
+                Assign(uop, 6, __text + 1720 /* ">" */, 1);
             }
             else
             {
-                if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+                if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
                 {
                     xrfval = Math.Min(extval + adjust_value, PI());
                 }
@@ -2413,7 +2413,7 @@ public unsafe partial class SpiceLib
                     xrfval = Math.Min(extval + adjust_value, TWOPI());
                 }
 
-                Assign(uop, 6, _text + 1712 /* "<" */, 1);
+                Assign(uop, 6, __text + 1712 /* "<" */, 1);
             }
         }
 
@@ -2423,7 +2423,7 @@ public unsafe partial class SpiceLib
         // Searches for absolute extrema with non-zero adjustment values
         // also use this code block.
         //
-        if ((IsEqual(uop, 6, _text + 1712 /* "<" */, 1)) || (IsEqual(uop, 6, _text + 1720 /* ">" */, 1)))
+        if ((IsEqual(uop, 6, __text + 1712 /* "<" */, 1)) || (IsEqual(uop, 6, __text + 1720 /* ">" */, 1)))
         {
             //
             // We'll find the window when the coordinate is less than
@@ -2432,9 +2432,9 @@ public unsafe partial class SpiceLib
             // we need to take the complement of our result at the
             // end of the search.
             //
-            if (IsEqual(uop, 6, _text + 1720 /* ">" */, 1))
+            if (IsEqual(uop, 6, __text + 1720 /* ">" */, 1))
             {
-                Assign(uop, 6, _text + 1712 /* "<" */, 1);
+                Assign(uop, 6, __text + 1712 /* "<" */, 1);
                 flip = 1;
             }
             else
@@ -2475,18 +2475,18 @@ public unsafe partial class SpiceLib
             // of list items is significant: the regions will
             // be computed in the order in which they're listed.
             //
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 nl = 2;
-                Assign(rlist, 32, _text + 208888 /* "Q2" */, 2);
-                Assign(rlist + 1 * 32, 32, _text + 208896 /* "Q3" */, 2);
+                Assign(rlist, 32, __text + 208888 /* "Q2" */, 2);
+                Assign(rlist + 1 * 32, 32, __text + 208896 /* "Q3" */, 2);
             }
             else
             {
                 nl = 3;
-                Assign(rlist, 32, _text + 208904 /* "LEFT" */, 4);
-                Assign(rlist + 1 * 32, 32, _text + 208912 /* "Q1" */, 2);
-                Assign(rlist + 2 * 32, 32, _text + 208920 /* "Q4" */, 2);
+                Assign(rlist, 32, __text + 208904 /* "LEFT" */, 4);
+                Assign(rlist + 1 * 32, 32, __text + 208912 /* "Q1" */, 2);
+                Assign(rlist + 2 * 32, 32, __text + 208920 /* "Q4" */, 2);
             }
 
             //
@@ -2495,10 +2495,10 @@ public unsafe partial class SpiceLib
             // We make use of the fact that windows TOP and RIGHT
             // have already been computed.
             //
-            int _last8 = nl;
-            for (i = 1; i <= _last8; i += 1)
+            int __last8 = nl;
+            for (i = 1; i <= __last8; i += 1)
             {
-                if ((IsEqual(rlist + (i - 1) * 32, 32, _text + 208904 /* "LEFT" */, 4)) && (left == 0))
+                if ((IsEqual(rlist + (i - 1) * 32, 32, __text + 208904 /* "LEFT" */, 4)) && (left == 0))
                 {
                     LNKAN(wwpool, &node);
                     LNKILA(&head, &node, wwpool);
@@ -2506,7 +2506,7 @@ public unsafe partial class SpiceLib
 
                     WNDIFD(cnfine, &work[(right - 1) * (*mw - -5 + 1)], &work[(left - 1) * (*mw - -5 + 1)]);
                 }
-                else if ((IsEqual(rlist + (i - 1) * 32, 32, _text + 208912 /* "Q1" */, 2)) && (q1 == 0))
+                else if ((IsEqual(rlist + (i - 1) * 32, 32, __text + 208912 /* "Q1" */, 2)) && (q1 == 0))
                 {
                     if (q1 == 0)
                     {
@@ -2517,7 +2517,7 @@ public unsafe partial class SpiceLib
 
                     _WNINTD_core(&work[(right - 1) * (*mw - -5 + 1)], &work[(top - 1) * (*mw - -5 + 1)], &work[(q1 - 1) * (*mw - -5 + 1)]);
                 }
-                else if ((IsEqual(rlist + (i - 1) * 32, 32, _text + 208888 /* "Q2" */, 2)) && (q2 == 0))
+                else if ((IsEqual(rlist + (i - 1) * 32, 32, __text + 208888 /* "Q2" */, 2)) && (q2 == 0))
                 {
                     LNKAN(wwpool, &node);
                     LNKILA(&head, &node, wwpool);
@@ -2525,7 +2525,7 @@ public unsafe partial class SpiceLib
 
                     WNDIFD(&work[(top - 1) * (*mw - -5 + 1)], &work[(right - 1) * (*mw - -5 + 1)], &work[(q2 - 1) * (*mw - -5 + 1)]);
                 }
-                else if ((IsEqual(rlist + (i - 1) * 32, 32, _text + 208896 /* "Q3" */, 2)) && (q3 == 0))
+                else if ((IsEqual(rlist + (i - 1) * 32, 32, __text + 208896 /* "Q3" */, 2)) && (q3 == 0))
                 {
                     //
                     // Note: we need the bottom window in order to compute Q3!
@@ -2536,7 +2536,7 @@ public unsafe partial class SpiceLib
 
                     WNDIFD(&work[(bot - 1) * (*mw - -5 + 1)], &work[(right - 1) * (*mw - -5 + 1)], &work[(q3 - 1) * (*mw - -5 + 1)]);
                 }
-                else if ((IsEqual(rlist + (i - 1) * 32, 32, _text + 208920 /* "Q4" */, 2)) && (q4 == 0))
+                else if ((IsEqual(rlist + (i - 1) * 32, 32, __text + 208920 /* "Q4" */, 2)) && (q4 == 0))
                 {
                     //
                     // NOTE: We need the bottom window in order to compute Q4!
@@ -2551,7 +2551,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
@@ -2559,27 +2559,27 @@ public unsafe partial class SpiceLib
             // Now decide the sector and proxy function we'll use to
             // search for the time when the reference value is hit.
             //
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 if (quad == 1)
                 {
                     s = right;
-                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
                 else if (quad == 2)
                 {
                     s = q2;
-                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else if (quad == 3)
                 {
                     s = q3;
-                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else
                 {
                     s = right;
-                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
             }
             else
@@ -2587,22 +2587,22 @@ public unsafe partial class SpiceLib
                 if (quad == 1)
                 {
                     s = q1;
-                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
                 else if (quad == 2)
                 {
                     s = left;
-                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else if (quad == 3)
                 {
                     s = left;
-                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else
                 {
                     s = q4;
-                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
             }
 
@@ -2610,7 +2610,7 @@ public unsafe partial class SpiceLib
             // Set the proxy reference value based on the input
             // reference value and the choice of proxy function.
             //
-            if (IsEqual(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(prxfun, 50, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 prxval = Math.Atan2(sv, cv);
             }
@@ -2631,9 +2631,9 @@ public unsafe partial class SpiceLib
             //
             // Create the set NEEDWN of the windows we need to retain.
             //
-            SSIZEI(Arg(&_i1, nwlong), needwn);
+            SSIZEI(Arg(&__i1, nwlong), needwn);
 
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 INSRTI(&q2, needwn);
                 INSRTI(&q3, needwn);
@@ -2677,7 +2677,7 @@ public unsafe partial class SpiceLib
                 node = next;
             }
 
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 //
                 // This is a longitude search.
@@ -2743,7 +2743,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                 return;
             }
 
@@ -2759,7 +2759,7 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= 2; i += 1)
             {
-                _REPMI_core(tmplat, 80, _text + 992 /* "#" */, 1, Arg(&_i1, total + i), rptpre + (i - 1) * 80, 80);
+                _REPMI_core(tmplat, 80, __text + 992 /* "#" */, 1, Arg(&__i1, total + i), rptpre + (i - 1) * 80, 80);
             }
 
             LNKAN(wwpool, &node);
@@ -2767,17 +2767,17 @@ public unsafe partial class SpiceLib
 
             f2 = wix[node - 1];
 
-            SCARDD(Arg(&_i1, 0), &work[(f2 - 1) * (*mw - -5 + 1)]);
+            SCARDD(Arg(&__i1, 0), &work[(f2 - 1) * (*mw - -5 + 1)]);
 
-            if (IsEqual(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+            if (IsEqual(prxfun, 50, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 //
                 // Initialize the proxy search in sector S, then perform the
                 // search.
                 //
-                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
+                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11, __text + 169600 /* LONCRD = "LONGITUDE" */, 9);
 
-                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, _text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f2 - 1) * (*mw - -5 + 1)]);
+                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, __text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&__d1, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f2 - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
             }
             else
@@ -2786,9 +2786,9 @@ public unsafe partial class SpiceLib
                 // Initialize the proxy search in sector S, then perform the
                 // search.
                 //
-                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, _text + 173992 /* RADSYS = "RA/DEC" */, 6, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
+                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, __text + 173992 /* RADSYS = "RA/DEC" */, 6, __text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
 
-                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, _text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f2 - 1) * (*mw - -5 + 1)]);
+                _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, __text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&__d1, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f2 - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
             }
 
@@ -2799,7 +2799,7 @@ public unsafe partial class SpiceLib
             {
                 if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
-                    _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+                    _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
                     return;
                 }
             }
@@ -2831,7 +2831,7 @@ public unsafe partial class SpiceLib
                 LNKAN(wwpool, &node);
                 wh = wix[node - 1];
 
-                if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
+                if (IsEqual(nrmcrd, 32, __text + 169600 /* LONCRD = "LONGITUDE" */, 9))
                 {
                     _WNUNID_core(&work[(q2 - 1) * (*mw - -5 + 1)], &work[(right - 1) * (*mw - -5 + 1)], &work[(f2 - 1) * (*mw - -5 + 1)]);
                     _WNUNID_core(&work[(q3 - 1) * (*mw - -5 + 1)], &work[(f2 - 1) * (*mw - -5 + 1)], &work[(wh - 1) * (*mw - -5 + 1)]);
@@ -2851,7 +2851,7 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
+        _CHKOUT_core(__text + 208200 /* "ZZGFLONG" */, 8);
         return;
     }
 
@@ -2859,14 +2859,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFLONG_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
         // ZZGFLONG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFLONG_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

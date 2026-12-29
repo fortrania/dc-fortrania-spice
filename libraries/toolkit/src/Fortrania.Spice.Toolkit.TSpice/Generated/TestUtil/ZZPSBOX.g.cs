@@ -176,7 +176,7 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int cpout = 0;
         int cvout = 0;
         int ix = 0;
@@ -185,14 +185,14 @@ public unsafe partial class TestUtil
         int j = 0;
         int np = 0;
         int nv = 0;
-        byte* _locals = _region.Start + 49352;
+        byte* __locals = _region.Start + 49352;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[144];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[144];
+            __locals = __onStack;
         }
-        int* plate = (int*)_locals;
-        int _i1 = 0;
+        int* plate = (int*)__locals;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double a_value = *a;
         double b_value = *b;
@@ -202,7 +202,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 202544 /* "ZZPSBOX" */, 7);
+        _SpiceLib.CHKIN(__text + 202544 /* "ZZPSBOX" */, 7);
 
         //
         // Check the space in the output cells.
@@ -215,21 +215,21 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.SIZED(vout) < cvout)
         {
-            _SpiceLib.SETMSG(_text + 202552 /* "Output vertex array is too small to contain box vertex array. Output vertex array size is #; required space is # elements." */, 122);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZED(vout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cvout);
-            _SpiceLib.SIGERR(_text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
-            _SpiceLib.CHKOUT(_text + 202544 /* "ZZPSBOX" */, 7);
+            _SpiceLib.SETMSG(__text + 202552 /* "Output vertex array is too small to contain box vertex array. Output vertex array size is #; required space is # elements." */, 122);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZED(vout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cvout);
+            _SpiceLib.SIGERR(__text + 202680 /* "SPICE(VERTARRAYTOOSMALL)" */, 24);
+            _SpiceLib.CHKOUT(__text + 202544 /* "ZZPSBOX" */, 7);
             return;
         }
 
         if (_SpiceLib.SIZEI(pout) < cpout)
         {
-            _SpiceLib.SETMSG(_text + 202712 /* "Output plate array is too small to contain box plate array. Output plate array size is #; required space is # elements." */, 119);
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, Arg(&_i1, _SpiceLib.SIZEI(pout)));
-            _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &cpout);
-            _SpiceLib.SIGERR(_text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
-            _SpiceLib.CHKOUT(_text + 202544 /* "ZZPSBOX" */, 7);
+            _SpiceLib.SETMSG(__text + 202712 /* "Output plate array is too small to contain box plate array. Output plate array size is #; required space is # elements." */, 119);
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, Arg(&__i1, _SpiceLib.SIZEI(pout)));
+            _SpiceLib.ERRINT(__text + 240 /* "#" */, 1, &cpout);
+            _SpiceLib.SIGERR(__text + 202832 /* "SPICE(PLTARRAYTOOSMALL)" */, 23);
+            _SpiceLib.CHKOUT(__text + 202544 /* "ZZPSBOX" */, 7);
             return;
         }
 
@@ -238,15 +238,15 @@ public unsafe partial class TestUtil
         //
         if ((a_value <= 0.0) || (b_value <= 0.0) || (c_value <= 0.0))
         {
-            _SpiceLib.SETMSG(_text + 202856 /* "Box dimensions must be positive. Actual dimensions were A = #; B = #; C = #." */, 76);
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, a);
+            _SpiceLib.SETMSG(__text + 202856 /* "Box dimensions must be positive. Actual dimensions were A = #; B = #; C = #." */, 76);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, a);
             a_value = *a;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, b);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, b);
             b_value = *b;
-            _SpiceLib.ERRDP(_text + 240 /* "#" */, 1, c);
+            _SpiceLib.ERRDP(__text + 240 /* "#" */, 1, c);
             c_value = *c;
-            _SpiceLib.SIGERR(_text + 202936 /* "SPICE(INVALIDDGELENGTH)" */, 23);
-            _SpiceLib.CHKOUT(_text + 202544 /* "ZZPSBOX" */, 7);
+            _SpiceLib.SIGERR(__text + 202936 /* "SPICE(INVALIDDGELENGTH)" */, 23);
+            _SpiceLib.CHKOUT(__text + 202544 /* "ZZPSBOX" */, 7);
             return;
         }
 
@@ -345,7 +345,7 @@ public unsafe partial class TestUtil
 
         _SpiceLib.SCARDI(&cpout, pout);
 
-        _SpiceLib.CHKOUT(_text + 202544 /* "ZZPSBOX" */, 7);
+        _SpiceLib.CHKOUT(__text + 202544 /* "ZZPSBOX" */, 7);
         return;
     }
 
@@ -353,14 +353,14 @@ public unsafe partial class TestUtil
     private void _ZZPSBOX_scoped(double* a, double* b, double* c, double* vout, int* pout)
     {
         // ZZPSBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSBOX_core(a, b, c, vout, pout);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

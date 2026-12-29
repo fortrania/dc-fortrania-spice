@@ -219,19 +219,19 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int tb4pos = 4;
         const int ttlpos = 10;
         const int stdout = 6;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[240];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[240];
+            __locals = __onStack;
         }
-        byte* line = _locals;
-        byte* prmpt = _locals + 80;
-        byte* msg = _locals + 160;
+        byte* line = __locals;
+        byte* prmpt = __locals + 80;
+        byte* msg = __locals + 160;
         int i = 0;
         int iopt = 0;
         int done = 0;
@@ -239,7 +239,7 @@ public unsafe partial class Support
         int okalph = 0;
         int okdigi = 0;
         int okequ = 0;
-        int _i1 = 0;
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nopt_value = *nopt;
 
@@ -252,7 +252,7 @@ public unsafe partial class Support
         }
         else
         {
-            _SpiceLib._CHKIN_core(_text + 37224 /* "GETOPT" */, 6);
+            _SpiceLib._CHKIN_core(__text + 37224 /* "GETOPT" */, 6);
         }
 
         //
@@ -262,19 +262,19 @@ public unsafe partial class Support
         //
         if (nopt_value < 1)
         {
-            _SpiceLib.SETMSG(_text + 37232 /* "The number of options was not positive: #." */, 42);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, nopt);
+            _SpiceLib.SETMSG(__text + 37232 /* "The number of options was not positive: #." */, 42);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, nopt);
             nopt_value = *nopt;
-            _SpiceLib.SIGERR(_text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
-            _SpiceLib._CHKOUT_core(_text + 37224 /* "GETOPT" */, 6);
+            _SpiceLib.SIGERR(__text + 5232 /* "SPICE(INVALIDARGUMENT)" */, 22);
+            _SpiceLib._CHKOUT_core(__text + 37224 /* "GETOPT" */, 6);
             return;
         }
 
         //
         // Initialize the option prompt.
         //
-        Assign(prmpt, 80, _text + 48 /* " " */, 1);
-        Assign(prmpt + 3, 77, _text + 37280 /* "Option: " */, 8);
+        Assign(prmpt, 80, __text + 48 /* " " */, 1);
+        Assign(prmpt + 3, 77, __text + 37280 /* "Option: " */, 8);
 
         //
         // Check to make sure that all of the option names are alphanumeric
@@ -282,23 +282,23 @@ public unsafe partial class Support
         // blank line.
         //
         ok = 1;
-        int _last1 = nopt_value;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = nopt_value;
+        for (i = 1; i <= __last1; i += 1)
         {
-            okdigi = ((int)(optnam + (i - 1) * optnam_len)[0] >= (int)(_text + 4968 /* "0" */)[0]) && ((int)(optnam + (i - 1) * optnam_len)[0] <= (int)(_text + 37296 /* "9" */)[0]) ? 1 : 0;
+            okdigi = ((int)(optnam + (i - 1) * optnam_len)[0] >= (int)(__text + 4968 /* "0" */)[0]) && ((int)(optnam + (i - 1) * optnam_len)[0] <= (int)(__text + 37296 /* "9" */)[0]) ? 1 : 0;
 
-            okalph = ((int)(optnam + (i - 1) * optnam_len)[0] >= (int)(_text + 5128 /* "A" */)[0]) && ((int)(optnam + (i - 1) * optnam_len)[0] <= (int)(_text + 37304 /* "Z" */)[0]) ? 1 : 0;
+            okalph = ((int)(optnam + (i - 1) * optnam_len)[0] >= (int)(__text + 5128 /* "A" */)[0]) && ((int)(optnam + (i - 1) * optnam_len)[0] <= (int)(__text + 37304 /* "Z" */)[0]) ? 1 : 0;
 
-            okequ = ((int)(optnam + (i - 1) * optnam_len)[0] == (int)(_text + 888 /* "." */)[0]) ? 1 : 0;
+            okequ = ((int)(optnam + (i - 1) * optnam_len)[0] == (int)(__text + 888 /* "." */)[0]) ? 1 : 0;
 
             ok = ok != 0 && (okdigi != 0 || okalph != 0 || okequ != 0) ? 1 : 0;
 
             if (!(ok != 0))
             {
-                _SpiceLib.SETMSG(_text + 37312 /* "An illegal option name was found: option #, name '#'. " */, 54);
-                _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 37368 /* "SPICE(ILLEGALOPTIONNAME)" */, 24);
-                _SpiceLib._CHKOUT_core(_text + 37224 /* "GETOPT" */, 6);
+                _SpiceLib.SETMSG(__text + 37312 /* "An illegal option name was found: option #, name '#'. " */, 54);
+                _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, &i);
+                _SpiceLib.SIGERR(__text + 37368 /* "SPICE(ILLEGALOPTIONNAME)" */, 24);
+                _SpiceLib._CHKOUT_core(__text + 37224 /* "GETOPT" */, 6);
                 return;
             }
         }
@@ -312,41 +312,41 @@ public unsafe partial class Support
             //
             // Display the menu title if it is non blank
             //
-            if (!IsEqual(title, title_len, _text + 48 /* " " */, 1))
+            if (!IsEqual(title, title_len, __text + 48 /* " " */, 1))
             {
-                Assign(line, 80, _text + 48 /* " " */, 1);
-                Assign(line + 9, 71, _text + 112 /* "#" */, 1);
-                _SpiceLib.REPMC(line, 80, _text + 112 /* "#" */, 1, title, title_len, line, 80);
-                _SpiceLib.WRITLN(line, 80, Arg(&_i1, stdout));
+                Assign(line, 80, __text + 48 /* " " */, 1);
+                Assign(line + 9, 71, __text + 112 /* "#" */, 1);
+                _SpiceLib.REPMC(line, 80, __text + 112 /* "#" */, 1, title, title_len, line, 80);
+                _SpiceLib.WRITLN(line, 80, Arg(&__i1, stdout));
             }
 
             //
             // Display the menu and read in an option.
             //
-            _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, stdout));
+            _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, stdout));
 
-            int _last2 = nopt_value;
-            for (i = 1; i <= _last2; i += 1)
+            int __last2 = nopt_value;
+            for (i = 1; i <= __last2; i += 1)
             {
-                Assign(line, 80, _text + 48 /* " " */, 1);
-                if (!IsEqual(optnam + (i - 1) * optnam_len, optnam_len, _text + 888 /* "." */, 1))
+                Assign(line, 80, __text + 48 /* " " */, 1);
+                if (!IsEqual(optnam + (i - 1) * optnam_len, optnam_len, __text + 888 /* "." */, 1))
                 {
-                    Assign(line + 3, 77, _text + 37400 /* "( # ) #" */, 7);
-                    _SpiceLib.REPMC(line, 80, _text + 112 /* "#" */, 1, optnam + (i - 1) * optnam_len, optnam_len, line, 80);
-                    _SpiceLib.REPMC(line, 80, _text + 112 /* "#" */, 1, opttxt + (i - 1) * opttxt_len, opttxt_len, line, 80);
+                    Assign(line + 3, 77, __text + 37400 /* "( # ) #" */, 7);
+                    _SpiceLib.REPMC(line, 80, __text + 112 /* "#" */, 1, optnam + (i - 1) * optnam_len, optnam_len, line, 80);
+                    _SpiceLib.REPMC(line, 80, __text + 112 /* "#" */, 1, opttxt + (i - 1) * opttxt_len, opttxt_len, line, 80);
                 }
 
-                _SpiceLib.WRITLN(line, 80, Arg(&_i1, stdout));
+                _SpiceLib.WRITLN(line, 80, Arg(&__i1, stdout));
             }
 
-            _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, stdout));
+            _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, stdout));
 
             i = _SpiceLib.RTRIM(prmpt, 80) + 1;
             _SpiceLib.PROMPT(prmpt, i, line, 80);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib._CHKOUT_core(_text + 37224 /* "GETOPT" */, 6);
+                _SpiceLib._CHKOUT_core(__text + 37224 /* "GETOPT" */, 6);
                 return;
             }
 
@@ -354,9 +354,9 @@ public unsafe partial class Support
             // Initialize the option value to zero, invalid option.
             //
             iopt = 0;
-            if (IsEqual(line, 80, _text + 48 /* " " */, 1))
+            if (IsEqual(line, 80, __text + 48 /* " " */, 1))
             {
-                _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, stdout));
+                _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, stdout));
             }
             else
             {
@@ -367,9 +367,9 @@ public unsafe partial class Support
                 // Check to make sure that the option we got is a valid
                 // candidate: It must be alpha numeric.
                 //
-                okdigi = ((int)line[0] >= (int)(_text + 4968 /* "0" */)[0]) && ((int)line[0] <= (int)(_text + 37296 /* "9" */)[0]) ? 1 : 0;
+                okdigi = ((int)line[0] >= (int)(__text + 4968 /* "0" */)[0]) && ((int)line[0] <= (int)(__text + 37296 /* "9" */)[0]) ? 1 : 0;
 
-                okalph = ((int)line[0] >= (int)(_text + 5128 /* "A" */)[0]) && ((int)line[0] <= (int)(_text + 37304 /* "Z" */)[0]) ? 1 : 0;
+                okalph = ((int)line[0] >= (int)(__text + 5128 /* "A" */)[0]) && ((int)line[0] <= (int)(__text + 37304 /* "Z" */)[0]) ? 1 : 0;
 
                 ok = okdigi != 0 || okalph != 0 ? 1 : 0;
 
@@ -386,18 +386,18 @@ public unsafe partial class Support
 
                 if (!(ok != 0))
                 {
-                    Assign(msg, 80, _text + 37408 /* "'#' was not a valid option. Please try again." */, 45);
-                    _SpiceLib.REPMC(msg, 80, _text + 112 /* "#" */, 1, line, 1, msg, 80);
-                    _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, stdout));
-                    Assign(line, 80, _text + 48 /* " " */, 1);
-                    Assign(line + 3, 77, _text + 37456 /* "***" */, 3);
-                    _SpiceLib.WRITLN(line, 80, Arg(&_i1, stdout));
-                    Assign(line + 3, 77, _text + 37464 /* "*** #" */, 5);
-                    _SpiceLib.REPMC(line, 80, _text + 112 /* "#" */, 1, msg, 80, line, 80);
-                    _SpiceLib.WRITLN(line, 80, Arg(&_i1, stdout));
-                    Assign(line + 3, 77, _text + 37456 /* "***" */, 3);
-                    _SpiceLib.WRITLN(line, 80, Arg(&_i1, stdout));
-                    _SpiceLib.WRITLN(_text + 48 /* " " */, 1, Arg(&_i1, stdout));
+                    Assign(msg, 80, __text + 37408 /* "'#' was not a valid option. Please try again." */, 45);
+                    _SpiceLib.REPMC(msg, 80, __text + 112 /* "#" */, 1, line, 1, msg, 80);
+                    _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, stdout));
+                    Assign(line, 80, __text + 48 /* " " */, 1);
+                    Assign(line + 3, 77, __text + 37456 /* "***" */, 3);
+                    _SpiceLib.WRITLN(line, 80, Arg(&__i1, stdout));
+                    Assign(line + 3, 77, __text + 37464 /* "*** #" */, 5);
+                    _SpiceLib.REPMC(line, 80, __text + 112 /* "#" */, 1, msg, 80, line, 80);
+                    _SpiceLib.WRITLN(line, 80, Arg(&__i1, stdout));
+                    Assign(line + 3, 77, __text + 37456 /* "***" */, 3);
+                    _SpiceLib.WRITLN(line, 80, Arg(&__i1, stdout));
+                    _SpiceLib.WRITLN(__text + 48 /* " " */, 1, Arg(&__i1, stdout));
                 }
                 else
                 {
@@ -407,7 +407,7 @@ public unsafe partial class Support
             }
         }
 
-        _SpiceLib._CHKOUT_core(_text + 37224 /* "GETOPT" */, 6);
+        _SpiceLib._CHKOUT_core(__text + 37224 /* "GETOPT" */, 6);
         return;
     }
 
@@ -415,14 +415,14 @@ public unsafe partial class Support
     private void _GETOPT_scoped(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
     {
         // GETOPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETOPT_core(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

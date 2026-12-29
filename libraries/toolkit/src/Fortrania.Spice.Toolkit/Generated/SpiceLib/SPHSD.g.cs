@@ -247,12 +247,12 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         double sphsd = 0;
         double sl1sl2 = 0;
         double cosang = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lat1_value = *lat1;
         double lat2_value = *lat2;
@@ -273,11 +273,11 @@ public unsafe partial class SpiceLib
         {
             sphsd = 0.0;
 
-            CHKIN(_text + 109808 /* "SPHSD" */, 5);
-            SETMSG(_text + 109816 /* "Radius was #." */, 13);
-            ERRDP(_text + 992 /* "#" */, 1, radius);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 109808 /* "SPHSD" */, 5);
+            CHKIN(__text + 109808 /* "SPHSD" */, 5);
+            SETMSG(__text + 109816 /* "Radius was #." */, 13);
+            ERRDP(__text + 992 /* "#" */, 1, radius);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 109808 /* "SPHSD" */, 5);
             return sphsd;
         }
 
@@ -309,7 +309,7 @@ public unsafe partial class SpiceLib
 
         cosang = Math.Cos(*lon1 - *lon2) * (Math.Cos(lat1_value - lat2_value) - sl1sl2) + sl1sl2;
 
-        sphsd = *radius * Math.Acos(BRCKTD(&cosang, Arg(&_d1, -1.0), Arg(&_d2, 1.0)));
+        sphsd = *radius * Math.Acos(BRCKTD(&cosang, Arg(&__d1, -1.0), Arg(&__d2, 1.0)));
 
         return sphsd;
     }

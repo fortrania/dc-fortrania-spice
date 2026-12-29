@@ -159,31 +159,31 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const double tight = 1E-12;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[648];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[648];
+            __locals = __onStack;
         }
-        double* cp = (double*)_locals;
+        double* cp = (double*)__locals;
         double dpdx = 0;
-        double* dpdxs = (double*)(_locals + 120);
+        double* dpdxs = (double*)(__locals + 120);
         double p = 0;
-        double* partdp = (double*)(_locals + 248);
+        double* partdp = (double*)(__locals + 248);
         double x = 0;
-        double* x2s = (double*)(_locals + 632);
+        double* x2s = (double*)(__locals + 632);
         int degp = 0;
         int nderiv = 0;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
 
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 77736 /* "F_CHBSHV" */, 8);
+        _TestUtil.TOPEN(__text + 77736 /* "F_CHBSHV" */, 8);
 
         //
         // *****************************************************************
@@ -205,7 +205,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77752 /* "CHBDER normal case #1: find value of polynomial and its first 3 derivatives at X=1" */, 82);
+        _TestUtil.TCASE(__text + 77752 /* "CHBDER normal case #1: find value of polynomial and its first 3 derivatives at X=1" */, 82);
 
         cp[0] = 1.0;
         cp[1] = 3.0;
@@ -223,17 +223,17 @@ public unsafe partial class TSpiceMain
         x = 1.0;
 
         _SpiceLib.CHBDER(cp, &degp, x2s, &x, &nderiv, partdp, dpdxs);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 77840 /* "f(1)" */, 4, &dpdxs[0], _text + 3440 /* "~/" */, 2, Arg(&_d1, -0.34087791495199), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 77848 /* "df'(1)" */, 6, &dpdxs[1], _text + 3440 /* "~/" */, 2, Arg(&_d1, 0.38271604938272), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 77856 /* "df\"(1)" */, 6, &dpdxs[2], _text + 3440 /* "~/" */, 2, Arg(&_d1, 4.2880658436214), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 77864 /* "df'\"(1)" */, 7, &dpdxs[3], _text + 3440 /* "~/" */, 2, Arg(&_d1, -1.5144032921811), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77840 /* "f(1)" */, 4, &dpdxs[0], __text + 3440 /* "~/" */, 2, Arg(&__d1, -0.34087791495199), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77848 /* "df'(1)" */, 6, &dpdxs[1], __text + 3440 /* "~/" */, 2, Arg(&__d1, 0.38271604938272), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77856 /* "df\"(1)" */, 6, &dpdxs[2], __text + 3440 /* "~/" */, 2, Arg(&__d1, 4.2880658436214), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77864 /* "df'\"(1)" */, 7, &dpdxs[3], __text + 3440 /* "~/" */, 2, Arg(&__d1, -1.5144032921811), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77872 /* "CHBINT normal case #1: find value of polynomial and its first derivative at X=1" */, 79);
+        _TestUtil.TCASE(__text + 77872 /* "CHBINT normal case #1: find value of polynomial and its first derivative at X=1" */, 79);
 
         cp[0] = 1.0;
         cp[1] = 3.0;
@@ -250,15 +250,15 @@ public unsafe partial class TSpiceMain
         x = 1.0;
 
         _SpiceLib.CHBINT(cp, &degp, x2s, &x, &p, &dpdx);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 77840 /* "f(1)" */, 4, &p, _text + 3440 /* "~/" */, 2, Arg(&_d1, -0.34087791495199), Arg(&_d2, tight), ok);
-        _TestUtil._CHCKSD_core(_text + 77848 /* "df'(1)" */, 6, &dpdx, _text + 3440 /* "~/" */, 2, Arg(&_d1, 0.38271604938272), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77840 /* "f(1)" */, 4, &p, __text + 3440 /* "~/" */, 2, Arg(&__d1, -0.34087791495199), Arg(&__d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77848 /* "df'(1)" */, 6, &dpdx, __text + 3440 /* "~/" */, 2, Arg(&__d1, 0.38271604938272), Arg(&__d2, tight), ok);
 
         //
         // --- Case: -------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 77952 /* "CHBVAL normal case #1: find value of polynomial at X=1" */, 54);
+        _TestUtil.TCASE(__text + 77952 /* "CHBVAL normal case #1: find value of polynomial at X=1" */, 54);
 
         cp[0] = 1.0;
         cp[1] = 3.0;
@@ -275,9 +275,9 @@ public unsafe partial class TSpiceMain
         x = 1.0;
 
         _SpiceLib.CHBVAL(cp, &degp, x2s, &x, &p);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 77840 /* "f(1)" */, 4, &p, _text + 3440 /* "~/" */, 2, Arg(&_d1, -0.34087791495199), Arg(&_d2, tight), ok);
+        _TestUtil._CHCKSD_core(__text + 77840 /* "f(1)" */, 4, &p, __text + 3440 /* "~/" */, 2, Arg(&__d1, -0.34087791495199), Arg(&__d2, tight), ok);
 
         //
         // Close out the test family.
@@ -290,14 +290,14 @@ public unsafe partial class TSpiceMain
     private void _F_CHBSHV_scoped(int* ok)
     {
         // F_CHBSHV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_CHBSHV_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

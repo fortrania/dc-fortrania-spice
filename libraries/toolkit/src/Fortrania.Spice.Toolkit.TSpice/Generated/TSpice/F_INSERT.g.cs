@@ -156,37 +156,37 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int isize = 100;
         const int dsize = 200;
         const int csize = 300;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[2664];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[2664];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 3688;
+        byte* __large = _region.Start + 3688;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[52864];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[52864];
+            __large = __largeOnStack;
         }
-        byte* cset = _large + 1648;
-        byte* cvals = _large + 10828;
-        byte* lnvals = _large + 19858;
-        byte* title = _locals + 2424;
-        byte* xitemc = _large + 43858;
-        double* dset = (double*)_large;
-        double* xitemd = (double*)_locals;
+        byte* cset = __large + 1648;
+        byte* cvals = __large + 10828;
+        byte* lnvals = __large + 19858;
+        byte* title = __locals + 2424;
+        byte* xitemc = __large + 43858;
+        double* dset = (double*)__large;
+        double* xitemd = (double*)__locals;
         int card = 0;
         int i = 0;
-        int* iset = (int*)(_locals + 1600);
+        int* iset = (int*)(__locals + 1600);
         int n = 0;
-        int* xitemi = (int*)(_locals + 2024);
-        int _i1 = 0;
-        int _i2 = 0;
-        double _d1 = 0;
+        int* xitemi = (int*)(__locals + 2024);
+        int __i1 = 0;
+        int __i2 = 0;
+        double __d1 = 0;
 
         //
         // Saved values
@@ -199,169 +199,169 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 243200 /* "F_INSERT" */, 8);
+        _TestUtil.TOPEN(__text + 243200 /* "F_INSERT" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243216 /* "INSRTI test:  insert distinct elements in order." */, 48);
+        Assign(title, 240, __text + 243216 /* "INSRTI test:  insert distinct elements in order." */, 48);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, isize), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, isize), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = isize;
 
-        int _last1 = card;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = card;
+        for (i = 1; i <= __last1; i += 1)
         {
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemi[i - 1] = i;
         }
 
         n = _SpiceLib.CARDI(iset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 243272 /* "ITEMS" */, 5, &iset[6], _text + 1192 /* "=" */, 1, xitemi, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 243272 /* "ITEMS" */, 5, &iset[6], __text + 1192 /* "=" */, 1, xitemi, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243280 /* "INSRTI test:  insert non-distinct elements in order." */, 52);
+        Assign(title, 240, __text + 243280 /* "INSRTI test:  insert non-distinct elements in order." */, 52);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, isize), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, isize), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = isize;
 
-        int _last2 = card;
-        for (i = 1; i <= _last2; i += 1)
+        int __last2 = card;
+        for (i = 1; i <= __last2; i += 1)
         {
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemi[i - 1] = i;
         }
 
         n = _SpiceLib.CARDI(iset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 243272 /* "ITEMS" */, 5, &iset[6], _text + 1192 /* "=" */, 1, xitemi, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 243272 /* "ITEMS" */, 5, &iset[6], __text + 1192 /* "=" */, 1, xitemi, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243336 /* "INSRTI test:  insert distinct elements in reverse order." */, 56);
+        Assign(title, 240, __text + 243336 /* "INSRTI test:  insert distinct elements in reverse order." */, 56);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, isize), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, isize), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = isize;
 
         for (i = card; i >= 1; i -= 1)
         {
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemi[i - 1] = i;
         }
 
         n = _SpiceLib.CARDI(iset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 243272 /* "ITEMS" */, 5, &iset[6], _text + 1192 /* "=" */, 1, xitemi, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 243272 /* "ITEMS" */, 5, &iset[6], __text + 1192 /* "=" */, 1, xitemi, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243400 /* "INSRTI test:  insert non-distinct elements in reverse order." */, 60);
+        Assign(title, 240, __text + 243400 /* "INSRTI test:  insert non-distinct elements in reverse order." */, 60);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, isize), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, isize), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = isize;
 
         for (i = card; i >= 1; i -= 1)
         {
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemi[i - 1] = i;
         }
 
         n = _SpiceLib.CARDI(iset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 243272 /* "ITEMS" */, 5, &iset[6], _text + 1192 /* "=" */, 1, xitemi, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 243272 /* "ITEMS" */, 5, &iset[6], __text + 1192 /* "=" */, 1, xitemi, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243464 /* "INSRTI test:  insert non-distinct elements in non-sequential order." */, 67);
+        Assign(title, 240, __text + 243464 /* "INSRTI test:  insert non-distinct elements in non-sequential order." */, 67);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, isize), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, isize), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = isize;
 
-        int _last5 = card;
-        for (i = 1; i <= _last5; i += 1)
+        int __last5 = card;
+        for (i = 1; i <= __last5; i += 1)
         {
-            _SpiceLib.INSRTI(Arg(&_i1, card + 1 - i), iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTI(Arg(&__i1, card + 1 - i), iset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemi[i - 1] = i;
         }
 
         n = _SpiceLib.CARDI(iset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 243272 /* "ITEMS" */, 5, &iset[6], _text + 1192 /* "=" */, 1, xitemi, &n, ok);
+        _TestUtil._CHCKAI_core(__text + 243272 /* "ITEMS" */, 5, &iset[6], __text + 1192 /* "=" */, 1, xitemi, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 243536 /* "INSRTI error case:  set overflow." */, 33);
+        _TestUtil.TCASE(__text + 243536 /* "INSRTI error case:  set overflow." */, 33);
 
-        _SpiceLib.SSIZEI(Arg(&_i1, isize), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEI(Arg(&__i1, isize), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = isize;
 
-        int _last6 = card;
-        for (i = 1; i <= _last6; i += 1)
+        int __last6 = card;
+        for (i = 1; i <= __last6; i += 1)
         {
             _SpiceLib.INSRTI(&i, iset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.INSRTI(Arg(&_i1, card + 1), iset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
+        _SpiceLib.INSRTI(Arg(&__i1, card + 1), iset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
 
         // *************************************************************
         //
@@ -374,164 +374,164 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243600 /* "INSRTD test:  insert distinct elements in order." */, 48);
+        Assign(title, 240, __text + 243600 /* "INSRTD test:  insert distinct elements in order." */, 48);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZED(Arg(&_i1, dsize), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, dsize), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = dsize;
 
-        int _last7 = card;
-        for (i = 1; i <= _last7; i += 1)
+        int __last7 = card;
+        for (i = 1; i <= __last7; i += 1)
         {
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemd[i - 1] = i;
         }
 
         n = _SpiceLib.CARDD(dset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 243272 /* "ITEMS" */, 5, &dset[6], _text + 1192 /* "=" */, 1, xitemd, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 243272 /* "ITEMS" */, 5, &dset[6], __text + 1192 /* "=" */, 1, xitemd, &n, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243656 /* "INSRTD test:  insert non-distinct elements in order." */, 52);
+        Assign(title, 240, __text + 243656 /* "INSRTD test:  insert non-distinct elements in order." */, 52);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZED(Arg(&_i1, dsize), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, dsize), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = dsize;
 
-        int _last8 = card;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = card;
+        for (i = 1; i <= __last8; i += 1)
         {
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemd[i - 1] = i;
         }
 
         n = _SpiceLib.CARDD(dset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 243272 /* "ITEMS" */, 5, &dset[6], _text + 1192 /* "=" */, 1, xitemd, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 243272 /* "ITEMS" */, 5, &dset[6], __text + 1192 /* "=" */, 1, xitemd, &n, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243712 /* "INSRTD test:  insert distinct elements in reverse order." */, 56);
+        Assign(title, 240, __text + 243712 /* "INSRTD test:  insert distinct elements in reverse order." */, 56);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZED(Arg(&_i1, dsize), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, dsize), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = dsize;
 
         for (i = card; i >= 1; i -= 1)
         {
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemd[i - 1] = i;
         }
 
         n = _SpiceLib.CARDD(dset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 243272 /* "ITEMS" */, 5, &dset[6], _text + 1192 /* "=" */, 1, xitemd, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 243272 /* "ITEMS" */, 5, &dset[6], __text + 1192 /* "=" */, 1, xitemd, &n, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243776 /* "INSRTD test:  insert non-distinct elements in reverse order." */, 60);
+        Assign(title, 240, __text + 243776 /* "INSRTD test:  insert non-distinct elements in reverse order." */, 60);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZED(Arg(&_i1, dsize), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, dsize), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = dsize;
 
         for (i = card; i >= 1; i -= 1)
         {
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemd[i - 1] = i;
         }
 
         n = _SpiceLib.CARDD(dset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 243272 /* "ITEMS" */, 5, &dset[6], _text + 1192 /* "=" */, 1, xitemd, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 243272 /* "ITEMS" */, 5, &dset[6], __text + 1192 /* "=" */, 1, xitemd, &n, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243840 /* "INSRTD test:  insert non-distinct elements in non-sequential order." */, 67);
+        Assign(title, 240, __text + 243840 /* "INSRTD test:  insert non-distinct elements in non-sequential order." */, 67);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZED(Arg(&_i1, dsize), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, dsize), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = dsize;
 
-        int _last11 = card;
-        for (i = 1; i <= _last11; i += 1)
+        int __last11 = card;
+        for (i = 1; i <= __last11; i += 1)
         {
-            _SpiceLib.INSRTD(Arg(&_d1, (double)(card + 1 - i)), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)(card + 1 - i)), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             xitemd[i - 1] = i;
         }
 
         n = _SpiceLib.CARDD(dset);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 243272 /* "ITEMS" */, 5, &dset[6], _text + 1192 /* "=" */, 1, xitemd, &n, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(__text + 243272 /* "ITEMS" */, 5, &dset[6], __text + 1192 /* "=" */, 1, xitemd, &n, Arg(&__d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 243912 /* "INSRTD error case:  set overflow." */, 33);
+        _TestUtil.TCASE(__text + 243912 /* "INSRTD error case:  set overflow." */, 33);
 
-        _SpiceLib.SSIZED(Arg(&_i1, dsize), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZED(Arg(&__i1, dsize), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = dsize;
 
-        int _last12 = card;
-        for (i = 1; i <= _last12; i += 1)
+        int __last12 = card;
+        for (i = 1; i <= __last12; i += 1)
         {
-            _SpiceLib.INSRTD(Arg(&_d1, (double)i), dset);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _SpiceLib.INSRTD(Arg(&__d1, (double)i), dset);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.INSRTD(Arg(&_d1, (double)(card + 1)), dset);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
+        _SpiceLib.INSRTD(Arg(&__d1, (double)(card + 1)), dset);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
 
         // *************************************************************
         //
@@ -544,7 +544,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 243952 /* "INSRTC test:  insert distinct elements in order." */, 48);
+        Assign(title, 240, __text + 243952 /* "INSRTC test:  insert distinct elements in order." */, 48);
 
         _TestUtil.TCASE(title, 240);
 
@@ -557,8 +557,8 @@ public unsafe partial class TSpiceMain
             //
             // See the description of T_ITHSYM at the bottom of this file.
             //
-            _T_ITHSYM_core(&i, Arg(&_i1, csize + 1), cvals + (i - 1) * 30, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _T_ITHSYM_core(&i, Arg(&__i1, csize + 1), cvals + (i - 1) * 30, 30);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             //
             // For each element of CVALS, create a longer string that agrees
@@ -566,228 +566,228 @@ public unsafe partial class TSpiceMain
             //
             Assign(lnvals + (i - 1) * 80, 80, cvals + (i - 1) * 30, 30);
 
-            _SpiceLib.SUFFIX(_text + 244008 /* "YYY" */, 3, Arg(&_i1, 0), lnvals + (i - 1) * 80, 80);
+            _SpiceLib.SUFFIX(__text + 244008 /* "YYY" */, 3, Arg(&__i1, 0), lnvals + (i - 1) * 80, 80);
         }
 
         //
         // Create one extra element of CVALS, which will be used later.
         //
-        _T_ITHSYM_core(Arg(&_i1, csize + 1), Arg(&_i2, csize + 1), cvals + 300 * 30, 30);
+        _T_ITHSYM_core(Arg(&__i1, csize + 1), Arg(&__i2, csize + 1), cvals + 300 * 30, 30);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
-        int _last14 = card;
-        for (i = 1; i <= _last14; i += 1)
+        int __last14 = card;
+        for (i = 1; i <= __last14; i += 1)
         {
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 244016 /* "INSRTC test:  insert non-distinct elements in order." */, 52);
+        Assign(title, 240, __text + 244016 /* "INSRTC test:  insert non-distinct elements in order." */, 52);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
-        int _last15 = card;
-        for (i = 1; i <= _last15; i += 1)
+        int __last15 = card;
+        for (i = 1; i <= __last15; i += 1)
         {
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 244072 /* "INSRTC test:  insert non-distinct elements in order. This time use duplicate elements that disagree with the set elements only at positions past the string length of the set." */, 174);
+        Assign(title, 240, __text + 244072 /* "INSRTC test:  insert non-distinct elements in order. This time use duplicate elements that disagree with the set elements only at positions past the string length of the set." */, 174);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
-        int _last16 = card;
-        for (i = 1; i <= _last16; i += 1)
+        int __last16 = card;
+        for (i = 1; i <= __last16; i += 1)
         {
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTC(lnvals + (i - 1) * 80, 80, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 244248 /* "INSRTC test:  insert distinct elements in reverse order." */, 56);
+        Assign(title, 240, __text + 244248 /* "INSRTC test:  insert distinct elements in reverse order." */, 56);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
         for (i = card; i >= 1; i -= 1)
         {
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 244312 /* "INSRTC test:  insert non-distinct elements in reverse order. This time use duplicate elements that disagree with the set elements only at positions past the string length of the set." */, 182);
+        Assign(title, 240, __text + 244312 /* "INSRTC test:  insert non-distinct elements in reverse order. This time use duplicate elements that disagree with the set elements only at positions past the string length of the set." */, 182);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
         for (i = card; i >= 1; i -= 1)
         {
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTC(lnvals + (i - 1) * 80, 80, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 244496 /* "INSRTC test:  insert non-distinct elements in non-sequential order." */, 67);
+        Assign(title, 240, __text + 244496 /* "INSRTC test:  insert non-distinct elements in non-sequential order." */, 67);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
-        int _last19 = card;
-        for (i = 1; i <= _last19; i += 1)
+        int __last19 = card;
+        for (i = 1; i <= __last19; i += 1)
         {
             _SpiceLib.INSRTC(cvals + (card + 1 - i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 240, _text + 244568 /* "INSRTC test:  insert non-distinct elements in non-sequential order. This time use duplicate elements that disagree with the set elements only at positions past the string length of the set." */, 189);
+        Assign(title, 240, __text + 244568 /* "INSRTC test:  insert non-distinct elements in non-sequential order. This time use duplicate elements that disagree with the set elements only at positions past the string length of the set." */, 189);
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
-        int _last20 = card;
-        for (i = 1; i <= _last20; i += 1)
+        int __last20 = card;
+        for (i = 1; i <= __last20; i += 1)
         {
             _SpiceLib.INSRTC(cvals + (card + 1 - i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.INSRTC(lnvals + (i - 1) * 80, 80, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
             Assign(xitemc + (i - 1) * 30, 30, cvals + (i - 1) * 30, 30);
         }
 
         n = _SpiceLib.CARDC(cset, 30);
 
-        _TestUtil._CHCKSI_core(_text + 7088 /* "N" */, 1, &n, _text + 1192 /* "=" */, 1, &card, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(__text + 7088 /* "N" */, 1, &n, __text + 1192 /* "=" */, 1, &card, Arg(&__i1, 0), ok);
 
-        _TestUtil._CHCKAC_core(_text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, _text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
+        _TestUtil._CHCKAC_core(__text + 243272 /* "ITEMS" */, 5, cset + 6 * 30, 30, __text + 1192 /* "=" */, 1, xitemc, 30, &n, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 244760 /* "INSRTC error case:  set overflow." */, 33);
+        _TestUtil.TCASE(__text + 244760 /* "INSRTC error case:  set overflow." */, 33);
 
-        _SpiceLib.SSIZEC(Arg(&_i1, csize), cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _SpiceLib.SSIZEC(Arg(&__i1, csize), cset, 30);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         card = csize;
 
-        int _last21 = card;
-        for (i = 1; i <= _last21; i += 1)
+        int __last21 = card;
+        for (i = 1; i <= __last21; i += 1)
         {
             _SpiceLib.INSRTC(cvals + (i - 1) * 30, 30, cset, 30);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
         }
 
         _SpiceLib.INSRTC(cvals + (card + 1 - 1) * 30, 30, cset, 30);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 243576 /* "SPICE(SETEXCESS)" */, 16, ok);
 
         //
         // Close out the test family.
@@ -800,14 +800,14 @@ public unsafe partial class TSpiceMain
     private void _F_INSERT_scoped(int* ok)
     {
         // F_INSERT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_INSERT_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 

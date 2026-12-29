@@ -169,21 +169,21 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int symlen = 1024;
-        byte* _locals = _region.Start;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[1040];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[1040];
+            __locals = __onStack;
         }
-        byte* cnum = _locals;
-        byte* sym = _locals + 10;
+        byte* cnum = __locals;
+        byte* sym = __locals + 10;
         int blen = 0;
         int clen = 0;
         int plen = 0;
         int total = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
         // This routine will use discovery check-in.
@@ -208,11 +208,11 @@ public unsafe partial class Support
         //
         if (total > symlen)
         {
-            _SpiceLib._CHKIN_core(_text + 4704 /* "CRTPTR" */, 6);
-            _SpiceLib.SETMSG(_text + 4712 /* "Symbol exceeds # characters. Increase the value of SYMLEN." */, 58);
-            _SpiceLib._ERRINT_core(_text + 112 /* "#" */, 1, Arg(&_i1, symlen));
-            _SpiceLib.SIGERR(_text + 4776 /* "SPICE(BUFFERTOOSMALL)" */, 21);
-            _SpiceLib._CHKOUT_core(_text + 4704 /* "CRTPTR" */, 6);
+            _SpiceLib._CHKIN_core(__text + 4704 /* "CRTPTR" */, 6);
+            _SpiceLib.SETMSG(__text + 4712 /* "Symbol exceeds # characters. Increase the value of SYMLEN." */, 58);
+            _SpiceLib._ERRINT_core(__text + 112 /* "#" */, 1, Arg(&__i1, symlen));
+            _SpiceLib.SIGERR(__text + 4776 /* "SPICE(BUFFERTOOSMALL)" */, 21);
+            _SpiceLib._CHKOUT_core(__text + 4704 /* "CRTPTR" */, 6);
             return crtptr;
         }
 
@@ -221,18 +221,18 @@ public unsafe partial class Support
         //
         if (total > crtptr_len)
         {
-            _SpiceLib._CHKIN_core(_text + 4704 /* "CRTPTR" */, 6);
-            _SpiceLib.SETMSG(_text + 4800 /* "Symbol exceeds the dimension of CRTPTR." */, 39);
-            _SpiceLib.SIGERR(_text + 4840 /* "SPICE(DIMENSIONTOOSMALL)" */, 24);
-            _SpiceLib._CHKOUT_core(_text + 4704 /* "CRTPTR" */, 6);
+            _SpiceLib._CHKIN_core(__text + 4704 /* "CRTPTR" */, 6);
+            _SpiceLib.SETMSG(__text + 4800 /* "Symbol exceeds the dimension of CRTPTR." */, 39);
+            _SpiceLib.SIGERR(__text + 4840 /* "SPICE(DIMENSIONTOOSMALL)" */, 24);
+            _SpiceLib._CHKOUT_core(__text + 4704 /* "CRTPTR" */, 6);
             return crtptr;
         }
 
         //
         // Form the symbol 'BASE~INDEX~PNTER'.
         //
-        Assign(sym, 1024, _text + 48 /* " " */, 1);
-        Concat(sym, 1024).Add(@base, blen).Add(_text + 4872 /* "~" */, 1).Add(cnum, clen).Add(_text + 4872 /* "~" */, 1).Add(pnter, plen).Pad();
+        Assign(sym, 1024, __text + 48 /* " " */, 1);
+        Concat(sym, 1024).Add(@base, blen).Add(__text + 4872 /* "~" */, 1).Add(cnum, clen).Add(__text + 4872 /* "~" */, 1).Add(pnter, plen).Pad();
 
         Assign(crtptr, crtptr_len, sym, 1024);
 
@@ -243,14 +243,14 @@ public unsafe partial class Support
     private byte* _CRTPTR_scoped(byte* crtptr, int crtptr_len, byte* @base, int base_len, int* index, byte* pnter, int pnter_len)
     {
         // CRTPTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _CRTPTR_core(crtptr, crtptr_len, @base, base_len, index, pnter, pnter_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

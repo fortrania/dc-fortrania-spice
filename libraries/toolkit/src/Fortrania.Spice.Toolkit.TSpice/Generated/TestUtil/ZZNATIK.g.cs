@@ -156,35 +156,35 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[872];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[872];
+            __locals = __onStack;
         }
-        byte* _large = _region.Start + 872;
+        byte* __large = _region.Start + 872;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8000];
-            _large = _largeOnStack;
+            byte* __largeOnStack = stackalloc byte[8000];
+            __large = __largeOnStack;
         }
-        byte* ik = _large;
-        byte* insnam = _locals + 816;
-        double* bsite = (double*)_locals;
-        double* center = (double*)(_locals + 24);
-        double* bnds = (double*)(_locals + 48);
-        double* bvec = (double*)(_locals + 288);
+        byte* ik = __large;
+        byte* insnam = __locals + 816;
+        double* bsite = (double*)__locals;
+        double* center = (double*)(__locals + 24);
+        double* bnds = (double*)(__locals + 48);
+        double* bvec = (double*)(__locals + 288);
         double et0 = 0;
-        double* limb = (double*)(_locals + 528);
+        double* limb = (double*)(__locals + 528);
         double lt = 0;
-        double* pos = (double*)(_locals + 600);
-        double* radii = (double*)(_locals + 624);
-        double* smajor = (double*)(_locals + 648);
-        double* sminor = (double*)(_locals + 672);
-        double* viewpt = (double*)(_locals + 696);
-        double* xform = (double*)(_locals + 720);
-        double* vtemp = (double*)(_locals + 792);
+        double* pos = (double*)(__locals + 600);
+        double* radii = (double*)(__locals + 624);
+        double* smajor = (double*)(__locals + 648);
+        double* sminor = (double*)(__locals + 672);
+        double* viewpt = (double*)(__locals + 696);
+        double* xform = (double*)(__locals + 720);
+        double* vtemp = (double*)(__locals + 792);
         int i = 0;
         int inst = 0;
         int ixbcb = 0;
@@ -197,12 +197,12 @@ public unsafe partial class TestUtil
         int nl = 0;
         int nv = 0;
         int unit = 0;
-        byte* _s1 = _locals + 852;
-        int _i1 = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
-        _SpiceLib.CHKIN(_text + 202488 /* "ZZNATIK" */, 7);
+        byte* __s1 = __locals + 852;
+        int __i1 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
+        _SpiceLib.CHKIN(__text + 202488 /* "ZZNATIK" */, 7);
 
         //
         // Delete any existing file of the same name.
@@ -218,7 +218,7 @@ public unsafe partial class TestUtil
         //
         // Load the Nat's solar system SPK and PCK.
         //
-        _SpiceLib.BODVRD(_text + 6936 /* "ALPHA" */, 5, _text + 6920 /* "RADII" */, 5, Arg(&_i1, 3), &n, radii);
+        _SpiceLib.BODVRD(__text + 6936 /* "ALPHA" */, 5, __text + 6920 /* "RADII" */, 5, Arg(&__i1, 3), &n, radii);
 
         //
         // Compute the limb of body Alpha as seen from the Sun
@@ -227,7 +227,7 @@ public unsafe partial class TestUtil
         //
         et0 = 0.0;
 
-        _SpiceLib.SPKPOS(_text + 6936 /* "ALPHA" */, 5, &et0, _text + 6944 /* "ALPHAFIXED" */, 10, _text + 6960 /* "NONE" */, 4, _text + 6968 /* "SUN" */, 3, pos, &lt);
+        _SpiceLib.SPKPOS(__text + 6936 /* "ALPHA" */, 5, &et0, __text + 6944 /* "ALPHAFIXED" */, 10, __text + 6960 /* "NONE" */, 4, __text + 6968 /* "SUN" */, 3, pos, &lt);
 
         _SpiceLib.VMINUS(pos, viewpt);
 
@@ -253,7 +253,7 @@ public unsafe partial class TestUtil
         // the FOV coincides with the limb of Alpha.
         //
 
-        Assign(insnam, 36, _text + 6976 /* "ALPHA_ELLIPSE_NONE" */, 18);
+        Assign(insnam, 36, __text + 6976 /* "ALPHA_ELLIPSE_NONE" */, 18);
         inst = -1500000;
 
         //
@@ -261,7 +261,7 @@ public unsafe partial class TestUtil
         // ALPHA_VIEW_XY frame. The latter rotates with the orbital motion
         // of planet Alpha.
         //
-        _SpiceLib.PXFORM(_text + 6944 /* "ALPHAFIXED" */, 10, _text + 7000 /* "ALPHA_VIEW_XY" */, 13, &et0, xform);
+        _SpiceLib.PXFORM(__text + 6944 /* "ALPHAFIXED" */, 10, __text + 7000 /* "ALPHA_VIEW_XY" */, 13, &et0, xform);
 
         //
         // Compute the boresight vector.
@@ -269,9 +269,9 @@ public unsafe partial class TestUtil
         _SpiceLib.MXV(xform, pos, vtemp);
         _SpiceLib.VHAT(vtemp, bsite);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), center, Arg(&_d2, 1.0), smajor, Arg(&_d3, -1.0), viewpt, &bvec[0]);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, 1.0), smajor, Arg(&__d3, -1.0), viewpt, &bvec[0]);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), center, Arg(&_d2, 1.0), sminor, Arg(&_d3, -1.0), viewpt, &bvec[3]);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, 1.0), sminor, Arg(&__d3, -1.0), viewpt, &bvec[3]);
 
         for (i = 1; i <= 2; i += 1)
         {
@@ -284,66 +284,66 @@ public unsafe partial class TestUtil
         // Hard-coded indices are a big problem when changes are needed.
         //
         l = 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7016 /* " KPL/IK" */, 7);
+        Assign(ik + (l - 1) * 80, 80, __text + 7016 /* " KPL/IK" */, 7);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGDAT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGDAT(__s1, 16), 16);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
-        l = l + 1;
-
-        Assign(ik + (l - 1) * 80, 80, _text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
-        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
-        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
+        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
+        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        l = l + 1;
+
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
 
         ixinb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7072 /* "INS#_FOV_SHAPE            = 'ELLIPSE' " */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7072 /* "INS#_FOV_SHAPE            = 'ELLIPSE' " */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7112 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XY' " */, 44);
+        Assign(ik + (l - 1) * 80, 80, __text + 7112 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XY' " */, 44);
         l = l + 1;
         ixbsb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
         ixbcb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
         ixine = l;
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGTXT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGTXT(__s1, 16), 16);
         l = l + 1;
 
         //
         // Set the instrument ID in the keywords above.
         //
-        int _last2 = ixine;
-        for (i = ixinb; i <= _last2; i += 1)
+        int __last2 = ixine;
+        for (i = ixinb; i <= __last2; i += 1)
         {
-            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
+            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
         }
 
         //
@@ -353,7 +353,7 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
         }
 
         //
@@ -363,8 +363,8 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&_i1, 14), ik + (j + i + 3 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&__i1, 14), ik + (j + i + 3 - 1) * 80, 80);
         }
 
         // **********************************************************************
@@ -381,7 +381,7 @@ public unsafe partial class TestUtil
         // the FOV is inscribed in the limb of Alpha.
         //
 
-        Assign(insnam, 36, _text + 7320 /* "ALPHA_CIRCLE_NONE" */, 17);
+        Assign(insnam, 36, __text + 7320 /* "ALPHA_CIRCLE_NONE" */, 17);
         inst = -1500001;
 
         //
@@ -389,7 +389,7 @@ public unsafe partial class TestUtil
         // ALPHA_VIEW_XY frame. The latter rotates with the orbital motion
         // of planet Alpha.
         //
-        _SpiceLib.PXFORM(_text + 6944 /* "ALPHAFIXED" */, 10, _text + 7000 /* "ALPHA_VIEW_XY" */, 13, &et0, xform);
+        _SpiceLib.PXFORM(__text + 6944 /* "ALPHAFIXED" */, 10, __text + 7000 /* "ALPHA_VIEW_XY" */, 13, &et0, xform);
 
         //
         // Compute the boresight vector.
@@ -401,64 +401,64 @@ public unsafe partial class TestUtil
         // We use the semi-minor axis to define the boundary vector,
         // since we want our circle to be inscribed in Alpha's limb.
         //
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), center, Arg(&_d2, 1.0), sminor, Arg(&_d3, -1.0), viewpt, &bvec[0]);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, 1.0), sminor, Arg(&__d3, -1.0), viewpt, &bvec[0]);
 
         _SpiceLib.MXV(xform, &bvec[0], &bnds[0]);
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7016 /* " KPL/IK" */, 7);
+        Assign(ik + (l - 1) * 80, 80, __text + 7016 /* " KPL/IK" */, 7);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGDAT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGDAT(__s1, 16), 16);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
-        l = l + 1;
-
-        Assign(ik + (l - 1) * 80, 80, _text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
-        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
-        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
+        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
+        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        l = l + 1;
+
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
 
         ixinb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7352 /* "INS#_FOV_SHAPE            = 'CIRCLE' " */, 37);
+        Assign(ik + (l - 1) * 80, 80, __text + 7352 /* "INS#_FOV_SHAPE            = 'CIRCLE' " */, 37);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7112 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XY' " */, 44);
+        Assign(ik + (l - 1) * 80, 80, __text + 7112 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XY' " */, 44);
         l = l + 1;
         ixbsb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
         ixbcb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
         ixine = l;
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGTXT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGTXT(__s1, 16), 16);
         l = l + 1;
 
         //
         // Set the instrument ID in the keywords above.
         //
-        int _last5 = ixine;
-        for (i = ixinb; i <= _last5; i += 1)
+        int __last5 = ixine;
+        for (i = ixinb; i <= __last5; i += 1)
         {
-            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
+            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
         }
 
         //
@@ -468,7 +468,7 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
         }
 
         //
@@ -478,8 +478,8 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&_i1, 14), ik + (j + i + 3 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&__i1, 14), ik + (j + i + 3 - 1) * 80, 80);
         }
 
         // **********************************************************************
@@ -496,7 +496,7 @@ public unsafe partial class TestUtil
         // of Alpha.
         //
 
-        Assign(insnam, 36, _text + 7392 /* "ALPHA_RECTANGLE_NONE" */, 20);
+        Assign(insnam, 36, __text + 7392 /* "ALPHA_RECTANGLE_NONE" */, 20);
         inst = -1500003;
         nv = 4;
 
@@ -505,7 +505,7 @@ public unsafe partial class TestUtil
         // ALPHA_VIEW_XY frame. The latter rotates with the orbital motion
         // of planet Alpha.
         //
-        _SpiceLib.PXFORM(_text + 6944 /* "ALPHAFIXED" */, 10, _text + 7000 /* "ALPHA_VIEW_XY" */, 13, &et0, xform);
+        _SpiceLib.PXFORM(__text + 6944 /* "ALPHAFIXED" */, 10, __text + 7000 /* "ALPHA_VIEW_XY" */, 13, &et0, xform);
 
         //
         // Compute the boresight vector.
@@ -518,13 +518,13 @@ public unsafe partial class TestUtil
         //
         _SpiceLib.VSUB(center, viewpt, vtemp);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), sminor, Arg(&_d2, 1.0), smajor, Arg(&_d3, 1.0), vtemp, &bvec[0]);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), sminor, Arg(&__d2, 1.0), smajor, Arg(&__d3, 1.0), vtemp, &bvec[0]);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), sminor, Arg(&_d2, 1.0), smajor, Arg(&_d3, 1.0), vtemp, &bvec[3]);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), sminor, Arg(&__d2, 1.0), smajor, Arg(&__d3, 1.0), vtemp, &bvec[3]);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, -1.0), sminor, Arg(&_d2, -1.0), smajor, Arg(&_d3, 1.0), vtemp, &bvec[6]);
+        _SpiceLib.VLCOM3(Arg(&__d1, -1.0), sminor, Arg(&__d2, -1.0), smajor, Arg(&__d3, 1.0), vtemp, &bvec[6]);
 
-        _SpiceLib.VLCOM3(Arg(&_d1, 1.0), sminor, Arg(&_d2, -1.0), smajor, Arg(&_d3, 1.0), vtemp, &bvec[9]);
+        _SpiceLib.VLCOM3(Arg(&__d1, 1.0), sminor, Arg(&__d2, -1.0), smajor, Arg(&__d3, 1.0), vtemp, &bvec[9]);
 
         //
         // Apply the transformation from the ALPHAFIXED frame to the
@@ -534,8 +534,8 @@ public unsafe partial class TestUtil
         _SpiceLib.MXV(xform, pos, vtemp);
         _SpiceLib.VHAT(vtemp, bsite);
 
-        int _last8 = nv;
-        for (i = 1; i <= _last8; i += 1)
+        int __last8 = nv;
+        for (i = 1; i <= __last8; i += 1)
         {
             _SpiceLib.MXV(xform, &bvec[i * 3 - 3], &bnds[i * 3 - 3]);
 
@@ -543,78 +543,78 @@ public unsafe partial class TestUtil
             _SpiceLib.VEQU(vtemp, &bnds[i * 3 - 3]);
         }
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGDAT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGDAT(__s1, 16), 16);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
-        l = l + 1;
-
-        Assign(ik + (l - 1) * 80, 80, _text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
-        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
-        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
+        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
+        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        l = l + 1;
+
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
         ixinb = l;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 7416 /* "INS#_FOV_SHAPE            = 'RECTANGLE' " */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7416 /* "INS#_FOV_SHAPE            = 'RECTANGLE' " */, 40);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7112 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XY' " */, 44);
+        Assign(ik + (l - 1) * 80, 80, __text + 7112 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XY' " */, 44);
         l = l + 1;
         ixbsb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
         ixbcb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
         ixine = l;
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGTXT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGTXT(__s1, 16), 16);
         l = l + 1;
 
         //
         // Set the instrument ID in the keywords above.
         //
-        int _last9 = ixine;
-        for (i = ixinb; i <= _last9; i += 1)
+        int __last9 = ixine;
+        for (i = ixinb; i <= __last9; i += 1)
         {
-            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
+            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
         }
 
         //
@@ -624,7 +624,7 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
         }
 
         //
@@ -634,10 +634,10 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&_i1, 14), ik + (j + i + 3 - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 6 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 5], Arg(&_i1, 14), ik + (j + i + 6 - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 9 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 8], Arg(&_i1, 14), ik + (j + i + 9 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&__i1, 14), ik + (j + i + 3 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 6 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 5], Arg(&__i1, 14), ik + (j + i + 6 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 9 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 8], Arg(&__i1, 14), ik + (j + i + 9 - 1) * 80, 80);
         }
 
         // **********************************************************************
@@ -654,7 +654,7 @@ public unsafe partial class TestUtil
         // the limb of Alpha.
         //
 
-        Assign(insnam, 36, _text + 7464 /* "ALPHA_DIAMOND_NONE" */, 18);
+        Assign(insnam, 36, __text + 7464 /* "ALPHA_DIAMOND_NONE" */, 18);
         inst = -1500004;
         nv = 4;
 
@@ -663,7 +663,7 @@ public unsafe partial class TestUtil
         // ALPHA_VIEW_XY frame. The latter rotates with the orbital motion
         // of planet Alpha.
         //
-        _SpiceLib.PXFORM(_text + 6944 /* "ALPHAFIXED" */, 10, _text + 7488 /* "ALPHA_VIEW_XZ" */, 13, &et0, xform);
+        _SpiceLib.PXFORM(__text + 6944 /* "ALPHAFIXED" */, 10, __text + 7488 /* "ALPHA_VIEW_XZ" */, 13, &et0, xform);
 
         //
         // Compute the boresight vector.
@@ -676,13 +676,13 @@ public unsafe partial class TestUtil
         //
         _SpiceLib.VSUB(center, viewpt, vtemp);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), sminor, Arg(&_d2, 1.0), vtemp, &bvec[0]);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), sminor, Arg(&__d2, 1.0), vtemp, &bvec[0]);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 1.0), smajor, Arg(&_d2, 1.0), vtemp, &bvec[3]);
+        _SpiceLib.VLCOM(Arg(&__d1, 1.0), smajor, Arg(&__d2, 1.0), vtemp, &bvec[3]);
 
-        _SpiceLib.VLCOM(Arg(&_d1, -1.0), sminor, Arg(&_d2, 1.0), vtemp, &bvec[6]);
+        _SpiceLib.VLCOM(Arg(&__d1, -1.0), sminor, Arg(&__d2, 1.0), vtemp, &bvec[6]);
 
-        _SpiceLib.VLCOM(Arg(&_d1, -1.0), smajor, Arg(&_d2, 1.0), vtemp, &bvec[9]);
+        _SpiceLib.VLCOM(Arg(&__d1, -1.0), smajor, Arg(&__d2, 1.0), vtemp, &bvec[9]);
 
         //
         // Apply the transformation from the ALPHAFIXED frame to the
@@ -692,8 +692,8 @@ public unsafe partial class TestUtil
         _SpiceLib.MXV(xform, pos, vtemp);
         _SpiceLib.VHAT(vtemp, bsite);
 
-        int _last12 = nv;
-        for (i = 1; i <= _last12; i += 1)
+        int __last12 = nv;
+        for (i = 1; i <= __last12; i += 1)
         {
             _SpiceLib.MXV(xform, &bvec[i * 3 - 3], &bnds[i * 3 - 3]);
 
@@ -701,78 +701,78 @@ public unsafe partial class TestUtil
             _SpiceLib.VEQU(vtemp, &bnds[i * 3 - 3]);
         }
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGDAT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGDAT(__s1, 16), 16);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
-        l = l + 1;
-
-        Assign(ik + (l - 1) * 80, 80, _text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
-        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
-        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        Assign(ik + (l - 1) * 80, 80, __text + 7024 /* "NAIF_BODY_NAME += '#' " */, 22);
+        _SpiceLib.REPMC(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, insnam, 36, ik + (l - 1) * 80, 80);
         l = l + 1;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 7048 /* "NAIF_BODY_CODE += #" */, 19);
+        _SpiceLib.REPMI(ik + (l - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (l - 1) * 80, 80);
+        l = l + 1;
+
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
         ixinb = l;
 
-        Assign(ik + (l - 1) * 80, 80, _text + 7504 /* "INS#_FOV_SHAPE            = 'POLYGON' " */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7504 /* "INS#_FOV_SHAPE            = 'POLYGON' " */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7544 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XZ' " */, 44);
+        Assign(ik + (l - 1) * 80, 80, __text + 7544 /* "INS#_FOV_FRAME            = 'ALPHA_VIEW_XZ' " */, 44);
         l = l + 1;
         ixbsb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7160 /* "INS#_BORESIGHT            = ( *" */, 31);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
         ixbcb = l;
-        Assign(ik + (l - 1) * 80, 80, _text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
+        Assign(ik + (l - 1) * 80, 80, __text + 7280 /* "INS#_FOV_BOUNDARY         = ( *" */, 31);
         ixine = l;
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7192 /* "                                     *" */, 38);
+        Assign(ik + (l - 1) * 80, 80, __text + 7192 /* "                                     *" */, 38);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 7232 /* "                                     * )" */, 40);
+        Assign(ik + (l - 1) * 80, 80, __text + 7232 /* "                                     * )" */, 40);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, _text + 248 /* " " */, 1);
+        Assign(ik + (l - 1) * 80, 80, __text + 248 /* " " */, 1);
         l = l + 1;
-        Assign(ik + (l - 1) * 80, 80, BEGTXT(_s1, 16), 16);
+        Assign(ik + (l - 1) * 80, 80, BEGTXT(__s1, 16), 16);
         l = l + 1;
 
         //
         // Set the instrument ID in the keywords above.
         //
-        int _last13 = ixine;
-        for (i = ixinb; i <= _last13; i += 1)
+        int __last13 = ixine;
+        for (i = ixinb; i <= __last13; i += 1)
         {
-            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, _text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
+            _SpiceLib.REPMI(ik + (i - 1) * 80, 80, __text + 240 /* "#" */, 1, &inst, ik + (i - 1) * 80, 80);
         }
 
         //
@@ -782,7 +782,7 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bsite[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
         }
 
         //
@@ -792,10 +792,10 @@ public unsafe partial class TestUtil
 
         for (i = 1; i <= 3; i += 1)
         {
-            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&_i1, 14), ik + (j + i - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&_i1, 14), ik + (j + i + 3 - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 6 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 5], Arg(&_i1, 14), ik + (j + i + 6 - 1) * 80, 80);
-            _SpiceLib.REPMD(ik + (j + i + 9 - 1) * 80, 80, _text + 7312 /* "*" */, 1, &bnds[i + 8], Arg(&_i1, 14), ik + (j + i + 9 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i - 1], Arg(&__i1, 14), ik + (j + i - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 3 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 2], Arg(&__i1, 14), ik + (j + i + 3 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 6 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 5], Arg(&__i1, 14), ik + (j + i + 6 - 1) * 80, 80);
+            _SpiceLib.REPMD(ik + (j + i + 9 - 1) * 80, 80, __text + 7312 /* "*" */, 1, &bnds[i + 8], Arg(&__i1, 14), ik + (j + i + 9 - 1) * 80, 80);
         }
 
         // **********************************************************************
@@ -814,15 +814,15 @@ public unsafe partial class TestUtil
 
         _SpiceLib.TXTOPN(nameik, nameik_len, &unit);
 
-        int _last16 = nl;
-        for (i = 1; i <= _last16; i += 1)
+        int __last16 = nl;
+        for (i = 1; i <= __last16; i += 1)
         {
             _SpiceLib.WRITLN(ik + (i - 1) * 80, 80, &unit);
         }
 
         _io.Require(_io.Close(ProgramUnits.ZZNATIK.Value, unit));
 
-        _SpiceLib.CHKOUT(_text + 202488 /* "ZZNATIK" */, 7);
+        _SpiceLib.CHKOUT(__text + 202488 /* "ZZNATIK" */, 7);
 
         return;
     }
@@ -831,14 +831,14 @@ public unsafe partial class TestUtil
     private void _ZZNATIK_scoped(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
     {
         // ZZNATIK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZNATIK_core(nameik, nameik_len, spk, spk_len, pck, pck_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

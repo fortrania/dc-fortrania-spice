@@ -160,16 +160,16 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 131760;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 131760;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[96];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[96];
+            __locals = __onStack;
         }
-        byte* strbff = _locals;
-        byte* value = _locals + 32;
-        byte* rtebff = _locals + 64;
+        byte* strbff = __locals;
+        byte* value = __locals + 32;
+        byte* rtebff = __locals + 64;
         int bff = 0;
 
         //
@@ -181,55 +181,55 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 232208 /* "ZZPLTCHK" */, 8);
+            _CHKIN_core(__text + 232208 /* "ZZPLTCHK" */, 8);
         }
 
         //
         // Verify that the runtime environment's binary file format agrees
         // with the value listed in ZZPLATFM.
         //
-        ZZPLATFM(_text + 20688 /* "FILE_FORMAT" */, 11, strbff, 32);
+        ZZPLATFM(__text + 20688 /* "FILE_FORMAT" */, 11, strbff, 32);
 
         //
         // Determine what the runtime environment binary file format appears
         // to be.
         //
         _ZZGETBFF_core(&bff);
-        _ZZDDHGSD_core(_text + 157016 /* "BFF" */, 3, &bff, rtebff, 32);
+        _ZZDDHGSD_core(__text + 157016 /* "BFF" */, 3, &bff, rtebff, 32);
 
         //
         // Check results, signal SPICE(BUG) if a discrepancy appears.
         //
         if (!IsEqual(strbff, 32, rtebff, 32))
         {
-            SETMSG(_text + 232224 /* "This version of SPICELIB was originally packaged by NAIF for # hardware using # with the # compiler.  This environment has a binary file format of #; however the software is running on an environment that has a binary file format of #.  This is a severe problem and may be because the software package was intended for use on a different computer system.  It also may be the result of an improper port; please contact NAIF." */, 423);
+            SETMSG(__text + 232224 /* "This version of SPICELIB was originally packaged by NAIF for # hardware using # with the # compiler.  This environment has a binary file format of #; however the software is running on an environment that has a binary file format of #.  This is a severe problem and may be because the software package was intended for use on a different computer system.  It also may be the result of an improper port; please contact NAIF." */, 423);
 
-            ZZPLATFM(_text + 128024 /* "SYSTEM" */, 6, value, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, value, 32);
+            ZZPLATFM(__text + 128024 /* "SYSTEM" */, 6, value, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, value, 32);
 
-            ZZPLATFM(_text + 232008 /* "O/S" */, 3, value, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, value, 32);
+            ZZPLATFM(__text + 232008 /* "O/S" */, 3, value, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, value, 32);
 
-            ZZPLATFM(_text + 232016 /* "COMPILER" */, 8, value, 32);
-            _ERRCH_core(_text + 992 /* "#" */, 1, value, 32);
+            ZZPLATFM(__text + 232016 /* "COMPILER" */, 8, value, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, value, 32);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, strbff, 32);
+            _ERRCH_core(__text + 992 /* "#" */, 1, strbff, 32);
 
-            if (IsEqual(rtebff, 32, _text + 488 /* " " */, 1))
+            if (IsEqual(rtebff, 32, __text + 488 /* " " */, 1))
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 232648 /* "UNKNOWN" */, 7);
+                _ERRCH_core(__text + 992 /* "#" */, 1, __text + 232648 /* "UNKNOWN" */, 7);
             }
             else
             {
-                _ERRCH_core(_text + 992 /* "#" */, 1, rtebff, 32);
+                _ERRCH_core(__text + 992 /* "#" */, 1, rtebff, 32);
             }
 
-            SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 232208 /* "ZZPLTCHK" */, 8);
+            SIGERR(__text + 11592 /* "SPICE(BUG)" */, 10);
+            _CHKOUT_core(__text + 232208 /* "ZZPLTCHK" */, 8);
             return;
         }
 
-        _CHKOUT_core(_text + 232208 /* "ZZPLTCHK" */, 8);
+        _CHKOUT_core(__text + 232208 /* "ZZPLTCHK" */, 8);
         return;
     }
 
@@ -237,14 +237,14 @@ public unsafe partial class SpiceLib
     private void _ZZPLTCHK_scoped(int* ok)
     {
         // ZZPLTCHK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPLTCHK_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

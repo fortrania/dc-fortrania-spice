@@ -161,8 +161,8 @@ public unsafe partial class Support
         //
         // Produce the corresponding inverse order vector.
         //
-        int _last1 = *ndim;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = *ndim;
+        for (i = 1; i <= __last1; i += 1)
         {
             invord[iorder[i - 1] - 1] = i;
         }
@@ -182,8 +182,8 @@ public unsafe partial class Support
         //
         nupred = 0;
 
-        int _last2 = *ndim;
-        for (i = 2; i <= _last2; i += 1)
+        int __last2 = *ndim;
+        for (i = 2; i <= __last2; i += 1)
         {
             //
             // At this point, NUPRED is the number of unique predecessors of

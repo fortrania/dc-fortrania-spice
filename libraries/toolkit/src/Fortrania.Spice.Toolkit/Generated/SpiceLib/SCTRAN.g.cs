@@ -181,7 +181,7 @@ public unsafe partial class SpiceLib
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
 
         //
         // Standard SPICE error handling.
@@ -192,12 +192,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 100936 /* "SCTRAN" */, 6);
+            CHKIN(__text + 100936 /* "SCTRAN" */, 6);
         }
 
-        SIGERR(_text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        SIGERR(__text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
-        CHKOUT(_text + 100936 /* "SCTRAN" */, 6);
+        CHKOUT(__text + 100936 /* "SCTRAN" */, 6);
         return;
     }
 
@@ -216,16 +216,16 @@ public unsafe partial class SpiceLib
     // What SCN2ID does, reached from its entry and from the cores of the project that call it.
     internal void _SCN2ID_core(byte* clknam, int clknam_len, int* clkid, int* found)
     {
-        byte* _text = _textBlock;
-        byte* _locals = _region.Start + 133304;
+        byte* __text = _textBlock;
+        byte* __locals = _region.Start + 133304;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[32];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[32];
+            __locals = __onStack;
         }
-        byte* tmpnam = _locals;
+        byte* tmpnam = __locals;
         int loc = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -404,11 +404,11 @@ public unsafe partial class SpiceLib
         // Remove the final occurrence of the  string 'SCLK' from
         // the input name.
         //
-        loc = POSR(tmpnam, 32, _text + 208 /* "SCLK" */, 4, Arg(&_i1, RTRIM(tmpnam, 32)));
+        loc = POSR(tmpnam, 32, __text + 208 /* "SCLK" */, 4, Arg(&__i1, RTRIM(tmpnam, 32)));
 
         if (loc > 0)
         {
-            Assign(tmpnam + loc - 1, loc + 3 - loc + 1, _text + 488 /* " " */, 1);
+            Assign(tmpnam + loc - 1, loc + 3 - loc + 1, __text + 488 /* " " */, 1);
         }
 
         BODN2C(tmpnam, 32, clkid, found);
@@ -420,22 +420,22 @@ public unsafe partial class SpiceLib
     private void _SCN2ID_scoped(byte* clknam, int clknam_len, int* clkid, int* found)
     {
         // SCN2ID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCN2ID_core(clknam, clknam_len, clkid, found);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 
     // $Procedure SCID2N  ( SCLK ID code to name )
     public void SCID2N(int* clkid, byte* clknam, int clknam_len, int* found)
     {
-        byte* _text = _textBlock;
-        int _i1 = 0;
+        byte* __text = _textBlock;
+        int __i1 = 0;
 
         // $ Abstract
         //
@@ -594,7 +594,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        SUFFIX(_text + 208 /* "SCLK" */, 4, Arg(&_i1, 1), clknam, clknam_len);
+        SUFFIX(__text + 208 /* "SCLK" */, 4, Arg(&__i1, 1), clknam, clknam_len);
 
         return;
     }

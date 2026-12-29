@@ -33,24 +33,24 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKAPP_O()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(72);
-        int* first = (int*)(_state + 52);
-        byte* flags = _state + 0;
-        byte* prvcor = _state + 45;
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(72);
+        int* first = (int*)(__state + 52);
+        byte* flags = __state + 0;
+        byte* prvcor = __state + 45;
         first[0] = 1;
-        Assign(flags, 5, _text + 5248 /* "NONE" */, 4);
-        Assign(flags + 5, 5, _text + 141624 /* "LT" */, 2);
-        Assign(flags + 10, 5, _text + 141632 /* "LT+S" */, 4);
-        Assign(flags + 15, 5, _text + 141656 /* "CN" */, 2);
-        Assign(flags + 20, 5, _text + 141664 /* "CN+S" */, 4);
-        Assign(flags + 25, 5, _text + 141640 /* "XLT" */, 3);
-        Assign(flags + 30, 5, _text + 141648 /* "XLT+S" */, 5);
-        Assign(flags + 35, 5, _text + 141672 /* "XCN" */, 3);
-        Assign(flags + 40, 5, _text + 141680 /* "XCN+S" */, 5);
-        Assign(prvcor, 5, _text + 1072 /* " " */, 1);
-        _state_SPKAPP_O = _state;
-        return _state;
+        Assign(flags, 5, __text + 5248 /* "NONE" */, 4);
+        Assign(flags + 5, 5, __text + 141624 /* "LT" */, 2);
+        Assign(flags + 10, 5, __text + 141632 /* "LT+S" */, 4);
+        Assign(flags + 15, 5, __text + 141656 /* "CN" */, 2);
+        Assign(flags + 20, 5, __text + 141664 /* "CN+S" */, 4);
+        Assign(flags + 25, 5, __text + 141640 /* "XLT" */, 3);
+        Assign(flags + 30, 5, __text + 141648 /* "XLT+S" */, 5);
+        Assign(flags + 35, 5, __text + 141672 /* "XCN" */, 3);
+        Assign(flags + 40, 5, __text + 141680 /* "XCN+S" */, 5);
+        Assign(prvcor, 5, __text + 1072 /* " " */, 1);
+        _state_SPKAPP_O = __state;
+        return __state;
     }
 
     // $Procedure SPKAPP_O ( S/P Kernel, apparent state )
@@ -789,7 +789,7 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int nflags = 9;
         const int ixcns = 5;
         const int ixlt = 2;
@@ -799,34 +799,34 @@ public unsafe partial class TSpiceMain
         const int ixcn = 4;
         const int ixxcn = 8;
         const int ixxcns = 9;
-        byte* _state = _state_SPKAPP_O;
-        if (_state == null)
+        byte* __state = _state_SPKAPP_O;
+        if (__state == null)
         {
-            _state = _load_SPKAPP_O();
+            __state = _load_SPKAPP_O();
         }
-        byte* flags = _state + 0;
-        byte* prvcor = _state + 45;
-        int* first = (int*)(_state + 52);
-        int* usecn = (int*)(_state + 56);
-        int* usestl = (int*)(_state + 60);
-        int* uselt = (int*)(_state + 64);
-        int* xmit = (int*)(_state + 68);
-        byte* _locals = _region.Start + 1296;
+        byte* flags = __state + 0;
+        byte* prvcor = __state + 45;
+        int* first = (int*)(__state + 52);
+        int* usecn = (int*)(__state + 56);
+        int* usestl = (int*)(__state + 60);
+        int* uselt = (int*)(__state + 64);
+        int* xmit = (int*)(__state + 68);
+        byte* __locals = _region.Start + 1296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[88];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[88];
+            __locals = __onStack;
         }
-        byte* corr = _locals + 72;
-        byte* corr2 = _locals + 77;
-        double* sapos = (double*)_locals;
-        double* tstate = (double*)(_locals + 24);
+        byte* corr = __locals + 72;
+        byte* corr2 = __locals + 77;
+        double* sapos = (double*)__locals;
+        double* tstate = (double*)(__locals + 24);
         int i = 0;
         int ltsign = 0;
         int maxitr = 0;
         int refid = 0;
-        int _i1 = 0;
-        double _d1 = 0;
+        int __i1 = 0;
+        double __d1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
         double lt_value = *lt;
@@ -852,7 +852,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 625512 /* "SPKAPP_O" */, 8);
+            _SpiceLib.CHKIN(__text + 625512 /* "SPKAPP_O" */, 8);
         }
 
         if (first_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
@@ -864,20 +864,20 @@ public unsafe partial class TSpiceMain
             // Remove leading and embedded white space from the aberration
             // correction flag, then convert to upper case.
             //
-            _SpiceLib.CMPRSS(_text + 1072 /* " " */, 1, Arg(&_i1, 0), abcorr, abcorr_len, corr2, 5);
+            _SpiceLib.CMPRSS(__text + 1072 /* " " */, 1, Arg(&__i1, 0), abcorr, abcorr_len, corr2, 5);
             _SpiceLib.UCASE(corr2, 5, corr, 5);
 
             //
             // Locate the flag in our list of flags.
             //
-            i = _SpiceLib.ISRCHC(corr, 5, Arg(&_i1, nflags), flags, 5);
+            i = _SpiceLib.ISRCHC(corr, 5, Arg(&__i1, nflags), flags, 5);
 
             if (i == 0)
             {
-                _SpiceLib.SETMSG(_text + 625528 /* "Requested aberration correction # is not supported." */, 51);
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, abcorr, abcorr_len);
-                _SpiceLib.SIGERR(_text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
-                _SpiceLib.CHKOUT(_text + 625512 /* "SPKAPP_O" */, 8);
+                _SpiceLib.SETMSG(__text + 625528 /* "Requested aberration correction # is not supported." */, 51);
+                _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, abcorr, abcorr_len);
+                _SpiceLib.SIGERR(__text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
+                _SpiceLib.CHKOUT(__text + 625512 /* "SPKAPP_O" */, 8);
                 *lt = lt_value;
                 *first = first_value;
                 *usecn = usecn_value;
@@ -914,10 +914,10 @@ public unsafe partial class TSpiceMain
 
         if (refid == 0)
         {
-            _SpiceLib.SETMSG(_text + 625584 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, @ref, ref_len);
-            _SpiceLib.SIGERR(_text + 156656 /* "SPICE(BADFRAME)" */, 15);
-            _SpiceLib.CHKOUT(_text + 625512 /* "SPKAPP_O" */, 8);
+            _SpiceLib.SETMSG(__text + 625584 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _SpiceLib.ERRCH(__text + 1000 /* "#" */, 1, @ref, ref_len);
+            _SpiceLib.SIGERR(__text + 156656 /* "SPICE(BADFRAME)" */, 15);
+            _SpiceLib.CHKOUT(__text + 625512 /* "SPKAPP_O" */, 8);
             *lt = lt_value;
             *first = first_value;
             *usecn = usecn_value;
@@ -947,8 +947,8 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKSSB(targ, et, @ref, ref_len, starg);
         et_value = *et;
-        _SpiceLib.VSUBG(starg, sobs, Arg(&_i1, 6), tstate);
-        _SpiceLib.MOVED(tstate, Arg(&_i1, 6), starg);
+        _SpiceLib.VSUBG(starg, sobs, Arg(&__i1, 6), tstate);
+        _SpiceLib.MOVED(tstate, Arg(&__i1, 6), starg);
 
         lt_value = _SpiceLib.VNORM(starg) / _SpiceLib.CLIGHT();
 
@@ -970,12 +970,12 @@ public unsafe partial class TSpiceMain
             maxitr = 0;
         }
 
-        int _last1 = maxitr;
-        for (i = 1; i <= _last1; i += 1)
+        int __last1 = maxitr;
+        for (i = 1; i <= __last1; i += 1)
         {
-            _SpiceLib.SPKSSB(targ, Arg(&_d1, et_value + ltsign * lt_value), @ref, ref_len, starg);
-            _SpiceLib.VSUBG(starg, sobs, Arg(&_i1, 6), tstate);
-            _SpiceLib.MOVED(tstate, Arg(&_i1, 6), starg);
+            _SpiceLib.SPKSSB(targ, Arg(&__d1, et_value + ltsign * lt_value), @ref, ref_len, starg);
+            _SpiceLib.VSUBG(starg, sobs, Arg(&__i1, 6), tstate);
+            _SpiceLib.MOVED(tstate, Arg(&__i1, 6), starg);
             lt_value = _SpiceLib.VNORM(starg) / _SpiceLib.CLIGHT();
         }
 
@@ -1014,7 +1014,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 625512 /* "SPKAPP_O" */, 8);
+        _SpiceLib.CHKOUT(__text + 625512 /* "SPKAPP_O" */, 8);
         *lt = lt_value;
         *first = first_value;
         *usecn = usecn_value;
@@ -1028,14 +1028,14 @@ public unsafe partial class TSpiceMain
     private void _SPKAPP_O_scoped(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
         // SPKAPP_O called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKAPP_O_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

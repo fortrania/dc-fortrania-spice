@@ -483,9 +483,9 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         int iostat = 0;
-        int _i1 = 0;
+        int __i1 = 0;
 
         //
 
@@ -500,9 +500,9 @@ public unsafe partial class SpiceLib
         // NeXT/Absoft Fortran
         // PC Linux/Fort77
         //
-        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.PROMPT.Value, 6, "(A,$)"u8);
-        _writer1.Write(dspmsg, dspmsg_len);
-        iostat = _writer1.End();
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.PROMPT.Value, 6, "(A,$)"u8);
+        __writer1.Write(dspmsg, dspmsg_len);
+        iostat = __writer1.End();
 
         //
         // If none of the write statements above works on a particular
@@ -523,10 +523,10 @@ public unsafe partial class SpiceLib
         //
         if (iostat != 0)
         {
-            CHKIN(_text + 94376 /* "PROMPT" */, 6);
-            SETMSG(_text + 94384 /* "An error occurred while attempting to write a prompt to the standard output device, possibly because standard output has been redirected to a file. There is not much that can be done about this if it happens. We do not try to determine whether standard output has been redirected, so be sure that there are sufficient resources available for the operation being performed." */, 372);
-            SIGERR(_text + 94760 /* "SPICE(WRITEFAILED)" */, 18);
-            CHKOUT(_text + 94376 /* "PROMPT" */, 6);
+            CHKIN(__text + 94376 /* "PROMPT" */, 6);
+            SETMSG(__text + 94384 /* "An error occurred while attempting to write a prompt to the standard output device, possibly because standard output has been redirected to a file. There is not much that can be done about this if it happens. We do not try to determine whether standard output has been redirected, so be sure that there are sufficient resources available for the operation being performed." */, 372);
+            SIGERR(__text + 94760 /* "SPICE(WRITEFAILED)" */, 18);
+            CHKOUT(__text + 94376 /* "PROMPT" */, 6);
             return;
         }
 
@@ -534,18 +534,18 @@ public unsafe partial class SpiceLib
         // Now that we've written out the prompt and there was no error, we
         // can read in the response.
         //
-        var _reader2 = _io.BeginFormattedRead(ProgramUnits.PROMPT.Value, 5, "(A)"u8);
-        _reader2.Read(buffer, buffer_len);
-        iostat = _reader2.End();
+        var __reader2 = _io.BeginFormattedRead(ProgramUnits.PROMPT.Value, 5, "(A)"u8);
+        __reader2.Read(buffer, buffer_len);
+        iostat = __reader2.End();
 
         if (iostat != 0)
         {
-            CHKIN(_text + 94376 /* "PROMPT" */, 6);
-            SETMSG(_text + 94784 /* "An error occurred while attempting to retrieve a reply to the prompt \"#\".  A possible cause is that you have exhausted the input buffer while attempting to type your response.  It may help if you limit your response to # or fewer characters. " */, 242);
-            ERRCH(_text + 992 /* "#" */, 1, dspmsg, dspmsg_len);
-            ERRINT(_text + 992 /* "#" */, 1, Arg(&_i1, Math.Min(buffer_len, 131)));
-            SIGERR(_text + 95032 /* "SPICE(READFAILED)" */, 17);
-            CHKOUT(_text + 94376 /* "PROMPT" */, 6);
+            CHKIN(__text + 94376 /* "PROMPT" */, 6);
+            SETMSG(__text + 94784 /* "An error occurred while attempting to retrieve a reply to the prompt \"#\".  A possible cause is that you have exhausted the input buffer while attempting to type your response.  It may help if you limit your response to # or fewer characters. " */, 242);
+            ERRCH(__text + 992 /* "#" */, 1, dspmsg, dspmsg_len);
+            ERRINT(__text + 992 /* "#" */, 1, Arg(&__i1, Math.Min(buffer_len, 131)));
+            SIGERR(__text + 95032 /* "SPICE(READFAILED)" */, 17);
+            CHKOUT(__text + 94376 /* "PROMPT" */, 6);
             return;
         }
 
@@ -556,14 +556,14 @@ public unsafe partial class SpiceLib
     private void _PROMPT_scoped(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
     {
         // PROMPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _PROMPT_core(dspmsg, dspmsg_len, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,16 +33,16 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TOPEN()
     {
-        byte* _text = _textBlock;
-        byte* _state = _stateMemory.Allocate(82920);
-        int* tfamc = (int*)(_state + 82656);
-        byte* oldnam = _state + 0;
-        int* first = (int*)(_state + 82664);
+        byte* __text = _textBlock;
+        byte* __state = _stateMemory.Allocate(82920);
+        int* tfamc = (int*)(__state + 82656);
+        byte* oldnam = __state + 0;
+        int* first = (int*)(__state + 82664);
         tfamc[0] = 1;
-        Assign(oldnam, 80, _text + 248 /* " " */, 1);
+        Assign(oldnam, 80, __text + 248 /* " " */, 1);
         first[0] = 1;
-        _state_TOPEN = _state;
-        return _state;
+        _state_TOPEN = __state;
+        return __state;
     }
 
     // $Procedure      TOPEN (Open a family of tests)
@@ -203,29 +203,29 @@ public unsafe partial class TestUtil
         //
 
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int maxtst = 1000;
-        byte* _state = _state_TOPEN;
-        if (_state == null)
+        byte* __state = _state_TOPEN;
+        if (__state == null)
         {
-            _state = _load_TOPEN();
+            __state = _load_TOPEN();
         }
-        byte* oldnam = _state + 0;
-        byte* messge = _state + 80;
-        byte* tnames = _state + 240;
-        byte* ctrace = _state + 80240;
-        byte* otrace = _state + 81440;
-        int* nfail = (int*)(_state + 82640);
-        int* ncase = (int*)(_state + 82644);
-        int* ntest = (int*)(_state + 82648);
-        int* r = (int*)(_state + 82652);
-        int* i = (int*)(_state + 82660);
-        int* first = (int*)(_state + 82664);
-        int* ok = (int*)(_state + 82668);
-        int* dummy = (int*)(_state + 82672);
-        byte* good = _state + 82680;
-        byte* bad = _state + 82800;
-        int _i1 = 0;
+        byte* oldnam = __state + 0;
+        byte* messge = __state + 80;
+        byte* tnames = __state + 240;
+        byte* ctrace = __state + 80240;
+        byte* otrace = __state + 81440;
+        int* nfail = (int*)(__state + 82640);
+        int* ncase = (int*)(__state + 82644);
+        int* ntest = (int*)(__state + 82648);
+        int* r = (int*)(__state + 82652);
+        int* i = (int*)(__state + 82660);
+        int* first = (int*)(__state + 82664);
+        int* ok = (int*)(__state + 82668);
+        int* dummy = (int*)(__state + 82672);
+        byte* good = __state + 82680;
+        byte* bad = __state + 82800;
+        int __i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         if (*first != 0)
@@ -234,7 +234,7 @@ public unsafe partial class TestUtil
 
             for (i_value = 1; i_value <= maxtst; i_value += 1)
             {
-                Assign(tnames + (i_value - 1) * 80, 80, _text + 248 /* " " */, 1);
+                Assign(tnames + (i_value - 1) * 80, 80, __text + 248 /* " " */, 1);
             }
         }
         else
@@ -242,12 +242,12 @@ public unsafe partial class TestUtil
             //
             // See if exceptions were examined in the last test case.
             //
-            if (ISOFF(_text + 5992 /* "CHCKXC" */, 6))
+            if (ISOFF(__text + 5992 /* "CHCKXC" */, 6))
             {
                 *i = i_value;
-                CHCKXC(Arg(&_i1, 0), _text + 248 /* " " */, 1, ok);
+                CHCKXC(Arg(&__i1, 0), __text + 248 /* " " */, 1, ok);
                 i_value = *i;
-                *dummy = SETOFF(_text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
+                *dummy = SETOFF(__text + 5992 /* "CHCKXC" */, 6) ? 1 : 0;
             }
         }
 
@@ -270,19 +270,19 @@ public unsafe partial class TestUtil
         //
         // Get the current value of the trace.
         //
-        Assign(ctrace, 1200, _text + 248 /* " " */, 1);
+        Assign(ctrace, 1200, __text + 248 /* " " */, 1);
         _SpiceLib.QCKTRC(ctrace, 1200);
 
         //
         // Get the last stored value of the trace.
         //
-        T_TRACE(_text + 22568 /* "GET" */, 3, otrace, 1200);
+        T_TRACE(__text + 22568 /* "GET" */, 3, otrace, 1200);
 
         //
         // Reset the error handling
         //
         _SpiceLib.RESET();
-        _SpiceLib.ERRDEV(_text + 22552 /* "SET" */, 3, _text + 22648 /* "NULL" */, 4);
+        _SpiceLib.ERRDEV(__text + 22552 /* "SET" */, 3, __text + 22648 /* "NULL" */, 4);
 
         //
         // Reset the kernel managers to a "clean" state.
@@ -299,7 +299,7 @@ public unsafe partial class TestUtil
             // same as the old trace.
             //
             *i = i_value;
-            CHCKSC(_text + 22576 /* "Current Trace" */, 13, ctrace, 1200, _text + 112 /* "=" */, 1, otrace, 1200, ok);
+            CHCKSC(__text + 22576 /* "Current Trace" */, 13, ctrace, 1200, __text + 112 /* "=" */, 1, otrace, 1200, ok);
             i_value = *i;
 
             *i = i_value;
@@ -319,11 +319,11 @@ public unsafe partial class TestUtil
         //
         // Set the "old" trace value.
         //
-        T_TRACE(_text + 22552 /* "SET" */, 3, ctrace, 1200);
+        T_TRACE(__text + 22552 /* "SET" */, 3, ctrace, 1200);
 
         T_NAME(oldnam, 80);
 
-        if (!IsEqual(oldnam, 80, _text + 248 /* " " */, 1))
+        if (!IsEqual(oldnam, 80, __text + 248 /* " " */, 1))
         {
             //
             // We need to close out the old case
@@ -336,59 +336,59 @@ public unsafe partial class TestUtil
 
             if (*ok != 0)
             {
-                Assign(messge, 160, _text + 22656 /* "Passed  --- Test Family: " */, 25);
-                _SpiceLib.SUFFIX(oldnam, 80, Arg(&_i1, 1), messge, 160);
+                Assign(messge, 160, __text + 22656 /* "Passed  --- Test Family: " */, 25);
+                _SpiceLib.SUFFIX(oldnam, 80, Arg(&__i1, 1), messge, 160);
 
                 *i = i_value;
-                TSTLOG(messge, 160, Arg(&_i1, 0));
+                TSTLOG(messge, 160, Arg(&__i1, 0));
                 i_value = *i;
 
-                TSTLGS(_text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36, _text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36);
+                TSTLGS(__text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36, __text + 22688 /* "LEFT 9 RIGHT 78 FLAG --- NEWLINE /cr" */, 36);
 
-                Assign(messge, 160, _text + 22728 /* "Successful tests for # of # test cases. " */, 40);
-                _SpiceLib.REPMCT(messge, 160, _text + 240 /* "#" */, 1, ncase, _text + 22776 /* "L" */, 1, messge, 160);
-                _SpiceLib.REPMCT(messge, 160, _text + 240 /* "#" */, 1, ncase, _text + 22776 /* "L" */, 1, messge, 160);
+                Assign(messge, 160, __text + 22728 /* "Successful tests for # of # test cases. " */, 40);
+                _SpiceLib.REPMCT(messge, 160, __text + 240 /* "#" */, 1, ncase, __text + 22776 /* "L" */, 1, messge, 160);
+                _SpiceLib.REPMCT(messge, 160, __text + 240 /* "#" */, 1, ncase, __text + 22776 /* "L" */, 1, messge, 160);
                 *i = i_value;
-                TSTLOG(messge, 160, Arg(&_i1, 0));
+                TSTLOG(messge, 160, Arg(&__i1, 0));
                 i_value = *i;
             }
             else
             {
-                Assign(messge, 160, _text + 22784 /* "FAILURE for Test Family: " */, 25);
-                _SpiceLib.SUFFIX(oldnam, 80, Arg(&_i1, 1), messge, 160);
+                Assign(messge, 160, __text + 22784 /* "FAILURE for Test Family: " */, 25);
+                _SpiceLib.SUFFIX(oldnam, 80, Arg(&__i1, 1), messge, 160);
 
                 *i = i_value;
-                TSTLOG(messge, 160, Arg(&_i1, 0));
+                TSTLOG(messge, 160, Arg(&__i1, 0));
                 i_value = *i;
 
-                TSTLGS(_text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35, _text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35);
-                Assign(messge, 160, _text + 22856 /* "# of # test cases failed. " */, 26);
-                _SpiceLib.REPMCT(messge, 160, _text + 240 /* "#" */, 1, nfail, _text + 22888 /* "C" */, 1, messge, 160);
-                _SpiceLib.REPMCT(messge, 160, _text + 240 /* "#" */, 1, ncase, _text + 22776 /* "L" */, 1, messge, 160);
+                TSTLGS(__text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35, __text + 22816 /* "LEFT 24 RIGHT 78 FLAG : NEWLINE /cr" */, 35);
+                Assign(messge, 160, __text + 22856 /* "# of # test cases failed. " */, 26);
+                _SpiceLib.REPMCT(messge, 160, __text + 240 /* "#" */, 1, nfail, __text + 22888 /* "C" */, 1, messge, 160);
+                _SpiceLib.REPMCT(messge, 160, __text + 240 /* "#" */, 1, ncase, __text + 22776 /* "L" */, 1, messge, 160);
                 *i = i_value;
-                TSTLOG(messge, 160, Arg(&_i1, 0));
+                TSTLOG(messge, 160, Arg(&__i1, 0));
                 i_value = *i;
             }
 
             TSTLGS(good, 120, bad, 120);
             *i = i_value;
-            TSTLOG(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+            TSTLOG(__text + 248 /* " " */, 1, Arg(&__i1, 0));
             i_value = *i;
         }
 
         T_BEGIN(name, name_len);
 
-        Concat(messge, 160).Add(_text + 23024 /* "Testing --- Test Family: " */, 25).Add(name, name_len).Pad();
+        Concat(messge, 160).Add(__text + 23024 /* "Testing --- Test Family: " */, 25).Add(name, name_len).Pad();
         *r = _SpiceLib.RTRIM(messge, 160);
 
         *i = i_value;
-        TSTLOG(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+        TSTLOG(__text + 248 /* " " */, 1, Arg(&__i1, 0));
         i_value = *i;
         *i = i_value;
-        TSTLOG(messge, *r, Arg(&_i1, 0));
+        TSTLOG(messge, *r, Arg(&__i1, 0));
         i_value = *i;
         *i = i_value;
-        TSTLOG(_text + 248 /* " " */, 1, Arg(&_i1, 0));
+        TSTLOG(__text + 248 /* " " */, 1, Arg(&__i1, 0));
         i_value = *i;
 
         *i = i_value;
@@ -407,27 +407,27 @@ public unsafe partial class TestUtil
     //
     public void TBEGF()
     {
-        byte* _state = _state_TOPEN;
-        if (_state == null)
+        byte* __state = _state_TOPEN;
+        if (__state == null)
         {
-            _state = _load_TOPEN();
+            __state = _load_TOPEN();
         }
-        int* tfamc = (int*)(_state + 82656);
+        int* tfamc = (int*)(__state + 82656);
         *tfamc = 1;
         return;
     }
 
     public void TFNAME(byte* name, int name_len)
     {
-        byte* _text = _textBlock;
-        byte* _state = _state_TOPEN;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_TOPEN;
+        if (__state == null)
         {
-            _state = _load_TOPEN();
+            __state = _load_TOPEN();
         }
-        byte* tnames = _state + 240;
-        int* ntest = (int*)(_state + 82648);
-        int* tfamc = (int*)(_state + 82656);
+        byte* tnames = __state + 240;
+        int* ntest = (int*)(__state + 82648);
+        int* tfamc = (int*)(__state + 82656);
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int tfamc_value = *tfamc;
         if (tfamc_value <= *ntest)
@@ -437,7 +437,7 @@ public unsafe partial class TestUtil
         }
         else
         {
-            Assign(name, name_len, _text + 248 /* " " */, 1);
+            Assign(name, name_len, __text + 248 /* " " */, 1);
         }
         *tfamc = tfamc_value;
         return;

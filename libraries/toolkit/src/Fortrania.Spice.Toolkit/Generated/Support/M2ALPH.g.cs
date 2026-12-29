@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2ALPH()
     {
-        byte* _state = _stateMemory.Allocate(8);
-        _state_M2ALPH = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(8);
+        _state_M2ALPH = __state;
+        return __state;
     }
 
     // $Procedure      M2ALPH ( Determine if a word starts with a letter)
@@ -173,13 +173,13 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2ALPH;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2ALPH;
+        if (__state == null)
         {
-            _state = _load_M2ALPH();
+            __state = _load_M2ALPH();
         }
-        int* i = (int*)(_state + 0);
+        int* i = (int*)(__state + 0);
         int m2alph = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
@@ -188,7 +188,7 @@ public unsafe partial class Support
         // Make sure the string has the right length.
         //
         i_value = _SpiceLib.LTRIM(word, word_len);
-        m2alph = (Compare(_text + 5128 /* "A" */, 1, word + i_value - 1, 1) <= 0 && Compare(_text + 37304 /* "Z" */, 1, word + i_value - 1, 1) >= 0) || (Compare(_text + 38136 /* "a" */, 1, word + i_value - 1, 1) <= 0 && Compare(_text + 38144 /* "z" */, 1, word + i_value - 1, 1) >= 0) ? 1 : 0;
+        m2alph = (Compare(__text + 5128 /* "A" */, 1, word + i_value - 1, 1) <= 0 && Compare(__text + 37304 /* "Z" */, 1, word + i_value - 1, 1) >= 0) || (Compare(__text + 38136 /* "a" */, 1, word + i_value - 1, 1) <= 0 && Compare(__text + 38144 /* "z" */, 1, word + i_value - 1, 1) >= 0) ? 1 : 0;
 
         *i = i_value;
         return m2alph != 0;

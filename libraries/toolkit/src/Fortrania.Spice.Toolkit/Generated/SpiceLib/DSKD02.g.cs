@@ -33,11 +33,11 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKD02()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        int* first = (int*)(_state + 12);
+        byte* __state = _stateMemory.Allocate(16);
+        int* first = (int*)(__state + 12);
         first[0] = 1;
-        _state_DSKD02 = _state;
-        return _state;
+        _state_DSKD02 = __state;
+        return __state;
     }
 
     // $Procedure DSKD02 ( DSK, fetch d.p. type 2 data )
@@ -508,7 +508,7 @@ public unsafe partial class SpiceLib
         // Initial values
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int ixnv = 1;
         const int kwvert = 19;
         const int ixvert = 35;
@@ -521,22 +521,22 @@ public unsafe partial class SpiceLib
         const int ixvxor = 31;
         const int kwvxsz = 18;
         const int ixvxsz = 34;
-        byte* _state = _state_DSKD02;
-        if (_state == null)
+        byte* __state = _state_DSKD02;
+        if (__state == null)
         {
-            _state = _load_DSKD02();
+            __state = _load_DSKD02();
         }
-        int* nv = (int*)(_state + 0);
-        int* prvhan = (int*)(_state + 4);
-        int* prvbas = (int*)(_state + 8);
-        int* first = (int*)(_state + 12);
+        int* nv = (int*)(__state + 0);
+        int* prvhan = (int*)(__state + 4);
+        int* prvbas = (int*)(__state + 8);
+        int* first = (int*)(__state + 12);
         int b = 0;
         int dbase = 0;
         int e = 0;
         int ibase = 0;
         int size = 0;
-        int _i1 = 0;
-        int _i2 = 0;
+        int __i1 = 0;
+        int __i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int item_value = *item;
         int start_value = *start;
@@ -570,11 +570,11 @@ public unsafe partial class SpiceLib
 
         if (*room <= 0)
         {
-            CHKIN(_text + 39656 /* "DSKD02" */, 6);
-            SETMSG(_text + 39664 /* "ROOM was #; must be positive." */, 29);
-            ERRINT(_text + 992 /* "#" */, 1, room);
-            SIGERR(_text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 39656 /* "DSKD02" */, 6);
+            CHKIN(__text + 39656 /* "DSKD02" */, 6);
+            SETMSG(__text + 39664 /* "ROOM was #; must be positive." */, 29);
+            ERRINT(__text + 992 /* "#" */, 1, room);
+            SIGERR(__text + 7176 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 39656 /* "DSKD02" */, 6);
             *n = n_value;
             *prvhan = prvhan_value;
             *prvbas = prvbas_value;
@@ -605,7 +605,7 @@ public unsafe partial class SpiceLib
             //
             // Read NV.
             //
-            DASRDI(handle, Arg(&_i1, ibase + ixnv), Arg(&_i2, ibase + ixnv), nv);
+            DASRDI(handle, Arg(&__i1, ibase + ixnv), Arg(&__i2, ibase + ixnv), nv);
 
             if (FAILED())
             {
@@ -676,12 +676,12 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 39656 /* "DSKD02" */, 6);
-            SETMSG(_text + 39696 /* "Keyword parameter # was not recognized." */, 39);
-            ERRINT(_text + 992 /* "#" */, 1, item);
+            CHKIN(__text + 39656 /* "DSKD02" */, 6);
+            SETMSG(__text + 39696 /* "Keyword parameter # was not recognized." */, 39);
+            ERRINT(__text + 992 /* "#" */, 1, item);
             item_value = *item;
-            SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            CHKOUT(_text + 39656 /* "DSKD02" */, 6);
+            SIGERR(__text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
+            CHKOUT(__text + 39656 /* "DSKD02" */, 6);
             *n = n_value;
             *prvhan = prvhan_value;
             *prvbas = prvbas_value;
@@ -694,15 +694,15 @@ public unsafe partial class SpiceLib
         //
         if ((start_value < 1) || (start_value > size))
         {
-            CHKIN(_text + 39656 /* "DSKD02" */, 6);
-            SETMSG(_text + 39736 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
-            ERRINT(_text + 992 /* "#" */, 1, item);
+            CHKIN(__text + 39656 /* "DSKD02" */, 6);
+            SETMSG(__text + 39736 /* "START must be in the range defined by the size of the data associated with the keyword parameter #, namely 1:#.  Actual value of START was #." */, 141);
+            ERRINT(__text + 992 /* "#" */, 1, item);
             item_value = *item;
-            ERRINT(_text + 992 /* "#" */, 1, &size);
-            ERRINT(_text + 992 /* "#" */, 1, start);
+            ERRINT(__text + 992 /* "#" */, 1, &size);
+            ERRINT(__text + 992 /* "#" */, 1, start);
             start_value = *start;
-            SIGERR(_text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
-            CHKOUT(_text + 39656 /* "DSKD02" */, 6);
+            SIGERR(__text + 9784 /* "SPICE(INDEXOUTOFRANGE)" */, 22);
+            CHKOUT(__text + 39656 /* "DSKD02" */, 6);
             *n = n_value;
             *prvhan = prvhan_value;
             *prvbas = prvbas_value;

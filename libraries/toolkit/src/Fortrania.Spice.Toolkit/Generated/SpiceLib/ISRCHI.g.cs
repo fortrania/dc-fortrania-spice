@@ -173,12 +173,12 @@ public unsafe partial class SpiceLib
         int value_value = *value;
         isrchi = 0;
 
-        int _last1 = *ndim;
+        int __last1 = *ndim;
         /* A long run is looked through by the runtime and a short one by the loop; "arrayLoopOptimization": "disabled" under "emit" in the translation's settings writes the loop alone. */
-        if (_last1 >= LongRun)
+        if (__last1 >= LongRun)
         {
-            i = FindElement(array, _last1, value_value);
-            if (i <= _last1)
+            i = FindElement(array, __last1, value_value);
+            if (i <= __last1)
             {
                 isrchi = i;
                 return isrchi;
@@ -186,7 +186,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            for (i = 1; i <= _last1; i += 1)
+            for (i = 1; i <= __last1; i += 1)
             {
                 if (array[i - 1] == value_value)
                 {

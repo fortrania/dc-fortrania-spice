@@ -33,11 +33,11 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_MKBOX()
     {
-        byte* _state = _stateMemory.Allocate(24);
-        double* z = (double*)(_state + 0);
+        byte* __state = _stateMemory.Allocate(24);
+        double* z = (double*)(__state + 0);
         z[2] = 1.0;
-        _state_T_MKBOX = _state;
-        return _state;
+        _state_T_MKBOX = __state;
+        return __state;
     }
 
     //
@@ -75,44 +75,44 @@ public unsafe partial class TSpiceMain
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_T_MKBOX;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_T_MKBOX;
+        if (__state == null)
         {
-            _state = _load_T_MKBOX();
+            __state = _load_T_MKBOX();
         }
-        double* z = (double*)(_state + 0);
-        byte* _locals = _region.Start + 1192;
+        double* z = (double*)(__state + 0);
+        byte* __locals = _region.Start + 1192;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[344];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[344];
+            __locals = __onStack;
         }
-        double* corner = (double*)_locals;
-        double* cplane = (double*)(_locals + 192);
-        double* diag = (double*)(_locals + 224);
+        double* corner = (double*)__locals;
+        double* cplane = (double*)(__locals + 192);
+        double* diag = (double*)(__locals + 224);
         double dlon = 0;
         double lat = 0;
         double lon = 0;
         double maxlon = 0;
         double maxrc = 0;
         double maxz = 0;
-        double* midarc = (double*)(_locals + 248);
+        double* midarc = (double*)(__locals + 248);
         double midlon = 0;
-        double* midpt = (double*)(_locals + 272);
+        double* midpt = (double*)(__locals + 272);
         double minlat = 0;
         double minlon = 0;
         double minrc = 0;
         double minz = 0;
-        double* normal = (double*)(_locals + 296);
+        double* normal = (double*)(__locals + 296);
         double r = 0;
-        double* radvec = (double*)(_locals + 320);
+        double* radvec = (double*)(__locals + 320);
         int i = 0;
         int j = 0;
         int k = 0;
-        double _d1 = 0;
-        double _d2 = 0;
-        double _d3 = 0;
+        double __d1 = 0;
+        double __d2 = 0;
+        double __d3 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double lr_value = *lr;
         double lt_value = *lt;
@@ -125,7 +125,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 633384 /* RNAME = "T_MKBOX" */, 7);
+        _SpiceLib.CHKIN(__text + 633384 /* RNAME = "T_MKBOX" */, 7);
 
         minlat = bounds[2];
 
@@ -192,7 +192,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VSUB(&corner[i * 6 + 9], &corner[i * 6 + 6], normal);
 
-        _SpiceLib.VLCOM(Arg(&_d1, 0.5), &corner[15], Arg(&_d2, 0.5), &corner[12], midpt);
+        _SpiceLib.VLCOM(Arg(&__d1, 0.5), &corner[15], Arg(&__d2, 0.5), &corner[12], midpt);
 
         _SpiceLib.NVP2PL(normal, midpt, cplane);
 
@@ -275,13 +275,13 @@ public unsafe partial class TSpiceMain
         // of maximum tangential component. We can derive the coordinates of
         // the center of the box from MIDARC, MINZ, and the box extents.
         //
-        _SpiceLib.CYLREC(Arg(&_d1, maxrc - (lr_value / 2)), &midlon, Arg(&_d2, minz + (lz_value / 2)), center);
+        _SpiceLib.CYLREC(Arg(&__d1, maxrc - (lr_value / 2)), &midlon, Arg(&__d2, minz + (lz_value / 2)), center);
 
-        _SpiceLib.VPACK(Arg(&_d1, lt_value / 2), Arg(&_d2, lr_value / 2), Arg(&_d3, lz_value / 2), diag);
+        _SpiceLib.VPACK(Arg(&__d1, lt_value / 2), Arg(&__d2, lr_value / 2), Arg(&__d3, lz_value / 2), diag);
 
         *radius = _SpiceLib.VNORM(diag);
 
-        _SpiceLib.CHKOUT(_text + 633384 /* RNAME = "T_MKBOX" */, 7);
+        _SpiceLib.CHKOUT(__text + 633384 /* RNAME = "T_MKBOX" */, 7);
         *lr = lr_value;
         *lt = lt_value;
         *lz = lz_value;
@@ -292,14 +292,14 @@ public unsafe partial class TSpiceMain
     private void _T_MKBOX_scoped(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // T_MKBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_MKBOX_core(bounds, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2THNQ()
     {
-        byte* _state = _stateMemory.Allocate(16);
-        _state_M2THNQ = _state;
-        return _state;
+        byte* __state = _stateMemory.Allocate(16);
+        _state_M2THNQ = __state;
+        return __state;
     }
 
     // $Procedure      M2THNQ ( Find a META/2 qualified @then directive )
@@ -164,16 +164,16 @@ public unsafe partial class Support
         //
 
 
-        byte* _text = _textBlock;
-        byte* _state = _state_M2THNQ;
-        if (_state == null)
+        byte* __text = _textBlock;
+        byte* __state = _state_M2THNQ;
+        if (__state == null)
         {
-            _state = _load_M2THNQ();
+            __state = _load_M2THNQ();
         }
-        int* length = (int*)(_state + 0);
-        int* i = (int*)(_state + 4);
-        int* j = (int*)(_state + 8);
-        int _i1 = 0;
+        int* length = (int*)(__state + 0);
+        int* i = (int*)(__state + 4);
+        int* j = (int*)(__state + 8);
+        int __i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int positn_value = *positn;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -188,11 +188,11 @@ public unsafe partial class Support
         //
         // See if there is a qualified @then.
         //
-        positn_value = UPTO(@string, string_len, _text + 49152 /* "@then(" */, 6, Arg(&_i1, 1));
+        positn_value = UPTO(@string, string_len, __text + 49152 /* "@then(" */, 6, Arg(&__i1, 1));
 
         if (positn_value == length_value)
         {
-            Assign(label, label_len, _text + 48 /* " " */, 1);
+            Assign(label, label_len, __text + 48 /* " " */, 1);
         }
         else
         {
@@ -204,7 +204,7 @@ public unsafe partial class Support
             if (*j <= i_value + 6)
             {
                 positn_value = length_value;
-                Assign(label, label_len, _text + 48 /* " " */, 1);
+                Assign(label, label_len, __text + 48 /* " " */, 1);
             }
             else
             {

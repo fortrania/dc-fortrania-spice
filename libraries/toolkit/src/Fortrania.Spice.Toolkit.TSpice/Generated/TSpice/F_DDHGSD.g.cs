@@ -147,7 +147,7 @@ public unsafe partial class TSpiceMain
         // Local Variables
         //
 
-        byte* _text = _textBlock;
+        byte* __text = _textBlock;
         const int read = 1;
         const int write = 2;
         const int scrtch = 3;
@@ -158,166 +158,166 @@ public unsafe partial class TSpiceMain
         const int ltli3e = 2;
         const int vaxgfl = 3;
         const int vaxdfl = 4;
-        byte* _locals = _region.Start + 1024;
+        byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[160];
-            _locals = _onStack;
+            byte* __onStack = stackalloc byte[160];
+            __locals = __onStack;
         }
-        byte* outary = _locals;
-        byte* output = _locals + 128;
-        int _i1 = 0;
+        byte* outary = __locals;
+        byte* output = __locals + 128;
+        int __i1 = 0;
 
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 117016 /* "F_DDHGSD" */, 8);
+        _TestUtil.TOPEN(__text + 117016 /* "F_DDHGSD" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117032 /* "Unknown Class and ID Exceptions" */, 31);
+        _TestUtil.TCASE(__text + 117032 /* "Unknown Class and ID Exceptions" */, 31);
 
         //
         // Prepare the inputs and output default values.
         //
-        Assign(output, 32, _text + 1072 /* " " */, 1);
+        Assign(output, 32, __text + 1072 /* " " */, 1);
 
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHGSD(_text + 117064 /* "UNKNOWN" */, 7, Arg(&_i1, 0), output, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117064 /* "UNKNOWN" */, 7, Arg(&__i1, 0), output, 32);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSC_core(_text + 117072 /* "OUTPUT" */, 6, output, 32, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKSC_core(__text + 117072 /* "OUTPUT" */, 6, output, 32, __text + 1192 /* "=" */, 1, __text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117080 /* "Abnormal Input (case) and (justification)" */, 41);
+        _TestUtil.TCASE(__text + 117080 /* "Abnormal Input (case) and (justification)" */, 41);
 
         //
         // Prepare the inputs and output default values.
         //
-        Assign(output, 32, _text + 1072 /* " " */, 1);
+        Assign(output, 32, __text + 1072 /* " " */, 1);
 
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHGSD(_text + 117128 /* "   MEthOd" */, 9, Arg(&_i1, read), output, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117128 /* "   MEthOd" */, 9, Arg(&__i1, read), output, 32);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSC_core(_text + 117072 /* "OUTPUT" */, 6, output, 32, _text + 1192 /* "=" */, 1, _text + 103688 /* "READ" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 117072 /* "OUTPUT" */, 6, output, 32, __text + 1192 /* "=" */, 1, __text + 103688 /* "READ" */, 4, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117144 /* "Nominal Method Label Lookups" */, 28);
+        _TestUtil.TCASE(__text + 117144 /* "Nominal Method Label Lookups" */, 28);
 
         //
         // Prepare the inputs and output default values.
         //
-        Assign(outary, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 3 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(outary, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 3 * 32, 32, __text + 1072 /* " " */, 1);
 
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHGSD(_text + 117176 /* "METHOD" */, 6, Arg(&_i1, read), outary, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117176 /* "METHOD" */, 6, Arg(&_i1, write), outary + 1 * 32, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117176 /* "METHOD" */, 6, Arg(&_i1, scrtch), outary + 2 * 32, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117176 /* "METHOD" */, 6, Arg(&_i1, @new), outary + 3 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117176 /* "METHOD" */, 6, Arg(&__i1, read), outary, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117176 /* "METHOD" */, 6, Arg(&__i1, write), outary + 1 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117176 /* "METHOD" */, 6, Arg(&__i1, scrtch), outary + 2 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117176 /* "METHOD" */, 6, Arg(&__i1, @new), outary + 3 * 32, 32);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSC_core(_text + 117184 /* "METHOD(READ)" */, 12, outary, 32, _text + 1192 /* "=" */, 1, _text + 103688 /* "READ" */, 4, ok);
-        _TestUtil._CHCKSC_core(_text + 117200 /* "METHOD(WRITE)" */, 13, outary + 1 * 32, 32, _text + 1192 /* "=" */, 1, _text + 103928 /* "WRITE" */, 5, ok);
-        _TestUtil._CHCKSC_core(_text + 117216 /* "METHOD(SCRTCH)" */, 14, outary + 2 * 32, 32, _text + 1192 /* "=" */, 1, _text + 117232 /* "SCRATCH" */, 7, ok);
-        _TestUtil._CHCKSC_core(_text + 117240 /* "METHOD(NEW)" */, 11, outary + 3 * 32, 32, _text + 1192 /* "=" */, 1, _text + 115064 /* "NEW" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 117184 /* "METHOD(READ)" */, 12, outary, 32, __text + 1192 /* "=" */, 1, __text + 103688 /* "READ" */, 4, ok);
+        _TestUtil._CHCKSC_core(__text + 117200 /* "METHOD(WRITE)" */, 13, outary + 1 * 32, 32, __text + 1192 /* "=" */, 1, __text + 103928 /* "WRITE" */, 5, ok);
+        _TestUtil._CHCKSC_core(__text + 117216 /* "METHOD(SCRTCH)" */, 14, outary + 2 * 32, 32, __text + 1192 /* "=" */, 1, __text + 117232 /* "SCRATCH" */, 7, ok);
+        _TestUtil._CHCKSC_core(__text + 117240 /* "METHOD(NEW)" */, 11, outary + 3 * 32, 32, __text + 1192 /* "=" */, 1, __text + 115064 /* "NEW" */, 3, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117256 /* "Nominal Architecture Label Lookups" */, 34);
+        _TestUtil.TCASE(__text + 117256 /* "Nominal Architecture Label Lookups" */, 34);
 
         //
         // Prepare the inputs and output default values.
         //
-        Assign(outary, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 1 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(outary, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 1 * 32, 32, __text + 1072 /* " " */, 1);
 
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHGSD(_text + 117296 /* "ARCH" */, 4, Arg(&_i1, daf), outary, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117296 /* "ARCH" */, 4, Arg(&_i1, das), outary + 1 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117296 /* "ARCH" */, 4, Arg(&__i1, daf), outary, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117296 /* "ARCH" */, 4, Arg(&__i1, das), outary + 1 * 32, 32);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSC_core(_text + 117304 /* "ARCH(DAF)" */, 9, outary, 32, _text + 1192 /* "=" */, 1, _text + 114992 /* "DAF" */, 3, ok);
-        _TestUtil._CHCKSC_core(_text + 117320 /* "ARCH(DAS)" */, 9, outary + 1 * 32, 32, _text + 1192 /* "=" */, 1, _text + 103696 /* "DAS" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 117304 /* "ARCH(DAF)" */, 9, outary, 32, __text + 1192 /* "=" */, 1, __text + 114992 /* "DAF" */, 3, ok);
+        _TestUtil._CHCKSC_core(__text + 117320 /* "ARCH(DAS)" */, 9, outary + 1 * 32, 32, __text + 1192 /* "=" */, 1, __text + 103696 /* "DAS" */, 3, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 117336 /* "Nominal Binary File Format Label Lookups" */, 40);
+        _TestUtil.TCASE(__text + 117336 /* "Nominal Binary File Format Label Lookups" */, 40);
 
         //
         // Prepare the inputs and output default values.
         //
-        Assign(outary, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 1 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 2 * 32, 32, _text + 1072 /* " " */, 1);
-        Assign(outary + 3 * 32, 32, _text + 1072 /* " " */, 1);
+        Assign(outary, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 1 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 2 * 32, 32, __text + 1072 /* " " */, 1);
+        Assign(outary + 3 * 32, 32, __text + 1072 /* " " */, 1);
 
         //
         // Invoke the module.
         //
-        _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, Arg(&_i1, bigi3e), outary, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, Arg(&_i1, ltli3e), outary + 1 * 32, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, Arg(&_i1, vaxgfl), outary + 2 * 32, 32);
-        _SpiceLib.ZZDDHGSD(_text + 117384 /* "BFF" */, 3, Arg(&_i1, vaxdfl), outary + 3 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, Arg(&__i1, bigi3e), outary, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, Arg(&__i1, ltli3e), outary + 1 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, Arg(&__i1, vaxgfl), outary + 2 * 32, 32);
+        _SpiceLib.ZZDDHGSD(__text + 117384 /* "BFF" */, 3, Arg(&__i1, vaxdfl), outary + 3 * 32, 32);
 
         //
         // Check for the absence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
         //
         // Check outputs.
         //
-        _TestUtil._CHCKSC_core(_text + 117392 /* "BFF(BIGI3E)" */, 11, outary, 32, _text + 1192 /* "=" */, 1, _text + 117408 /* "BIG-IEEE" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 117424 /* "BFF(LTLI3E)" */, 11, outary + 1 * 32, 32, _text + 1192 /* "=" */, 1, _text + 117440 /* "LTL-IEEE" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 117456 /* "BFF(VAXGFL)" */, 11, outary + 2 * 32, 32, _text + 1192 /* "=" */, 1, _text + 117472 /* "VAX-GFLT" */, 8, ok);
-        _TestUtil._CHCKSC_core(_text + 117488 /* "BFF(VAXDFL)" */, 11, outary + 3 * 32, 32, _text + 1192 /* "=" */, 1, _text + 117504 /* "VAX-DFLT" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 117392 /* "BFF(BIGI3E)" */, 11, outary, 32, __text + 1192 /* "=" */, 1, __text + 117408 /* "BIG-IEEE" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 117424 /* "BFF(LTLI3E)" */, 11, outary + 1 * 32, 32, __text + 1192 /* "=" */, 1, __text + 117440 /* "LTL-IEEE" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 117456 /* "BFF(VAXGFL)" */, 11, outary + 2 * 32, 32, __text + 1192 /* "=" */, 1, __text + 117472 /* "VAX-GFLT" */, 8, ok);
+        _TestUtil._CHCKSC_core(__text + 117488 /* "BFF(VAXDFL)" */, 11, outary + 3 * 32, 32, __text + 1192 /* "=" */, 1, __text + 117504 /* "VAX-DFLT" */, 8, ok);
 
         //
         // Close out the test family.
@@ -330,14 +330,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHGSD_scoped(int* ok)
     {
         // F_DDHGSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
-        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
+        var __scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_DDHGSD_core(ok);
         }
         finally
         {
-            _context.LeaveCallScope(_scope);
+            _context.LeaveCallScope(__scope);
         }
     }
 }
